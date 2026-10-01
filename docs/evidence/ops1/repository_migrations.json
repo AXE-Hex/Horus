@@ -1,0 +1,1849 @@
+{
+  "repository": "Horus",
+  "migration_count": 23,
+  "source_directory": "supabase/migrations",
+  "hash_algorithm": "SHA-256",
+  "inventory_method": "SQL statement-name extraction by regular expressions; source SQL itself is authoritative",
+  "migrations": [
+    {
+      "filename": "001_reset.sql",
+      "logical_version": "001",
+      "description": "reset",
+      "sha256": "dfdde28c6c3e721744a539b780ae73e3a59ccf69fad7502f5b882a80798cb46c",
+      "major_objects_created_or_modified": {
+        "tables_created": [],
+        "tables_altered": [],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [],
+        "triggers_created": [],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "function_dropped": [
+            "public.admin_create_user",
+            "public.admin_delete_user",
+            "public.admin_toggle_ban",
+            "public.admin_toggle_user_status",
+            "public.admin_toggle_verification",
+            "public.admin_update_tags",
+            "public.admin_update_warning_level",
+            "public.calculate_grade_metrics",
+            "public.fn_decrypt_field",
+            "public.fn_encrypt_field",
+            "public.fn_recalculate_cumulative_gpa",
+            "public.fn_update_post_counts",
+            "public.get_my_role",
+            "public.handle_new_user",
+            "public.on_registration_request_approved",
+            "public.update_student_count"
+          ],
+          "policy_dropped": [
+            "Authenticated",
+            "Public",
+            "Users",
+            "chat_media_auth_upload",
+            "chat_media_auth_view",
+            "chat_media_own_delete",
+            "post_media_delete",
+            "post_media_insert",
+            "post_media_select",
+            "post_media_update"
+          ],
+          "table_dropped": [
+            "public.action_plan_items",
+            "public.ai_predictions",
+            "public.analytics_events",
+            "public.announcements",
+            "public.app_versions",
+            "public.attempt_answers",
+            "public.attendance",
+            "public.audit_logs",
+            "public.colleges",
+            "public.conversation_members",
+            "public.conversations",
+            "public.course_recommendations",
+            "public.course_sections",
+            "public.course_sub_sections",
+            "public.courses",
+            "public.department_projects",
+            "public.departments",
+            "public.device_push_tokens",
+            "public.email_queue",
+            "public.encrypted_data",
+            "public.encryption_keys",
+            "public.enrollments",
+            "public.exam_attempts",
+            "public.exam_cheat_events",
+            "public.exam_questions",
+            "public.exam_schedules",
+            "public.exam_similarity_reports",
+            "public.forum_posts",
+            "public.forums",
+            "public.grades",
+            "public.group_members",
+            "public.invoice_schedules",
+            "public.invoices",
+            "public.library_borrows",
+            "public.library_items",
+            "public.library_reading_history",
+            "public.library_reservations",
+            "public.login_attempts",
+            "public.message_reactions",
+            "public.messages",
+            "public.ministry_sync_logs",
+            "public.notification_deliveries",
+            "public.notification_preferences",
+            "public.notifications",
+            "public.online_exams",
+            "public.payment_transactions",
+            "public.permissions",
+            "public.post_comments",
+            "public.post_likes",
+            "public.posts",
+            "public.professor_details",
+            "public.professor_ratings",
+            "public.profiles",
+            "public.question_options",
+            "public.registration_request_courses",
+            "public.registration_requests",
+            "public.role_definitions",
+            "public.role_permissions",
+            "public.schedules",
+            "public.scholarship_applications",
+            "public.scholarships",
+            "public.semester_gpa",
+            "public.semesters",
+            "public.shared_files",
+            "public.sms_log",
+            "public.student_course_registrations",
+            "public.student_groups",
+            "public.student_registrations",
+            "public.support_tickets",
+            "public.supported_locales",
+            "public.system_settings",
+            "public.teaching_assistants",
+            "public.translation_requests",
+            "public.translations",
+            "public.user_preferences",
+            "public.user_roles",
+            "public.user_sessions",
+            "public.virtual_class_attendance",
+            "public.virtual_classes"
+          ],
+          "trigger_dropped": [
+            "against",
+            "on_auth_user_created"
+          ],
+          "type_dropped": [
+            "public.ai_model_type",
+            "public.announcement_priority",
+            "public.attendance_status",
+            "public.audit_action",
+            "public.borrow_status",
+            "public.day_of_week",
+            "public.encryption_context",
+            "public.enrollment_status",
+            "public.exam_status",
+            "public.file_type",
+            "public.forum_category",
+            "public.library_item_type",
+            "public.message_status",
+            "public.notif_channel",
+            "public.notif_delivery_status",
+            "public.notification_type",
+            "public.payment_gateway_type",
+            "public.payment_method",
+            "public.payment_status",
+            "public.post_type",
+            "public.question_type",
+            "public.scholarship_status",
+            "public.session_device",
+            "public.support_ticket_status",
+            "public.sync_status",
+            "public.user_role",
+            "public.virtual_class_status"
+          ],
+          "view_dropped": [
+            "public.vw_transcript"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "referenced_external_schema_symbols": [
+          "auth",
+          "storage"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "002_extensions.sql",
+      "logical_version": "002",
+      "description": "extensions",
+      "sha256": "d9880fbcae353ff2ad12e5f2c858ed162e6e19e071d33eb82f133e24e48bbadf",
+      "major_objects_created_or_modified": {
+        "tables_created": [],
+        "tables_altered": [],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [],
+        "triggers_created": [],
+        "policies_created": [],
+        "extensions_created": [
+          "moddatetime",
+          "pg_trgm",
+          "pgcrypto"
+        ],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {}
+      },
+      "dependency_assumptions": {
+        "external_or_extension_function_calls": [
+          "crypt",
+          "gen_random_uuid"
+        ],
+        "extensions_created_or_required": [
+          "moddatetime",
+          "pg_trgm",
+          "pgcrypto"
+        ]
+      }
+    },
+    {
+      "filename": "003_types.sql",
+      "logical_version": "003",
+      "description": "types",
+      "sha256": "e6650c23369e59d5e0c94e7c1026a14bf24f966f0059686bbf6b17e5219f2e01",
+      "major_objects_created_or_modified": {
+        "tables_created": [],
+        "tables_altered": [],
+        "types_created": [
+          "public.ai_model_type",
+          "public.announcement_priority",
+          "public.attendance_status",
+          "public.audit_action",
+          "public.borrow_status",
+          "public.day_of_week",
+          "public.encryption_context",
+          "public.enrollment_status",
+          "public.exam_status",
+          "public.file_type",
+          "public.forum_category",
+          "public.library_item_type",
+          "public.message_status",
+          "public.notif_channel",
+          "public.notif_delivery_status",
+          "public.notification_type",
+          "public.payment_gateway_type",
+          "public.payment_method",
+          "public.payment_status",
+          "public.post_type",
+          "public.question_type",
+          "public.scholarship_status",
+          "public.session_device",
+          "public.support_ticket_status",
+          "public.sync_status",
+          "public.user_role",
+          "public.virtual_class_status"
+        ],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [],
+        "triggers_created": [],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "type_dropped": [
+            "public.ai_model_type",
+            "public.announcement_priority",
+            "public.attendance_status",
+            "public.audit_action",
+            "public.borrow_status",
+            "public.day_of_week",
+            "public.encryption_context",
+            "public.enrollment_status",
+            "public.exam_status",
+            "public.file_type",
+            "public.forum_category",
+            "public.library_item_type",
+            "public.message_status",
+            "public.notif_channel",
+            "public.notif_delivery_status",
+            "public.notification_type",
+            "public.payment_gateway_type",
+            "public.payment_method",
+            "public.payment_status",
+            "public.post_type",
+            "public.question_type",
+            "public.scholarship_status",
+            "public.session_device",
+            "public.support_ticket_status",
+            "public.sync_status",
+            "public.user_role",
+            "public.virtual_class_status"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "004_identity.sql",
+      "logical_version": "004",
+      "description": "identity",
+      "sha256": "56c30d365cea2c2adceeeeba5bddf5e4f5c3614052801cad974b6ec64cf6d7fe",
+      "major_objects_created_or_modified": {
+        "tables_created": [
+          "public.notification_preferences",
+          "public.permissions",
+          "public.profiles",
+          "public.role_definitions",
+          "public.role_permissions",
+          "public.user_preferences",
+          "public.user_roles",
+          "public.user_sessions"
+        ],
+        "tables_altered": [
+          "public.notification_preferences",
+          "public.profiles",
+          "public.user_preferences",
+          "public.user_roles",
+          "public.user_sessions"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [
+          "idx_profiles_active",
+          "idx_profiles_advisor",
+          "idx_profiles_college",
+          "idx_profiles_department",
+          "idx_profiles_email",
+          "idx_profiles_roles",
+          "idx_role_perms_role",
+          "idx_sessions_user_active",
+          "idx_user_roles_role",
+          "idx_user_roles_user"
+        ],
+        "triggers_created": [
+          "profiles_updated_at"
+        ],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "table_dropped": [
+            "public.notification_preferences",
+            "public.permissions",
+            "public.profiles",
+            "public.role_definitions",
+            "public.role_permissions",
+            "public.user_preferences",
+            "public.user_roles",
+            "public.user_sessions"
+          ],
+          "trigger_dropped": [
+            "profiles_updated_at"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "foreign_key_references": [
+          "auth.users",
+          "public.permissions",
+          "public.profiles",
+          "public.role_definitions"
+        ],
+        "referenced_external_schema_symbols": [
+          "auth"
+        ],
+        "external_or_extension_function_calls": [
+          "auth.users",
+          "gen_random_uuid",
+          "moddatetime"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "005_institution.sql",
+      "logical_version": "005",
+      "description": "institution",
+      "sha256": "df19cdf85c6600c82a64def16497576546221d65b9f356882aa6332cb4eb4c01",
+      "major_objects_created_or_modified": {
+        "tables_created": [
+          "public.colleges",
+          "public.departments",
+          "public.semesters"
+        ],
+        "tables_altered": [
+          "public.colleges",
+          "public.departments",
+          "public.profiles"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [
+          "idx_colleges_active",
+          "idx_colleges_code",
+          "idx_departments_active",
+          "idx_departments_code",
+          "idx_departments_college",
+          "idx_semesters_current",
+          "idx_semesters_year"
+        ],
+        "triggers_created": [
+          "colleges_updated_at",
+          "departments_updated_at"
+        ],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "table_dropped": [
+            "public.colleges",
+            "public.departments",
+            "public.semesters"
+          ],
+          "trigger_dropped": [
+            "colleges_updated_at",
+            "departments_updated_at"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "foreign_key_references": [
+          "public.colleges",
+          "public.departments",
+          "public.profiles"
+        ],
+        "external_or_extension_function_calls": [
+          "gen_random_uuid",
+          "moddatetime"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "006_academic.sql",
+      "logical_version": "006",
+      "description": "academic",
+      "sha256": "8503ff719db8f1eb35e83c2a2328fe49dba38074b827634c034a46dfd42e8f86",
+      "major_objects_created_or_modified": {
+        "tables_created": [
+          "public.attendance",
+          "public.course_sections",
+          "public.course_sub_sections",
+          "public.courses",
+          "public.department_projects",
+          "public.exam_schedules",
+          "public.office_hours",
+          "public.professor_details",
+          "public.schedules",
+          "public.teaching_assistants",
+          "public.virtual_class_attendance",
+          "public.virtual_classes"
+        ],
+        "tables_altered": [
+          "public.attendance",
+          "public.course_sections",
+          "public.course_sub_sections",
+          "public.courses",
+          "public.department_projects",
+          "public.exam_schedules",
+          "public.office_hours",
+          "public.professor_details",
+          "public.schedules",
+          "public.teaching_assistants",
+          "public.virtual_class_attendance",
+          "public.virtual_classes"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [
+          "idx_attendance_composite",
+          "idx_attendance_course",
+          "idx_attendance_date",
+          "idx_attendance_student",
+          "idx_courses_active",
+          "idx_courses_department",
+          "idx_courses_professor",
+          "idx_courses_semester",
+          "idx_schedules_course",
+          "idx_schedules_day",
+          "idx_schedules_semester",
+          "idx_sections_course",
+          "idx_sub_sections_section",
+          "idx_vclass_att_student",
+          "idx_vclass_course_sched",
+          "idx_vclass_semester",
+          "idx_vclass_status"
+        ],
+        "triggers_created": [
+          "courses_updated_at"
+        ],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "table_dropped": [
+            "public.attendance",
+            "public.course_sections",
+            "public.course_sub_sections",
+            "public.courses",
+            "public.department_projects",
+            "public.exam_schedules",
+            "public.office_hours",
+            "public.professor_details",
+            "public.schedules",
+            "public.teaching_assistants",
+            "public.virtual_class_attendance",
+            "public.virtual_classes"
+          ],
+          "trigger_dropped": [
+            "courses_updated_at"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "foreign_key_references": [
+          "public.course_sections",
+          "public.courses",
+          "public.departments",
+          "public.profiles",
+          "public.semesters",
+          "public.virtual_classes"
+        ],
+        "external_or_extension_function_calls": [
+          "gen_random_uuid",
+          "moddatetime"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "007_registration.sql",
+      "logical_version": "007",
+      "description": "registration",
+      "sha256": "746f246ab0a5a7a20f324a6bf1b38afd9b51f2eda9b6eb61a088e5b234af7fa5",
+      "major_objects_created_or_modified": {
+        "tables_created": [
+          "public.action_plan_items",
+          "public.enrollments",
+          "public.registration_request_courses",
+          "public.registration_requests",
+          "public.student_course_registrations",
+          "public.student_registrations"
+        ],
+        "tables_altered": [
+          "public.action_plan_items",
+          "public.enrollments",
+          "public.registration_request_courses",
+          "public.registration_requests",
+          "public.student_course_registrations",
+          "public.student_registrations"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [
+          "idx_action_plan_student",
+          "idx_enrollments_course",
+          "idx_enrollments_semester",
+          "idx_enrollments_status",
+          "idx_enrollments_student",
+          "idx_enrollments_student_sem",
+          "idx_reg_requests_advisor",
+          "idx_reg_requests_semester",
+          "idx_reg_requests_status",
+          "idx_reg_requests_student"
+        ],
+        "triggers_created": [
+          "action_plan_items_updated_at",
+          "enrollments_updated_at",
+          "registration_requests_updated_at"
+        ],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "table_dropped": [
+            "public.action_plan_items",
+            "public.enrollments",
+            "public.registration_request_courses",
+            "public.registration_requests",
+            "public.student_course_registrations",
+            "public.student_registrations"
+          ],
+          "trigger_dropped": [
+            "action_plan_items_updated_at",
+            "enrollments_updated_at",
+            "registration_requests_updated_at"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "foreign_key_references": [
+          "public.courses",
+          "public.profiles",
+          "public.registration_requests",
+          "public.semesters"
+        ],
+        "external_or_extension_function_calls": [
+          "gen_random_uuid",
+          "moddatetime"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "008_grading.sql",
+      "logical_version": "008",
+      "description": "grading",
+      "sha256": "1c905b17d15e440e89d3ce795e0d4705c218408b1ed9505337ed9b9f754edc0f",
+      "major_objects_created_or_modified": {
+        "tables_created": [
+          "public.grade_scales",
+          "public.grades",
+          "public.semester_gpa"
+        ],
+        "tables_altered": [
+          "public.grades",
+          "public.semester_gpa"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [
+          "idx_grades_course",
+          "idx_grades_published",
+          "idx_grades_semester",
+          "idx_grades_student",
+          "idx_grades_student_sem_pub",
+          "idx_sem_gpa_semester",
+          "idx_sem_gpa_student"
+        ],
+        "triggers_created": [
+          "grades_updated_at",
+          "semester_gpa_updated_at"
+        ],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "table_dropped": [
+            "public.grade_scales",
+            "public.grades",
+            "public.semester_gpa"
+          ],
+          "trigger_dropped": [
+            "grades_updated_at",
+            "semester_gpa_updated_at"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "foreign_key_references": [
+          "public.colleges",
+          "public.courses",
+          "public.profiles",
+          "public.semesters"
+        ],
+        "external_or_extension_function_calls": [
+          "gen_random_uuid",
+          "moddatetime"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "009_social.sql",
+      "logical_version": "009",
+      "description": "social",
+      "sha256": "5882174a9702c70492f45a1aa6ccb370eecb7ab612a8c5c7d55c5950ccfb2882",
+      "major_objects_created_or_modified": {
+        "tables_created": [
+          "public.announcements",
+          "public.forum_posts",
+          "public.forums",
+          "public.group_members",
+          "public.post_comments",
+          "public.post_likes",
+          "public.posts",
+          "public.shared_files",
+          "public.student_groups"
+        ],
+        "tables_altered": [
+          "public.announcements",
+          "public.forum_posts",
+          "public.forums",
+          "public.group_members",
+          "public.post_comments",
+          "public.post_likes",
+          "public.posts",
+          "public.shared_files",
+          "public.student_groups"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [
+          "idx_announcements_active",
+          "idx_announcements_college",
+          "idx_announcements_course",
+          "idx_announcements_priority",
+          "idx_forum_posts_author",
+          "idx_forum_posts_forum",
+          "idx_post_comments_post",
+          "idx_posts_author_id",
+          "idx_posts_college_id",
+          "idx_posts_created_at",
+          "idx_posts_type",
+          "idx_shared_files_course"
+        ],
+        "triggers_created": [
+          "post_comments_updated_at",
+          "posts_updated_at"
+        ],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "table_dropped": [
+            "public.announcements",
+            "public.forum_posts",
+            "public.forums",
+            "public.group_members",
+            "public.post_comments",
+            "public.post_likes",
+            "public.posts",
+            "public.shared_files",
+            "public.student_groups"
+          ],
+          "trigger_dropped": [
+            "post_comments_updated_at",
+            "posts_updated_at"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "foreign_key_references": [
+          "public.colleges",
+          "public.courses",
+          "public.departments",
+          "public.forums",
+          "public.posts",
+          "public.profiles",
+          "public.student_groups"
+        ],
+        "external_or_extension_function_calls": [
+          "gen_random_uuid",
+          "moddatetime"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "010_messaging.sql",
+      "logical_version": "010",
+      "description": "messaging",
+      "sha256": "724347370905e229377829657ab257b985b5950e096f83ea6cf64ed6f6906aff",
+      "major_objects_created_or_modified": {
+        "tables_created": [
+          "public.conversation_members",
+          "public.conversations",
+          "public.message_reactions",
+          "public.messages",
+          "public.messages_future",
+          "public.messages_y2025m01",
+          "public.messages_y2025m02",
+          "public.messages_y2025m03",
+          "public.messages_y2025m04",
+          "public.messages_y2025m05",
+          "public.messages_y2025m06",
+          "public.messages_y2025m07",
+          "public.messages_y2025m08",
+          "public.messages_y2025m09",
+          "public.messages_y2025m10",
+          "public.messages_y2025m11",
+          "public.messages_y2025m12",
+          "public.messages_y2026m01",
+          "public.messages_y2026m02",
+          "public.messages_y2026m03",
+          "public.messages_y2026m04",
+          "public.messages_y2026m05",
+          "public.messages_y2026m06"
+        ],
+        "tables_altered": [
+          "public.conversation_members",
+          "public.conversations",
+          "public.message_reactions",
+          "public.messages"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [
+          "idx_conversation_members_user",
+          "idx_message_reactions_message",
+          "idx_messages_conversation_time",
+          "idx_messages_sender"
+        ],
+        "triggers_created": [
+          "conversations_updated_at"
+        ],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "table_dropped": [
+            "public.conversation_members",
+            "public.conversations",
+            "public.message_reactions",
+            "public.messages"
+          ],
+          "trigger_dropped": [
+            "conversations_updated_at"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "foreign_key_references": [
+          "public.conversations",
+          "public.profiles"
+        ],
+        "external_or_extension_function_calls": [
+          "gen_random_uuid",
+          "moddatetime"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "011_financial.sql",
+      "logical_version": "011",
+      "description": "financial",
+      "sha256": "06a412c39ba7c6081a3690a7241fe8c8d9dabeeb12f67f0cba59f69f76d14fad",
+      "major_objects_created_or_modified": {
+        "tables_created": [
+          "public.invoice_schedules",
+          "public.invoices",
+          "public.payment_transactions",
+          "public.scholarship_applications",
+          "public.scholarships"
+        ],
+        "tables_altered": [
+          "public.invoice_schedules",
+          "public.invoices",
+          "public.payment_transactions",
+          "public.scholarship_applications",
+          "public.scholarships"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [
+          "idx_invoices_semester",
+          "idx_invoices_status",
+          "idx_invoices_student",
+          "idx_payment_tx_invoice",
+          "idx_payment_tx_status",
+          "idx_payment_tx_student",
+          "idx_scholarship_app_status",
+          "idx_scholarship_app_student"
+        ],
+        "triggers_created": [
+          "invoice_schedules_updated_at",
+          "invoices_updated_at"
+        ],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "table_dropped": [
+            "public.invoice_schedules",
+            "public.invoices",
+            "public.payment_transactions",
+            "public.scholarship_applications",
+            "public.scholarships"
+          ],
+          "trigger_dropped": [
+            "invoice_schedules_updated_at",
+            "invoices_updated_at"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "foreign_key_references": [
+          "public.invoices",
+          "public.profiles",
+          "public.scholarships",
+          "public.semesters"
+        ],
+        "external_or_extension_function_calls": [
+          "gen_random_uuid",
+          "moddatetime"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "012_exams.sql",
+      "logical_version": "012",
+      "description": "exams",
+      "sha256": "12378272827e1746ee266b7490fdfacfb317e208d85ff5f87d31ad92976a5a78",
+      "major_objects_created_or_modified": {
+        "tables_created": [
+          "public.attempt_answers",
+          "public.exam_attempts",
+          "public.exam_cheat_events",
+          "public.exam_cheat_events_future",
+          "public.exam_cheat_events_y2025m05",
+          "public.exam_cheat_events_y2025m06",
+          "public.exam_questions",
+          "public.exam_similarity_reports",
+          "public.online_exams",
+          "public.question_options"
+        ],
+        "tables_altered": [
+          "public.attempt_answers",
+          "public.exam_attempts",
+          "public.exam_cheat_events",
+          "public.exam_questions",
+          "public.exam_similarity_reports",
+          "public.online_exams",
+          "public.question_options"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [
+          "idx_cheat_events_attempt",
+          "idx_exam_attempts_exam",
+          "idx_exam_attempts_student",
+          "idx_exam_questions_exam",
+          "idx_online_exams_course",
+          "idx_online_exams_semester",
+          "idx_online_exams_status",
+          "idx_question_options_q",
+          "idx_similarity_exam"
+        ],
+        "triggers_created": [
+          "online_exams_updated_at"
+        ],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "table_dropped": [
+            "public.attempt_answers",
+            "public.exam_attempts",
+            "public.exam_cheat_events",
+            "public.exam_questions",
+            "public.exam_similarity_reports",
+            "public.online_exams",
+            "public.question_options"
+          ],
+          "trigger_dropped": [
+            "online_exams_updated_at"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "foreign_key_references": [
+          "public.courses",
+          "public.exam_attempts",
+          "public.exam_questions",
+          "public.online_exams",
+          "public.profiles",
+          "public.question_options",
+          "public.semesters"
+        ],
+        "external_or_extension_function_calls": [
+          "gen_random_uuid",
+          "moddatetime"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "013_library.sql",
+      "logical_version": "013",
+      "description": "library",
+      "sha256": "a36a215f9c95311b2bd4c1ef5a5b3ebf808ca521c534d966d39db729a44ce58f",
+      "major_objects_created_or_modified": {
+        "tables_created": [
+          "public.library_borrows",
+          "public.library_items",
+          "public.library_reading_history",
+          "public.library_reservations"
+        ],
+        "tables_altered": [
+          "public.library_borrows",
+          "public.library_items",
+          "public.library_reading_history",
+          "public.library_reservations"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [
+          "idx_lib_borrows_item",
+          "idx_lib_borrows_status",
+          "idx_lib_borrows_user",
+          "idx_lib_history_user",
+          "idx_lib_items_category",
+          "idx_lib_items_type",
+          "idx_lib_resv_user"
+        ],
+        "triggers_created": [
+          "library_borrows_updated_at",
+          "library_items_updated_at"
+        ],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "table_dropped": [
+            "public.library_borrows",
+            "public.library_items",
+            "public.library_reading_history",
+            "public.library_reservations"
+          ],
+          "trigger_dropped": [
+            "library_borrows_updated_at",
+            "library_items_updated_at"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "foreign_key_references": [
+          "public.colleges",
+          "public.library_items",
+          "public.profiles"
+        ],
+        "external_or_extension_function_calls": [
+          "gen_random_uuid",
+          "moddatetime"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "014_system.sql",
+      "logical_version": "014",
+      "description": "system",
+      "sha256": "c3300d82f30a33e6a79e329623599838550a2b4dc5ce3105e6f411235d1b85f6",
+      "major_objects_created_or_modified": {
+        "tables_created": [
+          "public.analytics_events",
+          "public.analytics_events_future",
+          "public.analytics_events_y2025m05",
+          "public.analytics_events_y2025m06",
+          "public.audit_logs",
+          "public.audit_logs_future",
+          "public.audit_logs_y2025",
+          "public.audit_logs_y2026",
+          "public.encrypted_data",
+          "public.encryption_keys",
+          "public.notif_deliv_future",
+          "public.notif_deliv_y2025",
+          "public.notification_deliveries",
+          "public.notifications",
+          "public.system_settings"
+        ],
+        "tables_altered": [
+          "public.analytics_events",
+          "public.audit_logs",
+          "public.encrypted_data",
+          "public.encryption_keys",
+          "public.notifications",
+          "public.system_settings"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [
+          "idx_analytics_name",
+          "idx_analytics_user",
+          "idx_audit_action",
+          "idx_audit_performed_by",
+          "idx_audit_target_user",
+          "idx_notifications_created_at",
+          "idx_notifications_user"
+        ],
+        "triggers_created": [],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "table_dropped": [
+            "public.analytics_events",
+            "public.audit_logs",
+            "public.encrypted_data",
+            "public.encryption_keys",
+            "public.notification_deliveries",
+            "public.notifications",
+            "public.system_settings"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "foreign_key_references": [
+          "public.encryption_keys",
+          "public.profiles"
+        ],
+        "external_or_extension_function_calls": [
+          "gen_random_uuid"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "015_functions_triggers_rls.sql",
+      "logical_version": "015",
+      "description": "functions_triggers_rls",
+      "sha256": "0f01577511c02b5c81dac2507f44da4849fd06803e9d02e1fdad584a1e8b3c59",
+      "major_objects_created_or_modified": {
+        "tables_created": [],
+        "tables_altered": [],
+        "types_created": [],
+        "functions_created_or_replaced": [
+          "public.fn_encrypt_field( p_target_id UUID, p_context encryption_context, p_table_name TEXT, p_plain_text TEXT )",
+          "public.get_my_role()",
+          "public.handle_new_user()",
+          "public.update_student_count()"
+        ],
+        "views_created_or_replaced": [],
+        "indexes_created": [],
+        "triggers_created": [
+          "on_auth_user_created",
+          "on_profile_college_dept_change"
+        ],
+        "policies_created": [
+          "audit_logs_insert_service",
+          "audit_logs_select_privileged",
+          "colleges_select",
+          "conversations_select_member",
+          "courses_select",
+          "departments_select",
+          "enrollments_select_professor",
+          "enrollments_select_self",
+          "grades_select_professor",
+          "grades_select_published",
+          "invoices_select_own",
+          "messages_insert_member",
+          "messages_select_member",
+          "posts_insert_auth",
+          "posts_select_active",
+          "posts_update_own",
+          "profiles_select_active",
+          "profiles_update_self",
+          "schedules_select",
+          "semesters_select",
+          "user_roles_select"
+        ],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "function_dropped": [
+            "public.fn_encrypt_field",
+            "public.get_my_role",
+            "public.handle_new_user",
+            "public.update_student_count"
+          ],
+          "policy_dropped": [
+            "audit_logs_insert_service",
+            "audit_logs_select_admin",
+            "audit_logs_select_privileged",
+            "colleges_select",
+            "conversations_select_member",
+            "courses_select",
+            "departments_select",
+            "enrollments_select_professor",
+            "enrollments_select_self",
+            "grades_select_professor",
+            "grades_select_published",
+            "invoices_select_own",
+            "messages_insert_member",
+            "messages_select_member",
+            "posts_insert_auth",
+            "posts_select_active",
+            "posts_update_own",
+            "profiles_select_active",
+            "profiles_update_self",
+            "schedules_select",
+            "semesters_select",
+            "user_roles_select"
+          ],
+          "trigger_dropped": [
+            "on_auth_user_created",
+            "on_profile_college_dept_change"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "referenced_external_schema_symbols": [
+          "auth"
+        ],
+        "external_or_extension_function_calls": [
+          "auth.uid"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "20260928152302_database_contract_repair.sql",
+      "logical_version": "20260928152302",
+      "description": "database_contract_repair",
+      "sha256": "0d3a58cd6c61a322632078822fd38c05a4cedf481ce77d9a9c2f80d6d1fd95a9",
+      "major_objects_created_or_modified": {
+        "tables_created": [
+          "public.course_prerequisites"
+        ],
+        "tables_altered": [
+          "public.course_prerequisites",
+          "public.post_comments",
+          "public.posts"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [],
+        "views_created_or_replaced": [],
+        "indexes_created": [
+          "idx_course_prerequisites_prerequisite",
+          "idx_post_comments_parent_id",
+          "idx_posts_department_id"
+        ],
+        "triggers_created": [],
+        "policies_created": [
+          "course_prerequisites_select_authenticated"
+        ],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "policy_dropped": [
+            "course_prerequisites_select_authenticated"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "foreign_key_references": [
+          "public.courses",
+          "public.departments",
+          "public.post_comments"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "20260928160000_rbac_profile_security.sql",
+      "logical_version": "20260928160000",
+      "description": "rbac_profile_security",
+      "sha256": "242968ec440dcb6bced0efc1693bc77647180b2d0e1a121ae2b06ccf3f9bb42f",
+      "major_objects_created_or_modified": {
+        "tables_created": [],
+        "tables_altered": [
+          "public.permissions",
+          "public.role_definitions",
+          "public.role_permissions"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [
+          "public.assign_student_advisor( p_student_id uuid, p_advisor_id uuid )",
+          "public.get_advisor_directory( p_college_id uuid DEFAULT NULL, p_assigned_to_me boolean DEFAULT FALSE, p_unassigned_only boolean DEFAULT FALSE )",
+          "public.get_my_profile_private()",
+          "public.get_my_role()",
+          "public.has_permission(p_permission_code text)",
+          "public.update_my_profile( p_full_name text, p_phone text, p_bio text, p_avatar_url text DEFAULT NULL )"
+        ],
+        "views_created_or_replaced": [
+          "public.profile_directory"
+        ],
+        "indexes_created": [],
+        "triggers_created": [],
+        "policies_created": [
+          "permissions_read_catalog",
+          "posts_insert_auth",
+          "profiles_select_active",
+          "profiles_update_self",
+          "role_definitions_read_active",
+          "role_permissions_read_catalog",
+          "user_roles_select"
+        ],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "policy_dropped": [
+            "permissions_read_catalog",
+            "posts_insert_auth",
+            "profiles_select_active",
+            "profiles_select_self",
+            "profiles_update_self",
+            "role_definitions_read_active",
+            "role_permissions_read_catalog",
+            "user_roles_select"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "referenced_external_schema_symbols": [
+          "auth"
+        ],
+        "external_or_extension_function_calls": [
+          "auth.uid"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "20260928170000_rls_database_authorization.sql",
+      "logical_version": "20260928170000",
+      "description": "rls_database_authorization",
+      "sha256": "4e962f8592fff401e9d70223e94b8f961c70e28f83ef00224cd6eb196cca9cd4",
+      "major_objects_created_or_modified": {
+        "tables_created": [],
+        "tables_altered": [],
+        "types_created": [],
+        "functions_created_or_replaced": [
+          "public.can_access_course(p_course_id uuid)",
+          "public.can_manage_course(p_course_id uuid)",
+          "public.can_manage_course_department(p_department_id uuid)",
+          "public.can_manage_department(p_department_id uuid)",
+          "public.can_review_student(p_student_id uuid)",
+          "public.can_teach_course(p_course_id uuid)",
+          "public.get_my_role()",
+          "public.has_permission(p_permission_code text)"
+        ],
+        "views_created_or_replaced": [],
+        "indexes_created": [
+          "idx_announcements_department_scope",
+          "idx_department_projects_department",
+          "idx_group_members_student_group",
+          "idx_library_borrows_item",
+          "idx_library_reservations_item",
+          "idx_office_hours_professor",
+          "idx_registration_request_courses_course_request",
+          "idx_shared_files_uploader",
+          "idx_student_course_regs_course_student",
+          "idx_teaching_assistants_course_active",
+          "idx_teaching_assistants_profile_active"
+        ],
+        "triggers_created": [],
+        "policies_created": [
+          "action_plans_manage_advisor",
+          "action_plans_read_owner_or_advisor",
+          "announcements_delete_scoped_author",
+          "announcements_insert_scoped_author",
+          "announcements_read_in_scope",
+          "announcements_update_scoped_author",
+          "attendance_delete_teacher",
+          "attendance_insert_teacher",
+          "attendance_read_owner_staff_or_advisor",
+          "attendance_update_teacher",
+          "colleges_manage_scope",
+          "colleges_read_active",
+          "conversation_members_delete_self_or_creator",
+          "conversation_members_insert_creator",
+          "conversation_members_select_member",
+          "conversation_members_update_self",
+          "conversations_create_self",
+          "conversations_delete_creator",
+          "conversations_member_select",
+          "conversations_update_creator",
+          "courses_manage_scope",
+          "courses_read_active",
+          "department_projects_manage_scope",
+          "department_projects_read_scope",
+          "departments_manage_scope",
+          "departments_read_active",
+          "enrollments_manage_registration",
+          "enrollments_read_owner_or_reviewer",
+          "exam_schedules_manage_scope",
+          "exam_schedules_read_course",
+          "forum_posts_delete_self",
+          "forum_posts_insert_self",
+          "forum_posts_read_active",
+          "forum_posts_update_self",
+          "forums_read_active",
+          "grade_scales_manage_scope",
+          "grade_scales_read_authenticated",
+          "grades_delete_teacher",
+          "grades_insert_teacher",
+          "grades_read_owner_staff_or_reviewer",
+          "grades_update_teacher",
+          "group_members_delete_owner_or_teacher",
+          "group_members_insert_teacher",
+          "group_members_read_group",
+          "invoices_read_owner_or_finance",
+          "library_borrows_manage_librarian",
+          "library_borrows_read_owner_or_librarian",
+          "library_history_read_owner_or_librarian",
+          "library_items_manage",
+          "library_items_read_active",
+          "library_reservations_delete_owner_or_librarian",
+          "library_reservations_insert_owner",
+          "library_reservations_read_owner_or_librarian",
+          "message_reactions_delete_self",
+          "message_reactions_insert_self",
+          "message_reactions_read_conversation",
+          "messages_member_insert",
+          "messages_member_select",
+          "messages_sender_delete",
+          "messages_sender_update",
+          "notification_preferences_owner",
+          "notifications_read_owner",
+          "notifications_update_owner",
+          "office_hours_read_staff_or_course",
+          "permissions_read_catalog",
+          "post_comments_delete_self_or_post_author",
+          "post_comments_insert_self",
+          "post_comments_read_visible_post",
+          "post_comments_update_self",
+          "post_likes_delete_self",
+          "post_likes_insert_self",
+          "post_likes_read_visible_post",
+          "posts_delete_author",
+          "posts_insert_author_permission",
+          "posts_read_active",
+          "posts_update_author",
+          "prerequisites_manage_scope",
+          "prerequisites_read_course",
+          "professor_details_read_active",
+          "profiles_select_active",
+          "profiles_update_self",
+          "registration_request_courses_delete_pending_owner",
+          "registration_request_courses_insert_pending_owner",
+          "registration_request_courses_read_related",
+          "registration_requests_delete_pending_owner",
+          "registration_requests_insert_owner",
+          "registration_requests_read_owner_or_reviewer",
+          "registration_requests_update_review",
+          "role_definitions_read_active",
+          "role_permissions_read_catalog",
+          "schedules_manage_scope",
+          "schedules_read_course",
+          "scholarship_apps_insert_owner",
+          "scholarship_apps_read_owner_or_manager",
+          "scholarship_apps_update_manager",
+          "scholarships_manage_permission",
+          "scholarships_read_active",
+          "sections_manage_scope",
+          "sections_read_course",
+          "semester_gpa_read_owner_or_reviewer",
+          "semesters_manage_university",
+          "semesters_read_active",
+          "shared_files_delete_owner",
+          "shared_files_insert_owner",
+          "shared_files_read_course",
+          "shared_files_update_owner",
+          "student_course_regs_delete_owner",
+          "student_course_regs_insert_owner",
+          "student_course_regs_read_owner_or_reviewer",
+          "student_course_regs_update_owner",
+          "student_groups_manage_teacher",
+          "student_groups_read_member_or_teacher",
+          "student_registrations_delete_owner",
+          "student_registrations_read_owner_or_reviewer",
+          "student_registrations_update_owner",
+          "student_registrations_write_owner",
+          "subsections_manage_scope",
+          "subsections_read_course",
+          "teaching_assistants_manage_scope",
+          "teaching_assistants_read_scope",
+          "user_preferences_owner",
+          "user_roles_read_self",
+          "user_sessions_owner",
+          "virtual_class_att_manage_teacher",
+          "virtual_class_att_read_self_or_staff",
+          "virtual_classes_manage_teacher",
+          "virtual_classes_read_course"
+        ],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {}
+      },
+      "dependency_assumptions": {
+        "referenced_external_schema_symbols": [
+          "Auth",
+          "auth"
+        ],
+        "external_or_extension_function_calls": [
+          "auth.uid"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "20260928180000_storage_access.sql",
+      "logical_version": "20260928180000",
+      "description": "storage_access",
+      "sha256": "e92606a89d4d3919c328ba3d8f588bb305d3ec890b1a19fbe9b1383c70f64edb",
+      "major_objects_created_or_modified": {
+        "tables_created": [],
+        "tables_altered": [],
+        "types_created": [],
+        "functions_created_or_replaced": [
+          "public.can_access_storage_conversation(p_conversation_id text)",
+          "public.can_upload_storage_course_file(p_course_id text)"
+        ],
+        "views_created_or_replaced": [],
+        "indexes_created": [],
+        "triggers_created": [],
+        "policies_created": [
+          "avatars_owner_delete",
+          "avatars_owner_insert",
+          "avatars_owner_update",
+          "avatars_public_read",
+          "chat_media_member_insert",
+          "chat_media_member_read",
+          "chat_media_owner_delete",
+          "chat_media_owner_update",
+          "course_files_owner_delete",
+          "course_files_owner_update",
+          "course_files_scoped_read",
+          "course_files_teacher_insert",
+          "post_media_owner_delete",
+          "post_media_owner_insert",
+          "post_media_owner_update",
+          "post_media_visible_post_read"
+        ],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "policy_dropped": [
+            "Authenticated",
+            "Public",
+            "Users",
+            "avatars_owner_delete",
+            "avatars_owner_insert",
+            "avatars_owner_update",
+            "avatars_public_read",
+            "chat_media_auth_upload",
+            "chat_media_auth_view",
+            "chat_media_member_insert",
+            "chat_media_member_read",
+            "chat_media_own_delete",
+            "chat_media_owner_delete",
+            "chat_media_owner_update",
+            "course_files_owner_delete",
+            "course_files_owner_update",
+            "course_files_scoped_read",
+            "course_files_teacher_insert",
+            "post_media_delete",
+            "post_media_insert",
+            "post_media_owner_delete",
+            "post_media_owner_insert",
+            "post_media_owner_update",
+            "post_media_public_read",
+            "post_media_select",
+            "post_media_update",
+            "post_media_visible_post_read"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "referenced_external_schema_symbols": [
+          "auth",
+          "storage"
+        ],
+        "external_or_extension_function_calls": [
+          "auth.uid",
+          "storage.buckets",
+          "storage.foldername"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "20260928222244_close_audit_authorization_findings.sql",
+      "logical_version": "20260928222244",
+      "description": "close_audit_authorization_findings",
+      "sha256": "84b7f2fccc74680ec5914cc5027b679b07dccbd4cdcb013584da5b01cb1545d9",
+      "major_objects_created_or_modified": {
+        "tables_created": [],
+        "tables_altered": [],
+        "types_created": [],
+        "functions_created_or_replaced": [
+          "public.can_access_course(p_course_id uuid)",
+          "public.can_browse_course_catalog(p_course_id uuid)",
+          "public.can_manage_registration_course( p_student_id uuid, p_course_id uuid )",
+          "public.can_request_course_enrollment(p_course_id uuid)",
+          "public.can_upload_storage_course_file(p_course_id text)",
+          "public.course_file_path_matches( p_file_path text, p_course_id uuid, p_uploader_id uuid, p_file_id uuid )",
+          "public.has_satisfied_course_prerequisites( p_student_id uuid, p_course_id uuid )"
+        ],
+        "views_created_or_replaced": [],
+        "indexes_created": [],
+        "triggers_created": [],
+        "policies_created": [
+          "attendance_insert_teacher",
+          "attendance_update_teacher",
+          "course_files_owner_delete",
+          "course_files_owner_update",
+          "course_files_scoped_read",
+          "course_files_teacher_insert",
+          "enrollments_manage_registration",
+          "exam_schedules_read_course",
+          "prerequisites_read_course",
+          "registration_request_courses_insert_pending_owner",
+          "schedules_read_course",
+          "sections_read_course",
+          "shared_files_insert_owner",
+          "shared_files_read_course",
+          "shared_files_update_owner",
+          "student_course_regs_insert_owner",
+          "student_course_regs_update_owner",
+          "subsections_read_course"
+        ],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "policy_dropped": [
+            "attendance_insert_teacher",
+            "attendance_update_teacher",
+            "course_files_owner_delete",
+            "course_files_owner_update",
+            "course_files_scoped_read",
+            "course_files_teacher_insert",
+            "enrollments_manage_registration",
+            "exam_schedules_read_course",
+            "prerequisites_read_course",
+            "registration_request_courses_insert_pending_owner",
+            "schedules_read_course",
+            "sections_read_course",
+            "shared_files_insert_owner",
+            "shared_files_read_course",
+            "shared_files_update_owner",
+            "student_course_regs_insert_owner",
+            "student_course_regs_update_owner",
+            "subsections_read_course"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "referenced_external_schema_symbols": [
+          "auth",
+          "storage"
+        ],
+        "external_or_extension_function_calls": [
+          "auth.uid",
+          "storage.filename",
+          "storage.foldername"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "20260929192617_secure_guest_signup_and_permissions.sql",
+      "logical_version": "20260929192617",
+      "description": "secure_guest_signup_and_permissions",
+      "sha256": "b938c29b21c2503e40dca2c08b038bf06eca8887f1b3dd6bbc17780792266804",
+      "major_objects_created_or_modified": {
+        "tables_created": [],
+        "tables_altered": [],
+        "types_created": [],
+        "functions_created_or_replaced": [
+          "public.handle_new_user()"
+        ],
+        "views_created_or_replaced": [
+          "public.profile_directory"
+        ],
+        "indexes_created": [],
+        "triggers_created": [],
+        "policies_created": [
+          "profiles_select_active"
+        ],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "policy_dropped": [
+            "profiles_select_active"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "referenced_external_schema_symbols": [
+          "auth"
+        ],
+        "external_or_extension_function_calls": [
+          "auth.uid"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "20260929205234_complete_database_hardening.sql",
+      "logical_version": "20260929205234",
+      "description": "complete_database_hardening",
+      "sha256": "d8395b4969b3c6f97073e87039b399e7407daff9b40637c482ddd5f1d934c60a",
+      "major_objects_created_or_modified": {
+        "tables_created": [],
+        "tables_altered": [
+          "public.attempt_answers",
+          "public.attendance",
+          "public.courses",
+          "public.departments",
+          "public.enrollments",
+          "public.exam_attempts",
+          "public.exam_questions",
+          "public.grades",
+          "public.library_borrows",
+          "public.library_items",
+          "public.library_reading_history",
+          "public.library_reservations",
+          "public.messages",
+          "public.online_exams",
+          "public.post_comments",
+          "public.profiles",
+          "public.semester_gpa",
+          "public.user_roles",
+          "public.virtual_class_attendance",
+          "public.virtual_classes"
+        ],
+        "types_created": [],
+        "functions_created_or_replaced": [
+          "public.assign_student_advisor(p_student_id uuid, p_advisor_id uuid)",
+          "public.can_access_storage_conversation(p_conversation_id text)",
+          "public.can_manage_college_departments(p_college_id uuid)",
+          "public.enforce_client_record_identity()",
+          "public.enforce_message_reply_scope()",
+          "public.enforce_payment_integrity()",
+          "public.get_my_profile_private()",
+          "public.get_my_role()",
+          "public.has_permission(p_permission_code text)",
+          "public.is_active_university_member()",
+          "public.is_conversation_creator(p_conversation_id uuid)",
+          "public.is_conversation_member(p_conversation_id uuid)",
+          "public.update_my_profile(p_full_name text, p_phone text, p_bio text, p_avatar_url text DEFAULT NULL::text)"
+        ],
+        "views_created_or_replaced": [
+          "public.profile_directory"
+        ],
+        "indexes_created": [
+          "idx_conversation_members_user_conversation",
+          "idx_exam_schedules_course_date",
+          "idx_notifications_user_page",
+          "idx_post_comments_parent",
+          "idx_post_likes_user",
+          "idx_posts_scope_page",
+          "idx_registration_requests_advisor_page",
+          "idx_role_permissions_permission"
+        ],
+        "triggers_created": [
+          "attendance_immutable_identity",
+          "enrollments_immutable_identity",
+          "grades_immutable_identity",
+          "messages_reply_scope",
+          "payment_transactions_integrity",
+          "student_course_registrations_immutable_identity",
+          "student_registrations_immutable_identity",
+          "virtual_class_attendance_immutable_identity"
+        ],
+        "policies_created": [
+          "conversation_members_delete_self_or_creator",
+          "conversation_members_insert_creator",
+          "conversation_members_select_member",
+          "conversations_member_select",
+          "departments_manage_scope",
+          "grades_insert_teacher",
+          "grades_update_teacher",
+          "objects_account_delete_boundary",
+          "objects_account_insert_boundary",
+          "objects_account_read_boundary",
+          "objects_account_update_boundary",
+          "virtual_class_att_manage_teacher"
+        ],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {
+          "policy_dropped": [
+            "conversation_members_delete_self_or_creator",
+            "conversation_members_insert_creator",
+            "conversation_members_select_member",
+            "conversations_member_select",
+            "departments_manage_scope",
+            "grades_insert_teacher",
+            "grades_update_teacher",
+            "virtual_class_att_manage_teacher"
+          ]
+        }
+      },
+      "dependency_assumptions": {
+        "foreign_key_references": [
+          "public.colleges",
+          "public.conversations",
+          "public.courses",
+          "public.departments"
+        ],
+        "referenced_external_schema_symbols": [
+          "auth",
+          "storage"
+        ],
+        "external_or_extension_function_calls": [
+          "auth.uid"
+        ],
+        "reset_or_drop_dependency": "contains explicit DROP statements; reviewed as authored migration content"
+      }
+    },
+    {
+      "filename": "20260929205453_require_academic_permissions_for_owned_records.sql",
+      "logical_version": "20260929205453",
+      "description": "require_academic_permissions_for_owned_records",
+      "sha256": "31cb0ba36904701c064a6b6134edc1fb83173fcfcb70a1fa0e5e027290db6f1f",
+      "major_objects_created_or_modified": {
+        "tables_created": [],
+        "tables_altered": [],
+        "types_created": [],
+        "functions_created_or_replaced": [
+          "public.can_access_course(p_course_id uuid)"
+        ],
+        "views_created_or_replaced": [],
+        "indexes_created": [],
+        "triggers_created": [],
+        "policies_created": [],
+        "extensions_created": [],
+        "schemas_created": [],
+        "sequences_created": [],
+        "objects_dropped": {}
+      },
+      "dependency_assumptions": {
+        "referenced_external_schema_symbols": [
+          "auth"
+        ],
+        "external_or_extension_function_calls": [
+          "auth.uid"
+        ]
+      }
+    }
+  ]
+}

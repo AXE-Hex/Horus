@@ -1,98 +1,49 @@
 # Migration History Drift Analysis
 
-**Scope:** read-only comparison for F0. No migration or remote history was
-changed. Remote inspection read migration-history metadata and relation names
-only; it did not execute SQL against the hosted database.
+**OPS1 update:** 2026-10-01. Starting source commit: `fac6eddcef6a901e642e68b9c3532d6e4f35b3cc` on `ops/migration-drift-reconciliation`.
 
-## Repository migration files
+## Confirmed migration histories
 
-The repository contains 23 migration files:
+The repository contains **23** checked-in SQL migrations. The authoritative filenames, logical versions, SHA-256 hashes, extracted object names, and dependency signals are in [`repository_migrations.json`](evidence/ops1/repository_migrations.json).
 
-```text
-001_reset.sql
-002_extensions.sql
-003_types.sql
-004_identity.sql
-005_institution.sql
-006_academic.sql
-007_registration.sql
-008_grading.sql
-009_social.sql
-010_messaging.sql
-011_financial.sql
-012_exams.sql
-013_library.sql
-014_system.sql
-015_functions_triggers_rls.sql
-20260928152302_database_contract_repair.sql
-20260928160000_rbac_profile_security.sql
-20260928170000_rls_database_authorization.sql
-20260928180000_storage_access.sql
-20260928222244_close_audit_authorization_findings.sql
-20260929192617_secure_guest_signup_and_permissions.sql
-20260929205234_complete_database_hardening.sql
-20260929205453_require_academic_permissions_for_owned_records.sql
-```
+A fresh `npx --no-install supabase db reset --local --yes` applied all 23 files in filename order and ran `supabase/seed.sql`. `supabase migration list --local` then showed 23 local history records. Machine-readable records are in [`local_migration_history.json`](evidence/ops1/local_migration_history.json).
 
-## Fresh local reset history
+The read-only remote migration metadata API returned **24** rows on two reads. The complete versions and names are in [`remote_migration_history.json`](evidence/ops1/remote_migration_history.json). The remote history uses timestamp versions and contains `003_types_completion` at version `20260930224741`; the repository and local replay have no corresponding migration.
 
-After `supabase db reset --local`, the local `supabase_migrations` history
-contains exactly 23 versions matching the repository's logical migration
-versions and descriptions. The reset applied the migrations from zero and
-then `supabase/seed.sql`. The sequential versions `001` through `015` appear
-in local history under their zero-padded version/name forms; the later
-timestamped migrations match the corresponding repository filenames.
+Remote initial history records `003_types` before `002_extensions`. The local repository applies `002_extensions.sql` before `003_types.sql`. Remote timestamp/name mapping also differs from local migration versioning for the initial history and later maps source filenames into timestamped execution versions.
 
-## Connected remote migration metadata
+## Remote schema evidence and limits
 
-Read-only history query was made for project `reyvrbvdgojpnbecvzwn`. It
-returned 24 rows. The remote initial history uses timestamp versions and has
-an ordering difference between `003_types` and `002_extensions`:
+Supabase CLI v2.118.0 was inspected, including `supabase db dump --help`. The command supports `--local`, `--linked`, and schema filtering. No linked-project CLI configuration/credentials were available in this checkout, so a remote CLI dump was not attempted. The remote comparison was instead collected by read-only catalog `SELECT`s through the connected Supabase metadata/query interface. They captured relation metadata and deterministic catalog fingerprints for `public` and `storage`; the artifacts are [`remote_schema_catalog.json`](evidence/ops1/remote_schema_catalog.json), [`remote_schema_fingerprints.json`](evidence/ops1/remote_schema_fingerprints.json), and [`schema_fingerprints.json`](evidence/ops1/schema_fingerprints.json). No remote rows were selected or exported.
 
-```text
-20260930223630 001_reset
-20260930224555 003_types
-20260930224601 002_extensions
-20260930224741 003_types_completion
-20260930224803 004_identity
-20260930224810 005_institution
-20260930224813 006_academic
-20260930224816 007_registration
-20260930224819 008_grading
-20260930224822 009_social
-20260930224824 010_messaging
-20260930224827 011_financial
-20260930224830 012_exams
-20260930224833 013_library
-20260930224836 014_system
-20260930224838 015_functions_triggers_rls
-20260930224844 20260928152302_database_contract_repair
-20260930224846 20260928160000_rbac_profile_security
-20260930224851 20260928170000_rls_database_authorization
-20260930224854 20260928180000_storage_access
-20260930224858 20260928222244_close_audit_authorization_findings
-20260930224900 20260929192617_secure_guest_signup_and_permissions
-20260930224903 20260929205234_complete_database_hardening
-20260930224906 20260929205453_require_academic_permissions_for_owned_records
-```
+The local SQL artifact [`local_schema.sql`](evidence/ops1/local_schema.sql) is a schema-only `public,storage` dump from the fresh local replay. It contains no `COPY` data section. Remote catalog evidence does not contain a full pg_dump SQL file; it contains complete normalized fingerprint categories and detailed values for the material differences. This limitation is one reason S1 is not migration-safe yet.
 
 ## Findings
 
-| Finding | Classification | Evidence and limit |
+| Finding | Classification | Evidence and interpretation |
 |---|---|---|
-| Remote `003_types_completion` has no matching repository migration | Possible schema-definition divergence | It is an extra applied remote history entry. History metadata does not reveal its SQL. Do not assume it was a no-op or reconstruct it speculatively. |
-| Remote initial migration versions are timestamped while local reset records sequential versions | History/naming difference | Repository names and remote descriptions align except for the extra row. Supabase history metadata provides no SQL content hash. |
-| Remote history orders `003_types` before `002_extensions` | History/order difference with possible definition implications | It may be safe if `003_types` is independent or extensions already existed, but migration bodies/schema snapshot are needed to prove equivalence. |
-| Later repair/security migrations map to the repository's timestamped migration descriptions | History/name difference | Remote versions use execution timestamps while descriptions preserve source migration identifiers. This does not prove byte-identical SQL. |
-| Relation-name inventory matched local reset names | Limited structural evidence | Read-only catalog comparison found the same named public tables, partitions, and view; `profile_directory` is a view omitted from the table-list API. Relation-name agreement does not prove matching columns, constraints, policies, grants, functions, triggers, or definitions. |
+| One extra remote migration history row, `003_types_completion` | `REMOTE_EXTRA`; source status `UNKNOWN` | It has no checked-in or recoverable source artifact. Migration metadata does not contain its SQL or checksum. Do not assume its content or reconstruct it speculatively. |
+| Initial migration versions/names differ | `NAMING_ONLY` / `HISTORY_ONLY` | Remote records timestamp versions and repository-style descriptions. No evidence says the recorded history should be rewritten. |
+| `003_types` and `002_extensions` order differs | `ORDER_ONLY` | This is a history/order fact, separate from schema equality. The final local/remote catalog comparison is the relevant definition check. |
+| 2,418 normalized catalog object fingerprints match | `IDENTICAL` | The deterministic comparison covers enums, columns, constraints, indexes, views, functions, routine and relation grants, triggers, RLS metadata, and policies across `public,storage`. |
+| 17 public `updated_at` triggers and their backing helper differ | `DEFINITION_DIFFERENCE` | Local replay uses extension `moddatetime(updated_at)`; remote uses `public.horus_set_updated_at()` with an empty trigger-argument list. The remote function body sets `NEW.updated_at = now()`. This is a real definition difference even though both are intended to maintain the same column. Exact equivalence has not been assumed. |
+| Local-only Storage Iceberg catalog relations | `LOCAL_EXTRA` | Local Storage catalog includes `iceberg_namespaces` and `iceberg_tables` with their columns, constraints, indexes, RLS metadata, and grants; those relations are absent remotely. This appears associated with different managed Storage schema versions, but the migration history does not prove its origin. |
+| Storage relation ACL fingerprint differs for `buckets` and `objects` | `SECURITY_DIFFERENCE` (P0 reviewed) | Raw ACL text differs in the explicit owner grant-option representation. Grantee privileges for `anon`, `authenticated`, `service_role`, and `postgres` match; the owner also has implicit owner authority. All 246 policy fingerprints and RLS flags match. No effective application-role grant or policy mismatch was found. Any future grant change still requires P0 review. |
 
-## OPS1 follow-up
+Detailed object-by-object results and fingerprint counts are in [`OPS1_SCHEMA_DIFF.md`](OPS1_SCHEMA_DIFF.md). The authenticated application schema, including `profiles`, role/permission tables, course/registration/grade/attendance/schedule objects, social and messaging objects, sessions, notifications, and application RPC/helper functions, has matching normalized fingerprints except for the timestamp helper/trigger set described above.
 
-Before modifying migration history, obtain an approved remote schema-only
-snapshot and securely recover the SQL or source artifact for remote
-`003_types_completion`. Compare normalized definitions for types, tables,
-columns, constraints, indexes, RLS policies, grants, functions, triggers,
-views, and storage policies against both the checked-in migration replay and
-the live remote catalog. Decide whether to add a forward reconciliation
-migration only after that evidence is reviewed. F0 deliberately created no
-speculative migration and changed no production history.
+## Fresh local database regression
+
+The fresh local reset and seed passed. After reset:
+
+- pgTAP: **8 files, 280/280 assertions PASS**.
+- Database lint: **PASS**, no schema errors, `--fail-on warning`.
+- Storage/Auth API validation: **PASS**; loopback-only tests included account auth, upload validation, ownership, guest boundaries, and typed projections.
+- Development fixtures: **12/12 PASS**, with **30** permissions; the guest fixture has zero grants.
+- Role/route verifier: **21 roles × 47 protected routes PASS**, 30 permissions, 10 public routes, and 58 GoRouter declarations covered.
+
+No production DDL/DML, migration repair, reset, or migration application was run. No production application rows, Auth rows, credentials, or storage objects were exported.
+
+## Required next evidence
+
+Before S1 creates or applies schema changes, recover the exact source/hash for `003_types_completion` or establish through an approved, complete schema-only remote dump and human review what it introduced. Then resolve whether the remote `horus_set_updated_at()` implementation and Storage-version objects are canonical or require a forward-only reconciliation. Do not change remote history for cosmetic equality.

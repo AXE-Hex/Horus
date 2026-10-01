@@ -1,0 +1,104 @@
+{
+  "source": "read-only Supabase migration metadata API",
+  "project": "Horus",
+  "row_count": 24,
+  "mutated": false,
+  "migrations": [
+    {
+      "version": "20260930223630",
+      "name": "001_reset"
+    },
+    {
+      "version": "20260930224555",
+      "name": "003_types"
+    },
+    {
+      "version": "20260930224601",
+      "name": "002_extensions"
+    },
+    {
+      "version": "20260930224741",
+      "name": "003_types_completion"
+    },
+    {
+      "version": "20260930224803",
+      "name": "004_identity"
+    },
+    {
+      "version": "20260930224810",
+      "name": "005_institution"
+    },
+    {
+      "version": "20260930224813",
+      "name": "006_academic"
+    },
+    {
+      "version": "20260930224816",
+      "name": "007_registration"
+    },
+    {
+      "version": "20260930224819",
+      "name": "008_grading"
+    },
+    {
+      "version": "20260930224822",
+      "name": "009_social"
+    },
+    {
+      "version": "20260930224824",
+      "name": "010_messaging"
+    },
+    {
+      "version": "20260930224827",
+      "name": "011_financial"
+    },
+    {
+      "version": "20260930224830",
+      "name": "012_exams"
+    },
+    {
+      "version": "20260930224833",
+      "name": "013_library"
+    },
+    {
+      "version": "20260930224836",
+      "name": "014_system"
+    },
+    {
+      "version": "20260930224838",
+      "name": "015_functions_triggers_rls"
+    },
+    {
+      "version": "20260930224844",
+      "name": "20260928152302_database_contract_repair"
+    },
+    {
+      "version": "20260930224846",
+      "name": "20260928160000_rbac_profile_security"
+    },
+    {
+      "version": "20260930224851",
+      "name": "20260928170000_rls_database_authorization"
+    },
+    {
+      "version": "20260930224854",
+      "name": "20260928180000_storage_access"
+    },
+    {
+      "version": "20260930224858",
+      "name": "20260928222244_close_audit_authorization_findings"
+    },
+    {
+      "version": "20260930224900",
+      "name": "20260929192617_secure_guest_signup_and_permissions"
+    },
+    {
+      "version": "20260930224903",
+      "name": "20260929205234_complete_database_hardening"
+    },
+    {
+      "version": "20260930224906",
+      "name": "20260929205453_require_academic_permissions_for_owned_records"
+    }
+  ]
+}
