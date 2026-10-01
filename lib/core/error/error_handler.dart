@@ -1,17 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:horus/core/error/app_exception.dart';
+import 'package:flutter/foundation.dart';
+import 'package:horus/core/error/app_error_mapper.dart';
 
 class ErrorHandler {
-  static void showError(BuildContext context, dynamic error) {
-    String code = 'SYS-999';
-    String message = 'An unexpected system error occurred.';
-
-    if (error is AppException) {
-      code = error.code;
-      message = error.message;
-    } else {
-      debugPrint('Unknown Error: $error');
+  static void showError(BuildContext context, Object error) {
+    final failure = AppErrorMapper.map(error);
+    if (kDebugMode) {
+      debugPrint('Horus error ${failure.code}: ${failure.cause ?? error}');
     }
+    final code = failure.code;
+    final message = failure.message;
 
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
