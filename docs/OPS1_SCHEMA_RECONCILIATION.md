@@ -1,6 +1,6 @@
 # OPS1 — Migration History & Schema Drift Reconciliation
 
-**Status:** OPS1 evidence collected; schema reconciliation is not authorized or performed.
+**Status:** OPS1 original assessment retained for history; superseded by the OPS1-B canonical decision below. No schema reconciliation is authorized or performed.
 
 ## Scope and starting point
 
@@ -75,11 +75,11 @@ Therefore the raw ACL mismatch remains explicitly classified `SECURITY_DIFFERENC
 
 ## Reconciliation decision
 
-**Decision C — SOURCE RECOVERY REQUIRED.**
+**OPS1-time decision C — SOURCE RECOVERY REQUIRED.**
 
 The exact source for a remote-only applied migration is unknown, and the remote catalog has real definition differences (timestamp triggers/helper and Storage catalog inventory). The 2,418 matching fingerprints and identical RLS policy set are strong evidence of broad equivalence, but they do not prove what the missing migration did or establish canonical intent for the nonmatching definitions. A speculative forward migration is not justified by current evidence.
 
-**`S1_MIGRATION_SAFE = NO`.**
+**OPS1-time `S1_MIGRATION_SAFE = NO`.**
 
 Blockers:
 
@@ -101,3 +101,17 @@ Future work should recover the exact migration artifact or capture and review a 
 ## OPS1 completion qualification
 
 Database/schema analysis and documentation are complete, but the literal start-state condition was not met: the worktree had three unrelated untracked image files before OPS1. They remain preserved and uncommitted. OPS1 documentation/evidence is committed separately; the branch is not reported as a clean worktree while those pre-existing files remain.
+
+## OPS1-B superseding assessment (2026-10-01)
+
+OPS1-B started at `176655e1382ca359b761d9b8fdbd3aa81c368a98` on `ops/ops1b-canonical-schema`. It is an evidence-only continuation; the original OPS1 findings above remain as the record of what was known at that time.
+
+- Source recovery: `SOURCE_NOT_RECOVERABLE` for the original `003_types_completion` SQL. The live remote `horus_set_updated_at()` body/call sites were recovered from catalog reads, not tied to that migration.
+- Effects: `SOURCE_NOT_RECOVERED_BUT_EFFECTS_FULLY_BOUNDED` for current observable schema definitions: 27 public enum definitions plus the Storage enum match by labels. This does not recover historical SQL or bound historical data-side effects.
+- Remote full dump: `BLOCKED`; Supabase CLI 2.118.0 had no authenticated linked project. Read-only catalog evidence was used; no credentials were invented or exposed.
+- Timestamp triggers: the 17 local `moddatetime('updated_at')` and remote `horus_set_updated_at()` trigger definitions differ, but rollback-only behavior probes matched the tested contract. Canonical recommendation for future triggers is `public.horus_set_updated_at()` with `now()`.
+- Storage: `storage.iceberg_namespaces` and `storage.iceberg_tables` are isolated as Supabase-managed local-only internals. Local/remote Storage migration ledgers match 73/73. The Horus bucket/object policy definitions, RLS state, and effective application-role privileges match; the raw ACL serialization difference is not an effective security difference.
+- Current readiness: **`S1_MIGRATION_SAFE = YES` for forward-only Horus application migrations**. This supersedes the OPS1-time NO because the differences are now bounded and classified. It is not authorization to begin S1 or to change existing/remote migration history. Managed Storage internals remain outside that scope.
+- Revalidation: fresh local reset/seed passed (23 migrations), pgTAP 8 files / 280 assertions, database lint, Storage/Auth API suite, 12/12 development accounts, and 21 × 47 role-route checks with 30 permissions.
+
+The detailed current decision and object evidence are in [`OPS1B_CANONICAL_SCHEMA_DECISION.md`](OPS1B_CANONICAL_SCHEMA_DECISION.md), [`OPS1B_TIMESTAMP_TRIGGER_ANALYSIS.md`](OPS1B_TIMESTAMP_TRIGGER_ANALYSIS.md), and [`OPS1B_STORAGE_BOUNDARY.md`](OPS1B_STORAGE_BOUNDARY.md).

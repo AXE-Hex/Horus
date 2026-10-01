@@ -1,5 +1,7 @@
 # OPS1 — Normalized Schema Diff
 
+**OPS1-B interpretation update (2026-10-02):** Raw fingerprint counts below remain unchanged. `003_types_completion` source is `SOURCE_NOT_RECOVERABLE`; its current observable type effects are `SOURCE_NOT_RECOVERED_BUT_EFFECTS_FULLY_BOUNDED`. The 17 trigger definitions differ, but their tested behavior is equivalent. The Storage ACL serialization difference is not an effective security difference, and local-only Iceberg relations are isolated Supabase-managed internals. Current readiness is `S1_MIGRATION_SAFE = YES` for forward-only Horus application migrations; no migration change or S1 work is authorized here. See [`OPS1B_CANONICAL_SCHEMA_DECISION.md`](OPS1B_CANONICAL_SCHEMA_DECISION.md).
+
 This is the object-level companion to [`OPS1_SCHEMA_RECONCILIATION.md`](OPS1_SCHEMA_RECONCILIATION.md). It compares a fresh reset of the 23 checked-in migrations against read-only remote `public,storage` catalog fingerprints. Local schema DDL: [`local_schema.sql`](evidence/ops1/local_schema.sql). Remote table metadata and fingerprints: [`remote_schema_catalog.json`](evidence/ops1/remote_schema_catalog.json), [`remote_schema_fingerprints.json`](evidence/ops1/remote_schema_fingerprints.json), and [`schema_fingerprints.json`](evidence/ops1/schema_fingerprints.json). No row data was included.
 
 ## Comparison method and totals
@@ -25,7 +27,7 @@ Other classified category counts are zero for matched schema definitions; migrat
 |---|---|---|---|---|
 | Initial migration version IDs | Logical versions `001`–`015` | Timestamp IDs `20260930223630`–`20260930224838`, names preserve source labels | `NAMING_ONLY` | History encoding differs; do not rewrite remote history for appearance. |
 | Initial ordering | `001_reset`, `002_extensions`, `003_types`, … | `001_reset`, `003_types`, `002_extensions`, `003_types_completion`, … | `ORDER_ONLY` | Recorded application order differs. Final catalog was compared independently; no migration-history operation is indicated. |
-| Extra migration record | None | `20260930224741 / 003_types_completion` | `REMOTE_EXTRA` and source `UNKNOWN` | Unknown definition may explain remote-only objects. Recover exact source/hash; do not infer or execute reconstructed SQL. |
+| Extra migration record | None | `20260930224741 / 003_types_completion` | `REMOTE_EXTRA`; source `SOURCE_NOT_RECOVERABLE` | Exact source/hash remains unavailable. Its current observable type effects are bounded: 27 public enums plus the Storage enum match definitions/labels. This does not establish historical SQL or historical data effects. Do not reconstruct or execute guessed SQL. |
 | Timestamped hardening migrations | Repository version is filename timestamp | Remote version is execution timestamp; name contains repository filename | `NAMING_ONLY` / `HISTORY_ONLY` | Later descriptions map to the same source filenames; metadata does not prove byte-identical SQL. |
 
 Exact histories are in [`local_migration_history.json`](evidence/ops1/local_migration_history.json) and [`remote_migration_history.json`](evidence/ops1/remote_migration_history.json).
@@ -67,7 +69,7 @@ Local-only child objects:
 - Indexes (5): `iceberg_namespaces_pkey`, `iceberg_tables_pkey`, `idx_iceberg_namespaces_bucket_id` (unique `(catalog_id,name)`), `idx_iceberg_tables_location` (unique `(location)`), `idx_iceberg_tables_namespace_id` (unique `(catalog_id,namespace_id,name)`).
 - RLS/grants: both local relations have RLS enabled; no force-RLS flag. The local dump grants `SELECT` to `anon` and `authenticated`, and all privileges to `service_role`. No policy for either Iceberg relation is present in the local policy catalog, so RLS denies ordinary roles absent another applicable bypass/owner path.
 
-Classification for each of these 35 fingerprints: `LOCAL_EXTRA`. Likely origin: the local Supabase Storage service/catalog schema version, rather than a Horus application migration; this origin is plausible from schema placement but not proven by the remote migration history. Required action: none in OPS1; establish the intended managed Storage version before changing either environment.
+Classification for each of these 35 fingerprints: `LOCAL_EXTRA`. OPS1-B isolates the two Iceberg relations and dependent catalog objects as Supabase-managed schema, based on schema/owner, Storage migration ledger, official documentation, and absence of Horus migration/application references. Exact service/configuration origin is not proven; local and remote Storage ledgers have the same 73 ID/name pairs. Required action: do not create/drop these managed tables in a Horus migration.
 
 ## Timestamp helper and triggers
 
@@ -82,7 +84,7 @@ Classification for each of these 35 fingerprints: `LOCAL_EXTRA`. Likely origin: 
 
 ### All 17 trigger definition differences
 
-For each row below, local is `BEFORE UPDATE ... EXECUTE FUNCTION moddatetime('updated_at')`; remote is `BEFORE UPDATE ... EXECUTE FUNCTION horus_set_updated_at()` (no trigger arguments). The target table has `updated_at` in both catalogs. Local C function uses the `updated_at` trigger argument. The remote PL/pgSQL body explicitly assigns `NEW.updated_at = now()`. Both are timestamp-maintenance implementations, but they are not definition-identical and exact runtime equivalence has not been presumed.
+For each row below, local is `BEFORE UPDATE ... EXECUTE FUNCTION moddatetime('updated_at')`; remote is `BEFORE UPDATE ... EXECUTE FUNCTION horus_set_updated_at()` (no trigger arguments). The target table has `updated_at` in both catalogs. Local C function uses the `updated_at` trigger argument. The remote PL/pgSQL body explicitly assigns `NEW.updated_at = now()`. Definitions are not identical, but controlled local probes tested caller-assigned timestamps and NULL, multi-row updates, timezone handling, and transaction-stable values; behavior matched. See [`OPS1B_TIMESTAMP_TRIGGER_ANALYSIS.md`](OPS1B_TIMESTAMP_TRIGGER_ANALYSIS.md).
 
 | Qualified trigger | Local definition | Remote definition | Category | Risk / required action |
 |---|---|---|---|---|
@@ -108,10 +110,10 @@ For each row below, local is `BEFORE UPDATE ... EXECUTE FUNCTION moddatetime('up
 
 | Object | Local raw ACL | Remote raw ACL | Semantic comparison / risk / action |
 |---|---|---|---|
-| `storage.buckets` | `{supabase_storage_admin=arwdDxtm/supabase_storage_admin,postgres=a*r*w*d*D*x*t*m*/supabase_storage_admin,service_role=arwdDxtm/supabase_storage_admin,authenticated=arwdDxtm/supabase_storage_admin,anon=arwdDxtm/supabase_storage_admin}` | `{supabase_storage_admin=a*r*w*d*D*x*t*m*/supabase_storage_admin,service_role=arwdDxtm/supabase_storage_admin,authenticated=arwdDxtm/supabase_storage_admin,anon=arwdDxtm/supabase_storage_admin,postgres=a*r*w*d*D*x*t*m*/supabase_storage_admin}` | Entry order is immaterial. Non-owner grantee privilege/grant-option sets match. Only explicit owner grant-option notation differs; owner authority is implicit. P0-reviewed metadata drift, with no observed effective app-role grant difference. Do not change remote grants based on raw hash alone. |
-| `storage.objects` | Same as local `storage.buckets` | Same as remote `storage.buckets` | Same finding. RLS and all relevant policies are separately identical. |
+| `storage.buckets` | `{supabase_storage_admin=arwdDxtm/supabase_storage_admin,postgres=a*r*w*d*D*x*t*m*/supabase_storage_admin,service_role=arwdDxtm/supabase_storage_admin,authenticated=arwdDxtm/supabase_storage_admin,anon=arwdDxtm/supabase_storage_admin}` | `{supabase_storage_admin=a*r*w*d*D*x*t*m*/supabase_storage_admin,service_role=arwdDxtm/supabase_storage_admin,authenticated=arwdDxtm/supabase_storage_admin,anon=arwdDxtm/supabase_storage_admin,postgres=a*r*w*d*D*x*t*m*/supabase_storage_admin}` | Entry order is immaterial. Owner identity, direct effective privileges, and owner grant-option probes match. RLS and policies match. Raw serialization differs but `EFFECTIVE_STORAGE_SECURITY_EQUIVALENT = YES`; no P0 blocker remains. Do not change grants to normalize the hash. |
+| `storage.objects` | Same as local `storage.buckets` | Same as remote `storage.buckets` | Same result. |
 
-For both relations `relrowsecurity = true`, `relforcerowsecurity = false` in both environments. All **246** policy fingerprints match by name, command, roles, `USING`, and `WITH CHECK`. Thus this ACL fingerprint does not demonstrate a widened anonymous/authenticated policy. Keep it flagged for P0 review because grants are security-sensitive.
+For both relations `relrowsecurity = true`, `relforcerowsecurity = false` in both environments. All **246** policy fingerprints match by name, command, roles, `USING`, and `WITH CHECK`. The ACL fingerprint does not demonstrate a widened anonymous/authenticated policy or an effective role grant difference. Retain the raw representation difference as evidence; no grant change is indicated.
 
 ## `IDENTICAL` security/application contract evidence
 
@@ -124,6 +126,6 @@ For both relations `relrowsecurity = true`, `relforcerowsecurity = false` in bot
 
 ## `UNKNOWN` / evidence limits
 
-- The SQL behind `003_types_completion` cannot be recovered from migration metadata. No exact source/hash is available.
+- The SQL behind `003_types_completion` cannot be recovered from migration metadata. No exact source/hash is available; the current observable type state matches, but historical statements/data effects are not recovered.
 - Remote comparison used read-only normalized catalog fingerprints because there was no linked-project CLI configuration. It is comprehensive for the captured `public,storage` catalog fields, but it is not a full remote `pg_dump` artifact; no claim is made for uninspected `auth`/managed system schema internals.
-- No difference is automatically repaired or hidden by this report. `S1_MIGRATION_SAFE = NO` until the unknown migration source and canonical intent for the real trigger/Storage differences are reviewed.
+- No difference is automatically repaired or hidden by this report. OPS1-B reviewed known Horus application definitions and selected a canonical timestamp helper. Current result: `S1_MIGRATION_SAFE = YES` for future forward-only Horus application migrations only. No migration history or schema changed, and this does not authorize S1.

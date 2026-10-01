@@ -1,6 +1,6 @@
 # Migration History Drift Analysis
 
-**OPS1 update:** 2026-10-01. Starting source commit: `fac6eddcef6a901e642e68b9c3532d6e4f35b3cc` on `ops/migration-drift-reconciliation`.
+**OPS1-B update:** 2026-10-01. Starting commit: `176655e1382ca359b761d9b8fdbd3aa81c368a98` on `ops/ops1b-canonical-schema`. This update supersedes OPS1's provisional `S1_MIGRATION_SAFE = NO`; it does not authorize S1.
 
 ## Confirmed migration histories
 
@@ -16,21 +16,21 @@ Remote initial history records `003_types` before `002_extensions`. The local re
 
 Supabase CLI v2.118.0 was inspected, including `supabase db dump --help`. The command supports `--local`, `--linked`, and schema filtering. No linked-project CLI configuration/credentials were available in this checkout, so a remote CLI dump was not attempted. The remote comparison was instead collected by read-only catalog `SELECT`s through the connected Supabase metadata/query interface. They captured relation metadata and deterministic catalog fingerprints for `public` and `storage`; the artifacts are [`remote_schema_catalog.json`](evidence/ops1/remote_schema_catalog.json), [`remote_schema_fingerprints.json`](evidence/ops1/remote_schema_fingerprints.json), and [`schema_fingerprints.json`](evidence/ops1/schema_fingerprints.json). No remote rows were selected or exported.
 
-The local SQL artifact [`local_schema.sql`](evidence/ops1/local_schema.sql) is a schema-only `public,storage` dump from the fresh local replay. It contains no `COPY` data section. Remote catalog evidence does not contain a full pg_dump SQL file; it contains complete normalized fingerprint categories and detailed values for the material differences. This limitation is one reason S1 is not migration-safe yet.
+The local SQL artifact [`local_schema.sql`](evidence/ops1/local_schema.sql) is a schema-only `public,storage` dump from the fresh local replay. It contains no `COPY` data section. Remote catalog evidence does not contain a full pg_dump SQL file; it contains normalized `public,storage` fingerprint categories and detailed values for material differences. OPS1-B reviewed those fingerprints, bounded the current application-schema differences, isolated managed Storage internals, and tested paired timestamp-trigger behavior. `REMOTE_FULL_DUMP` remains `BLOCKED`, but this reviewed evidence supports a forward-only Horus application migration readiness decision; it does not authorize S1.
 
 ## Findings
 
 | Finding | Classification | Evidence and interpretation |
 |---|---|---|
-| One extra remote migration history row, `003_types_completion` | `REMOTE_EXTRA`; source status `UNKNOWN` | It has no checked-in or recoverable source artifact. Migration metadata does not contain its SQL or checksum. Do not assume its content or reconstruct it speculatively. |
+| One extra remote migration history row, `003_types_completion` | `REMOTE_EXTRA`; `SOURCE_NOT_RECOVERABLE` | Original SQL/checksum was not recovered. The live remote helper definition/call sites were captured but are not established as that migration's source. Current observable type state is bounded: 27 public enums plus the Storage enum match local definitions/labels. This does not establish historical statements or data-side effects. |
 | Initial migration versions/names differ | `NAMING_ONLY` / `HISTORY_ONLY` | Remote records timestamp versions and repository-style descriptions. No evidence says the recorded history should be rewritten. |
 | `003_types` and `002_extensions` order differs | `ORDER_ONLY` | This is a history/order fact, separate from schema equality. The final local/remote catalog comparison is the relevant definition check. |
 | 2,418 normalized catalog object fingerprints match | `IDENTICAL` | The deterministic comparison covers enums, columns, constraints, indexes, views, functions, routine and relation grants, triggers, RLS metadata, and policies across `public,storage`. |
-| 17 public `updated_at` triggers and their backing helper differ | `DEFINITION_DIFFERENCE` | Local replay uses extension `moddatetime(updated_at)`; remote uses `public.horus_set_updated_at()` with an empty trigger-argument list. The remote function body sets `NEW.updated_at = now()`. This is a real definition difference even though both are intended to maintain the same column. Exact equivalence has not been assumed. |
-| Local-only Storage Iceberg catalog relations | `LOCAL_EXTRA` | Local Storage catalog includes `iceberg_namespaces` and `iceberg_tables` with their columns, constraints, indexes, RLS metadata, and grants; those relations are absent remotely. This appears associated with different managed Storage schema versions, but the migration history does not prove its origin. |
-| Storage relation ACL fingerprint differs for `buckets` and `objects` | `SECURITY_DIFFERENCE` (P0 reviewed) | Raw ACL text differs in the explicit owner grant-option representation. Grantee privileges for `anon`, `authenticated`, `service_role`, and `postgres` match; the owner also has implicit owner authority. All 246 policy fingerprints and RLS flags match. No effective application-role grant or policy mismatch was found. Any future grant change still requires P0 review. |
+| 17 public `updated_at` triggers and their backing helper differ | `DEFINITION_DIFFERENCE`; tested behavior equivalent | Local replay uses extension `moddatetime(updated_at)`; remote uses invoker PL/pgSQL `public.horus_set_updated_at()` with no trigger argument and a body assigning `NEW.updated_at = now()`. Rollback-only local probes tested manual timestamp/NULL replacement, multi-row updates, timezone-independent instant, and transaction-stable timestamp behavior; both matched. Canonical recommendation for future triggers: the Horus helper via a separately authorized forward-only migration. |
+| Local-only Storage Iceberg catalog relations | `LOCAL_EXTRA`; managed-schema drift | Local Storage has `iceberg_namespaces` and `iceberg_tables`; both are owned by `supabase_storage_admin`, absent remotely, and have no Horus migration/application references. The 73-entry local/remote Storage migration ledgers match, so exact origin is unknown. Do not treat these as Horus product schema. |
+| Storage relation ACL fingerprint differs for `buckets` and `objects` | `SECURITY_DIFFERENCE`; effective security equivalent | Raw ACL differs in owner grant-option serialization/order. Effective-privilege and ownership checks show `anon`, `authenticated`, `service_role`, `postgres`, and owner grant-option behavior match. All 246 policy fingerprints and RLS flags match. No unresolved effective Horus security difference was found. |
 
-Detailed object-by-object results and fingerprint counts are in [`OPS1_SCHEMA_DIFF.md`](OPS1_SCHEMA_DIFF.md). The authenticated application schema, including `profiles`, role/permission tables, course/registration/grade/attendance/schedule objects, social and messaging objects, sessions, notifications, and application RPC/helper functions, has matching normalized fingerprints except for the timestamp helper/trigger set described above.
+Detailed object-by-object results and fingerprint counts are in [`OPS1_SCHEMA_DIFF.md`](OPS1_SCHEMA_DIFF.md). The authenticated Horus application schema has no unexplained definition difference after excluding proven managed Iceberg internals and accounting for the timestamp helper/trigger pair. Their fingerprints still differ even though tested behavior matches. See [`OPS1B_CANONICAL_SCHEMA_DECISION.md`](OPS1B_CANONICAL_SCHEMA_DECISION.md), [`OPS1B_TIMESTAMP_TRIGGER_ANALYSIS.md`](OPS1B_TIMESTAMP_TRIGGER_ANALYSIS.md), and [`OPS1B_STORAGE_BOUNDARY.md`](OPS1B_STORAGE_BOUNDARY.md).
 
 ## Fresh local database regression
 
@@ -44,6 +44,14 @@ The fresh local reset and seed passed. After reset:
 
 No production DDL/DML, migration repair, reset, or migration application was run. No production application rows, Auth rows, credentials, or storage objects were exported.
 
-## Required next evidence
+## OPS1-B source recovery and readiness update
 
-Before S1 creates or applies schema changes, recover the exact source/hash for `003_types_completion` or establish through an approved, complete schema-only remote dump and human review what it introduced. Then resolve whether the remote `horus_set_updated_at()` implementation and Storage-version objects are canonical or require a forward-only reconciliation. Do not change remote history for cosmetic equality.
+Searches covered tracked Git history and refs, local refs/objects, stash/reflog, GitHub repository history and all 13 remote branches, Supabase CLI artifacts, and safe repository-local recovery sources. No exact or partial original `003_types_completion` SQL was recovered. The live helper definition is separate evidence and is not attributed to that migration.
+
+The migration most likely completed custom type definitions before `004_identity` (inference from its name and history position). Current observable effects are bounded: all public enum definitions and labels match local replay; no residual remote-only type is present. This does not claim original SQL or historical data effects are known.
+
+The full remote CLI schema-only dump is blocked because CLI authentication/linking is unavailable. No credentials were supplied or exposed. Current `public,storage` catalog fingerprints and detailed differences cover the Horus application contract. Storage Iceberg tables are isolated as managed internals; `storage.buckets`/`objects` effective privileges and policies match. Timestamp implementation behavior passed local controlled tests.
+
+**Current OPS1-B result: `S1_MIGRATION_SAFE = YES` for forward-only Horus application migrations, as a readiness finding only.** No migration was changed or created, and the instruction remains to stop before S1. This does not cover migrations that touch Supabase-managed internals and does not authorize remote operations. Do not change remote history for cosmetic equality.
+
+OPS1-B repeated fresh local reset/seed and regression: 23/23 migrations applied; 8 pgTAP files / 280 assertions passed; database lint passed; Storage/Auth API checks passed; development accounts 12/12 passed; role-route matrix 21 × 47 passed with 30 permissions.
