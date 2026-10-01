@@ -71,72 +71,98 @@ census documents were committed before implementation.
 
 ## Current verification
 
-Update this section with final F0 results before merging or beginning another
-package. Do not interpret these shared foundation checks as screen completion.
+Do not interpret these shared foundation checks as screen completion.
 
-- Flutter tests: **105 passed** on the final `flutter test --no-pub --coverage`
-  run (14 added over the historical 91 baseline). Coverage file:
-  `coverage/lcov.info` (**2,874 / 15,300 lines; 18.8%** repository line
-  coverage; no F0 threshold was configured).
-- `dart format --output=none --set-exit-if-changed .`: passed, 266 files,
+- Final verification branch: `feat/f0-core-foundation`.
+- This Android-release/device closure started at
+  `cd6e4d7647e51a40a8003cdbeb375822453ea5af` with a clean working tree.
+- Focused repair commit: `717a55a` (`fix(android): update AGP for JDK 17
+  release lint`). The final verification record is committed separately after
+  this repair.
+- Android build plugin: AGP **9.3.1 → 9.3.2** in
+  `android/settings.gradle.kts`; Gradle **9.5.0**, Kotlin plugin **2.4.20**,
+  and JDK **17.0.20.1 Temurin** remain unchanged. Flutter and the release lint
+  task were verified using the Flutter-configured Temurin JDK 17. The host's
+  default `java` command is a separate JDK 25 runtime and has no `javac`; it
+  was not used for the Android build.
+- `:image_picker_android:lintVitalAnalyzeRelease --stacktrace`: passed on
+  AGP 9.3.2 with JDK 17; the prior `List.removeLast()` / `CommentDetector`
+  failure did not recur. No lint check was disabled or suppressed. AGP 9.3.2
+  includes the upstream fix for issue 522845800 in the [Android Gradle Plugin
+  9.3 release notes](https://developer.android.com/build/releases/agp-9-3-0-release-notes?hl=id).
+- `flutter pub get`: passed; no dependency versions were intentionally
+  upgraded. The earlier unprivileged DNS attempt failed inside the sandbox;
+  this final run completed with network access.
+- `dart format --output=none --set-exit-if-changed .`: passed, **267 files**,
   unchanged.
 - `dart analyze`: passed with no issues.
-- `dart run custom_lint`: passed, no issues.
-- Local role-route contract: **21 roles × 47 protected routes**, 30 permission
-  codes, 10 public routes; all 58 declarations classified and the explicit
-  guest/parent/recruiter/professor/lecturer/TA negative contracts passed.
-- Development account check after fixture audit update: **12/12** passed for
-  Auth, expected canonical role and database-resolved permission grants; guest
-  has zero grants, and the seeded guest's rector metadata is rejected.
-- Android debug: passed, `build/app/outputs/flutter-apk/app-debug.apk`.
-- Android release: **failed** during `:image_picker_android:lintVitalAnalyzeRelease`,
-  with a Lint `CommentDetector` `NoSuchMethodError` for
-  `java.util.List.removeLast()` under the configured JDK 17. JDK 25 was tested
-  as a Gradle runtime, but that installed runtime-only package lacks `javac`
-  and Gradle rejected it as a Java compiler toolchain. Flutter's JDK setting
-  was restored to Temurin 17.0.20.1. No lint checks were disabled and no
-  Android build configuration was altered.
-- Web release: passed, `build/web`.
-- Linux debug and release: passed,
-  `build/linux/x64/{debug,release}/bundle/horus`.
-- CPH2239 runtime check: not run; `adb devices -l` returned no attached
-  devices.
-- Final local Supabase reset: passed; all **23** repository migrations replayed
-  and seed applied.
-- Final pgTAP: **8 files, 280/280 assertions passed**.
-- Final database lint: passed with `--fail-on warning`; no schema errors.
-- Final Storage/API checks: passed, including cross-owner upload/delete
-  denial, guest REST restrictions, owner deletion, typed projection checks,
-  student seeded reads, and anonymous RPC denial.
-- Final development-account verification: **12/12** passed.
-- Final role-route verifier: **21 × 47** role/protected-route combinations
-  checked; 30 permissions and all 58 route declarations match.
-- Final `git diff --check`: pending before commit.
-- Migration drift: documented in `MIGRATION_DRIFT_ANALYSIS.md`; no migration
-  was changed.
-- Final source diff whitespace check: passed (`git diff --check` across the
-  F0 branch changes).
-- Live Horus app sign-in/logout/re-login was not run. Fixture authentication
-  and database authorization passed, but the integration harness is a
-  reusable foundation only and no Android device was attached for a live
-  session test.
+- `dart run custom_lint`: passed with no issues. A first concurrent invocation
+  collided with Flutter's cache stamp update; the standalone rerun passed.
+- `flutter test --coverage`: **105/105 passed**. Coverage is **2,874 / 15,300
+  lines (18.8%)** in `coverage/lcov.info`.
+- `git diff --check`: passed before the focused Android commit; final check and
+  clean status are recorded in the closing commit/report.
+- Local role-route contract: **21 roles × 47 protected routes** checked;
+  **30 permissions**, **10 public routes**, and all **58 GoRouter declarations**
+  accounted for. The guest, parent, recruiter, professor, lecturer, and TA
+  negative contracts passed.
+- Local development accounts: **12/12** passed Auth, canonical role,
+  permission, and metadata checks. Guest has **0 grants**; adversarial guest
+  role metadata remains rejected.
+- Fresh local Supabase reset: passed; all **23 migrations** replayed and the
+  local seed applied. No remote/production database or migration was changed.
+- pgTAP: **8 files, 280/280 assertions passed**.
+- Database lint: passed with `--fail-on warning`; no schema errors.
+- Storage/API checks: passed, including disallowed and oversized avatar upload
+  rejection, cross-owner access denial, guest REST restrictions, typed row
+  projections, seeded student reads, and anonymous RPC denial.
+- Android Debug: passed; APK at `build/app/outputs/flutter-apk/app-debug.apk`
+  and installed/run on CPH2239 (`6HAU5PW8U8NVVCR4`).
+- Android Release APK: passed with release lint enabled;
+  `build/app/outputs/flutter-apk/app-release.apk` (90.8 MB).
+- Android App Bundle: passed;
+  `build/app/outputs/bundle/release/app-release.aab` (87.7 MB). The existing
+  local signing configuration was used; no credentials were added.
+- CPH2239 debug runtime: **startup and splash/welcome passed; login passed**
+  against the local development fixture; authenticated Home loaded the
+  **Regular Student** role; **logout passed** and returned to Login with the
+  prior input cleared; **re-login passed** and restored the authenticated Home
+  destination and role. The protected page did not remain visible after
+  logout. No Flutter exception, auth failure, missing asset/font, or process
+  crash was found in the checked device logs. The device emitted vendor frame
+  delay/`ANR_LOG` warnings during first startup but recovered and accepted
+  interaction. The debug Feed screenshot showed existing small RenderFlex
+  overflow indicators (up to 3.9 px) in post cards; this unrelated feature UI
+  defect is recorded for later domain work and was not changed in F0.
+- CPH2239 release runtime: not executed; the required debug authentication
+  cycle passed, and release APK/AAB build checks passed.
+- Web release: passed, `build/web` (verified before this Android-only change).
+- Linux Debug and Release: passed,
+  `build/linux/x64/{debug,release}/bundle/horus` (verified before this
+  Android-only change).
+- `flutter doctor -v` with device access: Flutter 3.47.5 / Dart 3.13.4,
+  Temurin JDK 17 selected by Flutter, CPH2239 visible. Chrome is not installed
+  and network-resource/ADB doctor probes fail only in the unprivileged
+  sandbox; builds/device verification were run with the required access.
+- Migration drift remains documented in `MIGRATION_DRIFT_ANALYSIS.md`; no
+  migration or production migration history was altered.
 
 ## Remaining verification limits
 
 The existing 58 production screens were not individually converted to
 `AppAsyncState` and were not end-to-end exercised as part of F0. Shared auth
-and route behavior has focused contract tests, but a live sign-in/logout cycle
-needs a local integration runner/device. The 12-account script checks Auth success,
+and route behavior has focused contract tests and the required live CPH2239
+sign-in/logout/re-login cycle. The 12-account script checks Auth success,
 expected canonical role, role permission presence, and adversarial guest
 metadata; pgTAP remains the authoritative test for permission-resolution and
-self-elevation rejection. No user-facing screen is marked complete by this
-record.
+self-elevation rejection. The visible Feed overflow is outside the shared F0
+foundation scope and remains for its later feature package. No domain screen
+is marked complete by this record.
 
 ## F0 status
 
-**F0 is not complete.** The release build gate is failing in the
-third-party Android lint analysis, and the requested CPH2239 runtime check
-could not run because no device is attached. All other listed foundation,
-Flutter test, local database, Web and Linux gates above passed. Do not begin
-S1 until the Android release failure is resolved and the device smoke test is
-performed when the device is available.
+**F0 COMPLETE.** The JDK 17 Android Release APK, Flutter tests, local database
+security checks, development accounts, role-route matrix, and required live
+CPH2239 startup/login/logout/re-login flow passed. The separate pre-existing
+Feed overflow is retained as a domain UI follow-up. Do not begin S1 until this
+F0 closure is reviewed and separately authorized.
