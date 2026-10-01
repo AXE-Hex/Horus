@@ -15,6 +15,7 @@ import 'package:horus/features/onboarding/presentation/screens/colleges_screen.d
 
 import 'package:horus/features/shared/presentation/screens/transition_screen.dart';
 import 'package:horus/features/institutional/data/models/institutional_models.dart';
+import 'package:horus/core/router/route_arguments.dart';
 
 final List<RouteBase> onboardingRoutes = [
   GoRoute(
@@ -39,25 +40,29 @@ final List<RouteBase> onboardingRoutes = [
   GoRoute(
     path: '/transition',
     builder: (context, state) {
-      final extras = state.extra as Map<String, dynamic>?;
+      final extras = routeExtraMap(state);
+      final nextPath = routeExtraValue<String>(extras, 'nextPath') ?? '/';
+      final message = routeExtraValue<String>(extras, 'message');
+      final locale = routeExtraValue<Locale>(extras, 'newLocale');
+      final onComplete = routeExtraValue<VoidCallback>(extras, 'onComplete');
       return TransitionScreen(
-        nextPath: extras?['nextPath'] ?? '/',
-        message: extras?['message'],
-        newLocale: extras?['newLocale'],
-        onComplete: extras?['onComplete'],
-        isRefresh: extras?['isRefresh'] ?? false,
+        nextPath: nextPath.startsWith('/') && !nextPath.startsWith('//')
+            ? nextPath
+            : '/',
+        message: message,
+        newLocale: locale,
+        onComplete: onComplete,
+        isRefresh: routeExtraValue<bool>(extras, 'isRefresh') ?? false,
       );
     },
   ),
   GoRoute(
     path: '/staff-rating-detail',
     builder: (context, state) {
-      final staffMember = state.extra as Map<String, dynamic>?;
+      final staffMember = routeExtraDynamicMap(state);
 
       if (staffMember == null) {
-        return const Scaffold(
-          body: Center(child: Text('Navigation error: missing data')),
-        );
+        return const RouteArgumentRecoveryScreen();
       }
       return StaffRatingDetailScreen(staffMember: staffMember);
     },
@@ -65,12 +70,10 @@ final List<RouteBase> onboardingRoutes = [
   GoRoute(
     path: '/submit-rating',
     builder: (context, state) {
-      final staffMember = state.extra as Map<String, dynamic>?;
+      final staffMember = routeExtraDynamicMap(state);
 
       if (staffMember == null) {
-        return const Scaffold(
-          body: Center(child: Text('Navigation error: missing data')),
-        );
+        return const RouteArgumentRecoveryScreen();
       }
       return SubmitRatingScreen(staffMember: staffMember);
     },
@@ -78,27 +81,22 @@ final List<RouteBase> onboardingRoutes = [
   GoRoute(
     path: '/department-detail',
     builder: (context, state) {
-      final extra = state.extra as Map<String, dynamic>?;
-
-      if (extra == null) {
-        return const Scaffold(
-          body: Center(child: Text('Navigation error: missing data')),
-        );
+      final extra = routeExtraMap(state);
+      final department = routeExtraValue<DepartmentModel>(extra, 'department');
+      final color = routeExtraValue<Color>(extra, 'color');
+      if (department == null || color == null) {
+        return const RouteArgumentRecoveryScreen();
       }
-      final department = extra['department'] as DepartmentModel;
-      final color = extra['color'] as Color;
       return DepartmentDetailScreen(department: department, color: color);
     },
   ),
   GoRoute(
     path: '/academic-staff',
     builder: (context, state) {
-      final collegeData = state.extra as Map<String, dynamic>?;
+      final collegeData = routeExtraDynamicMap(state);
 
       if (collegeData == null) {
-        return const Scaffold(
-          body: Center(child: Text('Navigation error: missing data')),
-        );
+        return const RouteArgumentRecoveryScreen();
       }
       return AcademicStaffScreen(collegeData: collegeData);
     },
@@ -106,12 +104,10 @@ final List<RouteBase> onboardingRoutes = [
   GoRoute(
     path: '/college-details',
     builder: (context, state) {
-      final collegeData = state.extra as Map<String, dynamic>?;
+      final collegeData = routeExtraDynamicMap(state);
 
       if (collegeData == null) {
-        return const Scaffold(
-          body: Center(child: Text('Navigation error: missing data')),
-        );
+        return const RouteArgumentRecoveryScreen();
       }
       return CollegeDetailsScreen(collegeData: collegeData);
     },
@@ -119,15 +115,12 @@ final List<RouteBase> onboardingRoutes = [
   GoRoute(
     path: '/college-departments',
     builder: (context, state) {
-      final extra = state.extra as Map<String, dynamic>?;
-
-      if (extra == null) {
-        return const Scaffold(
-          body: Center(child: Text('Navigation error: missing data')),
-        );
+      final extra = routeExtraMap(state);
+      final college = routeExtraValue<CollegeModel>(extra, 'college');
+      final color = routeExtraValue<Color>(extra, 'color');
+      if (college == null || color == null) {
+        return const RouteArgumentRecoveryScreen();
       }
-      final college = extra['college'] as CollegeModel;
-      final color = extra['color'] as Color;
       return CollegeDepartmentsScreen(college: college, color: color);
     },
   ),

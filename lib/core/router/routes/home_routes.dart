@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/features/home/presentation/screens/home_screen.dart';
 import 'package:horus/features/home/presentation/screens/control_dashboard_screen.dart';
@@ -7,6 +6,7 @@ import 'package:horus/features/students/presentation/screens/student_dashboard_s
 
 import 'package:horus/features/colleges/presentation/screens/college_portal_screen.dart';
 import 'package:horus/core/constants/colleges_data.dart';
+import 'package:horus/core/router/route_arguments.dart';
 
 final List<RouteBase> homeRoutes = [
   GoRoute(
@@ -21,19 +21,17 @@ final List<RouteBase> homeRoutes = [
   GoRoute(
     path: '/digital-id',
     builder: (context, state) {
-      final extras = state.extra as Map<String, dynamic>? ?? {};
-      return DigitalIDScreen(studentData: extras);
+      final extras = routeExtraMap(state) ?? const <String, Object?>{};
+      return DigitalIDScreen(studentData: <String, dynamic>{...extras});
     },
   ),
   GoRoute(
     path: '/college-portal',
     builder: (context, state) {
-      final college = state.extra as StaticCollegeData?;
+      final college = routeExtra<StaticCollegeData>(state);
 
       if (college == null) {
-        return const Scaffold(
-          body: Center(child: Text('Navigation error: missing data')),
-        );
+        return const RouteArgumentRecoveryScreen();
       }
       return CollegePortalScreen(college: college);
     },

@@ -307,9 +307,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
       ),
       actions: [
         // Retain entry points for secure features added after the reference.
-        if (canAccessRoute(
+        if (canAccessRouteForState(
           '/conversations',
-          ref.read(authControllerProvider).permissionCodes,
+          ref.read(authControllerProvider),
         ))
           IconButton(
             tooltip: t.messaging.title,
@@ -320,9 +320,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             ),
             onPressed: () => context.push('/conversations'),
           ),
-        if (canAccessRoute(
+        if (canAccessRouteForState(
           '/control',
-          ref.read(authControllerProvider).permissionCodes,
+          ref.read(authControllerProvider),
         ))
           IconButton(
             tooltip: t.control.title,
@@ -330,9 +330,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
             onPressed: () => context.push('/control'),
           ),
         if (_currentIndex == 0 &&
-            canAccessRoute(
+            canAccessRouteForState(
               '/create-post',
-              ref.read(authControllerProvider).permissionCodes,
+              ref.read(authControllerProvider),
             ))
           Container(
             margin: const EdgeInsets.only(right: 8),
@@ -346,9 +346,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               splashRadius: 22,
             ),
           ),
-        if (canAccessRoute(
+        if (canAccessRouteForState(
           '/settings',
-          ref.read(authControllerProvider).permissionCodes,
+          ref.read(authControllerProvider),
         ))
           Container(
             margin: const EdgeInsets.only(right: 12),

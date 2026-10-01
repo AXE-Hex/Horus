@@ -13,39 +13,24 @@ class ControlDashboardScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authControllerProvider);
-    final actions =
-        <(String, String, IconData)>[
-              (
-                '/dean-assignment',
-                t.academic.students,
-                Icons.supervisor_account_outlined,
-              ),
-              (
-                '/advisor-approval',
-                t.registration.title,
-                Icons.fact_check_outlined,
-              ),
-              ('/registration', t.registration.title, Icons.app_registration),
-              ('/courses', t.academic.course_management, Icons.school_outlined),
-              (
-                '/professor-dashboard',
-                t.academic.academic_results,
-                Icons.analytics_outlined,
-              ),
-              (
-                '/attendance',
-                t.attendance.title,
-                Icons.event_available_outlined,
-              ),
-              ('/invoices', t.invoices.title, Icons.receipt_long_outlined),
-              (
-                '/home',
-                t.students.horus_university,
-                Icons.account_balance_outlined,
-              ),
-            ]
-            .where((action) => canAccessRoute(action.$1, auth.permissionCodes))
-            .toList();
+    final actions = <(String, String, IconData)>[
+      (
+        '/dean-assignment',
+        t.academic.students,
+        Icons.supervisor_account_outlined,
+      ),
+      ('/advisor-approval', t.registration.title, Icons.fact_check_outlined),
+      ('/registration', t.registration.title, Icons.app_registration),
+      ('/courses', t.academic.course_management, Icons.school_outlined),
+      (
+        '/professor-dashboard',
+        t.academic.academic_results,
+        Icons.analytics_outlined,
+      ),
+      ('/attendance', t.attendance.title, Icons.event_available_outlined),
+      ('/invoices', t.invoices.title, Icons.receipt_long_outlined),
+      ('/home', t.students.horus_university, Icons.account_balance_outlined),
+    ].where((action) => canAccessRouteForState(action.$1, auth)).toList();
     return Scaffold(
       appBar: AppBar(
         title: Text(t.control.title),

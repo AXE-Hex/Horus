@@ -78,6 +78,46 @@ void main() {
   });
 
   test(
+    'waits during bootstrap and sends unavailable identities to pending',
+    () {
+      expect(
+        redirectForAuthState('/registration', const AuthState(isLoading: true)),
+        '/login',
+      );
+      expect(
+        redirectForAuthState(
+          '/registration',
+          _authenticatedState(permissions: const {}, active: true),
+        ),
+        '/access-pending',
+      );
+      expect(
+        redirectForAuthState(
+          '/registration',
+          _authenticatedState(
+            roles: const [UserRole.professor],
+            permissions: {'grades.manage'},
+            active: false,
+          ),
+        ),
+        '/access-pending',
+      );
+    },
+  );
+
+  test('public routes do not form redirects for signed-out users', () {
+    for (final route in publicRoutes) {
+      if (route == '/splash') continue;
+      expect(
+        redirectForAuthState(route, const AuthState()),
+        isNull,
+        reason: route,
+      );
+    }
+    expect(redirectForAuthState('/splash', const AuthState()), '/welcome');
+  });
+
+  test(
     'student permissions allow course registration and deny admin routes',
     () {
       final student = _authenticatedState(permissions: {'courses.enroll'});
