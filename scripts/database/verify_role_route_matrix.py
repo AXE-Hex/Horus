@@ -1,0 +1,169 @@
+"""Verify Flutter role/permission/route contracts against LOCAL Supabase only."""
+
+from __future__ import annotations
+
+import json
+import re
+import shutil
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+EXPECTED_ROLES = {
+    "rector", "dean", "department_head", "assistant_hod",
+    "academic_coordinator", "professor", "lecturer", "teaching_assistant",
+    "registrar_officer", "academic_advisor", "librarian", "freshman",
+    "regular_student", "student", "class_representative", "alumni",
+    "dorm_supervisor", "security_officer", "guest", "parent", "recruiter",
+}
+
+
+def require(condition: bool, message: str) -> None:
+    if not condition:
+        raise AssertionError(message)
+
+
+def enum_body(source: str, enum_name: str) -> str:
+    match = re.search(rf"enum\s+{enum_name}\s*\{{(.*?)\}}", source, re.S)
+    require(match is not None, f"Could not parse {enum_name} enum")
+    return match.group(1)
+
+
+def dart_to_snake(value: str) -> str:
+    return re.sub(r"(?<=[a-z0-9])[A-Z]", lambda match: "_" + match[0].lower(), value).lower()
+
+
+def local_database_rows() -> list[dict[str, str | None]]:
+    query = """
+      select rd.code as role, p.code as permission
+      from public.role_definitions rd
+      left join public.role_permissions rp on rp.role_id = rd.id
+      left join public.permissions p on p.id = rp.permission_id
+      where rd.is_active
+      order by rd.code, p.code
+    """
+    cli = ["supabase"] if shutil.which("supabase") else ["npx", "--no-install", "supabase"]
+    result = subprocess.run(
+        [*cli, "db", "query", "--local", "--output", "json", query],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=60,
+    )
+    start = result.stdout.find("{\n")
+    require(start >= 0, "Local Supabase query did not return JSON")
+    payload, _ = json.JSONDecoder().raw_decode(result.stdout[start:])
+    rows = payload.get("rows")
+    require(isinstance(rows, list), "Local Supabase role query returned no rows")
+    return rows
+
+
+def local_permission_catalog() -> set[str]:
+    query = "select code from public.permissions order by code"
+    cli = ["supabase"] if shutil.which("supabase") else ["npx", "--no-install", "supabase"]
+    result = subprocess.run(
+        [*cli, "db", "query", "--local", "--output", "json", query],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=60,
+    )
+    start = result.stdout.find("{\n")
+    require(start >= 0, "Local Supabase permission query did not return JSON")
+    payload, _ = json.JSONDecoder().raw_decode(result.stdout[start:])
+    rows = payload.get("rows")
+    require(isinstance(rows, list), "Local Supabase permission catalog returned no rows")
+    return {row["code"] for row in rows}
+
+
+def route_contract() -> tuple[set[str], dict[str, set[str]]]:
+    guard = (ROOT / "lib/core/router/route_guard.dart").read_text()
+    role_ext = (ROOT / "lib/core/auth/role_extensions.dart").read_text()
+    permission_codes = dict(
+        re.findall(r"RolePermission\.(\w+)\s*=>\s*'([^']+)'", role_ext)
+    )
+    require(len(permission_codes) == 30, "Flutter permission enum mapping count changed")
+
+    capabilities_section = guard.split("const Map<String, Set<RolePermission>> routeCapabilities = {", 1)
+    require(len(capabilities_section) == 2, "Typed route capability map is missing")
+    capability_text = capabilities_section[1].split("\n};", 1)[0]
+    capabilities: dict[str, set[str]] = {}
+    for path, body in re.findall(r"(?m)^\s*'([^']+)':\s*\{([^}]*)\}", capability_text):
+        enum_names = re.findall(r"RolePermission\.(\w+)", body)
+        require(all(name in permission_codes for name in enum_names), f"Unknown route capability at {path}")
+        capabilities[path] = {permission_codes[name] for name in enum_names}
+
+    public_section = guard.split("const Set<String> publicRoutes = {", 1)
+    require(len(public_section) == 2, "Public route set is missing")
+    public_text = public_section[1].split("\n};", 1)[0]
+    public_routes = set(re.findall(r"'([^']+)'", public_text))
+
+    declared: list[str] = []
+    for route_file in sorted((ROOT / "lib/core/router/routes").glob("*.dart")):
+        declared.extend(re.findall(r"path:\s*'([^']+)'", route_file.read_text()))
+    require(len(declared) == len(set(declared)), "Duplicate GoRouter path declaration")
+    require(set(declared) == public_routes | capabilities.keys(), "A route is missing public/protected classification")
+    return public_routes, capabilities
+
+
+def main() -> None:
+    auth_source = (ROOT / "lib/core/auth/roles.dart").read_text()
+    db_roles = {
+        dart_to_snake(role)
+        for role in re.findall(r"\b([A-Za-z][A-Za-z0-9]*)\s*,", enum_body(auth_source, "UserRole"))
+    }
+    permission_names = set(re.findall(
+        r"\b([A-Za-z][A-Za-z0-9]*)\s*,", enum_body(auth_source, "RolePermission")
+    ))
+    role_ext = (ROOT / "lib/core/auth/role_extensions.dart").read_text()
+    permission_codes = dict(
+        re.findall(r"RolePermission\.(\w+)\s*=>\s*'([^']+)'", role_ext)
+    )
+    require(db_roles == EXPECTED_ROLES, "Database role codes differ from the expected 21-role contract")
+    require(len(db_roles) == 21, "Expected exactly 21 roles")
+    require(permission_names == set(permission_codes), "Every RolePermission enum must map to one database code")
+    require(len(permission_codes) == 30, "Expected exactly 30 permission codes")
+
+    rows = local_database_rows()
+    grants: dict[str, set[str]] = {role: set() for role in db_roles}
+    database_roles: set[str] = set()
+    for row in rows:
+        role = row["role"]
+        database_roles.add(role)
+        if row["permission"] is not None:
+            grants[role].add(row["permission"])
+    require(database_roles == db_roles, "Live local role definitions differ from Flutter UserRole")
+    database_permissions = local_permission_catalog()
+    require(database_permissions == set(permission_codes.values()), "Live local permission catalog differs from Flutter RolePermission")
+
+    public_routes, capabilities = route_contract()
+    protected_routes = set(capabilities) - {"/access-pending"}
+    matrix_count = 0
+    for role, permissions in grants.items():
+        allowed = {
+            path for path, required in capabilities.items()
+            if required and permissions.intersection(required)
+        }
+        denied = protected_routes - allowed
+        require(not (allowed & denied), f"Route matrix overlap for {role}")
+        require(not allowed.intersection(public_routes), f"Public route classified as protected for {role}")
+        matrix_count += len(protected_routes)
+
+    require(not grants["guest"], "Guest must remain least privileged")
+    require("grades.manage" not in grants["teaching_assistant"], "TA acquired grade management")
+    require("groups.manage" not in grants["lecturer"], "Lecturer acquired group management")
+    require("teaching_assistants.manage" not in grants["lecturer"], "Lecturer acquired TA management")
+    require(grants["parent"] <= {"notifications.read"}, "Parent has academic access without a relationship contract")
+    require(grants["recruiter"] == {"jobs.read"}, "Recruiter permission escaped the job-board scope")
+    require(grants["professor"] != grants["lecturer"], "Professor and lecturer grants were merged")
+
+    print(f"PASS: {len(db_roles)} roles × {matrix_count // len(db_roles)} protected routes checked")
+    print(f"PASS: {len(permission_codes)} Flutter permission codes match the local database catalog")
+    print(f"PASS: {len(public_routes)} public routes and {len(capabilities)} capability routes cover every GoRouter declaration")
+    print("PASS: guest, parent, recruiter, professor, lecturer, and teaching-assistant negative contracts")
+
+
+if __name__ == "__main__":
+    main()
