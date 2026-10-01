@@ -65,9 +65,7 @@ class PermissionRecord {
   factory PermissionRecord.fromJson(Map<String, dynamic> json) {
     final row = DbRow(json, context: 'permissions');
     final code = row.requiredString('code');
-    final permission = RolePermission.values
-        .where((candidate) => candidate.code == code)
-        .firstOrNull;
+    final permission = RolePermissionX.tryFromCode(code);
     if (permission == null) {
       throw FormatException('Unknown canonical permission code: $code');
     }

@@ -1,4 +1,6 @@
 import 'package:horus/core/router/back_navigation.dart';
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -7,7 +9,6 @@ import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 class ChangePasswordScreen extends ConsumerStatefulWidget {
   const ChangePasswordScreen({super.key});
@@ -52,9 +53,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
 
     setState(() => _isLoading = true);
     try {
-      await Supabase.instance.client.auth.updateUser(
-        UserAttributes(password: newPass),
-      );
+      await ref.read(authControllerProvider.notifier).updatePassword(newPass);
 
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -69,10 +68,8 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
         );
         context.backToHorus();
       }
-    } on AuthException catch (e) {
-      _showError(e.message);
     } catch (e) {
-      _showError(e.toString());
+      _showError(AppErrorMapper.safeMessage(e));
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }

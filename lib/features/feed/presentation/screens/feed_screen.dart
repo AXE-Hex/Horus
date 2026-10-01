@@ -8,6 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:timeago/timeago.dart' as timeago;
 
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/features/feed/data/repositories/post_repository.dart';
 import 'package:horus/features/feed/domain/models/post_model.dart';
@@ -104,7 +105,10 @@ class FeedScreen extends ConsumerWidget {
                 ),
               ),
               error: (err, _) => SliverFillRemaining(
-                child: _ErrorState(error: err.toString(), isDark: isDark),
+                child: _ErrorState(
+                  error: AppErrorMapper.safeMessage(err),
+                  isDark: isDark,
+                ),
               ),
             ),
 

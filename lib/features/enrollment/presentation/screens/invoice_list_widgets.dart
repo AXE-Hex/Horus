@@ -23,7 +23,7 @@ class _InvoicesList extends ConsumerWidget {
         child: _ErrorWidget(
           isArabic: isArabic,
           isGlass: isGlass,
-          error: e.toString(),
+          error: AppErrorMapper.safeMessage(e),
         ),
       ),
       data: (invoices) {

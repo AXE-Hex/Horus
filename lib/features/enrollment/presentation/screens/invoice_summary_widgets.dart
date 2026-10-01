@@ -126,7 +126,7 @@ class _FinancialSummaryCard extends ConsumerWidget {
       error: (e, _) => _SummaryCardError(
         isArabic: isArabic,
         isGlass: isGlass,
-        error: e.toString(),
+        error: AppErrorMapper.safeMessage(e),
       ),
       data: (summary) {
         final content = Padding(

@@ -5,10 +5,31 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:horus/core/auth/roles.dart';
 import 'package:horus/core/auth/rbac_records.dart';
 import 'package:horus/core/models/profile_model.dart';
+import 'package:horus/core/config/supabase_client.dart';
+import 'package:horus/core/error/app_error_mapper.dart';
+import 'package:horus/core/error/app_exception.dart';
 export 'package:horus/core/auth/roles.dart'
-    show UserRole, RoleCategory, RolePermission, UserRoleX, RoleCategoryX;
+    show
+        UserRole,
+        RoleCategory,
+        RolePermission,
+        UserRoleX,
+        RolePermissionX,
+        RoleCategoryX;
 
 part 'auth_provider.g.dart';
+
+enum AuthPhase {
+  initializing,
+  signedOut,
+  loadingIdentity,
+  ready,
+  noRole,
+  inactive,
+  banned,
+  missingProfile,
+  failed,
+}
 
 class AuthState {
   final User? user;
@@ -26,17 +47,41 @@ class AuthState {
   });
 
   bool get isAuthenticated => user != null;
+  AuthPhase get phase {
+    if (isLoading) {
+      return isAuthenticated
+          ? AuthPhase.loadingIdentity
+          : AuthPhase.initializing;
+    }
+    if (!isAuthenticated) return AuthPhase.signedOut;
+    if (error != null) {
+      return error == 'profile_missing'
+          ? AuthPhase.missingProfile
+          : AuthPhase.failed;
+    }
+    final loadedProfile = profile;
+    if (loadedProfile == null || loadedProfile.id != user!.id) {
+      return AuthPhase.missingProfile;
+    }
+    if (loadedProfile.isBanned) return AuthPhase.banned;
+    if (!loadedProfile.isActive) return AuthPhase.inactive;
+    if (loadedProfile.roles.isEmpty) return AuthPhase.noRole;
+    return AuthPhase.ready;
+  }
+
+  bool get isReady => phase == AuthPhase.ready;
+  bool get profileLoaded =>
+      !isLoading && profile != null && profile!.id == user?.id;
+  bool get rolesLoaded => profileLoaded;
+  bool get permissionsLoaded => profileLoaded;
+  bool get isActiveAccount =>
+      profileLoaded && profile!.isActive && !profile!.isBanned;
   UserRole get role => profile?.primaryRole ?? UserRole.guest;
   bool get isStudent => role.isStudent;
   bool get isProfessor => role == UserRole.professor;
   bool hasPermission(RolePermission permission) =>
       hasRole && permissionCodes.contains(permission.code);
-  bool get hasRole =>
-      isAuthenticated &&
-      user!.id == profile?.id &&
-      (profile?.roles.isNotEmpty ?? false) &&
-      (profile?.isActive ?? false) &&
-      !(profile?.isBanned ?? true);
+  bool get hasRole => phase == AuthPhase.ready;
 
   AuthState copyWith({
     User? user,
@@ -44,13 +89,16 @@ class AuthState {
     bool? isLoading,
     String? error,
     Set<String>? permissionCodes,
+    bool clearIdentity = false,
   }) {
     return AuthState(
-      user: user ?? this.user,
-      profile: profile ?? this.profile,
+      user: clearIdentity ? null : user ?? this.user,
+      profile: clearIdentity ? null : profile ?? this.profile,
       isLoading: isLoading ?? this.isLoading,
       error: error,
-      permissionCodes: permissionCodes ?? this.permissionCodes,
+      permissionCodes: clearIdentity
+          ? const {}
+          : permissionCodes ?? this.permissionCodes,
     );
   }
 }
@@ -82,7 +130,7 @@ bool isUniversityEmail(String value) {
 
 @Riverpod(keepAlive: true)
 class AuthController extends _$AuthController {
-  SupabaseClient get _client => Supabase.instance.client;
+  SupabaseClient get _client => ref.read(supabaseClientProvider);
   RealtimeChannel? _profileChannel;
   StreamSubscription? _authSub;
   Timer? _roleExpiryTimer;
@@ -119,9 +167,14 @@ class AuthController extends _$AuthController {
         _roleExpiryTimer?.cancel();
         _unsubscribeFromProfile();
         state = const AuthState();
-      } else if (event == AuthChangeEvent.tokenRefreshed &&
+      } else if ((event == AuthChangeEvent.tokenRefreshed ||
+              event == AuthChangeEvent.userUpdated) &&
           session?.user != null) {
-        state = state.copyWith(user: session!.user);
+        if (state.user?.id == session!.user.id && state.profileLoaded) {
+          state = state.copyWith(user: session.user);
+        } else {
+          _loadProfile(session.user);
+        }
       }
     });
 
@@ -133,12 +186,8 @@ class AuthController extends _$AuthController {
       state = const AuthState(error: 'invalid_university_email');
       return;
     }
-    state = AuthState(
-      user: state.user,
-      profile: state.profile,
-      isLoading: true,
-      permissionCodes: state.permissionCodes,
-    );
+    // Never leave a prior account's identity or grants usable during sign-in.
+    state = const AuthState(isLoading: true);
 
     try {
       final response = await _client.auth.signInWithPassword(
@@ -148,17 +197,14 @@ class AuthController extends _$AuthController {
       if (response.user != null && response.session != null) {
         await _loadProfile(response.user!);
       } else {
-        state = state.copyWith(isLoading: false, error: 'session_missing');
+        state = const AuthState(error: 'session_missing');
       }
     } on AuthException catch (error) {
-      state = state.copyWith(
-        isLoading: false,
-        error: signInFailureCode(error.code, error.statusCode),
-      );
+      state = AuthState(error: signInFailureCode(error.code, error.statusCode));
     } on TimeoutException {
-      state = state.copyWith(isLoading: false, error: 'network_error');
-    } catch (_) {
-      state = state.copyWith(isLoading: false, error: 'sign_in_failed');
+      state = const AuthState(error: 'network_error');
+    } catch (error) {
+      state = AuthState(error: _authFailureCode(error));
     }
   }
 
@@ -168,15 +214,12 @@ class AuthController extends _$AuthController {
     required String password,
     required String fullName,
   }) async {
-    state = state.copyWith(isLoading: true, error: null);
     final normalizedEmail = normalizeUniversityEmail(email);
     if (!isUniversityEmail(normalizedEmail)) {
-      state = state.copyWith(
-        isLoading: false,
-        error: 'invalid_university_email',
-      );
+      state = const AuthState(error: 'invalid_university_email');
       return;
     }
+    state = const AuthState(isLoading: true);
     try {
       final response = await _client.auth.signUp(
         email: normalizedEmail,
@@ -188,29 +231,36 @@ class AuthController extends _$AuthController {
       } else {
         state = const AuthState(error: 'confirmation_required');
       }
-    } on AuthException catch (_) {
-      state = state.copyWith(isLoading: false, error: 'sign_up_failed');
-    } catch (_) {
-      state = state.copyWith(isLoading: false, error: 'sign_up_failed');
+    } catch (error) {
+      state = AuthState(
+        error: _authFailureCode(error, fallback: 'sign_up_failed'),
+      );
     }
   }
 
   Future<void> signOut() async {
-    try {
-      await _client.auth.signOut();
-    } on AuthException catch (_) {
-      state = state.copyWith(isLoading: false, error: 'sign_out_failed');
-      return;
-    } catch (_) {
-      state = state.copyWith(isLoading: false, error: 'sign_out_failed');
-      return;
-    }
+    _loadGeneration++;
+    _profileLoadInFlight = null;
+    _profileLoadUserId = null;
+    _roleExpiryTimer?.cancel();
     _unsubscribeFromProfile();
     state = const AuthState();
+    try {
+      await _client.auth.signOut();
+    } catch (_) {
+      // GoTrue clears the local session before attempting remote revocation.
+      // Keep the UI signed out if that remote request fails.
+      state = const AuthState(error: 'sign_out_failed');
+    }
   }
 
   Future<void> resetPassword(String email) async {
-    state = state.copyWith(isLoading: true, error: null);
+    state = AuthState(
+      user: state.user,
+      profile: state.profile,
+      permissionCodes: state.permissionCodes,
+      isLoading: true,
+    );
     try {
       if (!isUniversityEmail(email)) {
         state = state.copyWith(
@@ -221,10 +271,19 @@ class AuthController extends _$AuthController {
       }
       await _client.auth.resetPasswordForEmail(normalizeUniversityEmail(email));
       state = state.copyWith(isLoading: false);
-    } on AuthException catch (_) {
-      state = state.copyWith(isLoading: false, error: 'password_reset_failed');
-    } catch (_) {
-      state = state.copyWith(isLoading: false, error: 'password_reset_failed');
+    } catch (error) {
+      state = state.copyWith(
+        isLoading: false,
+        error: _authFailureCode(error, fallback: 'password_reset_failed'),
+      );
+    }
+  }
+
+  Future<void> updatePassword(String password) async {
+    try {
+      await _client.auth.updateUser(UserAttributes(password: password));
+    } catch (error) {
+      throw AppErrorMapper.map(error);
     }
   }
 
@@ -297,6 +356,7 @@ class AuthController extends _$AuthController {
           .toSet();
 
       final profile = ProfileModel.fromJson(profileData, roleCodes: roleCodes);
+      if (profile.id != user.id) throw const _MissingProfileException();
       if (generation != _loadGeneration ||
           _client.auth.currentUser?.id != user.id) {
         return;
@@ -329,12 +389,16 @@ class AuthController extends _$AuthController {
       _subscribeToAuthorizationChanges(user.id);
     } catch (e) {
       if (generation != _loadGeneration) return;
-      final isMissingProfile = e is PostgrestException && e.code == 'PGRST116';
+      final isMissingProfile =
+          e is _MissingProfileException ||
+          (e is PostgrestException && e.code == 'PGRST116');
 
       state = AuthState(
         user: user,
         isLoading: false,
-        error: isMissingProfile ? 'profile_missing' : 'profile_load_failed',
+        error: isMissingProfile
+            ? 'profile_missing'
+            : _authFailureCode(e, fallback: 'profile_load_failed'),
       );
     }
   }
@@ -394,17 +458,34 @@ class AuthController extends _$AuthController {
   }
 }
 
+class _MissingProfileException implements Exception {
+  const _MissingProfileException();
+}
+
+String _authFailureCode(Object error, {String fallback = 'sign_in_failed'}) {
+  final mapped = AppErrorMapper.map(error);
+  return switch (mapped.kind) {
+    AppErrorKind.unauthorized => 'sign_in_failed',
+    AppErrorKind.forbidden => 'account_unavailable',
+    AppErrorKind.notFound => 'profile_missing',
+    AppErrorKind.network => 'network_error',
+    AppErrorKind.rateLimited => 'too_many_attempts',
+    _ => fallback,
+  };
+}
+
 String signInFailureCode(String? code, String? statusCode) {
-  if (code == 'email_not_confirmed') return 'email_not_confirmed';
-  if (code == 'user_banned') return 'account_unavailable';
-  if (code == 'over_request_rate_limit' ||
-      code == 'over_email_send_rate_limit') {
-    return 'too_many_attempts';
-  }
   if (code == 'request_timeout' ||
       statusCode == '0' ||
       (code == null && statusCode == null)) {
     return 'network_error';
   }
-  return 'sign_in_failed';
+  final error = AuthException(
+    'Authentication request failed',
+    code: code,
+    statusCode: statusCode,
+  );
+  if (code == 'email_not_confirmed') return 'email_not_confirmed';
+  if (code == 'user_banned') return 'account_unavailable';
+  return _authFailureCode(error);
 }
