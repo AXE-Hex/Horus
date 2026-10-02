@@ -5,6 +5,7 @@ import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/data/db_row.dart';
 import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/core/error/app_exception.dart';
+import 'package:horus/features/enrollment/data/models/registration_capacity.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -142,13 +143,13 @@ class RegistrationRepository {
     }
   }
 
-  Stream<List<Map<String, dynamic>>> watchSectionAvailability(
+  Stream<List<RegistrationCapacity>> watchSectionAvailability(
     String sectionId,
   ) => _supabase
       .from('registration_capacity_events')
       .stream(primaryKey: ['section_id'])
       .eq('section_id', sectionId)
-      .map((rows) => rows.map(Map<String, dynamic>.from).toList());
+      .map((rows) => rows.map(RegistrationCapacity.fromJson).toList());
 
   Future<Map<String, dynamic>> confirmStudentRegistration({
     required String semesterId,
@@ -782,5 +783,34 @@ class RegistrationRepository {
     return (response as List)
         .map((json) => StudentCourseRegistration.fromJson(json))
         .toList();
+  }
+
+  /// Reads the canonical lock row used by `confirm_student_registration`.
+  /// Older rows may lack `semester_id`; the semester code is the only safe
+  /// compatibility key for those records.
+  Future<bool> hasStudentRegistration({
+    required String studentId,
+    required String semesterId,
+    required String semesterCode,
+  }) async {
+    try {
+      final byId = await _supabase
+          .from('student_registrations')
+          .select('id')
+          .eq('student_id', studentId)
+          .eq('semester_id', semesterId)
+          .limit(1);
+      if ((byId as List).isNotEmpty) return true;
+
+      final legacy = await _supabase
+          .from('student_registrations')
+          .select('id')
+          .eq('student_id', studentId)
+          .eq('semester', semesterCode)
+          .limit(1);
+      return (legacy as List).isNotEmpty;
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
   }
 }

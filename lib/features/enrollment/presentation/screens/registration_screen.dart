@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -9,6 +10,7 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/theme/style_provider.dart';
 import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
+import 'package:horus/features/enrollment/data/models/registration_capacity.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:horus/features/enrollment/data/repositories/registration_repository.dart';
 import 'package:horus/features/enrollment/domain/registration_rules.dart';
@@ -28,7 +30,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   final Set<String> _selectedCourseIds = {};
   final Stopwatch _serverElapsed = Stopwatch();
   Timer? _clock;
-  StreamSubscription<List<Map<String, dynamic>>>? _capacitySubscription;
+  StreamSubscription<List<RegistrationCapacity>>? _capacitySubscription;
   String? _semesterId;
   String? _semesterCode;
   List<Course> _courses = [];
@@ -44,8 +46,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   bool _registered = false;
   bool _reviewing = false;
   String? _error;
-  int? _liveRegisteredCount;
-  int? _liveAvailableSeats;
+  RegistrationCapacity? _liveCapacity;
 
   @override
   void initState() {
@@ -107,10 +108,13 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   );
 
   int get _availableSeats =>
-      _liveAvailableSeats ?? _selectedSection?.availableSeats ?? 0;
+      _liveCapacity?.availableSeats ?? _selectedSection?.availableSeats ?? 0;
 
   int get _registeredCount =>
-      _liveRegisteredCount ?? _selectedSection?.registeredCount ?? 0;
+      _liveCapacity?.registeredCount ?? _selectedSection?.registeredCount ?? 0;
+
+  int get _sectionCapacity =>
+      _liveCapacity?.capacity ?? _selectedSection?.capacity ?? 0;
 
   bool get _capacityAvailable => _availableSeats > 0;
 
@@ -153,9 +157,10 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         throw const SystemException(code: 'REGISTRATION-IDENTITY');
       }
       final repo = ref.read(registrationRepositoryProvider);
-      final registrations = await repo.getStudentCourseRegistrations(
-        userId,
-        semester.code,
+      final registered = await repo.hasStudentRegistration(
+        studentId: userId,
+        semesterId: semester.id,
+        semesterCode: semester.code,
       );
       final courses = await repo.fetchScheduledCourses(semester.id);
       final missingPrerequisites = await repo.getUnsatisfiedPrerequisites(
@@ -178,7 +183,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         _missingPrerequisites = missingPrerequisites;
         _groups = groups;
         _status = status;
-        _registered = registrations.isNotEmpty;
+        _registered = registered;
         _groupId = groups.isEmpty ? null : groups.first.id;
         _sectionId = groups.isEmpty || groups.first.sections.isEmpty
             ? null
@@ -310,8 +315,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   void _listenToCapacity() {
     _capacitySubscription?.cancel();
     _capacitySubscription = null;
-    _liveRegisteredCount = null;
-    _liveAvailableSeats = null;
+    _liveCapacity = null;
     final sectionId = _sectionId;
     if (sectionId == null) return;
     _capacitySubscription = ref
@@ -321,16 +325,28 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           (rows) {
             if (!mounted ||
                 rows.isEmpty ||
-                rows.first['section_id'] != sectionId) {
+                _sectionId != sectionId ||
+                rows.first.sectionId != sectionId) {
               return;
             }
             final row = rows.first;
+            if (kDebugMode) {
+              debugPrint(
+                'S1 capacity event received: '
+                '${row.sectionId} '
+                '${row.registeredCount}/${row.capacity}',
+              );
+            }
             setState(() {
-              _liveRegisteredCount = (row['registered_count'] as num).toInt();
-              _liveAvailableSeats = (row['available_seats'] as num).toInt();
+              _liveCapacity = row;
             });
           },
-          onError: (_) {
+          onError: (Object error) {
+            if (kDebugMode) {
+              debugPrint(
+                'S1 capacity Realtime stream error: ${error.runtimeType}',
+              );
+            }
             // Realtime is advisory. The confirmation RPC remains authoritative.
           },
         );
@@ -450,7 +466,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                   (s) => DropdownMenuItem(
                     value: s.id,
                     child: Text(
-                      '${s.name} — ${s.registeredCount}/${s.capacity}',
+                      s.id == _sectionId
+                          ? '${s.name} — $_registeredCount/$_sectionCapacity'
+                          : '${s.name} — ${s.registeredCount}/${s.capacity}',
                     ),
                   ),
                 )
@@ -563,7 +581,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           icon: LucideIcons.bookOpen,
         ),
         _line(
-          'Capacity: $_registeredCount/${section?.capacity ?? 0}  •  $_availableSeats seats remaining',
+          'Capacity: $_registeredCount/$_sectionCapacity  •  $_availableSeats seats remaining',
           isGlass,
           icon: LucideIcons.users,
         ),
