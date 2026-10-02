@@ -1,7 +1,7 @@
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT extensions.plan(50);
+SELECT extensions.plan(53);
 
 -- Isolated synthetic fixture; auth triggers give every account the default
 -- guest role before the test assigns a canonical role explicitly.
@@ -112,18 +112,16 @@ SELECT extensions.is((SELECT count(*)::integer FROM public.posts WHERE content =
 SELECT extensions.ok(NOT has_column_privilege('authenticated', 'public.profiles', 'roles', 'UPDATE'), 'profile roles are not directly writable');
 SELECT extensions.ok(NOT has_column_privilege('authenticated', 'public.profiles', 'national_id', 'SELECT'), 'national ID is not directly readable');
 SELECT extensions.ok(NOT has_table_privilege('authenticated', 'public.user_roles', 'INSERT') AND NOT has_table_privilege('authenticated', 'public.user_roles', 'UPDATE') AND NOT has_table_privilege('authenticated', 'public.user_roles', 'DELETE'), 'clients cannot mutate canonical role assignments');
+SELECT extensions.ok(NOT has_table_privilege('authenticated', 'public.student_registrations', 'INSERT'), 'students cannot write final registration rows directly');
+SELECT extensions.ok(NOT has_table_privilege('authenticated', 'public.student_registrations', 'UPDATE'), 'students cannot change registration after confirmation');
+SELECT extensions.ok(NOT has_table_privilege('authenticated', 'public.student_registrations', 'DELETE'), 'students cannot drop a confirmed registration');
 SELECT extensions.throws_ok($$INSERT INTO public.student_registrations(student_id, semester, section_name, sub_section_name) VALUES ('40000000-0000-4000-8000-000000000002', 'p4-evil', 'X', 'X')$$, '42501', NULL, 'student cannot register another student');
-INSERT INTO public.student_registrations (student_id, semester, section_name, sub_section_name)
-VALUES ('40000000-0000-4000-8000-000000000001', 'p4-self', 'A', '1');
-SELECT extensions.is((SELECT count(*)::integer FROM public.student_registrations WHERE student_id = '40000000-0000-4000-8000-000000000001' AND semester = 'p4-self'), 1, 'student inserts their own registration');
-UPDATE public.student_registrations SET section_name = 'A-updated'
-WHERE student_id = '40000000-0000-4000-8000-000000000001' AND semester = 'p4-self';
-SELECT extensions.is((SELECT section_name FROM public.student_registrations WHERE student_id = '40000000-0000-4000-8000-000000000001' AND semester = 'p4-self'), 'A-updated', 'student updates their own registration');
-DELETE FROM public.student_registrations WHERE student_id = '40000000-0000-4000-8000-000000000001' AND semester = 'p4-self';
-SELECT extensions.is((SELECT count(*)::integer FROM public.student_registrations WHERE student_id = '40000000-0000-4000-8000-000000000001' AND semester = 'p4-self'), 0, 'student deletes their own registration');
+SELECT extensions.throws_ok($$INSERT INTO public.student_registrations(student_id, semester, section_name, sub_section_name) VALUES ('40000000-0000-4000-8000-000000000001', 'p4-self', 'A', '1')$$, '42501', NULL, 'student must use atomic confirmation even for their own row');
+SELECT extensions.throws_ok($$UPDATE public.student_registrations SET section_name = 'A-updated' WHERE student_id = '40000000-0000-4000-8000-000000000001'$$, '42501', NULL, 'student cannot alter a confirmed cohort');
+SELECT extensions.throws_ok($$DELETE FROM public.student_registrations WHERE student_id = '40000000-0000-4000-8000-000000000001'$$, '42501', NULL, 'student cannot remove a confirmed registration');
 UPDATE public.notifications SET is_read = true WHERE user_id = '40000000-0000-4000-8000-000000000001';
 SELECT extensions.ok((SELECT is_read FROM public.notifications WHERE user_id = '40000000-0000-4000-8000-000000000001'), 'student updates their own notification state');
-SELECT extensions.throws_ok($$UPDATE public.student_registrations SET student_id = '40000000-0000-4000-8000-000000000002' WHERE student_id = '40000000-0000-4000-8000-000000000001' AND semester = 'p4'$$, '42501', NULL, 'student cannot transfer a self-owned row to another student');
+SELECT extensions.throws_ok($$UPDATE public.student_registrations SET student_id = '40000000-0000-4000-8000-000000000002' WHERE student_id = '40000000-0000-4000-8000-000000000001' AND semester = 'p4'$$, '42501', NULL, 'student cannot transfer a registration outside atomic confirmation');
 SELECT extensions.throws_ok($$INSERT INTO public.posts(author_id, content) VALUES ('40000000-0000-4000-8000-000000000001', 'not authorized')$$, '42501', NULL, 'student without posts.create cannot publish posts');
 SELECT extensions.throws_ok($$INSERT INTO public.registration_requests(student_id, advisor_id, semester, status) VALUES ('40000000-0000-4000-8000-000000000001', '40000000-0000-4000-8000-000000000003', 'p4-hijack', 'pending')$$, '42501', NULL, 'student cannot expose their request to an unassigned advisor');
 SELECT extensions.throws_ok($$INSERT INTO public.registration_request_courses(request_id, course_id) SELECT id, '43000000-0000-4000-8000-000000000002' FROM public.registration_requests WHERE student_id = '40000000-0000-4000-8000-000000000001' AND semester = 'p4'$$, '42501', NULL, 'student cannot add a cross-college course to a registration request');
