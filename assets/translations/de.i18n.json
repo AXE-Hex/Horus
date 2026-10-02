@@ -8,7 +8,24 @@
   },
   "navigation": {
     "more": "Mehr",
-    "university": "Universität"
+    "university": "Universität",
+    "feed": "Feed",
+    "messages": "Nachrichten",
+    "courses": "Kurse",
+    "university_academic": "Akademisches",
+    "university_services": "Dienste",
+    "university_operations": "Betrieb",
+    "profile_identity": "Identität",
+    "profile_settings": "Einstellungen",
+    "profile_security": "Sicherheit",
+    "profile_help": "Hilfe",
+    "view_profile": "Profil",
+    "digital_id": "Digitaler Ausweis",
+    "active_sessions": "Aktive Sitzungen",
+    "about": "Über",
+    "app_navigation": "Hauptnavigation",
+    "destination_unavailable": "Dieser Bereich ist mit Ihrem aktuellen Zugriff nicht verfügbar.",
+    "advisor_assignments": "Beraterzuweisungen"
   },
   "welcome": {
     "title": "Willkommen bei Horus",

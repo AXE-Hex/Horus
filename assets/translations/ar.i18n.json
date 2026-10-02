@@ -8,7 +8,24 @@
   },
   "navigation": {
     "more": "المزيد",
-    "university": "الجامعة"
+    "university": "الجامعة",
+    "feed": "المنشورات",
+    "messages": "الرسائل",
+    "courses": "المقررات",
+    "university_academic": "الشؤون الأكاديمية",
+    "university_services": "الخدمات",
+    "university_operations": "العمليات المؤسسية",
+    "profile_identity": "الهوية",
+    "profile_settings": "الإعدادات",
+    "profile_security": "الأمان",
+    "profile_help": "المساعدة",
+    "view_profile": "الملف الشخصي",
+    "digital_id": "الهوية الرقمية",
+    "active_sessions": "الجلسات النشطة",
+    "about": "حول التطبيق",
+    "app_navigation": "التنقل الرئيسي",
+    "destination_unavailable": "هذا القسم غير متاح للصلاحيات الحالية.",
+    "advisor_assignments": "تكليف المرشدين"
   },
   "welcome": {
     "title": "مرحبا بك في حورس",

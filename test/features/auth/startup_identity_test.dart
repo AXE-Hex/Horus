@@ -50,21 +50,21 @@ void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
   for (final scenario in <(String, AuthState, String)>[
     ('signed out', const AuthState(), '/welcome'),
-    ('student', fixtureAuth(), '/dashboard'),
+    ('student without Feed admission', fixtureAuth(), '/university'),
     (
       'professor',
       fixtureAuth(role: UserRole.professor, permissions: {'grades.manage'}),
-      '/professor-dashboard',
+      '/university',
     ),
     (
       'dean',
       fixtureAuth(role: UserRole.dean, permissions: {'courses.manage'}),
-      '/control',
+      '/courses',
     ),
     (
       'rector',
       fixtureAuth(role: UserRole.rector, permissions: {'courses.manage'}),
-      '/control',
+      '/courses',
     ),
     (
       'guest',
@@ -85,6 +85,9 @@ void main() {
             '/dashboard',
             '/professor-dashboard',
             '/control',
+            '/university',
+            '/feed',
+            '/courses',
             '/access-pending',
           ])
             GoRoute(

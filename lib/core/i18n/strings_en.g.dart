@@ -115,6 +115,57 @@ class TranslationsNavigationEn {
 
 	/// en: 'University'
 	String get university => 'University';
+
+	/// en: 'Feed'
+	String get feed => 'Feed';
+
+	/// en: 'Messages'
+	String get messages => 'Messages';
+
+	/// en: 'Courses'
+	String get courses => 'Courses';
+
+	/// en: 'Academic'
+	String get university_academic => 'Academic';
+
+	/// en: 'Services'
+	String get university_services => 'Services';
+
+	/// en: 'Operations'
+	String get university_operations => 'Operations';
+
+	/// en: 'Identity'
+	String get profile_identity => 'Identity';
+
+	/// en: 'Settings'
+	String get profile_settings => 'Settings';
+
+	/// en: 'Security'
+	String get profile_security => 'Security';
+
+	/// en: 'Help'
+	String get profile_help => 'Help';
+
+	/// en: 'Profile'
+	String get view_profile => 'Profile';
+
+	/// en: 'Digital ID'
+	String get digital_id => 'Digital ID';
+
+	/// en: 'Active sessions'
+	String get active_sessions => 'Active sessions';
+
+	/// en: 'About'
+	String get about => 'About';
+
+	/// en: 'Primary navigation'
+	String get app_navigation => 'Primary navigation';
+
+	/// en: 'This area is not available for your current access.'
+	String get destination_unavailable => 'This area is not available for your current access.';
+
+	/// en: 'Advisor assignments'
+	String get advisor_assignments => 'Advisor assignments';
 }
 
 // Path: welcome
@@ -4616,6 +4667,23 @@ extension on Translations {
 			'common.back' => 'Back',
 			'navigation.more' => 'More',
 			'navigation.university' => 'University',
+			'navigation.feed' => 'Feed',
+			'navigation.messages' => 'Messages',
+			'navigation.courses' => 'Courses',
+			'navigation.university_academic' => 'Academic',
+			'navigation.university_services' => 'Services',
+			'navigation.university_operations' => 'Operations',
+			'navigation.profile_identity' => 'Identity',
+			'navigation.profile_settings' => 'Settings',
+			'navigation.profile_security' => 'Security',
+			'navigation.profile_help' => 'Help',
+			'navigation.view_profile' => 'Profile',
+			'navigation.digital_id' => 'Digital ID',
+			'navigation.active_sessions' => 'Active sessions',
+			'navigation.about' => 'About',
+			'navigation.app_navigation' => 'Primary navigation',
+			'navigation.destination_unavailable' => 'This area is not available for your current access.',
+			'navigation.advisor_assignments' => 'Advisor assignments',
 			'welcome.title' => 'Welcome To Horus',
 			'welcome.subtitle' => 'Light up your world with meaningful connections.',
 			'welcome.get_started' => 'Get Started',
@@ -5104,6 +5172,8 @@ extension on Translations {
 			'roles.names.professor' => 'Professor / Instructor',
 			'roles.names.lecturer' => 'Lecturer',
 			'roles.names.teaching_assistant' => 'Teaching Assistant',
+			_ => null,
+		} ?? switch (path) {
 			'roles.names.registrar_officer' => 'Registrar Officer',
 			'roles.names.academic_advisor' => 'Academic Advisor',
 			'roles.names.librarian' => 'Librarian',
@@ -5121,8 +5191,6 @@ extension on Translations {
 			'roles.descriptions.dean' => 'Head of a college/faculty',
 			'roles.descriptions.department_head' => 'Head of an academic department',
 			'roles.descriptions.academic_coordinator' => 'Coordinates academic programs and scheduling',
-			_ => null,
-		} ?? switch (path) {
 			'roles.descriptions.professor' => 'Faculty member who teaches and manages courses',
 			'roles.descriptions.lecturer' => 'Teaches courses without full professor privileges',
 			'roles.descriptions.teaching_assistant' => 'Assists professors with grading, labs, and tutorials',
@@ -5618,6 +5686,8 @@ extension on Translations {
 			'students.offline_copy' => 'Offline Copy',
 			'students.scan_for_secure_access' => 'Scan for Secure Access',
 			'students.send' => 'Send',
+			_ => null,
+		} ?? switch (path) {
 			'students.settings' => 'Settings',
 			'students.share_identity' => 'Share Identity',
 			'students.smart_digital_id' => 'Smart Digital ID',
@@ -5635,8 +5705,6 @@ extension on Translations {
 			'extracted.full_name' => 'Full Name',
 			'extracted.required' => 'Required',
 			'extracted.email' => 'Email',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.phone_number' => 'Phone Number',
 			'extracted.national_id' => 'National ID',
 			'extracted.about_me' => 'About Me',

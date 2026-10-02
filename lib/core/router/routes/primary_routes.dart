@@ -1,0 +1,78 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:horus/features/academic/presentation/screens/courses_screen.dart';
+import 'package:horus/features/feed/presentation/screens/feed_screen.dart';
+import 'package:horus/features/messaging/presentation/screens/conversation_list_screen.dart';
+import 'package:horus/features/messaging/presentation/screens/conversation_thread_screen.dart';
+import 'package:horus/features/navigation/presentation/screens/domain_landing_screen.dart';
+import 'package:horus/core/navigation/horus_primary_destination.dart';
+
+final List<StatefulShellBranch> horusPrimaryBranches = [
+  StatefulShellBranch(
+    navigatorKey: feedNavigatorKey,
+    restorationScopeId: 'horus-feed',
+    routes: [
+      GoRoute(path: '/feed', builder: (context, state) => const FeedScreen()),
+    ],
+  ),
+  StatefulShellBranch(
+    navigatorKey: messagesNavigatorKey,
+    restorationScopeId: 'horus-messages',
+    routes: [
+      GoRoute(
+        path: '/conversations',
+        builder: (context, state) => const ConversationListScreen(),
+        routes: [
+          GoRoute(
+            path: ':conversationId',
+            builder: (context, state) => ConversationThreadScreen(
+              conversationId: state.pathParameters['conversationId']!,
+            ),
+          ),
+        ],
+      ),
+    ],
+  ),
+  StatefulShellBranch(
+    navigatorKey: coursesNavigatorKey,
+    restorationScopeId: 'horus-courses',
+    routes: [
+      GoRoute(
+        path: '/courses',
+        builder: (context, state) => const CoursesScreen(),
+      ),
+    ],
+  ),
+  StatefulShellBranch(
+    navigatorKey: universityNavigatorKey,
+    restorationScopeId: 'horus-university',
+    routes: [
+      GoRoute(
+        path: '/university',
+        builder: (context, state) => const DomainLandingScreen(
+          destination: HorusPrimaryDestination.university,
+        ),
+      ),
+    ],
+  ),
+  StatefulShellBranch(
+    navigatorKey: moreNavigatorKey,
+    restorationScopeId: 'horus-more',
+    routes: [
+      GoRoute(
+        path: '/more',
+        builder: (context, state) => const DomainLandingScreen(
+          destination: HorusPrimaryDestination.more,
+        ),
+      ),
+    ],
+  ),
+];
+
+final feedNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'feed');
+final messagesNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'messages');
+final coursesNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'courses');
+final universityNavigatorKey = GlobalKey<NavigatorState>(
+  debugLabel: 'university',
+);
+final moreNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'more');

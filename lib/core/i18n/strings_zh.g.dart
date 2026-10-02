@@ -100,6 +100,23 @@ class _TranslationsNavigationZh extends TranslationsNavigationEn {
 	// Translations
 	@override String get more => '更多';
 	@override String get university => '大学';
+	@override String get feed => '动态';
+	@override String get messages => '消息';
+	@override String get courses => '课程';
+	@override String get university_academic => '学术事务';
+	@override String get university_services => '服务';
+	@override String get university_operations => '机构运营';
+	@override String get profile_identity => '身份';
+	@override String get profile_settings => '设置';
+	@override String get profile_security => '安全';
+	@override String get profile_help => '帮助';
+	@override String get view_profile => '个人资料';
+	@override String get digital_id => '数字证件';
+	@override String get active_sessions => '活动会话';
+	@override String get about => '关于';
+	@override String get app_navigation => '主导航';
+	@override String get destination_unavailable => '当前权限无法访问此区域。';
+	@override String get advisor_assignments => '导师分配';
 }
 
 // Path: welcome
@@ -1967,6 +1984,23 @@ extension on TranslationsZh {
 			'common.back' => '返回',
 			'navigation.more' => '更多',
 			'navigation.university' => '大学',
+			'navigation.feed' => '动态',
+			'navigation.messages' => '消息',
+			'navigation.courses' => '课程',
+			'navigation.university_academic' => '学术事务',
+			'navigation.university_services' => '服务',
+			'navigation.university_operations' => '机构运营',
+			'navigation.profile_identity' => '身份',
+			'navigation.profile_settings' => '设置',
+			'navigation.profile_security' => '安全',
+			'navigation.profile_help' => '帮助',
+			'navigation.view_profile' => '个人资料',
+			'navigation.digital_id' => '数字证件',
+			'navigation.active_sessions' => '活动会话',
+			'navigation.about' => '关于',
+			'navigation.app_navigation' => '主导航',
+			'navigation.destination_unavailable' => '当前权限无法访问此区域。',
+			'navigation.advisor_assignments' => '导师分配',
 			'welcome.title' => '欢迎来到 Horus',
 			'welcome.subtitle' => '用有意义的联系点亮你的世界。',
 			'welcome.get_started' => '开始使用',
@@ -2455,6 +2489,8 @@ extension on TranslationsZh {
 			'roles.names.department_head' => '系主任',
 			'roles.names.professor' => '教授/讲师',
 			'roles.names.lecturer' => '讲师',
+			_ => null,
+		} ?? switch (path) {
 			'roles.names.teaching_assistant' => '助教',
 			'roles.names.registrar_officer' => '登记官',
 			'roles.names.academic_advisor' => '学术顾问',
@@ -2472,8 +2508,6 @@ extension on TranslationsZh {
 			'roles.descriptions.rector' => '大学校长拥有全面的学术监督权',
 			'roles.descriptions.dean' => '学院/学院院长',
 			'roles.descriptions.department_head' => '学术部门负责人',
-			_ => null,
-		} ?? switch (path) {
 			'roles.descriptions.academic_coordinator' => '协调学术课程和日程安排',
 			'roles.descriptions.professor' => '教授和管理课程的教员',
 			'roles.descriptions.lecturer' => '在没有完全教授特权的情况下教授课程',
@@ -2969,6 +3003,8 @@ extension on TranslationsZh {
 			'students.settings' => '设置',
 			'students.smart_digital_id' => '智能数字身份证',
 			'students.id_unavailable' => '此账户暂无电子身份信息。',
+			_ => null,
+		} ?? switch (path) {
 			'students.student' => '学生',
 			'students.status' => '地位',
 			'students.utilities' => '公用事业',
@@ -2986,8 +3022,6 @@ extension on TranslationsZh {
 			'extracted.role' => '角色',
 			'extracted.choose_from_gallery' => '从图库中选择',
 			'extracted.phone_number' => '电话号码',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.user' => '用户',
 			'extracted.account' => '帐户',
 			'extracted.appearance' => '外貌',

@@ -184,7 +184,7 @@ void main() {
             permissions: {'grades.manage', 'profiles.read'},
           ),
         ),
-        '/home',
+        '/feed',
       );
       expect(
         resolveInitialDestination(
@@ -193,7 +193,7 @@ void main() {
             permissions: {'profiles.read', 'colleges.manage'},
           ),
         ),
-        '/home',
+        '/feed',
       );
       expect(
         resolveInitialDestination(
@@ -202,7 +202,7 @@ void main() {
             permissions: {'registration.manage', 'profiles.read'},
           ),
         ),
-        '/home',
+        '/feed',
       );
       expect(
         resolveInitialDestination(

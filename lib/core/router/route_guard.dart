@@ -13,8 +13,14 @@ const Set<String> publicRoutes = {
   '/guest-registration',
 };
 
+/// Root containers expose only the app's domain organization. Feature actions
+/// and every linked destination keep their existing capability checks.
+const Set<String> shellRootRoutes = {'/university', '/more'};
+
 /// Client-side navigation capabilities. Database RLS/RPC remains authoritative.
 const Map<String, Set<RolePermission>> routeCapabilities = {
+  '/university': {},
+  '/more': {},
   '/home': {RolePermission.viewProfile},
   '/colleges-selection': {RolePermission.viewProfile},
   '/control': {
@@ -114,6 +120,7 @@ Set<RolePermission>? requiredCapabilitiesForRoute(String path) =>
         : null);
 
 bool canAccessRoute(String path, Set<String> permissionCodes) {
+  if (shellRootRoutes.contains(path)) return true;
   final required = requiredCapabilitiesForRoute(path);
   if (required == null || required.isEmpty) return false;
   return required.any(
@@ -123,6 +130,7 @@ bool canAccessRoute(String path, Set<String> permissionCodes) {
 
 bool canAccessRouteForState(String path, AuthState authState) {
   if (!authState.hasRole) return false;
+  if (shellRootRoutes.contains(path)) return true;
   final required = requiredCapabilitiesForRoute(path);
   if (required == null || required.isEmpty) return false;
   return required.any(authState.hasPermission);
@@ -133,35 +141,24 @@ String resolveInitialDestination(AuthState authState) {
   if (authState.isLoading) return '/splash';
   if (!authState.hasRole) return '/access-pending';
 
-  final permissions = authState.permissionCodes;
-  if (permissions.contains(RolePermission.viewProfile.code)) return '/home';
-  if (authState.profile!.roles.any(
-        (role) => role.category == RoleCategory.academicLeadership,
-      ) &&
-      canAccessRoute('/control', permissions)) {
-    return '/control';
+  if (canAccessRouteForState('/feed', authState)) return '/feed';
+  if (canAccessRouteForState('/courses', authState)) return '/courses';
+  if (canAccessRouteForState('/conversations', authState)) {
+    return '/conversations';
   }
-  if (permissions.contains(RolePermission.adviseStudents.code)) {
-    return '/advisor-approval';
+  if ([
+    '/profile',
+    '/settings',
+    '/biometrics',
+    '/sessions',
+    '/notifications',
+    '/support',
+  ].any((path) => canAccessRouteForState(path, authState))) {
+    return '/more';
   }
-  if (permissions.contains(RolePermission.manageEnrollments.code)) {
-    return '/registration';
-  }
-  if (permissions.contains(RolePermission.manageGrades.code)) {
-    return '/professor-dashboard';
-  }
-  if (permissions.contains(RolePermission.viewGrades.code)) return '/dashboard';
-  if (permissions.contains(RolePermission.accessForums.code)) return '/forums';
-  if (permissions.contains(RolePermission.manageCourses.code) ||
-      permissions.contains(RolePermission.enrollCourses.code)) {
-    return '/courses';
-  }
-  if (permissions.contains(RolePermission.editOwnProfile.code)) {
-    return '/settings';
-  }
-  if (permissions.contains(RolePermission.viewNotifications.code)) {
-    return '/notifications';
-  }
+  // A role without a Feed, Courses, or Messages grant still enters the same
+  // university service organization; the landing surface filters its actions.
+  if (authState.permissionCodes.isNotEmpty) return '/university';
   return '/access-pending';
 }
 

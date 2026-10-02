@@ -8,7 +8,24 @@
   },
   "navigation": {
     "more": "更多",
-    "university": "大学"
+    "university": "大学",
+    "feed": "动态",
+    "messages": "消息",
+    "courses": "课程",
+    "university_academic": "学术事务",
+    "university_services": "服务",
+    "university_operations": "机构运营",
+    "profile_identity": "身份",
+    "profile_settings": "设置",
+    "profile_security": "安全",
+    "profile_help": "帮助",
+    "view_profile": "个人资料",
+    "digital_id": "数字证件",
+    "active_sessions": "活动会话",
+    "about": "关于",
+    "app_navigation": "主导航",
+    "destination_unavailable": "当前权限无法访问此区域。",
+    "advisor_assignments": "导师分配"
   },
   "welcome": {
     "title": "欢迎来到 Horus",

@@ -100,6 +100,23 @@ class _TranslationsNavigationAr extends TranslationsNavigationEn {
 	// Translations
 	@override String get more => 'المزيد';
 	@override String get university => 'الجامعة';
+	@override String get feed => 'المنشورات';
+	@override String get messages => 'الرسائل';
+	@override String get courses => 'المقررات';
+	@override String get university_academic => 'الشؤون الأكاديمية';
+	@override String get university_services => 'الخدمات';
+	@override String get university_operations => 'العمليات المؤسسية';
+	@override String get profile_identity => 'الهوية';
+	@override String get profile_settings => 'الإعدادات';
+	@override String get profile_security => 'الأمان';
+	@override String get profile_help => 'المساعدة';
+	@override String get view_profile => 'الملف الشخصي';
+	@override String get digital_id => 'الهوية الرقمية';
+	@override String get active_sessions => 'الجلسات النشطة';
+	@override String get about => 'حول التطبيق';
+	@override String get app_navigation => 'التنقل الرئيسي';
+	@override String get destination_unavailable => 'هذا القسم غير متاح للصلاحيات الحالية.';
+	@override String get advisor_assignments => 'تكليف المرشدين';
 }
 
 // Path: welcome
@@ -2040,6 +2057,23 @@ extension on TranslationsAr {
 			'common.back' => 'رجوع',
 			'navigation.more' => 'المزيد',
 			'navigation.university' => 'الجامعة',
+			'navigation.feed' => 'المنشورات',
+			'navigation.messages' => 'الرسائل',
+			'navigation.courses' => 'المقررات',
+			'navigation.university_academic' => 'الشؤون الأكاديمية',
+			'navigation.university_services' => 'الخدمات',
+			'navigation.university_operations' => 'العمليات المؤسسية',
+			'navigation.profile_identity' => 'الهوية',
+			'navigation.profile_settings' => 'الإعدادات',
+			'navigation.profile_security' => 'الأمان',
+			'navigation.profile_help' => 'المساعدة',
+			'navigation.view_profile' => 'الملف الشخصي',
+			'navigation.digital_id' => 'الهوية الرقمية',
+			'navigation.active_sessions' => 'الجلسات النشطة',
+			'navigation.about' => 'حول التطبيق',
+			'navigation.app_navigation' => 'التنقل الرئيسي',
+			'navigation.destination_unavailable' => 'هذا القسم غير متاح للصلاحيات الحالية.',
+			'navigation.advisor_assignments' => 'تكليف المرشدين',
 			'welcome.title' => 'مرحبا بك في حورس',
 			'welcome.subtitle' => 'أنر عالمك باتصالات ذات مغزى.',
 			'welcome.get_started' => 'ابدأ الآن',
@@ -2528,6 +2562,8 @@ extension on TranslationsAr {
 			'roles.names.academic_coordinator' => 'المنسق الأكاديمي',
 			'roles.names.professor' => 'عضو هيئة تدريس',
 			'roles.names.lecturer' => 'محاضر',
+			_ => null,
+		} ?? switch (path) {
 			'roles.names.teaching_assistant' => 'معيد / مساعد باحث',
 			'roles.names.registrar_officer' => 'مشرف القبول والتسجيل',
 			'roles.names.academic_advisor' => 'المرشد الأكاديمي',
@@ -2545,8 +2581,6 @@ extension on TranslationsAr {
 			'roles.descriptions.rector' => 'مدير الجامعة مع إشراف أكاديمي كامل',
 			'roles.descriptions.dean' => 'رئيس كلية أو مجمع أكاديمي',
 			'roles.descriptions.department_head' => 'رئيس قسم أكاديمي',
-			_ => null,
-		} ?? switch (path) {
 			'roles.descriptions.academic_coordinator' => 'تنسيق البرامج الأكاديمية والجداول',
 			'roles.descriptions.professor' => 'عضو هيئة تدريس يقوم بالتدريس وإدارة المقررات',
 			'roles.descriptions.lecturer' => 'يقوم بالتدريس بدون صلاحيات الأستاذ الكاملة',
@@ -3042,6 +3076,8 @@ extension on TranslationsAr {
 			'enrollment.registration_date' => 'تاريخ التسجيل',
 			'enrollment.search_students' => 'بحث عن الطلاب...',
 			'enrollment.filter_all' => 'الجميع',
+			_ => null,
+		} ?? switch (path) {
 			'enrollment.filter_pending' => 'قيد الانتظار',
 			'enrollment.filter_rejected' => 'مرفوض',
 			'enrollment.filter_approved' => 'موافقة',
@@ -3059,8 +3095,6 @@ extension on TranslationsAr {
 			'enrollment.save' => 'يحفظ',
 			'enrollment.cancel' => 'يلغي',
 			'enrollment.invoice_date' => 'تاريخ',
-			_ => null,
-		} ?? switch (path) {
 			'enrollment.invoice_id' => 'معرف الفاتورة',
 			'enrollment.invoice_amount' => 'كمية',
 			'enrollment.invoice_paid' => 'مدفوع',

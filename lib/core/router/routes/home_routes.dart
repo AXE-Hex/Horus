@@ -1,5 +1,4 @@
 import 'package:go_router/go_router.dart';
-import 'package:horus/features/home/presentation/screens/home_screen.dart';
 import 'package:horus/features/home/presentation/screens/control_dashboard_screen.dart';
 import 'package:horus/features/students/presentation/screens/digital_id_screen.dart';
 import 'package:horus/features/students/presentation/screens/student_dashboard_screen.dart';
@@ -17,7 +16,7 @@ final List<RouteBase> homeRoutes = [
     path: '/dashboard',
     builder: (context, state) => const DashboardScreen(),
   ),
-  GoRoute(path: '/home', builder: (context, state) => const HomeScreen()),
+  GoRoute(path: '/home', redirect: (context, state) => '/feed'),
   GoRoute(
     path: '/digital-id',
     builder: (context, state) {

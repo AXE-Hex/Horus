@@ -100,6 +100,23 @@ class _TranslationsNavigationDe extends TranslationsNavigationEn {
 	// Translations
 	@override String get more => 'Mehr';
 	@override String get university => 'Universität';
+	@override String get feed => 'Feed';
+	@override String get messages => 'Nachrichten';
+	@override String get courses => 'Kurse';
+	@override String get university_academic => 'Akademisches';
+	@override String get university_services => 'Dienste';
+	@override String get university_operations => 'Betrieb';
+	@override String get profile_identity => 'Identität';
+	@override String get profile_settings => 'Einstellungen';
+	@override String get profile_security => 'Sicherheit';
+	@override String get profile_help => 'Hilfe';
+	@override String get view_profile => 'Profil';
+	@override String get digital_id => 'Digitaler Ausweis';
+	@override String get active_sessions => 'Aktive Sitzungen';
+	@override String get about => 'Über';
+	@override String get app_navigation => 'Hauptnavigation';
+	@override String get destination_unavailable => 'Dieser Bereich ist mit Ihrem aktuellen Zugriff nicht verfügbar.';
+	@override String get advisor_assignments => 'Beraterzuweisungen';
 }
 
 // Path: welcome
@@ -1967,6 +1984,23 @@ extension on TranslationsDe {
 			'common.back' => 'Zurück',
 			'navigation.more' => 'Mehr',
 			'navigation.university' => 'Universität',
+			'navigation.feed' => 'Feed',
+			'navigation.messages' => 'Nachrichten',
+			'navigation.courses' => 'Kurse',
+			'navigation.university_academic' => 'Akademisches',
+			'navigation.university_services' => 'Dienste',
+			'navigation.university_operations' => 'Betrieb',
+			'navigation.profile_identity' => 'Identität',
+			'navigation.profile_settings' => 'Einstellungen',
+			'navigation.profile_security' => 'Sicherheit',
+			'navigation.profile_help' => 'Hilfe',
+			'navigation.view_profile' => 'Profil',
+			'navigation.digital_id' => 'Digitaler Ausweis',
+			'navigation.active_sessions' => 'Aktive Sitzungen',
+			'navigation.about' => 'Über',
+			'navigation.app_navigation' => 'Hauptnavigation',
+			'navigation.destination_unavailable' => 'Dieser Bereich ist mit Ihrem aktuellen Zugriff nicht verfügbar.',
+			'navigation.advisor_assignments' => 'Beraterzuweisungen',
 			'welcome.title' => 'Willkommen bei Horus',
 			'welcome.subtitle' => 'Erleuchten Sie Ihre Welt mit bedeutungsvollen Verbindungen.',
 			'welcome.get_started' => 'Loslegen',
@@ -2455,6 +2489,8 @@ extension on TranslationsDe {
 			'roles.names.professor' => 'Professor / Dozent',
 			'roles.names.teaching_assistant' => 'Lehrassistent',
 			'roles.names.dean' => 'Dean',
+			_ => null,
+		} ?? switch (path) {
 			'roles.names.academic_advisor' => 'Akademischer Berater',
 			'roles.names.registrar_officer' => 'Standesbeamter',
 			'roles.names.lecturer' => 'Dozent',
@@ -2472,8 +2508,6 @@ extension on TranslationsDe {
 			'roles.descriptions.department_head' => 'Leiter einer wissenschaftlichen Abteilung',
 			'roles.descriptions.rector' => 'Universitätspräsident mit voller akademischer Aufsicht',
 			'roles.descriptions.dean' => 'Leiter einer Hochschule/Fakultät',
-			_ => null,
-		} ?? switch (path) {
 			'roles.descriptions.teaching_assistant' => 'Unterstützt Professoren bei der Benotung, Laboren und Tutorials',
 			'roles.descriptions.academic_coordinator' => 'Koordiniert akademische Programme und Terminplanung',
 			'roles.descriptions.professor' => 'Fakultätsmitglied, das Kurse unterrichtet und verwaltet',
@@ -2969,6 +3003,8 @@ extension on TranslationsDe {
 			'students.share_identity' => 'Identität teilen',
 			'students.settings' => 'Einstellungen',
 			'students.smart_digital_id' => 'Intelligente digitale ID',
+			_ => null,
+		} ?? switch (path) {
 			'students.id_unavailable' => 'Digitale Ausweisdaten sind für dieses Konto nicht verfügbar.',
 			'students.student' => 'Student',
 			'students.status' => 'Status',
@@ -2986,8 +3022,6 @@ extension on TranslationsDe {
 			'extracted.phone_number' => 'Telefonnummer',
 			'extracted.role' => 'Rolle',
 			'extracted.about_me' => 'Über mich',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.save_changes' => 'Änderungen speichern',
 			'extracted.active' => 'Aktiv',
 			'extracted.account' => 'Konto',

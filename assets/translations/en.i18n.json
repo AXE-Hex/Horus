@@ -8,7 +8,24 @@
   },
   "navigation": {
     "more": "More",
-    "university": "University"
+    "university": "University",
+    "feed": "Feed",
+    "messages": "Messages",
+    "courses": "Courses",
+    "university_academic": "Academic",
+    "university_services": "Services",
+    "university_operations": "Operations",
+    "profile_identity": "Identity",
+    "profile_settings": "Settings",
+    "profile_security": "Security",
+    "profile_help": "Help",
+    "view_profile": "Profile",
+    "digital_id": "Digital ID",
+    "active_sessions": "Active sessions",
+    "about": "About",
+    "app_navigation": "Primary navigation",
+    "destination_unavailable": "This area is not available for your current access.",
+    "advisor_assignments": "Advisor assignments"
   },
   "welcome": {
     "title": "Welcome To Horus",
