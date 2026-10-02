@@ -1,12 +1,71 @@
-# UI-A0 Dashboard / Legacy Inventory
+# UI-A0 Dashboard and Legacy Function Inventory
 
-Current source inventory only. No dashboard route, class or component is removed or renamed.
+Current dashboard routes are retained and documented as existing architecture. Future-domain column is a migration mapping only; nothing has been moved or removed.
 
-| Surface | File / route | Current functionality | Information / actions | Dependents | Unique functionality / shortcut aggregation | Preserve for migration |
-|---|---|---|---|---|---|---|
-| Student dashboard (`DashboardScreen`) | `lib/features/students/presentation/screens/student_dashboard_screen.dart`, `/dashboard` | Student academic hub assembled from part files. | Academic section: transcript, progress, action plan, subject result; enrollment: courses, registration, invoices/payment; utilities: tutorials, biometrics, notifications, forums, support; digital ID card section. | HomeScreen role-gated destination; dashboard action widget library; each linked feature route. | Both summary/hub content and shortcut aggregation. | Every service destination, student identity/ID content, current visibility gates, and grouping across academic/enrollment/utilities. |
-| Control dashboard (`ControlDashboardScreen`) | `lib/features/home/presentation/screens/control_dashboard_screen.dart`, `/control` | Leadership/management landing and shortcuts assembled from a permission-filtered action tuple list. | Current action destinations include professor dashboard, advisor approval, dean assignment, registration, schedule builder, settings; exact visible set follows `canAccessRoute`. | Home startup destination resolution and route guard permissions; destination screens. | Primarily shortcut aggregation; route-specific screens own workflows. | Each shortcut and permission mapping; determine whether its data/action is duplicated elsewhere before migration. |
-| Professor dashboard (`ProfessorDashboardScreen`) | `lib/features/academic/presentation/screens/professor_dashboard_screen.dart`, `/professor-dashboard` | Course/professor summary and management entry points. `profile` is optional in current constructor/route builder, while subordinate management routes pass profile via `extra`. | Header, groups, announcements, actions, management components in `professor_dashboard_*.dart`; route links include `/manage-groups`, `/manage-tas`, `/professor-chat`, `/advisor-approval`, `/dean-assignment`. One or more empty tap handlers exist in dashboard parts. | ProfessorProfileScreen and course-scoped repositories; academic routes; access capability `grades.manage` or `courses.manage`. | Mixes professor summary with unique course/group/announcement/management context plus shortcuts. | Course scope, group/TA affordances, announcement content, professor profile linkage, and route payload dependencies. |
-| Shared dashboard action components | `lib/features/shared/presentation/widgets/dashboard_action_widgets.dart` | Reusable section header, grid, horizontal and square action widgets. | Display label/icon/state and invoke callbacks supplied by dashboard part files. | Student dashboard section parts and any future consumers found by references. | Shared presentation primitive, not a destination screen. | Preserve callback meaning and permission-filtered visibility; map before component replacement. |
+## DashboardScreen — `/dashboard` — STUD-058
 
-Search evidence: `rg -ni "dashboard|control dashboard|student dashboard|professor dashboard|dean dashboard|admin dashboard|academic dashboard|management dashboard|kpi dashboard" lib --glob '*.dart'`. Other matches are route guards, translation namespaces, and these component files. No separate Dean/Admin/KPI Dashboard class or route was found in production Dart source.
+Purpose: student-oriented aggregated destination with digital identity card, academic grid, enrollment/finance grid, and utility row. Main data: auth profile, college name, academic summary GPA; title and labels are in `student_dashboard_screen.dart` and parts. Route guard admits any `grades.read`, `grades.manage`, or `students.progress.read`; individual card gates are separately checked by AuthState.
+
+| Current function/action | Route/action | UI permission check | Data shown/used | Future domain |
+|---|---|---|---|---|
+| Digital ID summary card | tap → `/digital-id` with name, student ID, college, specialization, placeholder GPA/level | profiles.read on card control; route currently courses.enroll | full name, student ID, college name, department ID; academic summary GPA is loaded but route extra passes GPA `—`, level `—`; term and expiry display `—` | PROFILE_MORE |
+| Transcript | `/transcript` | grades.read | transcript course/semester records | COURSES |
+| Academic progress | `/progress` | grades.read | requirement completion and totals | COURSES |
+| Degree action plan | `/action-plan` | grades.read | action plan/course progress | COURSES |
+| Subject results | `/subject-result` | grades.read | grade/result analysis | COURSES |
+| Daily schedule | `/schedule` | schedule.read | scheduled course sections by day | COURSES |
+| Attendance | `/attendance` | attendance.read | attendance records and counts | COURSES |
+| Exam schedule | `/exam-schedule` | schedule.read | semester exam schedule | COURSES |
+| Course registration | `/registration` | courses.enroll | registration catalog/status | COURSES |
+| Invoices | `/invoices` | grades.read at dashboard card; target route requires finance.read | invoice list/summary | UNIVERSITY |
+| Payment | `/payment` | courses.enroll at dashboard card; target route requires finance.read | invoice summary/payment options | UNIVERSITY |
+| Tutorials | `/tutorials` | no card-level permission argument; route requires profiles.read | tutorial contents | SHARED |
+| Security | `/biometrics` | profiles.read at card; route requires profiles.self_edit | security/session option links | PROFILE_MORE |
+| Notifications | `/notifications` | notifications.read | user notifications | PROFILE_MORE |
+| Forums | `/forums` | forums.access | forum member/thread summaries | FEED |
+| Support | `/support` | support.submit | support channels | UNIVERSITY |
+
+Evidence: `student_dashboard_academic_sections.dart`, `student_dashboard_action_sections.dart`, `student_dashboard_list_sections.dart`, `student_dashboard_id_section.dart`; route gate in `route_guard.dart`. UI and target route permission mismatches are preserved as findings, not corrected.
+
+## ProfessorDashboardScreen — `/professor-dashboard` — ACAD-011
+
+Purpose: professor summary plus course/group, announcements, quick action and management panels. Route builder accepts optional `ProfessorProfile` extra; screen itself loads `professorProfileProvider`; when null it renders no-data state. Header/profile fields derive from ProfessorProfile.
+
+| Current function/action | Control/target | Permission/source gate | Data | Future domain |
+|---|---|---|---|---|
+| View professor identity/profile header | `_ImmersiveHeader`; no route | courses.manage OR grades.manage route | professor identity and profile | PROFILE_MORE |
+| View stats | Bento cards | same route gate | group student total, rating, TA count, office-hour count/sessions this week | COURSES |
+| View urgent announcements | announcement list; header “view all” empty callback | none shown on screen section | profile.announcements | UNIVERSITY |
+| Manage/view student groups | header pushes `/manage-groups` with profile extra | route groups.manage; parent route only courses.manage OR grades.manage | group name, student count and group details | COURSES |
+| Urgent News quick action | empty `onTap: () {}` | none | no backend call in callback | UNIVERSITY |
+| Upload files | opens CourseFileUploadDialog | dialog has own source path; capability not checked at tap here | course file selection/upload | COURSES |
+| Messages | pushes `/professor-chat` with profile extra | route forums.access | TA team conversation | MESSAGES |
+| Registration requests | conditionally shown when `auth.hasPermission(adviseStudents)`; pushes `/advisor-approval` | students.advise + registration.review route uses any-of | pending request count provider | UNIVERSITY |
+| Advisor assignment | conditionally shown when `auth.hasPermission(assignAdvisors)`; pushes `/dean-assignment` | students.assign_advisor route | unassigned student count scoped to auth college ID | UNIVERSITY |
+| Manage TAs | pushes `/manage-tas` with profile extra | teaching_assistants.manage route | assigned TA list count | COURSES |
+| Shared files | empty `onTap: () {}` | none | profile.sharedFiles count displayed; action has no callback behavior | COURSES |
+
+Evidence: `professor_dashboard_screen.dart`, `professor_dashboard_header.dart`, `professor_dashboard_groups.dart`, `professor_dashboard_announcements.dart`, `professor_dashboard_actions.dart`, `professor_dashboard_management.dart`, and `professor_repository.dart`. Permission and route-gate differences are recorded as implemented.
+
+## ControlDashboardScreen — `/control` — HOME-029
+
+Purpose: capability-filtered shortcuts. Data: signed-in profile fullName and display role names plus localized title/subtitle. Action targets from source tuple list; each target is filtered by `canAccessRouteForState` before display. Settings appbar action is separately exposed.
+
+| Current function/action | Target | UI capability filter | Future domain |
+|---|---|---|---|
+| /dean-assignment | students.assign_advisor | UNIVERSITY |
+| /advisor-approval | registration.review OR students.advise | UNIVERSITY |
+| /registration | courses.enroll OR registration.manage | COURSES |
+| /courses | courses.enroll OR courses.manage | COURSES |
+| /schedule-builder | schedules.manage | COURSES |
+| /professor-dashboard | grades.manage OR courses.manage | COURSES + UNIVERSITY |
+| /attendance | attendance.read OR attendance.manage | COURSES |
+| /invoices | finance.read | UNIVERSITY |
+| /home | profiles.read | PROFILE_MORE |
+| /settings appbar | profiles.self_edit route | PROFILE_MORE |
+
+Evidence: `control_dashboard_screen.dart:15-86`; route guard capability map. Dashboard shortcut labels sometimes refer to an aggregate destination, but the route path and any-of capability filter are explicit.
+
+## Completeness note
+
+Dashboard unique function mapping is source-based. A future dashboard removal must migrate all rows above, including no-op affordances as unresolved user expectations; this audit does not authorize removal.

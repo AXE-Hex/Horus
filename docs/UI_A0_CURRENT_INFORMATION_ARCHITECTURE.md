@@ -1,51 +1,38 @@
 # UI-A0 Current Information Architecture
 
-This documents the current flat GoRouter architecture only. No route or destination is changed.
+Current source architecture only. Flat GoRouter in `lib/core/router/app_router.dart`; public/auth redirect and any-of route capability guard in `lib/core/router/route_guard.dart`. There is no ShellRoute; HomeScreen is a role/permission-filtered shell. Route aliases/payload requirements are in the route matrix.
 
 ```text
-Launch
-└── /splash
-    ├── unauthenticated → /welcome → /language-selection → /login or /guest-registration
-    ├── authenticated without active role → /access-pending
-    └── authenticated with role → resolveInitialDestination(permission/role state)
-        ├── /home (permission-adaptive HomeScreen navigation)
-        │   ├── /dashboard (student academic surface)
-        │   ├── /control (management shortcuts)
-        │   ├── /feed → /create-post, media gallery and post workflows
-        │   ├── /conversations → /conversations/:conversationId
-        │   ├── /courses → /specialization-projects
-        │   ├── /schedule → /schedule-builder, /exam-schedule
-        │   ├── /registration → /invoices → /payment
-        │   ├── /digital-id
-        │   └── /settings → /profile, /change-password, /about, /privacy-policy,
-        │       /biometrics → /sessions, /notifications, /support, /tutorials
-        ├── academic routes: grades, transcript, progress, subject results,
-        │   action plan, attendance, schedule, exams, courses, professor dashboard/profile,
-        │   TA/group management, professor chat
-        ├── enrollment: registration, invoices/payment, advisor approval, dean assignment
-        ├── institutional/onboarding: colleges, college portal/details/departments,
-        │   staff directory/details, department detail, submit rating
-        └── shared: forums, notifications, support, sessions, tutorials
+Launch `/splash`
+├── signed-out → `/welcome` or `/login`
+│   ├── `/language-selection` → `/ui-style-selection` → `/theme-selection` → `/transition` → `/login`
+│   ├── `/guest-registration`
+│   └── `/forgot-password`
+├── signed-in, no role → `/access-pending`
+└── signed-in, role → resolveInitialDestination
+    ├── `/home` — HomeScreen primary shell
+    │   ├── feed `/feed` → `/create-post`; post comments/options; full-screen media gallery candidate
+    │   ├── messages `/conversations` → `/conversations/:conversationId`
+    │   ├── courses `/courses` → `/specialization-projects`
+    │   ├── schedule `/schedule` → `/schedule-builder`, `/exam-schedule`
+    │   ├── university enrollment `/registration` → `/invoices` → `/payment`; advisor review and dean assignment
+    │   ├── digital ID `/digital-id`
+    │   └── profile/settings `/settings` → `/profile`, `/change-password`, `/about`, `/privacy-policy`, `/biometrics`, `/sessions`, `/notifications`, `/support`, `/tutorials`
+    ├── `/dashboard` — DashboardScreen (student academic/services shortcut aggregate)
+    ├── `/control` — ControlDashboardScreen (university control shortcuts)
+    ├── `/professor-dashboard` — ProfessorDashboardScreen (professor groups/stats/management)
+    │   ├── `/professor-profile`, `/manage-groups`, `/manage-tas`, `/professor-chat` (profile extra required on several routes)
+    ├── academic record routes: `/grades`, `/transcript`, `/progress`, `/subject-result`, `/action-plan`, `/attendance`, `/schedule`, `/exam-schedule`
+    ├── enrollment routes: `/registration`, `/payment`, `/invoices`, `/advisor-approval`, `/dean-assignment`
+    ├── institutional routes: `/colleges-selection` → `/college-portal` → `/college-details`, `/college-departments`, `/academic-staff`, `/department-detail`; `/staff-rating-detail` → `/submit-rating`
+    ├── `/forums`
+    └── reusable unrouted `PlaceholderScreen` is not a destination
 ```
 
-## Route behavior
+## Existing dashboard destinations
 
-- `lib/core/router/app_router.dart` concatenates route lists and creates one `GoRouter` at `/splash`; there is no `ShellRoute`/nested route shell.
-- `lib/core/router/route_guard.dart` applies auth redirects, then any-of permission checks for non-public routes. Unknown protected paths deny by default. This is client navigation authorization; backend RLS/RPC remains authoritative.
-- Home destinations are built from current auth role/permission state in `lib/features/home/presentation/screens/home_screen.dart`; `/dashboard` is a role-filtered student entry, while `/control` and `/professor-dashboard` remain current surfaces.
-- `/` and `/welcome` both build `WelcomeScreen`. `/conversations/:conversationId` uses a path parameter. Several detail routes require an in-memory `extra` and render route recovery when absent; see route matrix.
-- Bottom navigation, tabs and sheet workflows are feature-local and not a global shell. Major tab views currently include Courses, Schedule Builder and Invoices filter tabs.
+`/dashboard`, `/control`, and `/professor-dashboard` are current route names and remain in the inventory. Functional migration mapping is isolated in `UI_A0_DASHBOARD_LEGACY_INVENTORY.md`.
 
-## Future-domain mapping only
+## Navigation evidence and limitations
 
-| Current area | Migration mapping (not implemented) |
-|---|---|
-| Feed, create post | FEED |
-| Conversation list/thread, professor chat | MESSAGES |
-| Courses, academic records, schedules, exams, professor tools | COURSES |
-| Colleges, departments, enrollment, finance, advising, institutional management | UNIVERSITY |
-| Profile, digital ID, settings, sessions, security | PROFILE / MORE |
-| Login, welcome, onboarding | AUTH |
-| Splash, transition, shared states | SYSTEM / SHARED |
-
-Dashboard-named surfaces remain part of the current tree and are itemized in `UI_A0_DASHBOARD_LEGACY_INVENTORY.md`.
+`routes.json` contains the GoRouter declaration line, route class, literal screen source paths containing target route strings, extra/state producer requirements, and route admission classification. Literal source discovery can miss computed/indirect navigation; those entries are marked ORPHAN only as “no source literal producer found,” not proof of intentional deletion. External platform deep-link configuration/runtime is not verified.

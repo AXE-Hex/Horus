@@ -1,108 +1,110 @@
-# Horus UI-A0 Complete Application Audit
+# Horus UI-A0B Forensic Source Audit
 
-**Audit date:** 2026-10-02
-**Repository:** `/home/axe/المستندات/app/Horus`
+Audit scope: source-backed inventory completion, with zero application/code/database change.
+
 **Branch:** `feat/s1-student-registration`
-**HEAD before:** `23ddb9d12f2fe10080b5b98880a0db79e21df6b5`
-**Scope:** static, zero-application-change discovery. No code, routes, data, theme, assets, tests, S2/S3, or design system were modified. No push.
+**HEAD before UI-A0B:** `67d249885a2976d9a127ca4b3d0a78a25b213701`
+**Baseline audit commit:** `772ac73b5d09ff6187fdc06b99278ff04099c9ba`
+**Worktree note:** pre-existing tracked deletion `docs/DESIGN_SYSTEM.md` and untracked root `DESIGN_SYSTEM.md`, logos, and `flutter run.md` preserved.
 
-## 1. Census and reconciliation
+## Audit completion assessment
 
-| Measure | Current result | Counting rule |
+**SOURCE_AUDIT: INCOMPLETE.** All 59 screen IDs now have source-specific purpose/name evidence and source markers; local RBAC is current; route and dashboard data are enriched. However, the strict UI-A0B completion rule requires every callback’s complete call path and every provider/repository/backend/RLS trace to be fully resolved. The present matrix deliberately leaves many such edges PARTIAL/UNKNOWN. Source-level component sequences are extracted, but they do not claim a fully reconstructed widget AST for every screen.
+
+**VISUAL_RUNTIME_AUDIT: BLOCKED.** `adb devices -l` was not rerun because the static source audit is not complete. Prior audit evidence records the local ADB daemon could not start due the execution environment. No runtime screenshots are certified.
+
+## Inventory and actions
+
+| Measure | Current | Evidence/rule |
 |---|---:|---|
-| Production `*_screen.dart` files / primary screen classes | 59 | one page destination class/file; orphan reusable `PlaceholderScreen` included |
-| Routed destination classes | 58 | unique classes targeted by route builders; `WelcomeScreen` has two paths |
-| GoRouter declarations | 59 | 59 declarations in eight flat route modules; 59 unique paths |
-| Directly reachable routed screens | 58 | each route builds a destination; role/permission and required-payload gates still apply |
-| Unrouted screen files | 1 | `PlaceholderScreen`; reusable static component |
-| Major modal workflows | 9 sheet call sites, 1 full-screen media gallery candidate | See modal note below; small dialogs are excluded |
-| Major tab views | 5 | Courses (2), Schedule Builder (2), Invoices (filter tabs counted as one major tab view) — exact widget counts vary by state |
-| Roles declared | 21 | `UserRole` enum and historical role grant matrix; not a live re-query |
-| Permission codes | 30 | `RolePermission` enum |
+| Production screen classes/files | 59 | stable existing IDs ACAD-001 through WELC-059 |
+| Unique routed destination classes | 58 | 59 declarations target 58 classes; WelcomeScreen has `/` and `/welcome`; PlaceholderScreen has none |
+| Route declarations / distinct paths | 59 / 59 | GoRouter route modules |
+| Raw callback sites | 276 | callback-property sites, including structural callback slot |
+| User-meaningful callback sites | 274 | excludes the two literal null disabled controls; includes enabled-when-available pagination and nested BackButton handlers |
+| Major bottom-sheet workflows | 9 callsites | major modal workflow sites; includes sheets nested in existing screens |
+| Major tab views | 5 | Courses, Schedule Builder, invoices filter families |
+| Current screen statuses | `COMPLETE 0, PARTIAL 45, BROKEN 3, UI_ONLY 10, PLACEHOLDER 1, UNREACHABLE 0, LEGACY 0, UNKNOWN 0` | preserved source classification; runtime independent |
+| Actions by trace class | `IMPLEMENTED_E2E 13, IMPLEMENTED_LOCAL_ONLY 20, NAVIGATION_ONLY 82, UI_ONLY 3, NO_OP 10, PARTIAL 148, BROKEN 0, UNKNOWN 0` | see action matrix; no E2E label without full handler/backend/test evidence |
 
-**Status counts (one primary status per screen file):** COMPLETE 0; PARTIAL 45; BROKEN 3; UI_ONLY 10; PLACEHOLDER 1; UNREACHABLE 0; LEGACY 0; UNKNOWN 0. These statuses are conservative static classifications, not runtime certification.
+The ten empty closures remain no-ops and are individually listed. A user-meaningful callback-site count is not a deduplicated business workflow count.
 
-**By source feature directory:** academic 16; onboarding 10; shared 8; enrollment 5; settings 5; auth 4; feed 2; home 2; messaging 2; students 2; colleges 1; splash 1; welcome 1.
+## Product domains and navigation
 
-### Previous audit reconciliation
+Existing domains in code: auth/onboarding, home/dashboard, academic, enrollment, colleges/institutional, feed, messaging, settings, shared services, student identity, splash/welcome. Future domain migration mapping is recorded per screen as FEED, MESSAGES, COURSES, UNIVERSITY, PROFILE_MORE, SHARED, AUTH, or SYSTEM; this mapping is not implemented architecture. Route map remains flat GoRouter plus role/capability-dependent HomeScreen shell.
 
-`docs/COMPLETION_MASTER_AUDIT.md` records 58 screen files and 58 route declarations at its 2026-10-01 baseline. The current checkout has 59 files and 59 route declarations. The S1 source introduced `ScheduleBuilderScreen` and `/schedule-builder` since that baseline (the earlier document itself says S1 adds a schedule builder and calls its original action total stale). No other added/removed/renamed screen was established by this static comparison; the file-count delta is exactly +1. Route aliases and helper widgets do not create additional screen files. The previous audit’s 271 callback figure scanned broader source areas and used a different callback list; this audit scans 276 callback-property lines in the current feature presentation/screens tree, so the difference is not a direct change count.
+## Roles, permissions, and grants
 
-## 2. Product domains and navigation
+Current local stack: 21 active roles, 30 permission codes, 156 role-permission grants. Development account snapshot: 12 local accounts in 10 roles (1 each academic_advisor, dean, department_head, freshman, guest, professor, rector, registrar_officer, teaching_assistant; 3 regular_student). Role-screen cells express route admission from the actual local grants and `route_guard.dart`; they do not imply backend/RLS authorization or data scope. See role matrix.
 
-Current routes are grouped into auth/onboarding, home/dashboard, academic, enrollment, settings, shared, feed, and messaging/institutional destinations. One flat GoRouter is built in `lib/core/router/app_router.dart`, with auth redirects and any-of capability checks in `lib/core/router/route_guard.dart`. There is no global `ShellRoute`; `HomeScreen` owns an adaptive, permission-filtered bottom-navigation pattern and destinations coexist with direct routes. Full route/detail information is in `UI_A0_ROUTE_SCREEN_MATRIX.md` and `UI_A0_CURRENT_INFORMATION_ARCHITECTURE.md`.
+## Data, security and realtime
 
-Routes with object `state.extra` required for usable detail content: 11. Missing required objects return `RouteArgumentRecoveryScreen`. Optional extra/default cases include `/create-post`, `/digital-id`, `/professor-dashboard`, and `/transition`. `/` and `/welcome` point to the same class; conversation detail uses `:conversationId` path state. There is one unrouted placeholder screen class.
+Provider/controller identities and repository file query catalogs are in the per-screen data matrix. The transitive operation trace remains PARTIAL for numerous screens because some provider methods or individual downstream query/policy edges are not exhaustively resolved. No production endpoint was queried. Two actual application Realtime flows were found: AuthController authorization refresh subscriptions and RegistrationScreen section-capacity stream; `BaseRepository.subscribe` is unused.
 
-## 3. Roles and authorization model
+## Static/mock values
 
-The client route guard checks a set of permission codes; it does not hardcode a role allowlist for each route. `UI_A0_ROLE_SCREEN_MATRIX.md` shows route-level admission derived from the historical role-permission snapshot in `ROLE_COMPLETION_MATRIX.md` (2026-10-01), and marks backend permission separately. Role labels do not imply permissions. Live role grants were not queried during this phase. RLS/RPC remains the backend authorization boundary; hiding a route/button cannot establish data security.
+No identified MOCK_RUNTIME_DATA screen dataset was found in presentation screens/providers (0 identified). Digital-ID preview uses placeholder dash values for GPA/level/term/expiry; deterministic seeded random card pattern/circuit marks are decorative graphics. Product static content includes payment method names, privacy policy and placeholder copy. This does not prove server fixtures are absent.
 
-## 4. Actions and no-op findings
+## Route reachability
 
-There are **276 callback-property source sites** in production feature `presentation/screens/*.dart` files, including screen section parts; the scan is per callback-property line, not every implicit gesture. Ten direct empty closures occur across those files. Exact locations are in `UI_A0_SCREEN_DUPLICATION_REPORT.md`; rows are in `UI_A0_SCREEN_ACTION_MATRIX.md` and `evidence/ui_a0/actions.json`.
+Route literal producers are source-searched and payload-required paths are marked PAYLOAD_DEPENDENT. This search returns 52 routes with a screen or launch producer, 9 normal UI/launch routes, 33 permission-dependent UI routes, 11 payload-dependent declarations, and 6 routes with no producer. The latter are marked ORPHAN only as “no source literal found”; dynamic/computed navigation and platform deep links remain an unresolved limitation. A GoRouter declaration alone does not establish external deep-link configuration.
 
-No action is counted as end-to-end implemented solely because a callback exists. Backend target, confirmation, success/error behavior and test coverage remain UNKNOWN in the matrix wherever a source trace could not establish them. Therefore verified implemented actions: 0; handler-bound sites: 266; no-op sites: 10.
+## Dashboard/legacy surfaces
 
-## 5. Data, realtime and services
+Three dashboard destinations remain: DashboardScreen `/dashboard`, ControlDashboardScreen `/control`, ProfessorDashboardScreen `/professor-dashboard`. Their unique summary fields, actions, route permissions and future domain mappings are enumerated in `UI_A0_DASHBOARD_LEGACY_INVENTORY.md`; zero functionality is authorized for removal by this report.
 
-- Registration consumes a live section-capacity stream in `RegistrationRepository.watchSectionAvailability`; `RegistrationScreen` subscribes and updates section availability. This is the only directly established screen-level Realtime flow in the current targeted scan. Reconnect/fallback specifics are in S1 source/evidence and remain unverified here.
-- 55 of 59 primary screen source files directly import a provider/repository-named module; this counts an import, not proof of a successful backend transaction. One screen workflow (`ProfileScreen` through `profile_editing_sections.dart`) directly calls Supabase storage/RPC from presentation code. Other Supabase use is intended through repositories/providers; per-path evidence is in the data matrix.
-- UI-only or local/static surfaces include theme/style/language preference pages, welcome/transition, static informational pages, placeholder and payment presentation. `PaymentScreen` does not prove a payment transaction workflow.
-- Static runtime data is present in institutional/onboarding screens, sessions presentation, and digital-ID theme configuration. The exact number of screens using fake/mock runtime data is UNKNOWN because distinguishing fixtures from curated/static product data needs per-provider tracing; see the data matrix.
-- Data dependency coverage is in `UI_A0_SCREEN_DATA_MATRIX.md`; exact tables/RPCs not proven from a widget/provider/repository chain remain UNKNOWN.
+## Reuse, duplicates, and design-system comparison
 
-## 6. Legacy/dashboard surfaces
+Repeated source families include GlassContainer/GlassScaffold/GlassSliverAppBar, AppCard, local/domain cards, loading/empty/error widgets, academic schedule/list patterns, and forms. Similar-purpose groups and distinctions appear in the duplication report. Design compliance is PARTIAL for all 59 screens pending numerical token/dimension and runtime/accessibility verification.
 
-Three routed dashboard destinations were found: student `/dashboard`, control `/control`, and professor `/professor-dashboard`. A shared dashboard action widget family and dashboard-named translation namespaces also exist. No separate dean/admin/KPI dashboard route/class was found. The student hub contains academic/enrollment/utilities/digital-ID entries; professor dashboard holds scoped teaching/management context; control dashboard aggregates permission-filtered management shortcuts. Their actions and migration dependencies are preserved in `UI_A0_DASHBOARD_LEGACY_INVENTORY.md`.
+**DESIGN_SYSTEM_SOURCE_CONFLICT: YES.** Comparison used the read-only root `DESIGN_SYSTEM.md` copy because tracked `docs/DESIGN_SYSTEM.md` is deleted in the pre-existing worktree. Neither was edited.
 
-## 7. Functional status and duplication
+## Responsive, RTL, theme, accessibility, tests
 
-Primary status counts are above. BROKEN identifies visible core controls with confirmed empty handlers (feed, forums and professor chat surfaces); it does not assert the whole screen fails to render. Ten UI_ONLY surfaces have no durable backend workflow established by this source audit. Duplicate groups include three distinct dashboard hubs, glass/native app bar variants, adaptive and home navigation, repeated cards, forms, tabs and loading/empty/error/status patterns. Details in `UI_A0_SCREEN_DUPLICATION_REPORT.md`.
+| Topic | Source result | Runtime/test status |
+|---|---|---|
+| Responsive source classes | `FIXED_LAYOUT 10, MOBILE_ONLY_SOURCE 32, RESPONSIVE_SOURCE_PRESENT 17` | source-only |
+| Arabic / English | translation keys and title values now resolved for all but dynamic/hardcoded no-key cases; screen JSON documents keys/literals | runtime RTL/LTR not verified |
+| Light/dark | 46 screens contain `Theme.of(context)` reads; hardcoded colors enumerated per screen | runtime not verified |
+| Accessibility | static semantics evidence not exhaustively established | not runtime-certified |
+| Tests | 39 Flutter test files and 9 SQL files found; exact class/file matches in test report | no tests run; no E2E inferred |
 
-## 8. Design, device and accessibility readiness
+## Redesign dependencies and migration ordering evidence
 
-- **Design-system compliance:** PARTIAL for all 59 screens. `docs/DESIGN_SYSTEM.md` is absent because of the pre-existing deletion; the untracked root `DESIGN_SYSTEM.md` was read as the available current copy and not modified. A component-by-component visual audit could not certify all checks. See `UI_A0_DESIGN_SYSTEM_COMPLIANCE.md`.
-- **Mobile:** Flutter code is platform-neutral and the app has compact navigation/layout code; 0 screens runtime-certified in this phase.
-- **Tablet/desktop:** responsive helpers and adaptive scaffold exist; 0 screens runtime-certified in this phase. Screen-level breakpoint coverage and density remain UNKNOWN/PARTIAL.
-- **RTL/LTR:** localization infrastructure includes Arabic, English, German and Chinese. Direction-aware behavior is mixed and 0 screens runtime-certified here.
-- **Light/dark:** app-level light/dark themes exist. Local color literals exist; 0 screens runtime-certified here.
-- **Accessibility:** no screen-level semantics/keyboard/text scaling audit could be completed; 0 screens certified, readiness UNKNOWN/PARTIAL.
-- **Visual capture:** not performed. `adb devices` could not start the ADB daemon (`Operation not permitted` binding the listener); no desktop runtime was available. Existing S1 and UI restoration screenshots remain pre-existing evidence and were not changed or presented as new UI-A0 captures. State: `VISUAL_RUNTIME_NOT_VERIFIED`.
+Current dependency order evidence: preserve route/auth/RBAC + localization foundations; document route extras and model contracts; migrate unique dashboard functions into their future domains; retain Registration/Schedule Builder transactional dependencies and availability stream; keep profile/digital ID identity data together; consolidate only after duplicate data/permission contracts are traced. This is dependency sequencing, not a visual redesign proposal.
 
-## 9. Test coverage
+## Prior audit reconciliation
 
-There are 39 Flutter `*_test.dart` files and 9 files under `supabase/tests`; `integration_test/` contains a harness but no integration test suite was counted. Existing focused tests cover selected auth, router, responsive, feed, messaging, academic/registration models and repositories. They do not establish all 59 screen journeys or every action’s live backend behavior. Per-screen test evidence is conservative in the detail catalog. No tests were run for UI-A0, per instruction to keep this audit read-only.
-
-## 10. High-risk redesign dependencies and migration order
-
-Recommended discovery-to-migration dependency sequence (no visual style recommendation):
-
-1. Resolve authoritative design-system file location and finish screen-level responsive/RTL/accessibility states audit.
-2. Map current route capabilities, actual live role grants, RLS/RPC scopes and required `extra` payload producers before moving destinations.
-3. Preserve registration/schedule builder constraints and S1 realtime/capacity/atomic registration behavior.
-4. Map feed and messaging actions/data first because visible empty callbacks exist and their routes share role-dependent access.
-5. Map student/professor/control dashboard actions to distinct future domains before migrating dashboard surfaces.
-6. Map academic record, advising, finance and institutional operations with their role and database scopes.
-7. Consolidate settings/profile/security and static informational pages after account/data ownership and local-vs-server settings are documented.
-8. Only then consider classification decisions; `REMOVE_CANDIDATE` is not a deletion authorization.
-
-## 11. Source-of-truth files
-
-- Screen table: `UI_A0_SCREEN_INVENTORY.md`
-- Per-screen sections: `UI_A0_SCREEN_DETAIL_CATALOG.md`
-- Routes: `UI_A0_ROUTE_SCREEN_MATRIX.md`
-- Roles: `UI_A0_ROLE_SCREEN_MATRIX.md`
-- Actions: `UI_A0_SCREEN_ACTION_MATRIX.md`
-- Data: `UI_A0_SCREEN_DATA_MATRIX.md`
-- IA: `UI_A0_CURRENT_INFORMATION_ARCHITECTURE.md`
-- Dashboards: `UI_A0_DASHBOARD_LEGACY_INVENTORY.md`
-- Duplication: `UI_A0_SCREEN_DUPLICATION_REPORT.md`
-- DS: `UI_A0_DESIGN_SYSTEM_COMPLIANCE.md`
-- Classification: `UI_A0_REDESIGN_CLASSIFICATION.md`
-- JSON: `docs/evidence/ui_a0/{screens,actions,routes}.json`
+`docs/COMPLETION_MASTER_AUDIT.md` baseline: 58 screen files / 58 route declarations. Current repository: 59 screen classes/files and 59 declarations. The exact added screen/route is S1 ScheduleBuilderScreen `/schedule-builder`. The route count now includes alias `/welcome` alongside `/`; classes targeted are 58 because `WelcomeScreen` is shared and one class PlaceholderScreen is unrouted. Callback count 276 is a current raw callback-property scan and is not directly comparable with previous 271 broad-source count.
 
 
-## Audit completeness status
+## Strict completion gate
 
-This deliverable is **INCOMPLETE as a forensic audit**. The route/file/action census and requested report set are present, but several per-screen detail fields remain explicitly UNKNOWN rather than fully traced through every transitive provider/repository and backend policy. The live role grant snapshot was not refreshed, and device/desktop screenshots could not be captured. The documents are committed as a reviewable static inventory baseline; these gaps must be closed before treating it as the final redesign source of truth.
+| Requirement | Resolved | Evidence / remaining gap |
+|---|---:|---|
+| Screen purpose and current visible title | 59/59 | source-specific purpose; localized titles or dynamic/hardcoded title note in screen catalog/JSON |
+| Source structure/component evidence | 59/59 source summaries | exact exhaustive widget hierarchy is not reconstructed for every inline subtree |
+| Full transitive provider → repository → operation → RLS trace | INCOMPLETE | repositories and query literals are inventoried, but method/policy edges remain PARTIAL/UNKNOWN on multiple screens |
+| User-meaningful action callpaths | INCOMPLETE | 148 callback sites are PARTIAL; no-op controls are individually recorded |
+| Current role grants | COMPLETE | local DB: 21 roles, 30 permissions, 156 grants |
+| Route reachability classification | 59/59 source classifications | 9 normal UI/launch, 33 permission-dependent, 11 payload-dependent, 6 no producer; indirect/deep links unresolved |
+| Source responsive classification | 59/59 | 17 adaptive evidence, 32 mobile-only source, 10 fixed-layout source; not runtime readiness |
+| Localization title evidence | 59/59 | title text has localized, dynamic, or hardcoded source description; runtime direction not certified |
+| Dashboard function mapping | COMPLETE source inventory | all three current destinations and unique functions mapped |
+| Fake/mock runtime data | 0 mock datasets identified | placeholders/decorative deterministic graphics classified separately |
+
+
+## Final requested metrics (source-only)
+
+- Screens with purpose/name and localization resolution: 59/59 (dynamic route/data titles and hardcoded untranslated labels are explicitly marked in detail catalog).
+- Screens with complete literal widget-by-widget vertical hierarchy: 0/59 certified; all 59 have source-ordered major layout constructors and declared component/part class lists. The audit remains incomplete on this strict criterion.
+- Screens with complete provider→repository→query→RLS path across all displayed values: 0/59 complete under the strict criterion. 129 repository method/query edges are cataloged; 3 screen workflows have operation-specific backend security evidence (registration confirmation, schedule-builder writes, profile/avatar updates).
+- Source responsive evidence: 59/59 classified: 17 adaptive helper/breakpoint indicators, 32 mobile-only source, 10 fixed-layout source. Device readiness: 0 certified.
+- Realtime: 50 authenticated-capable screens can observe global authorization refresh; RegistrationScreen additionally consumes section-capacity stream. Distinct application flows: 2; unused BaseRepository helper excluded.
+- Direct UI-layer Supabase: SETT-046 ProfileScreen (avatar storage + `update_my_profile` RPC). Screens with repository/provider repository references: 30; source matrix separately lists direct and method-level targets. Fake/mock runtime screens identified: 0.
+- Route counts: 9 normal UI/launch, 33 permission-dependent, 11 payload-dependent, 6 ORPHAN; deep-link-only verified: 0. External mobile deep links not configured by source evidence found.
+- Source test mapping: 39 Flutter test files and 9 SQL test files; no tests run. Screen/action E2E test coverage is not claimed.
+
+## Runtime limitation
+
+No screenshot capture attempted in this continuation before static trace completion. Prior ADB attempt failed to start its daemon; mark `VISUAL_RUNTIME_NOT_VERIFIED`. No runtime state, locale, light/dark, phone/tablet/desktop certification is claimed.

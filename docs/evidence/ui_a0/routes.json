@@ -9,13 +9,23 @@
     "permission": [
       "grades.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": false,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "ORPHAN",
+    "requires_extra": false,
+    "navigation_callsites": [],
+    "reachability": "ORPHAN",
+    "screen_id": "ACAD-007"
   },
   {
     "route": "/transcript",
@@ -27,13 +37,25 @@
     "permission": [
       "grades.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ACAD-016"
   },
   {
     "route": "/progress",
@@ -46,13 +68,25 @@
       "grades.read",
       "students.progress.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ACAD-001"
   },
   {
     "route": "/subject-result",
@@ -64,13 +98,25 @@
     "permission": [
       "grades.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ACAD-015"
   },
   {
     "route": "/specialization-projects",
@@ -83,13 +129,26 @@
       "courses.enroll",
       "courses.manage"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "reachable_from_ui": false,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "ORPHAN",
+    "requires_extra": false,
+    "navigation_callsites": [],
+    "reachability": "ORPHAN",
+    "screen_id": "ACAD-014"
   },
   {
     "route": "/action-plan",
@@ -101,13 +160,25 @@
     "permission": [
       "grades.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ACAD-002"
   },
   {
     "route": "/schedule",
@@ -120,13 +191,32 @@
       "schedule.read",
       "schedules.manage"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/daily_schedule_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ACAD-005"
   },
   {
     "route": "/schedule-builder",
@@ -138,13 +228,26 @@
     "permission": [
       "schedules.manage"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/daily_schedule_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ACAD-013"
   },
   {
     "route": "/exam-schedule",
@@ -157,13 +260,30 @@
       "schedule.read",
       "schedules.manage"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ACAD-006"
   },
   {
     "route": "/attendance",
@@ -176,13 +296,28 @@
       "attendance.read",
       "attendance.manage"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ACAD-003"
   },
   {
     "route": "/courses",
@@ -195,13 +330,28 @@
       "courses.enroll",
       "courses.manage"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ACAD-004"
   },
   {
     "route": "/professor-profile",
@@ -214,13 +364,26 @@
       "grades.manage",
       "courses.manage"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": false,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra required",
     "missing_state_handling": "RouteArgumentRecoveryScreen",
-    "status": "PARTIAL",
-    "requires_extra": true
+    "status": "PAYLOAD_DEPENDENT",
+    "requires_extra": true,
+    "navigation_callsites": [
+      "lib/features/onboarding/presentation/screens/academic_staff_screen.dart"
+    ],
+    "reachability": "PAYLOAD_DEPENDENT",
+    "screen_id": "ACAD-012"
   },
   {
     "route": "/professor-dashboard",
@@ -233,13 +396,26 @@
       "grades.manage",
       "courses.manage"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra optional/fallback",
     "missing_state_handling": "optional/default in builder",
-    "status": "PARTIAL",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ACAD-011"
   },
   {
     "route": "/manage-tas",
@@ -251,13 +427,22 @@
     "permission": [
       "teaching_assistants.manage"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": false,
+    "supported_roles": [
+      "department_head",
+      "assistant_hod",
+      "professor"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra required",
     "missing_state_handling": "RouteArgumentRecoveryScreen",
-    "status": "PARTIAL",
-    "requires_extra": true
+    "status": "PAYLOAD_DEPENDENT",
+    "requires_extra": true,
+    "navigation_callsites": [
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart"
+    ],
+    "reachability": "PAYLOAD_DEPENDENT",
+    "screen_id": "ACAD-009"
   },
   {
     "route": "/manage-groups",
@@ -269,13 +454,20 @@
     "permission": [
       "groups.manage"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": false,
+    "supported_roles": [
+      "professor"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra required",
     "missing_state_handling": "RouteArgumentRecoveryScreen",
-    "status": "PARTIAL",
-    "requires_extra": true
+    "status": "PAYLOAD_DEPENDENT",
+    "requires_extra": true,
+    "navigation_callsites": [
+      "lib/features/academic/presentation/screens/professor_dashboard_screen.dart"
+    ],
+    "reachability": "PAYLOAD_DEPENDENT",
+    "screen_id": "ACAD-008"
   },
   {
     "route": "/professor-chat",
@@ -287,13 +479,25 @@
     "permission": [
       "forums.access"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": false,
+    "supported_roles": [
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "regular_student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra required",
     "missing_state_handling": "RouteArgumentRecoveryScreen",
-    "status": "PARTIAL",
-    "requires_extra": true
+    "status": "PAYLOAD_DEPENDENT",
+    "requires_extra": true,
+    "navigation_callsites": [
+      "lib/features/academic/presentation/screens/professor_dashboard_actions.dart"
+    ],
+    "reachability": "PAYLOAD_DEPENDENT",
+    "screen_id": "ACAD-010"
   },
   {
     "route": "/login",
@@ -303,13 +507,24 @@
     "parent_shell": "none (flat GoRouter)",
     "authenticated": false,
     "permission": [],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "public"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "REACHABLE_NORMAL_UI",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/welcome/presentation/screens/welcome_screen.dart",
+      "lib/features/settings/presentation/screens/settings_screen_items.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart",
+      "lib/features/auth/presentation/screens/access_pending_screen.dart",
+      "lib/features/auth/presentation/screens/guest_registration_screen.dart"
+    ],
+    "reachability": "REACHABLE_NORMAL_UI",
+    "screen_id": "AUTH-020"
   },
   {
     "route": "/forgot-password",
@@ -319,13 +534,21 @@
     "parent_shell": "none (flat GoRouter)",
     "authenticated": false,
     "permission": [],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "public"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "REACHABLE_NORMAL_UI",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/auth/presentation/screens/login_screen.dart"
+    ],
+    "reachability": "REACHABLE_NORMAL_UI",
+    "screen_id": "AUTH-018"
   },
   {
     "route": "/guest-registration",
@@ -335,13 +558,18 @@
     "parent_shell": "none (flat GoRouter)",
     "authenticated": false,
     "permission": [],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "public"
+    ],
+    "reachable_from_ui": false,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "ORPHAN",
+    "requires_extra": false,
+    "navigation_callsites": [],
+    "reachability": "ORPHAN",
+    "screen_id": "AUTH-019"
   },
   {
     "route": "/access-pending",
@@ -351,13 +579,16 @@
     "parent_shell": "none (flat GoRouter)",
     "authenticated": true,
     "permission": [],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [],
+    "reachable_from_ui": false,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "ORPHAN",
+    "requires_extra": false,
+    "navigation_callsites": [],
+    "reachability": "ORPHAN",
+    "screen_id": "AUTH-017"
   },
   {
     "route": "/registration",
@@ -370,13 +601,29 @@
       "courses.enroll",
       "registration.manage"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "registrar_officer",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/enrollment/presentation/screens/advisor_approval_screen.dart",
+      "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+      "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "lib/features/academic/presentation/screens/schedule_builder_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ENRO-026"
   },
   {
     "route": "/payment",
@@ -388,13 +635,25 @@
     "permission": [
       "finance.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart",
+      "lib/features/enrollment/presentation/screens/invoice_summary_widgets.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ENRO-025"
   },
   {
     "route": "/invoices",
@@ -406,13 +665,25 @@
     "permission": [
       "finance.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/enrollment/presentation/screens/payment_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ENRO-024"
   },
   {
     "route": "/advisor-approval",
@@ -425,13 +696,26 @@
       "registration.review",
       "students.advise"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "registrar_officer",
+      "academic_advisor"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ENRO-022"
   },
   {
     "route": "/dean-assignment",
@@ -443,13 +727,22 @@
     "permission": [
       "students.assign_advisor"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ENRO-023"
   },
   {
     "route": "/create-post",
@@ -461,13 +754,28 @@
     "permission": [
       "posts.create"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "class_representative"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra optional/fallback",
     "missing_state_handling": "optional/default in builder",
-    "status": "PARTIAL",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/home/presentation/screens/home_screen.dart",
+      "lib/features/feed/presentation/screens/feed_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "FEED-027"
   },
   {
     "route": "/feed",
@@ -480,13 +788,37 @@
       "profiles.read",
       "forums.access"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/home/presentation/screens/home_screen.dart",
+      "lib/features/feed/presentation/screens/create_post_screen.dart",
+      "lib/features/feed/presentation/screens/feed_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "FEED-028"
   },
   {
     "route": "/control",
@@ -503,13 +835,27 @@
       "students.advise",
       "students.assign_advisor"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "registrar_officer",
+      "academic_advisor"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "HOME-029"
   },
   {
     "route": "/dashboard",
@@ -523,13 +869,28 @@
       "grades.manage",
       "students.progress.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "professor",
+      "lecturer",
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "STUD-058"
   },
   {
     "route": "/home",
@@ -541,13 +902,36 @@
     "permission": [
       "profiles.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "HOME-030"
   },
   {
     "route": "/digital-id",
@@ -559,13 +943,24 @@
     "permission": [
       "courses.enroll"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra optional/fallback",
     "missing_state_handling": "optional/default in builder",
-    "status": "PARTIAL",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/students/presentation/screens/student_dashboard_id_section.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "STUD-057"
   },
   {
     "route": "/college-portal",
@@ -577,13 +972,35 @@
     "permission": [
       "profiles.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": false,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra required",
     "missing_state_handling": "RouteArgumentRecoveryScreen",
-    "status": "PARTIAL",
-    "requires_extra": true
+    "status": "PAYLOAD_DEPENDENT",
+    "requires_extra": true,
+    "navigation_callsites": [
+      "lib/features/onboarding/presentation/screens/colleges_screen.dart"
+    ],
+    "reachability": "PAYLOAD_DEPENDENT",
+    "screen_id": "COLL-021"
   },
   {
     "route": "/language-selection",
@@ -593,13 +1010,21 @@
     "parent_shell": "none (flat GoRouter)",
     "authenticated": false,
     "permission": [],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "public"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "REACHABLE_NORMAL_UI",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/welcome/presentation/screens/welcome_screen.dart",
+      "lib/features/onboarding/presentation/screens/style_screen.dart"
+    ],
+    "reachability": "REACHABLE_NORMAL_UI",
+    "screen_id": "ONBO-038"
   },
   {
     "route": "/ui-style-selection",
@@ -609,13 +1034,21 @@
     "parent_shell": "none (flat GoRouter)",
     "authenticated": false,
     "permission": [],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "public"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "REACHABLE_NORMAL_UI",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/onboarding/presentation/screens/language_screen.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart"
+    ],
+    "reachability": "REACHABLE_NORMAL_UI",
+    "screen_id": "ONBO-040"
   },
   {
     "route": "/theme-selection",
@@ -625,13 +1058,20 @@
     "parent_shell": "none (flat GoRouter)",
     "authenticated": false,
     "permission": [],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "public"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "REACHABLE_NORMAL_UI",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/onboarding/presentation/screens/style_screen.dart"
+    ],
+    "reachability": "REACHABLE_NORMAL_UI",
+    "screen_id": "ONBO-042"
   },
   {
     "route": "/splash",
@@ -641,13 +1081,20 @@
     "parent_shell": "none (flat GoRouter)",
     "authenticated": false,
     "permission": [],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "public"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "REACHABLE_NORMAL_UI",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/core/router/app_router.dart:37 (initialLocation)"
+    ],
+    "reachability": "REACHABLE_NORMAL_UI",
+    "screen_id": "SPLA-056"
   },
   {
     "route": "/colleges-selection",
@@ -659,13 +1106,35 @@
     "permission": [
       "profiles.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "ONBO-036"
   },
   {
     "route": "/",
@@ -675,13 +1144,99 @@
     "parent_shell": "none (flat GoRouter)",
     "authenticated": false,
     "permission": [],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "REACHABLE_NORMAL_UI",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/messaging/presentation/screens/conversation_list_screen.dart",
+      "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "lib/features/welcome/presentation/screens/welcome_screen.dart",
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/students/presentation/screens/digital_id_screen.dart",
+      "lib/features/students/presentation/screens/student_dashboard_id_section.dart",
+      "lib/features/students/presentation/screens/student_dashboard_screen.dart",
+      "lib/features/students/presentation/screens/digital_id_card_interaction.dart",
+      "lib/features/splash/presentation/screens/splash_screen.dart",
+      "lib/features/shared/presentation/screens/forums_screen.dart",
+      "lib/features/shared/presentation/screens/notifications_screen.dart",
+      "lib/features/shared/presentation/screens/security_screen.dart",
+      "lib/features/shared/presentation/screens/sessions_screen.dart",
+      "lib/features/shared/presentation/screens/support_screen.dart",
+      "lib/features/shared/presentation/screens/transition_screen.dart",
+      "lib/features/shared/presentation/screens/tutorials_screen.dart",
+      "lib/features/shared/presentation/screens/placeholder_screen.dart",
+      "lib/features/settings/presentation/screens/about_screen.dart",
+      "lib/features/settings/presentation/screens/change_password_screen.dart",
+      "lib/features/settings/presentation/screens/privacy_policy_screen.dart",
+      "lib/features/settings/presentation/screens/profile_editing_sections.dart",
+      "lib/features/settings/presentation/screens/profile_screen.dart",
+      "lib/features/settings/presentation/screens/settings_screen.dart",
+      "lib/features/settings/presentation/screens/settings_screen_items.dart",
+      "lib/features/settings/presentation/screens/settings_screen_preferences.dart",
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/onboarding/presentation/screens/academic_staff_screen.dart",
+      "lib/features/onboarding/presentation/screens/college_departments_screen.dart",
+      "lib/features/onboarding/presentation/screens/college_details_screen.dart",
+      "lib/features/onboarding/presentation/screens/college_details_sections.dart",
+      "lib/features/onboarding/presentation/screens/colleges_screen.dart",
+      "lib/features/onboarding/presentation/screens/department_detail_screen.dart",
+      "lib/features/onboarding/presentation/screens/staff_rating_detail_screen.dart",
+      "lib/features/onboarding/presentation/screens/submit_rating_screen.dart",
+      "lib/features/onboarding/presentation/screens/language_screen.dart",
+      "lib/features/onboarding/presentation/screens/style_screen.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart",
+      "lib/features/feed/presentation/screens/create_post_author_widgets.dart",
+      "lib/features/feed/presentation/screens/create_post_content_widgets.dart",
+      "lib/features/feed/presentation/screens/create_post_screen.dart",
+      "lib/features/feed/presentation/screens/feed_comment_widgets.dart",
+      "lib/features/feed/presentation/screens/feed_comments.dart",
+      "lib/features/feed/presentation/screens/feed_post_card.dart",
+      "lib/features/feed/presentation/screens/feed_post_options.dart",
+      "lib/features/feed/presentation/screens/feed_screen.dart",
+      "lib/features/enrollment/presentation/screens/advisor_approval_screen.dart",
+      "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+      "lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart",
+      "lib/features/enrollment/presentation/screens/invoice_summary_widgets.dart",
+      "lib/features/enrollment/presentation/screens/invoices_screen.dart",
+      "lib/features/enrollment/presentation/screens/payment_screen.dart",
+      "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "lib/features/colleges/presentation/screens/college_portal_overview.dart",
+      "lib/features/colleges/presentation/screens/college_portal_screen.dart",
+      "lib/features/auth/presentation/screens/access_pending_screen.dart",
+      "lib/features/auth/presentation/screens/forgot_password_screen.dart",
+      "lib/features/auth/presentation/screens/guest_registration_screen.dart",
+      "lib/features/auth/presentation/screens/login_screen.dart",
+      "lib/features/academic/presentation/screens/academic_progress_screen.dart",
+      "lib/features/academic/presentation/screens/action_plan_screen.dart",
+      "lib/features/academic/presentation/screens/attendance_screen.dart",
+      "lib/features/academic/presentation/screens/courses_screen.dart",
+      "lib/features/academic/presentation/screens/daily_schedule_screen.dart",
+      "lib/features/academic/presentation/screens/exam_schedule_screen.dart",
+      "lib/features/academic/presentation/screens/grades_screen.dart",
+      "lib/features/academic/presentation/screens/manage_groups_screen.dart",
+      "lib/features/academic/presentation/screens/manage_tas_screen.dart",
+      "lib/features/academic/presentation/screens/professor_chat_screen.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_actions.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/professor_profile_screen.dart",
+      "lib/features/academic/presentation/screens/specialization_projects_screen.dart",
+      "lib/features/academic/presentation/screens/subject_results_screen.dart",
+      "lib/features/academic/presentation/screens/transcript_screen.dart",
+      "lib/features/academic/presentation/screens/subject_analytical_layout.dart",
+      "lib/features/academic/presentation/screens/subject_immersive_layout.dart",
+      "lib/features/academic/presentation/screens/subject_minimal_layout.dart",
+      "lib/features/academic/presentation/screens/subject_result_components.dart",
+      "lib/features/academic/presentation/screens/schedule_builder_screen.dart"
+    ],
+    "reachability": "REACHABLE_NORMAL_UI",
+    "screen_id": "WELC-059"
   },
   {
     "route": "/welcome",
@@ -691,13 +1246,19 @@
     "parent_shell": "none (flat GoRouter)",
     "authenticated": false,
     "permission": [],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "REACHABLE_NORMAL_UI",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/splash/presentation/screens/splash_screen.dart",
+      "lib/features/onboarding/presentation/screens/language_screen.dart"
+    ],
+    "reachability": "REACHABLE_NORMAL_UI",
+    "screen_id": "WELC-059"
   },
   {
     "route": "/transition",
@@ -707,13 +1268,23 @@
     "parent_shell": "none (flat GoRouter)",
     "authenticated": false,
     "permission": [],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "public"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra optional/fallback",
     "missing_state_handling": "optional/default in builder",
-    "status": "PARTIAL",
-    "requires_extra": false
+    "status": "REACHABLE_NORMAL_UI",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/settings/presentation/screens/settings_screen_preferences.dart",
+      "lib/features/onboarding/presentation/screens/language_screen.dart",
+      "lib/features/onboarding/presentation/screens/style_screen.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart"
+    ],
+    "reachability": "REACHABLE_NORMAL_UI",
+    "screen_id": "SHAR-054"
   },
   {
     "route": "/staff-rating-detail",
@@ -726,13 +1297,25 @@
       "ratings.submit",
       "grades.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": false,
+    "supported_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra required",
     "missing_state_handling": "RouteArgumentRecoveryScreen",
-    "status": "PARTIAL",
-    "requires_extra": true
+    "status": "PAYLOAD_DEPENDENT",
+    "requires_extra": true,
+    "navigation_callsites": [
+      "lib/features/onboarding/presentation/screens/academic_staff_screen.dart"
+    ],
+    "reachability": "PAYLOAD_DEPENDENT",
+    "screen_id": "ONBO-039"
   },
   {
     "route": "/submit-rating",
@@ -745,13 +1328,25 @@
       "ratings.submit",
       "grades.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": false,
+    "supported_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra required",
     "missing_state_handling": "RouteArgumentRecoveryScreen",
-    "status": "PARTIAL",
-    "requires_extra": true
+    "status": "PAYLOAD_DEPENDENT",
+    "requires_extra": true,
+    "navigation_callsites": [
+      "lib/features/onboarding/presentation/screens/staff_rating_detail_screen.dart"
+    ],
+    "reachability": "PAYLOAD_DEPENDENT",
+    "screen_id": "ONBO-041"
   },
   {
     "route": "/department-detail",
@@ -763,13 +1358,35 @@
     "permission": [
       "profiles.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": false,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra required",
     "missing_state_handling": "RouteArgumentRecoveryScreen",
-    "status": "PARTIAL",
-    "requires_extra": true
+    "status": "PAYLOAD_DEPENDENT",
+    "requires_extra": true,
+    "navigation_callsites": [
+      "lib/features/onboarding/presentation/screens/college_departments_screen.dart"
+    ],
+    "reachability": "PAYLOAD_DEPENDENT",
+    "screen_id": "ONBO-037"
   },
   {
     "route": "/academic-staff",
@@ -781,13 +1398,35 @@
     "permission": [
       "profiles.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": false,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra required",
     "missing_state_handling": "RouteArgumentRecoveryScreen",
-    "status": "PARTIAL",
-    "requires_extra": true
+    "status": "PAYLOAD_DEPENDENT",
+    "requires_extra": true,
+    "navigation_callsites": [
+      "lib/features/onboarding/presentation/screens/college_details_screen.dart"
+    ],
+    "reachability": "PAYLOAD_DEPENDENT",
+    "screen_id": "ONBO-033"
   },
   {
     "route": "/college-details",
@@ -799,13 +1438,33 @@
     "permission": [
       "profiles.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": false,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": false,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra required",
     "missing_state_handling": "RouteArgumentRecoveryScreen",
-    "status": "PARTIAL",
-    "requires_extra": true
+    "status": "PAYLOAD_DEPENDENT",
+    "requires_extra": true,
+    "navigation_callsites": [],
+    "reachability": "PAYLOAD_DEPENDENT",
+    "screen_id": "ONBO-035"
   },
   {
     "route": "/college-departments",
@@ -817,13 +1476,35 @@
     "permission": [
       "profiles.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": false,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "state.extra required",
     "missing_state_handling": "RouteArgumentRecoveryScreen",
-    "status": "PARTIAL",
-    "requires_extra": true
+    "status": "PAYLOAD_DEPENDENT",
+    "requires_extra": true,
+    "navigation_callsites": [
+      "lib/features/onboarding/presentation/screens/college_details_sections.dart"
+    ],
+    "reachability": "PAYLOAD_DEPENDENT",
+    "screen_id": "ONBO-034"
   },
   {
     "route": "/settings",
@@ -835,13 +1516,38 @@
     "permission": [
       "profiles.self_edit"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni",
+      "dorm_supervisor"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/settings/presentation/screens/settings_screen_preferences.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "SETT-047"
   },
   {
     "route": "/profile",
@@ -853,13 +1559,39 @@
     "permission": [
       "profiles.self_edit"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni",
+      "dorm_supervisor"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/onboarding/presentation/screens/college_details_screen.dart",
+      "lib/features/onboarding/presentation/screens/department_detail_screen.dart",
+      "lib/features/academic/presentation/screens/schedule_builder_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "SETT-046"
   },
   {
     "route": "/change-password",
@@ -871,13 +1603,34 @@
     "permission": [
       "profiles.self_edit"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni",
+      "dorm_supervisor"
+    ],
+    "reachable_from_ui": false,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "ORPHAN",
+    "requires_extra": false,
+    "navigation_callsites": [],
+    "reachability": "ORPHAN",
+    "screen_id": "SETT-044"
   },
   {
     "route": "/about",
@@ -889,13 +1642,35 @@
     "permission": [
       "profiles.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/settings/presentation/screens/settings_screen_items.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "SETT-043"
   },
   {
     "route": "/privacy-policy",
@@ -907,13 +1682,35 @@
     "permission": [
       "profiles.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/settings/presentation/screens/settings_screen_items.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "SETT-045"
   },
   {
     "route": "/biometrics",
@@ -925,13 +1722,36 @@
     "permission": [
       "profiles.self_edit"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni",
+      "dorm_supervisor"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "SHAR-051"
   },
   {
     "route": "/sessions",
@@ -943,13 +1763,36 @@
     "permission": [
       "profiles.self_edit"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni",
+      "dorm_supervisor"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/shared/presentation/screens/security_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "SHAR-052"
   },
   {
     "route": "/notifications",
@@ -961,13 +1804,39 @@
     "permission": [
       "notifications.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni",
+      "dorm_supervisor",
+      "security_officer",
+      "parent"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "SHAR-049"
   },
   {
     "route": "/forums",
@@ -979,13 +1848,25 @@
     "permission": [
       "forums.access"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "regular_student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "SHAR-048"
   },
   {
     "route": "/conversations",
@@ -997,13 +1878,26 @@
     "permission": [
       "forums.access"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "YES",
-    "deep_linkable": true,
+    "supported_roles": [
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "regular_student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/messaging/presentation/screens/conversation_list_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "MESS-031"
   },
   {
     "route": "/conversations/:conversationId",
@@ -1015,13 +1909,23 @@
     "permission": [
       "forums.access"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "regular_student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": false,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "pathParameters",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "ORPHAN",
+    "requires_extra": false,
+    "navigation_callsites": [],
+    "reachability": "ORPHAN",
+    "screen_id": "MESS-032"
   },
   {
     "route": "/support",
@@ -1033,13 +1937,32 @@
     "permission": [
       "support.submit"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "dorm_supervisor",
+      "security_officer"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "SHAR-053"
   },
   {
     "route": "/tutorials",
@@ -1051,12 +1974,34 @@
     "permission": [
       "profiles.read"
     ],
-    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
-    "reachable_from_ui": "UNKNOWN",
-    "deep_linkable": true,
+    "supported_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "reachable_from_ui": true,
+    "deep_linkable": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
     "extra_or_state": "none",
     "missing_state_handling": "N/A",
-    "status": "UNKNOWN",
-    "requires_extra": false
+    "status": "PERMISSION_DEPENDENT",
+    "requires_extra": false,
+    "navigation_callsites": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "reachability": "PERMISSION_DEPENDENT",
+    "screen_id": "SHAR-055"
   }
 ]
