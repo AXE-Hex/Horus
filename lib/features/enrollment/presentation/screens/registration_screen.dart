@@ -1,24 +1,21 @@
-import 'package:horus/core/router/back_navigation.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
-import 'package:horus/core/i18n/strings.g.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:horus/core/theme/style_provider.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/error/app_exception.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/router/back_navigation.dart';
+import 'package:horus/core/theme/style_provider.dart';
+import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
+import 'package:horus/features/enrollment/data/models/registration_models.dart';
+import 'package:horus/features/enrollment/data/repositories/registration_repository.dart';
+import 'package:horus/features/enrollment/domain/registration_rules.dart';
+import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:horus/features/enrollment/data/repositories/registration_repository.dart';
-import 'package:horus/features/enrollment/data/repositories/advisor_repository.dart';
-import 'package:horus/features/enrollment/data/models/registration_models.dart';
-import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-
-part 'registration_course_sections.dart';
-part 'registration_schedule_sections.dart';
-part 'registration_confirmation_sections.dart';
-part 'registration_status_sections.dart';
 
 class RegistrationScreen extends ConsumerStatefulWidget {
   const RegistrationScreen({super.key});
@@ -28,210 +25,354 @@ class RegistrationScreen extends ConsumerStatefulWidget {
 }
 
 class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
-  String currentSemester = '';
-
-  int _currentStep = 0;
-  final List<Course> _selectedCourses = [];
-  final Map<String, ScheduleOption> _selectedSections = {};
-
-  bool _isLoading = true;
-  bool _isRegistering = false;
+  final Set<String> _selectedCourseIds = {};
+  final Stopwatch _serverElapsed = Stopwatch();
+  Timer? _clock;
+  StreamSubscription<List<Map<String, dynamic>>>? _capacitySubscription;
+  String? _semesterId;
+  String? _semesterCode;
+  List<Course> _courses = [];
+  List<RegistrationGroupChoice> _groups = [];
+  Map<String, bool> _prerequisiteLocks = {};
+  Map<String, List<CoursePrerequisite>> _missingPrerequisites = {};
+  RegistrationWindowStatus? _status;
+  String? _groupId;
+  String? _sectionId;
+  List<Map<String, dynamic>> _timetable = [];
+  bool _loading = true;
+  bool _confirming = false;
+  bool _registered = false;
+  bool _reviewing = false;
   String? _error;
-
-  List<Course> _semesterCourses = [];
-  Map<String, bool> _lockedCourses = {};
-
-  final Map<String, List<ScheduleOption>> _courseSchedulesCache = {};
-
-  bool _alreadyRegistered = false;
-  RegistrationRequest? _existingRequest;
-
-  void _updateState(VoidCallback callback) => setState(callback);
+  int? _liveRegisteredCount;
+  int? _liveAvailableSeats;
 
   @override
   void initState() {
     super.initState();
-    _loadInitialData();
+    _clock = Timer.periodic(const Duration(seconds: 1), (_) {
+      if (mounted) setState(() {});
+    });
+    _load();
   }
 
-  Future<void> _loadInitialData() async {
-    setState(() {
-      _isLoading = true;
-      _error = null;
-    });
-    try {
-      final repo = ref.read(registrationRepositoryProvider);
-      final advisorRepo = ref.read(advisorRepositoryProvider);
-      final auth = ref.read(authControllerProvider);
-      final studentId = auth.user?.id;
-      final semester = await ref.read(currentSemesterProvider.future);
-      if (semester == null) {
-        _error = t.academic.no_data;
-        return;
-      }
-      currentSemester = semester.code;
+  @override
+  void dispose() {
+    _clock?.cancel();
+    _capacitySubscription?.cancel();
+    super.dispose();
+  }
 
-      if (studentId == null) throw Exception("User not logged in");
+  DateTime? get _estimatedServerNow =>
+      _status?.serverNow.add(_serverElapsed.elapsed);
 
-      final request = await advisorRepo.getMyRegistrationRequest(
-        currentSemester,
-      );
-      if (request != null) {
-        setState(() {
-          _existingRequest = request;
-          _alreadyRegistered = request.isApproved;
-          _isLoading = false;
-        });
-        return;
-      }
+  bool get _priorityOpen {
+    final now = _estimatedServerNow;
+    final status = _status;
+    return status != null &&
+        now != null &&
+        status.priorityOpensAt != null &&
+        status.registrationClosesAt != null &&
+        RegistrationRules.priorityWindowIsOpen(
+          now: now,
+          opensAt: status.priorityOpensAt!,
+          closesAt: status.registrationClosesAt!,
+        );
+  }
 
-      final regs = await repo.getStudentCourseRegistrations(
-        studentId,
-        currentSemester,
-      );
-      if (regs.isNotEmpty) {
-        setState(() {
-          _alreadyRegistered = true;
-          _isLoading = false;
-        });
-        return;
-      }
-
-      _semesterCourses = await repo.fetchCoursesBySemester(currentSemester);
-      _lockedCourses = await repo.checkPrerequisites(
-        studentId,
-        _semesterCourses,
-      );
-    } catch (e) {
-      _error = t.academic.error;
-    } finally {
-      if (mounted) setState(() => _isLoading = false);
+  RegistrationGroupChoice? get _selectedGroup {
+    for (final group in _groups) {
+      if (group.id == _groupId) return group;
     }
+    return null;
   }
 
-  void _toggleCourse(Course course) {
-    if (_lockedCourses[course.id] == true) return;
-
-    setState(() {
-      if (_selectedCourses.any((c) => c.id == course.id)) {
-        _selectedCourses.removeWhere((c) => c.id == course.id);
-        _selectedSections.remove(course.id);
-      } else {
-        _selectedCourses.add(course);
-      }
-    });
+  RegistrationSectionChoice? get _selectedSection {
+    for (final section in _selectedGroup?.sections ?? const []) {
+      if (section.id == _sectionId) return section;
+    }
+    return null;
   }
 
-  Future<void> _proceedToSchedules() async {
-    if (_selectedCourses.isEmpty) return;
+  List<Course> get _selectedCourses => _courses
+      .where((course) => _selectedCourseIds.contains(course.id))
+      .toList();
 
-    setState(() => _isLoading = true);
-    try {
-      final repo = ref.read(registrationRepositoryProvider);
-      for (final course in _selectedCourses) {
-        if (!_courseSchedulesCache.containsKey(course.id)) {
-          final schedules = await repo.fetchSectionsByCourse(
-            course.id,
-            currentSemester,
-          );
-          _courseSchedulesCache[course.id] = schedules;
+  int get _selectedCredits =>
+      _selectedCourses.fold(0, (sum, course) => sum + course.credits);
+
+  bool get _validCredits => RegistrationRules.hasValidCreditLoad(
+    selectedCredits: _selectedCredits,
+    cumulativeGpa: _status?.cumulativeGpa,
+  );
+
+  int get _availableSeats =>
+      _liveAvailableSeats ?? _selectedSection?.availableSeats ?? 0;
+
+  int get _registeredCount =>
+      _liveRegisteredCount ?? _selectedSection?.registeredCount ?? 0;
+
+  bool get _capacityAvailable => _availableSeats > 0;
+
+  bool get _timetableConflict {
+    final items = [..._timetable]
+      ..sort((a, b) {
+        final day = (a['day'] as String? ?? '').compareTo(
+          b['day'] as String? ?? '',
+        );
+        if (day != 0) return day;
+        return (a['start_time'] as String? ?? '').compareTo(
+          b['start_time'] as String? ?? '',
+        );
+      });
+    for (var i = 0; i < items.length; i++) {
+      for (var j = i + 1; j < items.length; j++) {
+        if (items[i]['day'] != items[j]['day']) break;
+        if (RegistrationRules.overlaps(
+          firstStart: items[i]['start_time'] as String,
+          firstEnd: items[i]['end_time'] as String,
+          secondStart: items[j]['start_time'] as String,
+          secondEnd: items[j]['end_time'] as String,
+        )) {
+          return true;
         }
       }
-      setState(() => _currentStep = 1);
-    } catch (e) {
-      setState(() => _error = t.academic.error);
-    } finally {
-      setState(() => _isLoading = false);
     }
+    return false;
   }
 
-  Future<void> _confirmRegistration() async {
-    for (final course in _selectedCourses) {
-      if (!_selectedSections.containsKey(course.id)) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text("Please select a schedule for ${course.name}"),
-          ),
-        );
-        return;
-      }
-    }
-
+  Future<void> _load() async {
     setState(() {
-      _isRegistering = true;
+      _loading = true;
       _error = null;
     });
     try {
-      final advisorRepo = ref.read(advisorRepositoryProvider);
-
-      final courses = _selectedCourses.map((c) {
-        final sec = _selectedSections[c.id]!;
-        return RegistrationCourseSelection(
-          courseId: c.id,
-          sectionName: sec.sectionName,
-          subSectionName: sec.subSectionName,
-        );
-      }).toList();
-
-      final request = await advisorRepo.submitRegistrationRequest(
-        semester: currentSemester,
-        courses: courses,
-      );
-
-      setState(() {
-        _existingRequest = request;
-        _isRegistering = false;
-      });
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: Colors.green.shade800,
-            content: const Text(
-              'تم إرسال طلب التسجيل للمشرف بنجاح ✅',
-              style: TextStyle(color: Colors.white),
-            ),
-          ),
-        );
+      final semester = await ref.read(currentSemesterProvider.future);
+      final userId = ref.read(authControllerProvider).user?.id;
+      if (semester == null || userId == null) {
+        throw const SystemException(code: 'REGISTRATION-IDENTITY');
       }
-    } catch (e) {
+      final repo = ref.read(registrationRepositoryProvider);
+      final registrations = await repo.getStudentCourseRegistrations(
+        userId,
+        semester.code,
+      );
+      final courses = await repo.fetchScheduledCourses(semester.id);
+      final missingPrerequisites = await repo.getUnsatisfiedPrerequisites(
+        userId,
+        courses,
+      );
+      final prerequisiteLocks = {
+        for (final course in courses)
+          course.id: (missingPrerequisites[course.id] ?? []).isNotEmpty,
+      };
+      final groups = await repo.fetchRegistrationGroups(semester.id);
+      final status = await repo.fetchMyRegistrationStatus(semester.id);
+
+      if (!mounted) return;
       setState(() {
-        _error = t.academic.error;
-        _isRegistering = false;
+        _semesterId = semester.id;
+        _semesterCode = semester.code;
+        _courses = courses;
+        _prerequisiteLocks = prerequisiteLocks;
+        _missingPrerequisites = missingPrerequisites;
+        _groups = groups;
+        _status = status;
+        _registered = registrations.isNotEmpty;
+        _groupId = groups.isEmpty ? null : groups.first.id;
+        _sectionId = groups.isEmpty || groups.first.sections.isEmpty
+            ? null
+            : groups.first.sections.first.id;
+        _loading = false;
+      });
+      _serverElapsed
+        ..reset()
+        ..start();
+      _listenToCapacity();
+      await _refreshTimetableAndWindow();
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _error = error is AppException
+            ? error.message
+            : 'Registration could not be loaded. Try again.';
+        _loading = false;
       });
     }
+  }
+
+  Future<void> _refreshTimetableAndWindow() async {
+    final semesterId = _semesterId;
+    if (semesterId == null) return;
+    final repo = ref.read(registrationRepositoryProvider);
+    final ids = _selectedCourseIds.toList(growable: false);
+    try {
+      final status = await repo.fetchMyRegistrationStatus(
+        semesterId,
+        courseIds: ids,
+      );
+      final timetable = _groupId == null || _sectionId == null || ids.isEmpty
+          ? <Map<String, dynamic>>[]
+          : await repo.fetchSelectedTimetable(
+              semesterId: semesterId,
+              groupId: _groupId!,
+              sectionId: _sectionId!,
+              courseIds: ids,
+            );
+      if (!mounted) return;
+      setState(() {
+        _status = status;
+        _timetable = timetable;
+      });
+      _serverElapsed
+        ..reset()
+        ..start();
+    } catch (error) {
+      if (!mounted) return;
+      setState(
+        () => _error = error is AppException
+            ? error.message
+            : 'Registration details could not be refreshed.',
+      );
+    }
+  }
+
+  Future<void> _toggleCourse(Course course) async {
+    if (_registered || _prerequisiteLocks[course.id] == true) return;
+    setState(() {
+      if (!_selectedCourseIds.add(course.id)) {
+        _selectedCourseIds.remove(course.id);
+      }
+    });
+    await _refreshTimetableAndWindow();
+  }
+
+  Future<void> _confirm() async {
+    final semesterId = _semesterId;
+    final group = _selectedGroup;
+    final section = _selectedSection;
+    if (semesterId == null || group == null || section == null) return;
+    setState(() {
+      _confirming = true;
+      _error = null;
+    });
+    try {
+      await ref
+          .read(registrationRepositoryProvider)
+          .confirmStudentRegistration(
+            semesterId: semesterId,
+            groupId: group.id,
+            sectionId: section.id,
+            courseIds: _selectedCourseIds.toList(growable: false),
+          );
+      if (!mounted) return;
+      setState(() {
+        _registered = true;
+        _reviewing = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Registration confirmed and locked.')),
+      );
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _error = error is AppException
+            ? error.message
+            : 'Registration could not be completed. Refresh and review your selection.';
+      });
+      await _refreshTimetableAndWindow();
+    } finally {
+      if (mounted) setState(() => _confirming = false);
+    }
+  }
+
+  void _selectGroup(String? id) {
+    RegistrationGroupChoice? group;
+    for (final candidate in _groups) {
+      if (candidate.id == id) group = candidate;
+    }
+    setState(() {
+      _groupId = id;
+      _sectionId = group?.sections.isNotEmpty == true
+          ? group!.sections.first.id
+          : null;
+    });
+    _listenToCapacity();
+    _refreshTimetableAndWindow();
+  }
+
+  void _selectSection(String? id) {
+    setState(() => _sectionId = id);
+    _listenToCapacity();
+    _refreshTimetableAndWindow();
+  }
+
+  void _listenToCapacity() {
+    _capacitySubscription?.cancel();
+    _capacitySubscription = null;
+    _liveRegisteredCount = null;
+    _liveAvailableSeats = null;
+    final sectionId = _sectionId;
+    if (sectionId == null) return;
+    _capacitySubscription = ref
+        .read(registrationRepositoryProvider)
+        .watchSectionAvailability(sectionId)
+        .listen(
+          (rows) {
+            if (!mounted ||
+                rows.isEmpty ||
+                rows.first['section_id'] != sectionId) {
+              return;
+            }
+            final row = rows.first;
+            setState(() {
+              _liveRegisteredCount = (row['registered_count'] as num).toInt();
+              _liveAvailableSeats = (row['available_seats'] as num).toInt();
+            });
+          },
+          onError: (_) {
+            // Realtime is advisory. The confirmation RPC remains authoritative.
+          },
+        );
+  }
+
+  String _remaining(DateTime? target) {
+    final now = _estimatedServerNow;
+    if (target == null || now == null) {
+      return '00:00:00';
+    }
+    return RegistrationRules.formatCountdown(target.difference(now));
+  }
+
+  String _windowLabel() {
+    final status = _status;
+    if (status == null || status.status == 'unconfigured') {
+      return 'Registration schedule is not configured.';
+    }
+    if (status.status == 'closed' ||
+        (_estimatedServerNow?.isAfter(
+              status.registrationClosesAt ?? DateTime(1),
+            ) ??
+            false)) {
+      return 'Registration Closed';
+    }
+    if (!_priorityOpen) {
+      return 'Priority registration opens in ${_remaining(status.priorityOpensAt)}';
+    }
+    return 'Registration Open';
   }
 
   @override
   Widget build(BuildContext context) {
+    final isGlass = ref.watch(styleControllerProvider).value == AppStyle.glass;
     final isArabic = t.$meta.locale.languageCode == 'ar';
-    final appStyle = ref.watch(styleControllerProvider);
-    final isGlass = appStyle.value == AppStyle.glass;
-
-    Widget body;
-
-    if (_isLoading) {
-      body = const Center(child: CircularProgressIndicator());
-    } else if (_error != null) {
-      body = Center(
-        child: Text(
-          'Error loading registration: $_error',
-          textAlign: TextAlign.center,
-        ),
-      );
-    } else if (_existingRequest != null) {
-      body = _buildRequestStatusCard(_existingRequest!, isArabic, isGlass);
-    } else if (_alreadyRegistered) {
-      body = _buildSuccessState(isArabic, isGlass);
-    } else {
-      body = _buildFunnelSteps(isArabic, isGlass);
-    }
-
-    final scaffoldBody = CustomScrollView(
-      physics: const BouncingScrollPhysics(),
+    final background = isGlass
+        ? Colors.white
+        : Theme.of(context).colorScheme.onSurface;
+    final page = CustomScrollView(
       slivers: [
         GlassSliverAppBar(
-          expandedHeight: 100,
+          expandedHeight: 96,
           floating: true,
           pinned: true,
           backgroundColor: Colors.transparent,
@@ -244,29 +385,481 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
             t.registration.title,
             style: GoogleFonts.outfit(
               fontWeight: FontWeight.bold,
-              color: isGlass
-                  ? Colors.white
-                  : Theme.of(context).colorScheme.primary,
+              color: background,
             ),
           ),
           centerTitle: true,
         ),
-        if (!_alreadyRegistered && _error == null && !_isLoading)
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              child: _buildStepper(isGlass),
-            ),
-          ),
         SliverPadding(
-          padding: const EdgeInsets.all(20),
-          sliver: SliverToBoxAdapter(child: body),
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+          sliver: SliverToBoxAdapter(
+            child: _loading
+                ? const Padding(
+                    padding: EdgeInsets.all(52),
+                    child: Center(child: CircularProgressIndicator()),
+                  )
+                : _error != null && _semesterId == null
+                ? _messageCard(_error!, isGlass, retry: _load)
+                : _registered
+                ? _messageCard(
+                    'Your registration is confirmed and locked for this semester.',
+                    isGlass,
+                    icon: LucideIcons.lockKeyhole,
+                  )
+                : _reviewing
+                ? _buildReview(isGlass, isArabic)
+                : _buildSelection(isGlass, isArabic),
+          ),
         ),
       ],
     );
-
-    return isGlass
-        ? GlassScaffold(body: scaffoldBody)
-        : Scaffold(body: scaffoldBody);
+    return isGlass ? GlassScaffold(body: page) : Scaffold(body: page);
   }
+
+  Widget _buildSelection(bool isGlass, bool isArabic) {
+    final status = _status;
+    final group = _selectedGroup;
+    final section = _selectedSection;
+    final fg = isGlass ? Colors.white : Theme.of(context).colorScheme.onSurface;
+    final selectedIdList = _selectedCourseIds.toList(growable: false);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _statusCard(isGlass, fg),
+        if (_error != null) _inlineError(_error!, isGlass),
+        const SizedBox(height: 16),
+        _sectionTitle('Choose courses', isGlass),
+        for (final course in _courses) _courseCard(course, isGlass, isArabic),
+        if (_groups.isNotEmpty) ...[
+          const SizedBox(height: 14),
+          _sectionTitle('One group for all selected courses', isGlass),
+          DropdownButtonFormField<String>(
+            initialValue: _groupId,
+            decoration: const InputDecoration(labelText: 'Main Group'),
+            items: _groups
+                .map((g) => DropdownMenuItem(value: g.id, child: Text(g.name)))
+                .toList(),
+            onChanged: _registered ? null : _selectGroup,
+          ),
+          const SizedBox(height: 10),
+          DropdownButtonFormField<String>(
+            initialValue: _sectionId,
+            decoration: const InputDecoration(labelText: 'Section'),
+            items: (group?.sections ?? const [])
+                .map(
+                  (s) => DropdownMenuItem(
+                    value: s.id,
+                    child: Text(
+                      '${s.name} — ${s.registeredCount}/${s.capacity}',
+                    ),
+                  ),
+                )
+                .toList(),
+            onChanged: _registered ? null : _selectSection,
+          ),
+          if (section != null) ...[
+            const SizedBox(height: 8),
+            _line(
+              '$_availableSeats seats remaining',
+              isGlass,
+              icon: LucideIcons.users,
+              color: _availableSeats == 0 ? Colors.redAccent : null,
+            ),
+          ],
+        ],
+        const SizedBox(height: 16),
+        _line(
+          'Selected credits: $_selectedCredits / ${status?.maximumCredits ?? '—'} (minimum 9)',
+          isGlass,
+          icon: LucideIcons.bookOpen,
+        ),
+        const SizedBox(height: 16),
+        _sectionTitle('Live timetable preview', isGlass),
+        if (_selectedCourseIds.isEmpty)
+          _line(
+            'Select courses to preview the timetable.',
+            isGlass,
+            icon: LucideIcons.calendarDays,
+          )
+        else if (_timetable.isEmpty)
+          _line(
+            'No published timetable is available for this combination yet.',
+            isGlass,
+            icon: LucideIcons.calendarDays,
+            color: Colors.amber,
+          )
+        else
+          ..._timetable.map((row) => _timetableCard(row, isGlass, isArabic)),
+        if (_timetableConflict)
+          _inlineError(
+            'Published timetable conflict. Registration is blocked; contact academic affairs.',
+            isGlass,
+          ),
+        const SizedBox(height: 20),
+        FilledButton.icon(
+          onPressed:
+              !_validCredits ||
+                  _selectedCourseIds.isEmpty ||
+                  group == null ||
+                  section == null ||
+                  !_capacityAvailable ||
+                  _timetable.isEmpty ||
+                  _timetableConflict
+              ? null
+              : () => setState(() => _reviewing = true),
+          icon: const Icon(LucideIcons.clipboardCheck),
+          label: const Text('Review registration'),
+        ),
+        if (selectedIdList.isNotEmpty &&
+            status != null &&
+            !status.canConfirm &&
+            !_priorityOpen)
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Text(
+              'Confirmation is locked until the server-authorized priority window opens.',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: fg.withValues(alpha: .65)),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildReview(bool isGlass, bool isArabic) {
+    final status = _status;
+    final group = _selectedGroup;
+    final section = _selectedSection;
+    final canSubmit =
+        _priorityOpen &&
+        _validCredits &&
+        group != null &&
+        section != null &&
+        _capacityAvailable &&
+        !_timetableConflict &&
+        _selectedCourses.isNotEmpty &&
+        !_confirming;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _sectionTitle('Review before confirming', isGlass),
+        _statusCard(
+          isGlass,
+          isGlass ? Colors.white : Theme.of(context).colorScheme.onSurface,
+        ),
+        _line(
+          'Semester: ${_semesterCode ?? '—'}',
+          isGlass,
+          icon: LucideIcons.calendar,
+        ),
+        _line(
+          'Main Group: ${group?.name ?? '—'}  •  Section: ${section?.name ?? '—'}',
+          isGlass,
+          icon: LucideIcons.users,
+        ),
+        _line(
+          'Allowed credits: 9–${status?.maximumCredits ?? '—'}  •  Selected: $_selectedCredits',
+          isGlass,
+          icon: LucideIcons.bookOpen,
+        ),
+        _line(
+          'Capacity: $_registeredCount/${section?.capacity ?? 0}  •  $_availableSeats seats remaining',
+          isGlass,
+          icon: LucideIcons.users,
+        ),
+        const SizedBox(height: 12),
+        for (final course in _selectedCourses)
+          _line(
+            '${course.code} — ${isArabic ? (course.nameAr ?? course.name) : course.name} (${course.credits} cr) · ${group?.name}/${section?.name}',
+            isGlass,
+            icon: LucideIcons.bookOpen,
+          ),
+        const SizedBox(height: 14),
+        _sectionTitle('Weekly timetable', isGlass),
+        for (final row in _timetable) _timetableCard(row, isGlass, isArabic),
+        if (_error != null) _inlineError(_error!, isGlass),
+        const SizedBox(height: 18),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton(
+                onPressed: _confirming
+                    ? null
+                    : () => setState(() => _reviewing = false),
+                child: const Text('Back to edit'),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: FilledButton.icon(
+                onPressed: canSubmit ? _confirm : null,
+                icon: _confirming
+                    ? const SizedBox(
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(strokeWidth: 2),
+                      )
+                    : const Icon(LucideIcons.lockKeyhole),
+                label: Text(_confirming ? 'Confirming…' : 'Confirm and lock'),
+              ),
+            ),
+          ],
+        ),
+        if (!canSubmit)
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Text(
+              _priorityOpen
+                  ? 'Resolve the credit, capacity, or timetable requirement before confirmation.'
+                  : _windowLabel(),
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.amber),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _statusCard(bool isGlass, Color foreground) {
+    final status = _status;
+    final open = _priorityOpen;
+    final end = status?.registrationClosesAt?.toLocal();
+    final start = status?.priorityOpensAt?.toLocal();
+    final stateColor = open ? Colors.greenAccent : Colors.amber;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: GlassContainer(
+        borderRadius: BorderRadius.circular(18),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                children: [
+                  Icon(
+                    open ? LucideIcons.circleCheck : LucideIcons.clock3,
+                    color: stateColor,
+                  ),
+                  const SizedBox(width: 9),
+                  Expanded(
+                    child: Text(
+                      _windowLabel(),
+                      style: GoogleFonts.outfit(
+                        fontWeight: FontWeight.bold,
+                        color: stateColor,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              _compactLine(
+                'Your GPA',
+                status?.cumulativeGpa?.toStringAsFixed(2) ??
+                    'Pending publication',
+                foreground,
+              ),
+              _compactLine(
+                'Priority tier',
+                status?.priorityTier == null
+                    ? '—'
+                    : 'Tier ${status!.priorityTier}',
+                foreground,
+              ),
+              _compactLine(
+                'Opens',
+                start == null
+                    ? '—'
+                    : TimeOfDay.fromDateTime(start).format(context),
+                foreground,
+              ),
+              _compactLine(
+                'Closes',
+                end == null ? '—' : TimeOfDay.fromDateTime(end).format(context),
+                foreground,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _courseCard(Course course, bool isGlass, bool isArabic) {
+    final locked = _prerequisiteLocks[course.id] == true;
+    final selected = _selectedCourseIds.contains(course.id);
+    final fg = isGlass ? Colors.white : Theme.of(context).colorScheme.onSurface;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: GlassContainer(
+        borderRadius: BorderRadius.circular(16),
+        child: Material(
+          color: Colors.transparent,
+          child: CheckboxListTile(
+            value: selected,
+            onChanged: locked || _registered
+                ? null
+                : (_) => _toggleCourse(course),
+            title: Text(
+              '${course.code} — ${isArabic ? (course.nameAr ?? course.name) : course.name}',
+              style: GoogleFonts.outfit(color: fg, fontWeight: FontWeight.w600),
+            ),
+            subtitle: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${course.credits} credit hours',
+                  style: TextStyle(color: fg.withValues(alpha: .7)),
+                ),
+                if (locked)
+                  ...(_missingPrerequisites[course.id] ?? []).map(
+                    (p) => Text(
+                      '🔒 Required: ${p.code} — ${isArabic ? (p.nameAr ?? p.nameEn) : p.nameEn}',
+                      style: const TextStyle(color: Colors.amber),
+                    ),
+                  ),
+              ],
+            ),
+            secondary: Icon(
+              locked ? LucideIcons.lockKeyhole : LucideIcons.bookOpen,
+              color: locked ? Colors.amber : fg,
+            ),
+            activeColor: isGlass
+                ? Colors.white
+                : Theme.of(context).colorScheme.primary,
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _timetableCard(Map<String, dynamic> row, bool isGlass, bool isArabic) {
+    final course = row['course'] is Map
+        ? Map<String, dynamic>.from(row['course'] as Map)
+        : const <String, dynamic>{};
+    final professor = row['assigned_professor'] is Map
+        ? Map<String, dynamic>.from(row['assigned_professor'] as Map)
+        : (course['professor'] is Map
+              ? Map<String, dynamic>.from(course['professor'] as Map)
+              : const <String, dynamic>{});
+    final ta = row['teaching_assistant'] is Map
+        ? Map<String, dynamic>.from(row['teaching_assistant'] as Map)
+        : const <String, dynamic>{};
+    final name = isArabic
+        ? (course['name_ar'] ?? course['name_en'] ?? '')
+        : (course['name_en'] ?? '');
+    final room = [
+      row['building'],
+      row['room'],
+    ].whereType<String>().where((v) => v.isNotEmpty).join(' · ');
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: GlassContainer(
+        borderRadius: BorderRadius.circular(14),
+        child: ListTile(
+          leading: const Icon(LucideIcons.calendarClock),
+          title: Text('$name · ${row['schedule_type'] ?? 'class'}'),
+          subtitle: Text(
+            [
+              '${row['day'] ?? ''}  ${_time(row['start_time'])}–${_time(row['end_time'])}',
+              if ((professor['full_name'] as String?)?.isNotEmpty == true)
+                'Professor: ${professor['full_name']}',
+              if ((ta['full_name'] as String?)?.isNotEmpty == true)
+                'TA: ${ta['full_name']}',
+              if (room.isNotEmpty) room,
+            ].join('\n'),
+          ),
+          isThreeLine: (row['teaching_assistant'] != null && room.isNotEmpty),
+        ),
+      ),
+    );
+  }
+
+  String _time(dynamic value) =>
+      value is String && value.length >= 5 ? value.substring(0, 5) : '—';
+
+  Widget _compactLine(String label, String value, Color color) => Padding(
+    padding: const EdgeInsets.only(top: 5),
+    child: Row(
+      children: [
+        SizedBox(
+          width: 118,
+          child: Text(
+            label,
+            style: TextStyle(color: color.withValues(alpha: .65)),
+          ),
+        ),
+        Expanded(
+          child: Text(value, style: TextStyle(color: color)),
+        ),
+      ],
+    ),
+  );
+
+  Widget _sectionTitle(String text, bool isGlass) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Text(
+      text,
+      style: GoogleFonts.outfit(
+        fontSize: 18,
+        fontWeight: FontWeight.bold,
+        color: isGlass ? Colors.white : Theme.of(context).colorScheme.onSurface,
+      ),
+    ),
+  );
+
+  Widget _line(String text, bool isGlass, {IconData? icon, Color? color}) =>
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: GlassContainer(
+          borderRadius: BorderRadius.circular(12),
+          child: ListTile(
+            dense: true,
+            leading: icon == null ? null : Icon(icon, color: color),
+            title: Text(
+              text,
+              style: TextStyle(
+                color:
+                    color ??
+                    (isGlass
+                        ? Colors.white
+                        : Theme.of(context).colorScheme.onSurface),
+              ),
+            ),
+          ),
+        ),
+      );
+
+  Widget _inlineError(String text, bool isGlass) => Container(
+    margin: const EdgeInsets.only(bottom: 12),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: Colors.red.withValues(alpha: .12),
+      borderRadius: BorderRadius.circular(12),
+      border: Border.all(color: Colors.redAccent.withValues(alpha: .45)),
+    ),
+    child: Text(text, style: const TextStyle(color: Colors.redAccent)),
+  );
+
+  Widget _messageCard(
+    String text,
+    bool isGlass, {
+    IconData icon = LucideIcons.info,
+    VoidCallback? retry,
+  }) => GlassContainer(
+    borderRadius: BorderRadius.circular(18),
+    child: Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        children: [
+          Icon(icon, size: 42),
+          const SizedBox(height: 14),
+          Text(text, textAlign: TextAlign.center),
+          if (retry != null)
+            TextButton(onPressed: retry, child: const Text('Retry')),
+        ],
+      ),
+    ),
+  );
 }

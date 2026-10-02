@@ -39,6 +39,26 @@ void main() {
     expect(canAccessRoute('/invoices', {'finance.read'}), isTrue);
   });
 
+  test('schedule builder is limited to the shared schedule capability', () {
+    for (final role in [
+      UserRole.dean,
+      UserRole.departmentHead,
+      UserRole.professor,
+    ]) {
+      final manager = _authenticatedState(
+        roles: [role],
+        permissions: {'schedules.manage'},
+      );
+      expect(canAccessRouteForState('/schedule-builder', manager), isTrue);
+    }
+    final student = _authenticatedState(
+      roles: const [UserRole.regularStudent],
+      permissions: {'courses.enroll'},
+    );
+    expect(canAccessRouteForState('/schedule-builder', student), isFalse);
+    expect(canAccessRoute('/schedule-builder', const {}), isFalse);
+  });
+
   test('denies routes with no explicit mapping', () {
     expect(canAccessRoute('/unknown-admin-panel', {'profiles.read'}), isFalse);
     expect(canAccessRoute('/professor-dashboard', const {}), isFalse);

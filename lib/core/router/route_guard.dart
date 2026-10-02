@@ -51,6 +51,7 @@ const Map<String, Set<RolePermission>> routeCapabilities = {
     RolePermission.manageAttendance,
   },
   '/schedule': {RolePermission.viewSchedule, RolePermission.manageSchedules},
+  '/schedule-builder': {RolePermission.manageSchedules},
   '/exam-schedule': {
     RolePermission.viewSchedule,
     RolePermission.manageSchedules,

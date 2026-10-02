@@ -1,4 +1,6 @@
 import 'package:horus/core/router/back_navigation.dart';
+import 'package:go_router/go_router.dart';
+import 'package:horus/core/auth/auth_provider.dart';
 import 'dart:async';
 import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -76,6 +78,19 @@ class DailyScheduleScreen extends HookConsumerWidget {
                   letterSpacing: 1.2,
                 ),
               ),
+              actions: [
+                if (ref
+                    .read(authControllerProvider)
+                    .hasPermission(RolePermission.manageSchedules))
+                  IconButton(
+                    tooltip: 'Build timetable',
+                    onPressed: () => context.push('/schedule-builder'),
+                    icon: const Icon(
+                      LucideIcons.calendarPlus,
+                      color: Colors.white,
+                    ),
+                  ),
+              ],
               centerTitle: true,
             ),
             SliverToBoxAdapter(
@@ -373,7 +388,9 @@ class _ScheduleItem extends StatelessWidget {
                               ),
                               const SizedBox(width: 8),
                               Text(
-                                slot.course?.instructorName ?? '—',
+                                slot.professorName ??
+                                    slot.course?.instructorName ??
+                                    '—',
                                 style: GoogleFonts.inter(
                                   color: isPast
                                       ? Colors.white10
@@ -384,6 +401,16 @@ class _ScheduleItem extends StatelessWidget {
                               ),
                             ],
                           ),
+                          if (slot.teachingAssistantName != null) ...[
+                            const SizedBox(height: 6),
+                            Text(
+                              'TA: ${slot.teachingAssistantName}',
+                              style: GoogleFonts.inter(
+                                color: isPast ? Colors.white10 : Colors.white60,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
                           const SizedBox(height: 12),
                           Row(
                             children: [

@@ -2,11 +2,13 @@ import 'package:horus/core/data/db_row.dart';
 
 class AcademicSemester {
   const AcademicSemester({
+    required this.id,
     required this.code,
     required this.nameEn,
     this.nameAr,
   });
 
+  final String id;
   final String code;
   final String nameEn;
   final String? nameAr;
@@ -14,6 +16,7 @@ class AcademicSemester {
   factory AcademicSemester.fromJson(Map<String, dynamic> json) {
     final row = DbRow(json, context: 'semesters');
     return AcademicSemester(
+      id: row.requiredString('id'),
       code: row.requiredString('code'),
       nameEn: row.requiredString('name_en'),
       nameAr: row.optionalString('name_ar'),
@@ -269,6 +272,8 @@ class StudentScheduleRecord {
     this.building,
     this.sectionName,
     this.subSectionName,
+    this.professorName,
+    this.teachingAssistantName,
     this.course,
   });
 
@@ -282,11 +287,15 @@ class StudentScheduleRecord {
   final String? building;
   final String? sectionName;
   final String? subSectionName;
+  final String? professorName;
+  final String? teachingAssistantName;
   final CourseScheduleSummary? course;
 
   factory StudentScheduleRecord.fromJson(Map<String, dynamic> json) {
     final row = DbRow(json, context: 'schedules');
     final courseRow = row.optionalRow('courses');
+    final professor = row.optionalRow('assigned_professor');
+    final teachingAssistant = row.optionalRow('teaching_assistant');
     return StudentScheduleRecord(
       id: row.requiredString('id'),
       courseId: row.requiredString('course_id'),
@@ -304,6 +313,10 @@ class StudentScheduleRecord {
       building: row.optionalString('building'),
       sectionName: row.optionalString('section_name'),
       subSectionName: row.optionalString('sub_section_name'),
+      professorName:
+          professor?.optionalString('full_name') ??
+          courseRow?.optionalRow('professor')?.optionalString('full_name'),
+      teachingAssistantName: teachingAssistant?.optionalString('full_name'),
       course: courseRow == null
           ? null
           : CourseScheduleSummary.fromRow(courseRow),

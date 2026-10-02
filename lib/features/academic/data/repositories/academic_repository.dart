@@ -16,7 +16,7 @@ class AcademicRepository extends BaseRepository {
   Future<AcademicSemester?> getCurrentSemester() async {
     final row = await client
         .from('semesters')
-        .select('code,name_en,name_ar')
+        .select('id,code,name_en,name_ar')
         .eq('is_current', true)
         .eq('is_active', true)
         .maybeSingle();
@@ -203,26 +203,30 @@ class AcademicRepository extends BaseRepository {
   }) async {
     final regResponse = await client
         .from('student_course_registrations')
-        .select('course_id, section_name, sub_section_name')
+        .select(
+          'course_id,section_name,sub_section_name,course_section_id,course_sub_section_id',
+        )
         .eq('student_id', studentId)
         .eq('semester', semester);
 
     if ((regResponse as List).isEmpty) return [];
 
-    final registrations = <String, (String?, String?)>{};
+    final registrations = <String, (String?, String?, String?, String?)>{};
     for (final reg in regResponse) {
       final registration = DbRow(reg, context: 'student_course_registrations');
       final courseId = registration.requiredString('course_id');
       registrations[courseId] = (
         registration.optionalString('section_name'),
         registration.optionalString('sub_section_name'),
+        registration.optionalString('course_section_id'),
+        registration.optionalString('course_sub_section_id'),
       );
     }
 
     final scheduleRows = await client
         .from('schedules')
         .select(
-          'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name))',
+          'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,course_section_id,course_sub_section_id,professor_id,teaching_assistant_id,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name)),assigned_professor:profiles!schedules_professor_id_fkey(full_name),teaching_assistant:profiles!schedules_teaching_assistant_id_fkey(full_name)',
         )
         .eq('semester', semester)
         .inFilter('course_id', registrations.keys.toList())
@@ -232,8 +236,11 @@ class AcademicRepository extends BaseRepository {
         .where((row) {
           final selected = registrations[row['course_id'] as String];
           return selected != null &&
-              (selected.$1 == null || row['section_name'] == selected.$1) &&
-              (selected.$2 == null || row['sub_section_name'] == selected.$2);
+              (selected.$4 != null
+                  ? row['course_sub_section_id'] == selected.$4
+                  : selected.$1 == null ||
+                        row['section_name'] == selected.$1) &&
+              (selected.$3 == null || row['course_section_id'] == selected.$3);
         })
         .map((row) => StudentScheduleRecord.fromJson(row))
         .toList();

@@ -6,6 +6,7 @@ import 'package:horus/features/academic/presentation/screens/subject_results_scr
 import 'package:horus/features/academic/presentation/screens/action_plan_screen.dart';
 import 'package:horus/features/academic/presentation/screens/courses_screen.dart';
 import 'package:horus/features/academic/presentation/screens/daily_schedule_screen.dart';
+import 'package:horus/features/academic/presentation/screens/schedule_builder_screen.dart';
 import 'package:horus/features/academic/presentation/screens/exam_schedule_screen.dart';
 import 'package:horus/features/academic/presentation/screens/attendance_screen.dart';
 import 'package:horus/features/academic/presentation/screens/specialization_projects_screen.dart';
@@ -43,6 +44,10 @@ final List<RouteBase> academicRoutes = [
   GoRoute(
     path: '/schedule',
     builder: (context, state) => const DailyScheduleScreen(),
+  ),
+  GoRoute(
+    path: '/schedule-builder',
+    builder: (context, state) => const ScheduleBuilderScreen(),
   ),
   GoRoute(
     path: '/exam-schedule',
