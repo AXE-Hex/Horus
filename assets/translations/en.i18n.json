@@ -1422,7 +1422,12 @@
     "write_something": "Write something...",
     "dashboard": "Dashboard",
     "share_your_thoughts_to_help_improve_the": "Share your thoughts to help improve the system",
-    "system_appearance": "System"
+    "system_appearance": "System",
+    "mark_all_as_read": "Mark all as read",
+    "read": "Read",
+    "unread": "Unread",
+    "profile_saved_successfully": "Profile saved successfully.",
+    "profile_photo_updated": "Profile photo updated."
   },
   "control": {
     "title": "University management",

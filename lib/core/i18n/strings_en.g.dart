@@ -3448,6 +3448,21 @@ class TranslationsExtractedEn {
 
 	/// en: 'System'
 	String get system_appearance => 'System';
+
+	/// en: 'Mark all as read'
+	String get mark_all_as_read => 'Mark all as read';
+
+	/// en: 'Read'
+	String get read => 'Read';
+
+	/// en: 'Unread'
+	String get unread => 'Unread';
+
+	/// en: 'Profile saved successfully.'
+	String get profile_saved_successfully => 'Profile saved successfully.';
+
+	/// en: 'Profile photo updated.'
+	String get profile_photo_updated => 'Profile photo updated.';
 }
 
 // Path: control
@@ -5953,6 +5968,11 @@ extension on Translations {
 			'extracted.dashboard' => 'Dashboard',
 			'extracted.share_your_thoughts_to_help_improve_the' => 'Share your thoughts to help improve the system',
 			'extracted.system_appearance' => 'System',
+			'extracted.mark_all_as_read' => 'Mark all as read',
+			'extracted.read' => 'Read',
+			'extracted.unread' => 'Unread',
+			'extracted.profile_saved_successfully' => 'Profile saved successfully.',
+			'extracted.profile_photo_updated' => 'Profile photo updated.',
 			'control.title' => 'University management',
 			'control.subtitle' => 'Your authorized academic and operational workspace',
 			'messaging.title' => 'Chats',

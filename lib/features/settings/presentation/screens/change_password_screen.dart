@@ -1,14 +1,15 @@
-import 'package:horus/core/router/back_navigation.dart';
-import 'package:horus/core/auth/auth_provider.dart';
-import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:horus/core/theme/style_provider.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/core/router/back_navigation.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/app_button.dart';
+import 'package:horus/shared/widgets/app_text_field.dart';
+import 'package:horus/shared/widgets/horus_app_bar.dart';
 
 class ChangePasswordScreen extends ConsumerStatefulWidget {
   const ChangePasswordScreen({super.key});
@@ -37,184 +38,92 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
     final confirmPass = _confirmPasswordController.text;
 
     if (newPass.isEmpty || confirmPass.isEmpty) {
-      _showError(t.settings.please_fill_all_fields);
+      _showMessage(t.settings.please_fill_all_fields, isError: true);
       return;
     }
-
     if (newPass.length < 6) {
-      _showError(t.settings.password_must_be_at_least_6_ch);
+      _showMessage(t.settings.password_must_be_at_least_6_ch, isError: true);
       return;
     }
-
     if (newPass != confirmPass) {
-      _showError(t.settings.passwords_do_not_match);
+      _showMessage(t.settings.passwords_do_not_match, isError: true);
       return;
     }
 
     setState(() => _isLoading = true);
     try {
       await ref.read(authControllerProvider.notifier).updatePassword(newPass);
-
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(t.settings.password_changed_successfully),
-            backgroundColor: Colors.green.shade700,
-            behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
-          ),
-        );
-        context.backToHorus();
-      }
-    } catch (e) {
-      _showError(AppErrorMapper.safeMessage(e));
+      if (!mounted) return;
+      _showMessage(t.settings.password_changed_successfully);
+      context.backToHorus();
+    } catch (error) {
+      _showMessage(AppErrorMapper.safeMessage(error), isError: true);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
   }
 
-  void _showError(String msg) {
+  void _showMessage(String message, {bool isError = false}) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(msg),
-        backgroundColor: Colors.red.shade700,
-        behavior: SnackBarBehavior.floating,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+        content: Text(message),
+        backgroundColor: isError ? Theme.of(context).colorScheme.error : null,
       ),
     );
   }
 
   @override
-  Widget build(BuildContext context) {
-    final appStyle = ref.watch(styleControllerProvider);
-    final isGlass = appStyle.value == AppStyle.glass;
-
-    final body = CustomScrollView(
-      physics: BouncingScrollPhysics(),
-      slivers: [
-        GlassSliverAppBar(
-          expandedHeight: 120,
-          pinned: true,
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            icon: Icon(LucideIcons.arrowLeft),
-            onPressed: () => context.backToHorus(),
-          ),
-          title: Text(
-            t.settings.change_password,
-            style: GoogleFonts.outfit(
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).primaryColor,
-            ),
-          ),
-          centerTitle: true,
+  Widget build(BuildContext context) => HorusPageScaffold(
+    maxContentWidth: AppLayout.formWidth,
+    appBar: HorusAppBar(
+      title: Text(t.settings.change_password),
+      leading: BackButton(onPressed: () => context.backToHorus()),
+    ),
+    body: ListView(
+      padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.xl),
+      children: [
+        const Icon(Icons.lock_outline, size: 48),
+        const SizedBox(height: AppSpacing.lg),
+        Text(
+          t.settings.enter_your_new_password,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodyMedium,
         ),
-        SliverPadding(
-          padding: const EdgeInsets.all(24),
-          sliver: SliverList(
-            delegate: SliverChildListDelegate([
-              Icon(
-                LucideIcons.lock,
-                size: 60,
-                color: Theme.of(context).primaryColor.withValues(alpha: 0.3),
-              ),
-              SizedBox(height: 24),
-              Text(
-                t.settings.enter_your_new_password,
-                textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
-                  fontSize: 14,
-                  color: Theme.of(context).hintColor,
-                ),
-              ),
-              SizedBox(height: 32),
-
-              TextFormField(
-                controller: _newPasswordController,
-                obscureText: _obscureNew,
-                decoration: InputDecoration(
-                  labelText: t.settings.new_password,
-                  prefixIcon: Icon(LucideIcons.lock),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscureNew ? LucideIcons.eye : LucideIcons.eyeOff,
-                    ),
-                    onPressed: () => setState(() => _obscureNew = !_obscureNew),
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  filled: isGlass,
-                  fillColor: isGlass
-                      ? Colors.white.withValues(alpha: 0.4)
-                      : null,
-                ),
-              ),
-              SizedBox(height: 16),
-
-              TextFormField(
-                controller: _confirmPasswordController,
-                obscureText: _obscureConfirm,
-                decoration: InputDecoration(
-                  labelText: t.settings.confirm_password,
-                  prefixIcon: Icon(LucideIcons.lock),
-                  suffixIcon: IconButton(
-                    icon: Icon(
-                      _obscureConfirm ? LucideIcons.eye : LucideIcons.eyeOff,
-                    ),
-                    onPressed: () =>
-                        setState(() => _obscureConfirm = !_obscureConfirm),
-                  ),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  filled: isGlass,
-                  fillColor: isGlass
-                      ? Colors.white.withValues(alpha: 0.4)
-                      : null,
-                ),
-              ),
-              SizedBox(height: 32),
-
-              ElevatedButton(
-                onPressed: _isLoading ? null : _changePassword,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Theme.of(context).primaryColor,
-                  foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(vertical: 16),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                child: _isLoading
-                    ? SizedBox(
-                        width: 24,
-                        height: 24,
-                        child: CircularProgressIndicator(
-                          color: Theme.of(context).colorScheme.onSurface,
-                          strokeWidth: 2.5,
-                        ),
-                      )
-                    : Text(
-                        t.settings.change_password,
-                        style: GoogleFonts.inter(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-              ),
-            ]),
+        const SizedBox(height: AppSpacing.xl),
+        HorusTextField(
+          label: t.settings.new_password,
+          controller: _newPasswordController,
+          obscureText: _obscureNew,
+          prefixIcon: const Icon(Icons.lock_outline),
+          suffixIcon: IconButton(
+            tooltip: t.settings.new_password,
+            icon: Icon(_obscureNew ? Icons.visibility : Icons.visibility_off),
+            onPressed: () => setState(() => _obscureNew = !_obscureNew),
           ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        HorusTextField(
+          label: t.settings.confirm_password,
+          controller: _confirmPasswordController,
+          obscureText: _obscureConfirm,
+          prefixIcon: const Icon(Icons.lock_outline),
+          suffixIcon: IconButton(
+            tooltip: t.settings.confirm_password,
+            icon: Icon(
+              _obscureConfirm ? Icons.visibility : Icons.visibility_off,
+            ),
+            onPressed: () => setState(() => _obscureConfirm = !_obscureConfirm),
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xl),
+        HorusButton(
+          text: t.settings.change_password,
+          icon: const Icon(Icons.lock_reset_outlined),
+          isLoading: _isLoading,
+          onPressed: _isLoading ? null : _changePassword,
         ),
       ],
-    );
-
-    return isGlass
-        ? GlassScaffold(resizeToAvoidBottomInset: true, body: body)
-        : Scaffold(resizeToAvoidBottomInset: true, body: body);
-  }
+    ),
+  );
 }

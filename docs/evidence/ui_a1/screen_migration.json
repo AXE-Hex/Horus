@@ -436,7 +436,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "ACAD-013",
@@ -1435,7 +1436,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "ONBO-039",
@@ -1496,7 +1498,9 @@
     "placeholder_data_classification": "LOCAL_SETTING",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "RETIRED_COMPATIBILITY",
+    "implementation_note": "Legacy path redirects to Theme; selectable style preference UI retired under canonical DS v2."
   },
   {
     "screen_id": "ONBO-041",
@@ -1557,7 +1561,8 @@
     "placeholder_data_classification": "LOCAL_SETTING",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "SETT-043",
@@ -1599,7 +1604,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "SETT-044",
@@ -1645,7 +1651,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "SETT-045",
@@ -1687,7 +1694,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "SETT-046",
@@ -1737,7 +1745,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "SETT-047",
@@ -1802,7 +1811,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": true,
-    "placeholder_resolution": "Feedback, test-notification and support affordances are local/no service; notification preference is local SharedPreferences. Keep settings but distinguish local setting from real OS notification delivery."
+    "placeholder_resolution": "Feedback, test-notification and support affordances are local/no service; notification preference is local SharedPreferences. Keep settings but distinguish local setting from real OS notification delivery.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "SHAR-048",
@@ -1882,7 +1892,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "SHAR-050",
@@ -1950,7 +1961,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "SHAR-052",
@@ -1994,7 +2006,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "SHAR-053",
@@ -2032,7 +2045,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "SHAR-054",
@@ -2097,7 +2111,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "SPLA-056",
@@ -2154,7 +2169,9 @@
     "placeholder_data_classification": "PLACEHOLDER_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": true,
-    "placeholder_resolution": "Digital ID shows literal placeholder GPA/level/term/expiry, while identity/provider data and theme are real/static configuration. Keep Digital ID; do not treat placeholders as authoritative credentials."
+    "placeholder_resolution": "Digital ID shows literal placeholder GPA/level/term/expiry, while identity/provider data and theme are real/static configuration. Keep Digital ID; do not treat placeholders as authoritative credentials.",
+    "implementation_status": "MIGRATED",
+    "dashboard_parity_status": "MIGRATED"
   },
   {
     "screen_id": "STUD-058",

@@ -376,10 +376,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/professor-profile-profile-name",
     "route_decision": "NEST_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID + FETCH_BY_ID; retain a serializable route-state fallback only for unsaved transient context",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "RouteArgumentRecoveryScreen"
+    "missing_state_behavior_current": "RouteArgumentRecoveryScreen",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
   },
   {
     "current_route": "/progress",
@@ -1231,10 +1232,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/smart-digital-id",
     "route_decision": "KEEP_PATH",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "optional/default in builder"
+    "missing_state_behavior_current": "optional/default in builder",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
   },
   {
     "current_route": "/home",
@@ -1814,10 +1816,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/choose-your-language",
     "route_decision": "NEST_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "N/A"
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "ONBOARDING_OUTSIDE_SHELL_WHEN_SIGNED_OUT_AND_MORE_SHELL_WHEN_READY"
   },
   {
     "current_route": "/splash",
@@ -1950,10 +1953,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/choose-your-theme",
     "route_decision": "NEST_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "N/A"
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "ONBOARDING_OUTSIDE_SHELL_WHEN_SIGNED_OUT_AND_MORE_SHELL_WHEN_READY"
   },
   {
     "current_route": "/transition",
@@ -2022,10 +2026,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/choose-your-app-style",
     "route_decision": "NEST_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "N/A"
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "LEGACY_REDIRECT_TO_THEME"
   },
   {
     "current_route": "/welcome",
@@ -2100,10 +2105,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/about-app",
     "route_decision": "NEST_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "N/A"
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
   },
   {
     "current_route": "/change-password",
@@ -2148,10 +2154,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/change-password",
     "route_decision": "NEST_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "No screen-state payload missing; redirect/error behavior is defined in the route/target source."
+    "missing_state_behavior_current": "No screen-state payload missing; redirect/error behavior is defined in the route/target source.",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
   },
   {
     "current_route": "/privacy-policy",
@@ -2195,10 +2202,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/privacy-policy",
     "route_decision": "NEST_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "N/A"
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
   },
   {
     "current_route": "/profile",
@@ -2252,10 +2260,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/profile",
     "route_decision": "KEEP_PATH",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "N/A"
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
   },
   {
     "current_route": "/settings",
@@ -2306,10 +2315,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/settings",
     "route_decision": "KEEP_PATH",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "N/A"
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
   },
   {
     "current_route": "/biometrics",
@@ -2354,10 +2364,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/security",
     "route_decision": "KEEP_PATH",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "N/A"
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
   },
   {
     "current_route": "/conversations",
@@ -2521,10 +2532,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/notifications",
     "route_decision": "NEST_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "N/A"
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
   },
   {
     "current_route": "/sessions",
@@ -2569,10 +2581,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/active-sessions",
     "route_decision": "NEST_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "N/A"
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
   },
   {
     "current_route": "/support",
@@ -2615,10 +2628,11 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/support",
     "route_decision": "NEST_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "N/A"
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
   },
   {
     "current_route": "/tutorials",
@@ -2662,9 +2676,10 @@
     "future_domain": "PROFILE_MORE",
     "future_route_proposal": "/profile/tutorials",
     "route_decision": "NEST_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
-    "missing_state_behavior_current": "N/A"
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
   }
 ]

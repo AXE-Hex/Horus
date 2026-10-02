@@ -1,112 +1,57 @@
-import 'package:horus/core/router/back_navigation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:horus/core/theme/style_provider.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/horus_app_bar.dart';
 
-class PrivacyPolicyScreen extends ConsumerWidget {
+class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final isArabic = t.$meta.locale.languageCode == 'ar';
-    final appStyle = ref.watch(styleControllerProvider);
-    final isGlass = appStyle.value == AppStyle.glass;
-
     final sections = isArabic ? _arabicSections : _englishSections;
-
-    final body = CustomScrollView(
-      physics: const BouncingScrollPhysics(),
-      slivers: [
-        GlassSliverAppBar(
-          expandedHeight: 120,
-          pinned: true,
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            icon: const Icon(LucideIcons.arrowLeft),
-            onPressed: () => context.backToHorus(),
+    return HorusPageScaffold(
+      maxContentWidth: AppLayout.readingWidth,
+      appBar: HorusAppBar(title: Text(t.settings.privacy_policy)),
+      body: ListView(
+        children: [
+          Text(
+            t.settings.last_updated_february_2026,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall,
           ),
-          title: Text(
-            t.settings.privacy_policy,
-            style: GoogleFonts.outfit(
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).primaryColor,
+          const SizedBox(height: AppSpacing.lg),
+          for (final section in sections) ...[
+            HorusCard(
+              margin: const EdgeInsets.only(bottom: AppSpacing.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    section['title']!,
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  Text(
+                    section['content']!,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                ],
+              ),
             ),
+          ],
+          const SizedBox(height: AppSpacing.lg),
+          Text(
+            '© 2026 Horus University',
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.bodySmall,
           ),
-          centerTitle: true,
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.all(24),
-          sliver: SliverList(
-            delegate: SliverChildListDelegate([
-              Center(
-                child: Text(
-                  t.settings.last_updated_february_2026,
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    color: Theme.of(context).hintColor,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 24),
-
-              ...sections.map(
-                (section) => Padding(
-                  padding: const EdgeInsets.only(bottom: 20),
-                  child: GlassContainer(
-                    borderRadius: BorderRadius.circular(20),
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          section['title']!,
-                          style: GoogleFonts.outfit(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: Theme.of(context).primaryColor,
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          section['content']!,
-                          style: GoogleFonts.inter(
-                            fontSize: 14,
-                            height: 1.7,
-                            color: Theme.of(context).textTheme.bodyMedium?.color
-                                ?.withValues(alpha: 0.8),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 20),
-              Center(
-                child: Text(
-                  '© 2026 Horus University',
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
-                    color: Theme.of(context).hintColor,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 40),
-            ]),
-          ),
-        ),
-      ],
+        ],
+      ),
     );
-
-    return isGlass ? GlassScaffold(body: body) : Scaffold(body: body);
   }
 }
 

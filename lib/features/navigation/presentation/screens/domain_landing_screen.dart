@@ -5,7 +5,11 @@ import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/navigation/horus_primary_destination.dart';
 import 'package:horus/core/router/route_guard.dart';
+import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/app_section_header.dart';
 
 class DomainLandingScreen extends ConsumerWidget {
   const DomainLandingScreen({super.key, required this.destination});
@@ -22,14 +26,120 @@ class DomainLandingScreen extends ConsumerWidget {
       _ => const <_LandingSection>[],
     };
 
+    final body = destination == HorusPrimaryDestination.more
+        ? _buildMore(context, auth, sections, strings)
+        : ListView(
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 24),
+            children: [
+              for (final section in sections)
+                _buildSection(context, auth, section),
+            ],
+          );
+
     return HorusPageScaffold(
       appBar: AppBar(title: Text(destination.label(context))),
-      body: ListView(
-        padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 24),
+      maxContentWidth: destination == HorusPrimaryDestination.more
+          ? AppLayout.largePageWidth
+          : AppLayout.pageWidth,
+      body: body,
+    );
+  }
+
+  Widget _buildMore(
+    BuildContext context,
+    AuthState auth,
+    List<_LandingSection> sections,
+    Translations strings,
+  ) {
+    final profile = auth.profile;
+    final avatarUrl = profile?.avatarUrl;
+    final identity = HorusCard(
+      variant: AppCardVariant.academic,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          for (final section in sections) _buildSection(context, auth, section),
+          CircleAvatar(
+            radius: 32,
+            foregroundImage: avatarUrl == null || avatarUrl.isEmpty
+                ? null
+                : NetworkImage(avatarUrl),
+            child: avatarUrl == null || avatarUrl.isEmpty
+                ? const Icon(Icons.person_outline, size: 30)
+                : null,
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          Text(
+            profile?.fullName.trim().isNotEmpty == true
+                ? profile!.fullName
+                : strings.extracted.user,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            auth.role.displayName(),
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          if (canAccessRouteForState('/profile', auth))
+            TextButton.icon(
+              onPressed: () => context.push('/profile'),
+              icon: const Icon(Icons.person_outline),
+              label: Text(strings.navigation.view_profile),
+            ),
+          if (canAccessRouteForState('/digital-id', auth))
+            OutlinedButton.icon(
+              onPressed: () => context.push('/digital-id'),
+              icon: const Icon(Icons.badge_outlined),
+              label: Text(strings.navigation.digital_id),
+            ),
         ],
       ),
+    );
+
+    final navigation = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final section in sections) _buildSection(context, auth, section),
+      ],
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final compact = constraints.maxWidth < 760;
+        final children = compact
+            ? [identity, const SizedBox(height: AppSpacing.xl), navigation]
+            : [
+                SizedBox(width: 300, child: identity),
+                const SizedBox(width: AppSpacing.xl),
+                Expanded(child: navigation),
+              ];
+        return SingleChildScrollView(
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSpacing.xl,
+            AppSpacing.lg,
+            AppSpacing.xl,
+            AppSpacing.xxxl,
+          ),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              maxWidth: AppLayout.largePageWidth,
+            ),
+            child: compact
+                ? Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: children,
+                  )
+                : Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: children,
+                  ),
+          ),
+        );
+      },
     );
   }
 
@@ -44,27 +154,27 @@ class DomainLandingScreen extends ConsumerWidget {
     if (entries.isEmpty) return const SizedBox.shrink();
 
     return Padding(
-      padding: const EdgeInsets.only(bottom: 20),
+      padding: const EdgeInsets.only(bottom: AppSpacing.xl),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
-            child: Text(
-              section.title,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-          ),
-          Card(
-            clipBehavior: Clip.antiAlias,
+          HorusSectionHeader(title: section.title),
+          const SizedBox(height: AppSpacing.sm),
+          HorusCard(
+            padding: EdgeInsets.zero,
             child: Column(
               children: [
                 for (var index = 0; index < entries.length; index++) ...[
-                  if (index > 0) const Divider(height: 1, indent: 56),
+                  if (index > 0)
+                    const Divider(height: 1, indent: AppSpacing.huge),
                   ListTile(
                     leading: Icon(entries[index].icon),
                     title: Text(entries[index].label),
-                    trailing: const Icon(Icons.chevron_right),
+                    trailing: Icon(
+                      Directionality.of(context) == TextDirection.rtl
+                          ? Icons.chevron_left
+                          : Icons.chevron_right,
+                    ),
                     onTap: () => context.push(entries[index].route),
                   ),
                 ],
@@ -167,11 +277,6 @@ class DomainLandingScreen extends ConsumerWidget {
         '/profile',
         Icons.person_outline,
       ),
-      _LandingEntry(
-        strings.navigation.digital_id,
-        '/digital-id',
-        Icons.badge_outlined,
-      ),
     ]),
     _LandingSection(strings.navigation.profile_settings, [
       _LandingEntry(strings.settings.title, '/settings', Icons.tune_outlined),
@@ -184,6 +289,11 @@ class DomainLandingScreen extends ConsumerWidget {
         strings.security.sessions,
         '/sessions',
         Icons.devices_outlined,
+      ),
+      _LandingEntry(
+        strings.settings.change_password,
+        '/change-password',
+        Icons.key_outlined,
       ),
       _LandingEntry(
         strings.notifications.title,

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/features/onboarding/presentation/screens/language_screen.dart';
-import 'package:horus/features/onboarding/presentation/screens/style_screen.dart';
 import 'package:horus/features/onboarding/presentation/screens/theme_screen.dart';
 import 'package:horus/features/splash/presentation/screens/splash_screen.dart';
 import 'package:horus/features/welcome/presentation/screens/welcome_screen.dart';
@@ -24,7 +23,9 @@ final List<RouteBase> onboardingRoutes = [
   ),
   GoRoute(
     path: '/ui-style-selection',
-    builder: (context, state) => const StyleScreen(),
+    // DS v2 has a single canonical Horus style. Keep the old path as a
+    // compatibility redirect without exposing the retired style chooser.
+    redirect: (context, state) => '/theme-selection',
   ),
   GoRoute(
     path: '/theme-selection',

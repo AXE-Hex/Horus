@@ -1350,7 +1350,12 @@
     "out_of_max": "AUSSERHALB$max",
     "permanently_delete_user_fullname_this_ca": "${userFullName}endgültig löschen? Dies kann nicht rückgängig gemacht werden!",
     "top_5": "Top 5 %",
-    "system_appearance": "System"
+    "system_appearance": "System",
+    "mark_all_as_read": "Alle als gelesen markieren",
+    "read": "Gelesen",
+    "unread": "Ungelesen",
+    "profile_saved_successfully": "Profil erfolgreich gespeichert.",
+    "profile_photo_updated": "Profilbild aktualisiert."
   },
   "control": {
     "title": "Universitätsverwaltung",

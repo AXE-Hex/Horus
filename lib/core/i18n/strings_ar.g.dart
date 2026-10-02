@@ -899,6 +899,11 @@ class _TranslationsExtractedAr extends TranslationsExtractedEn {
 	@override String get dashboard => 'Dashboard';
 	@override String get share_your_thoughts_to_help_improve_the => 'Share your thoughts to help improve the system';
 	@override String get system_appearance => 'النظام';
+	@override String get mark_all_as_read => 'تحديد الكل كمقروءة';
+	@override String get read => 'مقروء';
+	@override String get unread => 'غير مقروء';
+	@override String get profile_saved_successfully => 'تم حفظ الملف الشخصي بنجاح.';
+	@override String get profile_photo_updated => 'تم تحديث الصورة الشخصية.';
 }
 
 // Path: academic
@@ -2856,6 +2861,11 @@ extension on TranslationsAr {
 			'extracted.dashboard' => 'Dashboard',
 			'extracted.share_your_thoughts_to_help_improve_the' => 'Share your thoughts to help improve the system',
 			'extracted.system_appearance' => 'النظام',
+			'extracted.mark_all_as_read' => 'تحديد الكل كمقروءة',
+			'extracted.read' => 'مقروء',
+			'extracted.unread' => 'غير مقروء',
+			'extracted.profile_saved_successfully' => 'تم حفظ الملف الشخصي بنجاح.',
+			'extracted.profile_photo_updated' => 'تم تحديث الصورة الشخصية.',
 			'academic.university_requirements' => 'متطلبات الجامعة',
 			'academic.academic_progress' => 'التقدم الأكاديمي',
 			'academic.faculty_requirements' => 'متطلبات الكلية',
@@ -3071,13 +3081,13 @@ extension on TranslationsAr {
 			'enrollment.semester' => 'الفصل الدراسي',
 			'enrollment.credits' => 'الاعتمادات',
 			'enrollment.status' => 'حالة',
+			_ => null,
+		} ?? switch (path) {
 			'enrollment.section' => 'قسم',
 			'enrollment.group' => 'مجموعة',
 			'enrollment.registration_date' => 'تاريخ التسجيل',
 			'enrollment.search_students' => 'بحث عن الطلاب...',
 			'enrollment.filter_all' => 'الجميع',
-			_ => null,
-		} ?? switch (path) {
 			'enrollment.filter_pending' => 'قيد الانتظار',
 			'enrollment.filter_rejected' => 'مرفوض',
 			'enrollment.filter_approved' => 'موافقة',

@@ -1686,7 +1686,7 @@
     "future_interaction": "Back to welcome",
     "permission": "public",
     "backend_path": "NONE; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ONBO-038",
@@ -1697,7 +1697,7 @@
     "future_interaction": "Select Arabic",
     "permission": "public",
     "backend_path": "NONE; handler onTap: () async {; LocaleSettings generated local provider/runtime; Generated localization settings; local app locale state/persistence",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ONBO-038",
@@ -1708,7 +1708,7 @@
     "future_interaction": "Select English",
     "permission": "public",
     "backend_path": "NONE; handler onTap: () async {; LocaleSettings generated local provider/runtime; Generated localization settings; local app locale state/persistence",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ONBO-038",
@@ -1719,7 +1719,7 @@
     "future_interaction": "Select German",
     "permission": "public",
     "backend_path": "NONE; handler onTap: () async {; LocaleSettings generated local provider/runtime; Generated localization settings; local app locale state/persistence",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ONBO-038",
@@ -1730,7 +1730,7 @@
     "future_interaction": "Select Chinese",
     "permission": "public",
     "backend_path": "NONE; handler onTap: () async {; LocaleSettings generated local provider/runtime; Generated localization settings; local app locale state/persistence",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ONBO-039",
@@ -1760,10 +1760,10 @@
     "action_id": "ONBO-040-A001",
     "future_domain": "PROFILE_MORE",
     "future_surface": "Appearance style preference",
-    "future_interaction": "Back to language",
+    "future_interaction": "No visual-style selector; canonical theme setting remains System/Light/Dark.",
     "permission": "public",
     "backend_path": "NONE; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "REMOVE_PRODUCT_DECISION"
   },
   {
     "current_screen": "ONBO-040",
@@ -1771,10 +1771,10 @@
     "action_id": "ONBO-040-A002",
     "future_domain": "PROFILE_MORE",
     "future_surface": "Appearance style preference",
-    "future_interaction": "Select Classic Solid style",
+    "future_interaction": "No visual-style selector; canonical theme setting remains System/Light/Dark.",
     "permission": "public",
     "backend_path": "NONE; handler onTap: () async {; styleControllerProvider → StyleController; StyleController local AsyncValue; AppStyle local state",
-    "migration_status": "KEEP_DISABLED_UNTIL_IMPLEMENTED"
+    "migration_status": "REMOVE_PRODUCT_DECISION"
   },
   {
     "current_screen": "ONBO-040",
@@ -1782,10 +1782,10 @@
     "action_id": "ONBO-040-A003",
     "future_domain": "PROFILE_MORE",
     "future_surface": "Appearance style preference",
-    "future_interaction": "Select Modern Glass style",
+    "future_interaction": "No visual-style selector; canonical theme setting remains System/Light/Dark.",
     "permission": "public",
     "backend_path": "NONE; handler onTap: () async {; styleControllerProvider → StyleController; StyleController local AsyncValue; AppStyle local state",
-    "migration_status": "KEEP_DISABLED_UNTIL_IMPLEMENTED"
+    "migration_status": "REMOVE_PRODUCT_DECISION"
   },
   {
     "current_screen": "ONBO-041",
@@ -1807,7 +1807,7 @@
     "future_interaction": "Back to style selection",
     "permission": "public",
     "backend_path": "NONE; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ONBO-042",
@@ -1818,7 +1818,7 @@
     "future_interaction": "Select Light theme",
     "permission": "public",
     "backend_path": "NONE; handler onTap: () async {; themeControllerProvider → ThemeController; ThemeController → SharedPreferences; SharedPreferences theme_mode=light",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ONBO-042",
@@ -1829,7 +1829,7 @@
     "future_interaction": "Select Dark theme",
     "permission": "public",
     "backend_path": "NONE; handler onTap: () async {; themeControllerProvider → ThemeController; ThemeController → SharedPreferences; SharedPreferences theme_mode=dark",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-043",
@@ -1842,7 +1842,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-044",
@@ -1855,7 +1855,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-044",
@@ -1868,7 +1868,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "setState flips _obscureNew; value is rendered as TextFormField.obscureText.; handler onPressed: () => setState(() => _obscureNew = !_obscureNew),; UNKNOWN_AFTER_TRACE — see source action row; AuthController → Supabase Auth; NONE — local field presentation only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-044",
@@ -1881,7 +1881,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "setState flips _obscureConfirm; value is rendered as TextFormField.obscureText.; handler onPressed: () =>; UNKNOWN_AFTER_TRACE — see source action row; AuthController → Supabase Auth; NONE — local field presentation only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-044",
@@ -1894,7 +1894,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "_changePassword validates both nonempty, new password length >= 6 and equality; AuthController.updatePassword(newPass) → Supabase Auth updateUser(UserAttributes(password: ...)); success Snackbar then backToHorus; catch maps safe message; finally clears loading.; handler onPressed: _isLoading ? null : _changePassword,; UNKNOWN_AFTER_TRACE — see source action row; AuthController → Supabase Auth; Supabase Auth updateUser; no application table/RPC.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-045",
@@ -1907,7 +1907,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SHAR-048",
@@ -1946,7 +1946,7 @@
       "notifications.read"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SHAR-049",
@@ -1959,7 +1959,7 @@
       "notifications.read"
     ],
     "backend_path": "NotificationController.markAllAsRead obtains current user, calls SharedRepository.markAllAsRead(user.id), then marks local state read only if updated row count covers known unread count; catch logs and preserves state.; handler onPressed: () {; UNKNOWN_AFTER_TRACE — see source action row; SharedRepository; UPDATE public.notifications, user_id scoped and is_read=false; RLS applies.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SHAR-049",
@@ -1972,7 +1972,7 @@
       "notifications.read"
     ],
     "backend_path": "NotificationController.markAsRead optimistically updates provider state, then SharedRepository.markAsRead(id); catch logs, leaving optimistic state.; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; SharedRepository; UPDATE public.notifications by notification id; inspect repository/RLS for owner check.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SHAR-050",
@@ -1996,7 +1996,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SHAR-051",
@@ -2009,7 +2009,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "SwitchListTile onChanged is an empty closure for both biometric and 2FA rows; no alternate implementation found in the screen path.; handler onChanged: (val) {},; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SHAR-051",
@@ -2022,7 +2022,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "_buildActionTile forwards supplied callback. Active Sessions caller navigates to /sessions; Change Password caller supplies () {}. The latter is a visible no-op.; handler onTap: onTap,; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; Sessions is route navigation only; change-password action has no operation.",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SHAR-052",
@@ -2035,7 +2035,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SHAR-053",
@@ -2048,7 +2048,7 @@
       "support.submit"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SHAR-055",
@@ -2061,7 +2061,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "STUD-057",
@@ -2074,7 +2074,7 @@
       "courses.enroll"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "STUD-057",
@@ -2087,7 +2087,7 @@
       "courses.enroll"
     ],
     "backend_path": "_showShareDialog opens a modal bottom sheet with Download, Copy, and Send _ShareOption display widgets; _ShareOption has no tap handler, so those options do not perform sharing.; handler onPressed: () => _showShareDialog(context),; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; NONE — sheet local; download/copy/send backend/platform actions missing.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "WELC-059",
@@ -2305,7 +2305,7 @@
       "grades.manage"
     ],
     "backend_path": "TA row onTap displays SnackBar `Action: <ta.name>`.; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ACAD-012",
@@ -2319,7 +2319,7 @@
       "grades.manage"
     ],
     "backend_path": "Join group button displays Joined <group.name> snackbar.; handler onPressed: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ACAD-012",
@@ -2333,7 +2333,7 @@
       "grades.manage"
     ],
     "backend_path": "Shared file row onTap displays action_clicked snackbar.; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ACAD-012",
@@ -2347,7 +2347,7 @@
       "grades.manage"
     ],
     "backend_path": "Download icon displays professor.downloading snackbar.; handler onPressed: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ACAD-012",
@@ -2361,7 +2361,7 @@
       "grades.manage"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ACAD-012",
@@ -2375,7 +2375,7 @@
       "grades.manage"
     ],
     "backend_path": "Message/Office Hours quick action displays `Clicked <title>` snackbar.; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ACAD-015",
@@ -2930,7 +2930,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "No backend; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-046",
@@ -2943,7 +2943,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "SECURITY DEFINER RPC checks get_my_role() and updates profiles WHERE id=auth.uid(); local validation and success/error state; handler onPressed: _isSaving ? null : _saveProfile,; UNKNOWN_AFTER_TRACE — see source action row; direct Supabase client in `profile_editing_sections.dart` (Storage avatars + update_my_profile RPC); public.update_my_profile SECURITY DEFINER; profiles row scoped to auth.uid()",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-046",
@@ -2956,7 +2956,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "Storage/backend invoked only by explicit upload/save helper path; handler onTap: () => _pickImage(context),; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-046",
@@ -2969,7 +2969,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "avatars Storage uploadBinary at {auth.uid}/{timestamp}.{ext}; then update_my_profile RPC; error snackbar and upload state reset; handler onTap: () async {; UNKNOWN_AFTER_TRACE — see source action row; image_picker + direct Supabase Storage/PostgREST in `profile_editing_sections.dart`; Storage bucket avatars (path user-folder-scoped) + public.update_my_profile SECURITY DEFINER",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-046",
@@ -2982,7 +2982,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "avatars Storage uploadBinary at {auth.uid}/{timestamp}.{ext}; then update_my_profile RPC; error snackbar and upload state reset; handler onTap: () async {; UNKNOWN_AFTER_TRACE — see source action row; image_picker + direct Supabase Storage/PostgREST in `profile_editing_sections.dart`; Storage bucket avatars (path user-folder-scoped) + public.update_my_profile SECURITY DEFINER",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-046",
@@ -2995,7 +2995,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "Profile update separately invokes update_my_profile; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-046",
@@ -3008,7 +3008,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "_imagePickerOption forwards choice to ImagePicker camera/gallery, or clears selected image locally; picked file uploads to Storage bucket avatars then update_my_profile RPC; exceptions surface Snackbars.; handler onTap: onTap,; UNKNOWN_AFTER_TRACE — see source action row; NONE — direct Supabase client/Storage API call from profile part file; Storage avatars/{uid}/{timestamp}.{ext} uploadBinary; RPC update_my_profile",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-046",
@@ -3021,7 +3021,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "SECURITY DEFINER function checks active role and scopes UPDATE to auth.uid(); local validators and success/error state; handler onTap: _isSaving ? null : _saveProfile,; UNKNOWN_AFTER_TRACE — see source action row; direct Supabase client in `profile_editing_sections.dart` (Storage avatars + update_my_profile RPC); public.update_my_profile SECURITY DEFINER; profiles WHERE id=auth.uid()",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3034,7 +3034,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "Email/phone/WhatsApp rows call haptic and close the sheet only; no launchUrl, mailto, tel, WhatsApp intent or service call exists.; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; NONE — visible contact affordances only dismiss.",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3047,7 +3047,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "StatefulBuilder updates selectedRating to i+1; value is held only in the sheet and not submitted to persistence.; handler onTap: () => setStateLocal(() => selectedRating = i + 1),; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; NONE — local transient form state.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3060,7 +3060,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "Closes sheet and displays thank-you SnackBar; feedbackController.text and selectedRating are not sent or persisted.; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; NONE — no feedback repository/API/table found.",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3073,7 +3073,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/about'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3086,7 +3086,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/privacy-policy'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3099,7 +3099,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "AuthController.signOut clears local/session auth through Supabase Auth signOut, then go_router redirects to /login; callback does not await signOut.; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; AuthController → Supabase Auth; Supabase Auth signOut; no table mutation from this handler.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3112,7 +3112,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "_buildSettingItem forwards its optional onTap supplied by each row; routes and local dialogs are separately inventoried at their callsites. A null callback produces a disabled row.; handler onTap: onTap,; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; Per supplied caller; shared widget does not call repository itself.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3125,7 +3125,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "_buildSwitch forwards onChanged to its caller; callers persist theme, local settings preference, low-performance flag or notification preference as enumerated in sibling rows.; handler onChanged: onChanged,; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; Caller-specific local provider/preferences; no direct backend operation.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3138,7 +3138,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "Pops sheet then _handleLanguageSwitch routes to /transition with nextPath=/settings and onComplete LocalePreferences.set(nextLocale); locale stored in app preferences.; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; LocalePreferences local persistence; no backend.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3151,7 +3151,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "Header button calls context.go(/home); route resolution/guard recorded in route matrix.; handler onPressed: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3164,7 +3164,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/profile'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3177,7 +3177,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/profile'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3190,7 +3190,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/forgot-password'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3203,7 +3203,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "_handleThemeSwitch maps switch bool to ThemeMode and ThemeController.setTheme; controller stores theme_mode in SharedPreferences and updates provider state.; handler onChanged: _handleThemeSwitch,; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; SharedPreferences key theme_mode; no backend.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3211,12 +3211,12 @@
     "action_id": "SETT-047-A015",
     "future_domain": "PROFILE_MORE",
     "future_surface": "Settings",
-    "future_interaction": "onTap: _handleStyleSwitch,",
+    "future_interaction": "No visual-style selector; canonical theme setting remains System/Light/Dark.",
     "permission": [
       "profiles.self_edit"
     ],
     "backend_path": "_handleStyleSwitch toggles AppStyle, StyleController.setStyle persists local preference, then go(/transition) with nextPath=/settings.; handler onTap: _handleStyleSwitch,; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; SharedPreferences via StyleController; no backend.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "REMOVE_PRODUCT_DECISION"
   },
   {
     "current_screen": "SETT-047",
@@ -3229,7 +3229,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "Switch handler haptic then LowPerformanceController.toggle updates notifier and persists local low-performance preference.; handler onChanged: (val) {; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; SharedPreferences via LowPerformanceController; no backend.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3242,7 +3242,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "_toggleNotifications haptic, updates screen state and SharedPreferences key notifications_enabled; this is a local preference and does not change OS notification permission.; handler onChanged: _toggleNotifications,; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; SharedPreferences key notifications_enabled; no backend/OS permission request.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3255,7 +3255,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/notifications'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3268,7 +3268,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "Haptic and SnackBar says test notification sent; no local notification plugin, push request or backend call.; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; NONE — confirmation message is not backed by delivery.",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3281,7 +3281,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "Opens bottom sheet with English, Arabic, Deutsch and Chinese choices; choice path stores locale then returns through /transition.; handler onTap: () => _showLanguageSelector(context, ref),; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; LocalePreferences local persistence; no backend.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3294,7 +3294,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "Opens support sheet; its email/phone/WhatsApp children only dismiss sheet (no contact launch).; handler onTap: () => _showSupportDialog(context, isArabic),; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; NONE — local modal; child contact actions missing.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3307,7 +3307,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "Opens rating/comment form. Submit only dismisses and shows thank-you; feedback text/rating discarded with no persistence/API.; handler onTap: () => _showFeedbackDialog(context, isArabic, isGlass),; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; NONE — no feedback backend.",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SETT-047",
@@ -3320,7 +3320,7 @@
       "profiles.self_edit"
     ],
     "backend_path": "Haptic and thank-you SnackBar; no store rating API or URL launch.; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; NONE — local message only.",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "STUD-058",
@@ -3558,7 +3558,7 @@
       "courses.enroll"
     ],
     "backend_path": "_toggleFlip starts/reverses the 1-second AnimationController and setState selects _FrontCard or _BackCard; pan updates tilt locally and pan-end resets tilt.; handler onTap: _toggleFlip,; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; NONE — local animation state.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "STUD-057",
@@ -3571,7 +3571,7 @@
       "courses.enroll"
     ],
     "backend_path": "Sets _overrideCollegeId and clears _overrideSpecId; card data/theme changes locally. It does not persist a student college change.; handler onTap: () => _updateState(() {; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; NONE — local preview state.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "STUD-057",
@@ -3584,6 +3584,6 @@
       "courses.enroll"
     ],
     "backend_path": "Sets _overrideSpecId locally; card preview uses the selected department theme without persisting profile changes.; handler onTap: () =>; UNKNOWN_AFTER_TRACE — see source action row; NONE — local only / no backend; NONE — local preview state.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   }
 ]

@@ -929,7 +929,12 @@
     "write_something": "Write something...",
     "dashboard": "Dashboard",
     "share_your_thoughts_to_help_improve_the": "Share your thoughts to help improve the system",
-    "system_appearance": "النظام"
+    "system_appearance": "النظام",
+    "mark_all_as_read": "تحديد الكل كمقروءة",
+    "read": "مقروء",
+    "unread": "غير مقروء",
+    "profile_saved_successfully": "تم حفظ الملف الشخصي بنجاح.",
+    "profile_photo_updated": "تم تحديث الصورة الشخصية."
   },
   "academic": {
     "university_requirements": "متطلبات الجامعة",

@@ -3764,7 +3764,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "route_guard_test.dart",
     "runtime_e2e_verified": false
   },
@@ -3791,7 +3791,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "device_locale_test.dart covers locale infra",
     "runtime_e2e_verified": false
   },
@@ -3818,7 +3818,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "device_locale_test.dart covers locale infra",
     "runtime_e2e_verified": false
   },
@@ -3845,7 +3845,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "device_locale_test.dart covers locale infra",
     "runtime_e2e_verified": false
   },
@@ -3872,7 +3872,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "device_locale_test.dart covers locale infra",
     "runtime_e2e_verified": false
   },
@@ -3949,11 +3949,11 @@
     "future_action_location": "Profile / More > Settings > Appearance",
     "retained_planned": true,
     "changed": true,
-    "removed_intentionally": false,
-    "replacement_action": "Same capability at planned destination",
-    "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
-    "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "removed_intentionally": true,
+    "replacement_action": "Theme settings provides System/Light/Dark; no visual style selector.",
+    "nonworking_migration_decision": "REMOVE_PRODUCT_DECISION",
+    "nonworking_reason": "The selectable Classic/Glass product style is retired under canonical Design System v2. The /ui-style-selection path remains a compatibility redirect to /theme-selection; local style provider compatibility remains in source.",
+    "decision_state": "MIGRATED",
     "test_coverage": "route_guard_test.dart",
     "runtime_e2e_verified": false
   },
@@ -3976,11 +3976,11 @@
     "future_action_location": "Profile / More > Settings > Appearance",
     "retained_planned": true,
     "changed": true,
-    "removed_intentionally": false,
-    "replacement_action": "KEEP_DISABLED_UNTIL_IMPLEMENTED",
-    "nonworking_migration_decision": "KEEP_DISABLED_UNTIL_IMPLEMENTED",
-    "nonworking_reason": "Source path is broken; preserve discoverability only when safe, and keep disabled until repaired.",
-    "decision_state": "PLANNED",
+    "removed_intentionally": true,
+    "replacement_action": "Theme settings provides System/Light/Dark; no visual style selector.",
+    "nonworking_migration_decision": "REMOVE_PRODUCT_DECISION",
+    "nonworking_reason": "The selectable Classic/Glass product style is retired under canonical Design System v2. The /ui-style-selection path remains a compatibility redirect to /theme-selection; local style provider compatibility remains in source.",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO style provider test",
     "runtime_e2e_verified": false
   },
@@ -4003,11 +4003,11 @@
     "future_action_location": "Profile / More > Settings > Appearance",
     "retained_planned": true,
     "changed": true,
-    "removed_intentionally": false,
-    "replacement_action": "KEEP_DISABLED_UNTIL_IMPLEMENTED",
-    "nonworking_migration_decision": "KEEP_DISABLED_UNTIL_IMPLEMENTED",
-    "nonworking_reason": "Source path is broken; preserve discoverability only when safe, and keep disabled until repaired.",
-    "decision_state": "PLANNED",
+    "removed_intentionally": true,
+    "replacement_action": "Theme settings provides System/Light/Dark; no visual style selector.",
+    "nonworking_migration_decision": "REMOVE_PRODUCT_DECISION",
+    "nonworking_reason": "The selectable Classic/Glass product style is retired under canonical Design System v2. The /ui-style-selection path remains a compatibility redirect to /theme-selection; local style provider compatibility remains in source.",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO style provider test",
     "runtime_e2e_verified": false
   },
@@ -4061,7 +4061,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "route_guard_test.dart",
     "runtime_e2e_verified": false
   },
@@ -4088,7 +4088,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO theme widget/provider test",
     "runtime_e2e_verified": false
   },
@@ -4115,7 +4115,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO theme widget/provider test",
     "runtime_e2e_verified": false
   },
@@ -4144,7 +4144,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4173,7 +4173,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4202,7 +4202,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4231,7 +4231,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4260,7 +4260,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4289,7 +4289,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4376,7 +4376,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4405,7 +4405,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4434,7 +4434,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4490,7 +4490,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4519,7 +4519,7 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise.",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4548,7 +4548,7 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4577,7 +4577,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4606,7 +4606,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4635,7 +4635,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -4664,7 +4664,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -4693,7 +4693,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -5167,7 +5167,7 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -5197,7 +5197,7 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -5227,7 +5227,7 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -5257,7 +5257,7 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -5287,7 +5287,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -5317,7 +5317,7 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6544,7 +6544,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6573,7 +6573,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6602,7 +6602,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6631,7 +6631,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6660,7 +6660,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6689,7 +6689,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6718,7 +6718,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6747,7 +6747,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6776,7 +6776,7 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -6805,7 +6805,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -6834,7 +6834,7 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -6863,7 +6863,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -6892,7 +6892,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -6921,7 +6921,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -6950,7 +6950,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -6979,7 +6979,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7008,7 +7008,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7037,7 +7037,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7066,7 +7066,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7095,7 +7095,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7124,7 +7124,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7153,7 +7153,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7178,11 +7178,11 @@
     "future_action_location": "Profile / More > Settings",
     "retained_planned": true,
     "changed": true,
-    "removed_intentionally": false,
-    "replacement_action": "Same capability at planned destination",
-    "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
-    "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "removed_intentionally": true,
+    "replacement_action": "Theme settings provides System/Light/Dark; no visual style selector.",
+    "nonworking_migration_decision": "REMOVE_PRODUCT_DECISION",
+    "nonworking_reason": "The selectable Classic/Glass product style is retired under canonical Design System v2. The /ui-style-selection path remains a compatibility redirect to /theme-selection; local style provider compatibility remains in source.",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7211,7 +7211,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7240,7 +7240,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7269,7 +7269,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7298,7 +7298,7 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7327,7 +7327,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7356,7 +7356,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7385,7 +7385,7 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7414,7 +7414,7 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7908,7 +7908,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7937,7 +7937,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   },
@@ -7966,7 +7966,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false
   }

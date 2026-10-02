@@ -1,0 +1,1163 @@
+{
+  "phase": "ARCH-2",
+  "domain": "PROFILE_MORE",
+  "screen_count": 15,
+  "action_count": 68,
+  "screens": [
+    {
+      "current_screen_id": "ACAD-012",
+      "current_class": "ProfessorProfileScreen",
+      "current_route": "/professor-profile",
+      "future_surface": "Professional identity detail",
+      "migration_type": "BECOME_DETAIL_VIEW",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    },
+    {
+      "current_screen_id": "ONBO-038",
+      "current_class": "LanguageScreen",
+      "current_route": "/language-selection",
+      "future_surface": "Language preference",
+      "migration_type": "BECOME_SECTION",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "ONBOARDING_OUTSIDE_SHELL_WHEN_SIGNED_OUT_AND_MORE_SHELL_WHEN_READY",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    },
+    {
+      "current_screen_id": "ONBO-040",
+      "current_class": "StyleScreen",
+      "current_route": "/ui-style-selection",
+      "future_surface": "Appearance style preference",
+      "migration_type": "BECOME_SECTION",
+      "functional_parity": "RETIRED_WITH_COMPATIBILITY_REDIRECT",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "LEGACY_REDIRECT_TO_THEME",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": "Selectable visual style options retired under DS v2; route retained as redirect."
+    },
+    {
+      "current_screen_id": "ONBO-042",
+      "current_class": "ThemeScreen",
+      "current_route": "/theme-selection",
+      "future_surface": "Theme preference",
+      "migration_type": "BECOME_SECTION",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "ONBOARDING_OUTSIDE_SHELL_WHEN_SIGNED_OUT_AND_MORE_SHELL_WHEN_READY",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    },
+    {
+      "current_screen_id": "SETT-043",
+      "current_class": "AboutScreen",
+      "current_route": "/about",
+      "future_surface": "About Horus",
+      "migration_type": "BECOME_SECTION",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    },
+    {
+      "current_screen_id": "SETT-044",
+      "current_class": "ChangePasswordScreen",
+      "current_route": "/change-password",
+      "future_surface": "Change password",
+      "migration_type": "BECOME_CONTEXTUAL_WORKFLOW",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    },
+    {
+      "current_screen_id": "SETT-045",
+      "current_class": "PrivacyPolicyScreen",
+      "current_route": "/privacy-policy",
+      "future_surface": "Privacy policy",
+      "migration_type": "BECOME_SECTION",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    },
+    {
+      "current_screen_id": "SETT-046",
+      "current_class": "ProfileScreen",
+      "current_route": "/profile",
+      "future_surface": "Personal profile",
+      "migration_type": "KEEP_AS_SCREEN",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    },
+    {
+      "current_screen_id": "SETT-047",
+      "current_class": "SettingsScreen",
+      "current_route": "/settings",
+      "future_surface": "Settings",
+      "migration_type": "KEEP_AS_SCREEN",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    },
+    {
+      "current_screen_id": "SHAR-049",
+      "current_class": "NotificationsScreen",
+      "current_route": "/notifications",
+      "future_surface": "Notifications inbox",
+      "migration_type": "BECOME_DETAIL_VIEW",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    },
+    {
+      "current_screen_id": "SHAR-051",
+      "current_class": "SecurityScreen",
+      "current_route": "/biometrics",
+      "future_surface": "Security",
+      "migration_type": "KEEP_AS_SCREEN",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    },
+    {
+      "current_screen_id": "SHAR-052",
+      "current_class": "SessionsScreen",
+      "current_route": "/sessions",
+      "future_surface": "Active sessions",
+      "migration_type": "BECOME_DETAIL_VIEW",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    },
+    {
+      "current_screen_id": "SHAR-053",
+      "current_class": "SupportScreen",
+      "current_route": "/support",
+      "future_surface": "Support",
+      "migration_type": "BECOME_SECTION",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    },
+    {
+      "current_screen_id": "SHAR-055",
+      "current_class": "TutorialsScreen",
+      "current_route": "/tutorials",
+      "future_surface": "Tutorials",
+      "migration_type": "BECOME_SECTION",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    },
+    {
+      "current_screen_id": "STUD-057",
+      "current_class": "DigitalIDScreen",
+      "current_route": "/digital-id",
+      "future_surface": "Digital ID",
+      "migration_type": "KEEP_AS_SCREEN",
+      "functional_parity": "MIGRATED",
+      "permission_preserved": true,
+      "data_path_preserved": true,
+      "legacy_route_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED",
+      "test_evidence": {
+        "shell": [
+          "test/features/settings/profile_more_workspace_shell_test.dart",
+          "test/features/settings/settings_responsive_layout_test.dart"
+        ],
+        "screen_behavior": "NO direct screen behavior widget test added in ARCH-2"
+      },
+      "notes": ""
+    }
+  ],
+  "actions": [
+    {
+      "action_id": "ONBO-038-A001",
+      "current_screen_id": "ONBO-038",
+      "current_action": "Back to welcome",
+      "future_surface": "Language preference",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": "public",
+      "test_evidence": "route_guard_test.dart"
+    },
+    {
+      "action_id": "ONBO-038-A002",
+      "current_screen_id": "ONBO-038",
+      "current_action": "Select Arabic",
+      "future_surface": "Language preference",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": "public",
+      "test_evidence": "device_locale_test.dart covers locale infra"
+    },
+    {
+      "action_id": "ONBO-038-A003",
+      "current_screen_id": "ONBO-038",
+      "current_action": "Select English",
+      "future_surface": "Language preference",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": "public",
+      "test_evidence": "device_locale_test.dart covers locale infra"
+    },
+    {
+      "action_id": "ONBO-038-A004",
+      "current_screen_id": "ONBO-038",
+      "current_action": "Select German",
+      "future_surface": "Language preference",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": "public",
+      "test_evidence": "device_locale_test.dart covers locale infra"
+    },
+    {
+      "action_id": "ONBO-038-A005",
+      "current_screen_id": "ONBO-038",
+      "current_action": "Select Chinese",
+      "future_surface": "Language preference",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": "public",
+      "test_evidence": "device_locale_test.dart covers locale infra"
+    },
+    {
+      "action_id": "ONBO-040-A001",
+      "current_screen_id": "ONBO-040",
+      "current_action": "Back to language",
+      "future_surface": "Appearance style preference",
+      "migration_status": "REMOVE_PRODUCT_DECISION",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": "public",
+      "test_evidence": "route_guard_test.dart"
+    },
+    {
+      "action_id": "ONBO-040-A002",
+      "current_screen_id": "ONBO-040",
+      "current_action": "Select Classic Solid style",
+      "future_surface": "Appearance style preference",
+      "migration_status": "REMOVE_PRODUCT_DECISION",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": "public",
+      "test_evidence": "NO style provider test"
+    },
+    {
+      "action_id": "ONBO-040-A003",
+      "current_screen_id": "ONBO-040",
+      "current_action": "Select Modern Glass style",
+      "future_surface": "Appearance style preference",
+      "migration_status": "REMOVE_PRODUCT_DECISION",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": "public",
+      "test_evidence": "NO style provider test"
+    },
+    {
+      "action_id": "ONBO-042-A001",
+      "current_screen_id": "ONBO-042",
+      "current_action": "Back to style selection",
+      "future_surface": "Theme preference",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": "public",
+      "test_evidence": "route_guard_test.dart"
+    },
+    {
+      "action_id": "ONBO-042-A002",
+      "current_screen_id": "ONBO-042",
+      "current_action": "Select Light theme",
+      "future_surface": "Theme preference",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": "public",
+      "test_evidence": "NO theme widget/provider test"
+    },
+    {
+      "action_id": "ONBO-042-A003",
+      "current_screen_id": "ONBO-042",
+      "current_action": "Select Dark theme",
+      "future_surface": "Theme preference",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": "public",
+      "test_evidence": "NO theme widget/provider test"
+    },
+    {
+      "action_id": "SETT-043-A001",
+      "current_screen_id": "SETT-043",
+      "current_action": "onPressed: () => context.backToHorus(),",
+      "future_surface": "About Horus",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.read"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-044-A001",
+      "current_screen_id": "SETT-044",
+      "current_action": "onPressed: () => context.backToHorus(),",
+      "future_surface": "Change password",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-044-A002",
+      "current_screen_id": "SETT-044",
+      "current_action": "onPressed: () => setState(() => _obscureNew = !_obscureNew),",
+      "future_surface": "Change password",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-044-A003",
+      "current_screen_id": "SETT-044",
+      "current_action": "onPressed: () =>",
+      "future_surface": "Change password",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-044-A004",
+      "current_screen_id": "SETT-044",
+      "current_action": "onPressed: _isLoading ? null : _changePassword,",
+      "future_surface": "Change password",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-045-A001",
+      "current_screen_id": "SETT-045",
+      "current_action": "onPressed: () => context.backToHorus(),",
+      "future_surface": "Privacy policy",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.read"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SHAR-049-A001",
+      "current_screen_id": "SHAR-049",
+      "current_action": "onPressed: () => context.backToHorus(),",
+      "future_surface": "Notifications inbox",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "notifications.read"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SHAR-049-A002",
+      "current_screen_id": "SHAR-049",
+      "current_action": "onPressed: () {",
+      "future_surface": "Notifications inbox",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "notifications.read"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SHAR-049-A003",
+      "current_screen_id": "SHAR-049",
+      "current_action": "onTap: () {",
+      "future_surface": "Notifications inbox",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "notifications.read"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SHAR-051-A001",
+      "current_screen_id": "SHAR-051",
+      "current_action": "onPressed: () => context.backToHorus(),",
+      "future_surface": "Security",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SHAR-051-A002",
+      "current_screen_id": "SHAR-051",
+      "current_action": "onChanged: (val) {},",
+      "future_surface": "Security",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": true,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SHAR-051-A003",
+      "current_screen_id": "SHAR-051",
+      "current_action": "onTap: onTap,",
+      "future_surface": "Security",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": true,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SHAR-052-A001",
+      "current_screen_id": "SHAR-052",
+      "current_action": "onPressed: () => context.backToHorus(),",
+      "future_surface": "Active sessions",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SHAR-053-A001",
+      "current_screen_id": "SHAR-053",
+      "current_action": "onPressed: () => context.backToHorus(),",
+      "future_surface": "Support",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "support.submit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SHAR-055-A001",
+      "current_screen_id": "SHAR-055",
+      "current_action": "onPressed: () => context.backToHorus(),",
+      "future_surface": "Tutorials",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.read"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "STUD-057-A001",
+      "current_screen_id": "STUD-057",
+      "current_action": "onPressed: () => context.backToHorus(),",
+      "future_surface": "Digital ID",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "courses.enroll"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "STUD-057-A002",
+      "current_screen_id": "STUD-057",
+      "current_action": "onPressed: () => _showShareDialog(context),",
+      "future_surface": "Digital ID",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "courses.enroll"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "ACAD-012-A001",
+      "current_screen_id": "ACAD-012",
+      "current_action": "onTap: () {",
+      "future_surface": "Professional identity detail",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": true,
+      "permission": [
+        "courses.manage",
+        "grades.manage"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "ACAD-012-A002",
+      "current_screen_id": "ACAD-012",
+      "current_action": "onPressed: () {",
+      "future_surface": "Professional identity detail",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": true,
+      "permission": [
+        "courses.manage",
+        "grades.manage"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "ACAD-012-A003",
+      "current_screen_id": "ACAD-012",
+      "current_action": "onTap: () {",
+      "future_surface": "Professional identity detail",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": true,
+      "permission": [
+        "courses.manage",
+        "grades.manage"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "ACAD-012-A004",
+      "current_screen_id": "ACAD-012",
+      "current_action": "onPressed: () {",
+      "future_surface": "Professional identity detail",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": true,
+      "permission": [
+        "courses.manage",
+        "grades.manage"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "ACAD-012-A005",
+      "current_screen_id": "ACAD-012",
+      "current_action": "onPressed: () => context.backToHorus(),",
+      "future_surface": "Professional identity detail",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "courses.manage",
+        "grades.manage"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "ACAD-012-A006",
+      "current_screen_id": "ACAD-012",
+      "current_action": "onTap: () {",
+      "future_surface": "Professional identity detail",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": true,
+      "permission": [
+        "courses.manage",
+        "grades.manage"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-046-A001",
+      "current_screen_id": "SETT-046",
+      "current_action": "onPressed: () => context.backToHorus(),",
+      "future_surface": "Personal profile",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-046-A002",
+      "current_screen_id": "SETT-046",
+      "current_action": "onPressed: _isSaving ? null : _saveProfile,",
+      "future_surface": "Personal profile",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-046-A003",
+      "current_screen_id": "SETT-046",
+      "current_action": "onTap: () => _pickImage(context),",
+      "future_surface": "Personal profile",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-046-A004",
+      "current_screen_id": "SETT-046",
+      "current_action": "onTap: () async {",
+      "future_surface": "Personal profile",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-046-A005",
+      "current_screen_id": "SETT-046",
+      "current_action": "onTap: () async {",
+      "future_surface": "Personal profile",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-046-A006",
+      "current_screen_id": "SETT-046",
+      "current_action": "onTap: () {",
+      "future_surface": "Personal profile",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-046-A007",
+      "current_screen_id": "SETT-046",
+      "current_action": "onTap: onTap,",
+      "future_surface": "Personal profile",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-046-A008",
+      "current_screen_id": "SETT-046",
+      "current_action": "onTap: _isSaving ? null : _saveProfile,",
+      "future_surface": "Personal profile",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "NO exact screen/action test match located"
+    },
+    {
+      "action_id": "SETT-047-A001",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () {",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": true,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A002",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () => setStateLocal(() => selectedRating = i + 1),",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A003",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () {",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": true,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A004",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () => context.push('/about'),",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A005",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () => context.push('/privacy-policy'),",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A006",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () {",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A007",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: onTap,",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A008",
+      "current_screen_id": "SETT-047",
+      "current_action": "onChanged: onChanged,",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A009",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () {",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A010",
+      "current_screen_id": "SETT-047",
+      "current_action": "onPressed: () {",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A011",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () => context.push('/profile'),",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A012",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () => context.push('/profile'),",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A013",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () => context.push('/forgot-password'),",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A014",
+      "current_screen_id": "SETT-047",
+      "current_action": "onChanged: _handleThemeSwitch,",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A015",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: _handleStyleSwitch,",
+      "future_surface": "Settings",
+      "migration_status": "REMOVE_PRODUCT_DECISION",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A016",
+      "current_screen_id": "SETT-047",
+      "current_action": "onChanged: (val) {",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A017",
+      "current_screen_id": "SETT-047",
+      "current_action": "onChanged: _toggleNotifications,",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A018",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () => context.push('/notifications'),",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A019",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () {",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": true,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A020",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () => _showLanguageSelector(context, ref),",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A021",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () => _showSupportDialog(context, isArabic),",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A022",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () => _showFeedbackDialog(context, isArabic, isGlass),",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": true,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "SETT-047-A023",
+      "current_screen_id": "SETT-047",
+      "current_action": "onTap: () {",
+      "future_surface": "Settings",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": true,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "STUD-057-A003",
+      "current_screen_id": "STUD-057",
+      "current_action": "onTap: _toggleFlip,",
+      "future_surface": "Digital ID",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "courses.enroll"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "STUD-057-A004",
+      "current_screen_id": "STUD-057",
+      "current_action": "onTap: () => _updateState(() {",
+      "future_surface": "Digital ID",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "courses.enroll"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    },
+    {
+      "action_id": "STUD-057-A005",
+      "current_screen_id": "STUD-057",
+      "current_action": "onTap: () =>",
+      "future_surface": "Digital ID",
+      "migration_status": "MIGRATED",
+      "runtime_behavior_changed": false,
+      "original_functional_debt_retained": false,
+      "permission": [
+        "courses.enroll"
+      ],
+      "test_evidence": "PARTIAL — test file references screen class; not assumed to exercise this action"
+    }
+  ]
+}

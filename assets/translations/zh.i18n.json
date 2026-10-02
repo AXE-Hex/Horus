@@ -1350,7 +1350,12 @@
     "permanently_delete_user_fullname_this_ca": "永久删除${userFullName}？这无法撤销！",
     "soft_delete": "软删除",
     "permanent_delete": "永久删除",
-    "system_appearance": "跟随系统"
+    "system_appearance": "跟随系统",
+    "mark_all_as_read": "全部标为已读",
+    "read": "已读",
+    "unread": "未读",
+    "profile_saved_successfully": "个人资料已保存。",
+    "profile_photo_updated": "头像已更新。"
   },
   "control": {
     "title": "大学管理",

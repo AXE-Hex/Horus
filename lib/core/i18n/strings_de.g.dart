@@ -1348,6 +1348,11 @@ class _TranslationsExtractedDe extends TranslationsExtractedEn {
 	@override String permanently_delete_user_fullname_this_ca({required Object userFullName}) => '${userFullName}endgültig löschen? Dies kann nicht rückgängig gemacht werden!';
 	@override String get top_5 => 'Top 5 %';
 	@override String get system_appearance => 'System';
+	@override String get mark_all_as_read => 'Alle als gelesen markieren';
+	@override String get read => 'Gelesen';
+	@override String get unread => 'Ungelesen';
+	@override String get profile_saved_successfully => 'Profil erfolgreich gespeichert.';
+	@override String get profile_photo_updated => 'Profilbild aktualisiert.';
 }
 
 // Path: control
@@ -3198,6 +3203,11 @@ extension on TranslationsDe {
 			'extracted.permanently_delete_user_fullname_this_ca' => ({required Object userFullName}) => '${userFullName}endgültig löschen? Dies kann nicht rückgängig gemacht werden!',
 			'extracted.top_5' => 'Top 5 %',
 			'extracted.system_appearance' => 'System',
+			'extracted.mark_all_as_read' => 'Alle als gelesen markieren',
+			'extracted.read' => 'Gelesen',
+			'extracted.unread' => 'Ungelesen',
+			'extracted.profile_saved_successfully' => 'Profil erfolgreich gespeichert.',
+			'extracted.profile_photo_updated' => 'Profilbild aktualisiert.',
 			'control.title' => 'Universitätsverwaltung',
 			'control.subtitle' => 'Ihr autorisierter akademischer und administrativer Arbeitsbereich',
 			'messaging.title' => 'Chats',

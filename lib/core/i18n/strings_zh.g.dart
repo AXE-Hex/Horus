@@ -1348,6 +1348,11 @@ class _TranslationsExtractedZh extends TranslationsExtractedEn {
 	@override String get soft_delete => '软删除';
 	@override String get permanent_delete => '永久删除';
 	@override String get system_appearance => '跟随系统';
+	@override String get mark_all_as_read => '全部标为已读';
+	@override String get read => '已读';
+	@override String get unread => '未读';
+	@override String get profile_saved_successfully => '个人资料已保存。';
+	@override String get profile_photo_updated => '头像已更新。';
 }
 
 // Path: control
@@ -3198,6 +3203,11 @@ extension on TranslationsZh {
 			'extracted.soft_delete' => '软删除',
 			'extracted.permanent_delete' => '永久删除',
 			'extracted.system_appearance' => '跟随系统',
+			'extracted.mark_all_as_read' => '全部标为已读',
+			'extracted.read' => '已读',
+			'extracted.unread' => '未读',
+			'extracted.profile_saved_successfully' => '个人资料已保存。',
+			'extracted.profile_photo_updated' => '头像已更新。',
 			'control.title' => '大学管理',
 			'control.subtitle' => '您获授权的教学与行政工作区',
 			'messaging.title' => '聊天',

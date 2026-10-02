@@ -16,6 +16,8 @@ class AppTextField extends StatelessWidget {
   final ValueChanged<String>? onFieldSubmitted;
   final String? suffixText;
   final bool enabled;
+  final bool readOnly;
+  final int maxLines;
 
   const AppTextField({
     super.key,
@@ -33,6 +35,8 @@ class AppTextField extends StatelessWidget {
     this.onFieldSubmitted,
     this.suffixText,
     this.enabled = true,
+    this.readOnly = false,
+    this.maxLines = 1,
   });
 
   @override
@@ -51,6 +55,8 @@ class AppTextField extends StatelessWidget {
           controller: controller,
           focusNode: focusNode,
           obscureText: obscureText,
+          readOnly: readOnly,
+          maxLines: maxLines,
           validator: validator,
           keyboardType: keyboardType,
           textInputAction: textInputAction,
