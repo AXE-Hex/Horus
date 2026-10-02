@@ -588,12 +588,18 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         'Course',
         isGlass,
         child: DropdownButtonFormField<String>(
+          isExpanded: true,
+          itemHeight: null,
           initialValue: _courseId,
           items: _courses
               .map(
                 (c) => DropdownMenuItem(
                   value: c['id'] as String,
-                  child: Text('${c['code']} · ${c['name_en']}'),
+                  child: Text(
+                    '${c['code']} · ${c['name_en']}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               )
               .toList(),
@@ -611,12 +617,18 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         'Main Group',
         isGlass,
         child: DropdownButtonFormField<String>(
+          isExpanded: true,
+          itemHeight: null,
           initialValue: _groupId,
           items: _groups
               .map(
                 (g) => DropdownMenuItem(
                   value: g['id'] as String,
-                  child: Text('${g['name']} (${g['capacity']})'),
+                  child: Text(
+                    '${g['name']} (${g['capacity']})',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
               )
               .toList(),
@@ -635,11 +647,17 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         'Section / Sub-section',
         isGlass,
         child: DropdownButtonFormField<String>(
+          isExpanded: true,
+          itemHeight: null,
           initialValue: _sectionId ?? '',
           items: [
             const DropdownMenuItem(
               value: '',
-              child: Text('All sections / Main Group meeting'),
+              child: Text(
+                'All sections / Main Group meeting',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
             ..._sections.map(
               (section) => DropdownMenuItem(
@@ -666,6 +684,8 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
               'Day',
               isGlass,
               child: DropdownButtonFormField<String>(
+                isExpanded: true,
+                itemHeight: null,
                 initialValue: _day,
                 items: _days
                     .map((d) => DropdownMenuItem(value: d, child: Text(d)))
@@ -688,6 +708,8 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
               'Activity',
               isGlass,
               child: DropdownButtonFormField<String>(
+                isExpanded: true,
+                itemHeight: null,
                 initialValue: _type,
                 items: const [
                   DropdownMenuItem(value: 'lecture', child: Text('Lecture')),
@@ -710,6 +732,8 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
               'Duration',
               isGlass,
               child: DropdownButtonFormField<String>(
+                isExpanded: true,
+                itemHeight: null,
                 initialValue: '$_durationMinutes',
                 items: const [30, 60, 90, 120, 180, 240]
                     .map(
@@ -737,12 +761,24 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
               'Available time slot',
               isGlass,
               child: DropdownButtonFormField<String>(
+                key: const ValueKey('schedule-time-slot'),
+                isExpanded: true,
+                itemHeight: null,
                 initialValue:
                     _timeSlots.any(
                       (slot) => _shortTime(slot['start_time']) == _start,
                     )
                     ? _start
                     : null,
+                selectedItemBuilder: (context) => _timeSlots
+                    .map(
+                      (slot) => Text(
+                        '${_shortTime(slot['start_time'])}–${_shortTime(slot['end_time'])}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    )
+                    .toList(),
                 items: _timeSlots.map((slot) {
                   final start = _shortTime(slot['start_time']);
                   final end = _shortTime(slot['end_time']);
@@ -785,13 +821,19 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         'Teaching Assistant',
         isGlass,
         child: DropdownButtonFormField<String>(
+          isExpanded: true,
+          itemHeight: null,
           initialValue: _taId ?? '',
           items: [
             const DropdownMenuItem(value: '', child: Text('None')),
             ..._tas.map(
               (ta) => DropdownMenuItem(
                 value: ta['profile_id'] as String,
-                child: Text(ta['full_name'] as String? ?? 'Teaching Assistant'),
+                child: Text(
+                  ta['full_name'] as String? ?? 'Teaching Assistant',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
               ),
             ),
           ],
@@ -866,6 +908,8 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         'Window scope course',
         isGlass,
         child: DropdownButtonFormField<String>(
+          isExpanded: true,
+          itemHeight: null,
           initialValue: _isProfessor ? _courseId : '',
           items: [
             const DropdownMenuItem(value: '', child: Text('Applicable scope')),
@@ -1011,7 +1055,11 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
       children: [
         Text(
           label,
-          style: TextStyle(color: isGlass ? Colors.white70 : Colors.black54),
+          style: TextStyle(
+            color: isGlass
+                ? Colors.white70
+                : Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
         ),
         child,
       ],

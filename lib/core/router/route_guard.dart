@@ -18,6 +18,7 @@ const Map<String, Set<RolePermission>> routeCapabilities = {
   '/home': {RolePermission.viewProfile},
   '/colleges-selection': {RolePermission.viewProfile},
   '/control': {
+    RolePermission.manageSchedules,
     RolePermission.manageCourses,
     RolePermission.manageEnrollments,
     RolePermission.approveEnrollments,

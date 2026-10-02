@@ -22,6 +22,7 @@ class ControlDashboardScreen extends ConsumerWidget {
       ('/advisor-approval', t.registration.title, Icons.fact_check_outlined),
       ('/registration', t.registration.title, Icons.app_registration),
       ('/courses', t.academic.course_management, Icons.school_outlined),
+      ('/schedule-builder', t.schedule.title, Icons.calendar_month_outlined),
       (
         '/professor-dashboard',
         t.academic.academic_results,
@@ -89,6 +90,7 @@ class ControlDashboardScreen extends ConsumerWidget {
                         SizedBox(
                           width: width,
                           child: AppCard(
+                            key: ValueKey(action.$1),
                             onTap: () => context.push(action.$1),
                             child: Row(
                               children: [
