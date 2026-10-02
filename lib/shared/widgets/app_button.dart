@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../core/theme/app_layout.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/theme/app_text_styles.dart';
-import 'press_feedback.dart';
 
 enum AppButtonVariant { primary, secondary, tertiary, destructive }
 
@@ -49,10 +48,13 @@ class AppButton extends StatelessWidget {
                 icon!,
                 const SizedBox(width: AppSpacing.sm),
               ],
-              Text(text, style: AppTextStyles.labelLarge),
+              Text(text, style: theme.textTheme.labelLarge),
             ],
           );
-    final minimumSize = Size(expandToFill ? double.infinity : 44, 48);
+    final minimumSize = Size(
+      expandToFill ? double.infinity : AppLayout.minimumTouchTarget,
+      AppLayout.buttonHeight,
+    );
 
     return switch (variant) {
       AppButtonVariant.primary => ElevatedButton(
@@ -95,16 +97,17 @@ class PrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
     final bg = isDark ? AppColors.navy400 : AppColors.navy600;
     final fg = isDark ? AppColors.navy950 : AppColors.white;
 
     final buttonWidget = ElevatedButton(
-      onPressed: isLoading ? () {} : onPressed,
+      onPressed: isLoading ? null : onPressed,
       style: ElevatedButton.styleFrom(
         backgroundColor: bg,
         foregroundColor: fg,
-        minimumSize: const Size(double.infinity, 50),
+        minimumSize: const Size(double.infinity, AppLayout.buttonHeight),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
@@ -123,18 +126,13 @@ class PrimaryButton extends StatelessWidget {
                   icon!,
                   const SizedBox(width: AppSpacing.sm),
                 ],
-                Text(text, style: AppTextStyles.labelLarge.copyWith(color: fg)),
+                Text(
+                  text,
+                  style: theme.textTheme.labelLarge?.copyWith(color: fg),
+                ),
               ],
             ),
     );
-
-    if (onPressed != null && !isLoading) {
-      return PressFeedback(
-        onTap: onPressed,
-        hapticType: HapticFeedbackType.medium,
-        child: AbsorbPointer(child: buttonWidget),
-      );
-    }
 
     return buttonWidget;
   }
@@ -154,12 +152,13 @@ class GoldButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final buttonWidget = ElevatedButton(
-      onPressed: isLoading ? () {} : onPressed,
+      onPressed: isLoading ? null : onPressed,
       style: ElevatedButton.styleFrom(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        minimumSize: const Size(double.infinity, 50),
+        minimumSize: const Size(double.infinity, AppLayout.buttonHeight),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
         ),
@@ -182,7 +181,7 @@ class GoldButton extends StatelessWidget {
                 )
               : Text(
                   text,
-                  style: AppTextStyles.labelLarge.copyWith(
+                  style: theme.textTheme.labelLarge?.copyWith(
                     color: AppColors.navy900,
                     fontWeight: FontWeight.w600,
                   ),
@@ -190,14 +189,6 @@ class GoldButton extends StatelessWidget {
         ),
       ),
     );
-
-    if (onPressed != null && !isLoading) {
-      return PressFeedback(
-        onTap: onPressed,
-        hapticType: HapticFeedbackType.medium,
-        child: AbsorbPointer(child: buttonWidget),
-      );
-    }
 
     return buttonWidget;
   }
@@ -219,17 +210,15 @@ class SecondaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final fg = isDark ? AppColors.navy400 : AppColors.navy600;
-    final borderColor = isDark
-        ? const Color(0xFF334155)
-        : const Color(0xFFCDD7EF);
+    final theme = Theme.of(context);
+    final fg = theme.colorScheme.primary;
+    final borderColor = theme.colorScheme.outline;
 
     final buttonWidget = OutlinedButton(
-      onPressed: isLoading ? () {} : onPressed,
+      onPressed: isLoading ? null : onPressed,
       style: OutlinedButton.styleFrom(
         foregroundColor: fg,
-        minimumSize: const Size(double.infinity, 48),
+        minimumSize: const Size(double.infinity, AppLayout.buttonHeight),
         side: BorderSide(color: borderColor, width: 1.0),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.md),
@@ -248,19 +237,18 @@ class SecondaryButton extends StatelessWidget {
                   icon!,
                   const SizedBox(width: AppSpacing.sm),
                 ],
-                Text(text, style: AppTextStyles.labelLarge.copyWith(color: fg)),
+                Text(
+                  text,
+                  style: theme.textTheme.labelLarge?.copyWith(color: fg),
+                ),
               ],
             ),
     );
 
-    if (onPressed != null && !isLoading) {
-      return PressFeedback(
-        onTap: onPressed,
-        hapticType: HapticFeedbackType.medium,
-        child: AbsorbPointer(child: buttonWidget),
-      );
-    }
-
     return buttonWidget;
   }
 }
+
+/// Preferred system name for new callers. [AppButton] is retained for current
+/// feature code and migration compatibility.
+typedef HorusButton = AppButton;

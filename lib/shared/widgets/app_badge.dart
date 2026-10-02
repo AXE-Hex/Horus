@@ -1,103 +1,122 @@
 import 'package:flutter/material.dart';
+
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
-import '../../core/theme/app_text_styles.dart';
+import '../../core/theme/horus_theme_extensions.dart';
 
+enum AppBadgeSemanticState { success, warning, danger, info }
+
+/// Compact labeled badge. Semantic factories resolve through the active theme;
+/// the general constructor remains for caller-defined non-status decoration.
 class AppBadge extends StatelessWidget {
-  final String label;
-  final Color backgroundColor;
-  final Color textColor;
-  final BoxBorder? border;
-
   const AppBadge({
     super.key,
     required this.label,
     required this.backgroundColor,
     required this.textColor,
     this.border,
+    this.semanticState,
   });
 
-  factory AppBadge.success({required String label, Key? key}) {
-    return AppBadge(
-      key: key,
-      label: label,
-      backgroundColor: const Color(0xFFF0FDF4),
-      textColor: const Color(0xFF16A34A),
-    );
-  }
+  final String label;
+  final Color backgroundColor;
+  final Color textColor;
+  final BoxBorder? border;
+  final AppBadgeSemanticState? semanticState;
 
-  factory AppBadge.warning({required String label, Key? key}) {
-    return AppBadge(
-      key: key,
-      label: label,
-      backgroundColor: const Color(0xFFFBF1D8),
-      textColor: const Color(0xFF8A6A12),
-    );
-  }
+  factory AppBadge.success({required String label, Key? key}) => AppBadge(
+    key: key,
+    label: label,
+    backgroundColor: AppColors.successBg,
+    textColor: AppColors.success,
+    semanticState: AppBadgeSemanticState.success,
+  );
 
-  factory AppBadge.danger({required String label, Key? key}) {
-    return AppBadge(
-      key: key,
-      label: label,
-      backgroundColor: const Color(0xFFFEF2F2),
-      textColor: const Color(0xFFDC2626),
-    );
-  }
+  factory AppBadge.warning({required String label, Key? key}) => AppBadge(
+    key: key,
+    label: label,
+    backgroundColor: AppColors.warningBg,
+    textColor: AppColors.warning,
+    semanticState: AppBadgeSemanticState.warning,
+  );
 
-  factory AppBadge.gold({required String label, Key? key}) {
-    return AppBadge(
-      key: key,
-      label: label,
-      backgroundColor: const Color(0xFFFBF1D8),
-      textColor: const Color(0xFF8A6A12),
-      border: Border.all(color: const Color(0xFFD4AF37), width: 1.0),
-    );
-  }
+  factory AppBadge.danger({required String label, Key? key}) => AppBadge(
+    key: key,
+    label: label,
+    backgroundColor: AppColors.dangerBg,
+    textColor: AppColors.danger,
+    semanticState: AppBadgeSemanticState.danger,
+  );
+
+  factory AppBadge.info({required String label, Key? key}) => AppBadge(
+    key: key,
+    label: label,
+    backgroundColor: AppColors.infoBg,
+    textColor: AppColors.info,
+    semanticState: AppBadgeSemanticState.info,
+  );
+
+  factory AppBadge.gold({required String label, Key? key}) => AppBadge(
+    key: key,
+    label: label,
+    backgroundColor: AppColors.gold100,
+    textColor: AppColors.gold700,
+    border: Border.all(color: AppColors.gold500, width: 1),
+  );
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final theme = Theme.of(context);
+    final semantic = theme.extension<HorusSemanticColors>();
+    var resolvedBackground = backgroundColor;
+    var resolvedForeground = textColor;
 
-    // In dark mode, adjust background opacities/colors to be softer on dark theme
-    Color resolvedBg = backgroundColor;
-    Color resolvedText = textColor;
-    BoxBorder? resolvedBorder = border;
-
-    if (isDark) {
-      if (backgroundColor == const Color(0xFFFBF1D8)) {
-        // Gold icon/badge background in dark mode
-        resolvedBg = const Color(0xFF2A2110);
-        resolvedText = const Color(0xFFE8C766);
-      } else if (backgroundColor == const Color(0xFFF0FDF4)) {
-        resolvedBg = const Color(0xFF14532D).withValues(alpha: 0.4);
-        resolvedText = const Color(0xFF4ADE80);
-      } else if (backgroundColor == const Color(0xFFFEF2F2)) {
-        resolvedBg = const Color(0xFF7F1D1D).withValues(alpha: 0.4);
-        resolvedText = const Color(0xFFFCA5A5);
-      }
-
-      if (resolvedBorder != null) {
-        resolvedBorder = Border.all(
-          color: AppColors.gold500.withValues(alpha: 0.6),
-          width: 1.0,
-        );
-      }
+    if (semantic != null && semanticState != null) {
+      final pair = switch (semanticState!) {
+        AppBadgeSemanticState.success => (
+          semantic.successContainer,
+          semantic.onSuccessContainer,
+        ),
+        AppBadgeSemanticState.warning => (
+          semantic.warningContainer,
+          semantic.onWarningContainer,
+        ),
+        AppBadgeSemanticState.danger => (
+          semantic.dangerContainer,
+          semantic.onDangerContainer,
+        ),
+        AppBadgeSemanticState.info => (
+          semantic.infoContainer,
+          semantic.onInfoContainer,
+        ),
+      };
+      resolvedBackground = pair.$1;
+      resolvedForeground = pair.$2;
     }
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-      decoration: BoxDecoration(
-        color: resolvedBg,
-        borderRadius: BorderRadius.circular(AppRadius.xs),
-        border: resolvedBorder,
-      ),
-      child: Text(
-        label,
-        style: AppTextStyles.labelSmall.copyWith(
-          color: resolvedText,
-          fontWeight: FontWeight.w600,
+    return Semantics(
+      label: label,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 24),
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.xs,
+        ),
+        decoration: BoxDecoration(
+          color: resolvedBackground,
+          borderRadius: BorderRadius.circular(AppRadius.full),
+          border: border,
+        ),
+        child: Text(
+          label,
+          style: theme.textTheme.labelSmall?.copyWith(
+            color: resolvedForeground,
+            fontWeight: FontWeight.w600,
+          ),
         ),
       ),
     );
   }
 }
+
+typedef HorusBadge = AppBadge;
