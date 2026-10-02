@@ -169,6 +169,14 @@ Flutter tests cover auth state/sign-in failure, route guards/back navigation, th
 
 This is a static audit. No build, app launch, Flutter test, SQL test, authentication test, or destructive operation was run as part of this census. The local Supabase CLI/PostgreSQL service was not available; connected project metadata was read-only. Therefore database test counts are not re-certified here.
 
+## S1 implementation verification addendum — 2026-10-02
+
+S1 work is present on `feat/s1-student-registration`, based on source `5ac43a9`. It adds one production screen and one route, so the current repository has 59 production `*_screen.dart` files and 59 route declarations (the original census above records the baseline counts). The student registration path and scoped schedule builder have new local database contracts, but the package is **not complete**: CPH2239 was not connected; no full student UI-to-local-backend registration journey was run; and two-client realtime capacity delivery remains untested.
+
+Verified after S1 source changes: Flutter 113/113; local pgTAP 339 tests across 9 files; local database lint; Storage/Auth API suite; 12/12 local development accounts; 21 roles × 48 protected route checks with 30 permissions; last-seat local concurrency (one success, one `SectionFull`, final 1/1); Android Debug/Release APK/AAB, Web Release, Linux Debug/Release. Line coverage measured 2,896/16,142 (17.9%). The production database was not modified. See `S1_STUDENT_REGISTRATION_COMPLETION.md` and the S1 contracts for evidence and limitations.
+
+The screen classifications and original callback census above remain the baseline census, not a new complete recensus of all action bindings. S1 has not been marked COMPLETE, and no later feature package has been started.
+
 ## Work package recommendations (not started)
 
 Estimated complexity is relative to the inspected current code. Each package must add role-aware UI/API tests and RLS-backed integration coverage where applicable.
