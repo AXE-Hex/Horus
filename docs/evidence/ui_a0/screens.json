@@ -1,0 +1,2550 @@
+[
+  {
+    "screen_id": "ACAD-001",
+    "name": "Academic Progress",
+    "class": "AcademicProgressScreen",
+    "file": "lib/features/academic/presentation/screens/academic_progress_screen.dart",
+    "route": "/progress",
+    "domain": "academic",
+    "purpose": "Provide the academic progress workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "grades.read",
+      "students.progress.read"
+    ],
+    "actions": [
+      "ACAD-001-A001"
+    ],
+    "data_sources": [
+      "UI `AcademicProgressScreen` at lib/features/academic/presentation/screens/academic_progress_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/academic/data/repositories/professor_repository.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-002",
+    "name": "Action Plan",
+    "class": "ActionPlanScreen",
+    "file": "lib/features/academic/presentation/screens/action_plan_screen.dart",
+    "route": "/action-plan",
+    "domain": "academic",
+    "purpose": "Provide the action plan workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "grades.read"
+    ],
+    "actions": [
+      "ACAD-002-A001"
+    ],
+    "data_sources": [
+      "UI `ActionPlanScreen` at lib/features/academic/presentation/screens/action_plan_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/academic/data/repositories/academic_repository.dart`",
+      "provider/repository import `core/auth/auth_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-003",
+    "name": "Attendance",
+    "class": "AttendanceScreen",
+    "file": "lib/features/academic/presentation/screens/attendance_screen.dart",
+    "route": "/attendance",
+    "domain": "academic",
+    "purpose": "Provide the attendance workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "attendance.manage",
+      "attendance.read"
+    ],
+    "actions": [
+      "ACAD-003-A001",
+      "ACAD-003-A002",
+      "ACAD-003-A003"
+    ],
+    "data_sources": [
+      "UI `AttendanceScreen` at lib/features/academic/presentation/screens/attendance_screen.dart",
+      "provider/repository import `features/academic/presentation/providers/student_attendance_provider.dart`",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "loading",
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-004",
+    "name": "Courses",
+    "class": "CoursesScreen",
+    "file": "lib/features/academic/presentation/screens/courses_screen.dart",
+    "route": "/courses",
+    "domain": "academic",
+    "purpose": "Provide the courses workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "courses.enroll",
+      "courses.manage"
+    ],
+    "actions": [
+      "ACAD-004-A001",
+      "ACAD-004-A002"
+    ],
+    "data_sources": [
+      "UI `CoursesScreen` at lib/features/academic/presentation/screens/courses_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `features/academic/presentation/providers/course_catalog_provider.dart`",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "loading",
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-005",
+    "name": "Daily Schedule",
+    "class": "DailyScheduleScreen",
+    "file": "lib/features/academic/presentation/screens/daily_schedule_screen.dart",
+    "route": "/schedule",
+    "domain": "academic",
+    "purpose": "Provide the daily schedule workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "schedules.manage",
+      "schedule.read"
+    ],
+    "actions": [
+      "ACAD-005-A001",
+      "ACAD-005-A002",
+      "ACAD-005-A003"
+    ],
+    "data_sources": [
+      "UI `DailyScheduleScreen` at lib/features/academic/presentation/screens/daily_schedule_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/academic/data/repositories/professor_repository.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-006",
+    "name": "Exam Schedule",
+    "class": "ExamScheduleScreen",
+    "file": "lib/features/academic/presentation/screens/exam_schedule_screen.dart",
+    "route": "/exam-schedule",
+    "domain": "academic",
+    "purpose": "Provide the exam schedule workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "schedules.manage",
+      "schedule.read"
+    ],
+    "actions": [
+      "ACAD-006-A001",
+      "ACAD-006-A002",
+      "ACAD-006-A003",
+      "ACAD-006-A004"
+    ],
+    "data_sources": [
+      "UI `ExamScheduleScreen` at lib/features/academic/presentation/screens/exam_schedule_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/academic/data/repositories/academic_repository.dart`",
+      "provider/repository import `features/academic/presentation/providers/semester_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-007",
+    "name": "Grades",
+    "class": "GradesScreen",
+    "file": "lib/features/academic/presentation/screens/grades_screen.dart",
+    "route": "/grades",
+    "domain": "academic",
+    "purpose": "Provide the grades workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "grades.read"
+    ],
+    "actions": [
+      "ACAD-007-A001",
+      "ACAD-007-A002",
+      "ACAD-007-A003"
+    ],
+    "data_sources": [
+      "UI `GradesScreen` at lib/features/academic/presentation/screens/grades_screen.dart",
+      "provider/repository import `features/academic/presentation/providers/student_grades_provider.dart`",
+      "provider/repository import `features/academic/data/repositories/professor_repository.dart`",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "loading",
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-008",
+    "name": "Manage Groups",
+    "class": "ManageGroupsScreen",
+    "file": "lib/features/academic/presentation/screens/manage_groups_screen.dart",
+    "route": "/manage-groups",
+    "domain": "academic",
+    "purpose": "Provide the manage groups workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "groups.manage"
+    ],
+    "actions": [
+      "ACAD-008-A001",
+      "ACAD-008-A002",
+      "ACAD-008-A003",
+      "ACAD-008-A004",
+      "ACAD-008-A005"
+    ],
+    "data_sources": [
+      "UI `ManageGroupsScreen` at lib/features/academic/presentation/screens/manage_groups_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-009",
+    "name": "Manage T As",
+    "class": "ManageTasScreen",
+    "file": "lib/features/academic/presentation/screens/manage_tas_screen.dart",
+    "route": "/manage-tas",
+    "domain": "academic",
+    "purpose": "Provide the manage t as workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "teaching_assistants.manage"
+    ],
+    "actions": [
+      "ACAD-009-A001",
+      "ACAD-009-A002",
+      "ACAD-009-A003",
+      "ACAD-009-A004",
+      "ACAD-009-A005",
+      "ACAD-009-A006"
+    ],
+    "data_sources": [
+      "UI `ManageTasScreen` at lib/features/academic/presentation/screens/manage_tas_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/academic/data/repositories/professor_repository.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "responsive condition present",
+      "desktop": "responsive condition present"
+    },
+    "states": [
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-010",
+    "name": "Professor Chat",
+    "class": "ProfessorChatScreen",
+    "file": "lib/features/academic/presentation/screens/professor_chat_screen.dart",
+    "route": "/professor-chat",
+    "domain": "academic",
+    "purpose": "Provide the professor chat workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "forums.access"
+    ],
+    "actions": [
+      "ACAD-010-A001",
+      "ACAD-010-A002",
+      "ACAD-010-A003",
+      "ACAD-010-A004",
+      "ACAD-010-A005"
+    ],
+    "data_sources": [
+      "UI `ProfessorChatScreen` at lib/features/academic/presentation/screens/professor_chat_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `features/messaging/data/repositories/conversation_repository.dart`",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "responsive condition present",
+      "desktop": "responsive condition present"
+    },
+    "states": [
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "BROKEN",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-011",
+    "name": "Professor Dashboard",
+    "class": "ProfessorDashboardScreen",
+    "file": "lib/features/academic/presentation/screens/professor_dashboard_screen.dart",
+    "route": "/professor-dashboard",
+    "domain": "academic",
+    "purpose": "Provide the professor dashboard workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "actions": [
+      "ACAD-011-A001",
+      "ACAD-011-A002",
+      "ACAD-011-A003",
+      "ACAD-011-A004",
+      "ACAD-011-A005",
+      "ACAD-011-A006",
+      "ACAD-011-A007",
+      "ACAD-011-A008",
+      "ACAD-011-A009",
+      "ACAD-011-A010",
+      "ACAD-011-A011",
+      "ACAD-011-A012"
+    ],
+    "data_sources": [
+      "UI `ProfessorDashboardScreen` at lib/features/academic/presentation/screens/professor_dashboard_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/academic/data/repositories/professor_repository.dart`",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `features/enrollment/presentation/providers/advisor_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-012",
+    "name": "Professor Profile",
+    "class": "ProfessorProfileScreen",
+    "file": "lib/features/academic/presentation/screens/professor_profile_screen.dart",
+    "route": "/professor-profile",
+    "domain": "academic",
+    "purpose": "Provide the professor profile workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "actions": [
+      "ACAD-012-A001",
+      "ACAD-012-A002",
+      "ACAD-012-A003",
+      "ACAD-012-A004",
+      "ACAD-012-A005",
+      "ACAD-012-A006"
+    ],
+    "data_sources": [
+      "UI `ProfessorProfileScreen` at lib/features/academic/presentation/screens/professor_profile_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-013",
+    "name": "Schedule Builder",
+    "class": "ScheduleBuilderScreen",
+    "file": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+    "route": "/schedule-builder",
+    "domain": "academic",
+    "purpose": "Configure schedule groups/sections and time slots, check conflicts and persist schedule changes.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "schedules.manage"
+    ],
+    "actions": [
+      "ACAD-013-A001",
+      "ACAD-013-A002",
+      "ACAD-013-A003",
+      "ACAD-013-A004",
+      "ACAD-013-A005",
+      "ACAD-013-A006",
+      "ACAD-013-A007",
+      "ACAD-013-A008",
+      "ACAD-013-A009",
+      "ACAD-013-A010",
+      "ACAD-013-A011",
+      "ACAD-013-A012",
+      "ACAD-013-A013",
+      "ACAD-013-A014",
+      "ACAD-013-A015",
+      "ACAD-013-A016",
+      "ACAD-013-A017",
+      "ACAD-013-A018",
+      "ACAD-013-A019",
+      "ACAD-013-A020"
+    ],
+    "data_sources": [
+      "UI `ScheduleBuilderScreen` at lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/academic/presentation/providers/semester_provider.dart`",
+      "provider/repository import `features/enrollment/data/repositories/registration_repository.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-014",
+    "name": "Specialization Projects",
+    "class": "SpecializationProjectsScreen",
+    "file": "lib/features/academic/presentation/screens/specialization_projects_screen.dart",
+    "route": "/specialization-projects",
+    "domain": "academic",
+    "purpose": "Provide the specialization projects workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "courses.enroll",
+      "courses.manage"
+    ],
+    "actions": [
+      "ACAD-014-A001",
+      "ACAD-014-A002",
+      "ACAD-014-A003"
+    ],
+    "data_sources": [
+      "UI `SpecializationProjectsScreen` at lib/features/academic/presentation/screens/specialization_projects_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/academic/data/repositories/academic_repository.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-015",
+    "name": "Subject Results",
+    "class": "SubjectResultsScreen",
+    "file": "lib/features/academic/presentation/screens/subject_results_screen.dart",
+    "route": "/subject-result",
+    "domain": "academic",
+    "purpose": "Provide the subject results workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "grades.read"
+    ],
+    "actions": [
+      "ACAD-015-A001",
+      "ACAD-015-A002",
+      "ACAD-015-A003",
+      "ACAD-015-A004",
+      "ACAD-015-A005"
+    ],
+    "data_sources": [
+      "UI `SubjectResultsScreen` at lib/features/academic/presentation/screens/subject_results_screen.dart",
+      "provider/repository import `features/academic/presentation/providers/student_grades_provider.dart`",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "loading",
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "ACAD-016",
+    "name": "Transcript",
+    "class": "TranscriptScreen",
+    "file": "lib/features/academic/presentation/screens/transcript_screen.dart",
+    "route": "/transcript",
+    "domain": "academic",
+    "purpose": "Provide the transcript workflow in the academic feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "grades.read"
+    ],
+    "actions": [
+      "ACAD-016-A001"
+    ],
+    "data_sources": [
+      "UI `TranscriptScreen` at lib/features/academic/presentation/screens/transcript_screen.dart",
+      "provider/repository import `features/academic/presentation/providers/student_grades_provider.dart`",
+      "provider/repository import `features/academic/data/repositories/professor_repository.dart`",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "loading",
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "COURSES"
+    ]
+  },
+  {
+    "screen_id": "AUTH-017",
+    "name": "Access Pending",
+    "class": "AccessPendingScreen",
+    "file": "lib/features/auth/presentation/screens/access_pending_screen.dart",
+    "route": "/access-pending",
+    "domain": "auth",
+    "purpose": "Provide the access pending workflow in the auth feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [],
+    "actions": [
+      "AUTH-017-A001"
+    ],
+    "data_sources": [
+      "UI `AccessPendingScreen` at lib/features/auth/presentation/screens/access_pending_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "AUTH"
+    ]
+  },
+  {
+    "screen_id": "AUTH-018",
+    "name": "Forgot Password",
+    "class": "ForgotPasswordScreen",
+    "file": "lib/features/auth/presentation/screens/forgot_password_screen.dart",
+    "route": "/forgot-password",
+    "domain": "auth",
+    "purpose": "Request an account password recovery.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [],
+    "actions": [
+      "AUTH-018-A001",
+      "AUTH-018-A002",
+      "AUTH-018-A003",
+      "AUTH-018-A004",
+      "AUTH-018-A005",
+      "AUTH-018-A006"
+    ],
+    "data_sources": [
+      "UI `ForgotPasswordScreen` at lib/features/auth/presentation/screens/forgot_password_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "AUTH"
+    ]
+  },
+  {
+    "screen_id": "AUTH-019",
+    "name": "Guest Registration",
+    "class": "GuestRegistrationScreen",
+    "file": "lib/features/auth/presentation/screens/guest_registration_screen.dart",
+    "route": "/guest-registration",
+    "domain": "auth",
+    "purpose": "Create a guest account and hand off to the authenticated access state.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [],
+    "actions": [
+      "AUTH-019-A001",
+      "AUTH-019-A002"
+    ],
+    "data_sources": [
+      "UI `GuestRegistrationScreen` at lib/features/auth/presentation/screens/guest_registration_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "AUTH"
+    ]
+  },
+  {
+    "screen_id": "AUTH-020",
+    "name": "Login",
+    "class": "LoginScreen",
+    "file": "lib/features/auth/presentation/screens/login_screen.dart",
+    "route": "/login",
+    "domain": "auth",
+    "purpose": "Authenticate with Horus using the sign-in form.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [],
+    "actions": [
+      "AUTH-020-A001",
+      "AUTH-020-A002",
+      "AUTH-020-A003",
+      "AUTH-020-A004"
+    ],
+    "data_sources": [
+      "UI `LoginScreen` at lib/features/auth/presentation/screens/login_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "responsive condition present",
+      "desktop": "responsive condition present"
+    },
+    "states": [
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "AUTH"
+    ]
+  },
+  {
+    "screen_id": "COLL-021",
+    "name": "College Portal",
+    "class": "CollegePortalScreen",
+    "file": "lib/features/colleges/presentation/screens/college_portal_screen.dart",
+    "route": "/college-portal",
+    "domain": "colleges",
+    "purpose": "Provide the college portal workflow in the colleges feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.read"
+    ],
+    "actions": [
+      "COLL-021-A001"
+    ],
+    "data_sources": [
+      "UI `CollegePortalScreen` at lib/features/colleges/presentation/screens/college_portal_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "UNIVERSITY"
+    ]
+  },
+  {
+    "screen_id": "ENRO-022",
+    "name": "Advisor Approval",
+    "class": "AdvisorApprovalScreen",
+    "file": "lib/features/enrollment/presentation/screens/advisor_approval_screen.dart",
+    "route": "/advisor-approval",
+    "domain": "enrollment",
+    "purpose": "Provide the advisor approval workflow in the enrollment feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "students.advise",
+      "registration.review"
+    ],
+    "actions": [
+      "ENRO-022-A001",
+      "ENRO-022-A002",
+      "ENRO-022-A003"
+    ],
+    "data_sources": [
+      "UI `AdvisorApprovalScreen` at lib/features/enrollment/presentation/screens/advisor_approval_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/enrollment/presentation/providers/advisor_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "UNIVERSITY"
+    ]
+  },
+  {
+    "screen_id": "ENRO-023",
+    "name": "Dean Advisor Assignment",
+    "class": "DeanAdvisorAssignmentScreen",
+    "file": "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+    "route": "/dean-assignment",
+    "domain": "enrollment",
+    "purpose": "Provide the dean advisor assignment workflow in the enrollment feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "students.assign_advisor"
+    ],
+    "actions": [
+      "ENRO-023-A001",
+      "ENRO-023-A002",
+      "ENRO-023-A003"
+    ],
+    "data_sources": [
+      "UI `DeanAdvisorAssignmentScreen` at lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/enrollment/data/repositories/advisor_repository.dart`",
+      "provider/repository import `features/enrollment/presentation/providers/advisor_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "UNIVERSITY"
+    ]
+  },
+  {
+    "screen_id": "ENRO-024",
+    "name": "Invoices",
+    "class": "InvoicesScreen",
+    "file": "lib/features/enrollment/presentation/screens/invoices_screen.dart",
+    "route": "/invoices",
+    "domain": "enrollment",
+    "purpose": "Provide the invoices workflow in the enrollment feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "finance.read"
+    ],
+    "actions": [
+      "ENRO-024-A001",
+      "ENRO-024-A002",
+      "ENRO-024-A003",
+      "ENRO-024-A004",
+      "ENRO-024-A005",
+      "ENRO-024-A006",
+      "ENRO-024-A007",
+      "ENRO-024-A008",
+      "ENRO-024-A009",
+      "ENRO-024-A010",
+      "ENRO-024-A011",
+      "ENRO-024-A012"
+    ],
+    "data_sources": [
+      "UI `InvoicesScreen` at lib/features/enrollment/presentation/screens/invoices_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/enrollment/presentation/providers/invoice_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "UNIVERSITY"
+    ]
+  },
+  {
+    "screen_id": "ENRO-025",
+    "name": "Payment",
+    "class": "PaymentScreen",
+    "file": "lib/features/enrollment/presentation/screens/payment_screen.dart",
+    "route": "/payment",
+    "domain": "enrollment",
+    "purpose": "Present invoice/payment guidance and navigate to invoices; no payment transaction path was confirmed.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "finance.read"
+    ],
+    "actions": [
+      "ENRO-025-A001",
+      "ENRO-025-A002"
+    ],
+    "data_sources": [
+      "UI `PaymentScreen` at lib/features/enrollment/presentation/screens/payment_screen.dart",
+      "provider/repository import `features/enrollment/presentation/providers/invoice_provider.dart`",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "loading",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "UI_ONLY",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "UNIVERSITY"
+    ]
+  },
+  {
+    "screen_id": "ENRO-026",
+    "name": "Registration",
+    "class": "RegistrationScreen",
+    "file": "lib/features/enrollment/presentation/screens/registration_screen.dart",
+    "route": "/registration",
+    "domain": "enrollment",
+    "purpose": "Review registration availability, choose a group/section, inspect capacity/timetable and submit registration.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "courses.enroll",
+      "registration.manage"
+    ],
+    "actions": [
+      "ENRO-026-A001",
+      "ENRO-026-A002",
+      "ENRO-026-A003",
+      "ENRO-026-A004",
+      "ENRO-026-A005",
+      "ENRO-026-A006",
+      "ENRO-026-A007",
+      "ENRO-026-A008"
+    ],
+    "data_sources": [
+      "UI `RegistrationScreen` at lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/academic/presentation/providers/semester_provider.dart`",
+      "provider/repository import `features/enrollment/data/repositories/registration_repository.dart`"
+    ],
+    "realtime": [
+      "registration_capacity_events stream via RegistrationRepository.watchSectionAvailability; UI subscribes and updates capacity"
+    ],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "UNIVERSITY"
+    ]
+  },
+  {
+    "screen_id": "FEED-027",
+    "name": "Create Post",
+    "class": "CreatePostScreen",
+    "file": "lib/features/feed/presentation/screens/create_post_screen.dart",
+    "route": "/create-post",
+    "domain": "feed",
+    "purpose": "Compose and submit a feed post with supported content/media.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "posts.create"
+    ],
+    "actions": [
+      "FEED-027-A001",
+      "FEED-027-A002",
+      "FEED-027-A003",
+      "FEED-027-A004",
+      "FEED-027-A005",
+      "FEED-027-A006",
+      "FEED-027-A007",
+      "FEED-027-A008",
+      "FEED-027-A009",
+      "FEED-027-A010",
+      "FEED-027-A011",
+      "FEED-027-A012",
+      "FEED-027-A013",
+      "FEED-027-A014"
+    ],
+    "data_sources": [
+      "UI `CreatePostScreen` at lib/features/feed/presentation/screens/create_post_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `features/feed/data/repositories/post_repository.dart`",
+      "provider/repository import `features/institutional/data/repositories/institutional_repository.dart`",
+      "provider/repository import `features/feed/presentation/providers/feed_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "FEED"
+    ]
+  },
+  {
+    "screen_id": "FEED-028",
+    "name": "Feed",
+    "class": "FeedScreen",
+    "file": "lib/features/feed/presentation/screens/feed_screen.dart",
+    "route": "/feed",
+    "domain": "feed",
+    "purpose": "Browse the social feed and open post creation and post-level interactions.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "forums.access",
+      "profiles.read"
+    ],
+    "actions": [
+      "FEED-028-A001",
+      "FEED-028-A002",
+      "FEED-028-A003",
+      "FEED-028-A004",
+      "FEED-028-A005",
+      "FEED-028-A006",
+      "FEED-028-A007",
+      "FEED-028-A008",
+      "FEED-028-A009",
+      "FEED-028-A010",
+      "FEED-028-A011",
+      "FEED-028-A012",
+      "FEED-028-A013",
+      "FEED-028-A014",
+      "FEED-028-A015",
+      "FEED-028-A016",
+      "FEED-028-A017",
+      "FEED-028-A018",
+      "FEED-028-A019",
+      "FEED-028-A020"
+    ],
+    "data_sources": [
+      "UI `FeedScreen` at lib/features/feed/presentation/screens/feed_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `features/feed/data/repositories/post_repository.dart`",
+      "provider/repository import `features/feed/presentation/providers/feed_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty"
+    ],
+    "dependencies": [],
+    "status": "BROKEN",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "FEED"
+    ]
+  },
+  {
+    "screen_id": "HOME-029",
+    "name": "Control Dashboard",
+    "class": "ControlDashboardScreen",
+    "file": "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+    "route": "/control",
+    "domain": "home",
+    "purpose": "Aggregate management shortcuts and control summaries.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "students.advise",
+      "registration.review",
+      "students.assign_advisor",
+      "courses.manage",
+      "registration.manage",
+      "schedules.manage"
+    ],
+    "actions": [
+      "HOME-029-A001",
+      "HOME-029-A002"
+    ],
+    "data_sources": [
+      "UI `ControlDashboardScreen` at lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "responsive condition present",
+      "desktop": "responsive condition present"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "HOME-030",
+    "name": "Home",
+    "class": "HomeScreen",
+    "file": "lib/features/home/presentation/screens/home_screen.dart",
+    "route": "/home",
+    "domain": "home",
+    "purpose": "Present the signed-in home surface and role-filtered navigation shortcuts.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.read"
+    ],
+    "actions": [
+      "HOME-030-A001",
+      "HOME-030-A002",
+      "HOME-030-A003",
+      "HOME-030-A004",
+      "HOME-030-A005",
+      "HOME-030-A006",
+      "HOME-030-A007",
+      "HOME-030-A008",
+      "HOME-030-A009"
+    ],
+    "data_sources": [
+      "UI `HomeScreen` at lib/features/home/presentation/screens/home_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "MESS-031",
+    "name": "Conversation List",
+    "class": "ConversationListScreen",
+    "file": "lib/features/messaging/presentation/screens/conversation_list_screen.dart",
+    "route": "/conversations",
+    "domain": "messaging",
+    "purpose": "Browse conversations and open a conversation thread.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "forums.access"
+    ],
+    "actions": [
+      "MESS-031-A001",
+      "MESS-031-A002",
+      "MESS-031-A003",
+      "MESS-031-A004",
+      "MESS-031-A005"
+    ],
+    "data_sources": [
+      "UI `ConversationListScreen` at lib/features/messaging/presentation/screens/conversation_list_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `features/messaging/data/repositories/conversation_repository.dart`",
+      "provider/repository import `features/messaging/presentation/providers/conversation_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "responsive condition present",
+      "desktop": "responsive condition present"
+    },
+    "states": [
+      "loading",
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "MESSAGES"
+    ]
+  },
+  {
+    "screen_id": "MESS-032",
+    "name": "Conversation Thread",
+    "class": "ConversationThreadScreen",
+    "file": "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+    "route": "/conversations/:conversationId",
+    "domain": "messaging",
+    "purpose": "Read a conversation and compose/send messages.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "forums.access"
+    ],
+    "actions": [
+      "MESS-032-A001",
+      "MESS-032-A002",
+      "MESS-032-A003",
+      "MESS-032-A004",
+      "MESS-032-A005",
+      "MESS-032-A006",
+      "MESS-032-A007"
+    ],
+    "data_sources": [
+      "UI `ConversationThreadScreen` at lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `features/messaging/data/repositories/conversation_repository.dart`",
+      "provider/repository import `features/messaging/presentation/providers/conversation_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "MESSAGES"
+    ]
+  },
+  {
+    "screen_id": "ONBO-033",
+    "name": "Academic Staff",
+    "class": "AcademicStaffScreen",
+    "file": "lib/features/onboarding/presentation/screens/academic_staff_screen.dart",
+    "route": "/academic-staff",
+    "domain": "onboarding",
+    "purpose": "Provide the academic staff workflow in the onboarding feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.read"
+    ],
+    "actions": [
+      "ONBO-033-A001",
+      "ONBO-033-A002"
+    ],
+    "data_sources": [
+      "UI `AcademicStaffScreen` at lib/features/onboarding/presentation/screens/academic_staff_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/academic/data/repositories/professor_repository.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "loading",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "ONBO-034",
+    "name": "College Departments",
+    "class": "CollegeDepartmentsScreen",
+    "file": "lib/features/onboarding/presentation/screens/college_departments_screen.dart",
+    "route": "/college-departments",
+    "domain": "onboarding",
+    "purpose": "Provide the college departments workflow in the onboarding feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.read"
+    ],
+    "actions": [
+      "ONBO-034-A001",
+      "ONBO-034-A002"
+    ],
+    "data_sources": [
+      "UI `CollegeDepartmentsScreen` at lib/features/onboarding/presentation/screens/college_departments_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/institutional/data/repositories/institutional_repository.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "loading",
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "ONBO-035",
+    "name": "College Details",
+    "class": "CollegeDetailsScreen",
+    "file": "lib/features/onboarding/presentation/screens/college_details_screen.dart",
+    "route": "/college-details",
+    "domain": "onboarding",
+    "purpose": "Provide the college details workflow in the onboarding feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.read"
+    ],
+    "actions": [
+      "ONBO-035-A001",
+      "ONBO-035-A002",
+      "ONBO-035-A003",
+      "ONBO-035-A004"
+    ],
+    "data_sources": [
+      "UI `CollegeDetailsScreen` at lib/features/onboarding/presentation/screens/college_details_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "ONBO-036",
+    "name": "Colleges",
+    "class": "CollegesScreen",
+    "file": "lib/features/onboarding/presentation/screens/colleges_screen.dart",
+    "route": "/colleges-selection",
+    "domain": "onboarding",
+    "purpose": "Provide the colleges workflow in the onboarding feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.read"
+    ],
+    "actions": [
+      "ONBO-036-A001"
+    ],
+    "data_sources": [
+      "UI `CollegesScreen` at lib/features/onboarding/presentation/screens/colleges_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "ONBO-037",
+    "name": "Department Detail",
+    "class": "DepartmentDetailScreen",
+    "file": "lib/features/onboarding/presentation/screens/department_detail_screen.dart",
+    "route": "/department-detail",
+    "domain": "onboarding",
+    "purpose": "Provide the department detail workflow in the onboarding feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.read"
+    ],
+    "actions": [
+      "ONBO-037-A001"
+    ],
+    "data_sources": [
+      "UI `DepartmentDetailScreen` at lib/features/onboarding/presentation/screens/department_detail_screen.dart",
+      "provider/repository import `features/profiles/data/repositories/profile_directory_repository.dart`",
+      "provider/repository import `features/academic/data/repositories/professor_repository.dart`",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "ONBO-038",
+    "name": "Language",
+    "class": "LanguageScreen",
+    "file": "lib/features/onboarding/presentation/screens/language_screen.dart",
+    "route": "/language-selection",
+    "domain": "onboarding",
+    "purpose": "Provide the language workflow in the onboarding feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [],
+    "actions": [
+      "ONBO-038-A001",
+      "ONBO-038-A002",
+      "ONBO-038-A003",
+      "ONBO-038-A004",
+      "ONBO-038-A005"
+    ],
+    "data_sources": [
+      "UI `LanguageScreen` at lib/features/onboarding/presentation/screens/language_screen.dart",
+      "transitive backend path UNKNOWN"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "UI_ONLY",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "ONBO-039",
+    "name": "Staff Rating Detail",
+    "class": "StaffRatingDetailScreen",
+    "file": "lib/features/onboarding/presentation/screens/staff_rating_detail_screen.dart",
+    "route": "/staff-rating-detail",
+    "domain": "onboarding",
+    "purpose": "Provide the staff rating detail workflow in the onboarding feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "ratings.submit",
+      "grades.read"
+    ],
+    "actions": [
+      "ONBO-039-A001",
+      "ONBO-039-A002"
+    ],
+    "data_sources": [
+      "UI `StaffRatingDetailScreen` at lib/features/onboarding/presentation/screens/staff_rating_detail_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "ONBO-040",
+    "name": "Style",
+    "class": "StyleScreen",
+    "file": "lib/features/onboarding/presentation/screens/style_screen.dart",
+    "route": "/ui-style-selection",
+    "domain": "onboarding",
+    "purpose": "Provide the style workflow in the onboarding feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [],
+    "actions": [
+      "ONBO-040-A001",
+      "ONBO-040-A002",
+      "ONBO-040-A003"
+    ],
+    "data_sources": [
+      "UI `StyleScreen` at lib/features/onboarding/presentation/screens/style_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "UI_ONLY",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "ONBO-041",
+    "name": "Submit Rating",
+    "class": "SubmitRatingScreen",
+    "file": "lib/features/onboarding/presentation/screens/submit_rating_screen.dart",
+    "route": "/submit-rating",
+    "domain": "onboarding",
+    "purpose": "Provide the submit rating workflow in the onboarding feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "ratings.submit",
+      "grades.read"
+    ],
+    "actions": [
+      "ONBO-041-A001",
+      "ONBO-041-A002"
+    ],
+    "data_sources": [
+      "UI `SubmitRatingScreen` at lib/features/onboarding/presentation/screens/submit_rating_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "disabled"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "ONBO-042",
+    "name": "Theme",
+    "class": "ThemeScreen",
+    "file": "lib/features/onboarding/presentation/screens/theme_screen.dart",
+    "route": "/theme-selection",
+    "domain": "onboarding",
+    "purpose": "Provide the theme workflow in the onboarding feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [],
+    "actions": [
+      "ONBO-042-A001",
+      "ONBO-042-A002",
+      "ONBO-042-A003"
+    ],
+    "data_sources": [
+      "UI `ThemeScreen` at lib/features/onboarding/presentation/screens/theme_screen.dart",
+      "provider/repository import `core/theme/theme_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "UI_ONLY",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "SETT-043",
+    "name": "About",
+    "class": "AboutScreen",
+    "file": "lib/features/settings/presentation/screens/about_screen.dart",
+    "route": "/about",
+    "domain": "settings",
+    "purpose": "Provide the about workflow in the settings feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.read"
+    ],
+    "actions": [
+      "SETT-043-A001"
+    ],
+    "data_sources": [
+      "UI `AboutScreen` at lib/features/settings/presentation/screens/about_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "UI_ONLY",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "PROFILE / MORE"
+    ]
+  },
+  {
+    "screen_id": "SETT-044",
+    "name": "Change Password",
+    "class": "ChangePasswordScreen",
+    "file": "lib/features/settings/presentation/screens/change_password_screen.dart",
+    "route": "/change-password",
+    "domain": "settings",
+    "purpose": "Provide the change password workflow in the settings feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.self_edit"
+    ],
+    "actions": [
+      "SETT-044-A001",
+      "SETT-044-A002",
+      "SETT-044-A003",
+      "SETT-044-A004"
+    ],
+    "data_sources": [
+      "UI `ChangePasswordScreen` at lib/features/settings/presentation/screens/change_password_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "PROFILE / MORE"
+    ]
+  },
+  {
+    "screen_id": "SETT-045",
+    "name": "Privacy Policy",
+    "class": "PrivacyPolicyScreen",
+    "file": "lib/features/settings/presentation/screens/privacy_policy_screen.dart",
+    "route": "/privacy-policy",
+    "domain": "settings",
+    "purpose": "Provide the privacy policy workflow in the settings feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.read"
+    ],
+    "actions": [
+      "SETT-045-A001"
+    ],
+    "data_sources": [
+      "UI `PrivacyPolicyScreen` at lib/features/settings/presentation/screens/privacy_policy_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "UI_ONLY",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "PROFILE / MORE"
+    ]
+  },
+  {
+    "screen_id": "SETT-046",
+    "name": "Profile",
+    "class": "ProfileScreen",
+    "file": "lib/features/settings/presentation/screens/profile_screen.dart",
+    "route": "/profile",
+    "domain": "settings",
+    "purpose": "Provide the profile workflow in the settings feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.self_edit"
+    ],
+    "actions": [
+      "SETT-046-A001",
+      "SETT-046-A002",
+      "SETT-046-A003",
+      "SETT-046-A004",
+      "SETT-046-A005",
+      "SETT-046-A006",
+      "SETT-046-A007",
+      "SETT-046-A008"
+    ],
+    "data_sources": [
+      "UI `ProfileScreen` at lib/features/settings/presentation/screens/profile_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "PROFILE / MORE"
+    ]
+  },
+  {
+    "screen_id": "SETT-047",
+    "name": "Settings",
+    "class": "SettingsScreen",
+    "file": "lib/features/settings/presentation/screens/settings_screen.dart",
+    "route": "/settings",
+    "domain": "settings",
+    "purpose": "Provide the settings workflow in the settings feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.self_edit"
+    ],
+    "actions": [
+      "SETT-047-A001",
+      "SETT-047-A002",
+      "SETT-047-A003",
+      "SETT-047-A004",
+      "SETT-047-A005",
+      "SETT-047-A006",
+      "SETT-047-A007",
+      "SETT-047-A008",
+      "SETT-047-A009",
+      "SETT-047-A010",
+      "SETT-047-A011",
+      "SETT-047-A012",
+      "SETT-047-A013",
+      "SETT-047-A014",
+      "SETT-047-A015",
+      "SETT-047-A016",
+      "SETT-047-A017",
+      "SETT-047-A018",
+      "SETT-047-A019",
+      "SETT-047-A020",
+      "SETT-047-A021",
+      "SETT-047-A022",
+      "SETT-047-A023"
+    ],
+    "data_sources": [
+      "UI `SettingsScreen` at lib/features/settings/presentation/screens/settings_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `core/theme/low_performance_provider.dart`",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `core/theme/theme_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "PROFILE / MORE"
+    ]
+  },
+  {
+    "screen_id": "SHAR-048",
+    "name": "Forums",
+    "class": "ForumsScreen",
+    "file": "lib/features/shared/presentation/screens/forums_screen.dart",
+    "route": "/forums",
+    "domain": "shared",
+    "purpose": "Provide the forums workflow in the shared feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "forums.access"
+    ],
+    "actions": [
+      "SHAR-048-A001",
+      "SHAR-048-A002"
+    ],
+    "data_sources": [
+      "UI `ForumsScreen` at lib/features/shared/presentation/screens/forums_screen.dart",
+      "provider/repository import `features/shared/data/shared_data_providers.dart`",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "loading",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "BROKEN",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "SHAR-049",
+    "name": "Notifications",
+    "class": "NotificationsScreen",
+    "file": "lib/features/shared/presentation/screens/notifications_screen.dart",
+    "route": "/notifications",
+    "domain": "shared",
+    "purpose": "Provide the notifications workflow in the shared feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "notifications.read"
+    ],
+    "actions": [
+      "SHAR-049-A001",
+      "SHAR-049-A002",
+      "SHAR-049-A003"
+    ],
+    "data_sources": [
+      "UI `NotificationsScreen` at lib/features/shared/presentation/screens/notifications_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`",
+      "provider/repository import `features/shared/data/notification_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "empty",
+      "error"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "SHAR-050",
+    "name": "Placeholder",
+    "class": "PlaceholderScreen",
+    "file": "lib/features/shared/presentation/screens/placeholder_screen.dart",
+    "route": "—",
+    "domain": "shared",
+    "purpose": "Render a reusable static placeholder message; no route declaration uses it.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [],
+    "actions": [
+      "SHAR-050-A001"
+    ],
+    "data_sources": [
+      "UI `PlaceholderScreen` at lib/features/shared/presentation/screens/placeholder_screen.dart",
+      "transitive backend path UNKNOWN"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "PLACEHOLDER",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "SHAR-051",
+    "name": "Security",
+    "class": "SecurityScreen",
+    "file": "lib/features/shared/presentation/screens/security_screen.dart",
+    "route": "/biometrics",
+    "domain": "shared",
+    "purpose": "Provide the security workflow in the shared feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.self_edit"
+    ],
+    "actions": [
+      "SHAR-051-A001",
+      "SHAR-051-A002",
+      "SHAR-051-A003"
+    ],
+    "data_sources": [
+      "UI `SecurityScreen` at lib/features/shared/presentation/screens/security_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "SHAR-052",
+    "name": "Sessions",
+    "class": "SessionsScreen",
+    "file": "lib/features/shared/presentation/screens/sessions_screen.dart",
+    "route": "/sessions",
+    "domain": "shared",
+    "purpose": "Provide the sessions workflow in the shared feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.self_edit"
+    ],
+    "actions": [
+      "SHAR-052-A001",
+      "SHAR-052-A002"
+    ],
+    "data_sources": [
+      "UI `SessionsScreen` at lib/features/shared/presentation/screens/sessions_screen.dart",
+      "provider/repository import `features/shared/data/shared_data_providers.dart`",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "loading",
+      "error",
+      "disabled"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "SHAR-053",
+    "name": "Support",
+    "class": "SupportScreen",
+    "file": "lib/features/shared/presentation/screens/support_screen.dart",
+    "route": "/support",
+    "domain": "shared",
+    "purpose": "Provide the support workflow in the shared feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "support.submit"
+    ],
+    "actions": [
+      "SHAR-053-A001"
+    ],
+    "data_sources": [
+      "UI `SupportScreen` at lib/features/shared/presentation/screens/support_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "UI_ONLY",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "SHAR-054",
+    "name": "Transition",
+    "class": "TransitionScreen",
+    "file": "lib/features/shared/presentation/screens/transition_screen.dart",
+    "route": "/transition",
+    "domain": "shared",
+    "purpose": "Provide the transition workflow in the shared feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [],
+    "actions": [],
+    "data_sources": [
+      "UI `TransitionScreen` at lib/features/shared/presentation/screens/transition_screen.dart",
+      "transitive backend path UNKNOWN"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "UI_ONLY",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "SHAR-055",
+    "name": "Tutorials",
+    "class": "TutorialsScreen",
+    "file": "lib/features/shared/presentation/screens/tutorials_screen.dart",
+    "route": "/tutorials",
+    "domain": "shared",
+    "purpose": "Provide the tutorials workflow in the shared feature; exact business purpose is described only where proven by the current screen and repository code.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "profiles.read"
+    ],
+    "actions": [
+      "SHAR-055-A001"
+    ],
+    "data_sources": [
+      "UI `TutorialsScreen` at lib/features/shared/presentation/screens/tutorials_screen.dart",
+      "provider/repository import `core/theme/style_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "UI_ONLY",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SHARED"
+    ]
+  },
+  {
+    "screen_id": "SPLA-056",
+    "name": "Splash",
+    "class": "SplashScreen",
+    "file": "lib/features/splash/presentation/screens/splash_screen.dart",
+    "route": "/splash",
+    "domain": "splash",
+    "purpose": "Wait for startup/auth state and route to the next application destination.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [],
+    "actions": [],
+    "data_sources": [
+      "UI `SplashScreen` at lib/features/splash/presentation/screens/splash_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "loading"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "SYSTEM"
+    ]
+  },
+  {
+    "screen_id": "STUD-057",
+    "name": "Digital  I D",
+    "class": "DigitalIDScreen",
+    "file": "lib/features/students/presentation/screens/digital_id_screen.dart",
+    "route": "/digital-id",
+    "domain": "students",
+    "purpose": "View and customize the student digital identity card and its sharing/security actions.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "courses.enroll"
+    ],
+    "actions": [
+      "STUD-057-A001",
+      "STUD-057-A002",
+      "STUD-057-A003",
+      "STUD-057-A004",
+      "STUD-057-A005"
+    ],
+    "data_sources": [
+      "UI `DigitalIDScreen` at lib/features/students/presentation/screens/digital_id_screen.dart",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `features/academic/data/repositories/professor_repository.dart`",
+      "provider/repository import `features/students/data/digital_id_theme_repository.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "responsive condition present",
+      "desktop": "responsive condition present"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "PROFILE / MORE"
+    ]
+  },
+  {
+    "screen_id": "STUD-058",
+    "name": "Dashboard",
+    "class": "DashboardScreen",
+    "file": "lib/features/students/presentation/screens/student_dashboard_screen.dart",
+    "route": "/dashboard",
+    "domain": "students",
+    "purpose": "Present student academic summary and entry points to student services.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [
+      "grades.manage",
+      "grades.read",
+      "students.progress.read"
+    ],
+    "actions": [
+      "STUD-058-A001",
+      "STUD-058-A002",
+      "STUD-058-A003",
+      "STUD-058-A004",
+      "STUD-058-A005",
+      "STUD-058-A006",
+      "STUD-058-A007",
+      "STUD-058-A008",
+      "STUD-058-A009",
+      "STUD-058-A010",
+      "STUD-058-A011",
+      "STUD-058-A012",
+      "STUD-058-A013",
+      "STUD-058-A014",
+      "STUD-058-A015"
+    ],
+    "data_sources": [
+      "UI `DashboardScreen` at lib/features/students/presentation/screens/student_dashboard_screen.dart",
+      "provider/repository import `features/academic/data/repositories/professor_repository.dart`",
+      "provider/repository import `core/auth/auth_provider.dart`",
+      "provider/repository import `features/students/data/digital_id_theme_repository.dart`"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "PARTIAL",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "PROFILE / MORE"
+    ]
+  },
+  {
+    "screen_id": "WELC-059",
+    "name": "Welcome",
+    "class": "WelcomeScreen",
+    "file": "lib/features/welcome/presentation/screens/welcome_screen.dart",
+    "route": "/; /welcome",
+    "domain": "welcome",
+    "purpose": "Present public entry options and language selection.",
+    "roles": [
+      "UNKNOWN — route guard is permission-based; see role matrix"
+    ],
+    "permissions": [],
+    "actions": [
+      "WELC-059-A001",
+      "WELC-059-A002"
+    ],
+    "data_sources": [
+      "UI `WelcomeScreen` at lib/features/welcome/presentation/screens/welcome_screen.dart",
+      "transitive backend path UNKNOWN"
+    ],
+    "realtime": [],
+    "responsive": {
+      "mobile": "Flutter widget source; runtime not verified",
+      "tablet": "no local breakpoint found",
+      "desktop": "no local breakpoint found"
+    },
+    "states": [
+      "unknown from widget-level static scan"
+    ],
+    "dependencies": [],
+    "status": "UI_ONLY",
+    "design_compliance": "PARTIAL — compared statically to root DESIGN_SYSTEM.md copy; tracked docs/DESIGN_SYSTEM.md is deleted in worktree",
+    "redesign_classification": "IMPROVE",
+    "future_domain_mapping": [
+      "AUTH"
+    ]
+  }
+]

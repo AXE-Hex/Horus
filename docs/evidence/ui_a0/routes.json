@@ -1,0 +1,1062 @@
+[
+  {
+    "route": "/grades",
+    "screen_class": "GradesScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 23,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "grades.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/transcript",
+    "screen_class": "TranscriptScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 24,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "grades.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/progress",
+    "screen_class": "AcademicProgressScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 28,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "grades.read",
+      "students.progress.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/subject-result",
+    "screen_class": "SubjectResultsScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 32,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "grades.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/specialization-projects",
+    "screen_class": "SpecializationProjectsScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 36,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "courses.enroll",
+      "courses.manage"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/action-plan",
+    "screen_class": "ActionPlanScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 40,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "grades.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/schedule",
+    "screen_class": "DailyScheduleScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 44,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "schedule.read",
+      "schedules.manage"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/schedule-builder",
+    "screen_class": "ScheduleBuilderScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 48,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "schedules.manage"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/exam-schedule",
+    "screen_class": "ExamScheduleScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 52,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "schedule.read",
+      "schedules.manage"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/attendance",
+    "screen_class": "AttendanceScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 56,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "attendance.read",
+      "attendance.manage"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/courses",
+    "screen_class": "CoursesScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 60,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "courses.enroll",
+      "courses.manage"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/professor-profile",
+    "screen_class": "ProfessorProfileScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 61,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "grades.manage",
+      "courses.manage"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": false,
+    "extra_or_state": "state.extra required",
+    "missing_state_handling": "RouteArgumentRecoveryScreen",
+    "status": "PARTIAL",
+    "requires_extra": true
+  },
+  {
+    "route": "/professor-dashboard",
+    "screen_class": "ProfessorDashboardScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 71,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "grades.manage",
+      "courses.manage"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "state.extra optional/fallback",
+    "missing_state_handling": "optional/default in builder",
+    "status": "PARTIAL",
+    "requires_extra": false
+  },
+  {
+    "route": "/manage-tas",
+    "screen_class": "ManageTasScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 78,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "teaching_assistants.manage"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": false,
+    "extra_or_state": "state.extra required",
+    "missing_state_handling": "RouteArgumentRecoveryScreen",
+    "status": "PARTIAL",
+    "requires_extra": true
+  },
+  {
+    "route": "/manage-groups",
+    "screen_class": "ManageGroupsScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 88,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "groups.manage"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": false,
+    "extra_or_state": "state.extra required",
+    "missing_state_handling": "RouteArgumentRecoveryScreen",
+    "status": "PARTIAL",
+    "requires_extra": true
+  },
+  {
+    "route": "/professor-chat",
+    "screen_class": "ProfessorChatScreen",
+    "route_file": "lib/core/router/routes/academic_routes.dart",
+    "route_line": 98,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "forums.access"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": false,
+    "extra_or_state": "state.extra required",
+    "missing_state_handling": "RouteArgumentRecoveryScreen",
+    "status": "PARTIAL",
+    "requires_extra": true
+  },
+  {
+    "route": "/login",
+    "screen_class": "LoginScreen",
+    "route_file": "lib/core/router/routes/auth_routes.dart",
+    "route_line": 8,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": false,
+    "permission": [],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/forgot-password",
+    "screen_class": "ForgotPasswordScreen",
+    "route_file": "lib/core/router/routes/auth_routes.dart",
+    "route_line": 9,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": false,
+    "permission": [],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/guest-registration",
+    "screen_class": "GuestRegistrationScreen",
+    "route_file": "lib/core/router/routes/auth_routes.dart",
+    "route_line": 13,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": false,
+    "permission": [],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/access-pending",
+    "screen_class": "AccessPendingScreen",
+    "route_file": "lib/core/router/routes/auth_routes.dart",
+    "route_line": 17,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/registration",
+    "screen_class": "RegistrationScreen",
+    "route_file": "lib/core/router/routes/enrollment_routes.dart",
+    "route_line": 10,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "courses.enroll",
+      "registration.manage"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/payment",
+    "screen_class": "PaymentScreen",
+    "route_file": "lib/core/router/routes/enrollment_routes.dart",
+    "route_line": 14,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "finance.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/invoices",
+    "screen_class": "InvoicesScreen",
+    "route_file": "lib/core/router/routes/enrollment_routes.dart",
+    "route_line": 15,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "finance.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/advisor-approval",
+    "screen_class": "AdvisorApprovalScreen",
+    "route_file": "lib/core/router/routes/enrollment_routes.dart",
+    "route_line": 19,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "registration.review",
+      "students.advise"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/dean-assignment",
+    "screen_class": "DeanAdvisorAssignmentScreen",
+    "route_file": "lib/core/router/routes/enrollment_routes.dart",
+    "route_line": 23,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "students.assign_advisor"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/create-post",
+    "screen_class": "CreatePostScreen",
+    "route_file": "lib/core/router/routes/feed_routes.dart",
+    "route_line": 9,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "posts.create"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "state.extra optional/fallback",
+    "missing_state_handling": "optional/default in builder",
+    "status": "PARTIAL",
+    "requires_extra": false
+  },
+  {
+    "route": "/feed",
+    "screen_class": "FeedScreen",
+    "route_file": "lib/core/router/routes/feed_routes.dart",
+    "route_line": 18,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.read",
+      "forums.access"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/control",
+    "screen_class": "ControlDashboardScreen",
+    "route_file": "lib/core/router/routes/home_routes.dart",
+    "route_line": 12,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "schedules.manage",
+      "courses.manage",
+      "registration.manage",
+      "registration.review",
+      "students.advise",
+      "students.assign_advisor"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/dashboard",
+    "screen_class": "DashboardScreen",
+    "route_file": "lib/core/router/routes/home_routes.dart",
+    "route_line": 16,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "grades.read",
+      "grades.manage",
+      "students.progress.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/home",
+    "screen_class": "HomeScreen",
+    "route_file": "lib/core/router/routes/home_routes.dart",
+    "route_line": 20,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/digital-id",
+    "screen_class": "DigitalIDScreen",
+    "route_file": "lib/core/router/routes/home_routes.dart",
+    "route_line": 21,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "courses.enroll"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "state.extra optional/fallback",
+    "missing_state_handling": "optional/default in builder",
+    "status": "PARTIAL",
+    "requires_extra": false
+  },
+  {
+    "route": "/college-portal",
+    "screen_class": "CollegePortalScreen",
+    "route_file": "lib/core/router/routes/home_routes.dart",
+    "route_line": 28,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": false,
+    "extra_or_state": "state.extra required",
+    "missing_state_handling": "RouteArgumentRecoveryScreen",
+    "status": "PARTIAL",
+    "requires_extra": true
+  },
+  {
+    "route": "/language-selection",
+    "screen_class": "LanguageScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 21,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": false,
+    "permission": [],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/ui-style-selection",
+    "screen_class": "StyleScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 25,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": false,
+    "permission": [],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/theme-selection",
+    "screen_class": "ThemeScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 29,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": false,
+    "permission": [],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/splash",
+    "screen_class": "SplashScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 33,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": false,
+    "permission": [],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/colleges-selection",
+    "screen_class": "CollegesScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 34,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/",
+    "screen_class": "WelcomeScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 38,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": false,
+    "permission": [],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/welcome",
+    "screen_class": "WelcomeScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 39,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": false,
+    "permission": [],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/transition",
+    "screen_class": "TransitionScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 40,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": false,
+    "permission": [],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "state.extra optional/fallback",
+    "missing_state_handling": "optional/default in builder",
+    "status": "PARTIAL",
+    "requires_extra": false
+  },
+  {
+    "route": "/staff-rating-detail",
+    "screen_class": "StaffRatingDetailScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 59,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "ratings.submit",
+      "grades.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": false,
+    "extra_or_state": "state.extra required",
+    "missing_state_handling": "RouteArgumentRecoveryScreen",
+    "status": "PARTIAL",
+    "requires_extra": true
+  },
+  {
+    "route": "/submit-rating",
+    "screen_class": "SubmitRatingScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 70,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "ratings.submit",
+      "grades.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": false,
+    "extra_or_state": "state.extra required",
+    "missing_state_handling": "RouteArgumentRecoveryScreen",
+    "status": "PARTIAL",
+    "requires_extra": true
+  },
+  {
+    "route": "/department-detail",
+    "screen_class": "DepartmentDetailScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 81,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": false,
+    "extra_or_state": "state.extra required",
+    "missing_state_handling": "RouteArgumentRecoveryScreen",
+    "status": "PARTIAL",
+    "requires_extra": true
+  },
+  {
+    "route": "/academic-staff",
+    "screen_class": "AcademicStaffScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 93,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": false,
+    "extra_or_state": "state.extra required",
+    "missing_state_handling": "RouteArgumentRecoveryScreen",
+    "status": "PARTIAL",
+    "requires_extra": true
+  },
+  {
+    "route": "/college-details",
+    "screen_class": "CollegeDetailsScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 104,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": false,
+    "extra_or_state": "state.extra required",
+    "missing_state_handling": "RouteArgumentRecoveryScreen",
+    "status": "PARTIAL",
+    "requires_extra": true
+  },
+  {
+    "route": "/college-departments",
+    "screen_class": "CollegeDepartmentsScreen",
+    "route_file": "lib/core/router/routes/onboarding_routes.dart",
+    "route_line": 115,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": false,
+    "extra_or_state": "state.extra required",
+    "missing_state_handling": "RouteArgumentRecoveryScreen",
+    "status": "PARTIAL",
+    "requires_extra": true
+  },
+  {
+    "route": "/settings",
+    "screen_class": "SettingsScreen",
+    "route_file": "lib/core/router/routes/settings_routes.dart",
+    "route_line": 10,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.self_edit"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/profile",
+    "screen_class": "ProfileScreen",
+    "route_file": "lib/core/router/routes/settings_routes.dart",
+    "route_line": 14,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.self_edit"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/change-password",
+    "screen_class": "ChangePasswordScreen",
+    "route_file": "lib/core/router/routes/settings_routes.dart",
+    "route_line": 15,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.self_edit"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/about",
+    "screen_class": "AboutScreen",
+    "route_file": "lib/core/router/routes/settings_routes.dart",
+    "route_line": 19,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/privacy-policy",
+    "screen_class": "PrivacyPolicyScreen",
+    "route_file": "lib/core/router/routes/settings_routes.dart",
+    "route_line": 20,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/biometrics",
+    "screen_class": "SecurityScreen",
+    "route_file": "lib/core/router/routes/shared_routes.dart",
+    "route_line": 12,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.self_edit"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/sessions",
+    "screen_class": "SessionsScreen",
+    "route_file": "lib/core/router/routes/shared_routes.dart",
+    "route_line": 16,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.self_edit"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/notifications",
+    "screen_class": "NotificationsScreen",
+    "route_file": "lib/core/router/routes/shared_routes.dart",
+    "route_line": 20,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "notifications.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/forums",
+    "screen_class": "ForumsScreen",
+    "route_file": "lib/core/router/routes/shared_routes.dart",
+    "route_line": 24,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "forums.access"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/conversations",
+    "screen_class": "ConversationListScreen",
+    "route_file": "lib/core/router/routes/shared_routes.dart",
+    "route_line": 25,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "forums.access"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "YES",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/conversations/:conversationId",
+    "screen_class": "ConversationThreadScreen",
+    "route_file": "lib/core/router/routes/shared_routes.dart",
+    "route_line": 29,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "forums.access"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "pathParameters",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/support",
+    "screen_class": "SupportScreen",
+    "route_file": "lib/core/router/routes/shared_routes.dart",
+    "route_line": 35,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "support.submit"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  },
+  {
+    "route": "/tutorials",
+    "screen_class": "TutorialsScreen",
+    "route_file": "lib/core/router/routes/shared_routes.dart",
+    "route_line": 36,
+    "parent_shell": "none (flat GoRouter)",
+    "authenticated": true,
+    "permission": [
+      "profiles.read"
+    ],
+    "supported_roles": "UNKNOWN from current source alone; gate evaluates permission codes",
+    "reachable_from_ui": "UNKNOWN",
+    "deep_linkable": true,
+    "extra_or_state": "none",
+    "missing_state_handling": "N/A",
+    "status": "UNKNOWN",
+    "requires_extra": false
+  }
+]
