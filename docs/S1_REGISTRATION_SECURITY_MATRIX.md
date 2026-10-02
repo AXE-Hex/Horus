@@ -14,3 +14,7 @@
 | Read capacity updates | Authenticated college member | RLS on `registration_capacity_events`; table published to Realtime | Table/trigger/schema tests; no two-client subscription integration run | PARTIAL — live delivery unverified |
 
 Flutter route guards and disabled controls are UX only. PostgreSQL RLS, RPC validation, row locks/advisory locks, and transaction rollback are the security boundary. No test in this matrix used production credentials or production data.
+
+## Runtime closure status — 2026-10-02
+
+No device was connected and no second interactive client was started. Two-client Realtime propagation and the UI presentation of the full-section/typed rejection are **NOT RUN**. The deterministic local last-seat database concurrency test remains PASS; it does not establish realtime delivery or user-facing error rendering.

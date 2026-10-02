@@ -31,3 +31,7 @@ Schedule writes/deletes and final student registration take the common `horus:s1
 ## Verification and limits
 
 Local pgTAP covers the five conflict classes, overlap boundaries, permission scope, and candidate slot conflict output. SQL authorization tests include an assigned and unassigned professor and scoped leadership roles. No device-based visual check of red/disabled choices was possible; CPH2239 was disconnected.
+
+## Runtime closure status — 2026-10-02
+
+No Android device was connected. Dean, Department Head, and Professor builder screens were not opened. Scope, valid-slot selectability, red/locked conflict choices, and displayed reason text are **NOT VERIFIED VISUALLY**. Local SQL scope/conflict tests and platform builds pass.

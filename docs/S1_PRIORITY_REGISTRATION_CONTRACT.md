@@ -19,3 +19,7 @@ The status RPC returns server time, official snapshot GPA, tier, opening time, c
 ## Verification
 
 Local pgTAP covers tier boundaries/order, common same-tier opening time, stable published snapshots, and early/late window denial behavior. Client unit tests cover countdown and presentation boundaries. A local real-client login/confirmation flow and device clock manipulation test on CPH2239 remain unverified because the device was unavailable.
+
+## Runtime closure status — 2026-10-02
+
+CPH2239 was absent from `adb devices -l`. Student GPA/tier/opening/countdown states, automatic UI unlocking without restart, the two-student UI scenario, and confirmation rejection from a later tier were not exercised in the running app. Server-side local SQL assertions remain PASS; the corresponding screen behavior is **NOT VERIFIED**.

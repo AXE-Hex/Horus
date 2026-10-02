@@ -59,3 +59,13 @@ The pgTAP count includes S1 assertions for GPA tier ordering/snapshot behavior, 
 - Registration business rules and database atomicity passed local tests, but this does not establish that every final Definition of Done item has passed in the app.
 
 Because these required verification gates remain, S1 is not declared complete. No production database was modified. S2 was not started.
+
+## Final runtime closure attempt — 2026-10-02
+
+- Git branch/HEAD verified: `feat/s1-student-registration` / `cee13575b276bc39ee142d8e6b5395267348dd9c`.
+- `adb devices -l`: no Android device attached; no `unauthorized` device entry. `flutter devices` listed only the Linux desktop.
+- Result: **S1 BLOCKED — CPH2239 NOT AVAILABLE**. Startup/login/logout/re-login and every on-device registration/schedule-builder visual step below are **NOT RUN**.
+- Local Supabase service status is available. No local fixture mutation was made in this closure attempt; no production endpoint was queried.
+- Registration journey, prerequisite-lock screen, UI credit/priority states, global selection propagation, UI timetable metadata, final confirmation/lock, full-section rejection presentation, two-client realtime capacity update, and staff conflict red/locked rendering remain **NOT VERIFIED AT RUNTIME**.
+- No implementation defect was discovered because the requested runtime screens could not be exercised. Existing local DB/UI-unit/build results remain as listed above.
+- Pre-existing unrelated working-tree items remain untouched and uncommitted. No new code or database change was made; no push; S2 not started.

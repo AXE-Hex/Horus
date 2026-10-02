@@ -35,3 +35,7 @@ The repository converts known database outcomes to safe typed failures: registra
 ## Data boundary
 
 S1 adds `registration_groups`, `registration_sections`, configurable `registration_priority_bands`, priority publication and snapshot records, registration windows, and derived capacity events/views. It relates existing semester/course/section/registration/schedule records instead of duplicating those domains. The forward-only migration is documented in the completion report. Production has not been migrated.
+
+## Runtime closure status — 2026-10-02
+
+The phone was not connected, so the registration screen was not driven through catalog, selection, review, confirmation, or lock using a real client. Local pgTAP and concurrency evidence does not replace that UI journey. The contract is implemented but its complete client journey is not runtime-verified.
