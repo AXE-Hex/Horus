@@ -34,4 +34,6 @@ Local pgTAP covers the five conflict classes, overlap boundaries, permission sco
 
 ## Runtime closure status — 2026-10-02
 
-No Android device was connected. Dean, Department Head, and Professor builder screens were not opened. Scope, valid-slot selectability, red/locked conflict choices, and displayed reason text are **NOT VERIFIED VISUALLY**. Local SQL scope/conflict tests and platform builds pass.
+On CPH2239 with the isolated local app, Dean, Department Head and assigned Professor all reached the existing schedule builder. Live course options excluded out-of-scope sentinel courses: Dean saw college scope, Department Head saw their department, and Professor saw assigned courses only. The selected slot list displayed red disabled conflicts with cause text; a conflicting tap did not change the selected time, while an adjacent available interval remained selectable. The Dean view showed a temporary local multi-cause slot including professor, TA, room and section causes. The role-specific screenshots are in `docs/evidence/s1-runtime/`.
+
+Local pgTAP covers group, section, professor, TA and room conflict rules, including the adjacent interval boundary. Visual runtime inspection did not separately stage and screenshot a group-only conflict; that visual detail remains covered by the database/widget contracts rather than claimed as individually observed.

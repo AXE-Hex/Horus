@@ -18,8 +18,10 @@ The status RPC returns server time, official snapshot GPA, tier, opening time, c
 
 ## Verification
 
-Local pgTAP covers tier boundaries/order, common same-tier opening time, stable published snapshots, and early/late window denial behavior. Client unit tests cover countdown and presentation boundaries. A local real-client login/confirmation flow and device clock manipulation test on CPH2239 remain unverified because the device was unavailable.
+Local pgTAP covers tier boundaries/order, common same-tier opening time, stable published snapshots, and early/late window denial behavior. Client tests cover countdown boundaries. CPH2239 exercised GPA 2.00/Tier 4 pre-open lock, nine-credit minimum, no-restart unlock, and confirmation; a GPA 3.50/Tier 1 client registered before the lower tier opened, whose direct API call was rejected. Phone-clock tampering was not performed; authorization was observed to use the server RPC response and the client only advanced its displayed countdown monotonically.
 
 ## Runtime closure status — 2026-10-02
 
-CPH2239 was absent from `adb devices -l`. Student GPA/tier/opening/countdown states, automatic UI unlocking without restart, the two-student UI scenario, and confirmation rejection from a later tier were not exercised in the running app. Server-side local SQL assertions remain PASS; the corresponding screen behavior is **NOT VERIFIED**.
+On CPH2239 with local Supabase, the authoritative GPA 2.00 fixture displayed Tier 4, the open time, global close, and countdown while confirmation was locked. The student selected six credits and saw the nine-credit minimum; review stayed disabled. At nine credits the review control became available only after the priority opening timestamp elapsed, without restarting the app. The user then reviewed and completed registration. A GPA 3.50/Tier 1 local client successfully registered before that lower-tier window opened; the GPA 2.00 student's direct RPC call before opening returned `priority_window_not_open`. A separate earlier device pass observed the GPA-below-2 maximum of 12; the GPA 2.00 screen displayed 18. Phone wall-clock changes were not used as authorization evidence.
+
+Fresh database pgTAP confirms stable published snapshots, tier ordering and server-clock enforcement. The local fixture snapshot recorded GPA 3.50 as Tier 1 at offset zero and GPA 2.00 as Tier 4 at the configured four-minute offset. The runtime evidence screenshots are under `docs/evidence/s1-runtime/`.
