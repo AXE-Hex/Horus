@@ -16,17 +16,18 @@ class HorusApp extends ConsumerWidget {
     final themeMode = ref.watch(themeControllerProvider);
 
     final router = ref.watch(routerProvider);
+    final locale = TranslationProvider.of(context).locale.flutterLocale;
 
     return MaterialApp.router(
       title: 'Horus',
-      theme: AppTheme.lightTheme,
-      darkTheme: AppTheme.darkTheme,
+      theme: AppTheme.lightThemeFor(locale),
+      darkTheme: AppTheme.darkThemeFor(locale),
       themeMode: themeMode.value ?? ThemeMode.system,
       routerConfig: router,
       debugShowCheckedModeBanner: false,
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
       supportedLocales: AppLocaleUtils.supportedLocales,
-      locale: TranslationProvider.of(context).locale.flutterLocale,
+      locale: locale,
       builder: (context, child) {
         if (child == null) return const SizedBox.shrink();
 
