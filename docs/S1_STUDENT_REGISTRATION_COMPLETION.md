@@ -7,7 +7,7 @@
 - Branch: `feat/s1-student-registration`.
 - Starting HEAD for this closure: `0099470d56d29f39763c1cc6cd7b9a09272194d`.
 - Forward S1 migration: `supabase/migrations/20261001221538_s1_student_registration_and_schedule_builder.sql`; historical migrations unchanged.
-- Tests and fixture operations used local Supabase at loopback; fresh resets replayed the repository migrations and seed. No production DDL/DML or schema push was performed.
+- Tests and fixture operations used local Supabase at loopback; fresh resets replayed the repository migrations and seed. No production DDL/DML or schema push was performed. The final device recheck found CPH2239 disconnected; no later on-device step was run.
 - One separate IDE launch during initial phone setup briefly ran the normal package with its remote-configured `.env`. No credentials were entered and no write action was performed; because an existing session may be restored automatically, a production Auth session refresh cannot be ruled out. All counted phone validation used the isolated `com.example.horus.s1closure` APK; device startup logged `Environment: LOCAL` and the active URL was loopback. This limitation is recorded rather than claiming no possible remote Auth traffic.
 - Pre-existing `DESIGN_SYSTEM.md` deletion/change, `flutter run.md`, and three logo files were left untouched and unstaged.
 
