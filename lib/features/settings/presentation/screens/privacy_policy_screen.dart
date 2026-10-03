@@ -59,7 +59,7 @@ const _englishSections = [
   {
     'title': 'Information We Collect',
     'content':
-        'We collect personal information including your name, email address, student/staff ID, phone number, and academic records. This data is necessary to provide university services through the Horus Portal application.',
+        'We collect personal information including your name, email address, student/staff ID, phone number, and academic records. This data is necessary to provide university services through the Horus application.',
   },
   {
     'title': 'How We Use Your Data',

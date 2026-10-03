@@ -221,7 +221,7 @@ class _TranslationsSettingsDe extends TranslationsSettingsEn {
 	@override String get platform => 'Plattform';
 	@override String get change_password => 'Kennwort ändern';
 	@override String get user => 'Benutzer';
-	@override String get hue_portal_is_a_comprehensive_ => 'Horus Portal ist ein umfassendes intelligentes Universitätsverwaltungssystem.';
+	@override String get horus_app_description => 'Horus ist die offizielle Hochschul-App für akademische Dienste und das Campusleben.';
 	@override String get password_changed_successfully => 'Passwort erfolgreich geändert';
 	@override String get passwords_do_not_match => 'Passwörter stimmen nicht überein';
 	@override String get please_fill_all_fields => 'Bitte füllen Sie alle Felder aus';
@@ -363,6 +363,7 @@ class _TranslationsCoursesDe extends TranslationsCoursesEn {
 
 	// Translations
 	@override String get title => 'Meine Kurse';
+	@override String get no_courses_available => 'Derzeit sind keine Kurse verfügbar.';
 	@override String get enrolled => 'Eingeschrieben';
 	@override String get available => 'Verfügbar';
 	@override String get instructor => 'Dozent';
@@ -2137,7 +2138,7 @@ extension on TranslationsDe {
 			'settings.platform' => 'Plattform',
 			'settings.change_password' => 'Kennwort ändern',
 			'settings.user' => 'Benutzer',
-			'settings.hue_portal_is_a_comprehensive_' => 'Horus Portal ist ein umfassendes intelligentes Universitätsverwaltungssystem.',
+			'settings.horus_app_description' => 'Horus ist die offizielle Hochschul-App für akademische Dienste und das Campusleben.',
 			'settings.password_changed_successfully' => 'Passwort erfolgreich geändert',
 			'settings.passwords_do_not_match' => 'Passwörter stimmen nicht überein',
 			'settings.please_fill_all_fields' => 'Bitte füllen Sie alle Felder aus',
@@ -2307,6 +2308,7 @@ extension on TranslationsDe {
 			'action_plan.year_3' => 'Drittes Jahr',
 			'action_plan.year_4' => 'Viertes Jahr',
 			'courses.title' => 'Meine Kurse',
+			'courses.no_courses_available' => 'Derzeit sind keine Kurse verfügbar.',
 			'courses.enrolled' => 'Eingeschrieben',
 			'courses.available' => 'Verfügbar',
 			'courses.instructor' => 'Dozent',
@@ -2487,9 +2489,9 @@ extension on TranslationsDe {
 			'professor.preparing_announcement' => 'Ankündigung wird vorbereitet...',
 			'professor.active_tas_count' => ({required Object count}) => '${count}Aktive TAs',
 			'professor.total_students_count' => ({required Object count}) => '${count}Gesamtzahl der Studierenden',
-			'professor.no_groups' => 'Keine Gruppen verfügbar',
 			_ => null,
 		} ?? switch (path) {
+			'professor.no_groups' => 'Keine Gruppen verfügbar',
 			'professor.select_all' => 'Wählen Sie „Alle“ aus',
 			'professor.activating' => ({required Object target}) => 'Aktivieren:${target}',
 			'professor.action_clicked' => ({required Object action}) => 'Angeklickt:${action}',
@@ -3001,9 +3003,9 @@ extension on TranslationsDe {
 			'students.grades' => 'Noten',
 			'students.courses' => 'Kurse',
 			'students.attendance' => 'Teilnahme',
-			'students.registration' => 'Anmeldung',
 			_ => null,
 		} ?? switch (path) {
+			'students.registration' => 'Anmeldung',
 			'students.invoices' => 'Rechnungen',
 			'students.schedule' => 'Zeitplan',
 			'students.exam_schedule' => 'Prüfungsplan',

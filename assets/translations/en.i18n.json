@@ -250,7 +250,7 @@
     "developer": "Developer",
     "platform": "Platform",
     "backend": "Backend",
-    "hue_portal_is_a_comprehensive_": "Horus Portal is a comprehensive smart university management system.",
+    "horus_app_description": "Horus is the official university app for academic services and campus life.",
     "change_password": "Change Password",
     "please_fill_all_fields": "Please fill all fields",
     "password_must_be_at_least_6_ch": "Password must be at least 6 characters",
@@ -451,6 +451,7 @@
   },
   "courses": {
     "title": "My Courses",
+    "no_courses_available": "No courses are available yet.",
     "enrolled": "Enrolled",
     "available": "Available",
     "instructor": "Instructor",

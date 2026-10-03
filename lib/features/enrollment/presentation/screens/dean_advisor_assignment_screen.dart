@@ -11,6 +11,8 @@ import 'package:horus/features/enrollment/presentation/providers/advisor_provide
 import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DeanAdvisorAssignmentScreen extends ConsumerStatefulWidget {
@@ -149,19 +151,23 @@ class _DeanAdvisorAssignmentScreenState
         const SliverToBoxAdapter(child: SizedBox(height: 8)),
 
         advisorsAsync.when(
-          loading: () => const SliverFillRemaining(
-            child: Center(child: CircularProgressIndicator()),
-          ),
+          loading: () => const SliverFillRemaining(child: HorusLoadingState()),
           error: (e, _) => SliverFillRemaining(
-            child: Center(child: Text('Error loading advisors: $e')),
+            child: HorusErrorState(
+              message: t.enrollment.error_loading,
+              onRetry: () => ref.invalidate(collegeAdvisorsProvider(collegeId)),
+            ),
           ),
           data: (advisors) {
             return studentsAsync.when(
-              loading: () => const SliverFillRemaining(
-                child: Center(child: CircularProgressIndicator()),
-              ),
+              loading: () =>
+                  const SliverFillRemaining(child: HorusLoadingState()),
               error: (e, _) => SliverFillRemaining(
-                child: Center(child: Text('Error loading students: $e')),
+                child: HorusErrorState(
+                  message: t.enrollment.error_loading,
+                  onRetry: () =>
+                      ref.invalidate(collegeStudentsProvider(collegeId)),
+                ),
               ),
               data: (students) {
                 var filtered = students.where((s) {

@@ -203,7 +203,7 @@
     "platform": "Plattform",
     "change_password": "Kennwort ändern",
     "user": "Benutzer",
-    "hue_portal_is_a_comprehensive_": "Horus Portal ist ein umfassendes intelligentes Universitätsverwaltungssystem.",
+    "horus_app_description": "Horus ist die offizielle Hochschul-App für akademische Dienste und das Campusleben.",
     "password_changed_successfully": "Passwort erfolgreich geändert",
     "passwords_do_not_match": "Passwörter stimmen nicht überein",
     "please_fill_all_fields": "Bitte füllen Sie alle Felder aus",
@@ -403,6 +403,7 @@
   },
   "courses": {
     "title": "Meine Kurse",
+    "no_courses_available": "Derzeit sind keine Kurse verfügbar.",
     "enrolled": "Eingeschrieben",
     "available": "Verfügbar",
     "instructor": "Dozent",

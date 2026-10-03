@@ -512,8 +512,8 @@ class TranslationsSettingsEn {
 	/// en: 'Backend'
 	String get backend => 'Backend';
 
-	/// en: 'Horus Portal is a comprehensive smart university management system.'
-	String get hue_portal_is_a_comprehensive_ => 'Horus Portal is a comprehensive smart university management system.';
+	/// en: 'Horus is the official university app for academic services and campus life.'
+	String get horus_app_description => 'Horus is the official university app for academic services and campus life.';
 
 	/// en: 'Change Password'
 	String get change_password => 'Change Password';
@@ -806,6 +806,9 @@ class TranslationsCoursesEn {
 
 	/// en: 'My Courses'
 	String get title => 'My Courses';
+
+	/// en: 'No courses are available yet.'
+	String get no_courses_available => 'No courses are available yet.';
 
 	/// en: 'Enrolled'
 	String get enrolled => 'Enrolled';
@@ -4960,7 +4963,7 @@ extension on Translations {
 			'settings.developer' => 'Developer',
 			'settings.platform' => 'Platform',
 			'settings.backend' => 'Backend',
-			'settings.hue_portal_is_a_comprehensive_' => 'Horus Portal is a comprehensive smart university management system.',
+			'settings.horus_app_description' => 'Horus is the official university app for academic services and campus life.',
 			'settings.change_password' => 'Change Password',
 			'settings.please_fill_all_fields' => 'Please fill all fields',
 			'settings.password_must_be_at_least_6_ch' => 'Password must be at least 6 characters',
@@ -5131,6 +5134,7 @@ extension on Translations {
 			'action_plan.year_3' => 'Junior Year',
 			'action_plan.year_4' => 'Senior Year',
 			'courses.title' => 'My Courses',
+			'courses.no_courses_available' => 'No courses are available yet.',
 			'courses.enrolled' => 'Enrolled',
 			'courses.available' => 'Available',
 			'courses.instructor' => 'Instructor',
@@ -5265,9 +5269,9 @@ extension on Translations {
 			'professor.announcement_to' => ({required Object count}) => 'Announce to ${count}',
 			'professor.preparing_announcement' => 'Preparing Announcement...',
 			'professor.no_groups' => 'No Groups Available',
-			'professor.select_all' => 'Select All',
 			_ => null,
 		} ?? switch (path) {
+			'professor.select_all' => 'Select All',
 			'professor.deselect_all' => 'Deselect All',
 			'professor.selected_count' => ({required Object count}) => '${count} Selected',
 			'professor.action_clicked' => ({required Object action}) => 'Clicked: ${action}',
@@ -5779,9 +5783,9 @@ extension on Translations {
 			'students.progress' => 'Academic Progress',
 			'students.action_plan' => 'Degree Plan',
 			'students.subject_results' => 'Subject Results',
-			'students.grades' => 'Grades',
 			_ => null,
 		} ?? switch (path) {
+			'students.grades' => 'Grades',
 			'students.courses' => 'Courses',
 			'students.schedule' => 'Schedule',
 			'students.exam_schedule' => 'Exam Schedule',

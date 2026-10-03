@@ -28,7 +28,7 @@ class AboutScreen extends StatelessWidget {
         const SizedBox(height: AppSpacing.md),
         Center(
           child: Text(
-            'Horus Portal',
+            t.settings.horus_university,
             style: Theme.of(context).textTheme.headlineSmall,
           ),
         ),
@@ -72,7 +72,7 @@ class AboutScreen extends StatelessWidget {
         const SizedBox(height: AppSpacing.lg),
         HorusCard(
           child: Text(
-            t.settings.hue_portal_is_a_comprehensive_,
+            t.settings.horus_app_description,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         ),

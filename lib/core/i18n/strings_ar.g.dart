@@ -274,7 +274,7 @@ class _TranslationsSettingsAr extends TranslationsSettingsEn {
 	@override String get horus_university => 'جامعة حورس – مصر';
 	@override String get developer => 'المطور';
 	@override String get platform => 'منصة';
-	@override String get hue_portal_is_a_comprehensive_ => 'بوابة حورس هي نظام إدارة جامعي ذكي شامل.';
+	@override String get horus_app_description => 'حورس هو التطبيق الرسمي للخدمات الأكاديمية والحياة الجامعية.';
 	@override String get backend => 'الخلفية';
 	@override String get change_password => 'تغيير كلمة المرور';
 	@override String get passwords_do_not_match => 'كلمات المرور غير متطابقة';
@@ -419,6 +419,7 @@ class _TranslationsCoursesAr extends TranslationsCoursesEn {
 
 	// Translations
 	@override String get title => 'مقرراتي';
+	@override String get no_courses_available => 'لا توجد مقررات متاحة حالياً.';
 	@override String get enrolled => 'المسجلة';
 	@override String get available => 'المتاحة';
 	@override String get instructor => 'المحاضر';
@@ -2253,7 +2254,7 @@ extension on TranslationsAr {
 			'settings.horus_university' => 'جامعة حورس – مصر',
 			'settings.developer' => 'المطور',
 			'settings.platform' => 'منصة',
-			'settings.hue_portal_is_a_comprehensive_' => 'بوابة حورس هي نظام إدارة جامعي ذكي شامل.',
+			'settings.horus_app_description' => 'حورس هو التطبيق الرسمي للخدمات الأكاديمية والحياة الجامعية.',
 			'settings.backend' => 'الخلفية',
 			'settings.change_password' => 'تغيير كلمة المرور',
 			'settings.passwords_do_not_match' => 'كلمات المرور غير متطابقة',
@@ -2426,6 +2427,7 @@ extension on TranslationsAr {
 			'action_plan.year_3' => 'السنة الثالثة',
 			'action_plan.year_4' => 'السنة الرابعة',
 			'courses.title' => 'مقرراتي',
+			'courses.no_courses_available' => 'لا توجد مقررات متاحة حالياً.',
 			'courses.enrolled' => 'المسجلة',
 			'courses.available' => 'المتاحة',
 			'courses.instructor' => 'المحاضر',
@@ -2559,9 +2561,9 @@ extension on TranslationsAr {
 			'professor.weekly_slots_count' => ({required Object count}) => '${count} مواعيد أسبوعية',
 			'professor.announcement_to' => ({required Object count}) => 'إرسال إعلان لـ ${count}',
 			'professor.preparing_announcement' => 'جاري تجهيز الإعلان...',
-			'professor.no_groups' => 'لا توجد مجموعات',
 			_ => null,
 		} ?? switch (path) {
+			'professor.no_groups' => 'لا توجد مجموعات',
 			'professor.select_all' => 'تحديد الكل',
 			'professor.deselect_all' => 'إلغاء التحديد',
 			'professor.selected_count' => ({required Object count}) => '${count} محدد',
@@ -3073,9 +3075,9 @@ extension on TranslationsAr {
 			'academic.registration_requests' => 'طلبات التسجيل',
 			'academic.rating' => 'تصنيف',
 			'academic.score' => 'نتيجة',
-			'academic.removed_successfully' => 'تمت الإزالة بنجاح',
 			_ => null,
 		} ?? switch (path) {
+			'academic.removed_successfully' => 'تمت الإزالة بنجاح',
 			'academic.select_a_ta_from_the_list_to_a' => 'حدد TA من القائمة لإضافتها',
 			'academic.shared_files' => 'الملفات المشتركة',
 			'academic.sessions_this_week' => 'جلسات هذا الأسبوع',

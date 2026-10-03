@@ -22,7 +22,10 @@ class CoursesScreen extends ConsumerWidget {
     if (user == null) {
       return HorusPageScaffold(
         appBar: AppBar(title: Text(t.courses.title)),
-        body: const HorusEmptyState(icon: Icons.school_outlined, title: ''),
+        body: HorusEmptyState(
+          icon: Icons.school_outlined,
+          title: t.courses.no_courses_available,
+        ),
       );
     }
 

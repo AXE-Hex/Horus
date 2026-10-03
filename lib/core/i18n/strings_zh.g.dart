@@ -219,7 +219,7 @@ class _TranslationsSettingsZh extends TranslationsSettingsEn {
 	@override String get backend => '后端';
 	@override String get passwords_do_not_match => '密码不匹配';
 	@override String get platform => '平台';
-	@override String get hue_portal_is_a_comprehensive_ => 'Horus Portal是一个综合性的智慧大学管理系统。';
+	@override String get horus_app_description => 'Horus 是提供学术服务与校园生活信息的官方大学应用。';
 	@override String get enter_your_new_password => '在下面输入您的新密码';
 	@override String get password_changed_successfully => '密码修改成功';
 	@override String get new_password => '新密码';
@@ -363,6 +363,7 @@ class _TranslationsCoursesZh extends TranslationsCoursesEn {
 
 	// Translations
 	@override String get title => '我的课程';
+	@override String get no_courses_available => '暂无可用课程。';
 	@override String get enrolled => '已修';
 	@override String get available => '可选';
 	@override String get instructor => '讲师';
@@ -2135,7 +2136,7 @@ extension on TranslationsZh {
 			'settings.backend' => '后端',
 			'settings.passwords_do_not_match' => '密码不匹配',
 			'settings.platform' => '平台',
-			'settings.hue_portal_is_a_comprehensive_' => 'Horus Portal是一个综合性的智慧大学管理系统。',
+			'settings.horus_app_description' => 'Horus 是提供学术服务与校园生活信息的官方大学应用。',
 			'settings.enter_your_new_password' => '在下面输入您的新密码',
 			'settings.password_changed_successfully' => '密码修改成功',
 			'settings.new_password' => '新密码',
@@ -2307,6 +2308,7 @@ extension on TranslationsZh {
 			'action_plan.year_3' => '大三',
 			'action_plan.year_4' => '大四',
 			'courses.title' => '我的课程',
+			'courses.no_courses_available' => '暂无可用课程。',
 			'courses.enrolled' => '已修',
 			'courses.available' => '可选',
 			'courses.instructor' => '讲师',
@@ -2487,9 +2489,9 @@ extension on TranslationsZh {
 			'professor.weekly_slots_count' => ({required Object count}) => '${count}每周时段',
 			'professor.select_all' => '选择全部',
 			'professor.announcement_to' => ({required Object count}) => '向${count}公告',
-			'professor.no_groups' => '没有可用的组',
 			_ => null,
 		} ?? switch (path) {
+			'professor.no_groups' => '没有可用的组',
 			'professor.preparing_announcement' => '正在准备公告...',
 			'professor.selected_count' => ({required Object count}) => '${count}已选择',
 			'professor.activating' => ({required Object target}) => '激活：${target}',
@@ -3001,9 +3003,9 @@ extension on TranslationsZh {
 			'students.courses' => '课程',
 			'students.schedule' => '日程',
 			'students.action_plan' => '学位计划',
-			'students.attendance' => '出席率',
 			_ => null,
 		} ?? switch (path) {
+			'students.attendance' => '出席率',
 			'students.exam_schedule' => '考试时间表',
 			'students.invoices' => '发票',
 			'students.registration' => '登记',

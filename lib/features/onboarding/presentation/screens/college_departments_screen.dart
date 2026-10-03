@@ -12,6 +12,8 @@ import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:horus/features/institutional/data/models/institutional_models.dart';
 import 'package:horus/features/institutional/data/repositories/institutional_repository.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 
 class CollegeDepartmentsScreen extends ConsumerWidget {
   final CollegeModel college;
@@ -29,6 +31,7 @@ class CollegeDepartmentsScreen extends ConsumerWidget {
     final isGlass = appStyle.value == AppStyle.glass;
     final isArabic = t.$meta.locale.languageCode == 'ar';
     final collegeTitle = isArabic ? college.nameAr : college.nameEn;
+    final institutionalRepository = ref.watch(institutionalRepositoryProvider);
 
     Widget content = SafeArea(
       child: Column(
@@ -71,15 +74,19 @@ class CollegeDepartmentsScreen extends ConsumerWidget {
 
           Expanded(
             child: FutureBuilder<List<DepartmentModel>>(
-              future: ref
-                  .read(institutionalRepositoryProvider)
-                  .getDepartments(collegeId: college.id),
+              future: institutionalRepository.getDepartments(
+                collegeId: college.id,
+              ),
               builder: (context, snapshot) {
                 if (snapshot.connectionState == ConnectionState.waiting) {
-                  return const Center(child: CircularProgressIndicator());
+                  return const HorusLoadingState();
                 }
                 if (snapshot.hasError) {
-                  return Center(child: Text('Error: ${snapshot.error}'));
+                  return HorusErrorState(
+                    message: t.enrollment.error_loading,
+                    onRetry: () =>
+                        ref.invalidate(institutionalRepositoryProvider),
+                  );
                 }
 
                 final departments = snapshot.data ?? [];

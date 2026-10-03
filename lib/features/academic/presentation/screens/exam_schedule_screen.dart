@@ -16,6 +16,8 @@ import 'package:horus/features/academic/data/repositories/academic_repository.da
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
 import 'package:intl/intl.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 
 part 'exam_date_scroller.dart';
 part 'exam_countdown.dart';
@@ -187,14 +189,18 @@ class ExamScheduleScreen extends HookConsumerWidget {
 
             return isGlass ? GlassScaffold(body: body) : Scaffold(body: body);
           },
-          loading: () => const Center(child: CircularProgressIndicator()),
-          error: (err, stack) =>
-              Center(child: Text('Error loading exams: $err')),
+          loading: () => const HorusLoadingState(),
+          error: (_, _) => HorusErrorState(
+            message: t.enrollment.error_loading,
+            onRetry: () => ref.invalidate(examScheduleProvider(semester.code)),
+          ),
         );
       },
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, stack) =>
-          Center(child: Text('Error loading semester: $err')),
+      loading: () => const HorusLoadingState(),
+      error: (_, _) => HorusErrorState(
+        message: t.enrollment.error_loading,
+        onRetry: () => ref.invalidate(currentSemesterProvider),
+      ),
     );
   }
 }

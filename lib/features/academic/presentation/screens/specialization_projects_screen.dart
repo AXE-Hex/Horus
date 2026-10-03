@@ -9,6 +9,9 @@ import 'package:horus/core/theme/style_provider.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:horus/features/academic/data/repositories/academic_repository.dart';
 import 'package:horus/features/institutional/data/models/institutional_models.dart';
@@ -58,18 +61,9 @@ class SpecializationProjectsScreen extends ConsumerWidget {
             centerTitle: true,
           ),
           SliverFillRemaining(
-            child: Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(LucideIcons.folderX, size: 64, color: Colors.white24),
-                  const SizedBox(height: 16),
-                  Text(
-                    t.extracted.no_projects_available_yet,
-                    style: GoogleFonts.outfit(color: Colors.white60),
-                  ),
-                ],
-              ),
+            child: HorusEmptyState(
+              icon: LucideIcons.folderX,
+              title: t.extracted.no_projects_available_yet,
             ),
           ),
         ],
@@ -109,22 +103,9 @@ class SpecializationProjectsScreen extends ConsumerWidget {
             data: (projects) {
               if (projects.isEmpty) {
                 return SliverFillRemaining(
-                  child: Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          LucideIcons.folderX,
-                          size: 64,
-                          color: Colors.white24,
-                        ),
-                        const SizedBox(height: 16),
-                        Text(
-                          t.extracted.no_projects_available_yet,
-                          style: GoogleFonts.outfit(color: Colors.white60),
-                        ),
-                      ],
-                    ),
+                  child: HorusEmptyState(
+                    icon: LucideIcons.folderX,
+                    title: t.extracted.no_projects_available_yet,
                   ),
                 );
               }
@@ -141,12 +122,13 @@ class SpecializationProjectsScreen extends ConsumerWidget {
                 }, childCount: projects.length),
               );
             },
-            loading: () => const SliverFillRemaining(
-              child: Center(child: CircularProgressIndicator()),
-            ),
-            error: (err, _) => SliverFillRemaining(
-              child: Center(
-                child: Text("Error: $err", style: TextStyle(color: Colors.red)),
+            loading: () =>
+                const SliverFillRemaining(child: HorusLoadingState()),
+            error: (_, _) => SliverFillRemaining(
+              child: HorusErrorState(
+                message: t.enrollment.error_loading,
+                onRetry: () =>
+                    ref.invalidate(departmentProjectsProvider(departmentId)),
               ),
             ),
           ),
@@ -224,7 +206,7 @@ class SpecializationProjectsScreen extends ConsumerWidget {
                         ),
                         const Spacer(),
                         TextButton(
-                          onPressed: () {},
+                          onPressed: null,
                           child: Row(
                             children: [
                               Text(

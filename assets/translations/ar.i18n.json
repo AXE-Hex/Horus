@@ -249,7 +249,7 @@
     "horus_university": "جامعة حورس – مصر",
     "developer": "المطور",
     "platform": "منصة",
-    "hue_portal_is_a_comprehensive_": "بوابة حورس هي نظام إدارة جامعي ذكي شامل.",
+    "horus_app_description": "حورس هو التطبيق الرسمي للخدمات الأكاديمية والحياة الجامعية.",
     "backend": "الخلفية",
     "change_password": "تغيير كلمة المرور",
     "passwords_do_not_match": "كلمات المرور غير متطابقة",
@@ -452,6 +452,7 @@
   },
   "courses": {
     "title": "مقرراتي",
+    "no_courses_available": "لا توجد مقررات متاحة حالياً.",
     "enrolled": "المسجلة",
     "available": "المتاحة",
     "instructor": "المحاضر",

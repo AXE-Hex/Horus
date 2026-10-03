@@ -201,7 +201,7 @@
     "backend": "后端",
     "passwords_do_not_match": "密码不匹配",
     "platform": "平台",
-    "hue_portal_is_a_comprehensive_": "Horus Portal是一个综合性的智慧大学管理系统。",
+    "horus_app_description": "Horus 是提供学术服务与校园生活信息的官方大学应用。",
     "enter_your_new_password": "在下面输入您的新密码",
     "password_changed_successfully": "密码修改成功",
     "new_password": "新密码",
@@ -403,6 +403,7 @@
   },
   "courses": {
     "title": "我的课程",
+    "no_courses_available": "暂无可用课程。",
     "enrolled": "已修",
     "available": "可选",
     "instructor": "讲师",

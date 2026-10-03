@@ -9,6 +9,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/theme/app_animations.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:horus/shared/widgets/app_button.dart';
 import 'package:horus/shared/widgets/app_text_field.dart';
@@ -40,12 +41,24 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
     _orbController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 30),
-    )..repeat();
+    );
 
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 3),
-    )..repeat(reverse: true);
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (AppMotion.reduceMotionOf(context)) {
+      _orbController.stop();
+      _pulseController.stop();
+    } else {
+      if (!_orbController.isAnimating) _orbController.repeat();
+      if (!_pulseController.isAnimating) _pulseController.repeat(reverse: true);
+    }
   }
 
   @override
@@ -191,7 +204,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
             ),
 
             BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 80, sigmaY: 80),
+              filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
               child: Container(
                 color:
                     (isDark ? const Color(0xFF030712) : const Color(0xFFF8FAFC))
