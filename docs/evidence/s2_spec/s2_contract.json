@@ -18,28 +18,46 @@
       "University",
       "Profile / More"
     ],
-    "grading": "Courses \u2192 Course Workspace \u2192 Grades",
-    "student_records": "University \u2192 Academic Records",
-    "review": "University \u2192 Operations"
+    "grading": "Courses → Course Workspace → Grades",
+    "student_records": "University → Academic Records",
+    "review": "University → Operations"
   },
   "actors": {
-    "professor": {
-      "scope": "active assigned course teaching context",
+    "lead_professor": {
+      "scope": "one explicit authorized lead per shared canonical course-term grading context",
       "actions": [
-        "define structure",
-        "edit marks in DRAFT/RETURNED",
-        "submit"
+        "create/edit grade structure while editable",
+        "enter marks",
+        "submit",
+        "resubmit after return"
+      ],
+      "requirements": [
+        "server-enforced designation",
+        "auditable assignment/reassignment history",
+        "not inferred from order or first-created assignment"
+      ]
+    },
+    "assigned_professor": {
+      "scope": "legitimate assignment to the relevant academic context",
+      "actions": [
+        "enter marks only when explicitly permitted"
+      ],
+      "forbidden": [
+        "structure ownership by assignment alone",
+        "submit/resubmit by assignment alone"
       ]
     },
     "teaching_assistant": {
-      "scope": "explicit course/offering/student/component grant",
+      "scope": "legitimate teaching assignment plus explicit revocable grading-context + TA + component grant",
       "actions": [
-        "edit granted component marks"
+        "enter/edit granted component marks while workflow permits"
       ],
       "forbidden": [
-        "define structure",
-        "change maximum",
+        "create structure",
+        "change maxima or policy",
+        "add/remove components",
         "submit",
+        "resubmit",
         "return",
         "publish"
       ]
@@ -67,6 +85,10 @@
         "manage Action Plan"
       ]
     },
+    "parent": {
+      "scope": "no S2 academic access until trusted parent/student relation and server verification exist",
+      "actions": []
+    },
     "other_roles": "No capabilities inferred by role name."
   },
   "workflow": {
@@ -80,12 +102,12 @@
       {
         "from": "DRAFT",
         "to": "SUBMITTED",
-        "actor": "Professor"
+        "actor": "Lead Professor"
       },
       {
         "from": "RETURNED",
         "to": "SUBMITTED",
-        "actor": "Professor"
+        "actor": "Lead Professor"
       },
       {
         "from": "SUBMITTED",
@@ -231,10 +253,19 @@
       }
     ],
     "configuration": {
-      "scope": "DECISION_REQUIRED; legacy schema suggests nullable global/college rows only",
-      "precedence": "DECISION_REQUIRED",
-      "versioning": "DECISION_REQUIRED",
-      "owner": "DECISION_REQUIRED"
+      "status": "APPROVED_GLOBAL_BASELINE_COLLEGE_OVERRIDE",
+      "scope": "University-global baseline with College-specific override",
+      "precedence": "Applicable active College policy, else University-global policy",
+      "applies_to": [
+        "numeric grade bands",
+        "GPA point mapping",
+        "final_exam_minimum_ratio"
+      ],
+      "versioning": "Versioned/history-safe; each result retains immutable applicable policy version reference",
+      "effective_context": "Policy version applicable to the course academic term",
+      "owner": "Server-authorized scoped configuration writers; preserve existing RLS writer scopes or implement explicitly equivalent scope checks",
+      "management_entry": "University → Operations",
+      "flutter_authority": false
     }
   },
   "components": {
@@ -245,25 +276,39 @@
     "sum_of_maxima": 100,
     "marks": "0 through maximum inclusive",
     "professor_owns_structure": true,
-    "ta_component_grant_required": true
+    "ta_component_grant_required": true,
+    "structure_scope": "exactly one per canonical course + academic term, shared across every section/subsection",
+    "structure_owner": "one explicit authorized Lead Professor",
+    "other_professor_access": "mark-entry only when explicitly permitted",
+    "ta_component_grant": "Lead Professor grants/revokes an explicit component subset; grant identifies grading context, TA, component"
   },
   "final_exam_minimum": {
     "baseline_ratio": 0.4,
     "configurable": true,
     "server_side": true,
     "condition": "student sat final and earned/max < ratio; equality is not below",
-    "scope": "DECISION_REQUIRED"
+    "scope": "University-global baseline with active College override and global fallback; immutable applicable policy version retained by results"
   },
   "retake_policy": {
     "all_attempts_retained": true,
     "latest_attempt_counts_in_gpa": true,
     "latest_F_FR_ABS_still_counts": true,
     "identity_candidate": "courses.id; confirm stable across catalog revisions",
-    "attempt_order": "DECISION_REQUIRED"
+    "attempt_order": "DECISION_REQUIRED",
+    "historical_credit_source": "credit hours snapshot retained for each approved attempt",
+    "history_snapshot": [
+      "stable canonical course identity",
+      "historical credit hours",
+      "historical transcript interpretation values",
+      "immutable grading-policy version reference"
+    ],
+    "catalog_edit_effect": "must not alter historical GPA inputs, Transcript interpretation, credits, or result meaning"
   },
   "student_visibility": {
     "own_records_only": true,
-    "unpublished_backend_denied": true
+    "unpublished_backend_denied": true,
+    "parent_academic_access": false,
+    "parent_access_condition": "Only after a trusted parent/student relationship model and server verification are approved and implemented."
   },
   "action_plan": {
     "trigger": "cumulative GPA < 2.00",
@@ -295,41 +340,35 @@
     "attempt selection",
     "GPA",
     "Action Plan trigger/lifecycle",
-    "S1 GPA integration"
+    "S1 GPA integration",
+    "explicit Lead Professor assignment and reassignment history",
+    "TA component grant creation/revocation",
+    "College-over-global configuration resolution and immutable policy version selection",
+    "historical attempt snapshots"
   ],
   "current_data_model": {
     "course_identity": "courses.id",
     "term": "semesters.id where populated plus legacy semester text",
-    "course_offering": "not present",
+    "course_offering": "not present; no parallel offering entity approved; shared grade structure keyed to canonical course + academic term",
     "attempt_sequence": "not present",
     "legacy_grade_key": [
       "student_id",
       "course_id",
       "semester"
     ],
-    "grade_scale": "grade_scales nullable college_id; no active resolver",
-    "action_plan": "action_plan_items stores items, not lifecycle aggregate"
+    "grade_scale": "legacy nullable college_id rows; approved target uses global baseline + College override and immutable versions",
+    "action_plan": "action_plan_items stores items, not lifecycle aggregate",
+    "approved_s2_target": {
+      "grade_structure": "one shared structure per canonical course + academic term across all sections/subsections",
+      "student_result": "one per approved enrollment/academic attempt; section remains enrollment context",
+      "lead_professor": "one explicit authorized Lead Professor; server enforced and auditable",
+      "ta_component_grants": "Lead-granted, revocable, context + TA + component scoped",
+      "grading_policy": "University-global baseline with active College override/fallback; immutable result reference",
+      "attempt_history": "historical course identity, credit hours and transcript values snapshotted per attempt",
+      "parent_visibility": "no Parent academic read absent verified relationship"
+    }
   },
   "open_decisions": [
-    {
-      "id": "S2D-01",
-      "blocks": [
-        "S2-1"
-      ]
-    },
-    {
-      "id": "S2D-02",
-      "blocks": [
-        "S2-1"
-      ]
-    },
-    {
-      "id": "S2D-03",
-      "blocks": [
-        "S2-1",
-        "S2-2"
-      ]
-    },
     {
       "id": "S2D-04",
       "blocks": [
@@ -376,36 +415,6 @@
       "blocks": [
         "S2-6"
       ]
-    },
-    {
-      "id": "S2D-11",
-      "blocks": [
-        "S2-1",
-        "S2-2"
-      ]
-    },
-    {
-      "id": "S2D-12",
-      "blocks": [
-        "S2-1",
-        "S2-4",
-        "S2-5"
-      ]
-    },
-    {
-      "id": "S2D-13",
-      "blocks": [
-        "S2-1",
-        "S2-2"
-      ]
-    },
-    {
-      "id": "S2D-14",
-      "blocks": [
-        "S2-1",
-        "S2-4",
-        "S2-5"
-      ]
     }
   ],
   "implementation_sequence": [
@@ -421,10 +430,11 @@
   "gpa": {
     "formula_status": "GPA_FORMULA_DECISION_REQUIRED",
     "precision_rounding_status": "GPA_PRECISION_ROUNDING_DECISION_REQUIRED",
-    "credit_source_status": "CREDIT_SOURCE_DECISION_REQUIRED",
+    "credit_source_status": "RESOLVED_BY_S2D-12_HISTORICAL_ATTEMPT_SNAPSHOT",
     "semester_and_cumulative": "not implementable until formula and sources are approved",
     "authoritative_storage": "semester_gpa official snapshot is the current S1 integration contract",
-    "no_gpa_counted_credits": "DECISION_REQUIRED"
+    "no_gpa_counted_credits": "DECISION_REQUIRED",
+    "credit_source": "Use each approved attempt's historical credit-hours snapshot; catalog changes do not alter prior attempt credit inputs."
   },
   "academic_progress": {
     "approved_metrics": [
@@ -469,10 +479,135 @@
       "students.advise",
       "grades.read"
     ],
-    "parent": [
-      "grades.read",
-      "students.progress.read"
+    "parent": [],
+    "notes": "The initial RBAC seed granted Parent academic read permissions, but the later forward-only authorization migration removes them until a trusted parent/student relationship exists. Current grants do not define S2 workflow/component permissions.",
+    "grade_scale_configuration_scope": {
+      "global_shaped_rows": "grade_scales.college_id IS NULL requires colleges.manage",
+      "college_rows": "profile.college_id must match grade_scales.college_id and actor must have departments.manage",
+      "source": "supabase/migrations/20260928170000_rls_database_authorization.sql",
+      "does_not_resolve": [
+        "active scale precedence",
+        "effective term/version",
+        "final-exam ratio scope"
+      ]
+    }
+  },
+  "resolved_decisions": [
+    {
+      "id": "S2D-01",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "A",
+      "resolution": "Exactly one grading structure per canonical Course + Academic Term, shared across all sections/subsections; results remain attached to each approved enrollment/attempt.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D0 FINAL USER DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-1"
+      ]
+    },
+    {
+      "id": "S2D-02",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "B",
+      "resolution": "University-global policy baseline with active College override and University-global fallback, applied to numeric bands, GPA-point mapping and final_exam_minimum_ratio; immutable version reference retained by each result.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D0 FINAL USER DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-1"
+      ]
+    },
+    {
+      "id": "S2D-03",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "B",
+      "resolution": "Exactly one explicitly designated authorized Lead Professor owns structure creation/editing and Submit/Resubmit. Other assigned Professors receive only explicitly authorized mark-entry permissions. Lead assignment is server-enforced and auditable; never inferred; reassignment preserves history.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D0 FINAL USER DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-1",
+        "S2-2"
+      ]
+    },
+    {
+      "id": "S2D-11",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "A",
+      "resolution": "The Lead Professor grants/revokes TA access to explicit components. Each grant identifies grading context, TA and component. TA also needs a legitimate teaching assignment; server checks each write. TA cannot edit structure/policy or move workflow state.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D0 FINAL USER DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-1",
+        "S2-2"
+      ]
+    },
+    {
+      "id": "S2D-12",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "A",
+      "resolution": "Each approved attempt retains stable canonical course identity, historical credit hours, historical transcript interpretation values and an immutable reference to the grading-policy version used. Catalog/config edits cannot reinterpret prior results; retakes create new attempts.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D0 FINAL USER DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-1",
+        "S2-4",
+        "S2-5"
+      ]
+    },
+    {
+      "id": "S2D-13",
+      "status": "RESOLVED_BY_EXISTING_CONTRACT",
+      "resolution": "One result per approved enrollment / academic attempt; the selected section remains enrollment context.",
+      "evidence": [
+        "supabase/migrations/007_registration.sql UNIQUE(student_id, course_id, semester)",
+        "supabase/migrations/20261001221538_s1_student_registration_and_schedule_builder.sql attaches selected section/subsection to the unique registration",
+        "supabase/migrations/008_grading.sql uses the same student/course/semester result cardinality"
+      ],
+      "scope_limit": "Does not create same-term duplicate results; each retake is a new academic attempt."
+    },
+    {
+      "id": "S2D-14",
+      "status": "RESOLVED_BY_EXISTING_CONTRACT",
+      "resolution": "Parent academic reads remain disabled until a trusted parent/student relationship is modeled and verified server-side. S2 must not expand Parent academic access.",
+      "evidence": [
+        "supabase/migrations/20260928222244_close_audit_authorization_findings.sql removes Parent grades.read, students.progress.read and attendance.read and documents the relationship requirement",
+        "No later migration re-grants Parent academic permissions."
+      ],
+      "scope_limit": "No parent relationship entity was found; institutional scope is not a family relationship."
+    }
+  ],
+  "s2_1_decision_audit": {
+    "initial_blockers": 7,
+    "resolved_by_user": [
+      "S2D-01",
+      "S2D-02",
+      "S2D-03",
+      "S2D-11",
+      "S2D-12"
     ],
-    "notes": "Current grants are not equivalent to S2 workflow/component permissions; parent scope is an open decision."
+    "resolved_by_existing_contract": [
+      "S2D-13",
+      "S2D-14"
+    ],
+    "remaining_blockers": []
+  },
+  "phase_blocker_counts": {
+    "S2-1": 0,
+    "S2-2": 2,
+    "S2-3": 3,
+    "S2-4": 3,
+    "S2-5": 3,
+    "S2-6": 1
+  },
+  "phase_readiness": {
+    "S2-1": "READY_FOR_IMPLEMENTATION_AUTHORIZATION",
+    "S2-2": "BLOCKED_BY_LATER_DECISIONS",
+    "S2-3": "BLOCKED_BY_LATER_DECISIONS",
+    "S2-4": "BLOCKED_BY_LATER_DECISIONS",
+    "S2-5": "BLOCKED_BY_LATER_DECISIONS",
+    "S2-6": "BLOCKED_BY_LATER_DECISIONS"
   }
 }

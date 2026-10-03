@@ -1292,14 +1292,15 @@ Current project lifecycle status is `COMPLETE`. Preserve the evidence limitation
 
 S2 is `NOT_STARTED`. Do not implement these rules during any unrelated task. Implement them only after the user explicitly starts S2 and the blocking decisions in the canonical specification are resolved for the phase.
 
-- Professor-defined grading components must total exactly 100. TAs may enter only components explicitly permitted by their assignment/permission.
+- Exactly one explicitly designated Lead Professor owns the shared grading structure for each canonical Course + Academic Term and controls structure edits and Submit/Resubmit. Other assigned Professors may enter marks only when explicitly authorized. TAs may enter only the revocable component subset granted by the Lead Professor after a legitimate teaching assignment is verified.
 - Grade workflow: `Draft → Submit → Dean Review → Dean Publish`. A Dean may return work before publication. There is no Department Head approval step.
-- Use the approved 4.0 numeric baseline and continuous bands in `docs/S2_GRADES_TRANSCRIPT_GPA_SPEC.md`. Store/configure them as server-side business data; do not hardcode business thresholds only in Flutter. Resolve the listed configuration scope, precedence, versioning, and precision decisions before their implementation phase.
-- The final-exam minimum ratio is configurable and starts from baseline `0.40`. A final-exam score below the configured minimum yields `FR` under the approved S2 rules.
+- All sections/subsections of a course-term share that one grading structure; each student's marks/results remain tied to the approved enrollment/attempt. Preserve per-attempt historical course/credit/display values and the immutable grading-policy version used.
+- Use the approved 4.0 numeric baseline and continuous bands in `docs/S2_GRADES_TRANSCRIPT_GPA_SPEC.md`. Configuration is a University-global baseline with active College override/fallback for grade bands, GPA points, and final-exam ratio. Store/configure as versioned server-side business data; do not hardcode policy as Flutter authority.
+- The final-exam minimum ratio is configurable and starts from baseline `0.40`. A final-exam score below the configured minimum yields `FR` under the approved S2 rules. Preserve no Parent academic access until a trusted parent/student relationship is modeled and verified server-side.
 - `F`, `FR`, and `ABS` contribute 0 GPA points.
 - Preserve every attempt in the transcript. After a retake, the latest attempt is the one counted by the approved S2 GPA rule; do not erase historical attempts.
 - S2 adds authoritative Academic Progress semantics and an Academic Action Plan triggered by cumulative GPA `< 2.00`.
-- Transcript, GPA, publication/review, progress, and Action Plan behavior remain future until S2 is explicitly authorized. Current legacy read surfaces are not authoritative substitutes. The detailed canonical S2 business contract and phase gates are in `docs/S2_GRADES_TRANSCRIPT_GPA_SPEC.md`; its named open decisions remain blocking for the affected implementation phases.
+- Transcript, GPA, publication/review, progress, and Action Plan behavior remain future until S2 is explicitly authorized. Current legacy read surfaces are not authoritative substitutes. The detailed canonical S2 business contract and phase gates are in `docs/S2_GRADES_TRANSCRIPT_GPA_SPEC.md`; S2-1 decisions are resolved, while later-phase decisions listed there remain blocking for their affected phases.
 
 ---
 

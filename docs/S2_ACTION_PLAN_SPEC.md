@@ -7,6 +7,7 @@ Status: future S2; no lifecycle logic implemented.
 - Trigger eligibility when authoritative cumulative GPA is strictly below 2.00.
 - The Academic Advisor owns plan creation and management for an authorized advisee.
 - Student cannot create or edit a plan; student may read own permitted plan information.
+- Parent academic access remains disabled until a trusted parent/student relationship exists and is verified server-side; S2D-14 is resolved by the current security contract.
 - Advisor role alone is insufficient: server checks assignment/permitted advisee scope on each action.
 - When later authoritative cumulative GPA is >=2.00, the active plan becomes a closed/completed historical plan.
 - Closed plan and its items remain historically visible; do not delete the plan or rewrite transcript history.

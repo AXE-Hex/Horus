@@ -15,15 +15,15 @@ Keep the five domains: Feed, Messages, Courses, University, Profile / More.
 
 ## 2. Approved contract
 
-1. Authorized Professor owns the mark distribution in the applicable course teaching context; no fixed university-wide component percentages.
+1. Exactly one authorized Lead Professor owns the mark distribution for the shared canonical course-term grading context; no fixed university-wide component percentages.
 2. Component maximum is > 0 and <= 100; maxima sum exactly 100. Each mark is >= 0 and <= its maximum.
-3. Professor defines structure, edits marks while editable, and submits.
-4. TA writes only explicitly granted components. TA cannot define structure, change maxima, submit, return, or publish.
+3. The Lead Professor defines/edits structure while editable and Submits/Resubmits. Other assigned Professors gain only explicitly authorized mark-entry permissions.
+4. The Lead Professor grants TAs an explicit, revocable component subset. TA cannot define structure, change maxima/policy, submit/resubmit, return, or publish.
 5. Submit requires valid structure and complete, authorized, enrollment-consistent data, enforced server-side.
-6. States: DRAFT, SUBMITTED, RETURNED, PUBLISHED. Submit: DRAFT/RETURNED → SUBMITTED. Dean may RETURN or PUBLISH from SUBMITTED. RETURNED is editable by authorized Professor and permitted TA.
+6. States: DRAFT, SUBMITTED, RETURNED, PUBLISHED. Submit: DRAFT/RETURNED → SUBMITTED by the Lead Professor. Dean may RETURN or PUBLISH from SUBMITTED. RETURNED is editable by the Lead Professor, explicitly permitted mark-entry Professors, and permitted TAs within their component grants.
 7. Ordinary edit is locked in SUBMITTED. PUBLISHED is final and immutable in S2. No edit, rollback, Dean override, or correction flow. Correction requires a new product decision.
 8. Student access is own PUBLISHED results only. Backend authorization must deny Draft/Submitted/Returned data.
-9. Baseline grade bands and final-exam ratio below are approved business values; configuration resolution and score precision remain implementation decisions.
+9. Baseline grade bands and final-exam ratio below are approved business values. Configuration resolution is approved as University-global baseline with active College override/fallback and immutable policy versions; score precision remains an open implementation decision.
 10. Every attempt remains visible in Transcript. After retake only the latest attempt counts in GPA, including latest F, FR or ABS.
 11. Action Plan trigger is authoritative cumulative GPA < 2.00. Academic Advisor owns creation. Student cannot create. When later authoritative GPA >= 2.00, active plan becomes closed/completed and remains in history. Status naming is open.
 12. S1 registration behavior remains unchanged. S2 ultimately supplies authoritative cumulative GPA using a safe compatibility transition.
@@ -34,16 +34,19 @@ No schema, RLS, RPC, UI, GPA calculation, Action Plan logic or S3 behavior is im
 
 The stable current catalog identifier is courses.id, not course name. Term uses semesters.id when present, with legacy semester text retained. Matching approved enrollment is the source for eligibility. S1 registration rows retain group/section context, but grades does not reference enrollment, offering, group or section.
 
-There is no course_offering entity. S2 must resolve grade-set binding to existing course + term + approved enrollment and decide whether section/group is necessary. Current UNIQUE(student_id, course_id, semester) cannot express same-term multiple delivery or attempt history. Do not introduce a parallel offering model by assumption. S2-1 must approve the minimal attachment model. For retake recognition, courses.id is the current candidate identity; confirm it remains stable across catalog revisions before GPA coding. Do not use display name or silently substitute a changeable code.
+There is no course_offering entity. The canonical grade structure is uniquely scoped by canonical course identity + academic term (`courses.id` + `semesters.id`) and is shared across all sections/subsections of that course-term. Do not duplicate a grading structure because sections differ. Each student's marks/result attach to that student's approved enrollment/academic attempt; the enrollment retains section context. New S2 records use the stable semester ID; legacy semester text is compatibility/migration evidence, not the authority for new grading scope. Do not introduce a parallel offering model. For repeat recognition, `courses.id` is the current stable catalog identity candidate; the separate attempt-equivalence/order decision S2D-08 remains open. Do not use display name or silently substitute a changeable code.
+
+One course-term grading structure is shared across all sections/subsections. S2D-13 resolves one result per unique approved enrollment/attempt. S1 schedules may assign staff per subsection, but grading ownership is governed by an explicit Lead Professor for the shared course-term context, not inferred from `courses.professor_id`, schedule order, or first-created assignment.
 
 ## 4. Component structure
 
-Component labels such as Assignments, Quiz, Midterm, Practical, Project and Final are examples only. Each structure uses distinct stable component identities, labels and maxima. Server enforces positive maxima <=100; sum exactly100; marks in [0,max]; uniqueness within structure/version; correct course/term scope; student/enrollment binding; component grant; server-derived or server-validated total/grade. S2-1 must decide versioning and scope. Legacy fixed columns need not dictate the new model.
+Component labels such as Assignments, Quiz, Midterm, Practical, Project and Final are examples only. Each structure uses distinct stable component identities, labels and maxima. There is exactly one structure per canonical course + academic term, shared across sections/subsections. The explicitly designated Lead Professor owns it. Server enforces positive maxima <=100; sum exactly100; marks in [0,max]; uniqueness within structure/version; correct course/term scope; student/enrollment binding; component grant; server-derived or server-validated total/grade. Implement immutable structure/component versions as required for safe edits and history. Legacy fixed columns need not dictate the new model.
 
 ## 5. Actor and scope contract
 
-- Professor/Lecturer only where current permission allows: assigned course scope; owns structure; enters marks; submits.
-- TA: explicit active course/offering/student and component grant, server-checked. Current TA assignment has no component/term/section dimension, and no default grade-entry grant was found. Do not infer entitlement from role.
+- Lead Professor: one explicitly designated, authorized Professor owns the course-term grading structure, creates/edits it while editable, and submits/resubmits. Lead designation is server-enforced, auditable, and never inferred from list order or first-created assignment. Reassignment preserves ownership history.
+- Other assigned Professors: assignment alone gives no structure or submission authority. They may enter marks only if the final server authorization explicitly grants that capability for the shared grading context.
+- TA: the Lead Professor grants an explicit, revocable subset of components for the grading context. The TA must also have a legitimate teaching assignment in the relevant academic context. The server binds each grant to grading context, TA and component, and checks enrollment and editable state. TAs cannot define structure, change maxima, change policy, submit/resubmit, return, or publish. Current default TA role has no `grades.manage` grant.
 - Dean: return/publish within authorized college scope, no direct mark edits, no Department Head approval. Current general review/course helpers are not the grade-review contract; S2 needs explicit transition permission and scope.
 - Student: own PUBLISHED results and own authorized derived records only.
 - Academic Advisor: assigned/permitted advisees only; owns Action Plan lifecycle. Role label alone is insufficient.
@@ -71,15 +74,15 @@ FR and ABS are special non-numeric codes with 0.00 points, excluded from normal 
 
 ## 7. Configuration
 
-Legacy grade_scales has nullable college_id (global/college-shaped), letter, min_score, max_score, gpa_points, is_passing and uniqueness by (college_id, letter). It does not establish active-scope precedence, effective dates, versioning, history, or a configuration owner workflow. Thus the current source suggests row scopes but does not authoritatively establish configuration resolution.
+Canonical S2 configuration uses a University-global baseline with an authorized College override. Resolution for a course's College is: applicable active College policy, falling back to the University-global policy when no applicable College policy exists. This applies together to numeric bands, GPA-point mapping, and `final_exam_minimum_ratio`. Do not add program, department, or other scope without a new product decision.
 
-S2-1 is blocked on grade-scale/final-ratio scope, precedence, history/version and who can configure them. Do not silently select global, college, department, program or term precedence. Historical results must point to the actual scale version or an approved immutable snapshot.
+Policies are versioned and history-safe. A grading context selects the active policy applicable to its academic term; the server must ensure there is at most one applicable active version per scope and term and fail safely on conflicting configuration. Each result retains an immutable reference to the exact policy version used. Later policy changes must not reinterpret published results. Configuration writes are server-authorized using the existing permission/scope model or an explicitly equivalent scoped permission, and are presented under University → Operations. No Admin Dashboard or client-side business authority is introduced. Current `grade_scales` is only a legacy partial model: its nullable college key has no version/effective resolver, and final-ratio configuration is absent. S2-1 must implement the approved resolver/version contract; this is no longer an open business decision.
 
 ## 8. Total and final threshold
 
 Total = sum of authorized component marks, maximum 100; server derives or validates it. Legacy columns are NUMERIC(5,2), but S2 mark precision and whether band selection uses raw or rounded total are undecided.
 
-Baseline final_exam_minimum_ratio = 0.40. For a student who sat the relevant final, earned final marks / final component maximum strictly below the configured ratio yields FR, even if total otherwise passes. Exactly 0.40 is not below. Example: maximum 30, minimum 12. Configuration is server-side business data, not Flutter constant. Ratio scope/owner is part of S2-1.
+Baseline final_exam_minimum_ratio = 0.40. For a student who sat the relevant final, earned final marks / final component maximum strictly below the configured ratio yields FR, even if total otherwise passes. Exactly 0.40 is not below. Example: maximum 30, minimum 12. Ratio follows the approved University-global baseline + active College override/fallback and immutable version. Configuration is server-side business data, not a Flutter constant; writes require scoped server authorization.
 
 ## 9. Result codes and precedence
 
@@ -92,9 +95,9 @@ Current grades has no exam-sitting/absence or coursework-deprivation field. Do n
 
 ## 10. Workflow and visibility
 
-DRAFT: Professor structure/marks; TA allowed component marks; student sees nothing.
+DRAFT: Lead Professor owns structure and may enter marks; other assigned Professors may enter marks only with explicit permission; TA may enter only granted component marks; student sees nothing.
 SUBMITTED: edits locked; Dean review in scope; student sees nothing.
-RETURNED: authorized Professor/TA may edit under ordinary restrictions; a return reason is optional UX metadata only if existing workflow infrastructure supports it.
+RETURNED: Lead Professor may edit structure and marks; explicitly permitted Professors and TAs may edit only their allowed marks. Lead Professor Resubmits. A return reason is optional UX metadata only if existing workflow infrastructure supports it.
 PUBLISHED: student-visible final result, immutable in S2.
 
 Allowed transitions: DRAFT→SUBMITTED; RETURNED→SUBMITTED; SUBMITTED→RETURNED; SUBMITTED→PUBLISHED. Reject TA transitions, student writes, SUBMITTED→DRAFT and any transition from PUBLISHED. Duplicate requests must be idempotent or return stable already-transitioned conflict without duplicate effects. Publication state is backend/RLS/RPC authoritative, never client-hidden only.
@@ -105,13 +108,13 @@ Subject Result may show the course identity, term, total, final code/letter and 
 
 Transcript is University → Academic Records → Transcript. Preserve all published attempts; a retake adds history and never overwrites/deletes old attempts. Displayed history is distinct from current GPA inclusion: latest attempt counts after retake; prior attempts remain visible but are excluded from current cumulative GPA under the approved rule.
 
-Current grades lacks immutable course name/code/credit/scale snapshots, attempt identity, workflow attribution/history and scale version. S2-1 must decide minimal history-safe references/snapshots and how legacy published rows remain truthful. No new snapshot columns are chosen here.
+Current grades lacks immutable course name/code/credit/scale snapshots, attempt identity, workflow attribution/history and scale version. S2-1 must implement S2D-12: preserve stable course identity, historical credit hours and transcript interpretation values per approved attempt; reference the immutable grading-policy version; and retain workflow actors/timestamps. Legacy published rows without snapshots must remain truthfully identified as legacy data rather than being presented as if the missing historical values were known.
 
 ## 12. GPA and Academic Progress
 
 No authoritative GPA formula exists in current source/docs. The AcademicSummary client helper computes a weighted mean using currently joined course credit_hours and published gpa_points; it is not policy. semester_gpa stores aggregate fields, and S1 consumes official snapshots, but neither establishes formula or rounding.
 
-Before implementing GPA decide formula, included result/enrollment states, treatment of special codes, credit source/history, repeat identity/order, precision and rounding, no-counted-credit behavior. Do not infer generic points-times-credits arithmetic.
+Before implementing GPA decide formula, included result/enrollment states, treatment of special codes, repeat identity/order, precision and rounding, and no-counted-credit behavior. Historical course identity, attempt credit hours, transcript interpretation fields, and grading-policy version are retained per S2D-12; this does not decide the GPA formula. Do not infer generic points-times-credits arithmetic.
 
 Academic Progress may report completed, registered, remaining credits, semester/cumulative GPA, passed/failed courses and completion percentage only from authoritative data. Current course credit and enrollment/grade data exist, but no canonical program-requirements denominator was verified. Do not derive requirements from an arbitrary catalog list.
 
@@ -137,7 +140,7 @@ Reuse existing audit patterns where adequate. Attribute at least submitted_by/at
 
 ## 16. UI and localized terms
 
-Use the existing domains and shared components. Professor workflow hierarchy: structure → student marks → validation → workflow state → Submit. TA sees only permitted mark controls. Dean sees scoped submitted review queue with Return/Publish. Student sees published Subject Result and Academic Records. Advisor sees scoped Action Plan operations. These are information/action hierarchies, not pixel specs.
+Use the existing domains and shared components. The Lead Professor workflow hierarchy is: shared course-term structure → student marks → validation → workflow state → Submit/Resubmit. Other Professors and TAs see only explicitly permitted mark controls. Dean sees scoped submitted review queue with Return/Publish. Student sees published Subject Result and Academic Records. Advisor sees scoped Action Plan operations. These are information/action hierarchies, not pixel specs.
 
 Localize Draft, Submitted, Returned, Published, Subject Result, Transcript, Semester GPA, Cumulative GPA, Academic Progress, Action Plan, ABS and FR. Technical codes remain stable with localized explanations. Do not force backend content into UI locale direction.
 
@@ -147,24 +150,19 @@ A business decision gap is not a source contradiction. These named decisions blo
 
 | ID | Question and evidence | Safe constraint | Blocks |
 |---|---|---|---|
-| S2D-01 | Grade-set offering attachment: current grades has course + optional term, no offering/enrollment/section FK. | Approve course/term/enrollment binding and decide section cardinality; no parallel offering by assumption. | S2-1 |
-| S2D-02 | Configuration scope, active precedence, version/history and authorized owner; legacy college_id nullable but no resolver. | Approve scope and owner; align scale and final ratio. | S2-1 |
-| S2D-03 | Co-teaching ownership; courses.professor_id is singular and course-level. | Confirm one owner or define multi-owner/conflict rule. | S2-1, S2-2 |
 | S2D-04 | Mark/total decimal scale and raw-vs-rounded band comparison; legacy numeric is (5,2). | Approve precision and one deterministic comparison rule. | S2-2, S2-3, S2-4 |
 | S2D-05 | Exact ABS trigger; no result absence/sitting field found. | Identify authoritative S2 event; never infer from null or S3 attendance. | S2-2, S2-3, S2-4 |
 | S2D-06 | Precedence if ABS, FR, and coursework deprivation overlap. | Define mutually exclusive rules or priority. | S2-3, S2-4 |
-| S2D-07 | GPA formula, included attempt/result states, credits, precision, rounding and no-credit behavior. | Academic owner approves; do not assume generic formula. | S2-5 |
+| S2D-07 | GPA formula, included attempt/result states, precision/rounding and no-counted-credit behavior. Historical attempt credits are fixed by S2D-12. | Academic owner approves; do not assume generic formula. | S2-5 |
 | S2D-08 | Stable repeat identity and chronological ordering; course_id candidate, but no attempt sequence or reliable term on every row. | Confirm identity and ordering source; no display-name matching. | S2-5 |
 | S2D-09 | Authoritative program requirements/completion denominator and course equivalence. | Identify curriculum source or defer unsupported progress metric. | S2-5 |
 | S2D-10 | Action Plan lifecycle/status, reactivation and plan-vs-item relation; current item status is not closure. | Approve lifecycle while preserving history. | S2-6 |
-| S2D-11 | TA exact scope and component grant; current TA relation lacks term/section/component grant. | Define server-side component ACL; no role-only permission. | S2-1, S2-2 |
-| S2D-12 | Immutable historic course/credit/scale and transition attribution needs; grades lacks snapshots/version/audit. | Prove existing stable reference or approve minimal history fields. | S2-1, S2-4, S2-5 |
-| S2D-13 | One grade result or multiple where same student has multiple sections for same course/term; current key omits section. | Decide enrollment-to-grade cardinality. | S2-1, S2-2 |
-| S2D-14 | Should the existing parent grants grades.read and students.progress.read permit S2 access to a linked student record, and what authoritative relationship/scope proves that link? Current migration grants these permissions, but no dedicated S2 parent visibility rule was found. | Preserve no student-to-student reads; approve any parent access only with an authoritative linked-student scope and backend policy. | S2-1, S2-4, S2-5 |
+
+S2D-01, S2D-02, S2D-03, S2D-11, and S2D-12 are resolved by the user's approved decisions recorded in the sections above. S2D-13 is resolved by the existing unique approved enrollment contract: one result per student/course/semester enrollment, retaining its selected section context. S2D-14 is resolved by the later security contract: Parent academic-read permissions remain disabled until a trusted parent/student relationship is modeled and verified server-side. Preserve no Parent S2 access. These decisions do not change application/database behavior in this specification phase.
 
 ## 18. Phase gates
 
-S2-1 resolves offering attachment, configuration, ownership, TA scope, audit/history and enrollment cardinality before schema/security/config work. S2-2 resolves structure/entry ownership, TA grants, completeness and precision. S2-3 resolves Dean scope, attribution, concurrency and outcome precedence. S2-4 resolves ABS, precedence, historical data and score precision. S2-5 resolves GPA formula, credit/history source, repeat ordering and program requirements. S2-6 resolves Action Plan lifecycle and advisee audit/scope. S2-7 closes runtime/security/concurrency/regression validation. No phase may silently invent a listed rule.
+S2-1 has no remaining user-decision blockers. Implement the approved course-term shared structure, explicit Lead Professor, Lead-granted TA component access, global-plus-College policy resolver, historical attempt snapshots, enrollment binding, and no-Parent-read policy with server authorization. S2-2 still requires S2D-04/05; S2-3 requires S2D-04/05/06; S2-4 requires S2D-04/05/06; S2-5 requires S2D-07/08/09; S2-6 requires S2D-10. All other phase and security gates remain unchanged. No phase may silently invent an unresolved rule.
 
 ## 19. Contract contradiction check
 

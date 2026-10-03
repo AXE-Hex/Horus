@@ -32,7 +32,7 @@ EXISTING_WORKING = complete current behavior; EXISTING_PARTIAL = persisted/UI/da
 - Catalog identity is courses.id (UUID); courses.code is unique catalog/display code.
 - Term uses semesters.id where populated; legacy semester text remains and some FKs are nullable.
 - enrollments identifies student + course + semester, with a unique constraint for that tuple. S1 stores group/section context on registration records.
-- Teaching assignment is currently a single course-level courses.professor_id plus teaching_assistants(profile_id, professor_id, optional course_id, is_active). No term/section/component grant is present.
+- Teaching assignment includes a single catalog-level courses.professor_id, teaching_assistants(profile_id, professor_id, optional course_id, is_active), and S1 schedule-slot professor_id/teaching_assistant_id assignments scoped to semester and course subsection. No grade-structure owner or term/section/component TA grant is present.
 - No course_offering entity exists. grades has no enrollment/group/section reference; its uniqueness key omits section/attempt identity.
 - Student path: studentGradesProvider → AcademicRepository.getStudentGrades(auth user ID) → grades joined to current courses; provider filters published, and RLS also limits student self-read to published rows.
 - Legacy write path: AcademicRepository.submitGrade upserts fixed fields by student_id/course_id/semester. It is not an S2 workflow.
@@ -40,6 +40,6 @@ EXISTING_WORKING = complete current behavior; EXISTING_PARTIAL = persisted/UI/da
 - Transcript screen reads via studentGradesProvider; getTranscript is another repository method but does not provide attempt history.
 - Action Plan path: actionPlanProvider → getActionPlan; updateActionPlanItem exists.
 
-Current role grant evidence in the RBAC migration includes grades.manage for Professor and Lecturer; the default Teaching Assistant grant includes attendance.manage but not grades.manage; Academic Advisor has students.advise and grades.read; Parent has grades.read and students.progress.read. Current grants are not equivalent to S2 workflow or component permissions. In particular, the generic can_review_student helper plus Parent progress/read grants require S2-1 review before any cross-student academic access is considered safe.
+The initial RBAC seed included Parent grades.read, students.progress.read and attendance.read. The later forward-only migration `20260928222244_close_audit_authorization_findings.sql` explicitly deletes those Parent academic permissions and documents that they remain disabled until a trusted parent/student relationship is modeled and verified. No later migration re-grants them. Treat the later migration as the current repository contract. Generic reviewer policies remain in source, but the default Parent role no longer has the required academic permissions; do not reintroduce them for S2 without an approved trusted relationship policy.
 
 The inventory confirms legacy support, not that S2 has started. GPA formula, workflow, attempt history, and S2 Action Plan lifecycle remain unimplemented.

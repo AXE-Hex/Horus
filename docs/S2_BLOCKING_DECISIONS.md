@@ -1,0 +1,28 @@
+# S2-D0 — S2-1 Blocking Decision Ledger
+
+Status: all seven S2-1 decisions resolved. S2 remains `NOT_STARTED`; no application or database implementation occurred.
+
+The exact seven blockers were extracted from `docs/evidence/s2_spec/s2_contract.json` before applying these final answers. The table preserves that initial set and records the current resolution.
+
+| ID | Type | Initial affected phase(s) | Final resolution | Evidence / implementation constraint | Status |
+|---|---|---|---|---|---|
+| S2D-01 | DATA_MODEL / BUSINESS_POLICY | S2-1 | **A — Shared course-term grading structure.** Exactly one structure per canonical course + academic term, shared across all sections/subsections. | Each mark/result stays attached to the student's approved enrollment/attempt. Do not duplicate a structure by section. | RESOLVED_BY_USER |
+| S2D-02 | BUSINESS_POLICY | S2-1 | **B — University-global baseline with College override.** Active College policy wins; if absent, use University-global policy. Applies to grade bands, GPA points, and final-exam ratio. | Version/history safe; each result references the immutable applicable version. Server-authorized writes; University → Operations entry. Existing global/college RLS scopes remain the permission baseline. | RESOLVED_BY_USER |
+| S2D-03 | BUSINESS_POLICY / DATA_MODEL | S2-1, S2-2 | **B — Explicit Lead Professor.** One authorized Professor owns structure creation/editing and Submit/Resubmit. Other assigned Professors gain only explicitly authorized mark-entry actions. | Lead is explicit, server-enforced, auditable, never inferred from list order/first assignment; reassignment preserves history. | RESOLVED_BY_USER |
+| S2D-11 | SECURITY_POLICY / DATA_MODEL | S2-1, S2-2 | **A — Lead Professor grants component access to a TA.** | TA must have legitimate teaching assignment. Grant identifies grading context, TA, and component; is revocable and server-enforced. TA cannot change structure/policy or workflow state. | RESOLVED_BY_USER |
+| S2D-12 | DATA_MODEL / BUSINESS_POLICY | S2-1, S2-4, S2-5 | **A — Historical attempt snapshots.** | Each attempt retains stable course identity, historical credits, transcript interpretation fields, and immutable grading-policy reference. Later catalog/config edits do not reinterpret prior results. A retake creates a new attempt. | RESOLVED_BY_USER |
+| S2D-13 | DATA_MODEL | S2-1, S2-2 | One result per uniquely approved student/course/term enrollment (academic attempt); selected section remains enrollment context. | Existing `UNIQUE(student_id, course_id, semester)` registration/enrollment constraints establish cardinality. | RESOLVED_BY_EXISTING_CONTRACT |
+| S2D-14 | SECURITY_POLICY | S2-1, S2-4, S2-5 | Parent academic access remains disabled until a trusted parent/student relationship is modeled and verified server-side. | Later migration `20260928222244_close_audit_authorization_findings.sql` removes Parent academic-read permissions and states this restriction. Do not expand Parent access. | RESOLVED_BY_EXISTING_CONTRACT |
+
+## Decision graph after S2-D0
+
+| Phase | Remaining open decisions | Count |
+|---|---|---:|
+| S2-1 | None | 0 |
+| S2-2 | S2D-04, S2D-05 | 2 |
+| S2-3 | S2D-04, S2D-05, S2D-06 | 3 |
+| S2-4 | S2D-04, S2D-05, S2D-06 | 3 |
+| S2-5 | S2D-07, S2D-08, S2D-09 | 3 |
+| S2-6 | S2D-10 | 1 |
+
+No unrelated later-phase decision was resolved by this pass. These are specification decisions only; implementing any S2 phase requires the user's separate explicit authorization.

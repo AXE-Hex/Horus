@@ -13,20 +13,22 @@ Current source includes permission catalog codes grades.manage, grades.read, stu
 | Operation | Required server validation |
 |---|---|
 | Read student Subject Result / Transcript / GPA | auth.uid() is the student, grades.read, published result only; advisor/staff reads are separate scoped endpoints and cannot broaden student self-read. |
-| Professor structure/marks | grades-specific permission plus active assigned professor for the exact offering; student in approved matching enrollment; editable state; component identity/version valid. |
-| TA mark entry | active TA assignment plus explicit component grant for exact course/offering and student enrollment; state editable. Deny structure, max-mark, submit, return, publish writes. Existing TA attendance permission does not imply grade permission. |
+| Lead Professor structure/submit | S2-specific grade permission plus explicit, active Lead assignment for the shared course-term context; verify current identity, permission, state, and context on each write/submit/resubmit. Lead assignment is never inferred from `courses.professor_id`, schedule order, or first-created assignment. |
+| Other assigned Professor marks | Require active assignment to the relevant academic context plus an explicit server permission for mark entry; assignment alone does not grant structure or Submit/Resubmit rights. Student must belong to the approved enrollment and state must be editable. |
+| TA mark entry | TA must have a legitimate teaching assignment in the academic context and an explicit, revocable component grant created by that context's Lead Professor. Bind grant to grading context + TA + component; validate student enrollment and editable state on every write. Deny structure, maximum, policy, submit/resubmit, return, publish writes. Existing TA attendance permission does not imply grade permission. |
 | Submit | Server verifies structure total, score bounds, mark completeness/authorization, matching enrollment/cardinality and current DRAFT/RETURNED state; atomically locks edits and records actor/time. |
 | Dean review/return/publish | Explicit grade-review/publish permission; college scope resolved from actual course → department → college; submitted state; only RETURN or PUBLISH; Dean cannot edit marks. No Department Head step. |
 | Academic Progress / Action Plan | Self-read for student; advisor operation requires students.advise and an explicitly assigned/permitted advisee. No role-only or broad department visibility for Action Plan. |
-| Config changes | Dedicated configuration permission and approved scope/precedence. Professor structure ownership does not imply authority to change grade scale or final ratio. |
+| Config changes | Global baseline with active College override and global fallback applies to grade bands, GPA points, and final-exam ratio. Each result retains the immutable effective version. Preserve existing writer scopes as evidence: global-shaped `grade_scales` rows require `colleges.manage`; college rows require matching profile college plus `departments.manage`, or use an explicitly equivalent scoped server permission. Entry belongs under University → Operations. Professor/Lead ownership does not imply configuration authority. |
 
 ## Scope and role findings
 
-- Professor write scope is current course assignment (courses.professor_id), which is course-level and singular; future S2 needs term/offering binding.
+- The grading context is shared canonical course + academic term across sections. Its Lead Professor must be explicitly designated and server-enforced; current catalog and schedule assignments do not themselves establish the Lead.
 - can_teach_course includes active TA relation but does not authorize any particular component by itself.
+- Preserve Lead reassignment history. Reassignment cannot rewrite prior ownership events or alter a published result.
 - Current dean role has scoped institution-management grants, but no grade-specific publish contract. Existing can_review_student is a general review helper, not a replacement for the S2 grade-review action.
 - Current advisor scope is represented by profile advisor_id, students.advise and can_review_student; future Action Plan operations must remain limited to that assigned/permitted student.
-- The current role seed grants parent grades.read and students.progress.read. No S2 parent-to-student visibility contract or explicit linked-student authorization was established here; resolve S2D-14 before exposing S2 records to that role.
+- Parent academic-read permissions remain disabled under `20260928222244_close_audit_authorization_findings.sql` until a trusted parent/student relationship is modeled and verified. Preserve no Parent S2 academic access. Generic scoped review policies are not a parent relationship.
 - Student queries must never rely only on provider filtering. RLS must filter unpublished rows before data reaches the client.
 - Other roles receive no new grades powers by virtue of role names.
 
@@ -45,4 +47,4 @@ Current source includes permission catalog codes grades.manage, grades.read, stu
 
 ## Security acceptance
 
-Tests must prove authorized and unauthorized access by role plus concrete scope: cross-college Dean denied, unassigned Professor denied, TA with unrelated course/component denied, student cross-read denied, student unpublished read denied, unassigned advisor denied, inactive/banned/expired identity denied, and direct route/RPC calls cannot bypass policy. These are planned S2 tests, not existing certification.
+Tests must prove authorized and unauthorized access by role plus concrete scope: cross-college Dean denied, non-lead Professor structure/submit denied, unassigned Professor denied, TA with unrelated course/component denied, revoked TA component grant denied, student cross-read denied, student unpublished read denied, Parent cross-student academic read denied absent a trusted relationship contract, unassigned advisor denied, inactive/banned/expired identity denied, and direct route/RPC calls cannot bypass policy. These are planned S2 tests, not existing certification.
