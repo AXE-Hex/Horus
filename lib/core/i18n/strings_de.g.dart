@@ -569,6 +569,7 @@ class _TranslationsForumsDe extends TranslationsForumsEn {
 
 	// Translations
 	@override String get title => 'Foren';
+	@override String get no_forums => 'Es sind keine Foren verfügbar.';
 }
 
 // Path: feed
@@ -1426,6 +1427,10 @@ class _TranslationsMessagingDe extends TranslationsMessagingEn {
 	@override String get load_older => 'Ältere Nachrichten laden';
 	@override String get refresh => 'Nachrichten aktualisieren';
 	@override String get load_more => 'Weitere Chats laden';
+	@override String get unread => 'Ungelesen';
+	@override String get you => 'Du';
+	@override String get info_unavailable => 'Informationen zu dieser Unterhaltung sind nicht verfügbar.';
+	@override String participant_count({required Object count}) => 'Mitglieder: ${count}';
 }
 
 // Path: onboarding.language
@@ -2482,6 +2487,7 @@ extension on TranslationsDe {
 			'security.sessions' => 'Aktive Sitzungen',
 			'tutorials.title' => 'Tutorials & Leitfäden',
 			'forums.title' => 'Foren',
+			'forums.no_forums' => 'Es sind keine Foren verfügbar.',
 			'feed.hours_ago' => 'Vor Stunden',
 			'feed.likes' => 'mag',
 			'feed.caption_sample' => 'Dies ist eine Beispielbeschriftung für einen Beitrag',
@@ -2537,9 +2543,9 @@ extension on TranslationsDe {
 			'professor.preparing_announcement' => 'Ankündigung wird vorbereitet...',
 			'professor.active_tas_count' => ({required Object count}) => '${count}Aktive TAs',
 			'professor.total_students_count' => ({required Object count}) => '${count}Gesamtzahl der Studierenden',
-			'professor.no_groups' => 'Keine Gruppen verfügbar',
 			_ => null,
 		} ?? switch (path) {
+			'professor.no_groups' => 'Keine Gruppen verfügbar',
 			'professor.select_all' => 'Wählen Sie „Alle“ aus',
 			'professor.activating' => ({required Object target}) => 'Aktivieren:${target}',
 			'professor.action_clicked' => ({required Object action}) => 'Angeklickt:${action}',
@@ -3051,9 +3057,9 @@ extension on TranslationsDe {
 			'students.subject_results' => 'Betreffergebnisse',
 			'students.action_plan' => 'Studienplan',
 			'students.grades' => 'Noten',
-			'students.courses' => 'Kurse',
 			_ => null,
 		} ?? switch (path) {
+			'students.courses' => 'Kurse',
 			'students.attendance' => 'Teilnahme',
 			'students.registration' => 'Anmeldung',
 			'students.invoices' => 'Rechnungen',
@@ -3307,6 +3313,10 @@ extension on TranslationsDe {
 			'messaging.load_older' => 'Ältere Nachrichten laden',
 			'messaging.refresh' => 'Nachrichten aktualisieren',
 			'messaging.load_more' => 'Weitere Chats laden',
+			'messaging.unread' => 'Ungelesen',
+			'messaging.you' => 'Du',
+			'messaging.info_unavailable' => 'Informationen zu dieser Unterhaltung sind nicht verfügbar.',
+			'messaging.participant_count' => ({required Object count}) => 'Mitglieder: ${count}',
 			_ => null,
 		};
 	}

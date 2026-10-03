@@ -7,6 +7,25 @@ final conversationsProvider =
       (ref) => ref.watch(conversationRepositoryProvider).getConversations(),
     );
 
+/// Compatibility lookup for the legacy professor TA-team route. The route
+/// keeps its existing profile payload and resolves to the shared conversation
+/// record/thread implementation.
+final professorTeamConversationProvider = FutureProvider.autoDispose
+    .family<ConversationRecord?, String>((ref, professorId) async {
+      final conversations = await ref
+          .watch(conversationRepositoryProvider)
+          .getConversations();
+      for (final conversation in conversations) {
+        if (conversation.isGroup &&
+            conversation.members.any(
+              (member) => member.userId == professorId,
+            )) {
+          return conversation;
+        }
+      }
+      return null;
+    });
+
 final conversationProvider = FutureProvider.autoDispose
     .family<ConversationRecord?, String>(
       (ref, id) =>

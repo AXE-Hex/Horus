@@ -569,6 +569,7 @@ class _TranslationsForumsZh extends TranslationsForumsEn {
 
 	// Translations
 	@override String get title => '论坛';
+	@override String get no_forums => '暂无可用论坛。';
 }
 
 // Path: feed
@@ -1426,6 +1427,10 @@ class _TranslationsMessagingZh extends TranslationsMessagingEn {
 	@override String get load_older => '加载更早的消息';
 	@override String get refresh => '刷新消息';
 	@override String get load_more => '加载更多对话';
+	@override String get unread => '未读';
+	@override String get you => '你';
+	@override String get info_unavailable => '会话信息不可用。';
+	@override String participant_count({required Object count}) => '成员：${count}';
 }
 
 // Path: onboarding.language
@@ -2482,6 +2487,7 @@ extension on TranslationsZh {
 			'security.sessions' => '活动会话',
 			'tutorials.title' => '教程与指南',
 			'forums.title' => '论坛',
+			'forums.no_forums' => '暂无可用论坛。',
 			'feed.likes' => '喜欢',
 			'feed.hours_ago' => '几小时前',
 			'feed.caption_sample' => '这是帖子的示例标题',
@@ -2537,9 +2543,9 @@ extension on TranslationsZh {
 			'professor.weekly_slots_count' => ({required Object count}) => '${count}每周时段',
 			'professor.select_all' => '选择全部',
 			'professor.announcement_to' => ({required Object count}) => '向${count}公告',
-			'professor.no_groups' => '没有可用的组',
 			_ => null,
 		} ?? switch (path) {
+			'professor.no_groups' => '没有可用的组',
 			'professor.preparing_announcement' => '正在准备公告...',
 			'professor.selected_count' => ({required Object count}) => '${count}已选择',
 			'professor.activating' => ({required Object target}) => '激活：${target}',
@@ -3051,9 +3057,9 @@ extension on TranslationsZh {
 			'students.subject_results' => '科目结果',
 			'students.grades' => '成绩',
 			'students.courses' => '课程',
-			'students.schedule' => '日程',
 			_ => null,
 		} ?? switch (path) {
+			'students.schedule' => '日程',
 			'students.action_plan' => '学位计划',
 			'students.attendance' => '出席率',
 			'students.exam_schedule' => '考试时间表',
@@ -3307,6 +3313,10 @@ extension on TranslationsZh {
 			'messaging.load_older' => '加载更早的消息',
 			'messaging.refresh' => '刷新消息',
 			'messaging.load_more' => '加载更多对话',
+			'messaging.unread' => '未读',
+			'messaging.you' => '你',
+			'messaging.info_unavailable' => '会话信息不可用。',
+			'messaging.participant_count' => ({required Object count}) => '成员：${count}',
 			_ => null,
 		};
 	}

@@ -345,7 +345,7 @@
       "forums.access"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ACAD-010",
@@ -358,7 +358,7 @@
       "forums.access"
     ],
     "backend_path": "NO OPERATION IN CALLBACK. No info-specific backend operation identified.; handler onPressed: () {},; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "DOCUMENTED_EXISTING_DEBT"
   },
   {
     "current_screen": "ACAD-010",
@@ -371,7 +371,7 @@
       "forums.access"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => HapticFeedback.selectionClick(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — local/UI operation; NONE — no backend operation in traced callback",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ACAD-010",
@@ -384,7 +384,7 @@
       "forums.access"
     ],
     "backend_path": "TextField.onSubmitted → _sendMessage → ConversationRepository.sendMessage → `_loadMessages`.; handler onSubmitted: (_) => _sendMessage(),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/messaging/data/repositories/conversation_repository.dart; features/messaging/data/repositories/conversation_repository.dart; INSERT messages(conversation_id,sender_id,content), returning message projection; conversation membership and sender identity constrained by RLS.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ACAD-010",
@@ -397,7 +397,7 @@
       "forums.access"
     ],
     "backend_path": "Send IconButton → _sendMessage → ConversationRepository.sendMessage → `_loadMessages`.; handler onPressed: _conversationId == null || _isSending; UNKNOWN_AFTER_TRACE — see source action row; lib/features/messaging/data/repositories/conversation_repository.dart; features/messaging/data/repositories/conversation_repository.dart; INSERT messages(conversation_id,sender_id,content); member/sender scoped RLS.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ACAD-011",
@@ -1444,7 +1444,7 @@
       "forums.access"
     ],
     "backend_path": "SELECT conversations is repeated by FutureProvider; handler clear pagination/selection then invalidate(conversationsProvider); conversationsProvider invalidation; NONE; SELECT conversations is repeated by FutureProvider",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "MESS-031",
@@ -1457,7 +1457,7 @@
       "forums.access"
     ],
     "backend_path": "SELECT conversations nested members/profiles range offset..offset+29; handler _loadMore → ConversationRepository.getConversations(offset...); conversationRepositoryProvider; lib/features/messaging/data/repositories/conversation_repository.dart; features/messaging/data/repositories/conversation_repository.dart; SELECT conversations nested members/profiles range offset..offset+29",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "MESS-031",
@@ -1470,7 +1470,7 @@
       "forums.access"
     ],
     "backend_path": "NONE; child route/view performs data reads; handler compact pushes /conversations/<id>; wide stores local _selected and embeds thread; NONE — navigation or local selection; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "MESS-031",
@@ -1483,7 +1483,7 @@
       "forums.access"
     ],
     "backend_path": "NONE; handler forwards selected ConversationRecord to parent callback; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "MESS-031",
@@ -1496,7 +1496,7 @@
       "forums.access"
     ],
     "backend_path": "SELECT conversations repeats; handler _refresh clears local pagination and invalidates conversationsProvider; conversationsProvider invalidation; NONE; SELECT conversations repeats",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "MESS-032",
@@ -1509,7 +1509,7 @@
       "forums.access"
     ],
     "backend_path": "NONE; handler context.backToHorus(); UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "MESS-032",
@@ -1522,7 +1522,7 @@
       "forums.access"
     ],
     "backend_path": "SELECT messages query repeated; handler invalidate(messagesProvider(record.id)); messagesProvider invalidation; NONE; SELECT messages query repeated",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "MESS-032",
@@ -1535,7 +1535,7 @@
       "forums.access"
     ],
     "backend_path": "SELECT messages query repeated; handler invalidate(messagesProvider(conversation.id)); messagesProvider invalidation; NONE; SELECT messages query repeated",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "MESS-032",
@@ -1548,7 +1548,7 @@
       "forums.access"
     ],
     "backend_path": "SELECT messages by conversation_id, created_at before cursor; limit 50; handler _loadOlder → ConversationRepository.getMessages(before:last.createdAt); conversationRepositoryProvider; lib/features/messaging/data/repositories/conversation_repository.dart; features/messaging/data/repositories/conversation_repository.dart; SELECT messages by conversation_id, created_at before cursor; limit 50",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "MESS-032",
@@ -1561,7 +1561,7 @@
       "forums.access"
     ],
     "backend_path": "INSERT messages with current uid/conversation/content; handler _send → ConversationRepository.sendMessage → invalidate messages/conversations; conversationRepositoryProvider; messagesProvider; conversationsProvider; lib/features/messaging/data/repositories/conversation_repository.dart; features/messaging/data/repositories/conversation_repository.dart; INSERT messages with current uid/conversation/content",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "MESS-032",
@@ -1574,7 +1574,7 @@
       "forums.access"
     ],
     "backend_path": "INSERT messages with current uid/conversation/content; handler _send → ConversationRepository.sendMessage → invalidate messages/conversations; conversationRepositoryProvider; messagesProvider; conversationsProvider; lib/features/messaging/data/repositories/conversation_repository.dart; features/messaging/data/repositories/conversation_repository.dart; INSERT messages with current uid/conversation/content",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "MESS-032",
@@ -1587,7 +1587,7 @@
       "forums.access"
     ],
     "backend_path": "SELECT messages query repeats; handler invalidate(messagesProvider(conversation.id)); messagesProvider invalidation; NONE; SELECT messages query repeats",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ONBO-033",
@@ -1920,7 +1920,7 @@
       "forums.access"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "SHAR-048",
@@ -1933,7 +1933,7 @@
       "forums.access"
     ],
     "backend_path": "NO OPERATION IN CALLBACK. Forums list SELECT exists in SharedRepository; no detail operation/route identified.; handler onTap: () {},; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "DOCUMENTED_EXISTING_DEBT"
   },
   {
     "current_screen": "SHAR-049",

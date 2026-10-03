@@ -1,64 +1,145 @@
-import 'package:horus/core/router/back_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/theme/app_colors.dart';
+import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/core/utils/responsive_helper.dart';
 import 'package:horus/features/messaging/data/repositories/conversation_repository.dart';
 import 'package:horus/features/messaging/presentation/providers/conversation_provider.dart';
+import 'package:horus/features/messaging/presentation/screens/conversation_list_screen.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 import 'package:intl/intl.dart';
 
 class ConversationThreadScreen extends ConsumerWidget {
-  const ConversationThreadScreen({super.key, required this.conversationId});
+  const ConversationThreadScreen({
+    super.key,
+    required this.conversationId,
+    this.initialConversation,
+    this.legacyProfessorContext = false,
+  });
 
   final String conversationId;
+  final ConversationRecord? initialConversation;
+  final bool legacyProfessorContext;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final conversation = ref.watch(conversationProvider(conversationId));
+    final conversation = initialConversation == null
+        ? ref.watch(conversationProvider(conversationId))
+        : AsyncValue.data(initialConversation);
+
     return conversation.when(
-      loading: () =>
-          const Scaffold(body: Center(child: CircularProgressIndicator())),
+      loading: () => const Scaffold(body: HorusLoadingState()),
       error: (_, _) => Scaffold(
         appBar: AppBar(leading: const BackButton()),
-        body: Center(child: Text(t.shared.error)),
+        body: HorusErrorState(
+          message: t.shared.error,
+          onRetry: () => ref.invalidate(conversationProvider(conversationId)),
+        ),
       ),
       data: (record) {
         if (record == null) {
           return Scaffold(
             appBar: AppBar(leading: const BackButton()),
-            body: Center(
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpacing.xl),
-                child: Text(
-                  t.messaging.unavailable,
-                  textAlign: TextAlign.center,
-                ),
-              ),
+            body: HorusEmptyState(
+              icon: Icons.lock_outline,
+              title: t.messaging.unavailable,
             ),
           );
         }
-        return Scaffold(
-          appBar: AppBar(
-            leading: BackButton(onPressed: () => context.backToHorus()),
-            title: _ConversationTitle(conversation: record),
-            actions: [
-              IconButton(
-                tooltip: t.messaging.refresh,
-                onPressed: () => ref.invalidate(messagesProvider(record.id)),
-                icon: const Icon(Icons.refresh_rounded),
-              ),
-              const SizedBox(width: AppSpacing.sm),
-            ],
-          ),
-          body: ConversationThreadView(conversation: record),
+
+        return LayoutBuilder(
+          builder: (context, constraints) {
+            final masterDetail =
+                constraints.maxWidth >=
+                ResponsiveHelper.compactBreakpoint + AppSpacing.xxl;
+            final thread = ConversationThreadView(
+              key: ValueKey(record.id),
+              conversation: record,
+            );
+            final detail = Scaffold(
+              appBar: _conversationAppBar(context, ref, record),
+              body: thread,
+            );
+
+            if (!masterDetail) return detail;
+
+            final listWidth =
+                constraints.maxWidth >= ResponsiveHelper.mediumBreakpoint
+                ? AppLayout.detailPanelWidth
+                : AppLayout.minimumCardWidth;
+            return Row(
+              children: [
+                SizedBox(
+                  width: listWidth,
+                  child: ConversationListScreen(
+                    embedded: true,
+                    selectedConversationId: record.id,
+                  ),
+                ),
+                const VerticalDivider(width: 1),
+                Expanded(child: detail),
+              ],
+            );
+          },
         );
       },
     );
   }
+
+  AppBar _conversationAppBar(
+    BuildContext context,
+    WidgetRef ref,
+    ConversationRecord record,
+  ) => AppBar(
+    leading: BackButton(onPressed: () => context.backToHorus()),
+    title: legacyProfessorContext
+        ? _ProfessorTeamTitle(conversation: record)
+        : _ConversationTitle(conversation: record),
+    actions: [
+      if (legacyProfessorContext)
+        IconButton(
+          tooltip: t.messaging.info_unavailable,
+          onPressed: null,
+          icon: const Icon(Icons.info_outline_rounded),
+        ),
+      IconButton(
+        tooltip: t.messaging.refresh,
+        onPressed: () => ref.invalidate(messagesProvider(record.id)),
+        icon: const Icon(Icons.refresh_rounded),
+      ),
+      const SizedBox(width: AppSpacing.sm),
+    ],
+  );
+}
+
+class _ProfessorTeamTitle extends StatelessWidget {
+  const _ProfessorTeamTitle({required this.conversation});
+
+  final ConversationRecord conversation;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Text(t.academic.ta_team_chat, maxLines: 1),
+      Text(
+        t.messaging.participant_count(count: conversation.members.length),
+        maxLines: 1,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
+      ),
+    ],
+  );
 }
 
 class ConversationThreadView extends ConsumerStatefulWidget {
@@ -126,6 +207,7 @@ class _ConversationThreadViewState
       ref.invalidate(messagesProvider(widget.conversation.id));
       ref.invalidate(conversationsProvider);
     } catch (_) {
+      // Keep the draft in the composer so the user can retry.
       _showMessage(t.messaging.send_failed);
     } finally {
       if (mounted) setState(() => _sending = false);
@@ -144,11 +226,9 @@ class _ConversationThreadViewState
           );
       if (!mounted) return;
       setState(() {
+        final knownIds = loadedMessages.map((message) => message.id).toSet();
         _olderMessages.addAll(
-          page.where(
-            (message) =>
-                !_olderMessages.any((existing) => existing.id == message.id),
-          ),
+          page.where((message) => knownIds.add(message.id)),
         );
         _hasOlder = page.length == 50;
       });
@@ -204,29 +284,32 @@ class _ConversationThreadViewState
           ),
         Expanded(
           child: messagesAsync.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, _) => _MessageLoadError(
+            loading: () => const HorusLoadingState(),
+            error: (_, _) => HorusErrorState(
+              message: t.shared.error,
               onRetry: () =>
                   ref.invalidate(messagesProvider(widget.conversation.id)),
             ),
             data: (latest) {
               if (latest.isEmpty && _olderMessages.isEmpty) {
-                return Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(AppSpacing.xl),
-                    child: Text(
-                      t.messaging.no_messages,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
+                return HorusEmptyState(
+                  icon: Icons.chat_bubble_outline_rounded,
+                  title: t.messaging.no_messages,
                 );
               }
-              final messages = [...latest, ..._olderMessages];
+              final knownIds = latest.map((message) => message.id).toSet();
+              final messages = [
+                ...latest,
+                ..._olderMessages.where((message) => knownIds.add(message.id)),
+              ];
               final showOlderControl = _hasOlder && latest.length == 50;
               return RefreshIndicator(
                 onRefresh: () async =>
                     ref.invalidate(messagesProvider(widget.conversation.id)),
                 child: ListView.builder(
+                  key: PageStorageKey<String>(
+                    'messages-${widget.conversation.id}',
+                  ),
                   reverse: true,
                   padding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.lg,
@@ -242,12 +325,7 @@ class _ConversationThreadViewState
                               ? null
                               : () => _loadOlder(messages),
                           child: _loadingOlder
-                              ? const SizedBox.square(
-                                  dimension: 18,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                  ),
-                                )
+                              ? const HorusLoadingState(inline: true)
                               : Text(t.messaging.load_older),
                         ),
                       );
@@ -255,7 +333,6 @@ class _ConversationThreadViewState
                     return _MessageBubble(
                       message: messages[index],
                       currentUserId: currentUserId,
-                      isGroup: widget.conversation.isGroup,
                     );
                   },
                 ),
@@ -294,79 +371,85 @@ class _ConversationTitle extends ConsumerWidget {
 }
 
 class _MessageBubble extends StatelessWidget {
-  const _MessageBubble({
-    required this.message,
-    required this.currentUserId,
-    required this.isGroup,
-  });
+  const _MessageBubble({required this.message, required this.currentUserId});
 
   final MessageRecord message;
   final String? currentUserId;
-  final bool isGroup;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final own = message.senderId == currentUserId;
+    final sender = own
+        ? t.messaging.you
+        : (message.sender?.fullName ?? t.extracted.user);
     final background = own
         ? (theme.brightness == Brightness.dark
               ? AppColors.navy600
               : AppColors.navy700)
-        : theme.colorScheme.surface;
+        : theme.colorScheme.surfaceContainerLow;
     final foreground = own ? AppColors.white : theme.colorScheme.onSurface;
     final alignment = own
         ? AlignmentDirectional.centerEnd
         : AlignmentDirectional.centerStart;
 
-    return Align(
-      alignment: alignment,
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 560),
-        child: Container(
-          margin: const EdgeInsets.symmetric(vertical: 4),
-          padding: const EdgeInsets.fromLTRB(14, 10, 12, 7),
-          decoration: BoxDecoration(
-            color: background,
-            borderRadius: BorderRadiusDirectional.only(
-              topStart: const Radius.circular(16),
-              topEnd: const Radius.circular(16),
-              bottomStart: Radius.circular(own ? 16 : 4),
-              bottomEnd: Radius.circular(own ? 4 : 16),
+    return Semantics(
+      container: true,
+      child: Align(
+        alignment: alignment,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Container(
+            margin: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+            padding: const EdgeInsetsDirectional.fromSTEB(
+              AppSpacing.md,
+              AppSpacing.sm,
+              AppSpacing.md,
+              AppSpacing.xs,
             ),
-            border: own
-                ? null
-                : Border.all(color: theme.colorScheme.outlineVariant),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (isGroup && !own && message.sender?.fullName != null) ...[
+            decoration: BoxDecoration(
+              color: background,
+              borderRadius: BorderRadiusDirectional.only(
+                topStart: const Radius.circular(AppRadius.xl),
+                topEnd: const Radius.circular(AppRadius.xl),
+                bottomStart: Radius.circular(own ? AppRadius.xl : AppRadius.xs),
+                bottomEnd: Radius.circular(own ? AppRadius.xs : AppRadius.xl),
+              ),
+              border: own
+                  ? null
+                  : Border.all(color: theme.colorScheme.outlineVariant),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
                 Text(
-                  message.sender!.fullName,
+                  sender,
                   style: theme.textTheme.labelSmall?.copyWith(
-                    color: theme.colorScheme.primary,
+                    color: own ? AppColors.white : theme.colorScheme.primary,
                     fontWeight: FontWeight.w700,
                   ),
                 ),
-                const SizedBox(height: 3),
-              ],
-              Text(
-                message.content,
-                style: theme.textTheme.bodyMedium?.copyWith(color: foreground),
-              ),
-              const SizedBox(height: 4),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: Text(
-                  DateFormat.Hm(
-                    Localizations.localeOf(context).toString(),
-                  ).format(message.createdAt.toLocal()),
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: foreground.withValues(alpha: 0.7),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  message.content,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: foreground,
                   ),
                 ),
-              ),
-            ],
+                const SizedBox(height: AppSpacing.xs),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Text(
+                    DateFormat.Hm(
+                      Localizations.localeOf(context).toString(),
+                    ).format(message.createdAt.toLocal()),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: foreground.withValues(alpha: 0.7),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -393,7 +476,7 @@ class _MessageComposer extends StatelessWidget {
     child: Material(
       color: Theme.of(context).colorScheme.surface,
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
+        padding: const EdgeInsetsDirectional.fromSTEB(
           AppSpacing.md,
           AppSpacing.sm,
           AppSpacing.md,
@@ -406,6 +489,7 @@ class _MessageComposer extends StatelessWidget {
               child: TextField(
                 controller: controller,
                 focusNode: focusNode,
+                readOnly: isSending,
                 minLines: 1,
                 maxLines: 5,
                 textCapitalization: TextCapitalization.sentences,
@@ -414,7 +498,7 @@ class _MessageComposer extends StatelessWidget {
                 decoration: InputDecoration(
                   hintText: t.messaging.message_hint,
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(24),
+                    borderRadius: BorderRadius.circular(AppRadius.full),
                   ),
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: AppSpacing.lg,
@@ -424,37 +508,29 @@ class _MessageComposer extends StatelessWidget {
               ),
             ),
             const SizedBox(width: AppSpacing.sm),
-            IconButton.filled(
-              tooltip: t.academic.send_message,
-              onPressed: isSending ? null : onSend,
-              icon: isSending
-                  ? const SizedBox.square(
-                      dimension: 18,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : const Icon(Icons.send_rounded),
+            ValueListenableBuilder<TextEditingValue>(
+              valueListenable: controller,
+              builder: (context, value, _) {
+                final enabled = value.text.trim().isNotEmpty && !isSending;
+                return IconButton.filled(
+                  tooltip: t.academic.send_message,
+                  constraints: const BoxConstraints.tightFor(
+                    width: AppLayout.minimumTouchTarget,
+                    height: AppLayout.minimumTouchTarget,
+                  ),
+                  onPressed: enabled ? onSend : null,
+                  icon: isSending
+                      ? const SizedBox.square(
+                          dimension: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : const Icon(Icons.send_rounded),
+                );
+              },
             ),
           ],
         ),
       ),
-    ),
-  );
-}
-
-class _MessageLoadError extends StatelessWidget {
-  const _MessageLoadError({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(t.shared.error),
-        const SizedBox(height: AppSpacing.md),
-        OutlinedButton(onPressed: onRetry, child: Text(t.shared.retry)),
-      ],
     ),
   );
 }

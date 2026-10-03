@@ -561,7 +561,8 @@
     "title": "Tutorials & Leitfäden"
   },
   "forums": {
-    "title": "Foren"
+    "title": "Foren",
+    "no_forums": "Es sind keine Foren verfügbar."
   },
   "feed": {
     "hours_ago": "Vor Stunden",
@@ -1414,6 +1415,10 @@
     "send_failed": "Die Nachricht konnte nicht gesendet werden. Prüfe die Verbindung und versuche es erneut.",
     "load_older": "Ältere Nachrichten laden",
     "refresh": "Nachrichten aktualisieren",
-    "load_more": "Weitere Chats laden"
+    "load_more": "Weitere Chats laden",
+    "unread": "Ungelesen",
+    "you": "Du",
+    "info_unavailable": "Informationen zu dieser Unterhaltung sind nicht verfügbar.",
+    "participant_count": "Mitglieder: ${count}"
   }
 }

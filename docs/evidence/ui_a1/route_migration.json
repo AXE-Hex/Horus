@@ -298,7 +298,7 @@
     "future_domain": "MESSAGES",
     "future_route_proposal": "/messages/:conversationId",
     "route_decision": "MERGE_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED_WITH_COMPATIBILITY",
     "future_state_strategy": "PATH_ID + FETCH_BY_ID; retain a serializable route-state fallback only for unsaved transient context",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
     "missing_state_behavior_current": "RouteArgumentRecoveryScreen"
@@ -2405,7 +2405,7 @@
     "future_domain": "MESSAGES",
     "future_route_proposal": "/messages",
     "route_decision": "KEEP_PATH",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
     "missing_state_behavior_current": "N/A"
@@ -2442,7 +2442,7 @@
     "future_domain": "MESSAGES",
     "future_route_proposal": "/messages/:conversationId",
     "route_decision": "KEEP_PATH",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
     "missing_state_behavior_current": "No screen-state payload missing; redirect/error behavior is defined in the route/target source."
@@ -2479,7 +2479,7 @@
     "future_domain": "MESSAGES",
     "future_route_proposal": "/forums",
     "route_decision": "MERGE_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
     "missing_state_behavior_current": "N/A"

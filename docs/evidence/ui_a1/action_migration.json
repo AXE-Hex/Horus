@@ -759,8 +759,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact screen/action test match located",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget/router: test/features/messaging/conversation_responsive_layout_test.dart; no action-specific runtime E2E test.",
     "runtime_e2e_verified": false
   },
   {
@@ -788,8 +788,8 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise.",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact screen/action test match located",
+    "decision_state": "DOCUMENTED_EXISTING_DEBT",
+    "test_coverage": "Widget/router: test/features/messaging/conversation_responsive_layout_test.dart; no action-specific runtime E2E test.",
     "runtime_e2e_verified": false
   },
   {
@@ -817,8 +817,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact screen/action test match located",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget/router: test/features/messaging/conversation_responsive_layout_test.dart; no action-specific runtime E2E test.",
     "runtime_e2e_verified": false
   },
   {
@@ -846,8 +846,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact screen/action test match located",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget: test/features/messaging/conversation_thread_migration_test.dart — successful trimmed send and draft clear.",
     "runtime_e2e_verified": false
   },
   {
@@ -875,8 +875,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact screen/action test match located",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget: test/features/messaging/conversation_thread_migration_test.dart — successful send through shared composer.",
     "runtime_e2e_verified": false
   },
   {
@@ -3202,8 +3202,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact widget/action test match located",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget/router: test/features/messaging/conversation_responsive_layout_test.dart; no action-specific runtime E2E test.",
     "runtime_e2e_verified": false
   },
   {
@@ -3231,8 +3231,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "conversation_responsive_layout_test.dart does not tap load more; no repository action test",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget/router: test/features/messaging/conversation_responsive_layout_test.dart; no action-specific runtime E2E test.",
     "runtime_e2e_verified": false
   },
   {
@@ -3260,8 +3260,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "conversation_responsive_layout_test.dart tests layout/list fixture; route_guard_test.dart tests route capability, not row tap",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget: test/features/messaging/conversation_responsive_layout_test.dart — compact/medium/expanded list and detail rendering.",
     "runtime_e2e_verified": false
   },
   {
@@ -3289,8 +3289,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact widget/action test match located",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget/router: test/features/messaging/conversation_responsive_layout_test.dart; no action-specific runtime E2E test.",
     "runtime_e2e_verified": false
   },
   {
@@ -3318,8 +3318,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact widget/action test match located",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget/router: test/features/messaging/conversation_responsive_layout_test.dart; no action-specific runtime E2E test.",
     "runtime_e2e_verified": false
   },
   {
@@ -3347,8 +3347,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact widget/action test match located",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget/router: test/features/messaging/conversation_responsive_layout_test.dart; no action-specific runtime E2E test.",
     "runtime_e2e_verified": false
   },
   {
@@ -3376,8 +3376,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact widget/action test match located",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget/router: test/features/messaging/conversation_responsive_layout_test.dart; no action-specific runtime E2E test.",
     "runtime_e2e_verified": false
   },
   {
@@ -3405,8 +3405,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact widget/action test match located",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget/router: test/features/messaging/conversation_responsive_layout_test.dart; no action-specific runtime E2E test.",
     "runtime_e2e_verified": false
   },
   {
@@ -3434,8 +3434,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact widget/action test match located",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget/router: test/features/messaging/conversation_responsive_layout_test.dart; no action-specific runtime E2E test.",
     "runtime_e2e_verified": false
   },
   {
@@ -3463,8 +3463,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact send action test; conversation_responsive_layout_test renders empty messages only",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget: test/features/messaging/conversation_thread_migration_test.dart — successful trimmed send and draft clear.",
     "runtime_e2e_verified": false
   },
   {
@@ -3492,8 +3492,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact send action test; conversation_responsive_layout_test renders empty messages only",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget: test/features/messaging/conversation_thread_migration_test.dart — successful send through shared composer.",
     "runtime_e2e_verified": false
   },
   {
@@ -3521,8 +3521,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact widget/action test match located",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget/router: test/features/messaging/conversation_responsive_layout_test.dart; no action-specific runtime E2E test.",
     "runtime_e2e_verified": false
   },
   {
@@ -4318,8 +4318,8 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact screen/action test match located",
+    "decision_state": "MIGRATED",
+    "test_coverage": "Widget/router: test/features/messaging/conversation_responsive_layout_test.dart; no action-specific runtime E2E test.",
     "runtime_e2e_verified": false
   },
   {
@@ -4347,8 +4347,8 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise.",
-    "decision_state": "PLANNED",
-    "test_coverage": "NO exact screen/action test match located",
+    "decision_state": "DOCUMENTED_EXISTING_DEBT",
+    "test_coverage": "No feature-open test; action remains documented debt and is not exposed as tappable.",
     "runtime_e2e_verified": false
   },
   {

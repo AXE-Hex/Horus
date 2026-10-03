@@ -625,6 +625,7 @@ class _TranslationsForumsAr extends TranslationsForumsEn {
 
 	// Translations
 	@override String get title => 'المنتديات';
+	@override String get no_forums => 'لا توجد منتديات متاحة.';
 }
 
 // Path: professor
@@ -1499,6 +1500,10 @@ class _TranslationsMessagingAr extends TranslationsMessagingEn {
 	@override String get load_older => 'تحميل رسائل أقدم';
 	@override String get refresh => 'تحديث الرسائل';
 	@override String get load_more => 'تحميل محادثات أخرى';
+	@override String get unread => 'غير مقروءة';
+	@override String get you => 'أنت';
+	@override String get info_unavailable => 'معلومات المحادثة غير متاحة.';
+	@override String participant_count({required Object count}) => 'الأعضاء: ${count}';
 }
 
 // Path: onboarding.language
@@ -2602,6 +2607,7 @@ extension on TranslationsAr {
 			'security.sessions' => 'الجلسات النشطة',
 			'tutorials.title' => 'التعليمات والدروس',
 			'forums.title' => 'المنتديات',
+			'forums.no_forums' => 'لا توجد منتديات متاحة.',
 			'professor.dashboard_title' => 'لوحة تحكم الدكتور',
 			'professor.welcome_back_name' => ({required Object name}) => 'مرحباً بعودتك، ${name}',
 			'professor.active_tas_count' => ({required Object count}) => '${count} معيد حالي',
@@ -2610,9 +2616,9 @@ extension on TranslationsAr {
 			'professor.weekly_slots_count' => ({required Object count}) => '${count} مواعيد أسبوعية',
 			'professor.announcement_to' => ({required Object count}) => 'إرسال إعلان لـ ${count}',
 			'professor.preparing_announcement' => 'جاري تجهيز الإعلان...',
-			'professor.no_groups' => 'لا توجد مجموعات',
 			_ => null,
 		} ?? switch (path) {
+			'professor.no_groups' => 'لا توجد مجموعات',
 			'professor.select_all' => 'تحديد الكل',
 			'professor.deselect_all' => 'إلغاء التحديد',
 			'professor.selected_count' => ({required Object count}) => '${count} محدد',
@@ -3124,9 +3130,9 @@ extension on TranslationsAr {
 			'academic.rank' => 'رتبة',
 			'academic.quiz_2' => 'الاختبار 2',
 			'academic.registration_requests' => 'طلبات التسجيل',
-			'academic.rating' => 'تصنيف',
 			_ => null,
 		} ?? switch (path) {
+			'academic.rating' => 'تصنيف',
 			'academic.score' => 'نتيجة',
 			'academic.removed_successfully' => 'تمت الإزالة بنجاح',
 			'academic.select_a_ta_from_the_list_to_a' => 'حدد TA من القائمة لإضافتها',
@@ -3453,6 +3459,10 @@ extension on TranslationsAr {
 			'messaging.load_older' => 'تحميل رسائل أقدم',
 			'messaging.refresh' => 'تحديث الرسائل',
 			'messaging.load_more' => 'تحميل محادثات أخرى',
+			'messaging.unread' => 'غير مقروءة',
+			'messaging.you' => 'أنت',
+			'messaging.info_unavailable' => 'معلومات المحادثة غير متاحة.',
+			'messaging.participant_count' => ({required Object count}) => 'الأعضاء: ${count}',
 			_ => null,
 		};
 	}

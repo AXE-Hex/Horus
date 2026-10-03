@@ -1197,6 +1197,9 @@ class TranslationsForumsEn {
 
 	/// en: 'Forums'
 	String get title => 'Forums';
+
+	/// en: 'No forums are available.'
+	String get no_forums => 'No forums are available.';
 }
 
 // Path: professor
@@ -3646,6 +3649,18 @@ class TranslationsMessagingEn {
 
 	/// en: 'Load more conversations'
 	String get load_more => 'Load more conversations';
+
+	/// en: 'Unread'
+	String get unread => 'Unread';
+
+	/// en: 'You'
+	String get you => 'You';
+
+	/// en: 'Conversation information is unavailable.'
+	String get info_unavailable => 'Conversation information is unavailable.';
+
+	/// en: 'Members: ${count}'
+	String participant_count({required Object count}) => 'Members: ${count}';
 }
 
 // Path: onboarding.language
@@ -5309,6 +5324,7 @@ extension on Translations {
 			'security.sessions' => 'Active Sessions',
 			'tutorials.title' => 'Tutorials & Guides',
 			'forums.title' => 'Forums',
+			'forums.no_forums' => 'No forums are available.',
 			'professor.dashboard_title' => 'Professor Dashboard',
 			'professor.welcome_back_name' => ({required Object name}) => 'Welcome back, ${name}',
 			'professor.active_tas_count' => ({required Object count}) => '${count} Active TAs',
@@ -5318,9 +5334,9 @@ extension on Translations {
 			'professor.announcement_to' => ({required Object count}) => 'Announce to ${count}',
 			'professor.preparing_announcement' => 'Preparing Announcement...',
 			'professor.no_groups' => 'No Groups Available',
-			'professor.select_all' => 'Select All',
 			_ => null,
 		} ?? switch (path) {
+			'professor.select_all' => 'Select All',
 			'professor.deselect_all' => 'Deselect All',
 			'professor.selected_count' => ({required Object count}) => '${count} Selected',
 			'professor.action_clicked' => ({required Object action}) => 'Clicked: ${action}',
@@ -5832,9 +5848,9 @@ extension on Translations {
 			'students.utilities_section' => 'Utilities',
 			'students.transcript' => 'Transcript',
 			'students.progress' => 'Academic Progress',
-			'students.action_plan' => 'Degree Plan',
 			_ => null,
 		} ?? switch (path) {
+			'students.action_plan' => 'Degree Plan',
 			'students.subject_results' => 'Subject Results',
 			'students.grades' => 'Grades',
 			'students.courses' => 'Courses',
@@ -6160,6 +6176,10 @@ extension on Translations {
 			'messaging.load_older' => 'Load earlier messages',
 			'messaging.refresh' => 'Refresh messages',
 			'messaging.load_more' => 'Load more conversations',
+			'messaging.unread' => 'Unread',
+			'messaging.you' => 'You',
+			'messaging.info_unavailable' => 'Conversation information is unavailable.',
+			'messaging.participant_count' => ({required Object count}) => 'Members: ${count}',
 			_ => null,
 		};
 	}

@@ -352,7 +352,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED_WITH_COMPATIBILITY"
   },
   {
     "screen_id": "ACAD-011",
@@ -1156,7 +1157,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "MESS-032",
@@ -1194,7 +1196,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED"
   },
   {
     "screen_id": "ONBO-033",
@@ -1846,8 +1849,9 @@
     "route_reachability": "NORMAL_UI",
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
-    "placeholder_runtime_data": true,
-    "placeholder_resolution": "Forum rows load real forum records but row tap does nothing and detail route is absent. Preserve forum discussion intent only after deciding threaded post vs conversation ownership."
+    "placeholder_runtime_data": false,
+    "placeholder_resolution": "ARCH-4 removed the hardcoded member/thread summary dashes; active forum records remain backend data. Forum detail semantics remain unresolved.",
+    "implementation_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "screen_id": "SHAR-049",

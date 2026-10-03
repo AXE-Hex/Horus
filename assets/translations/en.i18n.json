@@ -609,7 +609,8 @@
     "title": "Tutorials & Guides"
   },
   "forums": {
-    "title": "Forums"
+    "title": "Forums",
+    "no_forums": "No forums are available."
   },
   "professor": {
     "dashboard_title": "Professor Dashboard",
@@ -1486,6 +1487,10 @@
     "send_failed": "Your message could not be sent. Check your connection and try again.",
     "load_older": "Load earlier messages",
     "refresh": "Refresh messages",
-    "load_more": "Load more conversations"
+    "load_more": "Load more conversations",
+    "unread": "Unread",
+    "you": "You",
+    "info_unavailable": "Conversation information is unavailable.",
+    "participant_count": "Members: ${count}"
   }
 }
