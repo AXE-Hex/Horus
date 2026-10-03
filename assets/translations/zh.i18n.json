@@ -25,7 +25,11 @@
     "about": "关于",
     "app_navigation": "主导航",
     "destination_unavailable": "当前权限无法访问此区域。",
-    "advisor_assignments": "导师分配"
+    "advisor_assignments": "导师分配",
+    "university_academic_records": "学业记录",
+    "university_finance": "财务",
+    "university_directory": "学院与院系",
+    "university_scheduling": "排课"
   },
   "welcome": {
     "title": "欢迎来到 Horus",

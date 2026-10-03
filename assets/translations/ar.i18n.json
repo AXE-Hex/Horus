@@ -25,7 +25,11 @@
     "about": "حول التطبيق",
     "app_navigation": "التنقل الرئيسي",
     "destination_unavailable": "هذا القسم غير متاح للصلاحيات الحالية.",
-    "advisor_assignments": "تكليف المرشدين"
+    "advisor_assignments": "تكليف المرشدين",
+    "university_academic_records": "السجلات الأكاديمية",
+    "university_finance": "الشؤون المالية",
+    "university_directory": "الكليات والأقسام",
+    "university_scheduling": "الجدولة"
   },
   "welcome": {
     "title": "مرحبا بك في حورس",

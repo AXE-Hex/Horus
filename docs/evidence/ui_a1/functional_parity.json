@@ -11,7 +11,7 @@
       "students.progress.read"
     ],
     "backend_path": "NONE; handler context.backToHorus(); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-002",
@@ -24,7 +24,7 @@
       "grades.read"
     ],
     "backend_path": "NONE; handler context.backToHorus(); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-003",
@@ -108,7 +108,7 @@
       "schedule.read"
     ],
     "backend_path": "NONE; handler context.backToHorus(); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-005",
@@ -122,7 +122,7 @@
       "schedule.read"
     ],
     "backend_path": "NONE; handler context.push(/schedule-builder); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-005",
@@ -136,7 +136,7 @@
       "schedule.read"
     ],
     "backend_path": "NONE; handler selectedDay.value=day Hook state; filteredSlots recomputed; local Hook/state only; NONE — local/payload/navigation only; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-006",
@@ -150,7 +150,7 @@
       "schedule.read"
     ],
     "backend_path": "NONE; handler context.backToHorus(); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-007",
@@ -163,7 +163,7 @@
       "grades.read"
     ],
     "backend_path": "NONE; handler context.backToHorus(); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-007",
@@ -176,7 +176,7 @@
       "grades.read"
     ],
     "backend_path": "NONE; handler selectedSemester Hook state updates index; local Hook/state only; NONE — local/payload/navigation only; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-007",
@@ -189,7 +189,7 @@
       "grades.read"
     ],
     "backend_path": "NONE; handler onChanged(index) parent callback; local Hook/state only; NONE — local/payload/navigation only; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-008",
@@ -438,7 +438,7 @@
       "schedules.manage"
     ],
     "backend_path": "backToHorus; no backend.; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -451,7 +451,7 @@
       "schedules.manage"
     ],
     "backend_path": "Local courseId change clears TA/conflicts, then _loadCourseContext → RPC get_schedule_builder_teaching_assistants and preview_schedule_time_slots.; handler onChanged: (value) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -464,7 +464,7 @@
       "schedules.manage"
     ],
     "backend_path": "Local groupId/section reset → RPC get_schedule_builder_sections, SELECT schedules, then preview_schedule_time_slots.; handler onChanged: (value) async {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -477,7 +477,7 @@
       "schedules.manage"
     ],
     "backend_path": "Local sectionId change → preview_schedule_time_slots RPC.; handler onChanged: (value) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -490,7 +490,7 @@
       "schedules.manage"
     ],
     "backend_path": "Local day change → preview_schedule_time_slots RPC.; handler onChanged: (v) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -503,7 +503,7 @@
       "schedules.manage"
     ],
     "backend_path": "Updates local _type among lecture/lab/tutorial/online; used by save_schedule_slot RPC.; handler onChanged: (v) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -516,7 +516,7 @@
       "schedules.manage"
     ],
     "backend_path": "Updates local duration minutes and refreshes available time/conflict preview via preview_schedule_time_slots RPC.; handler onChanged: (v) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -529,7 +529,7 @@
       "schedules.manage"
     ],
     "backend_path": "Updates _start and refreshes conflict preview; eligible slot passed to save_schedule_slot RPC.; handler onChanged: (v) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -542,7 +542,7 @@
       "schedules.manage"
     ],
     "backend_path": "Local TA selection refreshes preview_schedule_time_slots; selected TA id passed to save_schedule_slot.; handler onChanged: (v) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -555,7 +555,7 @@
       "schedules.manage"
     ],
     "backend_path": "TextField change invokes preview_schedule_time_slots RPC with trimmed building.; handler onChanged: (_) => _refreshConflicts(),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -568,7 +568,7 @@
       "schedules.manage"
     ],
     "backend_path": "TextField change invokes preview_schedule_time_slots RPC with trimmed room.; handler onChanged: (_) => _refreshConflicts(),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -581,7 +581,7 @@
       "schedules.manage"
     ],
     "backend_path": "_saveSlot → RegistrationRepository.saveScheduleSlot → save_schedule_slot RPC; server verifies scope and conflict, writes course_sections/course_sub_sections/schedules; reload group context.; handler onPressed: _canSave ? _saveSlot : null,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; _saveSlot → RegistrationRepository.saveScheduleSlot → save_schedule_slot RPC; server verifies scope and conflict, writes course_sections/course_sub_sections/schedules; reload group context.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -594,7 +594,7 @@
       "schedules.manage"
     ],
     "backend_path": "Professor-only enabled; local courseId selects course scope for save window.; handler onChanged: _isProfessor; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -607,7 +607,7 @@
       "schedules.manage"
     ],
     "backend_path": "showDatePicker then showTimePicker; local _opensAt only.; handler onPressed: () => _chooseDateTime(true),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -620,7 +620,7 @@
       "schedules.manage"
     ],
     "backend_path": "showDatePicker then showTimePicker; local _closesAt only.; handler onPressed: () => _chooseDateTime(false),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -633,7 +633,7 @@
       "schedules.manage"
     ],
     "backend_path": "_saveWindow → save_registration_window RPC writes registration_windows; validates open<close, active semester, published priority snapshot, s1_can_manage_academic_scope.; handler onPressed: _saveWindow,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; _saveWindow → save_registration_window RPC writes registration_windows; validates open<close, active semester, published priority snapshot, s1_can_manage_academic_scope.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -646,7 +646,7 @@
       "schedules.manage"
     ],
     "backend_path": "_saveBands parses five tiers → set_registration_priority_bands RPC replaces registration_priority_bands; dean/courses.manage/scope checks.; handler onPressed: _saveBands,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; _saveBands parses five tiers → set_registration_priority_bands RPC replaces registration_priority_bands; dean/courses.manage/scope checks.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -659,7 +659,7 @@
       "schedules.manage"
     ],
     "backend_path": "_publishSnapshot → publish_registration_priority_snapshot RPC writes publication and per-student priority snapshots; dean/scope check and duplicate/publication-window checks.; handler onPressed: _publishSnapshot,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; _publishSnapshot → publish_registration_priority_snapshot RPC writes publication and per-student priority snapshots; dean/scope check and duplicate/publication-window checks.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -672,7 +672,7 @@
       "schedules.manage"
     ],
     "backend_path": "_createGroup → create_registration_group RPC writes registration_groups and registration_sections; server validates dean/scope, capacity, unique section names.; handler onPressed: _createGroup,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; _createGroup → create_registration_group RPC writes registration_groups and registration_sections; server validates dean/scope, capacity, unique section names.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-013",
@@ -685,7 +685,7 @@
       "schedules.manage"
     ],
     "backend_path": "_deleteSlot → delete_schedule_slot RPC deletes schedules row after scope check; reload group schedule.; handler onPressed: () => _deleteSlot(slot['id'] as String),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; _deleteSlot → delete_schedule_slot RPC deletes schedules row after scope check; reload group schedule.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ACAD-014",
@@ -699,7 +699,7 @@
       "courses.manage"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-014",
@@ -713,7 +713,7 @@
       "courses.manage"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-014",
@@ -727,7 +727,7 @@
       "courses.manage"
     ],
     "backend_path": "Button callback is `() {}`; no detail route/sheet or other handler found for this control; backend contains department_projects read only. Future domain UNIVERSITY.; handler onPressed: () {},; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "current_screen": "ACAD-015",
@@ -740,7 +740,7 @@
       "grades.read"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-015",
@@ -753,7 +753,7 @@
       "grades.read"
     ],
     "backend_path": "Updates selectedLayout Hook state to immersive/analytical/minimal; no backend operation.; handler onChanged: (val) => selectedLayout.value = val,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-015",
@@ -766,7 +766,7 @@
       "grades.read"
     ],
     "backend_path": "Updates selectedSubject Hook state; no backend operation.; handler onChanged: (val) => selectedSubject.value = val,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-016",
@@ -779,7 +779,7 @@
       "grades.read"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "AUTH-017",
@@ -936,7 +936,7 @@
       "registration.review"
     ],
     "backend_path": "setState _filterStatus; filters request.status.name locally.; handler onTap: () => setState(() => _filterStatus = f.$1),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ENRO-022",
@@ -950,7 +950,7 @@
       "registration.review"
     ],
     "backend_path": "Notifier.reject → AdvisorRepository.rejectRequest → UPDATE registration_requests status/review notes/reviewed_at; RLS advisor/reviewer; refresh + snackbar. No catch.; handler onPressed: () async {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; UPDATE registration_requests",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ENRO-022",
@@ -964,7 +964,7 @@
       "registration.review"
     ],
     "backend_path": "Notifier.approve → AdvisorRepository.approveRequest → UPDATE registration_requests status/review notes/reviewed_at; refresh + snackbar claims courses registered, but no registration RPC.; handler onPressed: () async {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; UPDATE registration_requests",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ENRO-023",
@@ -977,7 +977,7 @@
       "students.assign_advisor"
     ],
     "backend_path": "lowercase _searchQuery; filters name/studentNumber locally.; handler onChanged: (v) =>; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/enrollment/data/repositories/advisor_repository.dart; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ENRO-023",
@@ -990,7 +990,7 @@
       "students.assign_advisor"
     ],
     "backend_path": "toggle local bool filters advisorId == null.; handler onTap: () =>; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/enrollment/data/repositories/advisor_repository.dart; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ENRO-023",
@@ -1003,7 +1003,7 @@
       "students.assign_advisor"
     ],
     "backend_path": "AdvisorRepository assign/remove → RPC assign_student_advisor; invalidate students; snackbar; no catch.; handler onChanged: (newAdvisorId) async {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/enrollment/data/repositories/advisor_repository.dart; RPC assign_student_advisor",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "READY_FOR_ARCH7"
   },
   {
     "current_screen": "ENRO-025",
@@ -1016,7 +1016,7 @@
       "finance.read"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-025",
@@ -1029,7 +1029,7 @@
       "finance.read"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.push('/invoices'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-026",
@@ -1043,7 +1043,7 @@
       "registration.manage"
     ],
     "backend_path": "context.backToHorus; no data operation.; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-026",
@@ -1057,7 +1057,7 @@
       "registration.manage"
     ],
     "backend_path": "_selectGroup local group/section selection → cancel/rebind registration_capacity_events stream → refresh get_my_registration_status RPC and fetchSelectedTimetable SELECT.; handler onChanged: _registered ? null : _selectGroup,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_my_registration_status; SELECT schedules/registration tables",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-026",
@@ -1071,7 +1071,7 @@
       "registration.manage"
     ],
     "backend_path": "_selectSection local selection → cancel/rebind registration_capacity_events stream → refresh status RPC and selected timetable SELECT.; handler onChanged: _registered ? null : _selectSection,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_my_registration_status; SELECT schedules/registration tables",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-026",
@@ -1085,7 +1085,7 @@
       "registration.manage"
     ],
     "backend_path": "Enabled when client credit/course/group/section/capacity/timetable checks pass; sets _reviewing=true; no backend write.; handler onPressed:; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-026",
@@ -1099,7 +1099,7 @@
       "registration.manage"
     ],
     "backend_path": "Sets _reviewing=false unless confirming.; handler onPressed: _confirming; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-026",
@@ -1113,7 +1113,7 @@
       "registration.manage"
     ],
     "backend_path": "_confirm → RegistrationRepository.confirmStudentRegistration → confirm_student_registration RPC → atomic student_registrations, student_course_registrations, enrollments writes; authenticated courses.enroll checks and all business constraints in SQL; success locked/snackbar; typed error and refresh.; handler onPressed: canSubmit ? _confirm : null,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC confirm_student_registration; INSERT student_registrations/student_course_registrations/enrollments",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-026",
@@ -1127,7 +1127,7 @@
       "registration.manage"
     ],
     "backend_path": "_toggleCourse updates local selected id set unless locked/registered, then refreshes get_my_registration_status RPC and selected timetable query.; handler onChanged: locked || _registered; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_my_registration_status; SELECT schedules/registration tables",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-026",
@@ -1141,7 +1141,7 @@
       "registration.manage"
     ],
     "backend_path": "calls _load repeating semester/student registration/course/prerequisite/group/status reads, rebinds capacity stream and timetable/window refresh.; handler TextButton(onPressed: retry, child: const Text('Retry')),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_my_registration_status; SELECT schedules/registration tables",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "FEED-027",
@@ -1598,7 +1598,7 @@
     "future_interaction": "Back to college",
     "permission": "profiles.read route admission",
     "backend_path": "NONE; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ONBO-033",
@@ -1609,7 +1609,7 @@
     "future_interaction": "Open staff member",
     "permission": "profiles.read route capability; backend read policies independently apply",
     "backend_path": "SELECT profiles, professor_details, departments, teaching_assistants and joined identity fields; handler onTap: () async {; legacyCollegeStaffProvider → InstitutionalRepository; then professorRepositoryProvider → ProfessorRepository; ProfessorRepository.getFullProfessorProfile(id); profiles; professor_details; departments; teaching_assistants",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ONBO-034",
@@ -1620,7 +1620,7 @@
     "future_interaction": "Back to college",
     "permission": "profiles.read route admission",
     "backend_path": "NONE; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ONBO-034",
@@ -1631,7 +1631,7 @@
     "future_interaction": "Open department",
     "permission": "profiles.read route admission",
     "backend_path": "NONE at tap; upstream SELECT departments; handler onTap: () {; InstitutionalRepository query occurred in parent FutureBuilder; callback only passes DepartmentModel; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ONBO-035",
@@ -1642,7 +1642,7 @@
     "future_interaction": "Back to college",
     "permission": "profiles.read route admission",
     "backend_path": "NONE; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ONBO-035",
@@ -1653,7 +1653,7 @@
     "future_interaction": "View all staff",
     "permission": "profiles.read route admission",
     "backend_path": "NONE; handler onPressed: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ONBO-036",
@@ -1664,7 +1664,7 @@
     "future_interaction": "Open college portal",
     "permission": "profiles.read route admission",
     "backend_path": "NONE; handler return GestureDetector(onTap: () => _onCollegeTap(college), child: wrapper); UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ONBO-037",
@@ -1675,7 +1675,7 @@
     "future_interaction": "Back to departments",
     "permission": "profiles.read route admission",
     "backend_path": "NONE; handler onPressed: () => context.backToHorus(),; profileDirectoryProvider → ProfileDirectoryRepository (screen read); back callback has no provider; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ONBO-038",
@@ -1741,7 +1741,7 @@
     "future_interaction": "Back to staff list",
     "permission": "ratings.submit OR grades.read route admission",
     "backend_path": "NONE; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ONBO-039",
@@ -1752,7 +1752,7 @@
     "future_interaction": "Submit a rating",
     "permission": "ratings.submit OR grades.read route admission",
     "backend_path": "NONE; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ONBO-040",
@@ -1796,7 +1796,7 @@
     "future_interaction": "Select 1–5 stars for rating category",
     "permission": "ratings.submit route admission; no endpoint call",
     "backend_path": "NONE; handler onPressed: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE; _generalRating/_curriculumRating local doubles",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ONBO-042",
@@ -2123,7 +2123,7 @@
       "schedule.read"
     ],
     "backend_path": "No calendar API/package invocation found repository-wide; handler empty callback `() {}`; local Hook/state only; NONE — callback has no data call; NONE — callback has no backend target",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "current_screen": "ACAD-006",
@@ -2137,7 +2137,7 @@
       "schedule.read"
     ],
     "backend_path": "No map/deep-link handler found repository-wide; handler empty callback `() {}`; local Hook/state only; NONE — callback has no data call; NONE — callback has no backend target",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "current_screen": "ACAD-006",
@@ -2151,7 +2151,7 @@
       "schedule.read"
     ],
     "backend_path": "NONE; handler onDateSelected(date) updates Hook selectedDate; local Hook/state only; NONE — local/payload/navigation only; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-011",
@@ -2388,7 +2388,7 @@
       "grades.read"
     ],
     "backend_path": "_SubjectScroller item invokes parent onChanged(index), updating selectedSubject.; handler onTap: () => onChanged(index),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ACAD-015",
@@ -2401,7 +2401,7 @@
       "grades.read"
     ],
     "backend_path": "_LayoutSwitcher item invokes parent onChanged(index), updating selectedLayout.; handler onTap: () => onChanged(index),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "COLL-021",
@@ -2414,7 +2414,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-024",
@@ -2427,7 +2427,7 @@
       "finance.read"
     ],
     "backend_path": "push /payment.; handler onTap: () => context.push('/payment'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-024",
@@ -2440,7 +2440,7 @@
       "finance.read"
     ],
     "backend_path": "only “preparing PDF statement” snackbar; no file/export/backend implementation.; handler onTap: () => _showDownloadSnack(context, isArabic),; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "current_screen": "ENRO-024",
@@ -2453,7 +2453,7 @@
       "finance.read"
     ],
     "backend_path": "sets invoice filter to paid.; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-024",
@@ -2466,7 +2466,7 @@
       "finance.read"
     ],
     "backend_path": "push /support.; handler onTap: () => context.push('/support'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-024",
@@ -2479,7 +2479,7 @@
       "finance.read"
     ],
     "backend_path": "forwards parent pay/download/history/help callback.; handler onTap: a.onTap,; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-024",
@@ -2492,7 +2492,7 @@
       "finance.read"
     ],
     "backend_path": "sets invoiceFilterProvider and filteredInvoicesProvider filters locally.; handler onTap: onTap,; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-024",
@@ -2505,7 +2505,7 @@
       "finance.read"
     ],
     "backend_path": "opens local confirmation dialog.; handler onTap: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-024",
@@ -2518,7 +2518,7 @@
       "finance.read"
     ],
     "backend_path": "dialog closes and shows coming_soon snackbar; no payment service/RPC/update.; handler onTap: () => _showPayDialog(context),; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "current_screen": "ENRO-024",
@@ -2531,7 +2531,7 @@
       "finance.read"
     ],
     "backend_path": "Navigator.pop only.; handler onPressed: () => Navigator.pop(ctx),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-024",
@@ -2544,7 +2544,7 @@
       "finance.read"
     ],
     "backend_path": "shows coming_soon snackbar; no payment operation.; handler onPressed: () {; UNKNOWN_AFTER_TRACE — see source action row; NONE — no repository/service call in this handler; NONE — local action or missing implementation",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "current_screen": "ENRO-024",
@@ -2557,7 +2557,7 @@
       "finance.read"
     ],
     "backend_path": "context.backToHorus.; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ENRO-024",
@@ -2570,7 +2570,7 @@
       "finance.read"
     ],
     "backend_path": "push /invoices.; handler onPressed: () => context.push('/payment'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "FEED-027",
@@ -2906,7 +2906,7 @@
     "future_interaction": "Open departments (glass branch)",
     "permission": "profiles.read route admission; backend SELECT RLS applies",
     "backend_path": "SELECT colleges and match by id or code; handler onTap: () async {; legacyCollegeProvider → InstitutionalRepository; InstitutionalRepository.getColleges(); colleges; then route payload CollegeModel + Color",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "ONBO-035",
@@ -2917,7 +2917,7 @@
     "future_interaction": "Open departments (classic branch)",
     "permission": "profiles.read route admission; backend SELECT RLS applies",
     "backend_path": "SELECT colleges and match by id or code; handler onTap: () async {; legacyCollegeProvider → InstitutionalRepository; InstitutionalRepository.getColleges(); colleges; then route payload CollegeModel + Color",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "current_screen": "SETT-046",

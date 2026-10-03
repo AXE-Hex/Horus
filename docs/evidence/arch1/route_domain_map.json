@@ -1064,10 +1064,10 @@
   {
     "route": "/university",
     "screen_id": null,
-    "screen_class": "DomainLandingScreen",
+    "screen_class": "UniversityHomeScreen",
     "declaration": "lib/core/router/routes/primary_routes.dart",
     "primary_domain": "UNIVERSITY",
-    "shell_behavior": "STATEFUL_PRIMARY_BRANCH",
+    "shell_behavior": "STATEFUL_PRIMARY_BRANCH_UNIVERSITY_HOME",
     "legacy": false,
     "requires_payload": false,
     "path_parameters": [],
@@ -1080,7 +1080,7 @@
   {
     "route": "/more",
     "screen_id": null,
-    "screen_class": "DomainLandingScreen",
+    "screen_class": "ProfileMoreLandingScreen",
     "declaration": "lib/core/router/routes/primary_routes.dart",
     "primary_domain": "PROFILE_MORE",
     "shell_behavior": "STATEFUL_PRIMARY_BRANCH",

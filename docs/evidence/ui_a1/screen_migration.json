@@ -30,7 +30,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": true,
-    "placeholder_resolution": "Requirement category current/total values are passed as null while grade summary is backend-backed. Keep progress; only present unknown counts as unknown until an authoritative requirement source is defined."
+    "placeholder_resolution": "Requirement category current/total values are passed as null while grade summary is backend-backed. Keep progress; only present unknown counts as unknown until an authoritative requirement source is defined.",
+    "arch6_migration_status": "MIGRATED_WITH_S2_BOUNDARY"
   },
   {
     "screen_id": "ACAD-002",
@@ -62,7 +63,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "MIGRATED_WITH_S2_BOUNDARY"
   },
   {
     "screen_id": "ACAD-003",
@@ -178,7 +180,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "MIGRATED_WITH_COMPATIBILITY_SCREEN"
   },
   {
     "screen_id": "ACAD-006",
@@ -219,7 +222,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": true,
-    "placeholder_resolution": "Room fallback and seat “TBD”; exam schedule itself is backend-backed. Keep global exam schedule; resolve fields from authoritative exam source or display unavailable."
+    "placeholder_resolution": "Room fallback and seat “TBD”; exam schedule itself is backend-backed. Keep global exam schedule; resolve fields from authoritative exam source or display unavailable.",
+    "arch6_migration_status": "MIGRATED_WITH_S3_BOUNDARY_AND_DOCUMENTED_NO_OPS"
   },
   {
     "screen_id": "ACAD-007",
@@ -253,7 +257,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "MIGRATED_WITH_S2_BOUNDARY"
   },
   {
     "screen_id": "ACAD-008",
@@ -494,7 +499,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "ENTRY_MIGRATED_WORKFLOW_RETAINED_FOR_ARCH7"
   },
   {
     "screen_id": "ACAD-014",
@@ -532,7 +538,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "MIGRATED_WITH_DOCUMENTED_NO_OP_DEBT"
   },
   {
     "screen_id": "ACAD-015",
@@ -568,7 +575,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": true,
-    "placeholder_resolution": "Legacy grade view uses max=100 and component max=null. Keep results analysis; treat grading scale/components as unverified until source contract proves them."
+    "placeholder_resolution": "Legacy grade view uses max=100 and component max=null. Keep results analysis; treat grading scale/components as unverified until source contract proves them.",
+    "arch6_migration_status": "MIGRATED_WITH_S2_BOUNDARY"
   },
   {
     "screen_id": "ACAD-016",
@@ -600,7 +608,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": true,
-    "placeholder_resolution": "Transcript uses legacy transformed grade presentation; map only source-backed course/semester/credit/grade fields and preserve unknown component maxima as unavailable."
+    "placeholder_resolution": "Transcript uses legacy transformed grade presentation; map only source-backed course/semester/credit/grade fields and preserve unknown component maxima as unavailable.",
+    "arch6_migration_status": "MIGRATED_WITH_S2_BOUNDARY"
   },
   {
     "screen_id": "AUTH-017",
@@ -749,7 +758,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "MIGRATED_WITH_COMPATIBILITY_SCREEN"
   },
   {
     "screen_id": "ENRO-022",
@@ -784,7 +794,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "ENTRY_MIGRATED_WORKFLOW_RETAINED_FOR_ARCH7"
   },
   {
     "screen_id": "ENRO-023",
@@ -814,7 +825,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "ENTRY_MIGRATED_WORKFLOW_RETAINED_FOR_ARCH7"
   },
   {
     "screen_id": "ENRO-024",
@@ -855,7 +867,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": true,
-    "placeholder_resolution": "PDF download is snackbar-only and payment flow is coming-soon. Keep invoices; PDF/payment actions are implementation debt, not data."
+    "placeholder_resolution": "PDF download is snackbar-only and payment flow is coming-soon. Keep invoices; PDF/payment actions are implementation debt, not data.",
+    "arch6_migration_status": "MIGRATED_WITH_PAYMENT_AND_EXPORT_DEBT"
   },
   {
     "screen_id": "ENRO-025",
@@ -886,7 +899,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "MIGRATED_AS_PRESENTATION_ONLY"
   },
   {
     "screen_id": "ENRO-026",
@@ -925,7 +939,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "MIGRATED_S1_PRESERVED"
   },
   {
     "screen_id": "FEED-027",
@@ -1245,7 +1260,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "MIGRATED_WITH_PAYLOAD_COMPATIBILITY"
   },
   {
     "screen_id": "ONBO-034",
@@ -1288,7 +1304,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "MIGRATED_WITH_PAYLOAD_COMPATIBILITY"
   },
   {
     "screen_id": "ONBO-035",
@@ -1333,7 +1350,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "MIGRATED_WITH_PAYLOAD_COMPATIBILITY"
   },
   {
     "screen_id": "ONBO-036",
@@ -1375,7 +1393,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "MIGRATED_STATIC_DIRECTORY_ENTRY"
   },
   {
     "screen_id": "ONBO-037",
@@ -1417,7 +1436,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "MIGRATED_WITH_PAYLOAD_COMPATIBILITY"
   },
   {
     "screen_id": "ONBO-038",
@@ -1481,7 +1501,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch6_migration_status": "MIGRATED_WITH_PRODUCT_DECISION_DEBT"
   },
   {
     "screen_id": "ONBO-040",
@@ -1544,7 +1565,8 @@
     "placeholder_data_classification": "PLACEHOLDER_RUNTIME_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": true,
-    "placeholder_resolution": "Rating form has local stars/comment and disabled submit with no backend. Keep only if rating capability is approved; otherwise require an explicit REMOVE_PRODUCT_DECISION before removing."
+    "placeholder_resolution": "Rating form has local stars/comment and disabled submit with no backend. Keep only if rating capability is approved; otherwise require an explicit REMOVE_PRODUCT_DECISION before removing.",
+    "arch6_migration_status": "MIGRATED_WITH_BACKEND_DEBT"
   },
   {
     "screen_id": "ONBO-042",

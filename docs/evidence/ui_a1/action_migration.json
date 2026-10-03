@@ -25,9 +25,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-002-A001",
@@ -54,9 +55,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-003-A001",
@@ -239,9 +241,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-005-A002",
@@ -269,9 +272,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-005-A003",
@@ -299,9 +303,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-006-A001",
@@ -329,9 +334,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-007-A001",
@@ -358,9 +364,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-007-A002",
@@ -387,9 +394,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-007-A003",
@@ -416,9 +424,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-008-A001",
@@ -982,9 +991,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A002",
@@ -1011,9 +1021,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A003",
@@ -1040,9 +1051,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A004",
@@ -1069,9 +1081,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A005",
@@ -1098,9 +1111,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A006",
@@ -1127,9 +1141,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A007",
@@ -1156,9 +1171,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A008",
@@ -1185,9 +1201,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A009",
@@ -1214,9 +1231,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A010",
@@ -1243,9 +1261,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A011",
@@ -1272,9 +1291,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A012",
@@ -1301,9 +1321,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A013",
@@ -1330,9 +1351,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A014",
@@ -1359,9 +1381,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A015",
@@ -1388,9 +1411,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A016",
@@ -1417,9 +1441,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A017",
@@ -1446,9 +1471,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A018",
@@ -1475,9 +1501,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A019",
@@ -1504,9 +1531,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-013-A020",
@@ -1533,9 +1561,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ACAD-014-A001",
@@ -1563,9 +1592,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-014-A002",
@@ -1593,9 +1623,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-014-A003",
@@ -1623,9 +1654,10 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise.",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_WITH_DOCUMENTED_DEBT",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "action_id": "ACAD-015-A001",
@@ -1652,9 +1684,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-015-A002",
@@ -1681,9 +1714,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-015-A003",
@@ -1710,9 +1744,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-016-A001",
@@ -1739,9 +1774,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "AUTH-017-A001",
@@ -2120,9 +2156,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ENRO-022-A002",
@@ -2150,9 +2187,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ENRO-022-A003",
@@ -2180,9 +2218,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ENRO-023-A001",
@@ -2209,9 +2248,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ENRO-023-A002",
@@ -2238,9 +2278,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ENRO-023-A003",
@@ -2267,9 +2308,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "READY_FOR_ARCH7"
   },
   {
     "action_id": "ENRO-025-A001",
@@ -2296,9 +2338,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-025-A002",
@@ -2325,9 +2368,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-026-A001",
@@ -2355,9 +2399,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-026-A002",
@@ -2385,9 +2430,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-026-A003",
@@ -2415,9 +2461,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-026-A004",
@@ -2445,9 +2492,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-026-A005",
@@ -2475,9 +2523,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-026-A006",
@@ -2505,9 +2554,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-026-A007",
@@ -2535,9 +2585,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-026-A008",
@@ -2565,9 +2616,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "FEED-027-A001",
@@ -3566,9 +3618,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "route_arguments_test.dart",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ONBO-033-A002",
@@ -3593,9 +3646,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "professor_repository_compatibility_test.dart tests repository only; route_arguments_test.dart",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ONBO-034-A001",
@@ -3620,9 +3674,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "route_arguments_test.dart",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ONBO-034-A002",
@@ -3647,9 +3702,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "route_arguments_test.dart",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ONBO-035-A001",
@@ -3674,9 +3730,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "route_arguments_test.dart",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ONBO-035-A002",
@@ -3701,9 +3758,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "route_arguments_test.dart",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ONBO-036-A001",
@@ -3728,9 +3786,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "route_arguments_test.dart verifies missing/invalid extra handling",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ONBO-037-A001",
@@ -3755,9 +3814,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "route_arguments_test.dart",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ONBO-038-A001",
@@ -3917,9 +3977,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "route_arguments_test.dart",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ONBO-039-A002",
@@ -3944,9 +4005,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "route_arguments_test.dart",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ONBO-040-A001",
@@ -4052,9 +4114,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO widget test",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ONBO-042-A001",
@@ -4795,9 +4858,10 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise.",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_WITH_DOCUMENTED_DEBT",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "action_id": "ACAD-006-A003",
@@ -4825,9 +4889,10 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise.",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_WITH_DOCUMENTED_DEBT",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "action_id": "ACAD-006-A004",
@@ -4855,9 +4920,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-011-A003",
@@ -5374,9 +5440,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ACAD-015-A005",
@@ -5403,9 +5470,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "COLL-021-A001",
@@ -5432,9 +5500,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-024-A001",
@@ -5461,9 +5530,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-024-A002",
@@ -5490,9 +5560,10 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_WITH_DOCUMENTED_DEBT",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "action_id": "ENRO-024-A003",
@@ -5519,9 +5590,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-024-A004",
@@ -5548,9 +5620,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-024-A005",
@@ -5577,9 +5650,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-024-A006",
@@ -5606,9 +5680,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-024-A007",
@@ -5635,9 +5710,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-024-A008",
@@ -5664,9 +5740,10 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_WITH_DOCUMENTED_DEBT",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "action_id": "ENRO-024-A009",
@@ -5693,9 +5770,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-024-A010",
@@ -5722,9 +5800,10 @@
     "replacement_action": "IMPLEMENT_LATER",
     "nonworking_migration_decision": "IMPLEMENT_LATER",
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_WITH_DOCUMENTED_DEBT",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "action_id": "ENRO-024-A011",
@@ -5751,9 +5830,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ENRO-024-A012",
@@ -5780,9 +5860,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "FEED-027-A004",
@@ -6516,9 +6597,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO direct test",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "ONBO-035-A004",
@@ -6543,9 +6625,10 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "ARCH6_MIGRATED_EXISTING_FUNCTION",
     "test_coverage": "NO direct test",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch6_migration_status": "MIGRATED_EXISTING_FUNCTION"
   },
   {
     "action_id": "SETT-046-A001",

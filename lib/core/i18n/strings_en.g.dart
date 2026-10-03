@@ -167,6 +167,18 @@ class TranslationsNavigationEn {
 
 	/// en: 'Advisor assignments'
 	String get advisor_assignments => 'Advisor assignments';
+
+	/// en: 'Academic records'
+	String get university_academic_records => 'Academic records';
+
+	/// en: 'Finance'
+	String get university_finance => 'Finance';
+
+	/// en: 'Colleges and departments'
+	String get university_directory => 'Colleges and departments';
+
+	/// en: 'Scheduling'
+	String get university_scheduling => 'Scheduling';
 }
 
 // Path: welcome
@@ -4931,6 +4943,10 @@ extension on Translations {
 			'navigation.app_navigation' => 'Primary navigation',
 			'navigation.destination_unavailable' => 'This area is not available for your current access.',
 			'navigation.advisor_assignments' => 'Advisor assignments',
+			'navigation.university_academic_records' => 'Academic records',
+			'navigation.university_finance' => 'Finance',
+			'navigation.university_directory' => 'Colleges and departments',
+			'navigation.university_scheduling' => 'Scheduling',
 			'welcome.title' => 'Welcome To Horus',
 			'welcome.subtitle' => 'Light up your world with meaningful connections.',
 			'welcome.get_started' => 'Get Started',
@@ -5415,12 +5431,12 @@ extension on Translations {
 			'payment.university_guaranteed' => 'University Guaranteed Methods',
 			'payment.credit_debit' => 'Credit / Debit Card',
 			'payment.fawry' => 'Fawry / E-Payment',
+			_ => null,
+		} ?? switch (path) {
 			'payment.bank_transfer' => 'Bank Transfer',
 			'payment.currency' => ({required Object amount}) => '${amount} EGP',
 			'invoices.title' => 'Financial Invoices',
 			'invoices.history' => 'Payment History',
-			_ => null,
-		} ?? switch (path) {
 			'invoices.unpaid' => 'Unpaid',
 			'invoices.paid' => 'Paid',
 			'invoices.id' => 'Invoice ID',
@@ -5929,12 +5945,12 @@ extension on Translations {
 			'shared.contact_us_section' => 'Contact Us',
 			'shared.tutorials_section' => 'Tutorials',
 			'shared.forums_section' => 'Forums',
+			_ => null,
+		} ?? switch (path) {
 			'shared.no_new_notifications' => 'No New Notifications',
 			'shared.security_access' => 'Security Access',
 			'students.digital_id_title' => 'Digital ID Card',
 			'students.student_name' => 'Student Name',
-			_ => null,
-		} ?? switch (path) {
 			'students.student_id' => 'Student ID',
 			'students.college' => 'College',
 			'students.department' => 'Department',

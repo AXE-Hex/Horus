@@ -25,7 +25,11 @@
     "about": "About",
     "app_navigation": "Primary navigation",
     "destination_unavailable": "This area is not available for your current access.",
-    "advisor_assignments": "Advisor assignments"
+    "advisor_assignments": "Advisor assignments",
+    "university_academic_records": "Academic records",
+    "university_finance": "Finance",
+    "university_directory": "Colleges and departments",
+    "university_scheduling": "Scheduling"
   },
   "welcome": {
     "title": "Welcome To Horus",

@@ -13,8 +13,8 @@ ARCH-1 activates the DS1 `HorusAppShell` as the shared application frame. It imp
 | Feed | `/feed` | Existing `FeedScreen` |
 | Messages | `/conversations` | Existing conversation list, with conversation detail nested below it |
 | Courses | `/courses` | Existing `CoursesScreen` |
-| University | `/university` | `DomainLandingScreen` linking to permission-available current services |
-| Profile / More | `/more` | `DomainLandingScreen` linking to permission-available profile, identity, settings, security, and help routes |
+| University | `/university` | `UniversityHomeScreen` linking to permission-available Academic, Academic Records, Finance, Directory, and Operations services |
+| Profile / More | `/more` | `ProfileMoreLandingScreen` linking to permission-available profile, identity, settings, security, and help routes |
 
 Feed, Messages, and Courses keep their current backend-connected surfaces. University and More organize already implemented destinations into labeled sections; they introduce no new business data or actions. Their entries are filtered using the existing route capability contract, and the destination screens continue to run their own route and backend authorization checks.
 

@@ -14,6 +14,7 @@ import 'package:horus/core/navigation/route_domain_map.dart';
 import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/core/router/app_router.dart';
 import 'package:horus/core/theme/app_theme.dart';
+import 'package:horus/features/university/presentation/screens/university_home_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
 class _FixtureAuth extends AuthController {
@@ -24,7 +25,10 @@ class _FixtureAuth extends AuthController {
   AuthState build() => fixture;
 }
 
-AuthState _auth({UserRole role = UserRole.student}) {
+AuthState _auth({
+  UserRole role = UserRole.student,
+  Set<RolePermission> additionalPermissions = const {},
+}) {
   final user = User(
     id: 'arch1-test-user',
     appMetadata: const {},
@@ -49,6 +53,7 @@ AuthState _auth({UserRole role = UserRole.student}) {
       RolePermission.enrollCourses.code,
       RolePermission.editOwnProfile.code,
       RolePermission.viewGrades.code,
+      ...additionalPermissions.map((permission) => permission.code),
     },
   );
 }
@@ -109,8 +114,7 @@ GoRouter _router(String initialLocation) => GoRouter(
               routes: [
                 GoRoute(
                   path: '/university',
-                  builder: (context, state) =>
-                      const Scaffold(body: Text('University services')),
+                  builder: (context, state) => const UniversityHomeScreen(),
                 ),
               ],
             ),
@@ -263,6 +267,108 @@ void main() {
       HorusPrimaryDestination.feed.index,
     );
   });
+
+  testWidgets('University root shows grouped permitted services in shell', (
+    tester,
+  ) async {
+    await _pumpShell(tester, location: '/university');
+
+    final navigation = tester.widget<NavigationBar>(find.byType(NavigationBar));
+    expect(navigation.selectedIndex, HorusPrimaryDestination.university.index);
+    expect(find.text('Academic'), findsOneWidget);
+    expect(find.text('Academic records'), findsOneWidget);
+    expect(find.text('Course Registration'), findsOneWidget);
+    expect(find.text('Academic Transcript'), findsOneWidget);
+    expect(find.text('Operations'), findsNothing);
+    expect(find.text('Support'), findsNothing);
+    expect(find.text('Dashboard'), findsNothing);
+
+    await tester.tap(find.text('Course Registration'));
+    await tester.pumpAndSettle();
+    expect(find.text('Registration'), findsOneWidget);
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      HorusPrimaryDestination.university.index,
+    );
+  });
+
+  testWidgets('University operations follow route capability grants', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    LocaleSettings.setLocale(AppLocale.en);
+    final router = _router('/university');
+    addTearDown(router.dispose);
+    final auth = _auth(
+      role: UserRole.dean,
+      additionalPermissions: {
+        RolePermission.manageSchedules,
+        RolePermission.approveEnrollments,
+        RolePermission.assignAdvisors,
+      },
+    );
+    await tester.pumpWidget(
+      TranslationProvider(
+        child: ProviderScope(
+          overrides: [
+            authControllerProvider.overrideWith(() => _FixtureAuth(auth)),
+          ],
+          child: MaterialApp.router(
+            theme: AppTheme.lightTheme,
+            routerConfig: router,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Operations'), findsOneWidget);
+    expect(find.text('Scheduling'), findsOneWidget);
+    expect(find.text('Registration Requests'), findsOneWidget);
+    expect(find.text('Advisor assignments'), findsOneWidget);
+  });
+
+  for (final widthCase in <(double, Type?)>[
+    (400, NavigationBar),
+    (800, NavigationRail),
+    (1200, null),
+  ]) {
+    testWidgets('University hierarchy fits ${widthCase.$1}px in shell', (
+      tester,
+    ) async {
+      await _pumpShell(tester, location: '/university', width: widthCase.$1);
+      expect(find.text('Academic records'), findsOneWidget);
+      if (widthCase.$2 != null) {
+        expect(find.byType(widthCase.$2!), findsOneWidget);
+      } else {
+        expect(find.byType(NavigationBar), findsNothing);
+        expect(find.byType(NavigationRail), findsNothing);
+        expect(find.text('Primary navigation'), findsOneWidget);
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('University root follows Arabic RTL layout', (tester) async {
+    await _pumpShell(tester, location: '/university', locale: AppLocale.ar);
+    expect(find.text('الشؤون الأكاديمية'), findsOneWidget);
+    expect(
+      Directionality.of(tester.element(find.byType(UniversityHomeScreen))),
+      TextDirection.rtl,
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  for (final mode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('University root builds in $mode', (tester) async {
+      await _pumpShell(tester, location: '/university', themeMode: mode);
+      expect(find.text('Academic'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   test('legacy current paths resolve to their approved primary domain', () {
     expect(

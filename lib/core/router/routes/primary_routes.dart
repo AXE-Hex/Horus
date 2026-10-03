@@ -6,7 +6,7 @@ import 'package:horus/features/feed/presentation/screens/feed_screen.dart';
 import 'package:horus/features/messaging/presentation/screens/conversation_list_screen.dart';
 import 'package:horus/features/messaging/presentation/screens/conversation_thread_screen.dart';
 import 'package:horus/features/navigation/presentation/screens/domain_landing_screen.dart';
-import 'package:horus/core/navigation/horus_primary_destination.dart';
+import 'package:horus/features/university/presentation/screens/university_home_screen.dart';
 
 final List<StatefulShellBranch> horusPrimaryBranches = [
   StatefulShellBranch(
@@ -81,9 +81,7 @@ final List<StatefulShellBranch> horusPrimaryBranches = [
     routes: [
       GoRoute(
         path: '/university',
-        builder: (context, state) => const DomainLandingScreen(
-          destination: HorusPrimaryDestination.university,
-        ),
+        builder: (context, state) => const UniversityHomeScreen(),
       ),
     ],
   ),
@@ -93,9 +91,7 @@ final List<StatefulShellBranch> horusPrimaryBranches = [
     routes: [
       GoRoute(
         path: '/more',
-        builder: (context, state) => const DomainLandingScreen(
-          destination: HorusPrimaryDestination.more,
-        ),
+        builder: (context, state) => const ProfileMoreLandingScreen(),
       ),
     ],
   ),

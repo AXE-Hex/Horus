@@ -29,7 +29,7 @@ class SectionHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.sm),
-        Text(title, style: theme.textTheme.titleMedium),
+        Flexible(child: Text(title, style: theme.textTheme.titleMedium)),
         const Spacer(),
         if (onSeeAll != null)
           TextButton(

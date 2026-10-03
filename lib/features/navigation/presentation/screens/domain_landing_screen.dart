@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/navigation/horus_primary_destination.dart';
 import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
@@ -11,37 +10,19 @@ import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/app_section_header.dart';
 
-class DomainLandingScreen extends ConsumerWidget {
-  const DomainLandingScreen({super.key, required this.destination});
-
-  final HorusPrimaryDestination destination;
+class ProfileMoreLandingScreen extends ConsumerWidget {
+  const ProfileMoreLandingScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authControllerProvider);
     final strings = context.t;
-    final sections = switch (destination) {
-      HorusPrimaryDestination.university => _universitySections(strings),
-      HorusPrimaryDestination.more => _moreSections(strings),
-      _ => const <_LandingSection>[],
-    };
-
-    final body = destination == HorusPrimaryDestination.more
-        ? _buildMore(context, auth, sections, strings)
-        : ListView(
-            padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 24),
-            children: [
-              for (final section in sections)
-                _buildSection(context, auth, section),
-            ],
-          );
+    final sections = _moreSections(strings);
 
     return HorusPageScaffold(
-      appBar: AppBar(title: Text(destination.label(context))),
-      maxContentWidth: destination == HorusPrimaryDestination.more
-          ? AppLayout.largePageWidth
-          : AppLayout.pageWidth,
-      body: body,
+      appBar: AppBar(title: Text(strings.navigation.more)),
+      maxContentWidth: AppLayout.largePageWidth,
+      body: _buildMore(context, auth, sections, strings),
     );
   }
 
@@ -185,90 +166,6 @@ class DomainLandingScreen extends ConsumerWidget {
       ),
     );
   }
-
-  List<_LandingSection> _universitySections(Translations strings) => [
-    _LandingSection(strings.navigation.university_academic, [
-      _LandingEntry(
-        strings.registration.title,
-        '/registration',
-        Icons.how_to_reg_outlined,
-      ),
-      _LandingEntry(
-        strings.academic.transcript_title,
-        '/transcript',
-        Icons.receipt_long_outlined,
-      ),
-      _LandingEntry(
-        strings.academic.academic_progress,
-        '/progress',
-        Icons.trending_up_outlined,
-      ),
-      _LandingEntry(
-        strings.schedule.title,
-        '/schedule',
-        Icons.calendar_month_outlined,
-      ),
-      _LandingEntry(
-        strings.exam_schedule.title,
-        '/exam-schedule',
-        Icons.event_note_outlined,
-      ),
-      _LandingEntry(
-        strings.academic.grades_title,
-        '/grades',
-        Icons.grade_outlined,
-      ),
-      _LandingEntry(
-        strings.academic.action_plan_title,
-        '/action-plan',
-        Icons.account_tree_outlined,
-      ),
-      _LandingEntry(
-        strings.academic.subject_results_title,
-        '/subject-result',
-        Icons.analytics_outlined,
-      ),
-    ]),
-    _LandingSection(strings.navigation.university_services, [
-      _LandingEntry(
-        strings.home.colleges,
-        '/colleges-selection',
-        Icons.account_balance_outlined,
-      ),
-      _LandingEntry(
-        strings.invoices.title,
-        '/invoices',
-        Icons.payments_outlined,
-      ),
-      _LandingEntry(
-        strings.support.title,
-        '/support',
-        Icons.support_agent_outlined,
-      ),
-      _LandingEntry(
-        strings.academic.specialization_projects,
-        '/specialization-projects',
-        Icons.science_outlined,
-      ),
-    ]),
-    _LandingSection(strings.navigation.university_operations, [
-      _LandingEntry(
-        strings.extracted.manage_schedules,
-        '/schedule-builder',
-        Icons.calendar_month_outlined,
-      ),
-      _LandingEntry(
-        strings.academic.registration_requests,
-        '/advisor-approval',
-        Icons.fact_check_outlined,
-      ),
-      _LandingEntry(
-        strings.navigation.advisor_assignments,
-        '/dean-assignment',
-        Icons.groups_outlined,
-      ),
-    ]),
-  ];
 
   List<_LandingSection> _moreSections(Translations strings) => [
     _LandingSection(strings.navigation.profile_identity, [

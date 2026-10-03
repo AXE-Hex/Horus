@@ -118,6 +118,10 @@ class _TranslationsNavigationAr extends TranslationsNavigationEn {
 	@override String get app_navigation => 'التنقل الرئيسي';
 	@override String get destination_unavailable => 'هذا القسم غير متاح للصلاحيات الحالية.';
 	@override String get advisor_assignments => 'تكليف المرشدين';
+	@override String get university_academic_records => 'السجلات الأكاديمية';
+	@override String get university_finance => 'الشؤون المالية';
+	@override String get university_directory => 'الكليات والأقسام';
+	@override String get university_scheduling => 'الجدولة';
 }
 
 // Path: welcome
@@ -2163,6 +2167,10 @@ extension on TranslationsAr {
 			'navigation.app_navigation' => 'التنقل الرئيسي',
 			'navigation.destination_unavailable' => 'هذا القسم غير متاح للصلاحيات الحالية.',
 			'navigation.advisor_assignments' => 'تكليف المرشدين',
+			'navigation.university_academic_records' => 'السجلات الأكاديمية',
+			'navigation.university_finance' => 'الشؤون المالية',
+			'navigation.university_directory' => 'الكليات والأقسام',
+			'navigation.university_scheduling' => 'الجدولة',
 			'welcome.title' => 'مرحبا بك في حورس',
 			'welcome.subtitle' => 'أنر عالمك باتصالات ذات مغزى.',
 			'welcome.get_started' => 'ابدأ الآن',
@@ -2647,12 +2655,12 @@ extension on TranslationsAr {
 			'payment.methods' => 'طرق الدفع',
 			'payment.university_guaranteed' => 'طرق الدفع بضمان الجامعة',
 			'payment.credit_debit' => 'بطاقة ائتمان / خصم مباشر',
+			_ => null,
+		} ?? switch (path) {
 			'payment.fawry' => 'فوري / دفع إلكتروني',
 			'payment.bank_transfer' => 'تحويل بنكي',
 			'payment.currency' => ({required Object amount}) => '${amount} ج.م',
 			'invoices.title' => 'الفواتير والمالية',
-			_ => null,
-		} ?? switch (path) {
 			'invoices.history' => 'سجل الدفع',
 			'invoices.unpaid' => 'غير مدفوع',
 			'invoices.paid' => 'تم الدفع',
@@ -3161,12 +3169,12 @@ extension on TranslationsAr {
 			'academic.lab_final' => 'مختبر نهائي',
 			'academic.linear_algebra' => 'الجبر الخطي',
 			'academic.live_now' => 'عش الآن',
+			_ => null,
+		} ?? switch (path) {
 			'academic.lecture_hall_2' => 'قاعة المحاضرات 2',
 			'academic.live' => 'يعيش',
 			'academic.logic_design' => 'التصميم المنطقي',
 			'academic.machine_learning' => 'التعلم الآلي',
-			_ => null,
-		} ?? switch (path) {
 			'academic.mathematics' => 'الرياضيات',
 			'academic.mat301_advanced_calculus' => 'MAT301 حساب التفاضل والتكامل المتقدم',
 			'academic.members' => 'أعضاء',

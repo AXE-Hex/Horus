@@ -118,6 +118,10 @@ class _TranslationsNavigationZh extends TranslationsNavigationEn {
 	@override String get app_navigation => '主导航';
 	@override String get destination_unavailable => '当前权限无法访问此区域。';
 	@override String get advisor_assignments => '导师分配';
+	@override String get university_academic_records => '学业记录';
+	@override String get university_finance => '财务';
+	@override String get university_directory => '学院与院系';
+	@override String get university_scheduling => '排课';
 }
 
 // Path: welcome
@@ -2090,6 +2094,10 @@ extension on TranslationsZh {
 			'navigation.app_navigation' => '主导航',
 			'navigation.destination_unavailable' => '当前权限无法访问此区域。',
 			'navigation.advisor_assignments' => '导师分配',
+			'navigation.university_academic_records' => '学业记录',
+			'navigation.university_finance' => '财务',
+			'navigation.university_directory' => '学院与院系',
+			'navigation.university_scheduling' => '排课',
 			'welcome.title' => '欢迎来到 Horus',
 			'welcome.subtitle' => '用有意义的联系点亮你的世界。',
 			'welcome.get_started' => '开始使用',
@@ -2574,12 +2582,12 @@ extension on TranslationsZh {
 			'feed.mediaUnavailable' => '媒体不可用',
 			'feed.openMedia' => '打开媒体',
 			'feed.deletePostTitle' => '删除动态？',
+			_ => null,
+		} ?? switch (path) {
 			'feed.deletePostConfirmation' => '确定要删除这条动态吗？',
 			'feed.commentsTitle' => '评论',
 			'feed.noComments' => '暂无评论',
 			'feed.firstComment' => '来发表第一条评论吧。',
-			_ => null,
-		} ?? switch (path) {
 			'feed.addComment' => '添加评论',
 			'feed.submitComment' => '发送评论',
 			'feed.shareThoughts' => '与大学社区分享动态…',
@@ -3088,12 +3096,12 @@ extension on TranslationsZh {
 			'shared.security_access' => '安全访问',
 			'shared.no_new_notifications' => '没有新通知',
 			'students.department' => '部门',
+			_ => null,
+		} ?? switch (path) {
 			'students.student_name' => '学生姓名',
 			'students.college' => '大学',
 			'students.gpa' => '平均绩点',
 			'students.student_id' => '学生证',
-			_ => null,
-		} ?? switch (path) {
 			'students.digital_id_title' => '数字身份证',
 			'students.level' => '等级',
 			'students.credits' => '制作人员',

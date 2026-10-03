@@ -25,7 +25,11 @@
     "about": "Über",
     "app_navigation": "Hauptnavigation",
     "destination_unavailable": "Dieser Bereich ist mit Ihrem aktuellen Zugriff nicht verfügbar.",
-    "advisor_assignments": "Beraterzuweisungen"
+    "advisor_assignments": "Beraterzuweisungen",
+    "university_academic_records": "Akademische Unterlagen",
+    "university_finance": "Finanzen",
+    "university_directory": "Fakultäten und Fachbereiche",
+    "university_scheduling": "Planung"
   },
   "welcome": {
     "title": "Willkommen bei Horus",

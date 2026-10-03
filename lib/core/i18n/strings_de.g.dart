@@ -118,6 +118,10 @@ class _TranslationsNavigationDe extends TranslationsNavigationEn {
 	@override String get app_navigation => 'Hauptnavigation';
 	@override String get destination_unavailable => 'Dieser Bereich ist mit Ihrem aktuellen Zugriff nicht verfügbar.';
 	@override String get advisor_assignments => 'Beraterzuweisungen';
+	@override String get university_academic_records => 'Akademische Unterlagen';
+	@override String get university_finance => 'Finanzen';
+	@override String get university_directory => 'Fakultäten und Fachbereiche';
+	@override String get university_scheduling => 'Planung';
 }
 
 // Path: welcome
@@ -2090,6 +2094,10 @@ extension on TranslationsDe {
 			'navigation.app_navigation' => 'Hauptnavigation',
 			'navigation.destination_unavailable' => 'Dieser Bereich ist mit Ihrem aktuellen Zugriff nicht verfügbar.',
 			'navigation.advisor_assignments' => 'Beraterzuweisungen',
+			'navigation.university_academic_records' => 'Akademische Unterlagen',
+			'navigation.university_finance' => 'Finanzen',
+			'navigation.university_directory' => 'Fakultäten und Fachbereiche',
+			'navigation.university_scheduling' => 'Planung',
 			'welcome.title' => 'Willkommen bei Horus',
 			'welcome.subtitle' => 'Erleuchten Sie Ihre Welt mit bedeutungsvollen Verbindungen.',
 			'welcome.get_started' => 'Loslegen',
@@ -2574,12 +2582,12 @@ extension on TranslationsDe {
 			'feed.mediaUnavailable' => 'Medien nicht verfügbar',
 			'feed.openMedia' => 'Medien öffnen',
 			'feed.deletePostTitle' => 'Beitrag löschen?',
+			_ => null,
+		} ?? switch (path) {
 			'feed.deletePostConfirmation' => 'Möchtest du diesen Beitrag wirklich löschen?',
 			'feed.commentsTitle' => 'Kommentare',
 			'feed.noComments' => 'Noch keine Kommentare',
 			'feed.firstComment' => 'Schreibe den ersten Kommentar.',
-			_ => null,
-		} ?? switch (path) {
 			'feed.addComment' => 'Kommentar hinzufügen',
 			'feed.submitComment' => 'Kommentar senden',
 			'feed.shareThoughts' => 'Teile Neuigkeiten mit der Hochschulgemeinschaft …',
@@ -3088,12 +3096,12 @@ extension on TranslationsDe {
 			'shared.support_section' => 'Unterstützung',
 			'shared.security_access' => 'Sicherheitszugriff',
 			'students.digital_id_title' => 'Digitaler Personalausweis',
+			_ => null,
+		} ?? switch (path) {
 			'students.student_id' => 'Studentenausweis',
 			'students.college' => 'Hochschule',
 			'students.department' => 'Abteilung',
 			'students.level' => 'Ebene',
-			_ => null,
-		} ?? switch (path) {
 			'students.gpa' => 'Notendurchschnitt',
 			'students.credits' => 'Credits',
 			'students.verified' => 'Verifiziert',
