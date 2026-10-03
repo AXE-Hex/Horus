@@ -47,11 +47,11 @@ The global auth refresh listener, `AuthState`, route guards, permission loading,
 
 ## Home and dashboard compatibility
 
-`HomeScreen` no longer owns tab state or a second primary navigation system. The `/home` route redirects to Feed. `DashboardScreen`, `ControlDashboardScreen`, and `ProfessorDashboardScreen` remain registered and permission-gated; they are not included among the five primary destinations. Existing dashboard links and capabilities are left in place until their mapped domain surfaces reach parity.
+`HomeScreen` no longer owns tab state or a second primary navigation system. The `/home` route redirects to Feed. `DashboardScreen`, `ControlDashboardScreen`, and `ProfessorDashboardScreen` were removed after ARCH-7 reconciled their capabilities. The old `/dashboard`, `/control`, and `/professor-dashboard` URLs remain guarded compatibility redirects into University or Courses. `/home` remains a Feed redirect. No dashboard widget builder remains.
 
 ## Explicit limitations
 
 - Screens outside Feed, Messages, and Courses still use their legacy page-level information architecture, even though they now appear inside the shared shell.
-- The route-to-domain table uses UI-A1's future-domain mapping, with the three legacy home/control/dashboard entry routes assigned to their closest current product domain for shell selection.
+- The route-to-domain table uses UI-A1's future-domain mapping, with the four legacy home/control/dashboard route aliases assigned to the owning primary domain; those aliases redirect and do not build legacy screens.
 - Runtime device/browser visual checks were not part of the source/widget implementation tests; build/test outcomes are recorded in `ARCH1_TEST_REPORT.md`.
 - No database, Supabase, RBAC, RLS, or business-rule changes were made.

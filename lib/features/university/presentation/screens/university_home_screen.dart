@@ -196,6 +196,7 @@ class _UniversityServiceRow extends StatelessWidget {
     button: true,
     label: entry.label,
     child: ListTile(
+      key: ValueKey(entry.route),
       minTileHeight: AppLayout.minimumTouchTarget,
       leading: Icon(entry.icon),
       title: Text(entry.label),

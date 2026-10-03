@@ -438,7 +438,9 @@
       "schedules.manage"
     ],
     "backend_path": "backToHorus; no backend.; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -451,7 +453,9 @@
       "schedules.manage"
     ],
     "backend_path": "Local courseId change clears TA/conflicts, then _loadCourseContext → RPC get_schedule_builder_teaching_assistants and preview_schedule_time_slots.; handler onChanged: (value) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -464,7 +468,9 @@
       "schedules.manage"
     ],
     "backend_path": "Local groupId/section reset → RPC get_schedule_builder_sections, SELECT schedules, then preview_schedule_time_slots.; handler onChanged: (value) async {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -477,7 +483,9 @@
       "schedules.manage"
     ],
     "backend_path": "Local sectionId change → preview_schedule_time_slots RPC.; handler onChanged: (value) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -490,7 +498,9 @@
       "schedules.manage"
     ],
     "backend_path": "Local day change → preview_schedule_time_slots RPC.; handler onChanged: (v) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -503,7 +513,9 @@
       "schedules.manage"
     ],
     "backend_path": "Updates local _type among lecture/lab/tutorial/online; used by save_schedule_slot RPC.; handler onChanged: (v) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -516,7 +528,9 @@
       "schedules.manage"
     ],
     "backend_path": "Updates local duration minutes and refreshes available time/conflict preview via preview_schedule_time_slots RPC.; handler onChanged: (v) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -529,7 +543,9 @@
       "schedules.manage"
     ],
     "backend_path": "Updates _start and refreshes conflict preview; eligible slot passed to save_schedule_slot RPC.; handler onChanged: (v) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -542,7 +558,9 @@
       "schedules.manage"
     ],
     "backend_path": "Local TA selection refreshes preview_schedule_time_slots; selected TA id passed to save_schedule_slot.; handler onChanged: (v) {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -555,7 +573,9 @@
       "schedules.manage"
     ],
     "backend_path": "TextField change invokes preview_schedule_time_slots RPC with trimmed building.; handler onChanged: (_) => _refreshConflicts(),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -568,7 +588,9 @@
       "schedules.manage"
     ],
     "backend_path": "TextField change invokes preview_schedule_time_slots RPC with trimmed room.; handler onChanged: (_) => _refreshConflicts(),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -581,7 +603,9 @@
       "schedules.manage"
     ],
     "backend_path": "_saveSlot → RegistrationRepository.saveScheduleSlot → save_schedule_slot RPC; server verifies scope and conflict, writes course_sections/course_sub_sections/schedules; reload group context.; handler onPressed: _canSave ? _saveSlot : null,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; _saveSlot → RegistrationRepository.saveScheduleSlot → save_schedule_slot RPC; server verifies scope and conflict, writes course_sections/course_sub_sections/schedules; reload group context.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -594,7 +618,9 @@
       "schedules.manage"
     ],
     "backend_path": "Professor-only enabled; local courseId selects course scope for save window.; handler onChanged: _isProfessor; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -607,7 +633,9 @@
       "schedules.manage"
     ],
     "backend_path": "showDatePicker then showTimePicker; local _opensAt only.; handler onPressed: () => _chooseDateTime(true),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -620,7 +648,9 @@
       "schedules.manage"
     ],
     "backend_path": "showDatePicker then showTimePicker; local _closesAt only.; handler onPressed: () => _chooseDateTime(false),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; RPC get_schedule_builder_teaching_assistants and/or preview_schedule_time_slots; read-only.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -633,7 +663,9 @@
       "schedules.manage"
     ],
     "backend_path": "_saveWindow → save_registration_window RPC writes registration_windows; validates open<close, active semester, published priority snapshot, s1_can_manage_academic_scope.; handler onPressed: _saveWindow,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; _saveWindow → save_registration_window RPC writes registration_windows; validates open<close, active semester, published priority snapshot, s1_can_manage_academic_scope.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -646,7 +678,9 @@
       "schedules.manage"
     ],
     "backend_path": "_saveBands parses five tiers → set_registration_priority_bands RPC replaces registration_priority_bands; dean/courses.manage/scope checks.; handler onPressed: _saveBands,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; _saveBands parses five tiers → set_registration_priority_bands RPC replaces registration_priority_bands; dean/courses.manage/scope checks.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -659,7 +693,9 @@
       "schedules.manage"
     ],
     "backend_path": "_publishSnapshot → publish_registration_priority_snapshot RPC writes publication and per-student priority snapshots; dean/scope check and duplicate/publication-window checks.; handler onPressed: _publishSnapshot,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; _publishSnapshot → publish_registration_priority_snapshot RPC writes publication and per-student priority snapshots; dean/scope check and duplicate/publication-window checks.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -672,7 +708,9 @@
       "schedules.manage"
     ],
     "backend_path": "_createGroup → create_registration_group RPC writes registration_groups and registration_sections; server validates dean/scope, capacity, unique section names.; handler onPressed: _createGroup,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; _createGroup → create_registration_group RPC writes registration_groups and registration_sections; server validates dean/scope, capacity, unique section names.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-013",
@@ -685,7 +723,9 @@
       "schedules.manage"
     ],
     "backend_path": "_deleteSlot → delete_schedule_slot RPC deletes schedules row after scope check; reload group schedule.; handler onPressed: () => _deleteSlot(slot['id'] as String),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart; _deleteSlot → delete_schedule_slot RPC deletes schedules row after scope check; reload group schedule.",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ACAD-014",
@@ -936,7 +976,9 @@
       "registration.review"
     ],
     "backend_path": "setState _filterStatus; filters request.status.name locally.; handler onTap: () => setState(() => _filterStatus = f.$1),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; NONE",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ENRO-022",
@@ -950,7 +992,9 @@
       "registration.review"
     ],
     "backend_path": "Notifier.reject → AdvisorRepository.rejectRequest → UPDATE registration_requests status/review notes/reviewed_at; RLS advisor/reviewer; refresh + snackbar. No catch.; handler onPressed: () async {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; UPDATE registration_requests",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ENRO-022",
@@ -964,7 +1008,9 @@
       "registration.review"
     ],
     "backend_path": "Notifier.approve → AdvisorRepository.approveRequest → UPDATE registration_requests status/review notes/reviewed_at; refresh + snackbar claims courses registered, but no registration RPC.; handler onPressed: () async {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; UPDATE registration_requests",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ENRO-023",
@@ -977,7 +1023,9 @@
       "students.assign_advisor"
     ],
     "backend_path": "lowercase _searchQuery; filters name/studentNumber locally.; handler onChanged: (v) =>; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/enrollment/data/repositories/advisor_repository.dart; NONE",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ENRO-023",
@@ -990,7 +1038,9 @@
       "students.assign_advisor"
     ],
     "backend_path": "toggle local bool filters advisorId == null.; handler onTap: () =>; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/enrollment/data/repositories/advisor_repository.dart; NONE",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ENRO-023",
@@ -1003,7 +1053,9 @@
       "students.assign_advisor"
     ],
     "backend_path": "AdvisorRepository assign/remove → RPC assign_student_advisor; invalidate students; snackbar; no catch.; handler onChanged: (newAdvisorId) async {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/enrollment/data/repositories/advisor_repository.dart; RPC assign_student_advisor",
-    "migration_status": "READY_FOR_ARCH7"
+    "migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "current_screen": "ENRO-025",

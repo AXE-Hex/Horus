@@ -218,45 +218,6 @@
     "contentHint": "Share an update with your university community…",
     "addToPost": "Add to post"
   },
-  "dashboard": {
-    "id_card": {
-      "student_name": "Student Name",
-      "college": "College",
-      "id": "Student ID",
-      "gpa": "GPA",
-      "level": "Level",
-      "verified": "Verified"
-    },
-    "sections": {
-      "academic": "Academic",
-      "enrollment": "Enrollment",
-      "utilities": "Utilities"
-    },
-    "items": {
-      "digital_id": "Digital ID",
-      "transcript": "Transcript",
-      "progress": "Progress",
-      "action_plan": "Action Plan",
-      "subject_result": "Subject Result",
-      "grades": "Grades",
-      "courses": "Courses",
-      "registration": "Registration",
-      "invoices": "Unpaid Invoices",
-      "payment": "Payment",
-      "tutorials": "Tutorials",
-      "security": "Security",
-      "forums": "Forums",
-      "support": "Support",
-      "notifications": "Notifications",
-      "no_lectures": "No lectures found"
-    },
-    "labels": {
-      "university_name": "Horus University",
-      "id_short": "ID",
-      "gpa_short": "GPA",
-      "level_short": "LVL"
-    }
-  },
   "settings": {
     "title": "Settings",
     "sections": {
@@ -644,7 +605,6 @@
     "no_forums": "No forums are available."
   },
   "professor": {
-    "dashboard_title": "Professor Dashboard",
     "welcome_back_name": "Welcome back, ${name}",
     "active_tas_count": "${count} Active TAs",
     "total_students_count": "${count} Total Students",
@@ -762,7 +722,6 @@
     "attendance_title": "Attendance",
     "schedule_title": "Schedule",
     "exam_schedule_title": "Exam Schedule",
-    "professor_dashboard": "Professor Dashboard",
     "all_students": "All Students",
     "groups": "Groups",
     "tas": "Teaching Assistants",
@@ -1181,7 +1140,6 @@
     "dark_matter_theme": "Dark Matter",
     "neon_pulse_theme": "Neon Pulse",
     "aurora_theme": "Aurora",
-    "dashboard_title": "Student Dashboard",
     "academic_section": "Academic",
     "enrollment_section": "Enrollment",
     "utilities_section": "Utilities",
@@ -1496,7 +1454,6 @@
     "news": "News",
     "edit_post": "Edit Post",
     "write_something": "Write something...",
-    "dashboard": "Dashboard",
     "share_your_thoughts_to_help_improve_the": "Share your thoughts to help improve the system",
     "system_appearance": "System",
     "mark_all_as_read": "Mark all as read",
@@ -1504,10 +1461,6 @@
     "unread": "Unread",
     "profile_saved_successfully": "Profile saved successfully.",
     "profile_photo_updated": "Profile photo updated."
-  },
-  "control": {
-    "title": "University management",
-    "subtitle": "Your authorized academic and operational workspace"
   },
   "messaging": {
     "title": "Chats",

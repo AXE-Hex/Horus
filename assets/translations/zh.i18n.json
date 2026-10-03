@@ -169,45 +169,6 @@
     "post_image": "图片",
     "post_announcement": "公告"
   },
-  "dashboard": {
-    "id_card": {
-      "student_name": "学生姓名",
-      "college": "学院",
-      "id": "学号",
-      "gpa": "平均绩点",
-      "level": "级别",
-      "verified": "已认证"
-    },
-    "sections": {
-      "academic": "学术",
-      "enrollment": "注册",
-      "utilities": "工具"
-    },
-    "items": {
-      "transcript": "成绩单",
-      "progress": "学习进度",
-      "action_plan": "行动计划",
-      "subject_result": "科目成绩",
-      "grades": "评分",
-      "courses": "课程",
-      "registration": "选课注册",
-      "invoices": "未付账单",
-      "payment": "支付",
-      "tutorials": "教程",
-      "security": "安全",
-      "forums": "论坛",
-      "support": "支持",
-      "notifications": "通知",
-      "no_lectures": "未找到课程",
-      "digital_id": "数字身份证"
-    },
-    "labels": {
-      "university_name": "荷鲁斯大学 (HORUS UNIVERSITY)",
-      "id_short": "学号",
-      "gpa_short": "平均绩点",
-      "level_short": "级别"
-    }
-  },
   "settings": {
     "title": "设置",
     "sections": {
@@ -645,7 +606,6 @@
     "addToPost": "添加到动态"
   },
   "professor": {
-    "dashboard_title": "教授仪表板",
     "active_tas_count": "${count}主动 TA",
     "uploaded_files_count": "${count}上传的文件",
     "total_students_count": "${count}学生总数",
@@ -761,7 +721,6 @@
     "action_plan_title": "学位行动计划",
     "attendance_title": "出席率",
     "schedule_title": "日程",
-    "professor_dashboard": "教授仪表板",
     "all_students": "所有学生",
     "exam_schedule_title": "考试时间表",
     "tas": "助教",
@@ -1178,7 +1137,6 @@
     "dark_matter_theme": "暗物质",
     "aurora_theme": "极光",
     "neon_pulse_theme": "霓虹灯脉冲",
-    "dashboard_title": "学生仪表板",
     "academic_section": "学术的",
     "enrollment_section": "注册",
     "utilities_section": "公用事业",
@@ -1432,10 +1390,6 @@
     "unread": "未读",
     "profile_saved_successfully": "个人资料已保存。",
     "profile_photo_updated": "头像已更新。"
-  },
-  "control": {
-    "title": "大学管理",
-    "subtitle": "您获授权的教学与行政工作区"
   },
   "messaging": {
     "title": "聊天",

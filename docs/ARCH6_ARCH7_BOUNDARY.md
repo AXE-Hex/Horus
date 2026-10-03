@@ -4,7 +4,29 @@ ARCH-6 establishes the University service hierarchy and gives its current
 routes canonical, permission-filtered entry points. It does not remove or
 rewrite legacy management surfaces.
 
-## Ready for ARCH-7
+## ARCH-7 closure
+
+ARCH-7 has resolved the five University capabilities previously marked
+`READY_FOR_ARCH7`: registration review and advisor assignment now have
+canonical University Operations entries, Schedule Builder remains reachable
+through the authorized Scheduling operation, and the two dashboard-only
+shortcuts are merged or retired according to their existing contracts.
+
+Student, Professor, and Control Dashboard widget implementations have been
+removed after the owning domains and compatibility route behavior were
+verified. `/dashboard`, `/professor-dashboard`, and `/control` retain their
+existing route admission checks and redirect to University or Courses;
+`/home` redirects to Feed. These paths are compatibility redirects, not active
+dashboard destinations. No dashboard screen is a primary navigation item or
+signed-in landing.
+
+The dashboard ledger accounts for all 36 unique capabilities. S2 academic
+semantics, three S3-dependent read surfaces, and existing scoped/group/file/
+forum debt remain explicitly classified; these do not require retaining a
+dashboard implementation. See `docs/ARCH7_DASHBOARD_CAPABILITY_LEDGER.md` and
+`docs/ARCH7_DASHBOARD_ELIMINATION_REPORT.md`.
+
+## Original ARCH-6 deferrals
 
 - Registration request review (`ENRO-022`, `/advisor-approval`): currently
   functional and permission/scope protected; final institutional workflow

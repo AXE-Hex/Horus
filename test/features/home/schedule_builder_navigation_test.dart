@@ -6,7 +6,7 @@ import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/core/router/route_guard.dart';
-import 'package:horus/features/home/presentation/screens/control_dashboard_screen.dart';
+import 'package:horus/features/university/presentation/screens/university_home_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
 class _FixtureAuth extends AuthController {
@@ -49,12 +49,13 @@ void main() {
     ) async {
       final state = _identity(role, {'schedules.manage'});
       expect(canAccessRouteForState('/control', state), isTrue);
+      expect(canAccessRouteForState('/schedule-builder', state), isTrue);
       final router = GoRouter(
-        initialLocation: '/control',
+        initialLocation: '/university',
         routes: [
           GoRoute(
-            path: '/control',
-            builder: (_, _) => const ControlDashboardScreen(),
+            path: '/university',
+            builder: (_, _) => const UniversityHomeScreen(),
           ),
           GoRoute(
             path: '/schedule-builder',
@@ -91,13 +92,14 @@ void main() {
     tester,
   ) async {
     final state = _identity(UserRole.professor, {'courses.manage'});
+    expect(canAccessRouteForState('/schedule-builder', state), isFalse);
     await tester.pumpWidget(
       TranslationProvider(
         child: ProviderScope(
           overrides: [
             authControllerProvider.overrideWith(() => _FixtureAuth(state)),
           ],
-          child: const MaterialApp(home: ControlDashboardScreen()),
+          child: const MaterialApp(home: UniversityHomeScreen()),
         ),
       ),
     );

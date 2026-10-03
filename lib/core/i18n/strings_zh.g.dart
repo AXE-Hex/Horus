@@ -45,7 +45,6 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsOnboardingZh onboarding = _TranslationsOnboardingZh._(_root);
 	@override late final _TranslationsAuthZh auth = _TranslationsAuthZh._(_root);
 	@override late final _TranslationsHomeZh home = _TranslationsHomeZh._(_root);
-	@override late final _TranslationsDashboardZh dashboard = _TranslationsDashboardZh._(_root);
 	@override late final _TranslationsSettingsZh settings = _TranslationsSettingsZh._(_root);
 	@override late final _TranslationsCollegesZh colleges = _TranslationsCollegesZh._(_root);
 	@override late final _TranslationsTranscriptZh transcript = _TranslationsTranscriptZh._(_root);
@@ -74,7 +73,6 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSharedZh shared = _TranslationsSharedZh._(_root);
 	@override late final _TranslationsStudentsZh students = _TranslationsStudentsZh._(_root);
 	@override late final _TranslationsExtractedZh extracted = _TranslationsExtractedZh._(_root);
-	@override late final _TranslationsControlZh control = _TranslationsControlZh._(_root);
 	@override late final _TranslationsMessagingZh messaging = _TranslationsMessagingZh._(_root);
 }
 
@@ -201,19 +199,6 @@ class _TranslationsHomeZh extends TranslationsHomeEn {
 	@override String get post_text => '文字';
 	@override String get post_image => '图片';
 	@override String get post_announcement => '公告';
-}
-
-// Path: dashboard
-class _TranslationsDashboardZh extends TranslationsDashboardEn {
-	_TranslationsDashboardZh._(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override late final _TranslationsDashboardIdCardZh id_card = _TranslationsDashboardIdCardZh._(_root);
-	@override late final _TranslationsDashboardSectionsZh sections = _TranslationsDashboardSectionsZh._(_root);
-	@override late final _TranslationsDashboardItemsZh items = _TranslationsDashboardItemsZh._(_root);
-	@override late final _TranslationsDashboardLabelsZh labels = _TranslationsDashboardLabelsZh._(_root);
 }
 
 // Path: settings
@@ -674,7 +659,6 @@ class _TranslationsProfessorZh extends TranslationsProfessorEn {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get dashboard_title => '教授仪表板';
 	@override String active_tas_count({required Object count}) => '${count}主动 TA';
 	@override String uploaded_files_count({required Object count}) => '${count}上传的文件';
 	@override String total_students_count({required Object count}) => '${count}学生总数';
@@ -738,7 +722,6 @@ class _TranslationsAcademicZh extends TranslationsAcademicEn {
 	@override String get action_plan_title => '学位行动计划';
 	@override String get attendance_title => '出席率';
 	@override String get schedule_title => '日程';
-	@override String get professor_dashboard => '教授仪表板';
 	@override String get all_students => '所有学生';
 	@override String get exam_schedule_title => '考试时间表';
 	@override String get tas => '助教';
@@ -1176,7 +1159,6 @@ class _TranslationsStudentsZh extends TranslationsStudentsEn {
 	@override String get dark_matter_theme => '暗物质';
 	@override String get aurora_theme => '极光';
 	@override String get neon_pulse_theme => '霓虹灯脉冲';
-	@override String get dashboard_title => '学生仪表板';
 	@override String get academic_section => '学术的';
 	@override String get enrollment_section => '注册';
 	@override String get utilities_section => '公用事业';
@@ -1439,17 +1421,6 @@ class _TranslationsExtractedZh extends TranslationsExtractedEn {
 	@override String get profile_photo_updated => '头像已更新。';
 }
 
-// Path: control
-class _TranslationsControlZh extends TranslationsControlEn {
-	_TranslationsControlZh._(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '大学管理';
-	@override String get subtitle => '您获授权的教学与行政工作区';
-}
-
 // Path: messaging
 class _TranslationsMessagingZh extends TranslationsMessagingEn {
 	_TranslationsMessagingZh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -1631,71 +1602,6 @@ class _TranslationsHomeTabsZh extends TranslationsHomeTabsEn {
 	@override String get profile => '个人资料';
 	@override String get colleges => '学院';
 	@override String get student => '学生';
-}
-
-// Path: dashboard.id_card
-class _TranslationsDashboardIdCardZh extends TranslationsDashboardIdCardEn {
-	_TranslationsDashboardIdCardZh._(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get student_name => '学生姓名';
-	@override String get college => '学院';
-	@override String get id => '学号';
-	@override String get gpa => '平均绩点';
-	@override String get level => '级别';
-	@override String get verified => '已认证';
-}
-
-// Path: dashboard.sections
-class _TranslationsDashboardSectionsZh extends TranslationsDashboardSectionsEn {
-	_TranslationsDashboardSectionsZh._(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get academic => '学术';
-	@override String get enrollment => '注册';
-	@override String get utilities => '工具';
-}
-
-// Path: dashboard.items
-class _TranslationsDashboardItemsZh extends TranslationsDashboardItemsEn {
-	_TranslationsDashboardItemsZh._(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get transcript => '成绩单';
-	@override String get progress => '学习进度';
-	@override String get action_plan => '行动计划';
-	@override String get subject_result => '科目成绩';
-	@override String get grades => '评分';
-	@override String get courses => '课程';
-	@override String get registration => '选课注册';
-	@override String get invoices => '未付账单';
-	@override String get payment => '支付';
-	@override String get tutorials => '教程';
-	@override String get security => '安全';
-	@override String get forums => '论坛';
-	@override String get support => '支持';
-	@override String get notifications => '通知';
-	@override String get no_lectures => '未找到课程';
-	@override String get digital_id => '数字身份证';
-}
-
-// Path: dashboard.labels
-class _TranslationsDashboardLabelsZh extends TranslationsDashboardLabelsEn {
-	_TranslationsDashboardLabelsZh._(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get university_name => '荷鲁斯大学 (HORUS UNIVERSITY)';
-	@override String get id_short => '学号';
-	@override String get gpa_short => '平均绩点';
-	@override String get level_short => '级别';
 }
 
 // Path: settings.sections
@@ -2204,35 +2110,6 @@ extension on TranslationsZh {
 			'home.post_text' => '文字',
 			'home.post_image' => '图片',
 			'home.post_announcement' => '公告',
-			'dashboard.id_card.student_name' => '学生姓名',
-			'dashboard.id_card.college' => '学院',
-			'dashboard.id_card.id' => '学号',
-			'dashboard.id_card.gpa' => '平均绩点',
-			'dashboard.id_card.level' => '级别',
-			'dashboard.id_card.verified' => '已认证',
-			'dashboard.sections.academic' => '学术',
-			'dashboard.sections.enrollment' => '注册',
-			'dashboard.sections.utilities' => '工具',
-			'dashboard.items.transcript' => '成绩单',
-			'dashboard.items.progress' => '学习进度',
-			'dashboard.items.action_plan' => '行动计划',
-			'dashboard.items.subject_result' => '科目成绩',
-			'dashboard.items.grades' => '评分',
-			'dashboard.items.courses' => '课程',
-			'dashboard.items.registration' => '选课注册',
-			'dashboard.items.invoices' => '未付账单',
-			'dashboard.items.payment' => '支付',
-			'dashboard.items.tutorials' => '教程',
-			'dashboard.items.security' => '安全',
-			'dashboard.items.forums' => '论坛',
-			'dashboard.items.support' => '支持',
-			'dashboard.items.notifications' => '通知',
-			'dashboard.items.no_lectures' => '未找到课程',
-			'dashboard.items.digital_id' => '数字身份证',
-			'dashboard.labels.university_name' => '荷鲁斯大学 (HORUS UNIVERSITY)',
-			'dashboard.labels.id_short' => '学号',
-			'dashboard.labels.gpa_short' => '平均绩点',
-			'dashboard.labels.level_short' => '级别',
 			'settings.title' => '设置',
 			'settings.sections.account' => '账户',
 			'settings.sections.display' => '显示',
@@ -2582,8 +2459,6 @@ extension on TranslationsZh {
 			'feed.mediaUnavailable' => '媒体不可用',
 			'feed.openMedia' => '打开媒体',
 			'feed.deletePostTitle' => '删除动态？',
-			_ => null,
-		} ?? switch (path) {
 			'feed.deletePostConfirmation' => '确定要删除这条动态吗？',
 			'feed.commentsTitle' => '评论',
 			'feed.noComments' => '暂无评论',
@@ -2605,7 +2480,6 @@ extension on TranslationsZh {
 			'feed.manualLinkHint' => '粘贴链接',
 			'feed.contentHint' => '与大学社区分享动态…',
 			'feed.addToPost' => '添加到动态',
-			'professor.dashboard_title' => '教授仪表板',
 			'professor.active_tas_count' => ({required Object count}) => '${count}主动 TA',
 			'professor.uploaded_files_count' => ({required Object count}) => '${count}上传的文件',
 			'professor.total_students_count' => ({required Object count}) => '${count}学生总数',
@@ -2614,6 +2488,8 @@ extension on TranslationsZh {
 			'professor.select_all' => '选择全部',
 			'professor.announcement_to' => ({required Object count}) => '向${count}公告',
 			'professor.no_groups' => '没有可用的组',
+			_ => null,
+		} ?? switch (path) {
 			'professor.preparing_announcement' => '正在准备公告...',
 			'professor.selected_count' => ({required Object count}) => '${count}已选择',
 			'professor.activating' => ({required Object target}) => '激活：${target}',
@@ -2705,7 +2581,6 @@ extension on TranslationsZh {
 			'academic.action_plan_title' => '学位行动计划',
 			'academic.attendance_title' => '出席率',
 			'academic.schedule_title' => '日程',
-			'academic.professor_dashboard' => '教授仪表板',
 			'academic.all_students' => '所有学生',
 			'academic.exam_schedule_title' => '考试时间表',
 			'academic.tas' => '助教',
@@ -3096,8 +2971,6 @@ extension on TranslationsZh {
 			'shared.security_access' => '安全访问',
 			'shared.no_new_notifications' => '没有新通知',
 			'students.department' => '部门',
-			_ => null,
-		} ?? switch (path) {
 			'students.student_name' => '学生姓名',
 			'students.college' => '大学',
 			'students.gpa' => '平均绩点',
@@ -3118,7 +2991,6 @@ extension on TranslationsZh {
 			'students.dark_matter_theme' => '暗物质',
 			'students.aurora_theme' => '极光',
 			'students.neon_pulse_theme' => '霓虹灯脉冲',
-			'students.dashboard_title' => '学生仪表板',
 			'students.academic_section' => '学术的',
 			'students.enrollment_section' => '注册',
 			'students.utilities_section' => '公用事业',
@@ -3130,6 +3002,8 @@ extension on TranslationsZh {
 			'students.schedule' => '日程',
 			'students.action_plan' => '学位计划',
 			'students.attendance' => '出席率',
+			_ => null,
+		} ?? switch (path) {
 			'students.exam_schedule' => '考试时间表',
 			'students.invoices' => '发票',
 			'students.registration' => '登记',
@@ -3370,8 +3244,6 @@ extension on TranslationsZh {
 			'extracted.unread' => '未读',
 			'extracted.profile_saved_successfully' => '个人资料已保存。',
 			'extracted.profile_photo_updated' => '头像已更新。',
-			'control.title' => '大学管理',
-			'control.subtitle' => '您获授权的教学与行政工作区',
 			'messaging.title' => '聊天',
 			'messaging.no_conversations' => '你的对话会显示在这里。',
 			'messaging.unavailable' => '此对话不可用，或你已不再是成员。',

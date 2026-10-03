@@ -45,7 +45,6 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsOnboardingDe onboarding = _TranslationsOnboardingDe._(_root);
 	@override late final _TranslationsAuthDe auth = _TranslationsAuthDe._(_root);
 	@override late final _TranslationsHomeDe home = _TranslationsHomeDe._(_root);
-	@override late final _TranslationsDashboardDe dashboard = _TranslationsDashboardDe._(_root);
 	@override late final _TranslationsSettingsDe settings = _TranslationsSettingsDe._(_root);
 	@override late final _TranslationsCollegesDe colleges = _TranslationsCollegesDe._(_root);
 	@override late final _TranslationsTranscriptDe transcript = _TranslationsTranscriptDe._(_root);
@@ -74,7 +73,6 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSharedDe shared = _TranslationsSharedDe._(_root);
 	@override late final _TranslationsStudentsDe students = _TranslationsStudentsDe._(_root);
 	@override late final _TranslationsExtractedDe extracted = _TranslationsExtractedDe._(_root);
-	@override late final _TranslationsControlDe control = _TranslationsControlDe._(_root);
 	@override late final _TranslationsMessagingDe messaging = _TranslationsMessagingDe._(_root);
 }
 
@@ -201,19 +199,6 @@ class _TranslationsHomeDe extends TranslationsHomeEn {
 	@override String get post_text => 'Text';
 	@override String get post_image => 'Bild';
 	@override String get post_announcement => 'Ankündigung';
-}
-
-// Path: dashboard
-class _TranslationsDashboardDe extends TranslationsDashboardEn {
-	_TranslationsDashboardDe._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override late final _TranslationsDashboardIdCardDe id_card = _TranslationsDashboardIdCardDe._(_root);
-	@override late final _TranslationsDashboardSectionsDe sections = _TranslationsDashboardSectionsDe._(_root);
-	@override late final _TranslationsDashboardItemsDe items = _TranslationsDashboardItemsDe._(_root);
-	@override late final _TranslationsDashboardLabelsDe labels = _TranslationsDashboardLabelsDe._(_root);
 }
 
 // Path: settings
@@ -674,7 +659,6 @@ class _TranslationsProfessorDe extends TranslationsProfessorEn {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
-	@override String get dashboard_title => 'Professor-Dashboard';
 	@override String welcome_back_name({required Object name}) => 'Willkommen zurück,${name}';
 	@override String uploaded_files_count({required Object count}) => 'Von${count}hochgeladene Dateien';
 	@override String announcement_to({required Object count}) => 'An${count}melden';
@@ -740,7 +724,6 @@ class _TranslationsAcademicDe extends TranslationsAcademicEn {
 	@override String get subject_results_title => 'Betreffergebnisse';
 	@override String get schedule_title => 'Zeitplan';
 	@override String get exam_schedule_title => 'Prüfungsplan';
-	@override String get professor_dashboard => 'Professor-Dashboard';
 	@override String get tas => 'Lehrassistenten';
 	@override String get groups => 'Gruppen';
 	@override String get all_students => 'Alle Studenten';
@@ -1176,7 +1159,6 @@ class _TranslationsStudentsDe extends TranslationsStudentsEn {
 	@override String get neon_pulse_theme => 'Neonpuls';
 	@override String get aurora_theme => 'Aurora';
 	@override String get academic_section => 'Akademisch';
-	@override String get dashboard_title => 'Studenten-Dashboard';
 	@override String get enrollment_section => 'Einschreibung';
 	@override String get utilities_section => 'Dienstprogramme';
 	@override String get transcript => 'Transkript';
@@ -1439,17 +1421,6 @@ class _TranslationsExtractedDe extends TranslationsExtractedEn {
 	@override String get profile_photo_updated => 'Profilbild aktualisiert.';
 }
 
-// Path: control
-class _TranslationsControlDe extends TranslationsControlEn {
-	_TranslationsControlDe._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Universitätsverwaltung';
-	@override String get subtitle => 'Ihr autorisierter akademischer und administrativer Arbeitsbereich';
-}
-
 // Path: messaging
 class _TranslationsMessagingDe extends TranslationsMessagingEn {
 	_TranslationsMessagingDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -1631,71 +1602,6 @@ class _TranslationsHomeTabsDe extends TranslationsHomeTabsEn {
 	@override String get profile => 'Profil';
 	@override String get student => 'Student';
 	@override String get colleges => 'Hochschulen';
-}
-
-// Path: dashboard.id_card
-class _TranslationsDashboardIdCardDe extends TranslationsDashboardIdCardEn {
-	_TranslationsDashboardIdCardDe._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override String get student_name => 'Studentenname';
-	@override String get college => 'Fakultät';
-	@override String get id => 'Studenten-ID';
-	@override String get gpa => 'Notendurchschnitt';
-	@override String get level => 'Stufe';
-	@override String get verified => 'Verifiziert';
-}
-
-// Path: dashboard.sections
-class _TranslationsDashboardSectionsDe extends TranslationsDashboardSectionsEn {
-	_TranslationsDashboardSectionsDe._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override String get academic => 'Akademisch';
-	@override String get enrollment => 'Einschreibung';
-	@override String get utilities => 'Dienstprogramme';
-}
-
-// Path: dashboard.items
-class _TranslationsDashboardItemsDe extends TranslationsDashboardItemsEn {
-	_TranslationsDashboardItemsDe._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override String get transcript => 'Transkript';
-	@override String get progress => 'Fortschritt';
-	@override String get action_plan => 'Aktionsplan';
-	@override String get subject_result => 'Ergebnis';
-	@override String get grades => 'Noten';
-	@override String get courses => 'Kurse';
-	@override String get registration => 'Registrierung';
-	@override String get invoices => 'Rechnungen';
-	@override String get payment => 'Zahlung';
-	@override String get tutorials => 'Tutorials';
-	@override String get security => 'Sicherheit';
-	@override String get forums => 'Foren';
-	@override String get support => 'Unterstützung';
-	@override String get notifications => 'Benachrichtigungen';
-	@override String get no_lectures => 'Keine Vorlesungen gefunden';
-	@override String get digital_id => 'Digitale ID';
-}
-
-// Path: dashboard.labels
-class _TranslationsDashboardLabelsDe extends TranslationsDashboardLabelsEn {
-	_TranslationsDashboardLabelsDe._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override String get university_name => 'UNIVERSITÄT VON HORUS';
-	@override String get id_short => 'AUSWEIS';
-	@override String get gpa_short => 'Notendurchschnitt';
-	@override String get level_short => 'LVL';
 }
 
 // Path: settings.sections
@@ -2204,35 +2110,6 @@ extension on TranslationsDe {
 			'home.post_text' => 'Text',
 			'home.post_image' => 'Bild',
 			'home.post_announcement' => 'Ankündigung',
-			'dashboard.id_card.student_name' => 'Studentenname',
-			'dashboard.id_card.college' => 'Fakultät',
-			'dashboard.id_card.id' => 'Studenten-ID',
-			'dashboard.id_card.gpa' => 'Notendurchschnitt',
-			'dashboard.id_card.level' => 'Stufe',
-			'dashboard.id_card.verified' => 'Verifiziert',
-			'dashboard.sections.academic' => 'Akademisch',
-			'dashboard.sections.enrollment' => 'Einschreibung',
-			'dashboard.sections.utilities' => 'Dienstprogramme',
-			'dashboard.items.transcript' => 'Transkript',
-			'dashboard.items.progress' => 'Fortschritt',
-			'dashboard.items.action_plan' => 'Aktionsplan',
-			'dashboard.items.subject_result' => 'Ergebnis',
-			'dashboard.items.grades' => 'Noten',
-			'dashboard.items.courses' => 'Kurse',
-			'dashboard.items.registration' => 'Registrierung',
-			'dashboard.items.invoices' => 'Rechnungen',
-			'dashboard.items.payment' => 'Zahlung',
-			'dashboard.items.tutorials' => 'Tutorials',
-			'dashboard.items.security' => 'Sicherheit',
-			'dashboard.items.forums' => 'Foren',
-			'dashboard.items.support' => 'Unterstützung',
-			'dashboard.items.notifications' => 'Benachrichtigungen',
-			'dashboard.items.no_lectures' => 'Keine Vorlesungen gefunden',
-			'dashboard.items.digital_id' => 'Digitale ID',
-			'dashboard.labels.university_name' => 'UNIVERSITÄT VON HORUS',
-			'dashboard.labels.id_short' => 'AUSWEIS',
-			'dashboard.labels.gpa_short' => 'Notendurchschnitt',
-			'dashboard.labels.level_short' => 'LVL',
 			'settings.title' => 'Einstellungen',
 			'settings.sections.account' => 'Konto',
 			'settings.sections.display' => 'Anzeige',
@@ -2582,8 +2459,6 @@ extension on TranslationsDe {
 			'feed.mediaUnavailable' => 'Medien nicht verfügbar',
 			'feed.openMedia' => 'Medien öffnen',
 			'feed.deletePostTitle' => 'Beitrag löschen?',
-			_ => null,
-		} ?? switch (path) {
 			'feed.deletePostConfirmation' => 'Möchtest du diesen Beitrag wirklich löschen?',
 			'feed.commentsTitle' => 'Kommentare',
 			'feed.noComments' => 'Noch keine Kommentare',
@@ -2605,7 +2480,6 @@ extension on TranslationsDe {
 			'feed.manualLinkHint' => 'Link einfügen',
 			'feed.contentHint' => 'Teile Neuigkeiten mit der Hochschulgemeinschaft …',
 			'feed.addToPost' => 'Zum Beitrag hinzufügen',
-			'professor.dashboard_title' => 'Professor-Dashboard',
 			'professor.welcome_back_name' => ({required Object name}) => 'Willkommen zurück,${name}',
 			'professor.uploaded_files_count' => ({required Object count}) => 'Von${count}hochgeladene Dateien',
 			'professor.announcement_to' => ({required Object count}) => 'An${count}melden',
@@ -2614,6 +2488,8 @@ extension on TranslationsDe {
 			'professor.active_tas_count' => ({required Object count}) => '${count}Aktive TAs',
 			'professor.total_students_count' => ({required Object count}) => '${count}Gesamtzahl der Studierenden',
 			'professor.no_groups' => 'Keine Gruppen verfügbar',
+			_ => null,
+		} ?? switch (path) {
 			'professor.select_all' => 'Wählen Sie „Alle“ aus',
 			'professor.activating' => ({required Object target}) => 'Aktivieren:${target}',
 			'professor.action_clicked' => ({required Object action}) => 'Angeklickt:${action}',
@@ -2707,7 +2583,6 @@ extension on TranslationsDe {
 			'academic.subject_results_title' => 'Betreffergebnisse',
 			'academic.schedule_title' => 'Zeitplan',
 			'academic.exam_schedule_title' => 'Prüfungsplan',
-			'academic.professor_dashboard' => 'Professor-Dashboard',
 			'academic.tas' => 'Lehrassistenten',
 			'academic.groups' => 'Gruppen',
 			'academic.all_students' => 'Alle Studenten',
@@ -3096,8 +2971,6 @@ extension on TranslationsDe {
 			'shared.support_section' => 'Unterstützung',
 			'shared.security_access' => 'Sicherheitszugriff',
 			'students.digital_id_title' => 'Digitaler Personalausweis',
-			_ => null,
-		} ?? switch (path) {
 			'students.student_id' => 'Studentenausweis',
 			'students.college' => 'Hochschule',
 			'students.department' => 'Abteilung',
@@ -3118,7 +2991,6 @@ extension on TranslationsDe {
 			'students.neon_pulse_theme' => 'Neonpuls',
 			'students.aurora_theme' => 'Aurora',
 			'students.academic_section' => 'Akademisch',
-			'students.dashboard_title' => 'Studenten-Dashboard',
 			'students.enrollment_section' => 'Einschreibung',
 			'students.utilities_section' => 'Dienstprogramme',
 			'students.transcript' => 'Transkript',
@@ -3130,6 +3002,8 @@ extension on TranslationsDe {
 			'students.courses' => 'Kurse',
 			'students.attendance' => 'Teilnahme',
 			'students.registration' => 'Anmeldung',
+			_ => null,
+		} ?? switch (path) {
 			'students.invoices' => 'Rechnungen',
 			'students.schedule' => 'Zeitplan',
 			'students.exam_schedule' => 'Prüfungsplan',
@@ -3370,8 +3244,6 @@ extension on TranslationsDe {
 			'extracted.unread' => 'Ungelesen',
 			'extracted.profile_saved_successfully' => 'Profil erfolgreich gespeichert.',
 			'extracted.profile_photo_updated' => 'Profilbild aktualisiert.',
-			'control.title' => 'Universitätsverwaltung',
-			'control.subtitle' => 'Ihr autorisierter akademischer und administrativer Arbeitsbereich',
 			'messaging.title' => 'Chats',
 			'messaging.no_conversations' => 'Deine Unterhaltungen werden hier angezeigt.',
 			'messaging.unavailable' => 'Diese Unterhaltung ist nicht verfügbar oder du bist kein Mitglied mehr.',

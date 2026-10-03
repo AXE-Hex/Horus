@@ -1,21 +1,15 @@
 import 'package:go_router/go_router.dart';
-import 'package:horus/features/home/presentation/screens/control_dashboard_screen.dart';
 import 'package:horus/features/students/presentation/screens/digital_id_screen.dart';
-import 'package:horus/features/students/presentation/screens/student_dashboard_screen.dart';
 
 import 'package:horus/features/colleges/presentation/screens/college_portal_screen.dart';
 import 'package:horus/core/constants/colleges_data.dart';
 import 'package:horus/core/router/route_arguments.dart';
 
 final List<RouteBase> homeRoutes = [
-  GoRoute(
-    path: '/control',
-    builder: (context, state) => const ControlDashboardScreen(),
-  ),
-  GoRoute(
-    path: '/dashboard',
-    builder: (context, state) => const DashboardScreen(),
-  ),
+  // Retain deep-link paths as thin, capability-guarded compatibility aliases.
+  // The global route guard checks the old route contract before these redirects.
+  GoRoute(path: '/control', redirect: (context, state) => '/university'),
+  GoRoute(path: '/dashboard', redirect: (context, state) => '/university'),
   GoRoute(path: '/home', redirect: (context, state) => '/feed'),
   GoRoute(
     path: '/digital-id',

@@ -7,7 +7,10 @@
     "future_domain": "COURSES",
     "target_surface": "Course Workspace > Attendance; global attendance view under University if cross-course",
     "arch5_status": "PARTIAL",
-    "evidence": "Course-scoped read appears; global/cross-course or staff operations remain for University."
+    "evidence": "Course-scoped read appears; global/cross-course or staff operations remain for University.",
+    "arch7_status": "MIGRATED",
+    "arch7_evidence": "existing destination remains reachable in the owning domain.",
+    "legacy_dashboard_builder_remaining": false
   },
   {
     "current_dashboard": "ProfessorDashboardScreen",
@@ -17,7 +20,10 @@
     "future_domain": "COURSES",
     "target_surface": "Courses > teaching overview / course list summary",
     "arch5_status": "NOT_MIGRATED_PRODUCT_DECISION",
-    "evidence": "No KPI cards were recreated. Aggregates lack selected-course scope and remain on the retained legacy route pending destination decision."
+    "evidence": "No KPI cards were recreated. Aggregates lack selected-course scope and remain on the retained legacy route pending destination decision.",
+    "arch7_status": "REMOVE_PRODUCT_DECISION",
+    "arch7_evidence": "dashboard-only KPI aggregate retired; no scoped workflow depends on it.",
+    "legacy_dashboard_builder_remaining": false
   },
   {
     "current_dashboard": "ProfessorDashboardScreen",
@@ -27,7 +33,10 @@
     "future_domain": "COURSES",
     "target_surface": "Course Workspace > Posts / Announcements",
     "arch5_status": "PARTIAL",
-    "evidence": "Course announcement listing moved to Posts; legacy view-all/urgent callback is still no-op debt."
+    "evidence": "Course announcement listing moved to Posts; legacy view-all/urgent callback is still no-op debt.",
+    "arch7_status": "MERGED",
+    "arch7_evidence": "course announcement listing remains in Course Workspace Posts; the old view-all no-op is retired.",
+    "legacy_dashboard_builder_remaining": false
   },
   {
     "current_dashboard": "ProfessorDashboardScreen",
@@ -37,7 +46,10 @@
     "future_domain": "COURSES",
     "target_surface": "Course Workspace > People > Groups",
     "arch5_status": "PARTIAL",
-    "evidence": "Permission-gated workspace entry reuses legacy profile-wide group management; course scoping is not available."
+    "evidence": "Permission-gated workspace entry reuses legacy profile-wide group management; course scoping is not available.",
+    "arch7_status": "DOCUMENTED_EXISTING_DEBT",
+    "arch7_evidence": "function remains available in Course Workspace/Materials with documented scope or open/download limitation; no dashboard builder remains.",
+    "legacy_dashboard_builder_remaining": false
   },
   {
     "current_dashboard": "ProfessorDashboardScreen",
@@ -47,7 +59,10 @@
     "future_domain": "COURSES",
     "target_surface": "Course Workspace > Materials / Files",
     "arch5_status": "MIGRATED",
-    "evidence": "Materials provides existing upload dialog with the current workspace course preselected."
+    "evidence": "Materials provides existing upload dialog with the current workspace course preselected.",
+    "arch7_status": "MIGRATED",
+    "arch7_evidence": "existing destination remains reachable in the owning domain.",
+    "legacy_dashboard_builder_remaining": false
   },
   {
     "current_dashboard": "ProfessorDashboardScreen",
@@ -57,7 +72,10 @@
     "future_domain": "COURSES",
     "target_surface": "Course Workspace > People > Teaching team",
     "arch5_status": "PARTIAL",
-    "evidence": "Permission-gated workspace entry reuses current manager; backend row scope and required payload remain."
+    "evidence": "Permission-gated workspace entry reuses current manager; backend row scope and required payload remain.",
+    "arch7_status": "DOCUMENTED_EXISTING_DEBT",
+    "arch7_evidence": "function remains available in Course Workspace/Materials with documented scope or open/download limitation; no dashboard builder remains.",
+    "legacy_dashboard_builder_remaining": false
   },
   {
     "current_dashboard": "ProfessorDashboardScreen",
@@ -67,7 +85,10 @@
     "future_domain": "COURSES",
     "target_surface": "Course Workspace > Files",
     "arch5_status": "PARTIAL",
-    "evidence": "Real shared-file listing is shown in Materials; legacy row remains no-op and no open/download action exists."
+    "evidence": "Real shared-file listing is shown in Materials; legacy row remains no-op and no open/download action exists.",
+    "arch7_status": "DOCUMENTED_EXISTING_DEBT",
+    "arch7_evidence": "function remains available in Course Workspace/Materials with documented scope or open/download limitation; no dashboard builder remains.",
+    "legacy_dashboard_builder_remaining": false
   },
   {
     "current_dashboard": "ControlDashboardScreen",
@@ -77,7 +98,10 @@
     "future_domain": "COURSES",
     "target_surface": "Courses > My courses / Catalog",
     "arch5_status": "MIGRATED",
-    "evidence": "Existing shortcut routes to canonical Courses root."
+    "evidence": "Existing shortcut routes to canonical Courses root.",
+    "arch7_status": "MIGRATED",
+    "arch7_evidence": "existing destination remains reachable in the owning domain.",
+    "legacy_dashboard_builder_remaining": false
   },
   {
     "current_dashboard": "ControlDashboardScreen",
@@ -87,7 +111,10 @@
     "future_domain": "COURSES",
     "target_surface": "Courses > teaching course list; University ops by capability",
     "arch5_status": "MERGED",
-    "evidence": "Dashboard-to-dashboard shortcut removed; same action now enters Courses. Legacy route remains for compatibility."
+    "evidence": "Dashboard-to-dashboard shortcut removed; same action now enters Courses. Legacy route remains for compatibility.",
+    "arch7_status": "MERGED",
+    "arch7_evidence": "old dashboard-to-dashboard link now redirects to the Courses domain.",
+    "legacy_dashboard_builder_remaining": false
   },
   {
     "current_dashboard": "ControlDashboardScreen",
@@ -97,6 +124,9 @@
     "future_domain": "COURSES",
     "target_surface": "Course Workspace > Attendance / scoped attendance",
     "arch5_status": "PARTIAL",
-    "evidence": "Existing attendance shortcut remains available through its current compatibility route; course-scoped student read is present, but staff/global operations are not migrated."
+    "evidence": "Existing attendance shortcut remains available through its current compatibility route; course-scoped student read is present, but staff/global operations are not migrated.",
+    "arch7_status": "DOCUMENTED_EXISTING_DEBT",
+    "arch7_evidence": "course-scoped read remains; staff/global S3 operations are not added.",
+    "legacy_dashboard_builder_remaining": false
   }
 ]

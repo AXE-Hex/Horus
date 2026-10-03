@@ -143,9 +143,28 @@ GoRouter _router(String initialLocation) => GoRouter(
           builder: (context, state) => const Scaffold(body: Text('Settings')),
         ),
         GoRoute(
-          path: '/dashboard',
+          path: '/advisor-approval',
           builder: (context, state) =>
-              const Scaffold(body: Text('Legacy dashboard')),
+              const Scaffold(body: Text('Registration review destination')),
+        ),
+        GoRoute(
+          path: '/dean-assignment',
+          builder: (context, state) =>
+              const Scaffold(body: Text('Advisor assignment destination')),
+        ),
+        GoRoute(
+          path: '/schedule-builder',
+          builder: (context, state) =>
+              const Scaffold(body: Text('Schedule builder destination')),
+        ),
+        GoRoute(
+          path: '/dashboard',
+          redirect: (context, state) => '/university',
+        ),
+        GoRoute(path: '/control', redirect: (context, state) => '/university'),
+        GoRoute(
+          path: '/professor-dashboard',
+          redirect: (context, state) => '/courses',
         ),
       ],
     ),
@@ -238,7 +257,7 @@ void main() {
     }
   });
 
-  test('application router constructs its stateful primary route tree', () {
+  test('application router retains the professor legacy URL mapping', () {
     final container = ProviderContainer(
       overrides: [
         authControllerProvider.overrideWith(() => _FixtureAuth(_auth())),
@@ -252,6 +271,10 @@ void main() {
     expect(
       router.routeInformationProvider.value.uri.path,
       '/professor-dashboard',
+    );
+    expect(
+      primaryDestinationForLocation('/professor-dashboard'),
+      HorusPrimaryDestination.courses,
     );
   });
 
@@ -329,6 +352,29 @@ void main() {
     expect(find.text('Scheduling'), findsOneWidget);
     expect(find.text('Registration Requests'), findsOneWidget);
     expect(find.text('Advisor assignments'), findsOneWidget);
+
+    await tester.tap(find.text('Registration Requests'));
+    await tester.pumpAndSettle();
+    expect(find.text('Registration review destination'), findsOneWidget);
+    expect(
+      primaryDestinationForLocation(
+        router.routeInformationProvider.value.uri.path,
+      ),
+      HorusPrimaryDestination.university,
+    );
+
+    router.pop();
+    await tester.pumpAndSettle();
+    expect(find.text('Operations'), findsOneWidget);
+    await tester.tap(find.text('Advisor assignments'));
+    await tester.pumpAndSettle();
+    expect(find.text('Advisor assignment destination'), findsOneWidget);
+    expect(
+      primaryDestinationForLocation(
+        router.routeInformationProvider.value.uri.path,
+      ),
+      HorusPrimaryDestination.university,
+    );
   });
 
   for (final widthCase in <(double, Type?)>[
@@ -525,6 +571,17 @@ void main() {
     expect(navigation.selectedIndex, HorusPrimaryDestination.feed.index);
   });
 
+  testWidgets('primary navigation never exposes a dashboard destination', (
+    tester,
+  ) async {
+    await _pumpShell(tester);
+    expect(find.text('Dashboard'), findsNothing);
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).destinations,
+      hasLength(5),
+    );
+  });
+
   testWidgets('Arabic RTL shell keeps all five destination labels', (
     tester,
   ) async {
@@ -553,14 +610,31 @@ void main() {
     });
   }
 
-  testWidgets('retained legacy dashboard route remains renderable', (
+  testWidgets('legacy student dashboard URL opens the University domain', (
     tester,
   ) async {
     await _pumpShell(tester, location: '/dashboard');
-    expect(find.text('Legacy dashboard'), findsOneWidget);
+    expect(find.text('Academic'), findsOneWidget);
     expect(
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
       HorusPrimaryDestination.university.index,
     );
+  });
+
+  testWidgets('legacy control URL opens University, not a dashboard', (
+    tester,
+  ) async {
+    await _pumpShell(tester, location: '/control');
+    expect(find.text('Academic'), findsOneWidget);
+    expect(find.text('Dashboard'), findsNothing);
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      HorusPrimaryDestination.university.index,
+    );
+  });
+
+  testWidgets('legacy professor dashboard URL opens Courses', (tester) async {
+    await _pumpShell(tester, location: '/professor-dashboard');
+    expect(find.text('Courses workspace'), findsOneWidget);
   });
 }

@@ -9,7 +9,10 @@
       "future_surface": "University > Academic records > Transcript",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "MIGRATED",
-      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged."
+      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged.",
+      "arch7_status": "MIGRATED",
+      "arch7_evidence": "existing University destination remains reachable from the service hierarchy; existing feature debt and backend semantics are unchanged.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "DashboardScreen",
@@ -20,7 +23,10 @@
       "future_surface": "University > Academic > Progress",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "MIGRATED",
-      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged."
+      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged.",
+      "arch7_status": "MIGRATED",
+      "arch7_evidence": "existing University destination remains reachable from the service hierarchy; existing feature debt and backend semantics are unchanged.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "DashboardScreen",
@@ -31,7 +37,10 @@
       "future_surface": "University > Academic records > Degree plan",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "MIGRATED",
-      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged."
+      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged.",
+      "arch7_status": "MIGRATED",
+      "arch7_evidence": "existing University destination remains reachable from the service hierarchy; existing feature debt and backend semantics are unchanged.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "DashboardScreen",
@@ -42,7 +51,10 @@
       "future_surface": "University > Academic records > Results",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "MIGRATED",
-      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged."
+      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged.",
+      "arch7_status": "MIGRATED",
+      "arch7_evidence": "existing University destination remains reachable from the service hierarchy; existing feature debt and backend semantics are unchanged.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "DashboardScreen",
@@ -53,7 +65,10 @@
       "future_surface": "University > Academic > Timetable",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "MIGRATED",
-      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged."
+      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged.",
+      "arch7_status": "MIGRATED",
+      "arch7_evidence": "existing University destination remains reachable from the service hierarchy; existing feature debt and backend semantics are unchanged.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "DashboardScreen",
@@ -64,7 +79,10 @@
       "future_surface": "University > Academic > Exam schedule",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "MIGRATED",
-      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged."
+      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged.",
+      "arch7_status": "MIGRATED",
+      "arch7_evidence": "existing University destination remains reachable from the service hierarchy; existing feature debt and backend semantics are unchanged.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "DashboardScreen",
@@ -75,7 +93,10 @@
       "future_surface": "University > Academic > Registration",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "MIGRATED",
-      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged."
+      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged.",
+      "arch7_status": "MIGRATED",
+      "arch7_evidence": "existing University destination remains reachable from the service hierarchy; existing feature debt and backend semantics are unchanged.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "DashboardScreen",
@@ -86,7 +107,10 @@
       "future_surface": "University > Finance > Invoices",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "MIGRATED",
-      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged."
+      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged.",
+      "arch7_status": "MIGRATED",
+      "arch7_evidence": "existing University destination remains reachable from the service hierarchy; existing feature debt and backend semantics are unchanged.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "DashboardScreen",
@@ -97,7 +121,10 @@
       "future_surface": "University > Finance > invoice payment",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "MIGRATED",
-      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged."
+      "parity_evidence": "MIGRATED by ARCH-6 — canonical University service root links the existing compatibility workflow; source semantics unchanged.",
+      "arch7_status": "MIGRATED",
+      "arch7_evidence": "existing University destination remains reachable from the service hierarchy; existing feature debt and backend semantics are unchanged.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "ProfessorDashboardScreen",
@@ -108,7 +135,10 @@
       "future_surface": "University > institutional announcements or Feed composer after audience decision",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "READY_FOR_ARCH7",
-      "parity_evidence": "READY_FOR_ARCH7 — current management/news function remains on compatibility surface; no new workflow introduced."
+      "parity_evidence": "READY_FOR_ARCH7 — current management/news function remains on compatibility surface; no new workflow introduced.",
+      "arch7_status": "REMOVE_PRODUCT_DECISION",
+      "arch7_evidence": "legacy callback was a no-op with no audience/backend contract; no replacement action is implied.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "ProfessorDashboardScreen",
@@ -119,7 +149,10 @@
       "future_surface": "University > Operations > Registration review",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "READY_FOR_ARCH7",
-      "parity_evidence": "READY_FOR_ARCH7 — current management/news function remains on compatibility surface; no new workflow introduced."
+      "parity_evidence": "READY_FOR_ARCH7 — current management/news function remains on compatibility surface; no new workflow introduced.",
+      "arch7_status": "MERGED",
+      "arch7_evidence": "existing scope-checked workflow is exposed through the canonical permission-filtered University Operations root.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "ProfessorDashboardScreen",
@@ -130,7 +163,10 @@
       "future_surface": "University > Operations > Advising > Assignments",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "READY_FOR_ARCH7",
-      "parity_evidence": "READY_FOR_ARCH7 — current management/news function remains on compatibility surface; no new workflow introduced."
+      "parity_evidence": "READY_FOR_ARCH7 — current management/news function remains on compatibility surface; no new workflow introduced.",
+      "arch7_status": "MERGED",
+      "arch7_evidence": "existing scope-checked workflow is exposed through the canonical permission-filtered University Operations root.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "ControlDashboardScreen",
@@ -141,7 +177,10 @@
       "future_surface": "University > Operations > Advising > Assignments",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "READY_FOR_ARCH7",
-      "parity_evidence": "READY_FOR_ARCH7 — current management/news function remains on compatibility surface; no new workflow introduced."
+      "parity_evidence": "READY_FOR_ARCH7 — current management/news function remains on compatibility surface; no new workflow introduced.",
+      "arch7_status": "MIGRATED",
+      "arch7_evidence": "existing University destination remains reachable from the service hierarchy; existing feature debt and backend semantics are unchanged.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "ControlDashboardScreen",
@@ -152,7 +191,10 @@
       "future_surface": "University > Operations > Registration review",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "READY_FOR_ARCH7",
-      "parity_evidence": "READY_FOR_ARCH7 — current management/news function remains on compatibility surface; no new workflow introduced."
+      "parity_evidence": "READY_FOR_ARCH7 — current management/news function remains on compatibility surface; no new workflow introduced.",
+      "arch7_status": "MERGED",
+      "arch7_evidence": "existing scope-checked workflow is exposed through the canonical permission-filtered University Operations root.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "ControlDashboardScreen",
@@ -163,7 +205,10 @@
       "future_surface": "University > Academic > Registration",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "MIGRATED",
-      "parity_evidence": "MIGRATED by ARCH-6 — canonical University Operations/Finance entry links the existing workflow; source semantics unchanged."
+      "parity_evidence": "MIGRATED by ARCH-6 — canonical University Operations/Finance entry links the existing workflow; source semantics unchanged.",
+      "arch7_status": "MIGRATED",
+      "arch7_evidence": "existing University destination remains reachable from the service hierarchy; existing feature debt and backend semantics are unchanged.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "ControlDashboardScreen",
@@ -174,7 +219,10 @@
       "future_surface": "University > Operations > Scheduling",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "MIGRATED",
-      "parity_evidence": "MIGRATED by ARCH-6 — canonical University Operations/Finance entry links the existing workflow; source semantics unchanged."
+      "parity_evidence": "MIGRATED by ARCH-6 — canonical University Operations/Finance entry links the existing workflow; source semantics unchanged.",
+      "arch7_status": "MIGRATED",
+      "arch7_evidence": "existing University destination remains reachable from the service hierarchy; existing feature debt and backend semantics are unchanged.",
+      "legacy_dashboard_builder_remaining": false
     },
     {
       "current_dashboard": "ControlDashboardScreen",
@@ -185,7 +233,10 @@
       "future_surface": "University > Finance > Invoices",
       "replacement_interaction": "Open the owning domain, then the named service/workspace surface",
       "arch6_status": "MIGRATED",
-      "parity_evidence": "MIGRATED by ARCH-6 — canonical University Operations/Finance entry links the existing workflow; source semantics unchanged."
+      "parity_evidence": "MIGRATED by ARCH-6 — canonical University Operations/Finance entry links the existing workflow; source semantics unchanged.",
+      "arch7_status": "MIGRATED",
+      "arch7_evidence": "existing University destination remains reachable from the service hierarchy; existing feature debt and backend semantics are unchanged.",
+      "legacy_dashboard_builder_remaining": false
     }
   ],
   "counts": {

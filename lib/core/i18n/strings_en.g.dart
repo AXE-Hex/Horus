@@ -47,7 +47,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsAuthEn auth = TranslationsAuthEn.internal(_root);
 	late final TranslationsHomeEn home = TranslationsHomeEn.internal(_root);
 	late final TranslationsFeedEn feed = TranslationsFeedEn.internal(_root);
-	late final TranslationsDashboardEn dashboard = TranslationsDashboardEn.internal(_root);
 	late final TranslationsSettingsEn settings = TranslationsSettingsEn.internal(_root);
 	late final TranslationsCollegesEn colleges = TranslationsCollegesEn.internal(_root);
 	late final TranslationsTranscriptEn transcript = TranslationsTranscriptEn.internal(_root);
@@ -75,7 +74,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsSharedEn shared = TranslationsSharedEn.internal(_root);
 	late final TranslationsStudentsEn students = TranslationsStudentsEn.internal(_root);
 	late final TranslationsExtractedEn extracted = TranslationsExtractedEn.internal(_root);
-	late final TranslationsControlEn control = TranslationsControlEn.internal(_root);
 	late final TranslationsMessagingEn messaging = TranslationsMessagingEn.internal(_root);
 }
 
@@ -476,19 +474,6 @@ class TranslationsFeedEn {
 
 	/// en: 'Add to post'
 	String get addToPost => 'Add to post';
-}
-
-// Path: dashboard
-class TranslationsDashboardEn {
-	TranslationsDashboardEn.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-	late final TranslationsDashboardIdCardEn id_card = TranslationsDashboardIdCardEn.internal(_root);
-	late final TranslationsDashboardSectionsEn sections = TranslationsDashboardSectionsEn.internal(_root);
-	late final TranslationsDashboardItemsEn items = TranslationsDashboardItemsEn.internal(_root);
-	late final TranslationsDashboardLabelsEn labels = TranslationsDashboardLabelsEn.internal(_root);
 }
 
 // Path: settings
@@ -1307,9 +1292,6 @@ class TranslationsProfessorEn {
 
 	// Translations
 
-	/// en: 'Professor Dashboard'
-	String get dashboard_title => 'Professor Dashboard';
-
 	/// en: 'Welcome back, ${name}'
 	String welcome_back_name({required Object name}) => 'Welcome back, ${name}';
 
@@ -1457,9 +1439,6 @@ class TranslationsAcademicEn {
 
 	/// en: 'Exam Schedule'
 	String get exam_schedule_title => 'Exam Schedule';
-
-	/// en: 'Professor Dashboard'
-	String get professor_dashboard => 'Professor Dashboard';
 
 	/// en: 'All Students'
 	String get all_students => 'All Students';
@@ -2724,9 +2703,6 @@ class TranslationsStudentsEn {
 	/// en: 'Aurora'
 	String get aurora_theme => 'Aurora';
 
-	/// en: 'Student Dashboard'
-	String get dashboard_title => 'Student Dashboard';
-
 	/// en: 'Academic'
 	String get academic_section => 'Academic';
 
@@ -3672,9 +3648,6 @@ class TranslationsExtractedEn {
 	/// en: 'Write something...'
 	String get write_something => 'Write something...';
 
-	/// en: 'Dashboard'
-	String get dashboard => 'Dashboard';
-
 	/// en: 'Share your thoughts to help improve the system'
 	String get share_your_thoughts_to_help_improve_the => 'Share your thoughts to help improve the system';
 
@@ -3695,21 +3668,6 @@ class TranslationsExtractedEn {
 
 	/// en: 'Profile photo updated.'
 	String get profile_photo_updated => 'Profile photo updated.';
-}
-
-// Path: control
-class TranslationsControlEn {
-	TranslationsControlEn.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'University management'
-	String get title => 'University management';
-
-	/// en: 'Your authorized academic and operational workspace'
-	String get subtitle => 'Your authorized academic and operational workspace';
 }
 
 // Path: messaging
@@ -4058,129 +4016,6 @@ class TranslationsHomeTabsEn {
 
 	/// en: 'Profile'
 	String get profile => 'Profile';
-}
-
-// Path: dashboard.id_card
-class TranslationsDashboardIdCardEn {
-	TranslationsDashboardIdCardEn.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Student Name'
-	String get student_name => 'Student Name';
-
-	/// en: 'College'
-	String get college => 'College';
-
-	/// en: 'Student ID'
-	String get id => 'Student ID';
-
-	/// en: 'GPA'
-	String get gpa => 'GPA';
-
-	/// en: 'Level'
-	String get level => 'Level';
-
-	/// en: 'Verified'
-	String get verified => 'Verified';
-}
-
-// Path: dashboard.sections
-class TranslationsDashboardSectionsEn {
-	TranslationsDashboardSectionsEn.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Academic'
-	String get academic => 'Academic';
-
-	/// en: 'Enrollment'
-	String get enrollment => 'Enrollment';
-
-	/// en: 'Utilities'
-	String get utilities => 'Utilities';
-}
-
-// Path: dashboard.items
-class TranslationsDashboardItemsEn {
-	TranslationsDashboardItemsEn.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Digital ID'
-	String get digital_id => 'Digital ID';
-
-	/// en: 'Transcript'
-	String get transcript => 'Transcript';
-
-	/// en: 'Progress'
-	String get progress => 'Progress';
-
-	/// en: 'Action Plan'
-	String get action_plan => 'Action Plan';
-
-	/// en: 'Subject Result'
-	String get subject_result => 'Subject Result';
-
-	/// en: 'Grades'
-	String get grades => 'Grades';
-
-	/// en: 'Courses'
-	String get courses => 'Courses';
-
-	/// en: 'Registration'
-	String get registration => 'Registration';
-
-	/// en: 'Unpaid Invoices'
-	String get invoices => 'Unpaid Invoices';
-
-	/// en: 'Payment'
-	String get payment => 'Payment';
-
-	/// en: 'Tutorials'
-	String get tutorials => 'Tutorials';
-
-	/// en: 'Security'
-	String get security => 'Security';
-
-	/// en: 'Forums'
-	String get forums => 'Forums';
-
-	/// en: 'Support'
-	String get support => 'Support';
-
-	/// en: 'Notifications'
-	String get notifications => 'Notifications';
-
-	/// en: 'No lectures found'
-	String get no_lectures => 'No lectures found';
-}
-
-// Path: dashboard.labels
-class TranslationsDashboardLabelsEn {
-	TranslationsDashboardLabelsEn.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Horus University'
-	String get university_name => 'Horus University';
-
-	/// en: 'ID'
-	String get id_short => 'ID';
-
-	/// en: 'GPA'
-	String get gpa_short => 'GPA';
-
-	/// en: 'LVL'
-	String get level_short => 'LVL';
 }
 
 // Path: settings.sections
@@ -5100,35 +4935,6 @@ extension on Translations {
 			'feed.manualLinkHint' => 'Paste a link',
 			'feed.contentHint' => 'Share an update with your university community…',
 			'feed.addToPost' => 'Add to post',
-			'dashboard.id_card.student_name' => 'Student Name',
-			'dashboard.id_card.college' => 'College',
-			'dashboard.id_card.id' => 'Student ID',
-			'dashboard.id_card.gpa' => 'GPA',
-			'dashboard.id_card.level' => 'Level',
-			'dashboard.id_card.verified' => 'Verified',
-			'dashboard.sections.academic' => 'Academic',
-			'dashboard.sections.enrollment' => 'Enrollment',
-			'dashboard.sections.utilities' => 'Utilities',
-			'dashboard.items.digital_id' => 'Digital ID',
-			'dashboard.items.transcript' => 'Transcript',
-			'dashboard.items.progress' => 'Progress',
-			'dashboard.items.action_plan' => 'Action Plan',
-			'dashboard.items.subject_result' => 'Subject Result',
-			'dashboard.items.grades' => 'Grades',
-			'dashboard.items.courses' => 'Courses',
-			'dashboard.items.registration' => 'Registration',
-			'dashboard.items.invoices' => 'Unpaid Invoices',
-			'dashboard.items.payment' => 'Payment',
-			'dashboard.items.tutorials' => 'Tutorials',
-			'dashboard.items.security' => 'Security',
-			'dashboard.items.forums' => 'Forums',
-			'dashboard.items.support' => 'Support',
-			'dashboard.items.notifications' => 'Notifications',
-			'dashboard.items.no_lectures' => 'No lectures found',
-			'dashboard.labels.university_name' => 'Horus University',
-			'dashboard.labels.id_short' => 'ID',
-			'dashboard.labels.gpa_short' => 'GPA',
-			'dashboard.labels.level_short' => 'LVL',
 			'settings.title' => 'Settings',
 			'settings.sections.account' => 'Account',
 			'settings.sections.display' => 'Display',
@@ -5431,8 +5237,6 @@ extension on Translations {
 			'payment.university_guaranteed' => 'University Guaranteed Methods',
 			'payment.credit_debit' => 'Credit / Debit Card',
 			'payment.fawry' => 'Fawry / E-Payment',
-			_ => null,
-		} ?? switch (path) {
 			'payment.bank_transfer' => 'Bank Transfer',
 			'payment.currency' => ({required Object amount}) => '${amount} EGP',
 			'invoices.title' => 'Financial Invoices',
@@ -5453,7 +5257,6 @@ extension on Translations {
 			'tutorials.title' => 'Tutorials & Guides',
 			'forums.title' => 'Forums',
 			'forums.no_forums' => 'No forums are available.',
-			'professor.dashboard_title' => 'Professor Dashboard',
 			'professor.welcome_back_name' => ({required Object name}) => 'Welcome back, ${name}',
 			'professor.active_tas_count' => ({required Object count}) => '${count} Active TAs',
 			'professor.total_students_count' => ({required Object count}) => '${count} Total Students',
@@ -5463,6 +5266,8 @@ extension on Translations {
 			'professor.preparing_announcement' => 'Preparing Announcement...',
 			'professor.no_groups' => 'No Groups Available',
 			'professor.select_all' => 'Select All',
+			_ => null,
+		} ?? switch (path) {
 			'professor.deselect_all' => 'Deselect All',
 			'professor.selected_count' => ({required Object count}) => '${count} Selected',
 			'professor.action_clicked' => ({required Object action}) => 'Clicked: ${action}',
@@ -5555,7 +5360,6 @@ extension on Translations {
 			'academic.attendance_title' => 'Attendance',
 			'academic.schedule_title' => 'Schedule',
 			'academic.exam_schedule_title' => 'Exam Schedule',
-			'academic.professor_dashboard' => 'Professor Dashboard',
 			'academic.all_students' => 'All Students',
 			'academic.groups' => 'Groups',
 			'academic.tas' => 'Teaching Assistants',
@@ -5945,8 +5749,6 @@ extension on Translations {
 			'shared.contact_us_section' => 'Contact Us',
 			'shared.tutorials_section' => 'Tutorials',
 			'shared.forums_section' => 'Forums',
-			_ => null,
-		} ?? switch (path) {
 			'shared.no_new_notifications' => 'No New Notifications',
 			'shared.security_access' => 'Security Access',
 			'students.digital_id_title' => 'Digital ID Card',
@@ -5970,7 +5772,6 @@ extension on Translations {
 			'students.dark_matter_theme' => 'Dark Matter',
 			'students.neon_pulse_theme' => 'Neon Pulse',
 			'students.aurora_theme' => 'Aurora',
-			'students.dashboard_title' => 'Student Dashboard',
 			'students.academic_section' => 'Academic',
 			'students.enrollment_section' => 'Enrollment',
 			'students.utilities_section' => 'Utilities',
@@ -5979,6 +5780,8 @@ extension on Translations {
 			'students.action_plan' => 'Degree Plan',
 			'students.subject_results' => 'Subject Results',
 			'students.grades' => 'Grades',
+			_ => null,
+		} ?? switch (path) {
 			'students.courses' => 'Courses',
 			'students.schedule' => 'Schedule',
 			'students.exam_schedule' => 'Exam Schedule',
@@ -6283,7 +6086,6 @@ extension on Translations {
 			'extracted.news' => 'News',
 			'extracted.edit_post' => 'Edit Post',
 			'extracted.write_something' => 'Write something...',
-			'extracted.dashboard' => 'Dashboard',
 			'extracted.share_your_thoughts_to_help_improve_the' => 'Share your thoughts to help improve the system',
 			'extracted.system_appearance' => 'System',
 			'extracted.mark_all_as_read' => 'Mark all as read',
@@ -6291,8 +6093,6 @@ extension on Translations {
 			'extracted.unread' => 'Unread',
 			'extracted.profile_saved_successfully' => 'Profile saved successfully.',
 			'extracted.profile_photo_updated' => 'Profile photo updated.',
-			'control.title' => 'University management',
-			'control.subtitle' => 'Your authorized academic and operational workspace',
 			'messaging.title' => 'Chats',
 			'messaging.no_conversations' => 'Your conversations will appear here.',
 			'messaging.unavailable' => 'This conversation is unavailable or you are no longer a member.',

@@ -46,7 +46,6 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsAuthAr auth = _TranslationsAuthAr._(_root);
 	@override late final _TranslationsHomeAr home = _TranslationsHomeAr._(_root);
 	@override late final _TranslationsFeedAr feed = _TranslationsFeedAr._(_root);
-	@override late final _TranslationsDashboardAr dashboard = _TranslationsDashboardAr._(_root);
 	@override late final _TranslationsSettingsAr settings = _TranslationsSettingsAr._(_root);
 	@override late final _TranslationsCollegesAr colleges = _TranslationsCollegesAr._(_root);
 	@override late final _TranslationsTranscriptAr transcript = _TranslationsTranscriptAr._(_root);
@@ -74,7 +73,6 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsEnrollmentAr enrollment = _TranslationsEnrollmentAr._(_root);
 	@override late final _TranslationsSharedAr shared = _TranslationsSharedAr._(_root);
 	@override late final _TranslationsStudentsAr students = _TranslationsStudentsAr._(_root);
-	@override late final _TranslationsControlAr control = _TranslationsControlAr._(_root);
 	@override late final _TranslationsMessagingAr messaging = _TranslationsMessagingAr._(_root);
 }
 
@@ -257,19 +255,6 @@ class _TranslationsFeedAr extends TranslationsFeedEn {
 	@override String get manualLinkHint => 'الصق رابطاً';
 	@override String get contentHint => 'شارك تحديثاً مع مجتمع الجامعة…';
 	@override String get addToPost => 'إضافة إلى المنشور';
-}
-
-// Path: dashboard
-class _TranslationsDashboardAr extends TranslationsDashboardEn {
-	_TranslationsDashboardAr._(TranslationsAr root) : this._root = root, super.internal(root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override late final _TranslationsDashboardIdCardAr id_card = _TranslationsDashboardIdCardAr._(_root);
-	@override late final _TranslationsDashboardSectionsAr sections = _TranslationsDashboardSectionsAr._(_root);
-	@override late final _TranslationsDashboardItemsAr items = _TranslationsDashboardItemsAr._(_root);
-	@override late final _TranslationsDashboardLabelsAr labels = _TranslationsDashboardLabelsAr._(_root);
 }
 
 // Path: settings
@@ -674,7 +659,6 @@ class _TranslationsProfessorAr extends TranslationsProfessorEn {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get dashboard_title => 'لوحة تحكم الدكتور';
 	@override String welcome_back_name({required Object name}) => 'مرحباً بعودتك، ${name}';
 	@override String active_tas_count({required Object count}) => '${count} معيد حالي';
 	@override String total_students_count({required Object count}) => '${count} إجمالي الطلاب';
@@ -980,7 +964,6 @@ class _TranslationsExtractedAr extends TranslationsExtractedEn {
 	@override String get news => 'News';
 	@override String get edit_post => 'Edit Post';
 	@override String get write_something => 'Write something...';
-	@override String get dashboard => 'Dashboard';
 	@override String get share_your_thoughts_to_help_improve_the => 'Share your thoughts to help improve the system';
 	@override String get system_appearance => 'النظام';
 	@override String get mark_all_as_read => 'تحديد الكل كمقروءة';
@@ -1013,7 +996,6 @@ class _TranslationsAcademicAr extends TranslationsAcademicEn {
 	@override String get courses_title => 'دوراتي';
 	@override String get action_plan_title => 'خطة عمل الدرجة';
 	@override String get all_students => 'جميع الطلاب';
-	@override String get professor_dashboard => 'لوحة الأستاذ';
 	@override String get tas => 'مساعدو التدريس';
 	@override String get groups => 'المجموعات';
 	@override String get no_groups => 'لا توجد مجموعات';
@@ -1451,7 +1433,6 @@ class _TranslationsStudentsAr extends TranslationsStudentsEn {
 	@override String get holographic_theme => 'التصوير المجسم';
 	@override String get dark_matter_theme => 'المادة المظلمة';
 	@override String get neon_pulse_theme => 'نبض النيون';
-	@override String get dashboard_title => 'لوحة تحكم الطالب';
 	@override String get enrollment_section => 'التسجيل';
 	@override String get utilities_section => 'المرافق';
 	@override String get aurora_theme => 'أورورا';
@@ -1510,17 +1491,6 @@ class _TranslationsStudentsAr extends TranslationsStudentsEn {
 	@override String get smart_digital_id => 'الهوية الرقمية الذكية';
 	@override String get id_unavailable => 'بيانات الهوية الرقمية غير متاحة لهذا الحساب.';
 	@override String get utilities => 'المرافق';
-}
-
-// Path: control
-class _TranslationsControlAr extends TranslationsControlEn {
-	_TranslationsControlAr._(TranslationsAr root) : this._root = root, super.internal(root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'إدارة الجامعة';
-	@override String get subtitle => 'مساحة العمل الأكاديمية والإدارية وفق صلاحياتك';
 }
 
 // Path: messaging
@@ -1704,71 +1674,6 @@ class _TranslationsHomeTabsAr extends TranslationsHomeTabsEn {
 	@override String get search => 'بحث';
 	@override String get notifications => 'الإشعارات';
 	@override String get profile => 'الملف الشخصي';
-}
-
-// Path: dashboard.id_card
-class _TranslationsDashboardIdCardAr extends TranslationsDashboardIdCardEn {
-	_TranslationsDashboardIdCardAr._(TranslationsAr root) : this._root = root, super.internal(root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String get student_name => 'اسم الطالب';
-	@override String get college => 'الكلية';
-	@override String get id => 'الرقم الجامعي';
-	@override String get gpa => 'المعدل التراكمي';
-	@override String get level => 'المستوى';
-	@override String get verified => 'موثق';
-}
-
-// Path: dashboard.sections
-class _TranslationsDashboardSectionsAr extends TranslationsDashboardSectionsEn {
-	_TranslationsDashboardSectionsAr._(TranslationsAr root) : this._root = root, super.internal(root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String get academic => 'الأكاديمي';
-	@override String get enrollment => 'التسجيل والمالية';
-	@override String get utilities => 'أدوات أخرى';
-}
-
-// Path: dashboard.items
-class _TranslationsDashboardItemsAr extends TranslationsDashboardItemsEn {
-	_TranslationsDashboardItemsAr._(TranslationsAr root) : this._root = root, super.internal(root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String get digital_id => 'الهوية الرقمية';
-	@override String get transcript => 'السجل الأكاديمي';
-	@override String get progress => 'التقدم الدراسي';
-	@override String get action_plan => 'الخطة الدراسية';
-	@override String get subject_result => 'نتائج المواد';
-	@override String get grades => 'الدرجات';
-	@override String get courses => 'المقررات';
-	@override String get registration => 'التسجيل';
-	@override String get invoices => 'فواتير غير مدفوعة';
-	@override String get payment => 'الدفع';
-	@override String get tutorials => 'شروحات';
-	@override String get security => 'الأمان';
-	@override String get forums => 'المنتديات';
-	@override String get support => 'الدعم الفني';
-	@override String get notifications => 'الإشعارات';
-	@override String get no_lectures => 'لا توجد محاضرات';
-}
-
-// Path: dashboard.labels
-class _TranslationsDashboardLabelsAr extends TranslationsDashboardLabelsEn {
-	_TranslationsDashboardLabelsAr._(TranslationsAr root) : this._root = root, super.internal(root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String get university_name => 'جامعة حورس';
-	@override String get id_short => 'كود';
-	@override String get gpa_short => 'معدل';
-	@override String get level_short => 'مستوى';
 }
 
 // Path: settings.sections
@@ -2324,35 +2229,6 @@ extension on TranslationsAr {
 			'feed.manualLinkHint' => 'الصق رابطاً',
 			'feed.contentHint' => 'شارك تحديثاً مع مجتمع الجامعة…',
 			'feed.addToPost' => 'إضافة إلى المنشور',
-			'dashboard.id_card.student_name' => 'اسم الطالب',
-			'dashboard.id_card.college' => 'الكلية',
-			'dashboard.id_card.id' => 'الرقم الجامعي',
-			'dashboard.id_card.gpa' => 'المعدل التراكمي',
-			'dashboard.id_card.level' => 'المستوى',
-			'dashboard.id_card.verified' => 'موثق',
-			'dashboard.sections.academic' => 'الأكاديمي',
-			'dashboard.sections.enrollment' => 'التسجيل والمالية',
-			'dashboard.sections.utilities' => 'أدوات أخرى',
-			'dashboard.items.digital_id' => 'الهوية الرقمية',
-			'dashboard.items.transcript' => 'السجل الأكاديمي',
-			'dashboard.items.progress' => 'التقدم الدراسي',
-			'dashboard.items.action_plan' => 'الخطة الدراسية',
-			'dashboard.items.subject_result' => 'نتائج المواد',
-			'dashboard.items.grades' => 'الدرجات',
-			'dashboard.items.courses' => 'المقررات',
-			'dashboard.items.registration' => 'التسجيل',
-			'dashboard.items.invoices' => 'فواتير غير مدفوعة',
-			'dashboard.items.payment' => 'الدفع',
-			'dashboard.items.tutorials' => 'شروحات',
-			'dashboard.items.security' => 'الأمان',
-			'dashboard.items.forums' => 'المنتديات',
-			'dashboard.items.support' => 'الدعم الفني',
-			'dashboard.items.notifications' => 'الإشعارات',
-			'dashboard.items.no_lectures' => 'لا توجد محاضرات',
-			'dashboard.labels.university_name' => 'جامعة حورس',
-			'dashboard.labels.id_short' => 'كود',
-			'dashboard.labels.gpa_short' => 'معدل',
-			'dashboard.labels.level_short' => 'مستوى',
 			'settings.title' => 'الإعدادات',
 			'settings.sections.account' => 'الحساب',
 			'settings.sections.display' => 'العرض',
@@ -2655,8 +2531,6 @@ extension on TranslationsAr {
 			'payment.methods' => 'طرق الدفع',
 			'payment.university_guaranteed' => 'طرق الدفع بضمان الجامعة',
 			'payment.credit_debit' => 'بطاقة ائتمان / خصم مباشر',
-			_ => null,
-		} ?? switch (path) {
 			'payment.fawry' => 'فوري / دفع إلكتروني',
 			'payment.bank_transfer' => 'تحويل بنكي',
 			'payment.currency' => ({required Object amount}) => '${amount} ج.م',
@@ -2678,7 +2552,6 @@ extension on TranslationsAr {
 			'tutorials.title' => 'التعليمات والدروس',
 			'forums.title' => 'المنتديات',
 			'forums.no_forums' => 'لا توجد منتديات متاحة.',
-			'professor.dashboard_title' => 'لوحة تحكم الدكتور',
 			'professor.welcome_back_name' => ({required Object name}) => 'مرحباً بعودتك، ${name}',
 			'professor.active_tas_count' => ({required Object count}) => '${count} معيد حالي',
 			'professor.total_students_count' => ({required Object count}) => '${count} إجمالي الطلاب',
@@ -2687,6 +2560,8 @@ extension on TranslationsAr {
 			'professor.announcement_to' => ({required Object count}) => 'إرسال إعلان لـ ${count}',
 			'professor.preparing_announcement' => 'جاري تجهيز الإعلان...',
 			'professor.no_groups' => 'لا توجد مجموعات',
+			_ => null,
+		} ?? switch (path) {
 			'professor.select_all' => 'تحديد الكل',
 			'professor.deselect_all' => 'إلغاء التحديد',
 			'professor.selected_count' => ({required Object count}) => '${count} محدد',
@@ -3020,7 +2895,6 @@ extension on TranslationsAr {
 			'extracted.news' => 'News',
 			'extracted.edit_post' => 'Edit Post',
 			'extracted.write_something' => 'Write something...',
-			'extracted.dashboard' => 'Dashboard',
 			'extracted.share_your_thoughts_to_help_improve_the' => 'Share your thoughts to help improve the system',
 			'extracted.system_appearance' => 'النظام',
 			'extracted.mark_all_as_read' => 'تحديد الكل كمقروءة',
@@ -3044,7 +2918,6 @@ extension on TranslationsAr {
 			'academic.courses_title' => 'دوراتي',
 			'academic.action_plan_title' => 'خطة عمل الدرجة',
 			'academic.all_students' => 'جميع الطلاب',
-			'academic.professor_dashboard' => 'لوحة الأستاذ',
 			'academic.tas' => 'مساعدو التدريس',
 			'academic.groups' => 'المجموعات',
 			'academic.no_groups' => 'لا توجد مجموعات',
@@ -3169,8 +3042,6 @@ extension on TranslationsAr {
 			'academic.lab_final' => 'مختبر نهائي',
 			'academic.linear_algebra' => 'الجبر الخطي',
 			'academic.live_now' => 'عش الآن',
-			_ => null,
-		} ?? switch (path) {
 			'academic.lecture_hall_2' => 'قاعة المحاضرات 2',
 			'academic.live' => 'يعيش',
 			'academic.logic_design' => 'التصميم المنطقي',
@@ -3203,6 +3074,8 @@ extension on TranslationsAr {
 			'academic.rating' => 'تصنيف',
 			'academic.score' => 'نتيجة',
 			'academic.removed_successfully' => 'تمت الإزالة بنجاح',
+			_ => null,
+		} ?? switch (path) {
 			'academic.select_a_ta_from_the_list_to_a' => 'حدد TA من القائمة لإضافتها',
 			'academic.shared_files' => 'الملفات المشتركة',
 			'academic.sessions_this_week' => 'جلسات هذا الأسبوع',
@@ -3457,7 +3330,6 @@ extension on TranslationsAr {
 			'students.holographic_theme' => 'التصوير المجسم',
 			'students.dark_matter_theme' => 'المادة المظلمة',
 			'students.neon_pulse_theme' => 'نبض النيون',
-			'students.dashboard_title' => 'لوحة تحكم الطالب',
 			'students.enrollment_section' => 'التسجيل',
 			'students.utilities_section' => 'المرافق',
 			'students.aurora_theme' => 'أورورا',
@@ -3516,8 +3388,6 @@ extension on TranslationsAr {
 			'students.smart_digital_id' => 'الهوية الرقمية الذكية',
 			'students.id_unavailable' => 'بيانات الهوية الرقمية غير متاحة لهذا الحساب.',
 			'students.utilities' => 'المرافق',
-			'control.title' => 'إدارة الجامعة',
-			'control.subtitle' => 'مساحة العمل الأكاديمية والإدارية وفق صلاحياتك',
 			'messaging.title' => 'المحادثات',
 			'messaging.no_conversations' => 'ستظهر محادثاتك هنا.',
 			'messaging.unavailable' => 'هذه المحادثة غير متاحة أو لم تعد عضوًا فيها.',

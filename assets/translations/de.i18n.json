@@ -169,45 +169,6 @@
     "post_image": "Bild",
     "post_announcement": "Ankündigung"
   },
-  "dashboard": {
-    "id_card": {
-      "student_name": "Studentenname",
-      "college": "Fakultät",
-      "id": "Studenten-ID",
-      "gpa": "Notendurchschnitt",
-      "level": "Stufe",
-      "verified": "Verifiziert"
-    },
-    "sections": {
-      "academic": "Akademisch",
-      "enrollment": "Einschreibung",
-      "utilities": "Dienstprogramme"
-    },
-    "items": {
-      "transcript": "Transkript",
-      "progress": "Fortschritt",
-      "action_plan": "Aktionsplan",
-      "subject_result": "Ergebnis",
-      "grades": "Noten",
-      "courses": "Kurse",
-      "registration": "Registrierung",
-      "invoices": "Rechnungen",
-      "payment": "Zahlung",
-      "tutorials": "Tutorials",
-      "security": "Sicherheit",
-      "forums": "Foren",
-      "support": "Unterstützung",
-      "notifications": "Benachrichtigungen",
-      "no_lectures": "Keine Vorlesungen gefunden",
-      "digital_id": "Digitale ID"
-    },
-    "labels": {
-      "university_name": "UNIVERSITÄT VON HORUS",
-      "id_short": "AUSWEIS",
-      "gpa_short": "Notendurchschnitt",
-      "level_short": "LVL"
-    }
-  },
   "settings": {
     "title": "Einstellungen",
     "sections": {
@@ -645,7 +606,6 @@
     "addToPost": "Zum Beitrag hinzufügen"
   },
   "professor": {
-    "dashboard_title": "Professor-Dashboard",
     "welcome_back_name": "Willkommen zurück,${name}",
     "uploaded_files_count": "Von${count}hochgeladene Dateien",
     "announcement_to": "An${count}melden",
@@ -763,7 +723,6 @@
     "subject_results_title": "Betreffergebnisse",
     "schedule_title": "Zeitplan",
     "exam_schedule_title": "Prüfungsplan",
-    "professor_dashboard": "Professor-Dashboard",
     "tas": "Lehrassistenten",
     "groups": "Gruppen",
     "all_students": "Alle Studenten",
@@ -1178,7 +1137,6 @@
     "neon_pulse_theme": "Neonpuls",
     "aurora_theme": "Aurora",
     "academic_section": "Akademisch",
-    "dashboard_title": "Studenten-Dashboard",
     "enrollment_section": "Einschreibung",
     "utilities_section": "Dienstprogramme",
     "transcript": "Transkript",
@@ -1432,10 +1390,6 @@
     "unread": "Ungelesen",
     "profile_saved_successfully": "Profil erfolgreich gespeichert.",
     "profile_photo_updated": "Profilbild aktualisiert."
-  },
-  "control": {
-    "title": "Universitätsverwaltung",
-    "subtitle": "Ihr autorisierter akademischer und administrativer Arbeitsbereich"
   },
   "messaging": {
     "title": "Chats",

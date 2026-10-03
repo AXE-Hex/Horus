@@ -218,45 +218,6 @@
     "contentHint": "شارك تحديثاً مع مجتمع الجامعة…",
     "addToPost": "إضافة إلى المنشور"
   },
-  "dashboard": {
-    "id_card": {
-      "student_name": "اسم الطالب",
-      "college": "الكلية",
-      "id": "الرقم الجامعي",
-      "gpa": "المعدل التراكمي",
-      "level": "المستوى",
-      "verified": "موثق"
-    },
-    "sections": {
-      "academic": "الأكاديمي",
-      "enrollment": "التسجيل والمالية",
-      "utilities": "أدوات أخرى"
-    },
-    "items": {
-      "digital_id": "الهوية الرقمية",
-      "transcript": "السجل الأكاديمي",
-      "progress": "التقدم الدراسي",
-      "action_plan": "الخطة الدراسية",
-      "subject_result": "نتائج المواد",
-      "grades": "الدرجات",
-      "courses": "المقررات",
-      "registration": "التسجيل",
-      "invoices": "فواتير غير مدفوعة",
-      "payment": "الدفع",
-      "tutorials": "شروحات",
-      "security": "الأمان",
-      "forums": "المنتديات",
-      "support": "الدعم الفني",
-      "notifications": "الإشعارات",
-      "no_lectures": "لا توجد محاضرات"
-    },
-    "labels": {
-      "university_name": "جامعة حورس",
-      "id_short": "كود",
-      "gpa_short": "معدل",
-      "level_short": "مستوى"
-    }
-  },
   "settings": {
     "title": "الإعدادات",
     "sections": {
@@ -645,7 +606,6 @@
     "no_forums": "لا توجد منتديات متاحة."
   },
   "professor": {
-    "dashboard_title": "لوحة تحكم الدكتور",
     "welcome_back_name": "مرحباً بعودتك، ${name}",
     "active_tas_count": "${count} معيد حالي",
     "total_students_count": "${count} إجمالي الطلاب",
@@ -1003,7 +963,6 @@
     "news": "News",
     "edit_post": "Edit Post",
     "write_something": "Write something...",
-    "dashboard": "Dashboard",
     "share_your_thoughts_to_help_improve_the": "Share your thoughts to help improve the system",
     "system_appearance": "النظام",
     "mark_all_as_read": "تحديد الكل كمقروءة",
@@ -1029,7 +988,6 @@
     "courses_title": "دوراتي",
     "action_plan_title": "خطة عمل الدرجة",
     "all_students": "جميع الطلاب",
-    "professor_dashboard": "لوحة الأستاذ",
     "tas": "مساعدو التدريس",
     "groups": "المجموعات",
     "no_groups": "لا توجد مجموعات",
@@ -1446,7 +1404,6 @@
     "holographic_theme": "التصوير المجسم",
     "dark_matter_theme": "المادة المظلمة",
     "neon_pulse_theme": "نبض النيون",
-    "dashboard_title": "لوحة تحكم الطالب",
     "enrollment_section": "التسجيل",
     "utilities_section": "المرافق",
     "aurora_theme": "أورورا",
@@ -1505,10 +1462,6 @@
     "smart_digital_id": "الهوية الرقمية الذكية",
     "id_unavailable": "بيانات الهوية الرقمية غير متاحة لهذا الحساب.",
     "utilities": "المرافق"
-  },
-  "control": {
-    "title": "إدارة الجامعة",
-    "subtitle": "مساحة العمل الأكاديمية والإدارية وفق صلاحياتك"
   },
   "messaging": {
     "title": "المحادثات",

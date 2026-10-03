@@ -51,3 +51,8 @@ Dashboard implementation remains in source during this phase. The only future st
 - Dashboard data aggregation that has no domain owner is relocated to a course or University summary only when the same underlying use case remains necessary.
 - Functionality gated by permissions must be exposed only to authorized roles; no new access is implied by placement.
 - The `Urgent News`, announcement view-all, and shared-files no-op affordances remain functional debt until an implementation/product decision is made.
+
+
+## ARCH-7 final state
+
+ARCH-7 closes this plan after parity review. All 36 unique capabilities have final statuses in `docs/ARCH7_DASHBOARD_CAPABILITY_LEDGER.md` and `docs/evidence/arch7/dashboard_capabilities.json`. The Professor Dashboard shortcut from Control Dashboard is an alias of the Courses shortcut, not an additional product capability. Student Dashboard, Professor Dashboard, and Control Dashboard widget source is removed. Their old route paths are guarded redirects only; Home is also a Feed redirect. See `docs/ARCH7_DASHBOARD_ELIMINATION_REPORT.md` for the removal gate and remaining capability debt.

@@ -994,7 +994,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A002",
@@ -1024,7 +1026,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A003",
@@ -1054,7 +1058,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A004",
@@ -1084,7 +1090,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A005",
@@ -1114,7 +1122,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A006",
@@ -1144,7 +1154,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A007",
@@ -1174,7 +1186,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A008",
@@ -1204,7 +1218,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A009",
@@ -1234,7 +1250,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A010",
@@ -1264,7 +1282,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A011",
@@ -1294,7 +1314,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A012",
@@ -1324,7 +1346,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A013",
@@ -1354,7 +1378,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A014",
@@ -1384,7 +1410,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A015",
@@ -1414,7 +1442,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A016",
@@ -1444,7 +1474,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A017",
@@ -1474,7 +1506,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A018",
@@ -1504,7 +1538,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A019",
@@ -1534,7 +1570,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-013-A020",
@@ -1564,7 +1602,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ACAD-014-A001",
@@ -2159,7 +2199,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ENRO-022-A002",
@@ -2190,7 +2232,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ENRO-022-A003",
@@ -2221,7 +2265,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ENRO-023-A001",
@@ -2251,7 +2297,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ENRO-023-A002",
@@ -2281,7 +2329,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ENRO-023-A003",
@@ -2311,7 +2361,9 @@
     "decision_state": "ARCH6_READY_FOR_ARCH7",
     "test_coverage": "NO exact screen/action test match located",
     "runtime_e2e_verified": false,
-    "arch6_migration_status": "READY_FOR_ARCH7"
+    "arch6_migration_status": "READY_FOR_ARCH7",
+    "arch7_migration_status": "MIGRATED",
+    "arch7_evidence": "University Operations provides the canonical permission-filtered entry; existing route/action/RPC scope is unchanged. See ARCH7_MANAGEMENT_IMPLEMENTATION.md."
   },
   {
     "action_id": "ENRO-025-A001",

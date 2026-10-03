@@ -11,7 +11,6 @@ import 'package:horus/features/academic/presentation/screens/attendance_screen.d
 import 'package:horus/features/academic/presentation/screens/specialization_projects_screen.dart';
 
 import 'package:horus/features/academic/presentation/screens/professor_profile_screen.dart';
-import 'package:horus/features/academic/presentation/screens/professor_dashboard_screen.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
 import 'package:horus/features/academic/presentation/screens/manage_tas_screen.dart';
 import 'package:horus/features/academic/presentation/screens/manage_groups_screen.dart';
@@ -68,10 +67,8 @@ final List<RouteBase> academicRoutes = [
   ),
   GoRoute(
     path: '/professor-dashboard',
-    builder: (context, state) {
-      final profile = routeExtra<ProfessorProfile>(state);
-      return ProfessorDashboardScreen(profile: profile);
-    },
+    // Compatibility deep links now open the canonical teaching domain.
+    redirect: (context, state) => '/courses',
   ),
   GoRoute(
     path: '/manage-tas',

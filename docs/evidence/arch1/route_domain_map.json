@@ -149,21 +149,21 @@
   {
     "route": "/professor-dashboard",
     "screen_id": "ACAD-011",
-    "screen_class": "ProfessorDashboardScreen",
-    "declaration": "lib/core/router/routes/academic_routes.dart:71",
+    "screen_class": "CompatibilityRedirect",
+    "declaration": "lib/core/router/routes/academic_routes.dart",
     "primary_domain": "COURSES",
-    "shell_behavior": "COMPATIBILITY_ROUTE_IN_SHARED_SHELL",
+    "shell_behavior": "COMPATIBILITY_REDIRECT",
     "legacy": true,
     "requires_payload": false,
     "path_parameters": [],
-    "payload": "state.extra optional/fallback",
+    "payload": "Legacy path payload is ignored; canonical destination resolves its own current state.",
     "permission": [
       "grades.manage",
       "courses.manage"
     ],
-    "compatibility_behavior": "PATH_AND_OPTIONAL_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
-    "route_decision": "REMOVE_AFTER_PARITY",
-    "reachability": "NORMAL_UI"
+    "compatibility_behavior": "Legacy route guard preserved; redirect to /courses; legacy dashboard/home widget removed.",
+    "route_decision": "COMPATIBILITY_ONLY_REDIRECT",
+    "reachability": "COMPATIBILITY_ONLY"
   },
   {
     "route": "/professor-profile",
@@ -509,14 +509,14 @@
   {
     "route": "/control",
     "screen_id": "HOME-029",
-    "screen_class": "ControlDashboardScreen",
-    "declaration": "lib/core/router/routes/home_routes.dart:12",
+    "screen_class": "CompatibilityRedirect",
+    "declaration": "lib/core/router/routes/home_routes.dart",
     "primary_domain": "UNIVERSITY",
-    "shell_behavior": "COMPATIBILITY_ROUTE_IN_SHARED_SHELL",
+    "shell_behavior": "COMPATIBILITY_REDIRECT",
     "legacy": true,
     "requires_payload": false,
     "path_parameters": [],
-    "payload": "none",
+    "payload": "Legacy path payload is ignored; canonical destination resolves its own current state.",
     "permission": [
       "schedules.manage",
       "courses.manage",
@@ -525,29 +525,29 @@
       "students.advise",
       "students.assign_advisor"
     ],
-    "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
-    "route_decision": "REMOVE_AFTER_PARITY",
-    "reachability": "NORMAL_UI"
+    "compatibility_behavior": "Legacy route guard preserved; redirect to /university; legacy dashboard/home widget removed.",
+    "route_decision": "COMPATIBILITY_ONLY_REDIRECT",
+    "reachability": "COMPATIBILITY_ONLY"
   },
   {
     "route": "/dashboard",
     "screen_id": "STUD-058",
-    "screen_class": "DashboardScreen",
-    "declaration": "lib/core/router/routes/home_routes.dart:16",
+    "screen_class": "CompatibilityRedirect",
+    "declaration": "lib/core/router/routes/home_routes.dart",
     "primary_domain": "UNIVERSITY",
-    "shell_behavior": "COMPATIBILITY_ROUTE_IN_SHARED_SHELL",
+    "shell_behavior": "COMPATIBILITY_REDIRECT",
     "legacy": true,
     "requires_payload": false,
     "path_parameters": [],
-    "payload": "none",
+    "payload": "Legacy path payload is ignored; canonical destination resolves its own current state.",
     "permission": [
       "grades.read",
       "grades.manage",
       "students.progress.read"
     ],
-    "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
-    "route_decision": "REMOVE_AFTER_PARITY",
-    "reachability": "NORMAL_UI"
+    "compatibility_behavior": "Legacy route guard preserved; redirect to /university; legacy dashboard/home widget removed.",
+    "route_decision": "COMPATIBILITY_ONLY_REDIRECT",
+    "reachability": "COMPATIBILITY_ONLY"
   },
   {
     "route": "/digital-id",
@@ -570,20 +570,20 @@
   {
     "route": "/home",
     "screen_id": "HOME-030",
-    "screen_class": "HomeScreen",
-    "declaration": "lib/core/router/routes/home_routes.dart:20",
+    "screen_class": "CompatibilityRedirect",
+    "declaration": "lib/core/router/routes/home_routes.dart",
     "primary_domain": "FEED",
-    "shell_behavior": "COMPATIBILITY_ROUTE_IN_SHARED_SHELL",
+    "shell_behavior": "COMPATIBILITY_REDIRECT",
     "legacy": true,
     "requires_payload": false,
     "path_parameters": [],
-    "payload": "none",
+    "payload": "Legacy path payload is ignored; canonical destination resolves its own current state.",
     "permission": [
       "profiles.read"
     ],
-    "compatibility_behavior": "PATH_RETAINED_THEN_REDIRECT_TO_FEED",
-    "route_decision": "REMOVE_AFTER_PARITY",
-    "reachability": "NORMAL_UI"
+    "compatibility_behavior": "Legacy route guard preserved; redirect to /feed; legacy dashboard/home widget removed.",
+    "route_decision": "COMPATIBILITY_ONLY_REDIRECT",
+    "reachability": "COMPATIBILITY_ONLY"
   },
   {
     "route": "/",
