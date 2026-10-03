@@ -1,0 +1,92 @@
+{
+  "project_name": "Horus",
+  "primary_domains": [
+    "Feed",
+    "Messages",
+    "Courses",
+    "University",
+    "Profile / More"
+  ],
+  "forbidden_primary_domains": [
+    "Dashboard",
+    "Admin",
+    "Management",
+    "Control"
+  ],
+  "signed_in_default": "Feed when the current identity has its route capability; otherwise resolve to an available permitted domain or access-pending state.",
+  "canonical_design_system": "docs/DESIGN_SYSTEM.md",
+  "auth_authority": "Supabase Auth authenticates sessions. The centralized Riverpod authControllerProvider/AuthState resolves current user identity, profile, and permission state; AuthState phases are enforced by the router.",
+  "authorization_model": "Canonical role_definitions, user_roles, permissions, and role_permissions records feed RolePermission capability checks. Client route/action visibility is UX only; backend RLS, RPC authorization, ownership, assignment, and scope checks remain authoritative.",
+  "client_secret_policy": "Never embed Supabase service_role credentials or other privileged secrets in Flutter or platform clients. Never log passwords, access/refresh tokens, service keys, or private credentials.",
+  "database_change_policy": "Verify the current schema, migrations, constraints, and RLS before data-layer changes. Schema changes require versioned migrations; do not edit an applied historical migration or make undocumented/manual changes. Stop if the task does not authorize required schema work.",
+  "production_test_policy": "Use isolated local or explicitly designated test projects for development and validation. Do not use production data as a test fixture or run migrations, seed data, exploratory writes, or regression tests against production.",
+  "realtime_policy": "Use feature-data Realtime only when its backend contract and domain evidence establish support. Auth/session events are not feature Realtime. Current Feed content and Messages message-content Realtime are not claimed.",
+  "design_system_drift_policy": "Follow docs/DESIGN_SYSTEM.md and existing DS1 tokens/components. Preserve Deep Navy and controlled Horus Gold, semantic Light/Dark roles, Material 3, Cairo Arabic/Inter English, responsive breakpoints, RTL/LTR, and reduced-motion behavior. Reuse, extend, then create; no parallel theme/token system.",
+  "architecture_drift_policy": "Keep one Horus application with exactly five primary domains. Roles and permissions adapt capabilities and scope, not product identity. Management stays within Courses or University Operations. Do not add role dashboards, a sixth primary domain, or user-administration UI.",
+  "git_push_policy": "Do not push unless the user explicitly requests it. Preserve unrelated worktree changes, stage only in-scope files, and avoid destructive Git commands.",
+  "s1": {
+    "status": "COMPLETE",
+    "invariants": [
+      "Minimum registration load is 9 credits; limits are credit totals, not course counts.",
+      "Server-authoritative GPA below 2.00 has a 12-credit maximum; GPA at or above 2.00 has an 18-credit maximum; exactly 2.00 receives 18 credits.",
+      "Priority tiers are configurable and published as a stable server snapshot.",
+      "Prerequisites and eligibility are rechecked by the server during confirmation.",
+      "All selected courses share one logical Main Group and Section; no cohort mixing or automatic switching.",
+      "Capacity and registration confirmation are transactional and atomic.",
+      "S1 has no student post-confirm add/drop/group/section change operation.",
+      "Timetable conflicts block confirmation; overlap is new_start < existing_end AND new_end > existing_start; touching boundaries are allowed.",
+      "Schedule Builder is scope-limited to Dean college, Department Head department, and Professor assigned-course access; server RPCs enforce the scope."
+    ],
+    "evidence_note": "The dated S1 report records deterministic local concurrency coverage passing; the separate synchronized last-seat losing-client UI message was not manually verified and must not be claimed as runtime-verified."
+  },
+  "s2": {
+    "status": "NOT_STARTED",
+    "future_contract": [
+      "Professor-defined grading components total exactly 100; TAs can enter only explicitly permitted components.",
+      "Workflow is Draft -> Submit -> Dean Review -> Dean Publish. Dean may return work before publication. No Department Head approval step.",
+      "Use the approved 4.0 scale and grade bands; do not infer numeric score cutoffs from legacy schema, seeds, or UI.",
+      "Final-exam minimum ratio is configurable, with baseline 0.40; a score below the configured minimum yields FR.",
+      "F, FR, and ABS contribute zero GPA points.",
+      "All attempts remain on the transcript; the latest attempt counts after retake under S2 GPA rules.",
+      "S2 defines Academic Progress and an Academic Action Plan triggered by cumulative GPA below 2.00."
+    ],
+    "numeric_grade_band_status": "No authoritative numeric score-band table was found in current source/docs. Require the approved table before implementing S2; no cutoff is inferred here."
+  },
+  "s3": {
+    "status": "NOT_STARTED",
+    "attendance_future_contract": [
+      "Recorder is the instructor assigned to the session.",
+      "Allowed statuses are Present and Absent only.",
+      "Recording opens at session start and locks 15 minutes before session end; server time is authoritative.",
+      "Cancelled sessions are excluded from the denominator.",
+      "Universal absence limit is 20 percent: exactly 20 percent is At Limit; greater than 20 percent is Deprived and results in F.",
+      "Actual absence percentage remains visible."
+    ],
+    "exam_future_contract": [
+      "Exam types are Midterm, Final, Practical, and Oral.",
+      "Professors prepare collaboratively; department/dean scheduling proceeds to Dean review and publish.",
+      "Exams may use multiple rooms; each student is assigned to one room.",
+      "A room can be reused only for non-overlapping exams.",
+      "Multiple exams on one day are allowed when they do not overlap."
+    ]
+  },
+  "current_debt_categories": [
+    "University visual status is MINOR_DEBT after U-POLISH closure; bounded Registration and Schedule Builder presentation debt remains.",
+    "S2 and S3 business behavior is future and not started.",
+    "Feed retains documented search/filter/share and non-author-action debt; no Feed content Realtime is claimed.",
+    "Messages attachments, search, presence, delivery/read receipts, and course association remain unsupported; forums remain read-only pending product semantics.",
+    "Courses assignments, file open/download, course-linked chat, roster/scope, and manager limitations remain documented.",
+    "University invoice payment/export, staff rating, specialization-project detail, and exam-map/calendar controls remain documented debt.",
+    "Profile / More retains profile-editing presentation RPC calls, session-revocation limitations, and non-authoritative Digital ID attributes.",
+    "Nine source-audited placeholder-value/action surfaces remain recorded; they are not synthetic data sets and must not be made authoritative by presentation.",
+    "Runtime accessibility certification and performance profiling are not available in the latest reports; distinguish source/widget evidence from runtime evidence."
+  ],
+  "verification_baseline": {
+    "latest_flutter_tests": "216/216, recorded by U-POLISH closure report",
+    "latest_analyze": "PASS, recorded by U-POLISH test report",
+    "latest_custom_lint": "PASS, recorded by U-POLISH test report",
+    "latest_runtime_accessibility": "NOT_CERTIFIED",
+    "latest_runtime_performance_profile": "NOT_RUN"
+  },
+  "nested_agents_files": []
+}

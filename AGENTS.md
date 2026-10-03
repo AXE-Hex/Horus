@@ -2,9 +2,7 @@
 
 This file defines the mandatory engineering rules for every AI coding agent, Codex session, developer, refactor, feature implementation, bug fix, database change, UI modification, and architectural change performed inside the Horus repository.
 
-These rules are not optional.
-
-Every task must follow this document unless the user explicitly overrides a specific rule.
+These rules are the repository's default engineering contract. Follow them together with applicable system/developer instructions and the user's requested scope. Higher-priority instructions take precedence; user instructions may override project defaults where allowed, but never bypass security, privacy, or platform requirements.
 
 ---
 
@@ -31,7 +29,7 @@ Never optimize for speed of implementation at the expense of architecture, secur
 
 # 2. AGENT OPERATING RULES
 
-Before modifying anything:
+Before modifying anything (BEFORE):
 
 1. Read this `AGENTS.md`.
 2. Inspect the relevant existing files.
@@ -46,6 +44,80 @@ Do not blindly edit files based only on filenames.
 Do not assume database columns, relationships, permissions, or API contracts.
 
 Verify them from the repository.
+
+## Required task flow
+
+Before implementation, walk this sequence and record the answers in the work plan or task notes when the change is substantial:
+
+```text
+New request
+  → Read AGENTS.md and inspect repository state
+  → Identify the owning product domain
+  → Confirm the architecture and migration scope allowed for this request
+  → Read and follow the canonical Design System
+  → Check permissions, authorization, privacy, and security boundaries
+  → Check whether the work touches S1, S2, or S3 contracts
+  → Trace the real data source and current backend path
+  → Plan Compact/Mobile, Medium/Tablet, and Expanded/Desktop behavior
+  → Check RTL/LTR and mixed-language content
+  → Check Light/Dark and system theme behavior
+  → Check accessibility and performance
+  → Identify focused tests and regression coverage
+  → Implement within the approved scope
+  → Run the requested validation and report actual results
+```
+
+Required decisions:
+
+1. **Repository and request:** inspect `git status`, branch, and current changes before editing. Preserve unrelated user work. Read existing project guidance before changing it.
+2. **Domain:** assign the change to Feed, Messages, Courses, University, Profile / More, Auth/System, or shared infrastructure using the current information architecture. If ownership is unclear, inspect the authoritative architecture documents; do not decide from a filename alone.
+3. **Allowed architecture:** reuse the existing domain, router, shell, state management, and data boundaries. Follow `REUSE → EXTEND → CREATE`. Do not add a primary domain, parallel shell, role-specific product, or cross-domain behavior without explicit architectural authorization.
+4. **Design System:** use `docs/DESIGN_SYSTEM.md`, existing DS1 tokens, and shared components. Do not create feature-specific themes or token systems. Preserve approved visual identity and architecture.
+5. **Security:** trace route guards, permissions, scope, backend authorization, RLS/RPC, sensitive data, and identity switching affected by the change. UI visibility is not authorization. Keep backend authorization authoritative and fail closed for protected operations.
+6. **S1/S2/S3:** identify affected phase contracts before editing. Preserve completed S1 semantics. S2 and S3 are not authorized by implication; implement their business rules only when the user explicitly starts that phase. Keep future/debt states truthful.
+7. **Real data:** trace UI → state/controller/provider → repository/service → backend. Use the established real source. Do not invent runtime values or report success before the backend confirms it. Do not change schema or production data without explicit authorization and the required safety process.
+8. **Responsive behavior:** account for Compact phone, Medium tablet, and Expanded desktop/web using the existing responsive primitives. Prevent overflow, excessive stretching, and competing navigation.
+9. **Direction and language:** preserve localization and verify Arabic RTL, English LTR, and mixed-direction backend content as relevant. Use directional layout APIs and localized UI copy.
+10. **Theme:** preserve System as the default and support Light and Dark with semantic theme tokens. Keep intentional media/artwork treatment intact.
+11. **Accessibility and performance:** consider semantics, focus/keyboard use, target size, text scaling, contrast, reduced motion, lazy rendering, rebuild scope, image cost, and expensive effects where relevant.
+12. **Tests:** identify tests for changed behavior plus the affected security, phase, and domain regressions. Add focused coverage where the task requests implementation/verification and repository conventions support it; do not claim widget tests are runtime E2E.
+13. **Implementation:** make the smallest cohesive change that satisfies the request. Do not alter unrelated behavior or silently retire working functionality.
+14. **Validation:** run the validations required by the task and feasible for the environment. Report each command's actual result, unrun checks, and remaining limitations; never infer a pass.
+
+If a required database/schema change is discovered where the task forbids it, stop before modifying the database, document the blocker and security/migration impact, and continue only with independent safe work.
+
+## Impact levels and proportional validation
+
+Assign the highest applicable level before implementation. Validation may be expanded when evidence or risk requires it, but must not be reduced below the relevant level:
+
+| Level | Scope | Minimum validation |
+|---|---|---|
+| **LEVEL 0 — documentation** | Markdown, governance, or evidence only; no executable source changes. | Review the rendered text/diff, validate generated JSON/YAML when present, run `git diff --check`; no application suite is required unless the document defines executable configuration. |
+| **LEVEL 1 — local UI** | A screen/component change with no route, data, permission, or business-rule changes. | Format changed Dart, `dart analyze`, `dart run custom_lint`, focused widget tests, and relevant theme/direction/size coverage; run a platform build when the target or build wiring is affected. |
+| **LEVEL 2 — domain/navigation** | Domain behavior, route mapping, state flow, or cross-screen interaction. | Level 1 checks plus focused domain/navigation tests, affected domain regression tests, route/back/deep-link checks, and builds for affected targets. |
+| **LEVEL 3 — auth/security/data flow** | Authentication, authorization, scope, sensitive data, or repository/backend path. | Level 2 checks plus focused AuthState/RBAC/route/RLS tests, authorized and denied cases, identity-switch coverage where relevant, and local-only backend validation when applicable. Never use production as a test target. |
+| **LEVEL 4 — DB/business invariant** | Schema, migration, transaction, RPC, RLS, or critical academic/financial/security invariant. | Level 3 checks plus migration replay/validation, local database/RLS tests, concurrency/invariant tests where relevant, and explicit review of data-loss and rollout risk. No production mutation without explicit authorization and approved procedure. |
+
+## Stop conditions
+
+Stop the dependent change and report the exact blocker when:
+
+- an unauthorized or task-forbidden database/schema change is required;
+- a requested implementation would weaken authorization, RLS, privacy, validation, or secret handling;
+- production access or production data is unexpectedly required;
+- a required backend/data contract is absent or ambiguous;
+- a destructive migration or operation is required;
+- unrelated user work could be overwritten or cannot be safely preserved;
+- an unrelated task would require implementing S2/S3 business behavior;
+- an approved product, security, or phase rule materially conflicts with current source and no authorized resolution exists.
+
+Do not guess through a stop condition. Continue independent, safe work only when it does not depend on the blocker.
+
+## During and after implementation
+
+**DURING:** preserve the five-domain architecture, canonical Design System, working permissions/security, and S1/S2/S3 boundary; use source-backed data; keep copy localized; retain RTL/LTR, responsive, Light/Dark, accessibility, and performance behavior appropriate to the change; protect unrelated worktree state; add focused tests for changed behavior when warranted.
+
+**AFTER:** format changed source; run `dart analyze`, `dart run custom_lint`, and focused tests proportional to impact; run affected regression suites and platform builds for higher-impact work; run `git diff --check`; review the complete diff and secret exposure; confirm only task files are staged; report checks not run and remaining debt honestly. For a documentation-only Level 0 task, do not run Flutter suites by default.
 
 ---
 
@@ -101,13 +173,13 @@ Split by responsibility.
 Examples:
 
 ```text
-screen/
-├── student_dashboard_screen.dart
+feed/
+├── feed_screen.dart
 ├── widgets/
-│   ├── dashboard_header.dart
-│   ├── upcoming_classes.dart
-│   ├── attendance_summary.dart
-│   └── quick_actions.dart
+│   ├── feed_header.dart
+│   ├── post_list.dart
+│   ├── feed_state.dart
+│   └── create_post_entry.dart
 ├── controller/
 ├── state/
 └── models/
@@ -213,48 +285,33 @@ Feature-specific rules stay inside the feature.
 
 ---
 
-# 9. FUTURE HORUS APPLICATION ARCHITECTURE
+# 9. FINAL HORUS PRODUCT ARCHITECTURE
 
-The repository is expected to evolve toward:
+Horus is one integrated application with exactly five primary product domains:
 
 ```text
-Horus Platform
-├── Horus Campus
-└── Horus Control
+Feed
+Messages
+Courses
+University
+Profile / More
 ```
 
-`Horus Campus` serves academic users such as:
+Feed is the signed-in default destination when the identity has its route capability. The router resolves a different first permitted domain when Feed is unavailable, or a pending/access state when the identity has no usable grant. Roles and permissions change the capabilities, actions, and data scope available within these domains; they do not create separate student, professor, TA, control, or management applications.
 
-- students;
-- professors;
-- lecturers;
-- teaching assistants;
-- academic advisors.
+Management is a capability within Courses for course-contextual work and within University for institution-wide operations. Personal identity, preferences, and security belong in Profile / More. No Dashboard, Admin, Control, Portal, or Management primary destination may be added. Compatibility redirects may remain only when documented and required for existing links. Do not reintroduce historical user/account administration UI; existing Auth, RBAC, account-state enforcement, and server-side security remain infrastructure.
 
-`Horus Control` serves management and operational roles such as:
+The current primary destinations are defined by `HorusPrimaryDestination` in `lib/core/navigation/horus_primary_destination.dart`. GoRouter uses a stateful indexed shell, and `HorusRouterShell` derives nested-route selection from `route_domain_map.dart`. The adaptive `HorusAppShell` uses NavigationBar on Compact, NavigationRail on Medium, and the Horus sidebar on Expanded/Large. Read `docs/UI_A1_FINAL_INFORMATION_ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/ARCH1_ROUTE_DOMAIN_MAP.md`, and current ARCH reports before changing ownership or routes.
 
-- rector;
-- dean;
-- department head;
-- assistant department head;
-- academic coordinator;
-- registrar;
-- finance;
-- library;
-- dormitory administration;
-- security administration.
+Course Workspace is one course-contextual surface. Its approved section inventory and current/future status are in `docs/ARCH5_COURSE_WORKSPACE_CONTRACT.md`; keep the stable course ID while switching workspace sections. University is service-first and organized as Academic, Academic Records, Finance, Directory, and permission-dependent Operations per `docs/ARCH6_UNIVERSITY_ARCHITECTURE.md`. Do not create role-specific variants or infer that a listed future/read surface is fully implemented.
 
-Do not prematurely duplicate shared code between these applications.
-
-Shared functionality must eventually be extracted into reusable packages.
+Legacy dashboard paths remain guarded compatibility redirects: `/dashboard` and `/control` resolve to `/university`, `/professor-dashboard` resolves to `/courses`, and `/home` resolves to `/feed`. Preserve their existing guard behavior when changing redirects; they are not active destinations.
 
 ---
 
-# 10. ONE BACKEND — MULTIPLE CLIENTS
+# 10. ONE PRODUCT — AUTHORITATIVE BACKEND
 
-Horus Campus and Horus Control must use the same authoritative backend where appropriate.
-
-They may share:
+All five domains use the current authoritative backend and established contracts. They may share:
 
 - Supabase Auth;
 - database;
@@ -263,9 +320,9 @@ They may share:
 - localization foundations;
 - design primitives.
 
-They must not share unrestricted administrative capabilities.
+Shared infrastructure does not grant shared capabilities. Privileged operations remain independently authorized and scoped server-side; a single product shell does not weaken least privilege.
 
-Administrative operations must remain protected server-side.
+Authentication is managed through Supabase Auth and the centralized Riverpod `authControllerProvider`. `AuthState` resolves identity phases `initializing`, `signedOut`, `loadingIdentity`, `ready`, `noRole`, `inactive`, `banned`, `missingProfile`, and `failed`. Preserve their route/session behavior and identity clearing on account changes. The router applies `routeCapabilities` and auth-state guards for navigation; those client checks are not a substitute for backend authorization.
 
 ---
 
@@ -312,6 +369,8 @@ DROP DATABASE
 or destructive equivalent against production.
 
 Never wipe remote data to make migrations easier.
+
+Use isolated local or explicitly designated test projects for development and validation. Do not use production data as a test fixture or run migrations, seed data, exploratory writes, or regression tests against production. Any exceptional production operation requires explicit authorization, a reviewed runbook, and the appropriate safeguards; it is not part of ordinary validation.
 
 ---
 
@@ -370,7 +429,7 @@ Horus must have one canonical authorization system.
 
 Roles and permissions must not diverge across multiple independent representations.
 
-The long-term authorization source of truth is:
+The current canonical authorization records are:
 
 ```text
 role_definitions
@@ -381,26 +440,27 @@ role_permissions
 
 Legacy role fields must not become a second security authority.
 
-UI role information may be cached or denormalized for presentation, but security decisions must use the canonical authorization system.
+UI role information may be cached or denormalized for presentation, but security decisions must use the canonical authorization system. The app loads permission codes from these records into authenticated profile state; `RolePermission` codes drive client route/action capability checks while backend policies and RPCs remain authoritative.
 
 ---
 
 # 16. PERMISSIONS OVER ROLE CHECKS
 
-For sensitive operations prefer permission checks such as:
+For sensitive operations use permissions declared by the current `RolePermission` contract, such as:
 
 ```text
-students.read
-students.update
-grades.publish
-attendance.manage
-courses.manage
-finance.read
-finance.manage
-users.manage_roles
+RolePermission.manageCourses
+RolePermission.manageSchedules
+RolePermission.approveEnrollments
+RolePermission.manageGrades
+RolePermission.manageAttendance
+RolePermission.manageEnrollments
+RolePermission.adviseStudents
+RolePermission.manageTAs
+RolePermission.manageGroups
 ```
 
-instead of hardcoding:
+instead of hardcoding a role check such as:
 
 ```text
 role == dean
@@ -432,12 +492,12 @@ Privileged operations must use secure server-side execution such as:
 
 Examples include:
 
-- deleting users;
-- assigning privileged roles;
-- banning users;
-- financial settlement;
-- changing payment status;
-- administrative bulk actions.
+- scoped schedule or enrollment operations;
+- grade publication when implemented and authorized;
+- trusted financial settlement or payment-state changes;
+- other approved privileged academic operations.
+
+Historical manual user/account administration UI is excluded from the Horus product. Do not add account deletion, manual role assignment, ban/unban, or user-administration screens under the guise of this server-side security rule.
 
 ---
 
@@ -506,21 +566,21 @@ Repositories handle data operations.
 
 They must not contain UI logic.
 
-Widgets must not contain raw Supabase queries unless there is an exceptional documented reason.
+Widgets must not contain raw Supabase queries or RPC calls unless there is an exceptional documented reason. Prefer the feature's existing Riverpod provider/controller and repository/service boundary. The current known exception is the two documented Profile editing RPC calls described in the POST-ARCH debt report; do not extend the pattern.
 
 Prefer:
 
 ```text
 UI
 ↓
-Controller / State
+Riverpod Provider / Controller / State
 ↓
-Use Case / Application Logic
-↓
-Repository
+Feature Repository / Service
 ↓
 Supabase / API
 ```
+
+Use cases belong between state and repository where the feature already uses them or complexity warrants them; the current feature structure is not yet uniform. Profile editing retains two documented presentation-layer RPC calls in `lib/features/settings/presentation/screens/profile_editing_sections.dart`; do not spread this exception, and extract it only when the task can preserve behavior and test the boundary.
 
 ---
 
@@ -564,7 +624,20 @@ Any state-management migration must have an explicit plan.
 
 # 24. UI CONSISTENCY
 
-Use the shared design system.
+`docs/DESIGN_SYSTEM.md` is the exhaustive visual and interaction specification. Use the current DS1 implementation rather than creating parallel tokens or a feature-specific theme.
+
+The enforceable design baseline is:
+
+- Preserve HUE Deep Navy and controlled Horus Gold identity. Gold is an accent, not a warning/error color or the default for every action.
+- Use `AppColors`, `HorusSemanticColors`, `AppSpacing`, `AppRadius`, `AppBorders`, `AppTextStyles` / Material `TextTheme`, `AppShadows`, `AppDurations`, `AppCurves`, `AppMotion`, and `AppTheme` from `lib/core/theme/` as appropriate.
+- Keep Material 3 as the interaction foundation; extend `ThemeData`, `ColorScheme`, `TextTheme`, and component themes before replacing Material controls.
+- Arabic uses Cairo and RTL layout; English uses Inter and LTR layout. Respect system text scaling and localized strings.
+- Status must use semantic color plus text/icon/shape; do not rely on color alone.
+- Reuse shared buttons, cards, fields, app bars, dialogs, sheets, states, and layout primitives. Apply `REUSE → EXTEND → CREATE`; generic shared components must not absorb feature business logic.
+- Use the approved spacing, radius, border, and shadow tokens. Most cards need no shadow; avoid card-within-card nesting and arbitrary raw style values when a token fits.
+- Light, Dark, and System theme behavior must use semantic theme roles. Do not hardcode a screen's foreground/background to one brightness.
+- Keep glass/blur limited to DS1-approved identity or hero surfaces. Never add expensive blur to repeated/high-frequency list items; use restrained motion and honor reduced-motion/accessibility settings.
+- Keep Feed content-first, Messages low-noise, Course Workspace contextual, University service/workflow-first, and Profile / More hierarchical. Digital ID remains the bounded premium identity surface.
 
 Do not hardcode random:
 
@@ -592,9 +665,9 @@ Verify layouts for relevant form factors:
 - desktop;
 - web.
 
-Avoid fixed dimensions where responsive constraints are more appropriate.
+Use `ResponsiveHelper.windowClassForWidth` and the current `HorusWindowClass` boundaries in `lib/core/utils/responsive_helper.dart`: Compact `<600`, Medium `600–1023`, Expanded `1024–1439`, Large `>=1440` logical pixels. These breakpoints are the current implementation contract; change them only through an approved shared responsive decision.
 
-Administrative dashboards should prioritize desktop and large-screen usability.
+Avoid fixed dimensions where responsive constraints are more appropriate. Apply the same product identity across form factors: Compact uses safe-area-aware bottom navigation; Medium uses the navigation rail; Expanded uses the persistent Horus sidebar; Large may add the contextual/detail pane where the shell supports it. Domain layouts must adapt without competing primary navigation, excessive stretching, or a dashboard layout. Use readable max widths and responsive list/detail or table strategies where needed.
 
 ---
 
@@ -744,6 +817,8 @@ Always consider:
 
 Do not subscribe entire large tables when a filtered stream is sufficient.
 
+Add feature-data Realtime only when the feature's backend contract and migration report establish it. Supabase Auth/session events are not feature-data Realtime. Scope subscriptions, avoid duplicates, and preserve documented non-Realtime behavior rather than inventing it.
+
 ---
 
 # 34. PERFORMANCE
@@ -838,8 +913,9 @@ After substantial Flutter changes, run the relevant available checks.
 At minimum:
 
 ```bash
-dart format .
-flutter analyze
+dart format --output=none --set-exit-if-changed .
+dart analyze
+dart run custom_lint
 flutter test
 ```
 
@@ -851,6 +927,8 @@ Examples:
 flutter build web
 flutter build apk --debug
 ```
+
+The latest U-POLISH closure report records 216/216 Flutter tests, with analyze and custom lint passing. Treat that as a historical baseline, not proof that later changes pass; rerun relevant checks.
 
 Do not claim success if checks were not actually run.
 
@@ -1011,6 +1089,8 @@ Do not modify generated lockfiles or platform files unless the change actually r
 
 Review the final diff before considering work complete.
 
+Inspect `git status` before and after work. Preserve unrelated user changes, stage only files in the approved task scope, and do not push unless the user explicitly requests it. Do not use destructive Git commands to clean or reset user work.
+
 Use:
 
 ```bash
@@ -1057,8 +1137,6 @@ registration_screen.dart
 profile_screen.dart
 invoices_screen.dart
 create_post_screen.dart
-professor_dashboard_screen.dart
-student_dashboard_screen.dart
 ```
 
 Exact current paths and sizes must be verified before modification.
@@ -1069,9 +1147,9 @@ Search the repository for additional oversized source files.
 
 ---
 
-# 50. CURRENT DATABASE REMEDIATION PRIORITIES
+# 50. DATABASE CONTRACT AUDIT AREAS
 
-After structural cleanup, high-priority backend work includes:
+The following are historical areas to verify when a task touches them, not a statement that defects currently exist or authorization to change the database:
 
 1. canonical roles and permissions;
 2. profile privacy and update restrictions;
@@ -1132,13 +1210,11 @@ Authorization must distinguish between:
 
 ---
 
-# 53. ADMINISTRATION SECURITY
+# 53. PRIVILEGED OPERATIONS SECURITY
 
-Horus Control must use least privilege.
+University Operations and any other privileged workflows must use least privilege.
 
-An administrative user should receive only capabilities required by their permissions.
-
-Being able to access the Control application does not automatically grant unrestricted database access.
+An authorized user should receive only capabilities and data scope required by their permissions. Being able to access the Horus application or a domain does not grant unrestricted database access.
 
 Every privileged action should be independently authorized.
 
@@ -1163,16 +1239,12 @@ Audit information should include appropriate actor, action, target, and timestam
 
 ---
 
-# 55. FUTURE MONOREPO DIRECTION
+# 55. FUTURE PACKAGE BOUNDARIES
 
-When Horus is split into separate clients, the preferred direction is:
+If a future, explicitly authorized architecture phase extracts packages, preserve the one-product, five-domain experience. A possible source organization is:
 
 ```text
 horus/
-├── apps/
-│   ├── campus/
-│   └── control/
-│
 ├── packages/
 │   ├── horus_core/
 │   ├── horus_auth/
@@ -1188,27 +1260,94 @@ horus/
 └── tooling/
 ```
 
-Do not migrate to this structure casually during unrelated tasks.
-
-The migration must be performed as a dedicated verified phase.
+This is a structural option only, not an approved migration plan. Do not split Horus into role-specific clients or migrate the repository to this structure casually. Any package extraction requires a dedicated, verified phase and must retain the five-domain product architecture.
 
 ---
 
-# 56. DO NOT DUPLICATE CAMPUS AND CONTROL LOGIC
+# 56. DO NOT DUPLICATE DOMAIN LOGIC
 
-When splitting applications:
-
-Do not copy common source files into both apps.
-
-Move genuinely shared functionality into packages.
-
-However, do not put administrative-only functionality in packages shipped unnecessarily to Campus.
-
-Maintain clear security and domain boundaries.
+Do not create parallel implementations of the same product capability for different roles. Keep business logic in its owning domain and expose permitted actions through the current permission and scope contracts. Extract genuinely generic infrastructure only when reuse improves clarity; do not move domain behavior into shared code merely to reduce duplication.
 
 ---
 
-# 57. DEFINITION OF DONE
+# 57. FROZEN S1 CONTRACT — COMPLETE
+
+S1 is the completed registration and Schedule Builder phase. Preserve these business and security invariants in all later work:
+
+- Registration has a minimum of 9 **credits**, not a minimum number of courses.
+- Use server-authoritative cumulative GPA. GPA `< 2.00` allows at most 12 credits; GPA `>= 2.00` allows at most 18 credits. Exactly `2.00` therefore allows 18 credits.
+- Registration priority uses configurable GPA tiers and a published, stable server snapshot. The client displays server-returned GPA/tier/window data and cannot choose or override those values.
+- Recheck prerequisites, course status/availability, semester, duplicate enrollment, open window, cohort mapping, capacity, and schedule conflicts during server confirmation; client previews are not authoritative.
+- Every selected course uses one logical semester-wide Main Group and Section. Do not mix cohorts, silently change cohorts, or auto-switch a student to another group/section.
+- Capacity is reserved transactionally under the shared integrity lock. Confirmation writes the course registrations and semester lock atomically; any validation failure rolls back all writes.
+- After confirmation, S1 has no student add/drop or Main Group/Section change operation. Do not add one as part of unrelated work.
+- Timetable conflicts block confirmation. The overlap predicate is `new_start < existing_end AND new_end > existing_start`; end-to-start touching boundaries are allowed.
+- Schedule Builder remains University → Operations → Scheduling. Dean scope is college-bound, Department Head scope department-bound, and Professor scope assigned-course-bound. The server RPC enforces scope, assignment, and conflict rules; clients cannot write student schedules.
+
+Current project lifecycle status is `COMPLETE`. Preserve the evidence limitation in `docs/S1_REGISTRATION_CONTRACT.md`: deterministic local transaction/concurrency coverage passed, but the additional manual losing-client UI response for a synchronized last-seat race was not verified. Do not claim that specific runtime interaction was visually verified.
+
+---
+
+# 58. FUTURE S2 CONTRACT — NOT STARTED
+
+S2 is `NOT_STARTED`. Do not implement these rules during any unrelated task. Implement them only after the user explicitly starts S2 and the authoritative grade-band table is confirmed.
+
+- Professor-defined grading components must total exactly 100. TAs may enter only components explicitly permitted by their assignment/permission.
+- Grade workflow: `Draft → Submit → Dean Review → Dean Publish`. A Dean may return work before publication. There is no Department Head approval step.
+- Use the approved 4.0 scale and grade bands. Current repository schema supports configurable grade scales but does not define an authoritative numeric band table for this future contract. Do not infer score cutoffs from legacy schema, seed values, or UI; stop and require the approved band table before implementation.
+- The final-exam minimum ratio is configurable and starts from baseline `0.40`. A final-exam score below the configured minimum yields `FR` under the approved S2 rules.
+- `F`, `FR`, and `ABS` contribute 0 GPA points.
+- Preserve every attempt in the transcript. After a retake, the latest attempt is the one counted by the approved S2 GPA rule; do not erase historical attempts.
+- S2 adds authoritative Academic Progress semantics and an Academic Action Plan triggered by cumulative GPA `< 2.00`.
+- Transcript, GPA, publication/review, progress, and Action Plan behavior remain future until S2 is explicitly authorized. Current legacy read surfaces are not authoritative substitutes.
+
+---
+
+# 59. FUTURE S3 CONTRACT — NOT STARTED
+
+S3 is `NOT_STARTED`. Do not implement these rules during any unrelated task. Existing read-only attendance/exam surfaces do not authorize S3 mutation or scheduling workflows.
+
+## Attendance
+
+- The recorder is the instructor assigned to that session.
+- Attendance status is `Present` or `Absent` only.
+- Recording opens at session start and closes 15 minutes before session end; the server clock is authoritative.
+- Cancelled sessions are excluded from the attendance denominator.
+- The universal absence limit is 20%: exactly 20% is `At Limit`; greater than 20% is `Deprived` and results in `F` under S3.
+- Continue to display the actual absence percentage. Do not hide it when the limit is crossed.
+
+## Exams
+
+- Types are Midterm, Final, Practical, and Oral.
+- Professors prepare exam data collaboratively; department/dean scheduling is followed by Dean review and publish.
+- An exam may use multiple rooms, but each student is assigned to one room.
+- A room may be reused only by exams that do not overlap.
+- Multiple exams on one day are allowed when they do not overlap.
+
+Attendance timing, deprivation, exam planning, room allocation, publication, and conflict rules remain future S3 behavior until that phase is explicitly authorized.
+
+---
+
+# 60. CURRENT POST-ARCH DEBT SNAPSHOT
+
+Use the latest ARCH, POST-ARCH, and U-POLISH reports for debt status; this snapshot is not a claim that the listed capabilities work:
+
+- University visual status is `MINOR_DEBT` after U-POLISH closure, not `MAJOR_DEBT`. Registration and Schedule Builder retain bounded presentation debt; their S1 rules remain unchanged.
+- S2 and S3 are `NOT_STARTED`. Transcript/grade/GPA/progress/Action Plan semantics remain future S2; attendance enforcement and exam operations remain future S3.
+- Feed retains documented search/filter/share and non-author-action debt; no Feed content Realtime is claimed.
+- Messages retains unsupported attachment, search, presence, receipt, and course-association capabilities; forums remain read-only pending product semantics.
+- Courses retains assignment, file open/download, course-chat, roster/scope, and manager limitations recorded by ARCH-5.
+- University retains invoice payment/export, rating, specialization-project detail, and exam-map/calendar control debt recorded by the latest University reports.
+- Profile / More retains profile-editing presentation RPC calls, session-revocation limitations, and non-authoritative Digital ID attributes.
+- The latest global debt report records 9 source-audited placeholder-value/action surfaces (not synthetic data sets); retain their classifications and do not turn them into fake authoritative data.
+- Screen-reader/device accessibility and runtime visual checks are not certified. Performance runtime profiling is not certified; report source/widget evidence separately from device/browser measurements.
+- Existing S1 runtime evidence limitation remains as stated in §57.
+
+Before changing any category, re-read `docs/POST_ARCH_FINAL_DEBT.md`, `docs/ARCH7_POST_MIGRATION_DEBT.md`, `docs/U_POLISH_REMAINING_DEBT.md`, and the latest relevant domain report. Keep this snapshot current when a substantial task changes debt status.
+
+---
+
+# 61. DEFINITION OF DONE
 
 A task is not complete merely because code was written.
 
@@ -1228,36 +1367,38 @@ Before reporting completion:
 
 ---
 
-# 58. FINAL REPORT REQUIREMENT
+# 62. FINAL REPORT REQUIREMENT
 
-After completing any substantial task, provide a concise engineering report containing:
+After a substantial task, use this concise report structure. Fill in only facts established by the work; use `NOT RUN`, `NOT APPLICABLE`, `BLOCKED`, or `UNKNOWN` instead of implying success.
 
-## Completed
-What was actually changed.
+```text
+STATUS:
+Task:
+Impact level: LEVEL 0 / 1 / 2 / 3 / 4
+Branch:
+HEAD before:
+HEAD after:
+What changed:
+Architecture impact:
+Design System status:
+Security impact:
+Database status:
+Production status:
+Tests:
+Analyze:
+Lint:
+Builds:
+Runtime verification level:
+Known debt:
+Commit:
+Push:
+```
 
-## Files Changed
-Important files created, modified, moved, or deleted.
-
-## Architecture
-Any structural decisions made.
-
-## Database
-Migrations, policies, functions, tables, or contracts affected.
-
-## Security
-Security implications and authorization changes.
-
-## Validation
-Commands and tests actually executed, including results.
-
-## Remaining Issues
-Known relevant issues that were intentionally not included in the task.
-
-Never hide failures or incomplete work.
+For Level 0 documentation work, state that application tests/builds were not run when that is the case. Record database and production as unchanged/not accessed only when verified. Do not omit relevant remaining issues or confuse widget/source tests with runtime verification.
 
 ---
 
-# 59. WHEN UNCERTAIN
+# 63. WHEN UNCERTAIN
 
 Do not invent behavior.
 
@@ -1276,7 +1417,7 @@ When several valid implementations exist, choose the one with:
 
 ---
 
-# 60. CORE PRINCIPLE
+# 64. CORE PRINCIPLE
 
 Every change must leave Horus easier to understand, safer to operate, and easier to extend than it was before.
 
