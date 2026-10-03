@@ -1,0 +1,478 @@
+{
+  "project_name": "Horus",
+  "specification_status": "COMPLETE_WITH_BLOCKING_DECISIONS",
+  "implementation_status": {
+    "s1": "COMPLETE",
+    "s2": "NOT_STARTED",
+    "s3": "NOT_STARTED"
+  },
+  "authority": {
+    "permanent_contract": "AGENTS.md",
+    "canonical_s2_spec": "docs/S2_GRADES_TRANSCRIPT_GPA_SPEC.md"
+  },
+  "domains": {
+    "primary": [
+      "Feed",
+      "Messages",
+      "Courses",
+      "University",
+      "Profile / More"
+    ],
+    "grading": "Courses \u2192 Course Workspace \u2192 Grades",
+    "student_records": "University \u2192 Academic Records",
+    "review": "University \u2192 Operations"
+  },
+  "actors": {
+    "professor": {
+      "scope": "active assigned course teaching context",
+      "actions": [
+        "define structure",
+        "edit marks in DRAFT/RETURNED",
+        "submit"
+      ]
+    },
+    "teaching_assistant": {
+      "scope": "explicit course/offering/student/component grant",
+      "actions": [
+        "edit granted component marks"
+      ],
+      "forbidden": [
+        "define structure",
+        "change maximum",
+        "submit",
+        "return",
+        "publish"
+      ]
+    },
+    "dean": {
+      "scope": "authorized college",
+      "actions": [
+        "return",
+        "publish"
+      ],
+      "forbidden": [
+        "edit marks",
+        "Department Head approval"
+      ]
+    },
+    "student": {
+      "scope": "self",
+      "actions": [
+        "read own published result only"
+      ]
+    },
+    "academic_advisor": {
+      "scope": "assigned/permitted advisees",
+      "actions": [
+        "manage Action Plan"
+      ]
+    },
+    "other_roles": "No capabilities inferred by role name."
+  },
+  "workflow": {
+    "states": [
+      "DRAFT",
+      "SUBMITTED",
+      "RETURNED",
+      "PUBLISHED"
+    ],
+    "transitions": [
+      {
+        "from": "DRAFT",
+        "to": "SUBMITTED",
+        "actor": "Professor"
+      },
+      {
+        "from": "RETURNED",
+        "to": "SUBMITTED",
+        "actor": "Professor"
+      },
+      {
+        "from": "SUBMITTED",
+        "to": "RETURNED",
+        "actor": "Dean"
+      },
+      {
+        "from": "SUBMITTED",
+        "to": "PUBLISHED",
+        "actor": "Dean"
+      }
+    ],
+    "published_immutable": true,
+    "student_visible_states": [
+      "PUBLISHED"
+    ],
+    "return_reason": "optional UX metadata only if existing workflow mechanism supports it",
+    "department_head_approval": false
+  },
+  "grade_scale": {
+    "status": "APPROVED_BASELINE_CONFIGURABLE_BUSINESS_DATA",
+    "score_domain": {
+      "min": 0,
+      "max": 100
+    },
+    "interval_convention": "lower inclusive; upper exclusive except A+ includes 100.00",
+    "numeric_bands": [
+      {
+        "code": "A+",
+        "min": 96,
+        "max": 100,
+        "min_inclusive": true,
+        "max_inclusive": true,
+        "gpa_points": 4
+      },
+      {
+        "code": "A",
+        "min": 92,
+        "max": 96,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 3.8
+      },
+      {
+        "code": "A-",
+        "min": 88,
+        "max": 92,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 3.6
+      },
+      {
+        "code": "B+",
+        "min": 84,
+        "max": 88,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 3.3
+      },
+      {
+        "code": "B",
+        "min": 80,
+        "max": 84,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 3
+      },
+      {
+        "code": "B-",
+        "min": 76,
+        "max": 80,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 2.7
+      },
+      {
+        "code": "C+",
+        "min": 72,
+        "max": 76,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 2.4
+      },
+      {
+        "code": "C",
+        "min": 68,
+        "max": 72,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 2
+      },
+      {
+        "code": "C-",
+        "min": 64,
+        "max": 68,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 1.7
+      },
+      {
+        "code": "D+",
+        "min": 60,
+        "max": 64,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 1.4
+      },
+      {
+        "code": "D",
+        "min": 55,
+        "max": 60,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 1
+      },
+      {
+        "code": "D-",
+        "min": 50,
+        "max": 55,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 0.7
+      },
+      {
+        "code": "F",
+        "min": 0,
+        "max": 50,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 0
+      }
+    ],
+    "special_codes": [
+      {
+        "code": "FR",
+        "gpa_points": 0,
+        "numeric_band": false
+      },
+      {
+        "code": "ABS",
+        "gpa_points": 0,
+        "numeric_band": false
+      }
+    ],
+    "configuration": {
+      "scope": "DECISION_REQUIRED; legacy schema suggests nullable global/college rows only",
+      "precedence": "DECISION_REQUIRED",
+      "versioning": "DECISION_REQUIRED",
+      "owner": "DECISION_REQUIRED"
+    }
+  },
+  "components": {
+    "maximum_per_component": {
+      "greater_than": 0,
+      "less_than_or_equal_to": 100
+    },
+    "sum_of_maxima": 100,
+    "marks": "0 through maximum inclusive",
+    "professor_owns_structure": true,
+    "ta_component_grant_required": true
+  },
+  "final_exam_minimum": {
+    "baseline_ratio": 0.4,
+    "configurable": true,
+    "server_side": true,
+    "condition": "student sat final and earned/max < ratio; equality is not below",
+    "scope": "DECISION_REQUIRED"
+  },
+  "retake_policy": {
+    "all_attempts_retained": true,
+    "latest_attempt_counts_in_gpa": true,
+    "latest_F_FR_ABS_still_counts": true,
+    "identity_candidate": "courses.id; confirm stable across catalog revisions",
+    "attempt_order": "DECISION_REQUIRED"
+  },
+  "student_visibility": {
+    "own_records_only": true,
+    "unpublished_backend_denied": true
+  },
+  "action_plan": {
+    "trigger": "cumulative GPA < 2.00",
+    "owner": "authorized Academic Advisor",
+    "student_creates": false,
+    "at_or_above_2": "active plan closes and remains historical",
+    "lifecycle_status": "DECISION_REQUIRED",
+    "mandatory_content": "none approved"
+  },
+  "s1_integration": {
+    "current_source": "official semester_gpa cumulative_gpa snapshot copied to registration_priority_snapshots",
+    "future_source": "S2 authoritative GPA must preserve official semester_gpa contract",
+    "limits": {
+      "below_2": 12,
+      "at_or_above_2": 18,
+      "exactly_2": 18
+    },
+    "active_snapshot_rewritten": false
+  },
+  "server_authoritative_rules": [
+    "structure validity",
+    "mark bounds",
+    "enrollment and assignment scope",
+    "TA component grants",
+    "workflow transitions and locks",
+    "publication visibility",
+    "grade derivation",
+    "final threshold",
+    "attempt selection",
+    "GPA",
+    "Action Plan trigger/lifecycle",
+    "S1 GPA integration"
+  ],
+  "current_data_model": {
+    "course_identity": "courses.id",
+    "term": "semesters.id where populated plus legacy semester text",
+    "course_offering": "not present",
+    "attempt_sequence": "not present",
+    "legacy_grade_key": [
+      "student_id",
+      "course_id",
+      "semester"
+    ],
+    "grade_scale": "grade_scales nullable college_id; no active resolver",
+    "action_plan": "action_plan_items stores items, not lifecycle aggregate"
+  },
+  "open_decisions": [
+    {
+      "id": "S2D-01",
+      "blocks": [
+        "S2-1"
+      ]
+    },
+    {
+      "id": "S2D-02",
+      "blocks": [
+        "S2-1"
+      ]
+    },
+    {
+      "id": "S2D-03",
+      "blocks": [
+        "S2-1",
+        "S2-2"
+      ]
+    },
+    {
+      "id": "S2D-04",
+      "blocks": [
+        "S2-2",
+        "S2-3",
+        "S2-4"
+      ]
+    },
+    {
+      "id": "S2D-05",
+      "blocks": [
+        "S2-2",
+        "S2-3",
+        "S2-4"
+      ]
+    },
+    {
+      "id": "S2D-06",
+      "blocks": [
+        "S2-3",
+        "S2-4"
+      ]
+    },
+    {
+      "id": "S2D-07",
+      "blocks": [
+        "S2-5"
+      ]
+    },
+    {
+      "id": "S2D-08",
+      "blocks": [
+        "S2-5"
+      ]
+    },
+    {
+      "id": "S2D-09",
+      "blocks": [
+        "S2-5"
+      ]
+    },
+    {
+      "id": "S2D-10",
+      "blocks": [
+        "S2-6"
+      ]
+    },
+    {
+      "id": "S2D-11",
+      "blocks": [
+        "S2-1",
+        "S2-2"
+      ]
+    },
+    {
+      "id": "S2D-12",
+      "blocks": [
+        "S2-1",
+        "S2-4",
+        "S2-5"
+      ]
+    },
+    {
+      "id": "S2D-13",
+      "blocks": [
+        "S2-1",
+        "S2-2"
+      ]
+    },
+    {
+      "id": "S2D-14",
+      "blocks": [
+        "S2-1",
+        "S2-4",
+        "S2-5"
+      ]
+    }
+  ],
+  "implementation_sequence": [
+    "S2-1 Database + authorization + configuration",
+    "S2-2 Professor/TA structure + marks",
+    "S2-3 Dean review/return/publish",
+    "S2-4 Subject Result + Transcript",
+    "S2-5 GPA/retake/Progress/S1 integration",
+    "S2-6 Advisor Action Plan",
+    "S2-7 runtime/security/concurrency/regression"
+  ],
+  "unresolved_material_contradictions": 0,
+  "gpa": {
+    "formula_status": "GPA_FORMULA_DECISION_REQUIRED",
+    "precision_rounding_status": "GPA_PRECISION_ROUNDING_DECISION_REQUIRED",
+    "credit_source_status": "CREDIT_SOURCE_DECISION_REQUIRED",
+    "semester_and_cumulative": "not implementable until formula and sources are approved",
+    "authoritative_storage": "semester_gpa official snapshot is the current S1 integration contract",
+    "no_gpa_counted_credits": "DECISION_REQUIRED"
+  },
+  "academic_progress": {
+    "approved_metrics": [
+      "completed credits",
+      "registered credits",
+      "remaining credits",
+      "semester GPA",
+      "cumulative GPA",
+      "passed courses",
+      "failed courses",
+      "completion percentage"
+    ],
+    "source_status": "program requirement denominator not found; require authoritative program/curriculum source",
+    "status": "NOT_IMPLEMENTED"
+  },
+  "result_derivation": {
+    "ABS": "authoritative absence for required result condition; exact trigger DECISION_REQUIRED",
+    "FR": "student sat relevant final and scored below configured final minimum ratio",
+    "F": "numeric total below 50 or approved coursework-deprivation outcome",
+    "normal": "configured continuous band",
+    "overlap_precedence": "DECISION_REQUIRED",
+    "S3_boundary": "S3 owns attendance calculation; S2 may consume only authoritative approved deprivation outcome"
+  },
+  "current_permission_evidence": {
+    "professor": [
+      "grades.manage"
+    ],
+    "lecturer": [
+      "grades.manage"
+    ],
+    "teaching_assistant": [
+      "attendance.manage",
+      "materials.upload",
+      "forums.access"
+    ],
+    "dean": [
+      "departments.manage",
+      "courses.manage",
+      "registration.review"
+    ],
+    "academic_advisor": [
+      "students.advise",
+      "grades.read"
+    ],
+    "parent": [
+      "grades.read",
+      "students.progress.read"
+    ],
+    "notes": "Current grants are not equivalent to S2 workflow/component permissions; parent scope is an open decision."
+  }
+}

@@ -1290,16 +1290,16 @@ Current project lifecycle status is `COMPLETE`. Preserve the evidence limitation
 
 # 58. FUTURE S2 CONTRACT — NOT STARTED
 
-S2 is `NOT_STARTED`. Do not implement these rules during any unrelated task. Implement them only after the user explicitly starts S2 and the authoritative grade-band table is confirmed.
+S2 is `NOT_STARTED`. Do not implement these rules during any unrelated task. Implement them only after the user explicitly starts S2 and the blocking decisions in the canonical specification are resolved for the phase.
 
 - Professor-defined grading components must total exactly 100. TAs may enter only components explicitly permitted by their assignment/permission.
 - Grade workflow: `Draft → Submit → Dean Review → Dean Publish`. A Dean may return work before publication. There is no Department Head approval step.
-- Use the approved 4.0 scale and grade bands. Current repository schema supports configurable grade scales but does not define an authoritative numeric band table for this future contract. Do not infer score cutoffs from legacy schema, seed values, or UI; stop and require the approved band table before implementation.
+- Use the approved 4.0 numeric baseline and continuous bands in `docs/S2_GRADES_TRANSCRIPT_GPA_SPEC.md`. Store/configure them as server-side business data; do not hardcode business thresholds only in Flutter. Resolve the listed configuration scope, precedence, versioning, and precision decisions before their implementation phase.
 - The final-exam minimum ratio is configurable and starts from baseline `0.40`. A final-exam score below the configured minimum yields `FR` under the approved S2 rules.
 - `F`, `FR`, and `ABS` contribute 0 GPA points.
 - Preserve every attempt in the transcript. After a retake, the latest attempt is the one counted by the approved S2 GPA rule; do not erase historical attempts.
 - S2 adds authoritative Academic Progress semantics and an Academic Action Plan triggered by cumulative GPA `< 2.00`.
-- Transcript, GPA, publication/review, progress, and Action Plan behavior remain future until S2 is explicitly authorized. Current legacy read surfaces are not authoritative substitutes.
+- Transcript, GPA, publication/review, progress, and Action Plan behavior remain future until S2 is explicitly authorized. Current legacy read surfaces are not authoritative substitutes. The detailed canonical S2 business contract and phase gates are in `docs/S2_GRADES_TRANSCRIPT_GPA_SPEC.md`; its named open decisions remain blocking for the affected implementation phases.
 
 ---
 
