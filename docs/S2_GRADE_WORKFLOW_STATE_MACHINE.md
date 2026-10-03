@@ -1,6 +1,6 @@
 # S2 Grade Workflow State Machine
 
-Implementation status: not implemented. This is the required server state contract.
+S2-1 workflow-state foundation is implemented; S2-2/S2-3 transitions remain unimplemented. This document is the required future server state contract.
 
 ## States
 
@@ -32,6 +32,12 @@ Implementation status: not implemented. This is the required server state contra
 - Department Head approval.
 - Publishing a partial/out-of-scope student set.
 - Duplicate requests creating duplicate audit events or second publications.
+
+## Mark precision and final-exam absence event
+
+Component maxima and marks accept exactly two fractional decimal places; inputs with greater precision are rejected. Server/database arithmetic is exact decimal/numeric, and the exact sum is compared with grade bands without an additional rounding stage. GPA precision is outside this rule and remains S2D-07.
+
+A final-exam ABS event is not a workflow transition. Only the currently authorized Lead Professor may record or clear an explicit event scoped to the approved attempt and grading context/component while editable (DRAFT or RETURNED). Attribute record/clear actor and time. TA and other assigned Professors cannot do this by assignment alone. NULL/missing/incomplete is NOT_ENTERED, and 0.00 is numeric; neither means ABS. S2D-06 still determines overlap precedence for S2-3/4.
 
 ## Transaction and visibility rules
 

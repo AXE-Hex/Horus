@@ -1,6 +1,6 @@
 # S2-D0 — S2-1 Blocking Decision Ledger
 
-Status: all seven S2-1 decisions resolved. S2 remains `NOT_STARTED`; no application or database implementation occurred.
+Status: S2-1 database foundation is implemented and verified. S2-2 through S2-6 product workflows remain `NOT_STARTED`. This ledger records the seven decisions resolved for S2-1 and the remaining later-phase decision graph.
 
 The exact seven blockers were extracted from `docs/evidence/s2_spec/s2_contract.json` before applying these final answers. The table preserves that initial set and records the current resolution.
 
@@ -14,15 +14,24 @@ The exact seven blockers were extracted from `docs/evidence/s2_spec/s2_contract.
 | S2D-13 | DATA_MODEL | S2-1, S2-2 | One result per uniquely approved student/course/term enrollment (academic attempt); selected section remains enrollment context. | Existing `UNIQUE(student_id, course_id, semester)` registration/enrollment constraints establish cardinality. | RESOLVED_BY_EXISTING_CONTRACT |
 | S2D-14 | SECURITY_POLICY | S2-1, S2-4, S2-5 | Parent academic access remains disabled until a trusted parent/student relationship is modeled and verified server-side. | Later migration `20260928222244_close_audit_authorization_findings.sql` removes Parent academic-read permissions and states this restriction. Do not expand Parent access. | RESOLVED_BY_EXISTING_CONTRACT |
 
-## Decision graph after S2-D0
+## Decision graph after S2-D1
 
 | Phase | Remaining open decisions | Count |
 |---|---|---:|
 | S2-1 | None | 0 |
-| S2-2 | S2D-04, S2D-05 | 2 |
-| S2-3 | S2D-04, S2D-05, S2D-06 | 3 |
-| S2-4 | S2D-04, S2D-05, S2D-06 | 3 |
+| S2-2 | None | 0 |
+| S2-3 | S2D-06 | 1 |
+| S2-4 | S2D-06 | 1 |
 | S2-5 | S2D-07, S2D-08, S2D-09 | 3 |
 | S2-6 | S2D-10 | 1 |
 
 No unrelated later-phase decision was resolved by this pass. These are specification decisions only; implementing any S2 phase requires the user's separate explicit authorization.
+
+## S2-D1 decisions — S2-2 blockers resolved
+
+| ID | User-approved option | Canonical rule | Cleared phases | Status |
+|---|---|---|---|---|
+| S2D-04 | A | Component maxima, marks, and total use exact two-decimal numeric semantics; reject excess precision; compare exact totals to configured bands with no extra rounding. GPA precision remains S2D-07. | S2-2, S2-3, S2-4 | RESOLVED_BY_USER |
+| S2D-05 | A | ABS requires an explicit audited final-exam absence event, attempt/context scoped; only the authorized Lead Professor records or clears it until a future trusted exam-attendance integration is separately approved. NULL/missing/zero do not imply ABS; TA cannot record it. | S2-2, S2-3, S2-4 | RESOLVED_BY_USER |
+
+The S2-2 decision receipt is `docs/S2_2_DECISION_PACKET.md`. Decision resolution does not authorize implementation: S2-2 remains `NOT_STARTED`.

@@ -1,7 +1,7 @@
 # S2 Grades, Transcript, GPA, Academic Progress and Action Plan Specification
 
-Status: SPECIFICATION COMPLETE WITH BLOCKING DECISIONS
-Implementation: NOT_STARTED
+Status: SPECIFICATION COMPLETE WITH LATER-PHASE DECISIONS
+Implementation: S2-1 FOUNDATION COMPLETE; S2-2 THROUGH S2-6 NOT_STARTED
 This is the canonical detailed S2 contract. AGENTS.md remains the permanent project contract. S1 is complete; S3 remains NOT_STARTED.
 
 ## 1. Product placement
@@ -23,7 +23,7 @@ Keep the five domains: Feed, Messages, Courses, University, Profile / More.
 6. States: DRAFT, SUBMITTED, RETURNED, PUBLISHED. Submit: DRAFT/RETURNED → SUBMITTED by the Lead Professor. Dean may RETURN or PUBLISH from SUBMITTED. RETURNED is editable by the Lead Professor, explicitly permitted mark-entry Professors, and permitted TAs within their component grants.
 7. Ordinary edit is locked in SUBMITTED. PUBLISHED is final and immutable in S2. No edit, rollback, Dean override, or correction flow. Correction requires a new product decision.
 8. Student access is own PUBLISHED results only. Backend authorization must deny Draft/Submitted/Returned data.
-9. Baseline grade bands and final-exam ratio below are approved business values. Configuration resolution is approved as University-global baseline with active College override/fallback and immutable policy versions; score precision remains an open implementation decision.
+9. Baseline grade bands and final-exam ratio below are approved business values. Configuration resolution is approved as University-global baseline with active College override/fallback and immutable policy versions. Component maxima, marks and numeric totals use two decimal places; excess precision is rejected, and the exact total is compared directly with thresholds without extra rounding. This does not define GPA precision.
 10. Every attempt remains visible in Transcript. After retake only the latest attempt counts in GPA, including latest F, FR or ABS.
 11. Action Plan trigger is authoritative cumulative GPA < 2.00. Academic Advisor owns creation. Student cannot create. When later authoritative GPA >= 2.00, active plan becomes closed/completed and remains in history. Status naming is open.
 12. S1 registration behavior remains unchanged. S2 ultimately supplies authoritative cumulative GPA using a safe compatibility transition.
@@ -40,11 +40,12 @@ One course-term grading structure is shared across all sections/subsections. S2D
 
 ## 4. Component structure
 
-Component labels such as Assignments, Quiz, Midterm, Practical, Project and Final are examples only. Each structure uses distinct stable component identities, labels and maxima. There is exactly one structure per canonical course + academic term, shared across sections/subsections. The explicitly designated Lead Professor owns it. Server enforces positive maxima <=100; sum exactly100; marks in [0,max]; uniqueness within structure/version; correct course/term scope; student/enrollment binding; component grant; server-derived or server-validated total/grade. Implement immutable structure/component versions as required for safe edits and history. Legacy fixed columns need not dictate the new model.
+Component labels such as Assignments, Quiz, Midterm, Practical, Project and Final are examples only. Each structure uses distinct stable component identities, labels and maxima. There is exactly one structure per canonical course + academic term, shared across sections/subsections. The explicitly designated Lead Professor owns it. Server enforces positive maxima <=100; sum exactly100; marks in [0,max]; two-decimal maxima and marks with excess precision rejected; uniqueness within structure/version; correct course/term scope; student/enrollment binding; component grant; and server-derived or server-validated total/grade. Total is the exact sum of validated marks and is compared directly with configured thresholds without an additional rounding stage. Flutter is not numeric authority. Implement immutable structure/component versions as required for safe edits and history. Legacy fixed columns need not dictate the new model.
 
 ## 5. Actor and scope contract
 
 - Lead Professor: one explicitly designated, authorized Professor owns the course-term grading structure, creates/edits it while editable, and submits/resubmits. Lead designation is server-enforced, auditable, and never inferred from list order or first-created assignment. Reassignment preserves ownership history.
+- Lead Professor: may explicitly record or clear an audited final-exam ABS event for an approved attempt in the Lead's grading context while that workflow is editable. The event is server-scoped to the attempt and required final-exam component/context.
 - Other assigned Professors: assignment alone gives no structure or submission authority. They may enter marks only if the final server authorization explicitly grants that capability for the shared grading context.
 - TA: the Lead Professor grants an explicit, revocable subset of components for the grading context. The TA must also have a legitimate teaching assignment in the relevant academic context. The server binds each grant to grading context, TA and component, and checks enrollment and editable state. TAs cannot define structure, change maxima, change policy, submit/resubmit, return, or publish. Current default TA role has no `grades.manage` grant.
 - Dean: return/publish within authorized college scope, no direct mark edits, no Department Head approval. Current general review/course helpers are not the grade-review contract; S2 needs explicit transition permission and scope.
@@ -80,18 +81,18 @@ Policies are versioned and history-safe. A grading context selects the active po
 
 ## 8. Total and final threshold
 
-Total = sum of authorized component marks, maximum 100; server derives or validates it. Legacy columns are NUMERIC(5,2), but S2 mark precision and whether band selection uses raw or rounded total are undecided.
+Component maxima and marks have exactly two decimal places; inputs with more than two fractional decimal places are rejected. Server/database arithmetic uses exact numeric semantics, not floating point. Total is the exact sum of validated component marks, maximum 100. Compare that exact two-decimal total directly against configured thresholds with no extra rounding before band selection. `91.99` maps to A- and `92.00` maps to A. UI classification must use the same authoritative total and cannot rely on a differently rounded display value. This mark/total rule does not define GPA calculation or display precision, which remains S2D-07.
 
 Baseline final_exam_minimum_ratio = 0.40. For a student who sat the relevant final, earned final marks / final component maximum strictly below the configured ratio yields FR, even if total otherwise passes. Exactly 0.40 is not below. Example: maximum 30, minimum 12. Ratio follows the approved University-global baseline + active College override/fallback and immutable version. Configuration is server-side business data, not a Flutter constant; writes require scoped server authorization.
 
 ## 9. Result codes and precedence
 
-- ABS: authoritative record says the student was absent for the required result condition.
+- ABS: only an explicit authoritative final-exam absence event associated with the approved academic attempt and grading context. Before a trusted institutional exam-attendance subsystem exists, only the currently authorized Lead Professor may record or clear it. Record/clear actor and time using existing audit conventions. Scope it to the required final-exam component/context and correct student attempt. TA and other assigned Professors cannot record or clear it automatically.
 - FR: student sat the relevant final and earned below the configured minimum ratio.
 - F: total below 50, or approved coursework-deprivation outcome produces F.
 - Otherwise: numeric result maps to the configured band.
 
-Current grades has no exam-sitting/absence or coursework-deprivation field. Do not infer ABS from null marks, attendance rows, or the exam timetable. S3 owns attendance absence calculation and the 20% rule; S2 may consume only a later authoritative S3 deprivation outcome. Exact ABS trigger and deterministic precedence where ABS/FR/deprivation overlap are open decisions S2D-05/06.
+Current grades has no exam-sitting/absence or coursework-deprivation field. NULL/missing/incomplete marks remain NOT_ENTERED or equivalent incomplete state; `0.00` is a numeric mark. Neither produces ABS. Never infer exam ABS from missing marks, zero, online exam-attempt absence, normal course attendance, the exam timetable, or S3's future 20% deprivation rule. A future trusted institutional exam-attendance source may supersede/feed this authority only through an explicitly designed future integration. S2D-06 still defines precedence if ABS, FR, and coursework deprivation overlap.
 
 ## 10. Workflow and visibility
 
@@ -150,8 +151,6 @@ A business decision gap is not a source contradiction. These named decisions blo
 
 | ID | Question and evidence | Safe constraint | Blocks |
 |---|---|---|---|
-| S2D-04 | Mark/total decimal scale and raw-vs-rounded band comparison; legacy numeric is (5,2). | Approve precision and one deterministic comparison rule. | S2-2, S2-3, S2-4 |
-| S2D-05 | Exact ABS trigger; no result absence/sitting field found. | Identify authoritative S2 event; never infer from null or S3 attendance. | S2-2, S2-3, S2-4 |
 | S2D-06 | Precedence if ABS, FR, and coursework deprivation overlap. | Define mutually exclusive rules or priority. | S2-3, S2-4 |
 | S2D-07 | GPA formula, included attempt/result states, precision/rounding and no-counted-credit behavior. Historical attempt credits are fixed by S2D-12. | Academic owner approves; do not assume generic formula. | S2-5 |
 | S2D-08 | Stable repeat identity and chronological ordering; course_id candidate, but no attempt sequence or reliable term on every row. | Confirm identity and ordering source; no display-name matching. | S2-5 |
@@ -162,7 +161,7 @@ S2D-01, S2D-02, S2D-03, S2D-11, and S2D-12 are resolved by the user's approved d
 
 ## 18. Phase gates
 
-S2-1 has no remaining user-decision blockers. Implement the approved course-term shared structure, explicit Lead Professor, Lead-granted TA component access, global-plus-College policy resolver, historical attempt snapshots, enrollment binding, and no-Parent-read policy with server authorization. S2-2 still requires S2D-04/05; S2-3 requires S2D-04/05/06; S2-4 requires S2D-04/05/06; S2-5 requires S2D-07/08/09; S2-6 requires S2D-10. All other phase and security gates remain unchanged. No phase may silently invent an unresolved rule.
+S2-1 foundation is complete. S2D-04 and S2D-05 are resolved by explicit user approval: mark precision is exactly two decimals with excess precision rejected and exact total comparison; ABS requires an explicit audited final-exam absence event recorded/cleared by the authorized Lead Professor. S2-2 has no remaining decision blockers but remains `NOT_STARTED` pending separate implementation authorization. S2-3 and S2-4 each remain blocked only by S2D-06; S2-5 by S2D-07/08/09; S2-6 by S2D-10. No phase may silently invent an unresolved rule.
 
 ## 19. Contract contradiction check
 
@@ -170,4 +169,4 @@ AGENTS.md and this approved S2 specification now agree on phase status, componen
 
 UNRESOLVED_MATERIAL_CONTRADICTIONS: 0
 
-S2 remains NOT_STARTED. S3 remains NOT_STARTED.
+S2-1 foundation is complete; S2-2 through S2-6 remain NOT_STARTED. S3 remains NOT_STARTED.

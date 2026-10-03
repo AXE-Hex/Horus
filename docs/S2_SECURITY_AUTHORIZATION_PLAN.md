@@ -1,6 +1,6 @@
 # S2 Security and Authorization Plan
 
-Status: design contract only; no RLS, grants or RPCs changed.
+Status: S2-1 least-privilege foundation is implemented (see `docs/S2_1_SECURITY_REPORT.md`). This plan governs remaining S2-2 and later workflow authorization; this update changes no security behavior.
 
 ## Authority
 
@@ -14,9 +14,10 @@ Current source includes permission catalog codes grades.manage, grades.read, stu
 |---|---|
 | Read student Subject Result / Transcript / GPA | auth.uid() is the student, grades.read, published result only; advisor/staff reads are separate scoped endpoints and cannot broaden student self-read. |
 | Lead Professor structure/submit | S2-specific grade permission plus explicit, active Lead assignment for the shared course-term context; verify current identity, permission, state, and context on each write/submit/resubmit. Lead assignment is never inferred from `courses.professor_id`, schedule order, or first-created assignment. |
-| Other assigned Professor marks | Require active assignment to the relevant academic context plus an explicit server permission for mark entry; assignment alone does not grant structure or Submit/Resubmit rights. Student must belong to the approved enrollment and state must be editable. |
-| TA mark entry | TA must have a legitimate teaching assignment in the academic context and an explicit, revocable component grant created by that context's Lead Professor. Bind grant to grading context + TA + component; validate student enrollment and editable state on every write. Deny structure, maximum, policy, submit/resubmit, return, publish writes. Existing TA attendance permission does not imply grade permission. |
-| Submit | Server verifies structure total, score bounds, mark completeness/authorization, matching enrollment/cardinality and current DRAFT/RETURNED state; atomically locks edits and records actor/time. |
+| Other assigned Professor marks | Require active assignment to the relevant academic context plus an explicit server permission for mark entry; assignment alone does not grant structure, Submit/Resubmit, or final-exam ABS record/clear rights. Student must belong to the approved enrollment and state must be editable. |
+| TA mark entry | TA must have a legitimate teaching assignment in the academic context and an explicit, revocable component grant created by that context's Lead Professor. Bind grant to grading context + TA + component; validate student enrollment and editable state on every write. Marks use exact two-decimal numeric semantics; reject excess precision. Deny structure, maximum, policy, submit/resubmit, return, publish, and ABS record/clear writes. Existing TA attendance permission does not imply grade permission. |
+| Final-exam ABS event | Only the currently authorized Lead Professor may record or clear an explicit event scoped to the approved attempt and grading context/component while editable. Server validates actor, scope, attempt and state, and records/clears attribution using existing audit conventions. NULL/missing/incomplete and 0.00 never imply ABS. |
+| Submit | Server verifies structure total, exact two-decimal score bounds, mark completeness/authorization, matching enrollment/cardinality and current DRAFT/RETURNED state; atomically locks edits and records actor/time. |
 | Dean review/return/publish | Explicit grade-review/publish permission; college scope resolved from actual course → department → college; submitted state; only RETURN or PUBLISH; Dean cannot edit marks. No Department Head step. |
 | Academic Progress / Action Plan | Self-read for student; advisor operation requires students.advise and an explicitly assigned/permitted advisee. No role-only or broad department visibility for Action Plan. |
 | Config changes | Global baseline with active College override and global fallback applies to grade bands, GPA points, and final-exam ratio. Each result retains the immutable effective version. Preserve existing writer scopes as evidence: global-shaped `grade_scales` rows require `colleges.manage`; college rows require matching profile college plus `departments.manage`, or use an explicitly equivalent scoped server permission. Entry belongs under University → Operations. Professor/Lead ownership does not imply configuration authority. |

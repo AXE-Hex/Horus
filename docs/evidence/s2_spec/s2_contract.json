@@ -1,9 +1,9 @@
 {
   "project_name": "Horus",
-  "specification_status": "COMPLETE_WITH_BLOCKING_DECISIONS",
+  "specification_status": "COMPLETE_WITH_LATER_PHASE_DECISIONS",
   "implementation_status": {
     "s1": "COMPLETE",
-    "s2": "NOT_STARTED",
+    "s2": "S2_1_FOUNDATION_COMPLETE_S2_2_THROUGH_S2_6_NOT_STARTED",
     "s3": "NOT_STARTED"
   },
   "authority": {
@@ -280,7 +280,13 @@
     "structure_scope": "exactly one per canonical course + academic term, shared across every section/subsection",
     "structure_owner": "one explicit authorized Lead Professor",
     "other_professor_access": "mark-entry only when explicitly permitted",
-    "ta_component_grant": "Lead Professor grants/revokes an explicit component subset; grant identifies grading context, TA, component"
+    "ta_component_grant": "Lead Professor grants/revokes an explicit component subset; grant identifies grading context, TA, component",
+    "maximum_precision_decimal_places": 2,
+    "mark_precision_decimal_places": 2,
+    "excess_precision": "REJECT",
+    "arithmetic": "EXACT_DECIMAL_NUMERIC",
+    "total_comparison": "EXACT_SUM_NO_ADDITIONAL_ROUNDING_BEFORE_GRADE_BAND_SELECTION",
+    "gpa_precision": "GOVERNED_BY_S2D-07"
   },
   "final_exam_minimum": {
     "baseline_ratio": 0.4,
@@ -370,22 +376,6 @@
   },
   "open_decisions": [
     {
-      "id": "S2D-04",
-      "blocks": [
-        "S2-2",
-        "S2-3",
-        "S2-4"
-      ]
-    },
-    {
-      "id": "S2D-05",
-      "blocks": [
-        "S2-2",
-        "S2-3",
-        "S2-4"
-      ]
-    },
-    {
       "id": "S2D-06",
       "blocks": [
         "S2-3",
@@ -451,12 +441,16 @@
     "status": "NOT_IMPLEMENTED"
   },
   "result_derivation": {
-    "ABS": "authoritative absence for required result condition; exact trigger DECISION_REQUIRED",
+    "ABS": "Explicit audited final-exam absence event scoped to approved attempt and grading context/component; only currently authorized Lead Professor records or clears until a future trusted exam-attendance integration is separately approved.",
     "FR": "student sat relevant final and scored below configured final minimum ratio",
     "F": "numeric total below 50 or approved coursework-deprivation outcome",
     "normal": "configured continuous band",
     "overlap_precedence": "DECISION_REQUIRED",
-    "S3_boundary": "S3 owns attendance calculation; S2 may consume only authoritative approved deprivation outcome"
+    "S3_boundary": "S3 owns course attendance deprivation; do not derive final-exam ABS from course attendance.",
+    "missing_mark": "NOT_ENTERED_OR_INCOMPLETE; never ABS",
+    "zero_mark": "0.00 is numeric; never ABS",
+    "ABS_authority": "CURRENT_AUTHORIZED_LEAD_PROFESSOR_ONLY",
+    "ABS_audit": "recorded_by/recorded_at and clear/replacement attribution using existing audit conventions"
   },
   "current_permission_evidence": {
     "professor": [
@@ -577,6 +571,34 @@
         "No later migration re-grants Parent academic permissions."
       ],
       "scope_limit": "No parent relationship entity was found; institutional scope is not a family relationship."
+    },
+    {
+      "id": "S2D-04",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "A",
+      "resolution": "Component maximums, component marks, and numeric totals use exact two-decimal numeric semantics; reject inputs with more than two decimal places; sum exact validated marks and compare the exact total to configured grade thresholds without additional rounding. GPA precision/display remains governed by S2D-07.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D1 FINAL DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-2",
+        "S2-3",
+        "S2-4"
+      ]
+    },
+    {
+      "id": "S2D-05",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "A",
+      "resolution": "ABS requires an explicit audited final-exam absence event scoped to the approved attempt and grading context/component. Until a trusted institutional exam-attendance source exists, only the currently authorized Lead Professor may record or clear it. NULL/missing/incomplete and 0.00 never imply ABS; TA and other assigned Professors have no automatic authority. It is distinct from FR, F, and S3 course-attendance deprivation.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D1 FINAL DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-2",
+        "S2-3",
+        "S2-4"
+      ]
     }
   ],
   "s2_1_decision_audit": {
@@ -596,15 +618,15 @@
   },
   "phase_blocker_counts": {
     "S2-1": 0,
-    "S2-2": 2,
-    "S2-3": 3,
-    "S2-4": 3,
+    "S2-2": 0,
+    "S2-3": 1,
+    "S2-4": 1,
     "S2-5": 3,
     "S2-6": 1
   },
   "phase_readiness": {
-    "S2-1": "READY_FOR_IMPLEMENTATION_AUTHORIZATION",
-    "S2-2": "BLOCKED_BY_LATER_DECISIONS",
+    "S2-1": "FOUNDATION_IMPLEMENTED",
+    "S2-2": "READY_FOR_IMPLEMENTATION_AUTHORIZATION",
     "S2-3": "BLOCKED_BY_LATER_DECISIONS",
     "S2-4": "BLOCKED_BY_LATER_DECISIONS",
     "S2-5": "BLOCKED_BY_LATER_DECISIONS",
