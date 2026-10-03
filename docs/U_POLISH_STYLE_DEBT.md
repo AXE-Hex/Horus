@@ -1,19 +1,30 @@
 # U-POLISH Raw Style Debt
 
-Measurement uses `docs/evidence/u_polish/measure_style_debt.py`, scanning UI-A1 University source plus the University root and declared part files. Counts are lexical pattern occurrences, not unique styles or a visual-quality score.
+Measurement uses `docs/evidence/u_polish/measure_style_debt.py`, scanning the ARCH-6 University-owned screen scope, the University root, and declared part files. Counts are lexical occurrences, not unique styles or a visual quality score.
 
-| Pattern | Before | After | Reduction |
-|---|---:|---:|---:|
-| `Color(0x...)` | 64 | 31 | 33 |
-| `Colors.*` | 511 | 329 | 182 |
-| `EdgeInsets(...)` | 188 | 143 | 45 |
-| `BorderRadius...(...)` | 139 | 91 | 48 |
-| `BoxShadow(...)` | 25 | 17 | 8 |
-| `TextStyle(...)` | 23 | 18 | 5 |
-| **Total** | **950** | **629** | **321 (33.8%)** |
+| Pattern | Before Pass 1 | After Pass 1 / Closure start | After closure | Closure reduction |
+|---|---:|---:|---:|---:|
+| `Color(0x...)` | 64 | 31 | 7 | 24 |
+| `Colors.*` | 511 | 329 | 123 | 206 |
+| `EdgeInsets(...)` | 188 | 143 | 77 | 66 |
+| `BorderRadius...(...)` | 139 | 91 | 35 | 56 |
+| `BoxShadow(...)` | 25 | 17 | 4 | 13 |
+| `TextStyle(...)` | 23 | 18 | 18 | 0 |
+| **Total** | **950** | **629** | **264** | **365 (58.0%)** |
 
-The current scan covers 41 files rather than the baseline 42 because the replaced invoice-state part was removed. The reduction is not presented as zero debt: remaining occurrences include directory/identity accents, academic legacy detail routes, registration/Schedule Builder styling, and other untouched screens. Many `EdgeInsets` and radius values are intentionally layout-specific and were not mechanically replaced.
+The closure removed 58.0% of the Pass 1 remaining lexical hits and 72.2% of the original Pass 1 baseline. Current measured scope is 40 production Dart files and 23 screen classes (including the University root), using the same scope derivation script. The current total is not a zero-debt target.
 
-No style token or canonical Design System file was changed.
+Remaining patterns are concentrated in the legacy semester timetable and subject result presentation, Schedule Builder and registration, and intentional college-image/identity styling. The college-detail photo overlay and a small accent palette are retained as identity/artwork treatment. Remaining one-off dimensions are layout exceptions; legacy academic data presentations remain future-bound where their business semantics belong to S2/S3. These categories are recorded in `docs/evidence/u_polish/style_debt.json`.
 
-A narrow literal UI-copy scan returned **34 candidates before and 34 after**. This is a candidate count, not a count of confirmed English strings: generated localization calls are excluded, while technical/demo literals may be included. No broad localization pass was made because it would reach S1 management/form copy and requires catalog-specific review. The scanner is `docs/evidence/u_polish/measure_ui_copy.py`.
+| Remaining cluster | Classification |
+|---|---|
+| Registration and Schedule Builder | `LAYOUT_EXCEPTION` / `DOCUMENTED_DEBT` |
+| Semester timetable layout | `DOCUMENTED_DEBT` |
+| Subject-analysis/grade presentation | `LEGACY_FUTURE_S2` / `DOCUMENTED_DEBT` |
+| Exam read surface | `LEGACY_FUTURE_S3` |
+| College hero/photo overlay and institution accent | `ARTWORK` |
+| Media and responsive one-off dimensions | `MEDIA` / `LAYOUT_EXCEPTION` |
+
+No design-system token, theme decision, or business rule changed. Counts intentionally do not treat every `EdgeInsets` or `Colors.*` usage as incorrect.
+
+The narrow literal UI-copy scanner returned **34 candidates before Pass 1, 34 after Pass 1, and 33 after closure**. This is a candidate count with false positives and misses; it is not a count of confirmed untranslated UI strings. Exact results are in `docs/evidence/u_polish/style_debt.json` and `measure_ui_copy.py`.

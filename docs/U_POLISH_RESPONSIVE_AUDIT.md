@@ -1,12 +1,20 @@
 # U-POLISH Responsive Audit
 
-| Surface | 320 | 390 | 600 | 768 | 1024 | 1440 | 1920 | Evidence |
-|---|---|---|---|---|---|---|---|---|
-| Academic Progress | PASS | PASS | PASS | PASS | PASS | PASS | PASS | `academic_progress_screen_test.dart` |
-| University root/shell | existing coverage | existing coverage | existing coverage | PASS | source contract | source contract | source contract | `primary_shell_test.dart`; root hierarchy test covers 800 px |
-| Grades | source reviewed | source reviewed | source reviewed | source reviewed | source reviewed | source reviewed | source reviewed | responsive wrap + constrained width; no width-matrix widget test |
-| Finance | source reviewed | source reviewed | source reviewed | source reviewed | source reviewed | source reviewed | source reviewed | constrained page width; wrapped quick actions and filters |
-| Advisor workflows | source reviewed | source reviewed | source reviewed | source reviewed | source reviewed | source reviewed | source reviewed | max width 960; approval controls wrap below 440 px |
-| Other University detail routes | not certified | not certified | not certified | source reviewed | source reviewed | source reviewed | source reviewed | legacy layouts remain in scope for follow-up |
+University source was reviewed at the requested compact, medium, and expanded width bands. Only the directory list/detail and Academic Progress have direct seven-width widget coverage; other surfaces are classified as source-reviewed rather than runtime-certified.
 
-This is not a claim that every University screen was widget-tested at every width. The full range was directly tested on Academic Progress only. The unchanged ARCH-1 shell and existing responsive tests cover primary navigation and Schedule Builder/other domains.
+| Surface | 320 | 390 | 600 | 768 | 1024 | 1440 | 1920 | Evidence / status |
+|---|---|---|---|---|---|---|---|---|
+| University root / shell | covered by existing shell/root tests | covered | covered | covered | source review | source review | source review | Existing primary shell and University hierarchy tests |
+| Colleges directory list | PASS | PASS | PASS | PASS | PASS | PASS | PASS | Widget test, Light/Dark, RTL/LTR |
+| College detail | PASS | PASS | PASS | PASS | PASS | PASS | PASS | Widget test, Light/Dark, RTL/LTR; staff section header overflow fixed |
+| College portal / departments / staff | source review | source review | source review | source review | source review | source review | source review | Bounded to 1200 px; list/row detail pattern |
+| Department / staff detail | source review | source review | source review | source review | source review | source review | source review | Single-column, constrained Horus page; existing route/provider contracts |
+| Transcript | source review | source review | source review | source review | source review | source review | source review | Horus page capped at 960 px; semantic rows wrap naturally |
+| Academic Progress | PASS | PASS | PASS | PASS | PASS | PASS | PASS | Existing Academic Progress widget test |
+| Action Plan | source review | source review | source review | source review | source review | source review | source review | Bounded at 960 px; record list remains one column |
+| Exam Schedule | source review | source review | source review | source review | source review | source review | source review | Bounded at 960 px; metadata/action rows use Wrap |
+| Registration | source review | source review | source review | source review | source review | source review | source review | Inner content capped at 960 px; scroll/list flow unchanged |
+| Schedule Builder | source review | existing test | source review | existing test | source review | source review | source review | Existing responsive conflict/layout widget tests at 360 and 768 px |
+| Operations / Finance | source review | source review | source review | source review | source review | source review | source review | Existing bounded pages and wrapped controls; no new operation added |
+
+`source review` means structure/constraints were inspected at the width class; it does not claim a pixel/device run or a per-screen automated width matrix. There is no known important overflow in the migrated detail/list surfaces after the college detail regression fix. Device visual certification remains blocked.
