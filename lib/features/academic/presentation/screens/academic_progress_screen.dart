@@ -1,329 +1,119 @@
-import 'package:horus/core/router/back_navigation.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
-import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:horus/core/theme/style_provider.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/features/academic/data/repositories/professor_repository.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AcademicProgressScreen extends ConsumerWidget {
   const AcademicProgressScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isArabic = t.$meta.locale.languageCode == 'ar';
-    final appStyle = ref.watch(styleControllerProvider);
-    final isGlass = appStyle.value == AppStyle.glass;
-
     final summaryAsync = ref.watch(academicSummaryProvider);
+    final theme = Theme.of(context);
 
-    final body = summaryAsync.when(
-      data: (summary) => CustomScrollView(
-        physics: const BouncingScrollPhysics(),
-        slivers: [
-          GlassSliverAppBar(
-            expandedHeight: 120,
-            floating: true,
-            pinned: true,
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            leading: IconButton(
-              icon: const Icon(LucideIcons.arrowLeft, color: Colors.white),
-              onPressed: () => context.backToHorus(),
+    return HorusPageScaffold(
+      maxContentWidth: 960,
+      applyPagePadding: false,
+      body: summaryAsync.when(
+        loading: () => const HorusLoadingState(),
+        error: (error, stackTrace) => HorusErrorState(
+          message: t.academic.error,
+          onRetry: () => ref.invalidate(academicSummaryProvider),
+        ),
+        data: (summary) => CustomScrollView(
+          slivers: [
+            SliverAppBar(
+              pinned: true,
+              leading: IconButton(
+                tooltip: t.shared.back,
+                onPressed: () => context.backToHorus(),
+                icon: const Icon(LucideIcons.arrowLeft),
+              ),
+              title: Text(t.academic.academic_progress),
             ),
-            title: Text(
-              t.academic.academic_progress,
-              style: GoogleFonts.outfit(
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+            SliverPadding(
+              padding: const EdgeInsetsDirectional.fromSTEB(24, 24, 24, 0),
+              sliver: SliverToBoxAdapter(
+                child: AppCard(
+                  variant: AppCardVariant.academic,
+                  child: Row(
+                    children: [
+                      Icon(
+                        LucideIcons.graduationCap,
+                        color: theme.colorScheme.primary,
+                        size: 28,
+                      ),
+                      const SizedBox(width: 16),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              summary.recordedCredits.toString(),
+                              style: theme.textTheme.headlineMedium,
+                            ),
+                            Text(
+                              t.academic.completed,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
-            centerTitle: true,
-          ),
-
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: _buildCompletionSection(
-                context,
-                isGlass,
-                isArabic,
-                summary.recordedCredits,
-                null,
-              ),
-            ),
-          ),
-
-          const SliverToBoxAdapter(child: SizedBox(height: 32)),
-
-          SliverToBoxAdapter(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+            SliverPadding(
+              padding: const EdgeInsetsDirectional.fromSTEB(24, 24, 24, 32),
+              sliver: SliverList.list(
                 children: [
-                  _buildCategoryCard(
-                    context,
-                    t.academic.university_requirements,
-                    null,
-                    null,
-                    Colors.blueAccent,
-                    isGlass,
-                    isArabic,
-                  ),
-                  const SizedBox(height: 12),
-                  _buildCategoryCard(
-                    context,
-                    t.academic.faculty_requirements,
-                    null,
-                    null,
-                    Colors.greenAccent,
-                    isGlass,
-                    isArabic,
-                  ),
-                  const SizedBox(height: 12),
-                  _buildCategoryCard(
-                    context,
-                    t.academic.major_requirements,
-                    null,
-                    null,
-                    Colors.orangeAccent,
-                    isGlass,
-                    isArabic,
-                  ),
-                  const SizedBox(height: 12),
-                  _buildCategoryCard(
-                    context,
-                    t.academic.electives,
-                    null,
-                    null,
-                    Colors.purpleAccent,
-                    isGlass,
-                    isArabic,
-                  ),
+                  _RequirementRow(title: t.academic.university_requirements),
+                  _RequirementRow(title: t.academic.faculty_requirements),
+                  _RequirementRow(title: t.academic.major_requirements),
+                  _RequirementRow(title: t.academic.electives),
                 ],
               ),
             ),
-          ),
-
-          const SliverToBoxAdapter(child: SizedBox(height: 100)),
-        ],
-      ),
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, _) => Center(child: Text(t.academic.error)),
-    );
-
-    return isGlass ? GlassScaffold(body: body) : Scaffold(body: body);
-  }
-
-  Widget _buildCompletionSection(
-    BuildContext context,
-    bool isGlass,
-    bool isArabic,
-    int completed,
-    int? remaining,
-  ) {
-    final total = remaining == null ? null : completed + remaining;
-    final progress = total != null && total > 0 ? (completed / total) : 0.0;
-    final percentage = (progress * 100).toInt();
-
-    final content = Padding(
-      padding: const EdgeInsets.symmetric(vertical: 40, horizontal: 24),
-      child: Column(
-        children: [
-          Stack(
-            alignment: Alignment.center,
-            children: [
-              SizedBox(
-                width: 140,
-                height: 140,
-                child: CircularProgressIndicator(
-                  value: progress,
-                  strokeWidth: 12,
-                  backgroundColor: isGlass
-                      ? Colors.white10
-                      : Theme.of(context).dividerColor.withValues(alpha: 0.05),
-                  color: Theme.of(context).primaryColor,
-                  strokeCap: StrokeCap.round,
-                ),
-              ).animate().rotate(duration: 1200.ms, curve: Curves.easeOutQuart),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    total == null ? '—' : '$percentage%',
-                    style: GoogleFonts.outfit(
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      color: isGlass
-                          ? Colors.white
-                          : Theme.of(context).colorScheme.onSurface,
-                    ),
-                  ),
-                  Text(
-                    t.academic.completed,
-                    style: GoogleFonts.inter(
-                      fontSize: 10,
-                      color: isGlass
-                          ? Colors.white60
-                          : Theme.of(context).hintColor,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-          const SizedBox(height: 32),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildStatItem(
-                context,
-                completed.toString(),
-                t.academic.completed,
-                isGlass,
-              ),
-              _buildStatItem(
-                context,
-                remaining?.toString() ?? '—',
-                t.academic.remaining,
-                isGlass,
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-
-    return isGlass
-        ? GlassContainer(
-            borderRadius: BorderRadius.circular(32),
-            padding: EdgeInsets.zero,
-            child: content,
-          )
-        : Container(
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(32),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.05),
-                  blurRadius: 20,
-                  offset: const Offset(0, 10),
-                ),
-              ],
-            ),
-            child: content,
-          );
-  }
-
-  Widget _buildStatItem(
-    BuildContext context,
-    String value,
-    String label,
-    bool isGlass,
-  ) {
-    return Column(
-      children: [
-        Text(
-          value,
-          style: GoogleFonts.outfit(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: isGlass
-                ? Colors.white
-                : Theme.of(context).colorScheme.onSurface,
-          ),
+          ],
         ),
-        Text(
-          label,
-          style: GoogleFonts.inter(
-            fontSize: 11,
-            color: isGlass ? Colors.white60 : Theme.of(context).hintColor,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildCategoryCard(
-    BuildContext context,
-    String title,
-    int? current,
-    int? total,
-    Color color,
-    bool isGlass,
-    bool isArabic,
-  ) {
-    final progress = current != null && total != null && total > 0
-        ? current / total
-        : 0.0;
-
-    final content = Padding(
-      padding: const EdgeInsets.all(20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                title,
-                style: GoogleFonts.outfit(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: isGlass
-                      ? Colors.white
-                      : Theme.of(context).colorScheme.onSurface,
-                ),
-              ),
-              Text(
-                '${current ?? '—'} / ${total ?? '—'}',
-                style: GoogleFonts.shareTechMono(
-                  fontSize: 14,
-                  fontWeight: FontWeight.bold,
-                  color: color,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(4),
-            child: LinearProgressIndicator(
-              value: progress,
-              minHeight: 6,
-              backgroundColor: isGlass
-                  ? Colors.white10
-                  : color.withValues(alpha: 0.1),
-              color: color,
-            ),
-          ),
-        ],
       ),
     );
+  }
+}
 
-    return isGlass
-        ? GlassContainer(
-            borderRadius: BorderRadius.circular(20),
-            padding: EdgeInsets.zero,
-            child: content,
-          )
-        : Container(
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(20),
-              border: Border.all(
-                color: Theme.of(context).dividerColor.withValues(alpha: 0.05),
+class _RequirementRow extends StatelessWidget {
+  const _RequirementRow({required this.title});
+
+  final String title;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: AppCard(
+        variant: AppCardVariant.standard,
+        child: Row(
+          children: [
+            Expanded(child: Text(title, style: theme.textTheme.titleSmall)),
+            Text(
+              '— / —',
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
-            child: content,
-          );
+          ],
+        ),
+      ),
+    );
   }
 }

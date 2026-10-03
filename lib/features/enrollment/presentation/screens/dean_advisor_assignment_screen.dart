@@ -1,18 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/theme/style_provider.dart';
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:horus/features/enrollment/data/repositories/advisor_repository.dart';
 import 'package:horus/features/enrollment/presentation/providers/advisor_provider.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
+import 'package:horus/shared/widgets/horus_status_chip.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DeanAdvisorAssignmentScreen extends ConsumerStatefulWidget {
@@ -30,10 +29,6 @@ class _DeanAdvisorAssignmentScreenState
 
   @override
   Widget build(BuildContext context) {
-    final isArabic = t.$meta.locale.languageCode == 'ar';
-    final appStyle = ref.watch(styleControllerProvider);
-    final isGlass = appStyle.value == AppStyle.glass;
-
     final auth = ref.watch(authControllerProvider);
     final collegeId = auth.profile?.collegeId ?? '';
 
@@ -43,105 +38,34 @@ class _DeanAdvisorAssignmentScreenState
     final scaffoldBody = CustomScrollView(
       physics: const BouncingScrollPhysics(),
       slivers: [
-        GlassSliverAppBar(
-          expandedHeight: 120,
-          floating: false,
+        SliverAppBar(
           pinned: true,
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: Text(
-            t.enrollment.advisor_assignment,
-            style: GoogleFonts.outfit(
-              fontWeight: FontWeight.bold,
-              color: isGlass
-                  ? Colors.white
-                  : Theme.of(context).colorScheme.primary,
-            ),
-          ),
+          title: Text(t.enrollment.advisor_assignment),
           centerTitle: true,
         ),
 
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 0),
             child: Column(
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    color: Colors.white.withValues(alpha: 0.08),
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: Colors.white12),
+                TextField(
+                  decoration: InputDecoration(
+                    hintText: t.enrollment.search_students,
+                    prefixIcon: const Icon(LucideIcons.search),
                   ),
-                  child: TextField(
-                    style: GoogleFonts.outfit(
-                      color: Colors.white,
-                      fontSize: 14,
-                    ),
-                    decoration: InputDecoration(
-                      hintText: t.enrollment.search_students,
-                      hintStyle: GoogleFonts.outfit(
-                        color: Colors.white38,
-                        fontSize: 14,
-                      ),
-                      prefixIcon: const Icon(
-                        LucideIcons.search,
-                        color: Colors.white38,
-                        size: 18,
-                      ),
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                    ),
-                    onChanged: (v) =>
-                        setState(() => _searchQuery = v.toLowerCase()),
-                  ),
+                  onChanged: (v) =>
+                      setState(() => _searchQuery = v.toLowerCase()),
                 ),
-                const SizedBox(height: 8),
-
-                GestureDetector(
-                  onTap: () =>
-                      setState(() => _onlyUnassigned = !_onlyUnassigned),
-                  child: AnimatedContainer(
-                    duration: 200.ms,
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 8,
-                    ),
-                    decoration: BoxDecoration(
-                      color: _onlyUnassigned
-                          ? Colors.orangeAccent.withValues(alpha: 0.15)
-                          : Colors.white.withValues(alpha: 0.06),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: _onlyUnassigned
-                            ? Colors.orangeAccent.withValues(alpha: 0.4)
-                            : Colors.white12,
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          LucideIcons.userX,
-                          size: 14,
-                          color: _onlyUnassigned
-                              ? Colors.orangeAccent
-                              : Colors.white38,
-                        ),
-                        const SizedBox(width: 8),
-                        Text(
-                          t.enrollment.unassigned_only,
-                          style: GoogleFonts.outfit(
-                            fontSize: 13,
-                            color: _onlyUnassigned
-                                ? Colors.orangeAccent
-                                : Colors.white54,
-                          ),
-                        ),
-                      ],
-                    ),
+                const SizedBox(height: AppSpacing.sm),
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: FilterChip(
+                    avatar: const Icon(LucideIcons.userX, size: 16),
+                    label: Text(t.enrollment.unassigned_only),
+                    selected: _onlyUnassigned,
+                    onSelected: (value) =>
+                        setState(() => _onlyUnassigned = value),
                   ),
                 ),
               ],
@@ -187,18 +111,9 @@ class _DeanAdvisorAssignmentScreenState
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(
-                            LucideIcons.users,
-                            size: 56,
-                            color: Colors.white24,
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            t.enrollment.no_students_found,
-                            style: GoogleFonts.outfit(
-                              fontSize: 16,
-                              color: Colors.white38,
-                            ),
+                          HorusEmptyState(
+                            icon: LucideIcons.users,
+                            title: t.enrollment.no_students_found,
                           ),
                         ],
                       ),
@@ -210,13 +125,8 @@ class _DeanAdvisorAssignmentScreenState
                   padding: const EdgeInsets.all(16),
                   sliver: SliverList(
                     delegate: SliverChildBuilderDelegate(
-                      (context, index) => _buildStudentCard(
-                        filtered[index],
-                        advisors,
-                        isArabic,
-                        isGlass,
-                        index,
-                      ),
+                      (context, index) =>
+                          _buildStudentCard(context, filtered[index], advisors),
                       childCount: filtered.length,
                     ),
                   ),
@@ -228,17 +138,17 @@ class _DeanAdvisorAssignmentScreenState
       ],
     );
 
-    return isGlass
-        ? GlassScaffold(resizeToAvoidBottomInset: true, body: scaffoldBody)
-        : Scaffold(resizeToAvoidBottomInset: true, body: scaffoldBody);
+    return HorusPageScaffold(
+      maxContentWidth: 960,
+      applyPagePadding: false,
+      body: scaffoldBody,
+    );
   }
 
   Widget _buildStudentCard(
+    BuildContext context,
     AdvisorStudent student,
     List<AdvisorInfo> advisors,
-    bool isArabic,
-    bool isGlass,
-    int index,
   ) {
     final studentId = student.id;
     final studentName = student.fullName;
@@ -251,174 +161,96 @@ class _DeanAdvisorAssignmentScreenState
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
-      child:
-          GlassContainer(
-                borderRadius: BorderRadius.circular(18),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
+      child: AppCard(
+        variant: AppCardVariant.academic,
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                CircleAvatar(
+                  radius: 22,
+                  backgroundColor: Theme.of(
+                    context,
+                  ).colorScheme.primaryContainer,
+                  child: Text(
+                    studentName.isNotEmpty ? studentName[0].toUpperCase() : '?',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 22,
-                            backgroundColor: Colors.indigoAccent.withValues(
-                              alpha: 0.2,
-                            ),
-                            child: Text(
-                              studentName.isNotEmpty
-                                  ? studentName[0].toUpperCase()
-                                  : '?',
-                              style: GoogleFonts.outfit(
-                                color: Colors.indigoAccent,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 18,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 12),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  studentName,
-                                  style: GoogleFonts.outfit(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.w600,
-                                    color: Colors.white,
-                                  ),
-                                ),
-                                if (studentIdNum.isNotEmpty)
-                                  Text(
-                                    'ID: $studentIdNum',
-                                    style: GoogleFonts.outfit(
-                                      fontSize: 12,
-                                      color: Colors.white54,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 10,
-                              vertical: 4,
-                            ),
-                            decoration: BoxDecoration(
-                              color: currentAdvisor != null
-                                  ? Colors.greenAccent.withValues(alpha: 0.12)
-                                  : Colors.orangeAccent.withValues(alpha: 0.12),
-                              borderRadius: BorderRadius.circular(10),
-                            ),
-                            child: Text(
-                              currentAdvisor != null
-                                  ? (t.enrollment.assigned)
-                                  : (t.enrollment.unassigned),
-                              style: GoogleFonts.outfit(
-                                fontSize: 11,
-                                fontWeight: FontWeight.w600,
-                                color: currentAdvisor != null
-                                    ? Colors.greenAccent
-                                    : Colors.orangeAccent,
-                              ),
-                            ),
-                          ),
-                        ],
+                      Text(
+                        studentName,
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
-                      const SizedBox(height: 12),
-                      const Divider(color: Colors.white10, height: 1),
-                      const SizedBox(height: 12),
-
-                      DropdownButtonFormField<String?>(
-                        initialValue: currentAdvisorId,
-                        decoration: InputDecoration(
-                          labelText: t.enrollment.academic_advisor,
-                          labelStyle: GoogleFonts.outfit(
-                            color: Colors.white54,
-                            fontSize: 13,
-                          ),
-                          filled: true,
-                          fillColor: Colors.white.withValues(alpha: 0.05),
-                          border: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: Colors.white12),
-                          ),
-                          enabledBorder: OutlineInputBorder(
-                            borderRadius: BorderRadius.circular(12),
-                            borderSide: const BorderSide(color: Colors.white12),
-                          ),
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 10,
-                          ),
+                      if (studentIdNum.isNotEmpty)
+                        Text(
+                          'ID: $studentIdNum',
+                          style: Theme.of(context).textTheme.bodySmall,
                         ),
-                        dropdownColor: const Color(0xFF1C1C2E),
-                        style: GoogleFonts.outfit(
-                          color: Colors.white,
-                          fontSize: 14,
-                        ),
-                        items: [
-                          DropdownMenuItem<String?>(
-                            value: null,
-                            child: Text(
-                              t.enrollment.no_advisor,
-                              style: GoogleFonts.outfit(
-                                color: Colors.white38,
-                                fontSize: 13,
-                              ),
-                            ),
-                          ),
-                          ...advisors.map(
-                            (a) => DropdownMenuItem<String?>(
-                              value: a.id,
-                              child: Text(
-                                a.fullName,
-                                style: GoogleFonts.outfit(
-                                  color: Colors.white,
-                                  fontSize: 13,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                        onChanged: (newAdvisorId) async {
-                          final repo = ref.read(advisorRepositoryProvider);
-                          if (newAdvisorId == null) {
-                            await repo.removeAdvisorFromStudent(studentId);
-                          } else {
-                            await repo.assignAdvisorToStudent(
-                              studentId: studentId,
-                              advisorId: newAdvisorId,
-                            );
-                          }
-
-                          ref.invalidate(collegeStudentsProvider);
-                          if (mounted) {
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                backgroundColor: Colors.green.shade800,
-                                content: Text(
-                                  t.enrollment.advisor_updated_successfully,
-                                  style: const TextStyle(color: Colors.white),
-                                ),
-                              ),
-                            );
-                          }
-                        },
-                      ),
                     ],
                   ),
                 ),
-              )
-              .animate()
-              .fadeIn(
-                duration: 300.ms,
-                delay: Duration(milliseconds: index * 50),
-              )
-              .slideY(begin: 0.05),
+
+                HorusStatusChip(
+                  label: currentAdvisor != null
+                      ? t.enrollment.assigned
+                      : t.enrollment.unassigned,
+                  kind: currentAdvisor != null
+                      ? HorusStatusKind.success
+                      : HorusStatusKind.warning,
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            const Divider(height: 1),
+            const SizedBox(height: 12),
+
+            DropdownButtonFormField<String?>(
+              initialValue: currentAdvisorId,
+              decoration: InputDecoration(
+                labelText: t.enrollment.academic_advisor,
+              ),
+              items: [
+                DropdownMenuItem<String?>(
+                  value: null,
+                  child: Text(t.enrollment.no_advisor),
+                ),
+                ...advisors.map(
+                  (a) => DropdownMenuItem<String?>(
+                    value: a.id,
+                    child: Text(a.fullName),
+                  ),
+                ),
+              ],
+              onChanged: (newAdvisorId) async {
+                final repo = ref.read(advisorRepositoryProvider);
+                if (newAdvisorId == null) {
+                  await repo.removeAdvisorFromStudent(studentId);
+                } else {
+                  await repo.assignAdvisorToStudent(
+                    studentId: studentId,
+                    advisorId: newAdvisorId,
+                  );
+                }
+
+                ref.invalidate(collegeStudentsProvider);
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text(t.enrollment.advisor_updated_successfully),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

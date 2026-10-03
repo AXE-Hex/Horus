@@ -87,10 +87,11 @@ class DepartmentDetailScreen extends ConsumerWidget {
                   ),
                 ),
                 Center(
-                  child:
-                      Icon(LucideIcons.binary, size: 60, color: Colors.white30)
-                          .animate(onPlay: (c) => c.repeat())
-                          .rotate(duration: 10.seconds),
+                  child: Icon(
+                    LucideIcons.binary,
+                    size: 60,
+                    color: Colors.white30,
+                  ),
                 ),
               ],
             ),
@@ -148,7 +149,7 @@ class DepartmentDetailScreen extends ConsumerWidget {
             ],
           ),
         ),
-      ).animate().fadeIn(delay: 200.ms).slideX(begin: 0.05);
+      );
     }
 
     final usersAsync = ref.watch(
@@ -245,9 +246,6 @@ class _HoDIdentityCard extends ConsumerWidget {
         borderRadius: BorderRadius.circular(28),
         child: Stack(
           children: [
-            Positioned.fill(
-              child: CustomPaint(painter: _HoloLinesPainter(color: color)),
-            ),
             Padding(
               padding: const EdgeInsets.all(20),
               child: Column(
@@ -312,7 +310,7 @@ class _HoDIdentityCard extends ConsumerWidget {
                               child: CircularProgressIndicator(strokeWidth: 2),
                             ),
                           ),
-                          error: (_, stackTrace) => _buildRatingStat(0.0),
+                          error: (_, stackTrace) => _buildRatingStat(null),
                         ),
                       ),
                     ],
@@ -323,7 +321,7 @@ class _HoDIdentityCard extends ConsumerWidget {
           ],
         ),
       ),
-    ).animate().scale(delay: 200.ms, curve: Curves.easeOutBack);
+    );
   }
 
   Widget _buildProfileSection() {
@@ -402,7 +400,7 @@ class _HoDIdentityCard extends ConsumerWidget {
     );
   }
 
-  Widget _buildRatingStat(double rating) {
+  Widget _buildRatingStat(double? rating) {
     return Row(
       children: [
         const Icon(LucideIcons.star, size: 14, color: Colors.amber),
@@ -411,11 +409,11 @@ class _HoDIdentityCard extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Rating',
+              t.academic.rating,
               style: GoogleFonts.inter(fontSize: 10, color: Colors.white30),
             ),
             Text(
-              '$rating / 5.0',
+              rating == null ? '—' : '$rating / 5.0',
               style: GoogleFonts.outfit(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
@@ -427,27 +425,4 @@ class _HoDIdentityCard extends ConsumerWidget {
       ],
     );
   }
-}
-
-class _HoloLinesPainter extends CustomPainter {
-  final Color color;
-  _HoloLinesPainter({required this.color});
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color.withValues(alpha: 0.05)
-      ..strokeWidth = 1;
-
-    for (var i = 0; i < size.width; i += 20) {
-      canvas.drawLine(
-        Offset(i.toDouble(), 0),
-        Offset(i.toDouble() - 40, size.height),
-        paint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

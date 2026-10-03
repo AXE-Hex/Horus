@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/theme/style_provider.dart';
+import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:horus/features/enrollment/presentation/providers/advisor_provider.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
-import 'package:horus/features/shared/presentation/widgets/horus_empty_state.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/app_button.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AdvisorApprovalScreen extends ConsumerStatefulWidget {
@@ -26,44 +26,31 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
   @override
   Widget build(BuildContext context) {
     final isArabic = t.$meta.locale.languageCode == 'ar';
-    final appStyle = ref.watch(styleControllerProvider);
-    final isGlass = appStyle.value == AppStyle.glass;
     final requestsAsync = ref.watch(advisorRequestsProvider);
 
     final scaffoldBody = CustomScrollView(
-      physics: const BouncingScrollPhysics(),
       slivers: [
-        GlassSliverAppBar(
-          expandedHeight: 120,
-          floating: false,
+        SliverAppBar(
           pinned: true,
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: Text(
-            t.enrollment.registration_requests,
-            style: GoogleFonts.outfit(
-              fontWeight: FontWeight.bold,
-              color: isGlass
-                  ? Colors.white
-                  : Theme.of(context).colorScheme.primary,
-            ),
-          ),
+          title: Text(t.enrollment.registration_requests),
           centerTitle: true,
         ),
 
         SliverToBoxAdapter(
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: _buildFilterChips(isArabic, isGlass),
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
+            child: _buildFilterChips(),
           ),
         ),
 
         requestsAsync.when(
-          loading: () => const SliverFillRemaining(
-            child: Center(child: CircularProgressIndicator()),
+          loading: () => const SliverFillRemaining(child: HorusLoadingState()),
+          error: (e, _) => SliverFillRemaining(
+            child: HorusErrorState(
+              message: t.academic.error,
+              onRetry: () => ref.invalidate(advisorRequestsProvider),
+            ),
           ),
-          error: (e, _) =>
-              SliverFillRemaining(child: Center(child: Text(t.academic.error))),
           data: (requests) {
             final filtered = _filterStatus == 'all'
                 ? requests
@@ -72,21 +59,15 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
                       .toList();
 
             if (filtered.isEmpty) {
-              return SliverFillRemaining(
-                child: _buildEmptyState(isArabic, isGlass),
-              );
+              return SliverFillRemaining(child: _buildEmptyState());
             }
 
             return SliverPadding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 24),
               sliver: SliverList(
                 delegate: SliverChildBuilderDelegate(
-                  (context, index) => _buildRequestCard(
-                    filtered[index],
-                    isArabic,
-                    isGlass,
-                    index,
-                  ),
+                  (context, index) =>
+                      _buildRequestCard(context, filtered[index], isArabic),
                   childCount: filtered.length,
                 ),
               ),
@@ -96,12 +77,14 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
       ],
     );
 
-    return isGlass
-        ? GlassScaffold(resizeToAvoidBottomInset: true, body: scaffoldBody)
-        : Scaffold(resizeToAvoidBottomInset: true, body: scaffoldBody);
+    return HorusPageScaffold(
+      maxContentWidth: 960,
+      applyPagePadding: false,
+      body: scaffoldBody,
+    );
   }
 
-  Widget _buildFilterChips(bool isArabic, bool isGlass) {
+  Widget _buildFilterChips() {
     final filters = [
       ('all', t.enrollment.all, LucideIcons.layoutList),
       ('pending', t.enrollment.pending, LucideIcons.clock),
@@ -109,339 +92,222 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
       ('rejected', t.enrollment.rejected, LucideIcons.xCircle),
     ];
 
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Row(
-        children: filters.map((f) {
-          final isSelected = _filterStatus == f.$1;
-          return Padding(
-            padding: const EdgeInsets.only(right: 8),
-            child: GestureDetector(
-              onTap: () => setState(() => _filterStatus = f.$1),
-              child: AnimatedContainer(
-                duration: 250.ms,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  gradient: isSelected
-                      ? LinearGradient(
-                          colors: [
-                            Colors.indigoAccent.withValues(alpha: 0.8),
-                            Colors.purpleAccent.withValues(alpha: 0.6),
-                          ],
-                        )
-                      : null,
-                  color: isSelected
-                      ? null
-                      : Colors.white.withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: isSelected
-                        ? Colors.indigoAccent.withValues(alpha: 0.5)
-                        : Colors.white12,
-                  ),
-                ),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Icon(
-                      f.$3,
-                      size: 14,
-                      color: isSelected ? Colors.white : Colors.white54,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      f.$2,
-                      style: GoogleFonts.outfit(
-                        fontSize: 13,
-                        color: isSelected ? Colors.white : Colors.white60,
-                        fontWeight: isSelected
-                            ? FontWeight.w600
-                            : FontWeight.normal,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          );
-        }).toList(),
-      ),
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: filters.map((f) {
+        final isSelected = _filterStatus == f.$1;
+        return ChoiceChip(
+          avatar: Icon(f.$3, size: 16),
+          label: Text(f.$2),
+          selected: isSelected,
+          onSelected: (_) => setState(() => _filterStatus = f.$1),
+        );
+      }).toList(),
     );
   }
 
   Widget _buildRequestCard(
+    BuildContext context,
     RegistrationRequest request,
     bool isArabic,
-    bool isGlass,
-    int index,
   ) {
-    final statusColor = _statusColor(request.status);
+    final statusColor = _statusColor(context, request.status);
     final studentName = request.studentProfile?.fullName ?? '—';
     final studentIdNum = request.studentProfile?.studentNumber ?? '';
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
-      child:
-          GlassContainer(
-            borderRadius: BorderRadius.circular(20),
-            child: ExpansionTile(
-              tilePadding: const EdgeInsets.symmetric(
-                horizontal: 16,
-                vertical: 8,
-              ),
-              childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              leading: CircleAvatar(
-                backgroundColor: statusColor.withValues(alpha: 0.15),
-                child: Icon(
-                  _statusIcon(request.status),
-                  color: statusColor,
-                  size: 20,
+      child: AppCard(
+        variant: AppCardVariant.academic,
+        padding: EdgeInsets.zero,
+        child: ExpansionTile(
+          tilePadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          leading: CircleAvatar(
+            backgroundColor: statusColor.withValues(alpha: 0.15),
+            child: Icon(
+              _statusIcon(request.status),
+              color: statusColor,
+              size: 20,
+            ),
+          ),
+          title: Text(
+            studentName,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (studentIdNum.isNotEmpty)
+                Text(
+                  'ID: $studentIdNum',
+                  style: Theme.of(context).textTheme.bodySmall,
                 ),
-              ),
-              title: Text(
-                studentName,
-                style: GoogleFonts.outfit(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-              ),
-              subtitle: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              Row(
                 children: [
-                  if (studentIdNum.isNotEmpty)
-                    Text(
-                      'ID: $studentIdNum',
-                      style: GoogleFonts.outfit(
-                        fontSize: 12,
-                        color: Colors.white54,
-                      ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 2,
                     ),
-                  Row(
-                    children: [
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 2,
-                        ),
-                        decoration: BoxDecoration(
-                          color: statusColor.withValues(alpha: 0.15),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          request.status.label(isArabic: isArabic),
-                          style: GoogleFonts.outfit(
-                            fontSize: 11,
-                            color: statusColor,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      Text(
-                        request.semester,
-                        style: GoogleFonts.outfit(
-                          fontSize: 11,
-                          color: Colors.white38,
-                        ),
-                      ),
-                    ],
+                    decoration: BoxDecoration(
+                      color: statusColor.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: Text(request.status.label(isArabic: isArabic)),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    request.semester,
+                    style: Theme.of(context).textTheme.bodySmall,
                   ),
                 ],
               ),
-              children: [
-                ...request.courses.map((rc) {
-                  final course = rc.course;
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Row(
-                      children: [
-                        const Icon(
-                          LucideIcons.bookOpen,
-                          size: 14,
-                          color: Colors.white54,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            course != null
-                                ? (isArabic
-                                      ? (course.nameAr ?? course.name)
-                                      : course.name)
-                                : rc.courseId,
-                            style: GoogleFonts.outfit(
-                              fontSize: 13,
-                              color: Colors.white70,
-                            ),
-                          ),
-                        ),
-                        if (rc.sectionName != null)
-                          Text(
-                            rc.sectionName!,
-                            style: GoogleFonts.outfit(
-                              fontSize: 12,
-                              color: Colors.white38,
-                            ),
-                          ),
-                      ],
-                    ),
-                  );
-                }),
-                const SizedBox(height: 12),
-
-                if (request.advisorNotes != null &&
-                    request.advisorNotes!.isNotEmpty)
-                  Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: statusColor.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(
-                        color: statusColor.withValues(alpha: 0.3),
-                      ),
-                    ),
-                    child: Text(
-                      '"${request.advisorNotes}"',
-                      style: GoogleFonts.outfit(
-                        fontSize: 13,
-                        color: Colors.white70,
-                        fontStyle: FontStyle.italic,
-                      ),
-                    ),
-                  ),
-
-                if (request.isPending)
-                  _buildActionButtons(request, isArabic, isGlass),
-              ],
-            ),
-          ).animate().fadeIn(
-            duration: 300.ms,
-            delay: Duration(milliseconds: index * 60),
+            ],
           ),
+          children: [
+            ...request.courses.map((rc) {
+              final course = rc.course;
+              return Padding(
+                padding: const EdgeInsets.symmetric(vertical: 4),
+                child: Row(
+                  children: [
+                    Icon(
+                      LucideIcons.bookOpen,
+                      size: 14,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        course != null
+                            ? (isArabic
+                                  ? (course.nameAr ?? course.name)
+                                  : course.name)
+                            : rc.courseId,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ),
+                    if (rc.sectionName != null)
+                      Text(
+                        rc.sectionName!,
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                  ],
+                ),
+              );
+            }),
+            const SizedBox(height: 12),
+
+            if (request.advisorNotes != null &&
+                request.advisorNotes!.isNotEmpty)
+              Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: statusColor.withValues(alpha: 0.1),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: statusColor.withValues(alpha: 0.3)),
+                ),
+                child: Text(
+                  '"${request.advisorNotes}"',
+                  style: Theme.of(
+                    context,
+                  ).textTheme.bodyMedium?.copyWith(fontStyle: FontStyle.italic),
+                ),
+              ),
+
+            if (request.isPending) _buildActionButtons(request),
+          ],
+        ),
+      ),
     );
   }
 
-  Widget _buildActionButtons(
-    RegistrationRequest request,
-    bool isArabic,
-    bool isGlass,
-  ) {
+  Widget _buildActionButtons(RegistrationRequest request) {
     final notesController = TextEditingController();
 
     return Column(
       children: [
         TextField(
           controller: notesController,
-          style: GoogleFonts.outfit(color: Colors.white, fontSize: 13),
-          decoration: InputDecoration(
-            hintText: t.enrollment.notes_optional,
-            hintStyle: GoogleFonts.outfit(color: Colors.white38, fontSize: 13),
-            filled: true,
-            fillColor: Colors.white.withValues(alpha: 0.05),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Colors.white12),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(12),
-              borderSide: BorderSide(color: Colors.white12),
-            ),
-            contentPadding: const EdgeInsets.symmetric(
-              horizontal: 12,
-              vertical: 10,
-            ),
-          ),
+          decoration: InputDecoration(hintText: t.enrollment.notes_optional),
           maxLines: 2,
         ),
         const SizedBox(height: 10),
-        Row(
-          children: [
-            Expanded(
-              child: ElevatedButton.icon(
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final buttons = [
+              AppButton(
+                expandToFill: constraints.maxWidth < 440,
+                variant: AppButtonVariant.destructive,
+                icon: const Icon(LucideIcons.x, size: 16),
+                text: t.enrollment.reject,
                 onPressed: () async {
                   await ref
                       .read(advisorRequestsProvider.notifier)
                       .reject(request.id, notes: notesController.text.trim());
-                  if (mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        backgroundColor: Colors.red.shade800,
-                        content: Text(
-                          t.enrollment.request_rejected,
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      ),
-                    );
-                  }
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(t.enrollment.request_rejected)),
+                  );
                 },
-                icon: const Icon(LucideIcons.x, size: 16),
-                label: Text(t.enrollment.reject),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.red.shade800,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
               ),
-            ),
-            const SizedBox(width: 10),
-            Expanded(
-              child: ElevatedButton.icon(
+              AppButton(
+                expandToFill: constraints.maxWidth < 440,
+                variant: AppButtonVariant.primary,
+                icon: const Icon(LucideIcons.check, size: 16),
+                text: t.enrollment.approve,
                 onPressed: () async {
                   await ref
                       .read(advisorRequestsProvider.notifier)
                       .approve(request.id, notes: notesController.text.trim());
-                  if (mounted) {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        backgroundColor: Colors.green.shade800,
-                        content: Text(
-                          t.enrollment.approved_courses_registered,
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      ),
-                    );
-                  }
+                  if (!context.mounted) return;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(t.enrollment.approved_courses_registered),
+                    ),
+                  );
                 },
-                icon: const Icon(LucideIcons.check, size: 16),
-                label: Text(t.enrollment.approve),
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.green.shade700,
-                  foregroundColor: Colors.white,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                ),
               ),
-            ),
-          ],
+            ];
+            if (constraints.maxWidth < 440) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final button in buttons) ...[
+                    button,
+                    const SizedBox(height: 8),
+                  ],
+                ],
+              );
+            }
+            return Wrap(spacing: 12, runSpacing: 8, children: buttons);
+          },
         ),
       ],
     );
   }
 
-  Widget _buildEmptyState(bool isArabic, bool isGlass) {
+  Widget _buildEmptyState() {
     return HorusEmptyState(
       icon: LucideIcons.inbox,
       title: t.enrollment.no_requests_found,
     );
   }
 
-  Color _statusColor(RegistrationStatus status) {
+  Color _statusColor(BuildContext context, RegistrationStatus status) {
+    final semantic = Theme.of(context).extension<HorusSemanticColors>();
     switch (status) {
       case RegistrationStatus.pending:
-        return Colors.amber;
+        return semantic?.warning ?? Theme.of(context).colorScheme.tertiary;
       case RegistrationStatus.approved:
-        return Colors.greenAccent;
+        return semantic?.success ?? Theme.of(context).colorScheme.primary;
       case RegistrationStatus.rejected:
-        return Colors.redAccent;
+        return semantic?.danger ?? Theme.of(context).colorScheme.error;
       default:
-        return Colors.blueGrey;
+        return Theme.of(context).colorScheme.onSurfaceVariant;
     }
   }
 
