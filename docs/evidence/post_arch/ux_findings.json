@@ -1,0 +1,72 @@
+{
+  "phase": "POST-ARCH",
+  "counts": {
+    "critical": 0,
+    "high": 3,
+    "medium": 3,
+    "low": 2,
+    "total": 8,
+    "fully_fixed": 5,
+    "presentation_fixed_with_functional_debt_retained": 1,
+    "partially_fixed": 1,
+    "remaining_or_partial": 3
+  },
+  "findings": [
+    {
+      "id": "UX-01",
+      "severity": "HIGH",
+      "finding": "An unused HorusAdaptiveScaffold duplicated primary navigation and its test used Home/Forums destinations.",
+      "action": "Removed the unreferenced scaffold and replaced its tests with active HorusAppShell width coverage.",
+      "status": "FIXED"
+    },
+    {
+      "id": "UX-02",
+      "severity": "HIGH",
+      "finding": "Six async error states exposed raw backend exception text.",
+      "action": "Replaced those surfaces with HorusErrorState, localized safe copy, and provider retry/invalidation.",
+      "status": "FIXED"
+    },
+    {
+      "id": "UX-03",
+      "severity": "HIGH",
+      "finding": "Auth/welcome backgrounds used full-screen sigma-80 blur; repeated decoration ignored reduce-motion.",
+      "action": "Reduced full-screen blur to sigma 24 and gated mesh/login animation on AppMotion.reduceMotionOf.",
+      "status": "FIXED_SOURCE_LEVEL_RUNTIME_UNVERIFIED"
+    },
+    {
+      "id": "UX-04",
+      "severity": "MEDIUM",
+      "finding": "Courses had a blank empty-state title when no authenticated user was resolved.",
+      "action": "Added localized “No courses are available yet” state in four supported locales.",
+      "status": "FIXED"
+    },
+    {
+      "id": "UX-05",
+      "severity": "MEDIUM",
+      "finding": "About described Horus as a Portal, which conflicted with the approved single-app product language.",
+      "action": "Updated localized About identity and description to describe the official Horus university app.",
+      "status": "FIXED"
+    },
+    {
+      "id": "UX-06",
+      "severity": "MEDIUM",
+      "finding": "Specialization Projects advertised an empty Details callback as interactive.",
+      "action": "Disabled the existing control; details workflow remains documented product/backend debt.",
+      "status": "PRESENTATION_FIXED_FUNCTIONAL_DEBT_RETAINED"
+    },
+    {
+      "id": "UX-07",
+      "severity": "LOW",
+      "finding": "Raw feature styling remains concentrated in University, Auth/System and identity code.",
+      "action": "Measured per domain; removed only legacy shell/shared styles and redundant empty-state styling.",
+      "status": "DOCUMENTED_REMAINDER"
+    },
+    {
+      "id": "UX-08",
+      "severity": "LOW",
+      "finding": "A narrow source scan found localized-copy candidates outside translation resources.",
+      "action": "Seven candidates were removed or localized; remaining candidates are itemized as follow-up debt, with data/version/technical values excluded from defect claims.",
+      "status": "PARTIALLY_FIXED"
+    }
+  ]
+}

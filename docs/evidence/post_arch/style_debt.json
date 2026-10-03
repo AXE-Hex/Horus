@@ -1,0 +1,226 @@
+{
+  "scope": "production lib/**/*.dart",
+  "counting": "lexical occurrences; feature path + explicit cross-feature path mapping",
+  "domains": {
+    "Feed": {
+      "before": {
+        "Color(0x...)": 0,
+        "Colors.*": 4,
+        "EdgeInsets(...)": 38,
+        "BorderRadius...": 17,
+        "BoxShadow(...)": 0,
+        "TextStyle(...)": 6
+      },
+      "after": {
+        "Color(0x...)": 0,
+        "Colors.*": 4,
+        "EdgeInsets(...)": 38,
+        "BorderRadius...": 17,
+        "BoxShadow(...)": 0,
+        "TextStyle(...)": 6
+      },
+      "delta": {
+        "Color(0x...)": 0,
+        "Colors.*": 0,
+        "EdgeInsets(...)": 0,
+        "BorderRadius...": 0,
+        "BoxShadow(...)": 0,
+        "TextStyle(...)": 0
+      }
+    },
+    "Messages": {
+      "before": {
+        "Color(0x...)": 0,
+        "Colors.*": 0,
+        "EdgeInsets(...)": 6,
+        "BorderRadius...": 1,
+        "BoxShadow(...)": 0,
+        "TextStyle(...)": 0
+      },
+      "after": {
+        "Color(0x...)": 0,
+        "Colors.*": 0,
+        "EdgeInsets(...)": 6,
+        "BorderRadius...": 1,
+        "BoxShadow(...)": 0,
+        "TextStyle(...)": 0
+      },
+      "delta": {
+        "Color(0x...)": 0,
+        "Colors.*": 0,
+        "EdgeInsets(...)": 0,
+        "BorderRadius...": 0,
+        "BoxShadow(...)": 0,
+        "TextStyle(...)": 0
+      }
+    },
+    "Courses": {
+      "before": {
+        "Color(0x...)": 4,
+        "Colors.*": 53,
+        "EdgeInsets(...)": 27,
+        "BorderRadius...": 17,
+        "BoxShadow(...)": 2,
+        "TextStyle(...)": 3
+      },
+      "after": {
+        "Color(0x...)": 4,
+        "Colors.*": 53,
+        "EdgeInsets(...)": 27,
+        "BorderRadius...": 17,
+        "BoxShadow(...)": 2,
+        "TextStyle(...)": 3
+      },
+      "delta": {
+        "Color(0x...)": 0,
+        "Colors.*": 0,
+        "EdgeInsets(...)": 0,
+        "BorderRadius...": 0,
+        "BoxShadow(...)": 0,
+        "TextStyle(...)": 0
+      }
+    },
+    "University": {
+      "before": {
+        "Color(0x...)": 35,
+        "Colors.*": 290,
+        "EdgeInsets(...)": 109,
+        "BorderRadius...": 75,
+        "BoxShadow(...)": 6,
+        "TextStyle(...)": 24
+      },
+      "after": {
+        "Color(0x...)": 35,
+        "Colors.*": 285,
+        "EdgeInsets(...)": 109,
+        "BorderRadius...": 75,
+        "BoxShadow(...)": 6,
+        "TextStyle(...)": 23
+      },
+      "delta": {
+        "Color(0x...)": 0,
+        "Colors.*": -5,
+        "EdgeInsets(...)": 0,
+        "BorderRadius...": 0,
+        "BoxShadow(...)": 0,
+        "TextStyle(...)": -1
+      }
+    },
+    "Profile / More": {
+      "before": {
+        "Color(0x...)": 82,
+        "Colors.*": 92,
+        "EdgeInsets(...)": 28,
+        "BorderRadius...": 25,
+        "BoxShadow(...)": 9,
+        "TextStyle(...)": 0
+      },
+      "after": {
+        "Color(0x...)": 82,
+        "Colors.*": 92,
+        "EdgeInsets(...)": 28,
+        "BorderRadius...": 25,
+        "BoxShadow(...)": 9,
+        "TextStyle(...)": 0
+      },
+      "delta": {
+        "Color(0x...)": 0,
+        "Colors.*": 0,
+        "EdgeInsets(...)": 0,
+        "BorderRadius...": 0,
+        "BoxShadow(...)": 0,
+        "TextStyle(...)": 0
+      }
+    },
+    "Shared": {
+      "before": {
+        "Color(0x...)": 97,
+        "Colors.*": 43,
+        "EdgeInsets(...)": 32,
+        "BorderRadius...": 28,
+        "BoxShadow(...)": 9,
+        "TextStyle(...)": 23
+      },
+      "after": {
+        "Color(0x...)": 97,
+        "Colors.*": 43,
+        "EdgeInsets(...)": 27,
+        "BorderRadius...": 26,
+        "BoxShadow(...)": 9,
+        "TextStyle(...)": 23
+      },
+      "delta": {
+        "Color(0x...)": 0,
+        "Colors.*": 0,
+        "EdgeInsets(...)": -5,
+        "BorderRadius...": -2,
+        "BoxShadow(...)": 0,
+        "TextStyle(...)": 0
+      }
+    },
+    "Auth/System": {
+      "before": {
+        "Color(0x...)": 65,
+        "Colors.*": 312,
+        "EdgeInsets(...)": 114,
+        "BorderRadius...": 88,
+        "BoxShadow(...)": 26,
+        "TextStyle(...)": 5
+      },
+      "after": {
+        "Color(0x...)": 65,
+        "Colors.*": 312,
+        "EdgeInsets(...)": 114,
+        "BorderRadius...": 88,
+        "BoxShadow(...)": 26,
+        "TextStyle(...)": 5
+      },
+      "delta": {
+        "Color(0x...)": 0,
+        "Colors.*": 0,
+        "EdgeInsets(...)": 0,
+        "BorderRadius...": 0,
+        "BoxShadow(...)": 0,
+        "TextStyle(...)": 0
+      }
+    }
+  },
+  "totals": {
+    "before": {
+      "Color(0x...)": 283,
+      "Colors.*": 794,
+      "EdgeInsets(...)": 354,
+      "BorderRadius...": 251,
+      "BoxShadow(...)": 52,
+      "TextStyle(...)": 61
+    },
+    "after": {
+      "Color(0x...)": 283,
+      "Colors.*": 789,
+      "EdgeInsets(...)": 349,
+      "BorderRadius...": 249,
+      "BoxShadow(...)": 52,
+      "TextStyle(...)": 60
+    }
+  },
+  "net_reduction": {
+    "Color(0x...)": 0,
+    "Colors.*": 5,
+    "EdgeInsets(...)": 5,
+    "BorderRadius...": 2,
+    "BoxShadow(...)": 0,
+    "TextStyle(...)": 1
+  },
+  "additional_findings": {
+    "backdrop_filter_sites_before": 3,
+    "backdrop_filter_sites_after": 3,
+    "blur_sigma_over_32_before": 2,
+    "blur_sigma_over_32_after": 0,
+    "empty_callback_sites_before": 1,
+    "empty_callback_sites_after": 0,
+    "hardcoded_string_candidates_before": 48,
+    "hardcoded_string_candidates_after": 41,
+    "presentation_files_with_direct_supabase_calls_before": 1,
+    "presentation_files_with_direct_supabase_calls_after": 1
+  }
+}

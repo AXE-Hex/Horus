@@ -1,0 +1,908 @@
+{
+  "phase": "POST-ARCH",
+  "route_registry_records": 64,
+  "source_go_route_declarations": 63,
+  "classification_counts": {
+    "CANONICAL": 28,
+    "LEGACY_COMPATIBILITY": 5,
+    "REDIRECT_ONLY": 4,
+    "TEMPORARY": 27,
+    "DEAD": 0,
+    "payload_dependent": 11
+  },
+  "routes": [
+    {
+      "route": "/action-plan",
+      "screen_id": "ACAD-002",
+      "screen_class": "ActionPlanScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "grades.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/attendance",
+      "screen_id": "ACAD-003",
+      "screen_class": "AttendanceScreen",
+      "primary_domain": "COURSES",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "attendance.read",
+        "attendance.manage"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/courses",
+      "screen_id": "ACAD-004",
+      "screen_class": "CoursesScreen",
+      "primary_domain": "COURSES",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "courses.enroll",
+        "courses.manage"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "COURSE LIST ROOT; STATEFUL COURSES BRANCH"
+    },
+    {
+      "route": "/exam-schedule",
+      "screen_id": "ACAD-006",
+      "screen_class": "ExamScheduleScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "schedule.read",
+        "schedules.manage"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/grades",
+      "screen_id": "ACAD-007",
+      "screen_class": "GradesScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "LEGACY_COMPATIBILITY",
+      "payload_dependent": false,
+      "permission": [
+        "grades.read"
+      ],
+      "route_decision": "MERGE_LATER",
+      "reachability": "ORPHAN_CONFIRMED",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/manage-groups",
+      "screen_id": "ACAD-008",
+      "screen_class": "ManageGroupsScreen",
+      "primary_domain": "COURSES",
+      "classification": "TEMPORARY",
+      "payload_dependent": true,
+      "permission": [
+        "groups.manage"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "CONTEXTUAL_UI",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/manage-tas",
+      "screen_id": "ACAD-009",
+      "screen_class": "ManageTasScreen",
+      "primary_domain": "COURSES",
+      "classification": "TEMPORARY",
+      "payload_dependent": true,
+      "permission": [
+        "teaching_assistants.manage"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "CONTEXTUAL_UI",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/professor-chat",
+      "screen_id": "ACAD-010",
+      "screen_class": "ProfessorChatScreen",
+      "primary_domain": "MESSAGES",
+      "classification": "LEGACY_COMPATIBILITY",
+      "payload_dependent": true,
+      "permission": [
+        "forums.access"
+      ],
+      "route_decision": "MERGE_LATER",
+      "reachability": "CONTEXTUAL_UI",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/professor-dashboard",
+      "screen_id": "ACAD-011",
+      "screen_class": "CompatibilityRedirect",
+      "primary_domain": "COURSES",
+      "classification": "REDIRECT_ONLY",
+      "payload_dependent": false,
+      "permission": [
+        "grades.manage",
+        "courses.manage"
+      ],
+      "route_decision": "COMPATIBILITY_ONLY_REDIRECT",
+      "reachability": "COMPATIBILITY_ONLY",
+      "compatibility_behavior": "Legacy route guard preserved; redirect to /courses; legacy dashboard/home widget removed."
+    },
+    {
+      "route": "/professor-profile",
+      "screen_id": "ACAD-012",
+      "screen_class": "ProfessorProfileScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "TEMPORARY",
+      "payload_dependent": true,
+      "permission": [
+        "grades.manage",
+        "courses.manage"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "CONTEXTUAL_UI",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/progress",
+      "screen_id": "ACAD-001",
+      "screen_class": "AcademicProgressScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "grades.read",
+        "students.progress.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/schedule",
+      "screen_id": "ACAD-005",
+      "screen_class": "DailyScheduleScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "schedule.read",
+        "schedules.manage"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/schedule-builder",
+      "screen_id": "ACAD-013",
+      "screen_class": "ScheduleBuilderScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "schedules.manage"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/specialization-projects",
+      "screen_id": "ACAD-014",
+      "screen_class": "SpecializationProjectsScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "courses.enroll",
+        "courses.manage"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "ORPHAN_CONFIRMED",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/subject-result",
+      "screen_id": "ACAD-015",
+      "screen_class": "SubjectResultsScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "grades.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/transcript",
+      "screen_id": "ACAD-016",
+      "screen_class": "TranscriptScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "grades.read"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/access-pending",
+      "screen_id": "AUTH-017",
+      "screen_class": "AccessPendingScreen",
+      "primary_domain": "AUTH",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [],
+      "route_decision": "KEEP_PATH",
+      "reachability": "PROGRAMMATIC_ONLY",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/forgot-password",
+      "screen_id": "AUTH-018",
+      "screen_class": "ForgotPasswordScreen",
+      "primary_domain": "AUTH",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/guest-registration",
+      "screen_id": "AUTH-019",
+      "screen_class": "GuestRegistrationScreen",
+      "primary_domain": "AUTH",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [],
+      "route_decision": "KEEP_PATH",
+      "reachability": "ORPHAN_CONFIRMED",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/login",
+      "screen_id": "AUTH-020",
+      "screen_class": "LoginScreen",
+      "primary_domain": "AUTH",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/advisor-approval",
+      "screen_id": "ENRO-022",
+      "screen_class": "AdvisorApprovalScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "registration.review",
+        "students.advise"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/dean-assignment",
+      "screen_id": "ENRO-023",
+      "screen_class": "DeanAdvisorAssignmentScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "students.assign_advisor"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/invoices",
+      "screen_id": "ENRO-024",
+      "screen_class": "InvoicesScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "finance.read"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/payment",
+      "screen_id": "ENRO-025",
+      "screen_class": "PaymentScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "finance.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/registration",
+      "screen_id": "ENRO-026",
+      "screen_class": "RegistrationScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "courses.enroll",
+        "registration.manage"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/create-post",
+      "screen_id": "FEED-027",
+      "screen_class": "CreatePostScreen",
+      "primary_domain": "FEED",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "posts.create"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_AND_OPTIONAL_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/feed",
+      "screen_id": "FEED-028",
+      "screen_class": "FeedScreen",
+      "primary_domain": "FEED",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "profiles.read",
+        "forums.access"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/college-portal",
+      "screen_id": "COLL-021",
+      "screen_class": "CollegePortalScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "TEMPORARY",
+      "payload_dependent": true,
+      "permission": [
+        "profiles.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "CONTEXTUAL_UI",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/control",
+      "screen_id": "HOME-029",
+      "screen_class": "CompatibilityRedirect",
+      "primary_domain": "UNIVERSITY",
+      "classification": "REDIRECT_ONLY",
+      "payload_dependent": false,
+      "permission": [
+        "schedules.manage",
+        "courses.manage",
+        "registration.manage",
+        "registration.review",
+        "students.advise",
+        "students.assign_advisor"
+      ],
+      "route_decision": "COMPATIBILITY_ONLY_REDIRECT",
+      "reachability": "COMPATIBILITY_ONLY",
+      "compatibility_behavior": "Legacy route guard preserved; redirect to /university; legacy dashboard/home widget removed."
+    },
+    {
+      "route": "/dashboard",
+      "screen_id": "STUD-058",
+      "screen_class": "CompatibilityRedirect",
+      "primary_domain": "UNIVERSITY",
+      "classification": "REDIRECT_ONLY",
+      "payload_dependent": false,
+      "permission": [
+        "grades.read",
+        "grades.manage",
+        "students.progress.read"
+      ],
+      "route_decision": "COMPATIBILITY_ONLY_REDIRECT",
+      "reachability": "COMPATIBILITY_ONLY",
+      "compatibility_behavior": "Legacy route guard preserved; redirect to /university; legacy dashboard/home widget removed."
+    },
+    {
+      "route": "/digital-id",
+      "screen_id": "STUD-057",
+      "screen_class": "DigitalIDScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "courses.enroll"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_AND_OPTIONAL_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/home",
+      "screen_id": "HOME-030",
+      "screen_class": "CompatibilityRedirect",
+      "primary_domain": "FEED",
+      "classification": "REDIRECT_ONLY",
+      "payload_dependent": false,
+      "permission": [
+        "profiles.read"
+      ],
+      "route_decision": "COMPATIBILITY_ONLY_REDIRECT",
+      "reachability": "COMPATIBILITY_ONLY",
+      "compatibility_behavior": "Legacy route guard preserved; redirect to /feed; legacy dashboard/home widget removed."
+    },
+    {
+      "route": "/",
+      "screen_id": "WELC-059",
+      "screen_class": "WelcomeScreen",
+      "primary_domain": "AUTH",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/academic-staff",
+      "screen_id": "ONBO-033",
+      "screen_class": "AcademicStaffScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "TEMPORARY",
+      "payload_dependent": true,
+      "permission": [
+        "profiles.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "CONTEXTUAL_UI",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/college-departments",
+      "screen_id": "ONBO-034",
+      "screen_class": "CollegeDepartmentsScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "TEMPORARY",
+      "payload_dependent": true,
+      "permission": [
+        "profiles.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "CONTEXTUAL_UI",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/college-details",
+      "screen_id": "ONBO-035",
+      "screen_class": "CollegeDetailsScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "LEGACY_COMPATIBILITY",
+      "payload_dependent": true,
+      "permission": [
+        "profiles.read"
+      ],
+      "route_decision": "MERGE_LATER",
+      "reachability": "ORPHAN_CONFIRMED",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/colleges-selection",
+      "screen_id": "ONBO-036",
+      "screen_class": "CollegesScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "profiles.read"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/department-detail",
+      "screen_id": "ONBO-037",
+      "screen_class": "DepartmentDetailScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "TEMPORARY",
+      "payload_dependent": true,
+      "permission": [
+        "profiles.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "CONTEXTUAL_UI",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/language-selection",
+      "screen_id": "ONBO-038",
+      "screen_class": "LanguageScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/splash",
+      "screen_id": "SPLA-056",
+      "screen_class": "SplashScreen",
+      "primary_domain": "AUTH",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/staff-rating-detail",
+      "screen_id": "ONBO-039",
+      "screen_class": "StaffRatingDetailScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "TEMPORARY",
+      "payload_dependent": true,
+      "permission": [
+        "ratings.submit",
+        "grades.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "CONTEXTUAL_UI",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/submit-rating",
+      "screen_id": "ONBO-041",
+      "screen_class": "SubmitRatingScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "TEMPORARY",
+      "payload_dependent": true,
+      "permission": [
+        "ratings.submit",
+        "grades.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "CONTEXTUAL_UI",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/theme-selection",
+      "screen_id": "ONBO-042",
+      "screen_class": "ThemeScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/transition",
+      "screen_id": "SHAR-054",
+      "screen_class": "TransitionScreen",
+      "primary_domain": "SYSTEM",
+      "classification": "LEGACY_COMPATIBILITY",
+      "payload_dependent": false,
+      "permission": [],
+      "route_decision": "MERGE_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_AND_OPTIONAL_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/ui-style-selection",
+      "screen_id": "ONBO-040",
+      "screen_class": "StyleScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/welcome",
+      "screen_id": "WELC-059",
+      "screen_class": "WelcomeScreen",
+      "primary_domain": "AUTH",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/about",
+      "screen_id": "SETT-043",
+      "screen_class": "AboutScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "profiles.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/change-password",
+      "screen_id": "SETT-044",
+      "screen_class": "ChangePasswordScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "ORPHAN_CONFIRMED",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/privacy-policy",
+      "screen_id": "SETT-045",
+      "screen_class": "PrivacyPolicyScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "profiles.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/profile",
+      "screen_id": "SETT-046",
+      "screen_class": "ProfileScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/settings",
+      "screen_id": "SETT-047",
+      "screen_class": "SettingsScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/biometrics",
+      "screen_id": "SHAR-051",
+      "screen_class": "SecurityScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/conversations",
+      "screen_id": "MESS-031",
+      "screen_class": "ConversationListScreen",
+      "primary_domain": "MESSAGES",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "forums.access"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/conversations/:conversationId",
+      "screen_id": "MESS-032",
+      "screen_class": "ConversationThreadScreen",
+      "primary_domain": "MESSAGES",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "forums.access"
+      ],
+      "route_decision": "KEEP_PATH",
+      "reachability": "CONTEXTUAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/forums",
+      "screen_id": "SHAR-048",
+      "screen_class": "ForumsScreen",
+      "primary_domain": "MESSAGES",
+      "classification": "LEGACY_COMPATIBILITY",
+      "payload_dependent": false,
+      "permission": [
+        "forums.access"
+      ],
+      "route_decision": "MERGE_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/notifications",
+      "screen_id": "SHAR-049",
+      "screen_class": "NotificationsScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "notifications.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/sessions",
+      "screen_id": "SHAR-052",
+      "screen_class": "SessionsScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "profiles.self_edit"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/support",
+      "screen_id": "SHAR-053",
+      "screen_class": "SupportScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "support.submit"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/tutorials",
+      "screen_id": "SHAR-055",
+      "screen_class": "TutorialsScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "TEMPORARY",
+      "payload_dependent": false,
+      "permission": [
+        "profiles.read"
+      ],
+      "route_decision": "NEST_LATER",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/university",
+      "screen_id": null,
+      "screen_class": "UniversityHomeScreen",
+      "primary_domain": "UNIVERSITY",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": "ACTIVE_ROLE_SHELL_ROOT; child actions keep existing permissions",
+      "route_decision": "NEW_PRIMARY_ROOT",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "NEW_ARCH1_DOMAIN_ROOT"
+    },
+    {
+      "route": "/more",
+      "screen_id": null,
+      "screen_class": "ProfileMoreLandingScreen",
+      "primary_domain": "PROFILE_MORE",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": "ACTIVE_ROLE_SHELL_ROOT; child actions keep existing permissions",
+      "route_decision": "NEW_PRIMARY_ROOT",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "NEW_ARCH1_DOMAIN_ROOT"
+    },
+    {
+      "route": "/courses/:courseId",
+      "screen_id": "ACAD-004",
+      "screen_class": "CourseWorkspaceScreen",
+      "primary_domain": "COURSES",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "courses.enroll",
+        "courses.manage"
+      ],
+      "route_decision": "NESTED_ARCH5",
+      "reachability": "NORMAL_UI",
+      "compatibility_behavior": "Nested workspace overview; stable course ID; no state.extra."
+    },
+    {
+      "route": "/courses/:courseId/:section",
+      "screen_id": "ACAD-004",
+      "screen_class": "CourseWorkspaceScreen",
+      "primary_domain": "COURSES",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "courses.enroll",
+        "courses.manage"
+      ],
+      "route_decision": "NESTED_ARCH5",
+      "reachability": "CONTEXTUAL_UI",
+      "compatibility_behavior": "Section enum; invalid section returns to overview."
+    },
+    {
+      "route": "/courses/:courseId/files",
+      "screen_id": "ACAD-004",
+      "screen_class": "CourseWorkspaceScreen",
+      "primary_domain": "COURSES",
+      "classification": "CANONICAL",
+      "payload_dependent": false,
+      "permission": [
+        "courses.enroll",
+        "courses.manage"
+      ],
+      "route_decision": "NESTED_ARCH5",
+      "reachability": "CONTEXTUAL_UI",
+      "compatibility_behavior": "Redirects to /courses/:courseId/materials because UI-A1 merges Files into Materials."
+    }
+  ]
+}

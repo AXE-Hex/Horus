@@ -1,0 +1,51 @@
+{
+  "phase": "POST-ARCH",
+  "S2": [
+    "authoritative grade scale and GPA/repeated-attempt semantics",
+    "FR/F/ABS handling",
+    "academic progress and recovery plan",
+    "grade review/publication workflow"
+  ],
+  "S3": [
+    "attendance session timing, enforcement and deprivation rules",
+    "exam planning, rooms, seats, publication and conflict workflow"
+  ],
+  "Feed": [
+    "search/filter/share and non-author post actions per ARCH-3 debt"
+  ],
+  "Messages": [
+    "attachments, search, presence, delivery/read receipts and course context per ARCH-4 debt"
+  ],
+  "Courses": [
+    "assignments backend",
+    "profile-wide group/TA manager scope",
+    "shared-file open/download",
+    "course-linked conversation data association"
+  ],
+  "University": [
+    "legacy 41-file style debt; invoice/payment provider; staff rating; exam map/calendar actions; source-audited placeholder/future data"
+  ],
+  "Profile / More": [
+    "profile edit Supabase RPC boundary; session revocation limitations; Digital ID placeholder attributes"
+  ],
+  "Backend/Product Decisions": [
+    "invoice payment/export",
+    "staff ratings",
+    "forum conversation semantics",
+    "group announcement preparation",
+    "shared file open/download",
+    "urgent institutional announcements"
+  ],
+  "Accessibility Runtime": [
+    "no attached Android device for screen reader, device keyboard or visual verification"
+  ],
+  "Performance Runtime": [
+    "no device/browser frame, memory or scroll profiling"
+  ],
+  "Style": [
+    "raw style totals remain 283 Color literals, 789 Colors references, 349 EdgeInsets, 249 radii, 52 shadows, 60 TextStyle constructors"
+  ],
+  "Routing Compatibility": [
+    "four guarded old path redirects remain; 27 paths are retained pending planned nesting; 11 route records require payload state"
+  ]
+}
