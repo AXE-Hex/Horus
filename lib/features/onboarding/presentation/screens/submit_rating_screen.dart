@@ -1,22 +1,22 @@
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:horus/core/theme/style_provider.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/router/back_navigation.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/horus_app_bar.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-class SubmitRatingScreen extends ConsumerStatefulWidget {
-  final Map<String, dynamic> staffMember;
-
+class SubmitRatingScreen extends StatefulWidget {
   const SubmitRatingScreen({super.key, required this.staffMember});
 
+  final Map<String, dynamic> staffMember;
+
   @override
-  ConsumerState<SubmitRatingScreen> createState() => _SubmitRatingScreenState();
+  State<SubmitRatingScreen> createState() => _SubmitRatingScreenState();
 }
 
-class _SubmitRatingScreenState extends ConsumerState<SubmitRatingScreen> {
+class _SubmitRatingScreenState extends State<SubmitRatingScreen> {
   double _generalRating = 0;
   double _curriculumRating = 0;
   final TextEditingController _commentController = TextEditingController();
@@ -29,166 +29,150 @@ class _SubmitRatingScreenState extends ConsumerState<SubmitRatingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final appStyle = ref.watch(styleControllerProvider);
-    final isGlass = appStyle.value == AppStyle.glass;
-    final color = Colors.blue;
+    final theme = Theme.of(context);
+    final name = widget.staffMember['name']?.toString() ?? '—';
 
-    return isGlass
-        ? GlassScaffold(body: _buildBody(context, isGlass, color))
-        : Scaffold(body: _buildBody(context, isGlass, color));
-  }
-
-  Widget _buildBody(BuildContext context, bool isGlass, Color color) {
-    return CustomScrollView(
-      slivers: [
-        GlassSliverAppBar(
-          title: Text(
-            'Submit Rating',
-            style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
-          ),
-          pinned: true,
-          backgroundColor: isGlass ? Colors.transparent : color,
+    return HorusPageScaffold(
+      maxContentWidth: 760,
+      applyPagePadding: false,
+      appBar: HorusAppBar(
+        title: Text(t.academic.feedback),
+        leading: IconButton(
+          tooltip: t.shared.back,
+          onPressed: () => context.backToHorus(),
+          icon: const Icon(LucideIcons.arrowLeft),
         ),
-        SliverPadding(
-          padding: const EdgeInsets.all(24),
-          sliver: SliverList(
-            delegate: SliverChildListDelegate([
-              Text(
-                'How was your experience with ${widget.staffMember['name']}?',
-                style: GoogleFonts.outfit(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: isGlass ? Colors.white : null,
-                ),
-              ),
-              const SizedBox(height: 32),
-              _buildRatingCategory(
-                'General Performance',
-                'Teaching style, communication, and availability.',
-                LucideIcons.user,
-                _generalRating,
-                (val) => setState(() => _generalRating = val),
-                isGlass,
-                color,
-              ),
-              const SizedBox(height: 32),
-              _buildRatingCategory(
-                'Curriculum Excellence',
-                'Material updates, relevance, and structure.',
-                LucideIcons.bookOpen,
-                _curriculumRating,
-                (val) => setState(() => _curriculumRating = val),
-                isGlass,
-                Colors.orange,
-              ),
-              const SizedBox(height: 32),
-              Text(
-                'Optional Comments',
-                style: GoogleFonts.outfit(
-                  fontWeight: FontWeight.bold,
-                  color: isGlass ? Colors.white : null,
-                ),
-              ),
-              const SizedBox(height: 12),
-              _buildCommentField(isGlass),
-              const SizedBox(height: 48),
-              _buildSubmitButton(context, isGlass, color),
-            ]),
+      ),
+      body: ListView(
+        padding: const EdgeInsetsDirectional.fromSTEB(24, 24, 24, 32),
+        children: [
+          Text(
+            t.staff_ratings.experience_prompt(name: name),
+            style: theme.textTheme.titleLarge,
           ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildRatingCategory(
-    String title,
-    String subtitle,
-    IconData icon,
-    double currentRating,
-    Function(double) onRatingUpdate,
-    bool isGlass,
-    Color color,
-  ) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Row(
-          children: [
-            Icon(icon, color: color, size: 20),
-            const SizedBox(width: 8),
-            Text(
-              title,
-              style: GoogleFonts.outfit(
-                fontWeight: FontWeight.bold,
-                color: isGlass ? Colors.white : null,
-              ),
+          const SizedBox(height: 20),
+          _RatingCategory(
+            title: t.staff_ratings.general_performance,
+            subtitle: t.staff_ratings.general_performance_help,
+            icon: LucideIcons.userRound,
+            rating: _generalRating,
+            onRatingUpdate: (value) => setState(() => _generalRating = value),
+          ),
+          const SizedBox(height: 12),
+          _RatingCategory(
+            title: t.staff_ratings.curriculum_quality,
+            subtitle: t.staff_ratings.curriculum_quality_help,
+            icon: LucideIcons.bookOpen,
+            rating: _curriculumRating,
+            onRatingUpdate: (value) =>
+                setState(() => _curriculumRating = value),
+          ),
+          const SizedBox(height: 20),
+          AppCard(
+            variant: AppCardVariant.standard,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  LucideIcons.info,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(t.academic.reviews_unavailable),
+                      Text(
+                        t.academic.reviews_unavailable_description,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
-        Text(
-          subtitle,
-          style: GoogleFonts.inter(
-            fontSize: 12,
-            color: isGlass ? Colors.white60 : Colors.grey,
           ),
-        ),
-        const SizedBox(height: 16),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: List.generate(5, (index) {
-            final ratingVal = index + 1.0;
-            final isSelected = currentRating >= ratingVal;
-            return IconButton(
-              onPressed: () {
-                HapticFeedback.lightImpact();
-                onRatingUpdate(ratingVal);
-              },
-              icon: Icon(
-                LucideIcons.star,
-                size: 32,
-                color: isSelected ? Colors.amber : Colors.white10,
-              ),
-            );
-          }),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildCommentField(bool isGlass) {
-    final decoration = InputDecoration(
-      hintText: 'Share more details...',
-      hintStyle: GoogleFonts.inter(color: Colors.white30),
-      fillColor: isGlass
-          ? Colors.white.withValues(alpha: 0.05)
-          : Colors.grey.withValues(alpha: 0.1),
-      filled: true,
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide.none,
+          const SizedBox(height: 16),
+          TextField(
+            controller: _commentController,
+            maxLines: 4,
+            decoration: InputDecoration(
+              labelText: t.staff_ratings.optional_comments,
+              hintText: t.staff_ratings.comment_hint,
+              enabled: false,
+            ),
+          ),
+          const SizedBox(height: 16),
+          FilledButton(
+            onPressed: null,
+            child: Text(t.academic.reviews_unavailable),
+          ),
+        ],
       ),
     );
-
-    return TextField(
-      controller: _commentController,
-      maxLines: 4,
-      style: GoogleFonts.inter(color: isGlass ? Colors.white : null),
-      decoration: decoration,
-    );
   }
+}
 
-  Widget _buildSubmitButton(BuildContext context, bool isGlass, Color color) {
-    return ElevatedButton(
-      onPressed: null,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: color,
-        foregroundColor: Colors.white,
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      ),
-      child: Text(
-        'Submit Review',
-        style: GoogleFonts.outfit(fontWeight: FontWeight.bold),
+class _RatingCategory extends StatelessWidget {
+  const _RatingCategory({
+    required this.title,
+    required this.subtitle,
+    required this.icon,
+    required this.rating,
+    required this.onRatingUpdate,
+  });
+
+  final String title;
+  final String subtitle;
+  final IconData icon;
+  final double rating;
+  final ValueChanged<double> onRatingUpdate;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return AppCard(
+      variant: AppCardVariant.academic,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(icon, color: theme.colorScheme.primary),
+              const SizedBox(width: 10),
+              Expanded(child: Text(title, style: theme.textTheme.titleMedium)),
+            ],
+          ),
+          Text(
+            subtitle,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 4,
+            children: [
+              for (var index = 1; index <= 5; index++)
+                IconButton(
+                  tooltip: '$index / 5',
+                  onPressed: () {
+                    HapticFeedback.selectionClick();
+                    onRatingUpdate(index.toDouble());
+                  },
+                  icon: Icon(
+                    LucideIcons.star,
+                    color: rating >= index
+                        ? theme.colorScheme.primary
+                        : theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }

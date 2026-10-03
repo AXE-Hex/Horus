@@ -67,6 +67,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsSecurityEn security = TranslationsSecurityEn.internal(_root);
 	late final TranslationsTutorialsEn tutorials = TranslationsTutorialsEn.internal(_root);
 	late final TranslationsForumsEn forums = TranslationsForumsEn.internal(_root);
+	late final TranslationsStaffRatingsEn staff_ratings = TranslationsStaffRatingsEn.internal(_root);
 	late final TranslationsProfessorEn professor = TranslationsProfessorEn.internal(_root);
 	late final TranslationsRolesEn roles = TranslationsRolesEn.internal(_root);
 	late final TranslationsAcademicEn academic = TranslationsAcademicEn.internal(_root);
@@ -1287,6 +1288,39 @@ class TranslationsForumsEn {
 	String get no_forums => 'No forums are available.';
 }
 
+// Path: staff_ratings
+class TranslationsStaffRatingsEn {
+	TranslationsStaffRatingsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'How was your experience with ${name}?'
+	String experience_prompt({required Object name}) => 'How was your experience with ${name}?';
+
+	/// en: 'General Performance'
+	String get general_performance => 'General Performance';
+
+	/// en: 'Teaching style, communication, and availability.'
+	String get general_performance_help => 'Teaching style, communication, and availability.';
+
+	/// en: 'Curriculum Quality'
+	String get curriculum_quality => 'Curriculum Quality';
+
+	/// en: 'Material updates, relevance, and structure.'
+	String get curriculum_quality_help => 'Material updates, relevance, and structure.';
+
+	/// en: 'Optional Comments'
+	String get optional_comments => 'Optional Comments';
+
+	/// en: 'Share more details...'
+	String get comment_hint => 'Share more details...';
+
+	/// en: '${rating} out of 5'
+	String rating_value({required Object rating}) => '${rating} out of 5';
+}
+
 // Path: professor
 class TranslationsProfessorEn {
 	TranslationsProfessorEn.internal(this._root);
@@ -1439,6 +1473,9 @@ class TranslationsAcademicEn {
 
 	/// en: 'Schedule'
 	String get schedule_title => 'Schedule';
+
+	/// en: 'Schedule Builder'
+	String get schedule_builder => 'Schedule Builder';
 
 	/// en: 'Exam Schedule'
 	String get exam_schedule_title => 'Exam Schedule';
@@ -5261,6 +5298,16 @@ extension on Translations {
 			'tutorials.title' => 'Tutorials & Guides',
 			'forums.title' => 'Forums',
 			'forums.no_forums' => 'No forums are available.',
+			'staff_ratings.experience_prompt' => ({required Object name}) => 'How was your experience with ${name}?',
+			'staff_ratings.general_performance' => 'General Performance',
+			'staff_ratings.general_performance_help' => 'Teaching style, communication, and availability.',
+			'staff_ratings.curriculum_quality' => 'Curriculum Quality',
+			'staff_ratings.curriculum_quality_help' => 'Material updates, relevance, and structure.',
+			'staff_ratings.optional_comments' => 'Optional Comments',
+			'staff_ratings.comment_hint' => 'Share more details...',
+			'staff_ratings.rating_value' => ({required Object rating}) => '${rating} out of 5',
+			_ => null,
+		} ?? switch (path) {
 			'professor.welcome_back_name' => ({required Object name}) => 'Welcome back, ${name}',
 			'professor.active_tas_count' => ({required Object count}) => '${count} Active TAs',
 			'professor.total_students_count' => ({required Object count}) => '${count} Total Students',
@@ -5269,8 +5316,6 @@ extension on Translations {
 			'professor.announcement_to' => ({required Object count}) => 'Announce to ${count}',
 			'professor.preparing_announcement' => 'Preparing Announcement...',
 			'professor.no_groups' => 'No Groups Available',
-			_ => null,
-		} ?? switch (path) {
 			'professor.select_all' => 'Select All',
 			'professor.deselect_all' => 'Deselect All',
 			'professor.selected_count' => ({required Object count}) => '${count} Selected',
@@ -5363,6 +5408,7 @@ extension on Translations {
 			'academic.subject_results_title' => 'Subject Results',
 			'academic.attendance_title' => 'Attendance',
 			'academic.schedule_title' => 'Schedule',
+			'academic.schedule_builder' => 'Schedule Builder',
 			'academic.exam_schedule_title' => 'Exam Schedule',
 			'academic.all_students' => 'All Students',
 			'academic.groups' => 'Groups',
@@ -5774,6 +5820,8 @@ extension on Translations {
 			'students.gradient_theme' => 'Gradient',
 			'students.holographic_theme' => 'Holographic',
 			'students.dark_matter_theme' => 'Dark Matter',
+			_ => null,
+		} ?? switch (path) {
 			'students.neon_pulse_theme' => 'Neon Pulse',
 			'students.aurora_theme' => 'Aurora',
 			'students.academic_section' => 'Academic',
@@ -5783,8 +5831,6 @@ extension on Translations {
 			'students.progress' => 'Academic Progress',
 			'students.action_plan' => 'Degree Plan',
 			'students.subject_results' => 'Subject Results',
-			_ => null,
-		} ?? switch (path) {
 			'students.grades' => 'Grades',
 			'students.courses' => 'Courses',
 			'students.schedule' => 'Schedule',

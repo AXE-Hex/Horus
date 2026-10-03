@@ -606,6 +606,16 @@
     "contentHint": "与大学社区分享动态…",
     "addToPost": "添加到动态"
   },
+  "staff_ratings": {
+    "experience_prompt": "您对 ${name} 的体验如何？",
+    "general_performance": "综合表现",
+    "general_performance_help": "教学风格、沟通和可联系性。",
+    "curriculum_quality": "课程质量",
+    "curriculum_quality_help": "材料更新、相关性和结构。",
+    "optional_comments": "可选评论",
+    "comment_hint": "分享更多详情……",
+    "rating_value": "${rating} / 5"
+  },
   "professor": {
     "active_tas_count": "${count}主动 TA",
     "uploaded_files_count": "${count}上传的文件",
@@ -722,6 +732,7 @@
     "action_plan_title": "学位行动计划",
     "attendance_title": "出席率",
     "schedule_title": "日程",
+    "schedule_builder": "课表构建器",
     "all_students": "所有学生",
     "exam_schedule_title": "考试时间表",
     "tas": "助教",

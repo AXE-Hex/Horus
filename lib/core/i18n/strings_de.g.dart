@@ -66,6 +66,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsTutorialsDe tutorials = _TranslationsTutorialsDe._(_root);
 	@override late final _TranslationsForumsDe forums = _TranslationsForumsDe._(_root);
 	@override late final _TranslationsFeedDe feed = _TranslationsFeedDe._(_root);
+	@override late final _TranslationsStaffRatingsDe staff_ratings = _TranslationsStaffRatingsDe._(_root);
 	@override late final _TranslationsProfessorDe professor = _TranslationsProfessorDe._(_root);
 	@override late final _TranslationsRolesDe roles = _TranslationsRolesDe._(_root);
 	@override late final _TranslationsAcademicDe academic = _TranslationsAcademicDe._(_root);
@@ -653,6 +654,23 @@ class _TranslationsFeedDe extends TranslationsFeedEn {
 	@override String get addToPost => 'Zum Beitrag hinzufügen';
 }
 
+// Path: staff_ratings
+class _TranslationsStaffRatingsDe extends TranslationsStaffRatingsEn {
+	_TranslationsStaffRatingsDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String experience_prompt({required Object name}) => 'Wie war Ihre Erfahrung mit ${name}?';
+	@override String get general_performance => 'Allgemeine Leistung';
+	@override String get general_performance_help => 'Lehrstil, Kommunikation und Verfügbarkeit.';
+	@override String get curriculum_quality => 'Qualität des Lehrplans';
+	@override String get curriculum_quality_help => 'Aktualität, Relevanz und Struktur der Materialien.';
+	@override String get optional_comments => 'Optionale Kommentare';
+	@override String get comment_hint => 'Weitere Details teilen...';
+	@override String rating_value({required Object rating}) => '${rating} von 5';
+}
+
 // Path: professor
 class _TranslationsProfessorDe extends TranslationsProfessorEn {
 	_TranslationsProfessorDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -724,6 +742,7 @@ class _TranslationsAcademicDe extends TranslationsAcademicEn {
 	@override String get attendance_title => 'Teilnahme';
 	@override String get subject_results_title => 'Betreffergebnisse';
 	@override String get schedule_title => 'Zeitplan';
+	@override String get schedule_builder => 'Stundenplan-Generator';
 	@override String get exam_schedule_title => 'Prüfungsplan';
 	@override String get tas => 'Lehrassistenten';
 	@override String get groups => 'Gruppen';
@@ -2482,6 +2501,16 @@ extension on TranslationsDe {
 			'feed.manualLinkHint' => 'Link einfügen',
 			'feed.contentHint' => 'Teile Neuigkeiten mit der Hochschulgemeinschaft …',
 			'feed.addToPost' => 'Zum Beitrag hinzufügen',
+			'staff_ratings.experience_prompt' => ({required Object name}) => 'Wie war Ihre Erfahrung mit ${name}?',
+			'staff_ratings.general_performance' => 'Allgemeine Leistung',
+			'staff_ratings.general_performance_help' => 'Lehrstil, Kommunikation und Verfügbarkeit.',
+			'staff_ratings.curriculum_quality' => 'Qualität des Lehrplans',
+			'staff_ratings.curriculum_quality_help' => 'Aktualität, Relevanz und Struktur der Materialien.',
+			'staff_ratings.optional_comments' => 'Optionale Kommentare',
+			'staff_ratings.comment_hint' => 'Weitere Details teilen...',
+			_ => null,
+		} ?? switch (path) {
+			'staff_ratings.rating_value' => ({required Object rating}) => '${rating} von 5',
 			'professor.welcome_back_name' => ({required Object name}) => 'Willkommen zurück,${name}',
 			'professor.uploaded_files_count' => ({required Object count}) => 'Von${count}hochgeladene Dateien',
 			'professor.announcement_to' => ({required Object count}) => 'An${count}melden',
@@ -2489,8 +2518,6 @@ extension on TranslationsDe {
 			'professor.preparing_announcement' => 'Ankündigung wird vorbereitet...',
 			'professor.active_tas_count' => ({required Object count}) => '${count}Aktive TAs',
 			'professor.total_students_count' => ({required Object count}) => '${count}Gesamtzahl der Studierenden',
-			_ => null,
-		} ?? switch (path) {
 			'professor.no_groups' => 'Keine Gruppen verfügbar',
 			'professor.select_all' => 'Wählen Sie „Alle“ aus',
 			'professor.activating' => ({required Object target}) => 'Aktivieren:${target}',
@@ -2584,6 +2611,7 @@ extension on TranslationsDe {
 			'academic.attendance_title' => 'Teilnahme',
 			'academic.subject_results_title' => 'Betreffergebnisse',
 			'academic.schedule_title' => 'Zeitplan',
+			'academic.schedule_builder' => 'Stundenplan-Generator',
 			'academic.exam_schedule_title' => 'Prüfungsplan',
 			'academic.tas' => 'Lehrassistenten',
 			'academic.groups' => 'Gruppen',
@@ -2994,6 +3022,8 @@ extension on TranslationsDe {
 			'students.aurora_theme' => 'Aurora',
 			'students.academic_section' => 'Akademisch',
 			'students.enrollment_section' => 'Einschreibung',
+			_ => null,
+		} ?? switch (path) {
 			'students.utilities_section' => 'Dienstprogramme',
 			'students.transcript' => 'Transkript',
 			'students.student_name' => 'Name des Studenten',
@@ -3003,8 +3033,6 @@ extension on TranslationsDe {
 			'students.grades' => 'Noten',
 			'students.courses' => 'Kurse',
 			'students.attendance' => 'Teilnahme',
-			_ => null,
-		} ?? switch (path) {
 			'students.registration' => 'Anmeldung',
 			'students.invoices' => 'Rechnungen',
 			'students.schedule' => 'Zeitplan',

@@ -14,7 +14,6 @@ import 'package:horus/features/enrollment/data/models/registration_capacity.dart
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:horus/features/enrollment/data/repositories/registration_repository.dart';
 import 'package:horus/features/enrollment/domain/registration_rules.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -382,49 +381,41 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   Widget build(BuildContext context) {
     final isGlass = ref.watch(styleControllerProvider).value == AppStyle.glass;
     final isArabic = t.$meta.locale.languageCode == 'ar';
-    final background = isGlass
-        ? Colors.white
-        : Theme.of(context).colorScheme.onSurface;
     final page = CustomScrollView(
       slivers: [
-        GlassSliverAppBar(
-          expandedHeight: 96,
-          floating: true,
+        SliverAppBar(
           pinned: true,
-          backgroundColor: Colors.transparent,
-          elevation: 0,
           leading: IconButton(
-            icon: const Icon(LucideIcons.arrowLeft, color: Colors.white),
+            tooltip: t.shared.back,
+            icon: const Icon(LucideIcons.arrowLeft),
             onPressed: () => context.backToHorus(),
           ),
-          title: Text(
-            t.registration.title,
-            style: GoogleFonts.outfit(
-              fontWeight: FontWeight.bold,
-              color: background,
-            ),
-          ),
-          centerTitle: true,
+          title: Text(t.registration.title),
         ),
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 28),
+          padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 28),
           sliver: SliverToBoxAdapter(
-            child: _loading
-                ? const Padding(
-                    padding: EdgeInsets.all(52),
-                    child: Center(child: CircularProgressIndicator()),
-                  )
-                : _error != null && _semesterId == null
-                ? _messageCard(_error!, isGlass, retry: _load)
-                : _registered
-                ? _messageCard(
-                    'Your registration is confirmed and locked for this semester.',
-                    isGlass,
-                    icon: LucideIcons.lockKeyhole,
-                  )
-                : _reviewing
-                ? _buildReview(isGlass, isArabic)
-                : _buildSelection(isGlass, isArabic),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 960),
+                child: _loading
+                    ? const Padding(
+                        padding: EdgeInsets.all(52),
+                        child: Center(child: CircularProgressIndicator()),
+                      )
+                    : _error != null && _semesterId == null
+                    ? _messageCard(_error!, isGlass, retry: _load)
+                    : _registered
+                    ? _messageCard(
+                        'Your registration is confirmed and locked for this semester.',
+                        isGlass,
+                        icon: LucideIcons.lockKeyhole,
+                      )
+                    : _reviewing
+                    ? _buildReview(isGlass, isArabic)
+                    : _buildSelection(isGlass, isArabic),
+              ),
+            ),
           ),
         ),
       ],

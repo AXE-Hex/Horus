@@ -606,6 +606,16 @@
     "contentHint": "Teile Neuigkeiten mit der Hochschulgemeinschaft …",
     "addToPost": "Zum Beitrag hinzufügen"
   },
+  "staff_ratings": {
+    "experience_prompt": "Wie war Ihre Erfahrung mit ${name}?",
+    "general_performance": "Allgemeine Leistung",
+    "general_performance_help": "Lehrstil, Kommunikation und Verfügbarkeit.",
+    "curriculum_quality": "Qualität des Lehrplans",
+    "curriculum_quality_help": "Aktualität, Relevanz und Struktur der Materialien.",
+    "optional_comments": "Optionale Kommentare",
+    "comment_hint": "Weitere Details teilen...",
+    "rating_value": "${rating} von 5"
+  },
   "professor": {
     "welcome_back_name": "Willkommen zurück,${name}",
     "uploaded_files_count": "Von${count}hochgeladene Dateien",
@@ -723,6 +733,7 @@
     "attendance_title": "Teilnahme",
     "subject_results_title": "Betreffergebnisse",
     "schedule_title": "Zeitplan",
+    "schedule_builder": "Stundenplan-Generator",
     "exam_schedule_title": "Prüfungsplan",
     "tas": "Lehrassistenten",
     "groups": "Gruppen",

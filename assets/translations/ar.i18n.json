@@ -606,6 +606,16 @@
     "title": "المنتديات",
     "no_forums": "لا توجد منتديات متاحة."
   },
+  "staff_ratings": {
+    "experience_prompt": "كيف كانت تجربتك مع ${name}؟",
+    "general_performance": "الأداء العام",
+    "general_performance_help": "أسلوب التدريس والتواصل والتوافر.",
+    "curriculum_quality": "جودة المنهج",
+    "curriculum_quality_help": "تحديث المواد ومدى ملاءمتها وتنظيمها.",
+    "optional_comments": "تعليقات اختيارية",
+    "comment_hint": "شارك تفاصيل إضافية...",
+    "rating_value": "${rating} من 5"
+  },
   "professor": {
     "welcome_back_name": "مرحباً بعودتك، ${name}",
     "active_tas_count": "${count} معيد حالي",
@@ -986,6 +996,7 @@
     "transcript_title": "النص الأكاديمي",
     "attendance_title": "حضور",
     "schedule_title": "جدول",
+    "schedule_builder": "منشئ الجدول",
     "courses_title": "دوراتي",
     "action_plan_title": "خطة عمل الدرجة",
     "all_students": "جميع الطلاب",

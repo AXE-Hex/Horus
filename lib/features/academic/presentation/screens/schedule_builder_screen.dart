@@ -3,14 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/error/app_exception.dart';
+import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/theme/style_provider.dart';
 import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
 import 'package:horus/features/enrollment/data/repositories/registration_repository.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ScheduleBuilderScreen extends ConsumerStatefulWidget {
@@ -535,23 +536,15 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         ? Center(child: Text(_error!, textAlign: TextAlign.center))
         : NestedScrollView(
             headerSliverBuilder: (context, innerBoxIsScrolled) => [
-              GlassSliverAppBar(
-                expandedHeight: 88,
+              SliverAppBar(
                 pinned: true,
                 forceElevated: innerBoxIsScrolled,
-                backgroundColor: Colors.transparent,
                 leading: IconButton(
-                  icon: const Icon(LucideIcons.arrowLeft, color: Colors.white),
+                  tooltip: t.shared.back,
+                  icon: const Icon(LucideIcons.arrowLeft),
                   onPressed: () => context.backToHorus(),
                 ),
-                title: Text(
-                  'Schedule builder',
-                  style: GoogleFonts.outfit(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                centerTitle: true,
+                title: Text(t.academic.schedule_builder),
               ),
               SliverToBoxAdapter(
                 child: Material(
@@ -576,7 +569,13 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
               ),
             ),
           );
-    return isGlass ? GlassScaffold(body: page) : Scaffold(body: page);
+    return isGlass
+        ? GlassScaffold(body: page)
+        : HorusPageScaffold(
+            maxContentWidth: 1440,
+            applyPagePadding: false,
+            body: page,
+          );
   }
 
   Widget _builderTab(bool isGlass, Color fg) => ListView(

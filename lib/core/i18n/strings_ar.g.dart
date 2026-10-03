@@ -66,6 +66,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSecurityAr security = _TranslationsSecurityAr._(_root);
 	@override late final _TranslationsTutorialsAr tutorials = _TranslationsTutorialsAr._(_root);
 	@override late final _TranslationsForumsAr forums = _TranslationsForumsAr._(_root);
+	@override late final _TranslationsStaffRatingsAr staff_ratings = _TranslationsStaffRatingsAr._(_root);
 	@override late final _TranslationsProfessorAr professor = _TranslationsProfessorAr._(_root);
 	@override late final _TranslationsRolesAr roles = _TranslationsRolesAr._(_root);
 	@override late final _TranslationsExtractedAr extracted = _TranslationsExtractedAr._(_root);
@@ -653,6 +654,23 @@ class _TranslationsForumsAr extends TranslationsForumsEn {
 	@override String get no_forums => 'لا توجد منتديات متاحة.';
 }
 
+// Path: staff_ratings
+class _TranslationsStaffRatingsAr extends TranslationsStaffRatingsEn {
+	_TranslationsStaffRatingsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String experience_prompt({required Object name}) => 'كيف كانت تجربتك مع ${name}؟';
+	@override String get general_performance => 'الأداء العام';
+	@override String get general_performance_help => 'أسلوب التدريس والتواصل والتوافر.';
+	@override String get curriculum_quality => 'جودة المنهج';
+	@override String get curriculum_quality_help => 'تحديث المواد ومدى ملاءمتها وتنظيمها.';
+	@override String get optional_comments => 'تعليقات اختيارية';
+	@override String get comment_hint => 'شارك تفاصيل إضافية...';
+	@override String rating_value({required Object rating}) => '${rating} من 5';
+}
+
 // Path: professor
 class _TranslationsProfessorAr extends TranslationsProfessorEn {
 	_TranslationsProfessorAr._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -994,6 +1012,7 @@ class _TranslationsAcademicAr extends TranslationsAcademicEn {
 	@override String get transcript_title => 'النص الأكاديمي';
 	@override String get attendance_title => 'حضور';
 	@override String get schedule_title => 'جدول';
+	@override String get schedule_builder => 'منشئ الجدول';
 	@override String get courses_title => 'دوراتي';
 	@override String get action_plan_title => 'خطة عمل الدرجة';
 	@override String get all_students => 'جميع الطلاب';
@@ -2554,6 +2573,16 @@ extension on TranslationsAr {
 			'tutorials.title' => 'التعليمات والدروس',
 			'forums.title' => 'المنتديات',
 			'forums.no_forums' => 'لا توجد منتديات متاحة.',
+			'staff_ratings.experience_prompt' => ({required Object name}) => 'كيف كانت تجربتك مع ${name}؟',
+			'staff_ratings.general_performance' => 'الأداء العام',
+			'staff_ratings.general_performance_help' => 'أسلوب التدريس والتواصل والتوافر.',
+			'staff_ratings.curriculum_quality' => 'جودة المنهج',
+			'staff_ratings.curriculum_quality_help' => 'تحديث المواد ومدى ملاءمتها وتنظيمها.',
+			'staff_ratings.optional_comments' => 'تعليقات اختيارية',
+			'staff_ratings.comment_hint' => 'شارك تفاصيل إضافية...',
+			_ => null,
+		} ?? switch (path) {
+			'staff_ratings.rating_value' => ({required Object rating}) => '${rating} من 5',
 			'professor.welcome_back_name' => ({required Object name}) => 'مرحباً بعودتك، ${name}',
 			'professor.active_tas_count' => ({required Object count}) => '${count} معيد حالي',
 			'professor.total_students_count' => ({required Object count}) => '${count} إجمالي الطلاب',
@@ -2561,8 +2590,6 @@ extension on TranslationsAr {
 			'professor.weekly_slots_count' => ({required Object count}) => '${count} مواعيد أسبوعية',
 			'professor.announcement_to' => ({required Object count}) => 'إرسال إعلان لـ ${count}',
 			'professor.preparing_announcement' => 'جاري تجهيز الإعلان...',
-			_ => null,
-		} ?? switch (path) {
 			'professor.no_groups' => 'لا توجد مجموعات',
 			'professor.select_all' => 'تحديد الكل',
 			'professor.deselect_all' => 'إلغاء التحديد',
@@ -2917,6 +2944,7 @@ extension on TranslationsAr {
 			'academic.transcript_title' => 'النص الأكاديمي',
 			'academic.attendance_title' => 'حضور',
 			'academic.schedule_title' => 'جدول',
+			'academic.schedule_builder' => 'منشئ الجدول',
 			'academic.courses_title' => 'دوراتي',
 			'academic.action_plan_title' => 'خطة عمل الدرجة',
 			'academic.all_students' => 'جميع الطلاب',
@@ -3066,6 +3094,8 @@ extension on TranslationsAr {
 			'academic.prof_john_doe' => 'البروفيسور جون دو',
 			'academic.programming_basics' => 'أساسيات البرمجة',
 			'academic.overall_progress' => 'التقدم الشامل',
+			_ => null,
+		} ?? switch (path) {
 			'academic.progress' => 'تقدم',
 			'academic.psychology' => 'علم النفس',
 			'academic.quick_actions' => 'إجراءات سريعة',
@@ -3075,8 +3105,6 @@ extension on TranslationsAr {
 			'academic.registration_requests' => 'طلبات التسجيل',
 			'academic.rating' => 'تصنيف',
 			'academic.score' => 'نتيجة',
-			_ => null,
-		} ?? switch (path) {
 			'academic.removed_successfully' => 'تمت الإزالة بنجاح',
 			'academic.select_a_ta_from_the_list_to_a' => 'حدد TA من القائمة لإضافتها',
 			'academic.shared_files' => 'الملفات المشتركة',

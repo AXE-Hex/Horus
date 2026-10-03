@@ -1,428 +1,257 @@
-import 'package:horus/core/router/back_navigation.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/router/back_navigation.dart';
+import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 import 'package:horus/features/institutional/data/models/institutional_models.dart';
 import 'package:horus/features/profiles/data/models/directory_profile_model.dart';
 import 'package:horus/features/profiles/data/repositories/profile_directory_repository.dart';
-import 'package:horus/features/academic/data/repositories/professor_repository.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:horus/core/theme/style_provider.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class DepartmentDetailScreen extends ConsumerWidget {
-  final DepartmentModel department;
-  final Color color;
-
   const DepartmentDetailScreen({
     super.key,
     required this.department,
     required this.color,
   });
 
+  final DepartmentModel department;
+  final Color color;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final appStyle = ref.watch(styleControllerProvider);
-    final isGlass = appStyle.value == AppStyle.glass;
     final isArabic = t.$meta.locale.languageCode == 'ar';
     final name = isArabic ? department.nameAr : department.nameEn;
-    final bio =
-        (isArabic ? department.descriptionAr : department.descriptionEn) ??
-        (isArabic ? 'لا توجد بيانات متاحة' : 'No data available');
+    final description = isArabic
+        ? department.descriptionAr
+        : department.descriptionEn;
+    final theme = Theme.of(context);
 
-    Widget content = CustomScrollView(
-      physics: const BouncingScrollPhysics(),
-      slivers: [
-        GlassSliverAppBar(
-          expandedHeight: 180,
-          pinned: true,
-          backgroundColor: isGlass ? Colors.transparent : color,
-          elevation: 0,
-          leading: IconButton(
-            icon: Container(
-              padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(
-                color: Colors.black.withValues(alpha: 0.2),
-                shape: BoxShape.circle,
+    return Scaffold(
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 960),
+          child: CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                pinned: true,
+                leading: IconButton(
+                  tooltip: t.shared.back,
+                  onPressed: () => context.backToHorus(),
+                  icon: const Icon(LucideIcons.arrowLeft),
+                ),
+                title: Text(name),
               ),
-              child: const Icon(LucideIcons.chevronLeft, color: Colors.white),
-            ),
-            onPressed: () => context.backToHorus(),
-          ),
-          flexibleSpace: FlexibleSpaceBar(
-            title: Text(
-              name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: GoogleFonts.outfit(
-                fontWeight: FontWeight.bold,
-                fontSize: 18,
-                color: Colors.white,
-              ),
-            ),
-            centerTitle: true,
-            background: Stack(
-              fit: StackFit.expand,
-              children: [
-                Container(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [color, color.withValues(alpha: 0.7)],
+              SliverPadding(
+                padding: const EdgeInsetsDirectional.fromSTEB(24, 16, 24, 32),
+                sliver: SliverList.list(
+                  children: [
+                    Text(
+                      t.extracted.description,
+                      style: theme.textTheme.titleLarge,
                     ),
-                  ),
+                    const SizedBox(height: 12),
+                    AppCard(
+                      variant: AppCardVariant.academic,
+                      child: Text(
+                        description?.trim().isNotEmpty == true
+                            ? description!
+                            : t.academic.no_data,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          color: description?.trim().isNotEmpty == true
+                              ? theme.colorScheme.onSurface
+                              : theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ),
+                    if (department.building != null ||
+                        department.floor != null) ...[
+                      const SizedBox(height: 24),
+                      AppCard(
+                        variant: AppCardVariant.standard,
+                        child: Wrap(
+                          spacing: 28,
+                          runSpacing: 12,
+                          children: [
+                            if (department.building != null)
+                              _DetailValue(
+                                label: t.extracted.building,
+                                value: department.building!,
+                              ),
+                            if (department.floor != null)
+                              _DetailValue(
+                                label: t.schedule.floor,
+                                value: department.floor.toString(),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 24),
+                    Text(
+                      t.colleges.details.head_of_dept,
+                      style: theme.textTheme.titleLarge,
+                    ),
+                    const SizedBox(height: 12),
+                    _DepartmentHeadCard(
+                      headId: department.headId,
+                      color: color,
+                    ),
+                  ],
                 ),
-                Positioned(
-                  right: -20,
-                  bottom: -20,
-                  child: Icon(
-                    LucideIcons.graduationCap,
-                    size: 200,
-                    color: Colors.white10,
-                  ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DetailValue extends StatelessWidget {
+  const _DetailValue({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: theme.textTheme.bodySmall?.copyWith(
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+        ),
+        Text(value, style: theme.textTheme.titleMedium),
+      ],
+    );
+  }
+}
+
+class _DepartmentHeadCard extends ConsumerWidget {
+  const _DepartmentHeadCard({required this.headId, required this.color});
+
+  final String? headId;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    if (headId == null) {
+      return AppCard(
+        variant: AppCardVariant.standard,
+        child: Row(
+          children: [
+            Icon(
+              LucideIcons.userRound,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(width: 12),
+            Expanded(child: Text(t.academic.no_data)),
+          ],
+        ),
+      );
+    }
+
+    final profileAsync = ref.watch(
+      profileDirectoryProvider(ProfileDirectoryFilter(profileId: headId)),
+    );
+    return profileAsync.when(
+      loading: () => const AppCard(child: HorusLoadingState(inline: true)),
+      error: (error, stackTrace) => HorusErrorState(
+        message: t.academic.error,
+        onRetry: () => ref.invalidate(
+          profileDirectoryProvider(ProfileDirectoryFilter(profileId: headId)),
+        ),
+      ),
+      data: (profiles) {
+        final profile = profiles
+            .where((candidate) => candidate.id == headId)
+            .firstOrNull;
+        if (profile == null) {
+          return HorusEmptyState(
+            icon: LucideIcons.userRound,
+            title: t.academic.no_data,
+          );
+        }
+        return _HeadIdentity(profile: profile, color: color);
+      },
+    );
+  }
+}
+
+class _HeadIdentity extends ConsumerWidget {
+  const _HeadIdentity({required this.profile, required this.color});
+
+  final DirectoryProfileModel profile;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isArabic = t.$meta.locale.languageCode == 'ar';
+    final name = isArabic
+        ? profile.fullNameAr ?? profile.fullName
+        : profile.fullName;
+    final ratingAsync = ref.watch(professorAverageRatingProvider(profile.id));
+    final theme = Theme.of(context);
+
+    return AppCard(
+      variant: AppCardVariant.academic,
+      child: Wrap(
+        spacing: 20,
+        runSpacing: 20,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          SizedBox(
+            width: 280,
+            child: Row(
+              children: [
+                CircleAvatar(
+                  radius: 26,
+                  foregroundImage: profile.avatarUrl == null
+                      ? null
+                      : NetworkImage(profile.avatarUrl!),
+                  child: profile.avatarUrl == null
+                      ? const Icon(LucideIcons.userRound)
+                      : null,
                 ),
-                Center(
-                  child: Icon(
-                    LucideIcons.binary,
-                    size: 60,
-                    color: Colors.white30,
+                const SizedBox(width: 12),
+                Expanded(child: Text(name, style: theme.textTheme.titleMedium)),
+              ],
+            ),
+          ),
+          ratingAsync.when(
+            loading: () => const SizedBox.square(
+              dimension: 20,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+            error: (error, stackTrace) => const SizedBox.shrink(),
+            data: (rating) => Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(LucideIcons.star, size: 18, color: color),
+                const SizedBox(width: 6),
+                Text('$rating / 5', style: theme.textTheme.bodyMedium),
+                const SizedBox(width: 6),
+                Text(
+                  t.academic.rating,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
               ],
             ),
           ),
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.all(24),
-          sliver: SliverList(
-            delegate: SliverChildListDelegate([
-              _buildSectionHeader(
-                isArabic ? 'تفاصيل القسم' : 'Department Details',
-                LucideIcons.info,
-                isGlass,
-              ),
-              const SizedBox(height: 10),
-              _buildBioText(bio, isGlass),
-              const SizedBox(height: 24),
-              _buildSectionHeader(
-                isArabic ? 'رئيس القسم' : 'Head of Department',
-                LucideIcons.award,
-                isGlass,
-              ),
-              const SizedBox(height: 12),
-              _buildHodSection(ref, color, isGlass),
-              const SizedBox(height: 80),
-            ]),
-          ),
-        ),
-      ],
-    );
-
-    return isGlass ? GlassScaffold(body: content) : Scaffold(body: content);
-  }
-
-  Widget _buildHodSection(WidgetRef ref, Color themeColor, bool isGlass) {
-    if (department.headId == null) {
-      return GlassContainer(
-        padding: const EdgeInsets.all(24),
-        borderRadius: BorderRadius.circular(24),
-        child: Center(
-          child: Column(
-            children: [
-              Icon(LucideIcons.userX, color: Colors.orangeAccent, size: 40),
-              SizedBox(height: 12),
-              Text(
-                t.$meta.locale.languageCode == 'ar'
-                    ? 'لم يتم تعيين رئيس'
-                    : 'No head assigned',
-                style: GoogleFonts.outfit(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                  color: isGlass ? Colors.white : Colors.black87,
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }
-
-    final usersAsync = ref.watch(
-      profileDirectoryProvider(
-        ProfileDirectoryFilter(profileId: department.headId),
+        ],
       ),
-    );
-
-    return usersAsync.when(
-      data: (users) {
-        final hod = users.firstWhere(
-          (u) => u.id == department.headId,
-          orElse: () => DirectoryProfileModel(
-            id: 'unknown',
-            fullName: 'Unknown',
-            roles: [],
-            createdAt: DateTime.now(),
-          ),
-        );
-
-        if (hod.id == 'unknown') return const SizedBox();
-
-        return _HoDIdentityCard(
-          hod: hod,
-          color: themeColor,
-          isGlass: isGlass,
-          department: department,
-        );
-      },
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (e, s) => const SizedBox(),
-    );
-  }
-
-  Widget _buildSectionHeader(String title, IconData icon, bool isGlass) {
-    return Row(
-      children: [
-        Icon(icon, size: 20, color: Colors.amber),
-        const SizedBox(width: 8),
-        Text(
-          title.toUpperCase(),
-          style: GoogleFonts.outfit(
-            fontSize: 14,
-            fontWeight: FontWeight.w900,
-            letterSpacing: 1.2,
-            color: isGlass ? Colors.white70 : Colors.black54,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildBioText(String text, bool isGlass) {
-    return Text(
-      text,
-      style: GoogleFonts.inter(
-        fontSize: 15,
-        height: 1.6,
-        color: isGlass ? Colors.white70 : Colors.black87,
-      ),
-    ).animate().fadeIn(duration: 600.ms).slideY(begin: 0.1, end: 0);
-  }
-}
-
-class _HoDIdentityCard extends ConsumerWidget {
-  final DirectoryProfileModel hod;
-  final DepartmentModel department;
-  final Color color;
-  final bool isGlass;
-
-  const _HoDIdentityCard({
-    required this.hod,
-    required this.department,
-    required this.color,
-    required this.isGlass,
-  });
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final ratingAsync = ref.watch(professorAverageRatingProvider(hod.id));
-
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(24),
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [color.withValues(alpha: 0.1), color.withValues(alpha: 0.05)],
-        ),
-        border: Border.all(color: color.withValues(alpha: 0.2), width: 1.2),
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(28),
-        child: Stack(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(20),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      CircleAvatar(
-                        radius: 28,
-                        backgroundImage: hod.avatarUrl != null
-                            ? NetworkImage(hod.avatarUrl!)
-                            : null,
-                        backgroundColor: color.withValues(alpha: 0.2),
-                        child: hod.avatarUrl == null
-                            ? Icon(LucideIcons.user, color: color, size: 28)
-                            : null,
-                      ),
-                      const SizedBox(width: 16),
-                      Expanded(child: _buildProfileSection()),
-                      if (department.officeSymbol != null)
-                        _buildChip('ID: ${department.officeSymbol}', color),
-                    ],
-                  ),
-                  const SizedBox(height: 20),
-                  const Divider(height: 24, color: Colors.white10),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _buildLocationStat(
-                          'Office',
-                          department.code ?? '---',
-                          LucideIcons.mapPin,
-                        ),
-                      ),
-                      Expanded(
-                        child: _buildLocationStat(
-                          t.extracted.building,
-                          department.building ?? '---',
-                          LucideIcons.building,
-                        ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: _buildLocationStat(
-                          'Floor',
-                          department.floor?.toString() ?? '---',
-                          LucideIcons.layers,
-                        ),
-                      ),
-                      Expanded(
-                        child: ratingAsync.when(
-                          data: (rating) => _buildRatingStat(rating),
-                          loading: () => const Center(
-                            child: SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(strokeWidth: 2),
-                            ),
-                          ),
-                          error: (_, stackTrace) => _buildRatingStat(null),
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildProfileSection() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          hod.fullName,
-          style: GoogleFonts.outfit(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
-          overflow: TextOverflow.ellipsis,
-        ),
-        Text(
-          t.$meta.locale.languageCode == 'ar'
-              ? 'رئيس القسم'
-              : 'Head of Department',
-          style: GoogleFonts.inter(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: color,
-            letterSpacing: 0.5,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildChip(String label, Color color) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.2),
-        borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: color.withValues(alpha: 0.3)),
-      ),
-      child: Text(
-        label,
-        style: GoogleFonts.inter(
-          fontSize: 10,
-          fontWeight: FontWeight.bold,
-          color: Colors.white,
-        ),
-      ),
-    );
-  }
-
-  Widget _buildLocationStat(String label, String value, IconData icon) {
-    return Row(
-      children: [
-        Icon(icon, size: 14, color: Colors.white38),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                label,
-                style: GoogleFonts.inter(fontSize: 10, color: Colors.white30),
-              ),
-              Text(
-                value,
-                style: GoogleFonts.outfit(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.white,
-                ),
-                overflow: TextOverflow.ellipsis,
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildRatingStat(double? rating) {
-    return Row(
-      children: [
-        const Icon(LucideIcons.star, size: 14, color: Colors.amber),
-        const SizedBox(width: 8),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              t.academic.rating,
-              style: GoogleFonts.inter(fontSize: 10, color: Colors.white30),
-            ),
-            Text(
-              rating == null ? '—' : '$rating / 5.0',
-              style: GoogleFonts.outfit(
-                fontSize: 13,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
-            ),
-          ],
-        ),
-      ],
     );
   }
 }

@@ -66,6 +66,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsTutorialsZh tutorials = _TranslationsTutorialsZh._(_root);
 	@override late final _TranslationsForumsZh forums = _TranslationsForumsZh._(_root);
 	@override late final _TranslationsFeedZh feed = _TranslationsFeedZh._(_root);
+	@override late final _TranslationsStaffRatingsZh staff_ratings = _TranslationsStaffRatingsZh._(_root);
 	@override late final _TranslationsProfessorZh professor = _TranslationsProfessorZh._(_root);
 	@override late final _TranslationsRolesZh roles = _TranslationsRolesZh._(_root);
 	@override late final _TranslationsAcademicZh academic = _TranslationsAcademicZh._(_root);
@@ -653,6 +654,23 @@ class _TranslationsFeedZh extends TranslationsFeedEn {
 	@override String get addToPost => '添加到动态';
 }
 
+// Path: staff_ratings
+class _TranslationsStaffRatingsZh extends TranslationsStaffRatingsEn {
+	_TranslationsStaffRatingsZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String experience_prompt({required Object name}) => '您对 ${name} 的体验如何？';
+	@override String get general_performance => '综合表现';
+	@override String get general_performance_help => '教学风格、沟通和可联系性。';
+	@override String get curriculum_quality => '课程质量';
+	@override String get curriculum_quality_help => '材料更新、相关性和结构。';
+	@override String get optional_comments => '可选评论';
+	@override String get comment_hint => '分享更多详情……';
+	@override String rating_value({required Object rating}) => '${rating} / 5';
+}
+
 // Path: professor
 class _TranslationsProfessorZh extends TranslationsProfessorEn {
 	_TranslationsProfessorZh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -723,6 +741,7 @@ class _TranslationsAcademicZh extends TranslationsAcademicEn {
 	@override String get action_plan_title => '学位行动计划';
 	@override String get attendance_title => '出席率';
 	@override String get schedule_title => '日程';
+	@override String get schedule_builder => '课表构建器';
 	@override String get all_students => '所有学生';
 	@override String get exam_schedule_title => '考试时间表';
 	@override String get tas => '助教';
@@ -2482,6 +2501,16 @@ extension on TranslationsZh {
 			'feed.manualLinkHint' => '粘贴链接',
 			'feed.contentHint' => '与大学社区分享动态…',
 			'feed.addToPost' => '添加到动态',
+			'staff_ratings.experience_prompt' => ({required Object name}) => '您对 ${name} 的体验如何？',
+			'staff_ratings.general_performance' => '综合表现',
+			'staff_ratings.general_performance_help' => '教学风格、沟通和可联系性。',
+			'staff_ratings.curriculum_quality' => '课程质量',
+			'staff_ratings.curriculum_quality_help' => '材料更新、相关性和结构。',
+			'staff_ratings.optional_comments' => '可选评论',
+			'staff_ratings.comment_hint' => '分享更多详情……',
+			_ => null,
+		} ?? switch (path) {
+			'staff_ratings.rating_value' => ({required Object rating}) => '${rating} / 5',
 			'professor.active_tas_count' => ({required Object count}) => '${count}主动 TA',
 			'professor.uploaded_files_count' => ({required Object count}) => '${count}上传的文件',
 			'professor.total_students_count' => ({required Object count}) => '${count}学生总数',
@@ -2489,8 +2518,6 @@ extension on TranslationsZh {
 			'professor.weekly_slots_count' => ({required Object count}) => '${count}每周时段',
 			'professor.select_all' => '选择全部',
 			'professor.announcement_to' => ({required Object count}) => '向${count}公告',
-			_ => null,
-		} ?? switch (path) {
 			'professor.no_groups' => '没有可用的组',
 			'professor.preparing_announcement' => '正在准备公告...',
 			'professor.selected_count' => ({required Object count}) => '${count}已选择',
@@ -2583,6 +2610,7 @@ extension on TranslationsZh {
 			'academic.action_plan_title' => '学位行动计划',
 			'academic.attendance_title' => '出席率',
 			'academic.schedule_title' => '日程',
+			'academic.schedule_builder' => '课表构建器',
 			'academic.all_students' => '所有学生',
 			'academic.exam_schedule_title' => '考试时间表',
 			'academic.tas' => '助教',
@@ -2994,6 +3022,8 @@ extension on TranslationsZh {
 			'students.aurora_theme' => '极光',
 			'students.neon_pulse_theme' => '霓虹灯脉冲',
 			'students.academic_section' => '学术的',
+			_ => null,
+		} ?? switch (path) {
 			'students.enrollment_section' => '注册',
 			'students.utilities_section' => '公用事业',
 			'students.transcript' => '成绩单',
@@ -3003,8 +3033,6 @@ extension on TranslationsZh {
 			'students.courses' => '课程',
 			'students.schedule' => '日程',
 			'students.action_plan' => '学位计划',
-			_ => null,
-		} ?? switch (path) {
 			'students.attendance' => '出席率',
 			'students.exam_schedule' => '考试时间表',
 			'students.invoices' => '发票',

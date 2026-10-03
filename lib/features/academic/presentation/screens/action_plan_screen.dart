@@ -1,230 +1,146 @@
-import 'package:horus/core/router/back_navigation.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
-import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:horus/core/theme/style_provider.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/router/back_navigation.dart';
+import 'package:horus/features/academic/data/models/academic_records.dart';
+import 'package:horus/features/academic/data/repositories/academic_repository.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import 'package:horus/features/academic/data/repositories/academic_repository.dart';
-import 'package:horus/features/academic/data/models/academic_records.dart';
-import 'package:horus/core/auth/auth_provider.dart';
-
 final actionPlanProvider =
-    FutureProvider.family<List<ActionPlanItemRecord>, String>((
-      ref,
-      studentId,
-    ) async {
-      return await ref
-          .read(academicRepositoryProvider)
-          .getActionPlan(studentId);
+    FutureProvider.family<List<ActionPlanItemRecord>, String>((ref, studentId) {
+      return ref.read(academicRepositoryProvider).getActionPlan(studentId);
     });
 
+/// Shows existing recorded plan rows without implying final S2 completion or
+/// GPA based progress semantics.
 class ActionPlanScreen extends ConsumerWidget {
   const ActionPlanScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isArabic = t.$meta.locale.languageCode == 'ar';
-    final appStyle = ref.watch(styleControllerProvider);
-    final isGlass = appStyle.value == AppStyle.glass;
-
-    final auth = ref.watch(authControllerProvider);
-    final studentId = auth.user?.id;
-
+    final studentId = ref.watch(authControllerProvider).user?.id;
     if (studentId == null) {
-      return const Scaffold(body: Center(child: Text('User not signed in')));
+      return HorusPageScaffold(
+        body: HorusEmptyState(
+          icon: LucideIcons.lockKeyhole,
+          title: t.academic.error,
+        ),
+      );
     }
 
-    final actionPlanAsync = ref.watch(actionPlanProvider(studentId));
-
-    return actionPlanAsync.when(
-      data: (records) {
-        final List<Map<String, dynamic>> timelineData = records.map((item) {
-          final isCompleted = item.status == ActionPlanStatus.passed;
-          final isInProgress = item.status == ActionPlanStatus.enrolled;
-          Color color = Colors.white24;
-          IconData icon = LucideIcons.circle;
-
-          if (isCompleted) {
-            color = const Color(0xFF10B981);
-            icon = LucideIcons.checkCircle;
-          } else if (isInProgress) {
-            color = const Color(0xFF6366F1);
-            icon = LucideIcons.playCircle;
-          }
-
-          return {
-            'title': 'Year ${item.year}',
-            'subtitle':
-                item.courseName ?? item.notes ?? t.academic.foundational_skills,
-            'status': item.status.name,
-            'progress': isCompleted ? 1.0 : (isInProgress ? 0.5 : 0.0),
-            'icon': icon,
-            'color': color,
-          };
-        }).toList();
-
-        final totalTasks = records.length;
-        final completedTasks = records
-            .where((item) => item.status == ActionPlanStatus.passed)
-            .length;
-
-        final double overallProgress = totalTasks > 0
-            ? (completedTasks / totalTasks)
-            : 0.0;
-        final int progressPercentage = (overallProgress * 100).toInt();
-
-        final body = CustomScrollView(
-          physics: const BouncingScrollPhysics(),
-          slivers: [
-            GlassSliverAppBar(
-              expandedHeight: 120,
-              floating: true,
-              pinned: true,
-              backgroundColor: Colors.transparent,
-              elevation: 0,
-              leading: IconButton(
-                icon: const Icon(LucideIcons.arrowLeft, color: Colors.white),
-                onPressed: () => context.backToHorus(),
-              ),
-              title: Text(
-                t.academic.action_plan,
-                style: GoogleFonts.outfit(
-                  fontWeight: FontWeight.w900,
-                  fontSize: 24,
-                  color: Colors.white,
-                  letterSpacing: 1.2,
+    final planAsync = ref.watch(actionPlanProvider(studentId));
+    return HorusPageScaffold(
+      maxContentWidth: 960,
+      applyPagePadding: false,
+      body: planAsync.when(
+        loading: () => const HorusLoadingState(),
+        error: (error, stackTrace) => HorusErrorState(
+          message: t.academic.error,
+          onRetry: () => ref.invalidate(actionPlanProvider(studentId)),
+        ),
+        data: (records) {
+          final totalTasks = records.length;
+          final completedTasks = records
+              .where((record) => record.status == ActionPlanStatus.passed)
+              .length;
+          final overallProgress = totalTasks > 0
+              ? completedTasks / totalTasks
+              : 0.0;
+          final progressPercentage = (overallProgress * 100).toInt();
+          return CustomScrollView(
+            slivers: [
+              SliverAppBar(
+                pinned: true,
+                leading: IconButton(
+                  tooltip: t.shared.back,
+                  onPressed: () => context.backToHorus(),
+                  icon: const Icon(LucideIcons.arrowLeft),
                 ),
+                title: Text(t.academic.action_plan),
               ),
-              centerTitle: true,
-            ),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 20,
+              if (records.isEmpty)
+                SliverFillRemaining(
+                  child: HorusEmptyState(
+                    icon: LucideIcons.route,
+                    title: t.academic.no_data,
+                    subtitle: t.shared.coming_soon,
+                  ),
+                )
+              else ...[
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(
+                      24,
+                      24,
+                      24,
+                      8,
+                    ),
+                    child: _LegacyProgressSummary(
+                      percentage: progressPercentage,
+                      progress: overallProgress,
+                    ),
+                  ),
                 ),
-                child: timelineData.isEmpty
-                    ? Center(
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 40),
-                          child: Text(
-                            t.academic.no_data,
-                            style: GoogleFonts.outfit(
-                              color: Colors.white60,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                      )
-                    : _buildProgressHeader(
-                        isArabic,
-                        progressPercentage,
-                        overallProgress,
-                      ),
-              ),
-            ),
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 20),
-              sliver: SliverList(
-                delegate: SliverChildBuilderDelegate((context, index) {
-                  return _TimelineItem(
-                    data: timelineData[index],
-                    isFirst: index == 0,
-                    isLast: index == timelineData.length - 1,
-                    index: index,
-                    isArabic: isArabic,
-                  );
-                }, childCount: timelineData.length),
-              ),
-            ),
-            const SliverToBoxAdapter(child: SizedBox(height: 100)),
-          ],
-        );
-
-        return isGlass ? GlassScaffold(body: body) : Scaffold(body: body);
-      },
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, stack) => Center(child: Text(t.academic.error)),
+                SliverPadding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(24, 16, 24, 32),
+                  sliver: SliverList.builder(
+                    itemCount: records.length,
+                    itemBuilder: (context, index) {
+                      final record = records[index];
+                      return Padding(
+                        padding: const EdgeInsetsDirectional.only(bottom: 10),
+                        child: _ActionPlanRow(record: record),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ],
+          );
+        },
+      ),
     );
   }
+}
 
-  Widget _buildProgressHeader(
-    bool isArabic,
-    int progressPercentage,
-    double overallProgress,
-  ) {
-    return GlassContainer(
-      borderRadius: BorderRadius.circular(32),
-      padding: const EdgeInsets.all(24),
+class _LegacyProgressSummary extends StatelessWidget {
+  const _LegacyProgressSummary({
+    required this.percentage,
+    required this.progress,
+  });
+
+  final int percentage;
+  final double progress;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return AppCard(
+      variant: AppCardVariant.academic,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    t.academic.overall_progress,
-                    style: GoogleFonts.outfit(
-                      color: Colors.white60,
-                      fontSize: 10,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 2,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    '$progressPercentage%',
-                    style: GoogleFonts.outfit(
-                      fontSize: 32,
-                      fontWeight: FontWeight.w900,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
+              Expanded(
+                child: Text(
+                  t.academic.overall_progress,
+                  style: theme.textTheme.titleMedium,
+                ),
               ),
-              const Icon(
-                LucideIcons.trendingUp,
-                color: Color(0xFF10B981),
-                size: 32,
-              ),
+              Text('$percentage%', style: theme.textTheme.titleMedium),
             ],
           ),
-          const SizedBox(height: 20),
-          ClipRRect(
-            borderRadius: BorderRadius.circular(10),
-            child: Container(
-              height: 12,
-              width: double.infinity,
-              color: Colors.white10,
-              child: Stack(
-                children: [
-                  Container(
-                    width: 300 * overallProgress,
-                    decoration: BoxDecoration(
-                      gradient: const LinearGradient(
-                        colors: [Color(0xFF6366F1), Color(0xFF10B981)],
-                      ),
-                      borderRadius: BorderRadius.circular(10),
-                      boxShadow: [
-                        BoxShadow(
-                          color: const Color(0xFF10B981).withValues(alpha: 0.5),
-                          blurRadius: 10,
-                        ),
-                      ],
-                    ),
-                  ).animate().shimmer(duration: 2.seconds),
-                ],
-              ),
-            ),
+          const SizedBox(height: 12),
+          LinearProgressIndicator(
+            value: progress,
+            semanticsLabel: t.academic.overall_progress,
           ),
         ],
       ),
@@ -232,163 +148,61 @@ class ActionPlanScreen extends ConsumerWidget {
   }
 }
 
-class _TimelineItem extends StatelessWidget {
-  final Map<String, dynamic> data;
-  final bool isFirst;
-  final bool isLast;
-  final int index;
-  final bool isArabic;
+class _ActionPlanRow extends StatelessWidget {
+  const _ActionPlanRow({required this.record});
 
-  const _TimelineItem({
-    required this.data,
-    required this.isFirst,
-    required this.isLast,
-    required this.index,
-    required this.isArabic,
-  });
+  final ActionPlanItemRecord record;
 
   @override
   Widget build(BuildContext context) {
-    final status = data['status'] as String;
-    final isCompleted = status == 'completed';
-    final isInProgress = status == 'in_progress';
-    final color = data['color'] as Color;
-
-    return IntrinsicHeight(
+    final theme = Theme.of(context);
+    final title =
+        record.courseName ?? record.notes ?? t.academic.foundational_skills;
+    final yearLabel = switch (record.year) {
+      1 => t.academic.year_1,
+      2 => t.academic.year_2,
+      3 => t.academic.year_3,
+      4 => t.academic.year_4,
+      _ => '${t.enrollment.academic_year} ${record.year}',
+    };
+    final statusIcon = switch (record.status) {
+      ActionPlanStatus.passed => LucideIcons.circleCheck,
+      ActionPlanStatus.enrolled => LucideIcons.circlePlay,
+      _ => LucideIcons.circle,
+    };
+    final statusColor = switch (record.status) {
+      ActionPlanStatus.passed => theme.colorScheme.tertiary,
+      ActionPlanStatus.enrolled => theme.colorScheme.primary,
+      _ => theme.colorScheme.onSurfaceVariant,
+    };
+    return AppCard(
+      variant: AppCardVariant.academic,
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildLine(isFirst, isLast, isCompleted, isInProgress, color),
-          const SizedBox(width: 20),
+          Icon(statusIcon, color: statusColor),
+          const SizedBox(width: 12),
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.only(bottom: 24),
-              child: _buildCard(isCompleted, isInProgress, color),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(yearLabel, style: theme.textTheme.titleMedium),
+                const SizedBox(height: 4),
+                Text(
+                  '$title · ${record.semester}',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
             ),
           ),
+          Text(record.year.toString(), style: theme.textTheme.labelLarge),
+          if (record.gradeLetter != null) ...[
+            const SizedBox(width: 12),
+            Text(record.gradeLetter!, style: theme.textTheme.titleMedium),
+          ],
         ],
       ),
     );
-  }
-
-  Widget _buildLine(
-    bool isFirst,
-    bool isLast,
-    bool isCompleted,
-    bool isInProgress,
-    Color color,
-  ) {
-    return Column(
-      children: [
-        if (!isFirst)
-          Container(
-            width: 2,
-            height: 20,
-            color: isCompleted ? color : Colors.white10,
-          ),
-        Container(
-          width: 24,
-          height: 24,
-          decoration: BoxDecoration(
-            color: isCompleted
-                ? color
-                : (isInProgress ? Colors.white : Colors.white10),
-            shape: BoxShape.circle,
-            border: Border.all(
-              color: isCompleted || isInProgress ? color : Colors.white24,
-              width: 2,
-            ),
-            boxShadow: isCompleted || isInProgress
-                ? [
-                    BoxShadow(
-                      color: color.withValues(alpha: 0.5),
-                      blurRadius: 10,
-                    ),
-                  ]
-                : null,
-          ),
-          child: Icon(
-            isCompleted
-                ? LucideIcons.check
-                : (isInProgress ? LucideIcons.play : LucideIcons.lock),
-            size: 14,
-            color: isCompleted || isInProgress ? Colors.black : Colors.white24,
-          ),
-        ),
-        if (!isLast)
-          Expanded(
-            child: Container(
-              width: 2,
-              color: isCompleted ? color : Colors.white10,
-            ),
-          ),
-      ],
-    );
-  }
-
-  Widget _buildCard(bool isCompleted, bool isInProgress, Color color) {
-    return GlassContainer(
-          borderRadius: BorderRadius.circular(24),
-          padding: const EdgeInsets.all(20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(10),
-                    decoration: BoxDecoration(
-                      color: isCompleted || isInProgress
-                          ? color.withValues(alpha: 0.15)
-                          : Colors.white10,
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: Icon(
-                      data['icon'] as IconData,
-                      color: isCompleted || isInProgress
-                          ? color
-                          : Colors.white24,
-                      size: 20,
-                    ),
-                  ),
-                  const SizedBox(width: 16),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          data['title'] as String,
-                          style: GoogleFonts.outfit(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                            color: isCompleted || isInProgress
-                                ? Colors.white
-                                : Colors.white38,
-                          ),
-                        ),
-                        Text(
-                          data['subtitle'] as String,
-                          style: GoogleFonts.inter(
-                            fontSize: 12,
-                            color: Colors.white38,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  if (isCompleted)
-                    const Icon(
-                      LucideIcons.shieldCheck,
-                      color: Color(0xFF10B981),
-                      size: 20,
-                    ),
-                ],
-              ),
-            ],
-          ),
-        )
-        .animate(delay: (index * 150).ms)
-        .fadeIn(duration: 600.ms)
-        .slideX(begin: 0.1, end: 0);
   }
 }

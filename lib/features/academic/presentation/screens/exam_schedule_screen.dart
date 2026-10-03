@@ -1,14 +1,11 @@
 import 'package:horus/core/router/back_navigation.dart';
 import 'dart:async';
 
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:horus/core/theme/style_provider.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
+import 'package:horus/shared/widgets/app_card.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -38,15 +35,18 @@ class ExamScheduleScreen extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isArabic = t.$meta.locale.languageCode == 'ar';
-    final isGlass = ref.watch(styleControllerProvider).value == AppStyle.glass;
     final selectedDate = useState<DateTime?>(null);
     final semesterAsync = ref.watch(currentSemesterProvider);
 
     return semesterAsync.when(
       data: (semester) {
         if (semester == null) {
-          return Scaffold(body: Center(child: Text(t.academic.no_data)));
+          return HorusPageScaffold(
+            body: HorusEmptyState(
+              icon: LucideIcons.calendarDays,
+              title: t.academic.no_data,
+            ),
+          );
         }
         final examsAsync = ref.watch(examScheduleProvider(semester.code));
 
@@ -54,28 +54,11 @@ class ExamScheduleScreen extends HookConsumerWidget {
           data: (rawData) {
             final exams = rawData.map((e) {
               final id = e.courseCode ?? e.courseId;
-              Color color = const Color(0xFF6366F1);
-              IconData icon = LucideIcons.book;
-
-              if (id.startsWith('CS')) {
-                color = const Color(0xFF10B981);
-                icon = LucideIcons.cpu;
-              } else if (id.startsWith('HU')) {
-                color = const Color(0xFFF59E0B);
-                icon = LucideIcons.shieldCheck;
-              } else if (id.startsWith('MA')) {
-                color = const Color(0xFFEC4899);
-                icon = LucideIcons.functionSquare;
-              }
-
               return {
                 'id': id,
-                'subject': e.courseName ?? t.academic.artificial_intelligence,
+                'subject': e.courseName ?? id,
                 'dateTime': e.examDate,
-                'seat': 'TBD',
-                'room': e.room ?? 'TBD',
-                'color': color,
-                'icon': icon,
+                'room': e.room,
               };
             }).toList();
 
@@ -97,29 +80,14 @@ class ExamScheduleScreen extends HookConsumerWidget {
             final body = CustomScrollView(
               physics: const BouncingScrollPhysics(),
               slivers: [
-                GlassSliverAppBar(
-                  expandedHeight: 120,
-                  floating: true,
+                SliverAppBar(
                   pinned: true,
-                  backgroundColor: Colors.transparent,
-                  elevation: 0,
                   leading: IconButton(
-                    icon: const Icon(
-                      LucideIcons.arrowLeft,
-                      color: Colors.white,
-                    ),
+                    tooltip: t.shared.back,
+                    icon: const Icon(LucideIcons.arrowLeft),
                     onPressed: () => context.backToHorus(),
                   ),
-                  title: Text(
-                    t.academic.exam_schedule,
-                    style: GoogleFonts.outfit(
-                      fontWeight: FontWeight.w900,
-                      fontSize: 24,
-                      color: Colors.white,
-                      letterSpacing: 1.2,
-                    ),
-                  ),
-                  centerTitle: true,
+                  title: Text(t.academic.exam_schedule),
                 ),
                 SliverToBoxAdapter(
                   child: Padding(
@@ -131,7 +99,6 @@ class ExamScheduleScreen extends HookConsumerWidget {
                         ? const SizedBox.shrink()
                         : _ExamCountdown(
                             nextExam: exams.first['dateTime'] as DateTime,
-                            isArabic: isArabic,
                           ),
                   ),
                 ),
@@ -142,30 +109,15 @@ class ExamScheduleScreen extends HookConsumerWidget {
                       dates: examDates,
                       selectedDate: selectedDate.value,
                       onDateSelected: (date) => selectedDate.value = date,
-                      isArabic: isArabic,
                     ),
                   ),
                 ),
                 if (filteredExams.isEmpty)
                   SliverFillRemaining(
                     child: Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            LucideIcons.calendarX,
-                            size: 64,
-                            color: Colors.white10,
-                          ),
-                          const SizedBox(height: 20),
-                          Text(
-                            t.academic.no_exams_on_this_day,
-                            style: GoogleFonts.outfit(
-                              color: Colors.white38,
-                              fontSize: 16,
-                            ),
-                          ),
-                        ],
+                      child: HorusEmptyState(
+                        icon: LucideIcons.calendarX,
+                        title: t.academic.no_exams_on_this_day,
                       ),
                     ),
                   )
@@ -175,11 +127,7 @@ class ExamScheduleScreen extends HookConsumerWidget {
                     sliver: SliverList(
                       delegate: SliverChildBuilderDelegate((context, index) {
                         final exam = filteredExams[index];
-                        return _ExamCard(
-                          exam: exam,
-                          isArabic: isArabic,
-                          index: index,
-                        );
+                        return _ExamCard(exam: exam);
                       }, childCount: filteredExams.length),
                     ),
                   ),
@@ -187,7 +135,11 @@ class ExamScheduleScreen extends HookConsumerWidget {
               ],
             );
 
-            return isGlass ? GlassScaffold(body: body) : Scaffold(body: body);
+            return HorusPageScaffold(
+              maxContentWidth: 960,
+              applyPagePadding: false,
+              body: body,
+            );
           },
           loading: () => const HorusLoadingState(),
           error: (_, _) => HorusErrorState(

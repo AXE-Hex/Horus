@@ -1,79 +1,100 @@
-import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:horus/core/theme/style_provider.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:horus/core/constants/colleges_data.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-class CollegesScreen extends ConsumerStatefulWidget {
-  final bool isOnboarding;
-
+class CollegesScreen extends StatelessWidget {
   const CollegesScreen({super.key, this.isOnboarding = true});
 
-  @override
-  ConsumerState<CollegesScreen> createState() => _CollegesScreenState();
-}
+  final bool isOnboarding;
 
-class _CollegesScreenState extends ConsumerState<CollegesScreen> {
   @override
   Widget build(BuildContext context) {
-    final appStyle = ref.watch(styleControllerProvider);
-    final isGlass = appStyle.value == AppStyle.glass;
     final isArabic = t.$meta.locale.languageCode == 'ar';
-
-    Widget content = CustomScrollView(
-      physics: const BouncingScrollPhysics(),
+    final content = CustomScrollView(
       slivers: [
-        SliverToBoxAdapter(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(24, 60, 24, 20),
+        SliverPadding(
+          padding: const EdgeInsetsDirectional.fromSTEB(24, 28, 24, 16),
+          sliver: SliverToBoxAdapter(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   t.onboarding.faculties_directory.title,
-                  style: GoogleFonts.outfit(
-                    fontSize: 32,
-                    fontWeight: FontWeight.bold,
-                    color: isGlass
-                        ? Colors.white
-                        : Theme.of(context).colorScheme.onSurface,
-                  ),
-                ).animate().fadeIn().slideX(begin: -0.2),
+                  style: Theme.of(context).textTheme.headlineMedium,
+                ),
                 const SizedBox(height: 8),
                 Text(
                   t.onboarding.faculties_directory.subtitle,
-                  style: GoogleFonts.outfit(
-                    fontSize: 16,
-                    color: isGlass ? Colors.white70 : Colors.grey,
+                  style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
-                ).animate().fadeIn(delay: 200.ms).slideX(begin: -0.1),
+                ),
               ],
             ),
           ),
         ),
         SliverPadding(
-          padding: const EdgeInsets.fromLTRB(24, 0, 24, 120),
+          padding: const EdgeInsetsDirectional.fromSTEB(24, 8, 24, 32),
           sliver: SliverGrid(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              mainAxisSpacing: 20,
-              crossAxisSpacing: 20,
-              childAspectRatio: 0.85,
+            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+              maxCrossAxisExtent: 400,
+              mainAxisExtent: 116,
+              mainAxisSpacing: 12,
+              crossAxisSpacing: 12,
             ),
             delegate: SliverChildBuilderDelegate((context, index) {
               final college = allColleges[index];
-              return _buildCollegeCard(
-                context,
-                college,
-                index,
-                isGlass,
-                isArabic,
+              final title = isArabic ? college.nameAr : college.nameEn;
+              return AppCard(
+                variant: AppCardVariant.academic,
+                padding: EdgeInsets.zero,
+                onTap: () => context.push('/college-portal', extra: college),
+                child: Semantics(
+                  button: true,
+                  label: title,
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: 16,
+                      vertical: 14,
+                    ),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: 48,
+                          height: 48,
+                          decoration: BoxDecoration(
+                            color: college.themeColor.withValues(alpha: 0.12),
+                            borderRadius: BorderRadius.circular(14),
+                          ),
+                          child: Icon(
+                            LucideIcons.school,
+                            color: college.themeColor,
+                          ),
+                        ),
+                        const SizedBox(width: 14),
+                        Expanded(
+                          child: Text(
+                            title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Icon(
+                          Directionality.of(context) == TextDirection.rtl
+                              ? LucideIcons.chevronLeft
+                              : LucideIcons.chevronRight,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
               );
             }, childCount: allColleges.length),
           ),
@@ -81,109 +102,19 @@ class _CollegesScreenState extends ConsumerState<CollegesScreen> {
       ],
     );
 
-    if (widget.isOnboarding) {
-      return isGlass ? GlassScaffold(body: content) : Scaffold(body: content);
+    if (!isOnboarding) {
+      return Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 1200),
+          child: SizedBox(width: double.infinity, child: content),
+        ),
+      );
     }
-    return content;
-  }
 
-  void _onCollegeTap(StaticCollegeData college) {
-    context.push('/college-portal', extra: college);
-  }
-
-  Widget _buildCollegeCard(
-    BuildContext context,
-    StaticCollegeData college,
-    int index,
-    bool isGlass,
-    bool isArabic,
-  ) {
-    final color = college.themeColor;
-    final title = isArabic ? college.nameAr : college.nameEn;
-
-    final cardContent = Stack(
-      children: [
-        Positioned.fill(
-          child: Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  color.withValues(alpha: 0.2),
-                  color.withValues(alpha: 0.05),
-                ],
-              ),
-            ),
-            child: Center(
-              child: Opacity(
-                opacity: 0.2,
-                child: Icon(LucideIcons.school, size: 60, color: color),
-              ),
-            ),
-          ),
-        ),
-        Positioned(
-          bottom: 0,
-          left: 0,
-          right: 0,
-          child: Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Colors.transparent,
-                  isGlass
-                      ? Colors.black.withValues(alpha: 0.8)
-                      : Colors.black.withValues(alpha: 0.6),
-                ],
-              ),
-            ),
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: GoogleFonts.outfit(
-                fontSize: 14,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-              ),
-            ),
-          ),
-        ),
-      ],
+    return HorusPageScaffold(
+      maxContentWidth: 1200,
+      applyPagePadding: false,
+      body: content,
     );
-
-    final wrapper = isGlass
-        ? GlassContainer(
-            borderRadius: BorderRadius.circular(30),
-            padding: EdgeInsets.zero,
-            child: cardContent,
-          )
-        : Container(
-            clipBehavior: Clip.antiAlias,
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(24),
-              boxShadow: [
-                BoxShadow(
-                  color: color.withValues(alpha: 0.1),
-                  blurRadius: 15,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-            ),
-            child: cardContent,
-          );
-
-    return GestureDetector(onTap: () => _onCollegeTap(college), child: wrapper)
-        .animate()
-        .fadeIn(delay: Duration(milliseconds: 50 * index))
-        .scale(
-          begin: const Offset(0.9, 0.9),
-          end: const Offset(1, 1),
-          curve: Curves.easeOutBack,
-        );
   }
 }

@@ -605,6 +605,16 @@
     "title": "Forums",
     "no_forums": "No forums are available."
   },
+  "staff_ratings": {
+    "experience_prompt": "How was your experience with ${name}?",
+    "general_performance": "General Performance",
+    "general_performance_help": "Teaching style, communication, and availability.",
+    "curriculum_quality": "Curriculum Quality",
+    "curriculum_quality_help": "Material updates, relevance, and structure.",
+    "optional_comments": "Optional Comments",
+    "comment_hint": "Share more details...",
+    "rating_value": "${rating} out of 5"
+  },
   "professor": {
     "welcome_back_name": "Welcome back, ${name}",
     "active_tas_count": "${count} Active TAs",
@@ -722,6 +732,7 @@
     "subject_results_title": "Subject Results",
     "attendance_title": "Attendance",
     "schedule_title": "Schedule",
+    "schedule_builder": "Schedule Builder",
     "exam_schedule_title": "Exam Schedule",
     "all_students": "All Students",
     "groups": "Groups",
