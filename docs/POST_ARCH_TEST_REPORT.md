@@ -1,6 +1,6 @@
 # POST-ARCH Test and Validation Report
 
-Validation was run against the post-cleanup working tree on branch `feat/s1-student-registration`, based on HEAD `56d54c57530f8f904f2a6aa077b9a0914f89cc7c`. The audit and cleanup are uncommitted; no commit or push was made.
+Validation was run against the post-cleanup working tree on branch `feat/s1-student-registration`, based on HEAD `56d54c57530f8f904f2a6aa077b9a0914f89cc7c`. The work was committed as `25d7b27` (source/tests) and `29f1ea7` (audit/evidence). No push was made.
 
 ## Automated checks
 
@@ -39,5 +39,5 @@ Gradle initially could not start in the restricted sandbox because its local fil
 - The tests include primary shell, authorization/route, registration/Schedule Builder, Feed, Messages, Courses, University, Profile/More, localization/theme and reduced-motion coverage.
 - Database/schema and production services were not modified or contacted.
 - S2 and S3 were not started.
-- The branch HEAD remains `56d54c57530f8f904f2a6aa077b9a0914f89cc7c`.
+- The validated source tree is the tree recorded by commits `25d7b27` and `29f1ea7`.
 - Unrelated logo files, user-admin forensic evidence and `flutter run.md` remain untouched and unstaged.
