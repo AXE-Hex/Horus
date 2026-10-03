@@ -581,6 +581,50 @@ class _TranslationsFeedZh extends TranslationsFeedEn {
 	@override String get likes => '喜欢';
 	@override String get hours_ago => '几小时前';
 	@override String get caption_sample => '这是帖子的示例标题';
+	@override String get title => '动态';
+	@override String get latestUpdates => '最新动态';
+	@override String get searchUnavailable => '暂不支持搜索动态';
+	@override String get filterUnavailable => '暂不支持筛选动态';
+	@override String get createPost => '发布动态';
+	@override String get addImage => '添加图片';
+	@override String get addVideo => '添加视频';
+	@override String get emptyTitle => '暂无动态';
+	@override String get emptyMessage => '与大学社区分享第一条动态。';
+	@override String get officialAnnouncement => '官方公告';
+	@override String get userFallback => '用户';
+	@override String get collegeFallback => '学院';
+	@override String get showMore => '展开';
+	@override String get showLess => '收起';
+	@override String get like => '点赞';
+	@override String get comment => '评论';
+	@override String get comments => '条评论';
+	@override String get shareUnavailable => '暂不支持分享';
+	@override String get nonAuthorOptionsUnavailable => '此动态的更多选项暂不可用。';
+	@override String get share => '分享';
+	@override String get mediaUnavailable => '媒体不可用';
+	@override String get openMedia => '打开媒体';
+	@override String get deletePostTitle => '删除动态？';
+	@override String get deletePostConfirmation => '确定要删除这条动态吗？';
+	@override String get commentsTitle => '评论';
+	@override String get noComments => '暂无评论';
+	@override String get firstComment => '来发表第一条评论吧。';
+	@override String get addComment => '添加评论';
+	@override String get submitComment => '发送评论';
+	@override String get shareThoughts => '与大学社区分享动态…';
+	@override String get roleRector => '校长';
+	@override String get roleDean => '院长';
+	@override String get roleProfessor => '教授';
+	@override String get roleTa => '助教';
+	@override String get roleStudent => '学生';
+	@override String get postingAsAnnouncement => '作为官方公告发布';
+	@override String get publicAudience => '公开';
+	@override String get asCollege => '以学院身份发布';
+	@override String get mention => '提及';
+	@override String get chooseCollege => '选择学院';
+	@override String get department => '院系';
+	@override String get manualLinkHint => '粘贴链接';
+	@override String get contentHint => '与大学社区分享动态…';
+	@override String get addToPost => '添加到动态';
 }
 
 // Path: professor
@@ -2441,6 +2485,50 @@ extension on TranslationsZh {
 			'feed.likes' => '喜欢',
 			'feed.hours_ago' => '几小时前',
 			'feed.caption_sample' => '这是帖子的示例标题',
+			'feed.title' => '动态',
+			'feed.latestUpdates' => '最新动态',
+			'feed.searchUnavailable' => '暂不支持搜索动态',
+			'feed.filterUnavailable' => '暂不支持筛选动态',
+			'feed.createPost' => '发布动态',
+			'feed.addImage' => '添加图片',
+			'feed.addVideo' => '添加视频',
+			'feed.emptyTitle' => '暂无动态',
+			'feed.emptyMessage' => '与大学社区分享第一条动态。',
+			'feed.officialAnnouncement' => '官方公告',
+			'feed.userFallback' => '用户',
+			'feed.collegeFallback' => '学院',
+			'feed.showMore' => '展开',
+			'feed.showLess' => '收起',
+			'feed.like' => '点赞',
+			'feed.comment' => '评论',
+			'feed.comments' => '条评论',
+			'feed.shareUnavailable' => '暂不支持分享',
+			'feed.nonAuthorOptionsUnavailable' => '此动态的更多选项暂不可用。',
+			'feed.share' => '分享',
+			'feed.mediaUnavailable' => '媒体不可用',
+			'feed.openMedia' => '打开媒体',
+			'feed.deletePostTitle' => '删除动态？',
+			'feed.deletePostConfirmation' => '确定要删除这条动态吗？',
+			'feed.commentsTitle' => '评论',
+			'feed.noComments' => '暂无评论',
+			'feed.firstComment' => '来发表第一条评论吧。',
+			'feed.addComment' => '添加评论',
+			'feed.submitComment' => '发送评论',
+			'feed.shareThoughts' => '与大学社区分享动态…',
+			'feed.roleRector' => '校长',
+			'feed.roleDean' => '院长',
+			'feed.roleProfessor' => '教授',
+			'feed.roleTa' => '助教',
+			'feed.roleStudent' => '学生',
+			'feed.postingAsAnnouncement' => '作为官方公告发布',
+			'feed.publicAudience' => '公开',
+			'feed.asCollege' => '以学院身份发布',
+			'feed.mention' => '提及',
+			'feed.chooseCollege' => '选择学院',
+			'feed.department' => '院系',
+			'feed.manualLinkHint' => '粘贴链接',
+			'feed.contentHint' => '与大学社区分享动态…',
+			'feed.addToPost' => '添加到动态',
 			'professor.dashboard_title' => '教授仪表板',
 			'professor.active_tas_count' => ({required Object count}) => '${count}主动 TA',
 			'professor.uploaded_files_count' => ({required Object count}) => '${count}上传的文件',
@@ -2450,6 +2538,8 @@ extension on TranslationsZh {
 			'professor.select_all' => '选择全部',
 			'professor.announcement_to' => ({required Object count}) => '向${count}公告',
 			'professor.no_groups' => '没有可用的组',
+			_ => null,
+		} ?? switch (path) {
 			'professor.preparing_announcement' => '正在准备公告...',
 			'professor.selected_count' => ({required Object count}) => '${count}已选择',
 			'professor.activating' => ({required Object target}) => '激活：${target}',
@@ -2494,8 +2584,6 @@ extension on TranslationsZh {
 			'roles.names.department_head' => '系主任',
 			'roles.names.professor' => '教授/讲师',
 			'roles.names.lecturer' => '讲师',
-			_ => null,
-		} ?? switch (path) {
 			'roles.names.teaching_assistant' => '助教',
 			'roles.names.registrar_officer' => '登记官',
 			'roles.names.academic_advisor' => '学术顾问',
@@ -2964,6 +3052,8 @@ extension on TranslationsZh {
 			'students.grades' => '成绩',
 			'students.courses' => '课程',
 			'students.schedule' => '日程',
+			_ => null,
+		} ?? switch (path) {
 			'students.action_plan' => '学位计划',
 			'students.attendance' => '出席率',
 			'students.exam_schedule' => '考试时间表',
@@ -3008,8 +3098,6 @@ extension on TranslationsZh {
 			'students.settings' => '设置',
 			'students.smart_digital_id' => '智能数字身份证',
 			'students.id_unavailable' => '此账户暂无电子身份信息。',
-			_ => null,
-		} ?? switch (path) {
 			'students.student' => '学生',
 			'students.status' => '地位',
 			'students.utilities' => '公用事业',

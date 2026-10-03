@@ -208,6 +208,50 @@ class _TranslationsFeedAr extends TranslationsFeedEn {
 	@override String get likes => 'إعجابات';
 	@override String get caption_sample => 'هذا مثال لشرح المنشور';
 	@override String get hours_ago => 'منذ ساعتين';
+	@override String get title => 'المنشورات';
+	@override String get latestUpdates => 'آخر التحديثات';
+	@override String get searchUnavailable => 'البحث في المنشورات غير متاح حالياً';
+	@override String get filterUnavailable => 'تصفية المنشورات غير متاحة حالياً';
+	@override String get createPost => 'إنشاء منشور';
+	@override String get addImage => 'إضافة صور';
+	@override String get addVideo => 'إضافة فيديو';
+	@override String get emptyTitle => 'لا توجد منشورات بعد';
+	@override String get emptyMessage => 'كن أول من يشارك شيئاً مع مجتمع الجامعة.';
+	@override String get officialAnnouncement => 'إعلان رسمي';
+	@override String get userFallback => 'مستخدم';
+	@override String get collegeFallback => 'الكلية';
+	@override String get showMore => 'عرض المزيد';
+	@override String get showLess => 'عرض أقل';
+	@override String get like => 'إعجاب';
+	@override String get comment => 'تعليق';
+	@override String get comments => 'تعليقات';
+	@override String get shareUnavailable => 'المشاركة غير متاحة حالياً';
+	@override String get nonAuthorOptionsUnavailable => 'خيارات هذا المنشور غير متاحة.';
+	@override String get share => 'مشاركة';
+	@override String get mediaUnavailable => 'الوسائط غير متاحة';
+	@override String get openMedia => 'فتح الوسائط';
+	@override String get deletePostTitle => 'حذف المنشور؟';
+	@override String get deletePostConfirmation => 'هل تريد بالتأكيد حذف هذا المنشور؟';
+	@override String get commentsTitle => 'التعليقات';
+	@override String get noComments => 'لا توجد تعليقات بعد';
+	@override String get firstComment => 'كن أول من يعلق.';
+	@override String get addComment => 'أضف تعليقاً';
+	@override String get submitComment => 'إرسال التعليق';
+	@override String get shareThoughts => 'شارك تحديثاً مع مجتمع الجامعة…';
+	@override String get roleRector => 'رئيس الجامعة';
+	@override String get roleDean => 'عميد';
+	@override String get roleProfessor => 'أستاذ';
+	@override String get roleTa => 'معيد';
+	@override String get roleStudent => 'طالب';
+	@override String get postingAsAnnouncement => 'النشر كإعلان رسمي';
+	@override String get publicAudience => 'عام';
+	@override String get asCollege => 'باسم الكلية';
+	@override String get mention => 'ذكر';
+	@override String get chooseCollege => 'اختر كلية';
+	@override String get department => 'القسم';
+	@override String get manualLinkHint => 'الصق رابطاً';
+	@override String get contentHint => 'شارك تحديثاً مع مجتمع الجامعة…';
+	@override String get addToPost => 'إضافة إلى المنشور';
 }
 
 // Path: dashboard
@@ -2188,6 +2232,50 @@ extension on TranslationsAr {
 			'feed.likes' => 'إعجابات',
 			'feed.caption_sample' => 'هذا مثال لشرح المنشور',
 			'feed.hours_ago' => 'منذ ساعتين',
+			'feed.title' => 'المنشورات',
+			'feed.latestUpdates' => 'آخر التحديثات',
+			'feed.searchUnavailable' => 'البحث في المنشورات غير متاح حالياً',
+			'feed.filterUnavailable' => 'تصفية المنشورات غير متاحة حالياً',
+			'feed.createPost' => 'إنشاء منشور',
+			'feed.addImage' => 'إضافة صور',
+			'feed.addVideo' => 'إضافة فيديو',
+			'feed.emptyTitle' => 'لا توجد منشورات بعد',
+			'feed.emptyMessage' => 'كن أول من يشارك شيئاً مع مجتمع الجامعة.',
+			'feed.officialAnnouncement' => 'إعلان رسمي',
+			'feed.userFallback' => 'مستخدم',
+			'feed.collegeFallback' => 'الكلية',
+			'feed.showMore' => 'عرض المزيد',
+			'feed.showLess' => 'عرض أقل',
+			'feed.like' => 'إعجاب',
+			'feed.comment' => 'تعليق',
+			'feed.comments' => 'تعليقات',
+			'feed.shareUnavailable' => 'المشاركة غير متاحة حالياً',
+			'feed.nonAuthorOptionsUnavailable' => 'خيارات هذا المنشور غير متاحة.',
+			'feed.share' => 'مشاركة',
+			'feed.mediaUnavailable' => 'الوسائط غير متاحة',
+			'feed.openMedia' => 'فتح الوسائط',
+			'feed.deletePostTitle' => 'حذف المنشور؟',
+			'feed.deletePostConfirmation' => 'هل تريد بالتأكيد حذف هذا المنشور؟',
+			'feed.commentsTitle' => 'التعليقات',
+			'feed.noComments' => 'لا توجد تعليقات بعد',
+			'feed.firstComment' => 'كن أول من يعلق.',
+			'feed.addComment' => 'أضف تعليقاً',
+			'feed.submitComment' => 'إرسال التعليق',
+			'feed.shareThoughts' => 'شارك تحديثاً مع مجتمع الجامعة…',
+			'feed.roleRector' => 'رئيس الجامعة',
+			'feed.roleDean' => 'عميد',
+			'feed.roleProfessor' => 'أستاذ',
+			'feed.roleTa' => 'معيد',
+			'feed.roleStudent' => 'طالب',
+			'feed.postingAsAnnouncement' => 'النشر كإعلان رسمي',
+			'feed.publicAudience' => 'عام',
+			'feed.asCollege' => 'باسم الكلية',
+			'feed.mention' => 'ذكر',
+			'feed.chooseCollege' => 'اختر كلية',
+			'feed.department' => 'القسم',
+			'feed.manualLinkHint' => 'الصق رابطاً',
+			'feed.contentHint' => 'شارك تحديثاً مع مجتمع الجامعة…',
+			'feed.addToPost' => 'إضافة إلى المنشور',
 			'dashboard.id_card.student_name' => 'اسم الطالب',
 			'dashboard.id_card.college' => 'الكلية',
 			'dashboard.id_card.id' => 'الرقم الجامعي',
@@ -2523,6 +2611,8 @@ extension on TranslationsAr {
 			'professor.announcement_to' => ({required Object count}) => 'إرسال إعلان لـ ${count}',
 			'professor.preparing_announcement' => 'جاري تجهيز الإعلان...',
 			'professor.no_groups' => 'لا توجد مجموعات',
+			_ => null,
+		} ?? switch (path) {
 			'professor.select_all' => 'تحديد الكل',
 			'professor.deselect_all' => 'إلغاء التحديد',
 			'professor.selected_count' => ({required Object count}) => '${count} محدد',
@@ -2567,8 +2657,6 @@ extension on TranslationsAr {
 			'roles.names.academic_coordinator' => 'المنسق الأكاديمي',
 			'roles.names.professor' => 'عضو هيئة تدريس',
 			'roles.names.lecturer' => 'محاضر',
-			_ => null,
-		} ?? switch (path) {
 			'roles.names.teaching_assistant' => 'معيد / مساعد باحث',
 			'roles.names.registrar_officer' => 'مشرف القبول والتسجيل',
 			'roles.names.academic_advisor' => 'المرشد الأكاديمي',
@@ -3037,6 +3125,8 @@ extension on TranslationsAr {
 			'academic.quiz_2' => 'الاختبار 2',
 			'academic.registration_requests' => 'طلبات التسجيل',
 			'academic.rating' => 'تصنيف',
+			_ => null,
+		} ?? switch (path) {
 			'academic.score' => 'نتيجة',
 			'academic.removed_successfully' => 'تمت الإزالة بنجاح',
 			'academic.select_a_ta_from_the_list_to_a' => 'حدد TA من القائمة لإضافتها',
@@ -3081,8 +3171,6 @@ extension on TranslationsAr {
 			'enrollment.semester' => 'الفصل الدراسي',
 			'enrollment.credits' => 'الاعتمادات',
 			'enrollment.status' => 'حالة',
-			_ => null,
-		} ?? switch (path) {
 			'enrollment.section' => 'قسم',
 			'enrollment.group' => 'مجموعة',
 			'enrollment.registration_date' => 'تاريخ التسجيل',

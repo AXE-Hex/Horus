@@ -1,5 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/theme/app_colors.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 import 'package:horus/features/feed/presentation/widgets/video_feed_item.dart';
 import 'package:horus/features/feed/presentation/widgets/full_screen_gallery.dart';
 
@@ -124,25 +127,41 @@ class MediaGrid extends StatelessWidget {
       // Pass a non-autoplay video item or maybe just a thumbnail if possible
       child = VideoFeedItem(videoUrl: url);
     } else {
+      final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
+      final decodeWidth = (MediaQuery.sizeOf(context).width * devicePixelRatio)
+          .round()
+          .clamp(480, 1600);
       child = CachedNetworkImage(
         imageUrl: url,
+        memCacheWidth: decodeWidth,
         fit: BoxFit.cover,
         width: double.infinity,
         height: isLarge ? null : double.infinity,
         placeholder: (context, url) => Container(
-          color: Colors.grey.withValues(alpha: 0.1),
-          child: const Center(child: CircularProgressIndicator(strokeWidth: 2)),
+          color: Theme.of(context).colorScheme.surfaceContainerLow,
+          child: const HorusLoadingState(inline: true),
         ),
         errorWidget: (context, url, error) => Container(
-          color: Colors.grey.withValues(alpha: 0.1),
-          child: const Icon(Icons.error_outline),
+          color: Theme.of(context).colorScheme.surfaceContainerLow,
+          child: Icon(
+            Icons.broken_image_outlined,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+            semanticLabel: t.feed.mediaUnavailable,
+          ),
         ),
       );
     }
 
-    return GestureDetector(
-      onTap: () => _openGallery(context, index),
-      child: Hero(tag: url, child: child),
+    return Semantics(
+      button: true,
+      label: t.feed.openMedia,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () => _openGallery(context, index),
+          child: Hero(tag: url, child: child),
+        ),
+      ),
     );
   }
 
@@ -152,28 +171,27 @@ class MediaGrid extends StatelessWidget {
     int index,
     int remaining,
   ) {
-    return GestureDetector(
-      onTap: () => _openGallery(context, index),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          _buildMediaItem(context, url, index),
-          if (remaining > 0)
-            Container(
-              color: Colors.black54,
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        _buildMediaItem(context, url, index),
+        if (remaining > 0)
+          IgnorePointer(
+            child: Container(
+              color: AppColors.neutral900.withValues(alpha: 0.62),
               child: Center(
                 child: Text(
                   '+$remaining',
                   style: const TextStyle(
-                    color: Colors.white,
+                    color: AppColors.white,
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }

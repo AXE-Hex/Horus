@@ -966,7 +966,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "screen_id": "FEED-028",
@@ -1028,7 +1029,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "implementation_status": "MIGRATED_WITH_DOCUMENTED_DEBT"
   },
   {
     "screen_id": "HOME-029",

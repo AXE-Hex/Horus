@@ -581,6 +581,50 @@ class _TranslationsFeedDe extends TranslationsFeedEn {
 	@override String get hours_ago => 'Vor Stunden';
 	@override String get likes => 'mag';
 	@override String get caption_sample => 'Dies ist eine Beispielbeschriftung für einen Beitrag';
+	@override String get title => 'Feed';
+	@override String get latestUpdates => 'Neueste Beiträge';
+	@override String get searchUnavailable => 'Die Beitragssuche ist noch nicht verfügbar';
+	@override String get filterUnavailable => 'Feed-Filter sind noch nicht verfügbar';
+	@override String get createPost => 'Beitrag erstellen';
+	@override String get addImage => 'Bilder hinzufügen';
+	@override String get addVideo => 'Video hinzufügen';
+	@override String get emptyTitle => 'Noch keine Beiträge';
+	@override String get emptyMessage => 'Teile als Erste:r etwas mit der Hochschulgemeinschaft.';
+	@override String get officialAnnouncement => 'Offizielle Mitteilung';
+	@override String get userFallback => 'Nutzer';
+	@override String get collegeFallback => 'Fakultät';
+	@override String get showMore => 'Mehr anzeigen';
+	@override String get showLess => 'Weniger anzeigen';
+	@override String get like => 'Gefällt mir';
+	@override String get comment => 'Kommentieren';
+	@override String get comments => 'Kommentare';
+	@override String get shareUnavailable => 'Teilen ist noch nicht verfügbar';
+	@override String get nonAuthorOptionsUnavailable => 'Optionen für diesen Beitrag sind nicht verfügbar.';
+	@override String get share => 'Teilen';
+	@override String get mediaUnavailable => 'Medien nicht verfügbar';
+	@override String get openMedia => 'Medien öffnen';
+	@override String get deletePostTitle => 'Beitrag löschen?';
+	@override String get deletePostConfirmation => 'Möchtest du diesen Beitrag wirklich löschen?';
+	@override String get commentsTitle => 'Kommentare';
+	@override String get noComments => 'Noch keine Kommentare';
+	@override String get firstComment => 'Schreibe den ersten Kommentar.';
+	@override String get addComment => 'Kommentar hinzufügen';
+	@override String get submitComment => 'Kommentar senden';
+	@override String get shareThoughts => 'Teile Neuigkeiten mit der Hochschulgemeinschaft …';
+	@override String get roleRector => 'Rektor:in';
+	@override String get roleDean => 'Dekan:in';
+	@override String get roleProfessor => 'Professor:in';
+	@override String get roleTa => 'Tutor:in';
+	@override String get roleStudent => 'Student:in';
+	@override String get postingAsAnnouncement => 'Als offizielle Mitteilung veröffentlichen';
+	@override String get publicAudience => 'Öffentlich';
+	@override String get asCollege => 'Als Fakultät';
+	@override String get mention => 'Erwähnen';
+	@override String get chooseCollege => 'Fakultät auswählen';
+	@override String get department => 'Fachbereich';
+	@override String get manualLinkHint => 'Link einfügen';
+	@override String get contentHint => 'Teile Neuigkeiten mit der Hochschulgemeinschaft …';
+	@override String get addToPost => 'Zum Beitrag hinzufügen';
 }
 
 // Path: professor
@@ -2441,6 +2485,50 @@ extension on TranslationsDe {
 			'feed.hours_ago' => 'Vor Stunden',
 			'feed.likes' => 'mag',
 			'feed.caption_sample' => 'Dies ist eine Beispielbeschriftung für einen Beitrag',
+			'feed.title' => 'Feed',
+			'feed.latestUpdates' => 'Neueste Beiträge',
+			'feed.searchUnavailable' => 'Die Beitragssuche ist noch nicht verfügbar',
+			'feed.filterUnavailable' => 'Feed-Filter sind noch nicht verfügbar',
+			'feed.createPost' => 'Beitrag erstellen',
+			'feed.addImage' => 'Bilder hinzufügen',
+			'feed.addVideo' => 'Video hinzufügen',
+			'feed.emptyTitle' => 'Noch keine Beiträge',
+			'feed.emptyMessage' => 'Teile als Erste:r etwas mit der Hochschulgemeinschaft.',
+			'feed.officialAnnouncement' => 'Offizielle Mitteilung',
+			'feed.userFallback' => 'Nutzer',
+			'feed.collegeFallback' => 'Fakultät',
+			'feed.showMore' => 'Mehr anzeigen',
+			'feed.showLess' => 'Weniger anzeigen',
+			'feed.like' => 'Gefällt mir',
+			'feed.comment' => 'Kommentieren',
+			'feed.comments' => 'Kommentare',
+			'feed.shareUnavailable' => 'Teilen ist noch nicht verfügbar',
+			'feed.nonAuthorOptionsUnavailable' => 'Optionen für diesen Beitrag sind nicht verfügbar.',
+			'feed.share' => 'Teilen',
+			'feed.mediaUnavailable' => 'Medien nicht verfügbar',
+			'feed.openMedia' => 'Medien öffnen',
+			'feed.deletePostTitle' => 'Beitrag löschen?',
+			'feed.deletePostConfirmation' => 'Möchtest du diesen Beitrag wirklich löschen?',
+			'feed.commentsTitle' => 'Kommentare',
+			'feed.noComments' => 'Noch keine Kommentare',
+			'feed.firstComment' => 'Schreibe den ersten Kommentar.',
+			'feed.addComment' => 'Kommentar hinzufügen',
+			'feed.submitComment' => 'Kommentar senden',
+			'feed.shareThoughts' => 'Teile Neuigkeiten mit der Hochschulgemeinschaft …',
+			'feed.roleRector' => 'Rektor:in',
+			'feed.roleDean' => 'Dekan:in',
+			'feed.roleProfessor' => 'Professor:in',
+			'feed.roleTa' => 'Tutor:in',
+			'feed.roleStudent' => 'Student:in',
+			'feed.postingAsAnnouncement' => 'Als offizielle Mitteilung veröffentlichen',
+			'feed.publicAudience' => 'Öffentlich',
+			'feed.asCollege' => 'Als Fakultät',
+			'feed.mention' => 'Erwähnen',
+			'feed.chooseCollege' => 'Fakultät auswählen',
+			'feed.department' => 'Fachbereich',
+			'feed.manualLinkHint' => 'Link einfügen',
+			'feed.contentHint' => 'Teile Neuigkeiten mit der Hochschulgemeinschaft …',
+			'feed.addToPost' => 'Zum Beitrag hinzufügen',
 			'professor.dashboard_title' => 'Professor-Dashboard',
 			'professor.welcome_back_name' => ({required Object name}) => 'Willkommen zurück,${name}',
 			'professor.uploaded_files_count' => ({required Object count}) => 'Von${count}hochgeladene Dateien',
@@ -2450,6 +2538,8 @@ extension on TranslationsDe {
 			'professor.active_tas_count' => ({required Object count}) => '${count}Aktive TAs',
 			'professor.total_students_count' => ({required Object count}) => '${count}Gesamtzahl der Studierenden',
 			'professor.no_groups' => 'Keine Gruppen verfügbar',
+			_ => null,
+		} ?? switch (path) {
 			'professor.select_all' => 'Wählen Sie „Alle“ aus',
 			'professor.activating' => ({required Object target}) => 'Aktivieren:${target}',
 			'professor.action_clicked' => ({required Object action}) => 'Angeklickt:${action}',
@@ -2494,8 +2584,6 @@ extension on TranslationsDe {
 			'roles.names.professor' => 'Professor / Dozent',
 			'roles.names.teaching_assistant' => 'Lehrassistent',
 			'roles.names.dean' => 'Dean',
-			_ => null,
-		} ?? switch (path) {
 			'roles.names.academic_advisor' => 'Akademischer Berater',
 			'roles.names.registrar_officer' => 'Standesbeamter',
 			'roles.names.lecturer' => 'Dozent',
@@ -2964,6 +3052,8 @@ extension on TranslationsDe {
 			'students.action_plan' => 'Studienplan',
 			'students.grades' => 'Noten',
 			'students.courses' => 'Kurse',
+			_ => null,
+		} ?? switch (path) {
 			'students.attendance' => 'Teilnahme',
 			'students.registration' => 'Anmeldung',
 			'students.invoices' => 'Rechnungen',
@@ -3008,8 +3098,6 @@ extension on TranslationsDe {
 			'students.share_identity' => 'Identität teilen',
 			'students.settings' => 'Einstellungen',
 			'students.smart_digital_id' => 'Intelligente digitale ID',
-			_ => null,
-		} ?? switch (path) {
 			'students.id_unavailable' => 'Digitale Ausweisdaten sind für dieses Konto nicht verfügbar.',
 			'students.student' => 'Student',
 			'students.status' => 'Status',

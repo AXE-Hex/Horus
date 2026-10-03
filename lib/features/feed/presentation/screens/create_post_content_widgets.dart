@@ -22,6 +22,7 @@ class _MentionsRow extends StatelessWidget {
   });
 
   Widget _dropdown<T>({
+    required BuildContext context,
     required List<T> items,
     required String Function(T) idOf,
     required String? Function(T) nameArOf,
@@ -31,31 +32,34 @@ class _MentionsRow extends StatelessWidget {
     required ValueChanged<String?> onChanged,
   }) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 0),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: 0,
+      ),
       decoration: BoxDecoration(
         color: isDark
-            ? Colors.white.withValues(alpha: 0.10)
-            : Colors.black.withValues(alpha: 0.05),
-        borderRadius: BorderRadius.circular(50),
+            ? AppColors.white.withValues(alpha: 0.10)
+            : AppColors.neutral900.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(AppRadius.full),
       ),
       child: DropdownButtonHideUnderline(
         child: DropdownButton<String>(
           value: value,
           iconSize: 14,
           isDense: true,
-          dropdownColor: isDark ? _kSurface : Colors.white,
+          dropdownColor: isDark ? _kSurface : AppColors.white,
           hint: Text(
             hint,
-            style: GoogleFonts.inter(
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontSize: 12,
               color: isDark
-                  ? Colors.white.withValues(alpha: 0.38)
-                  : Colors.black.withValues(alpha: 0.38),
+                  ? AppColors.white.withValues(alpha: 0.38)
+                  : AppColors.neutral900.withValues(alpha: 0.38),
             ),
           ),
-          style: GoogleFonts.inter(
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
             fontSize: 12,
-            color: isDark ? Colors.white : _kBg,
+            color: isDark ? AppColors.white : _kBg,
           ),
           items: items
               .map(
@@ -78,38 +82,40 @@ class _MentionsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Wrap(
         spacing: 8,
         runSpacing: 8,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(
-            isArabic ? 'ذكر:' : 'Mention:',
-            style: GoogleFonts.inter(
+            '${t.feed.mention}:',
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontSize: 13,
               color: isDark
-                  ? Colors.white.withValues(alpha: 0.38)
-                  : Colors.black.withValues(alpha: 0.38),
+                  ? AppColors.white.withValues(alpha: 0.38)
+                  : AppColors.neutral900.withValues(alpha: 0.38),
             ),
           ),
           _dropdown(
+            context: context,
             items: colleges,
             idOf: (college) => college.id,
             nameArOf: (college) => college.nameAr,
             nameEnOf: (college) => college.nameEn,
             value: selectedCollegeId,
-            hint: isArabic ? 'اختر كلية' : 'College',
+            hint: t.feed.chooseCollege,
             onChanged: onCollegeChanged,
           ),
           if (departments.isNotEmpty)
             _dropdown(
+              context: context,
               items: departments,
               idOf: (department) => department.id,
               nameArOf: (department) => department.nameAr,
               nameEnOf: (department) => department.nameEn,
               value: selectedDepartmentId,
-              hint: isArabic ? 'القسم' : 'Dept.',
+              hint: t.feed.department,
               onChanged: onDeptChanged,
             ),
         ],
@@ -123,14 +129,12 @@ class _ContentField extends StatelessWidget {
   final TextEditingController controller;
   final FocusNode focusNode;
   final bool isDark;
-  final bool isArabic;
   final ValueChanged<String> onChanged;
 
   const _ContentField({
     required this.controller,
     required this.focusNode,
     required this.isDark,
-    required this.isArabic,
     required this.onChanged,
   });
 
@@ -143,23 +147,21 @@ class _ContentField extends StatelessWidget {
       minLines: 5,
       autofocus: true,
       onChanged: onChanged,
-      style: GoogleFonts.inter(
+      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
         fontSize: 17,
         height: 1.6,
         color: isDark
-            ? Colors.white.withValues(alpha: 0.87)
-            : const Color(0xFF1E293B),
+            ? AppColors.white.withValues(alpha: 0.87)
+            : AppColors.neutral800,
       ),
       decoration: InputDecoration(
         border: InputBorder.none,
-        hintText: isArabic
-            ? 'شاركنا ما يدور في ذهنك...'
-            : "What's on your mind?",
-        hintStyle: GoogleFonts.inter(
+        hintText: t.feed.contentHint,
+        hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
           fontSize: 17,
           color: isDark
-              ? Colors.white.withValues(alpha: 0.24)
-              : Colors.black.withValues(alpha: 0.26),
+              ? AppColors.white.withValues(alpha: 0.24)
+              : AppColors.neutral900.withValues(alpha: 0.26),
         ),
       ),
     );
@@ -170,32 +172,34 @@ class _ContentField extends StatelessWidget {
 class _LinkField extends StatelessWidget {
   final TextEditingController controller;
   final bool isDark;
-  final bool isArabic;
 
-  const _LinkField({
-    required this.controller,
-    required this.isDark,
-    required this.isArabic,
-  });
+  const _LinkField({required this.controller, required this.isDark});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      margin: const EdgeInsets.only(bottom: AppSpacing.md),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.lg,
+        vertical: AppSpacing.xs,
+      ),
       decoration: BoxDecoration(
         color: _kPrimary.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         border: Border.all(color: _kPrimary.withValues(alpha: 0.2)),
       ),
       child: TextField(
         controller: controller,
-        style: GoogleFonts.inter(fontSize: 14, color: _kPrimary),
+        style: Theme.of(
+          context,
+        ).textTheme.bodyMedium?.copyWith(fontSize: 14, color: _kPrimary),
         decoration: InputDecoration(
           border: InputBorder.none,
           icon: Icon(LucideIcons.link, color: _kPrimary, size: 18),
-          hintText: isArabic ? 'الصق الرابط هنا...' : 'Paste a link...',
-          hintStyle: GoogleFonts.inter(color: _kPrimary.withValues(alpha: 0.4)),
+          hintText: t.feed.manualLinkHint,
+          hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: _kPrimary.withValues(alpha: 0.4),
+          ),
         ),
       ),
     );
@@ -215,7 +219,12 @@ class _MediaPreview extends StatelessWidget {
       height: 220,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        padding: const EdgeInsets.fromLTRB(
+          AppSpacing.lg,
+          AppSpacing.md,
+          AppSpacing.lg,
+          AppSpacing.md,
+        ),
         physics: const BouncingScrollPhysics(),
         itemCount: media.length,
         separatorBuilder: (_, _) => const SizedBox(width: 10),
@@ -231,15 +240,15 @@ class _MediaPreview extends StatelessWidget {
               clipBehavior: Clip.none,
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(20),
+                  borderRadius: BorderRadius.circular(AppRadius.card),
                   child: isVideo
                       ? Container(
-                          color: Colors.black.withValues(alpha: 0.45),
+                          color: AppColors.neutral900.withValues(alpha: 0.45),
                           child: const Center(
                             child: Icon(
                               LucideIcons.playCircle,
                               size: 44,
-                              color: Colors.white,
+                              color: AppColors.white,
                             ),
                           ),
                         )
@@ -258,12 +267,12 @@ class _MediaPreview extends StatelessWidget {
                     child: Container(
                       padding: const EdgeInsets.all(5),
                       decoration: BoxDecoration(
-                        color: Colors.black.withValues(alpha: 0.54),
+                        color: AppColors.neutral900.withValues(alpha: 0.54),
                         shape: BoxShape.circle,
                       ),
                       child: const Icon(
                         Icons.close_rounded,
-                        color: Colors.white,
+                        color: AppColors.white,
                         size: 16,
                       ),
                     ),

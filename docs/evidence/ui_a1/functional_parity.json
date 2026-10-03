@@ -1154,7 +1154,7 @@
       "posts.create"
     ],
     "backend_path": "NONE — local draft state; handler No backend; updates detected URL preview state; UNKNOWN_AFTER_TRACE — see source action row; NONE; NONE — local draft state",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-027",
@@ -1167,7 +1167,7 @@
       "posts.create"
     ],
     "backend_path": "NONE; handler context.backToHorus(); UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-027",
@@ -1180,7 +1180,7 @@
       "posts.create"
     ],
     "backend_path": "Storage post_media upload; INSERT posts; handler _submitPost → PostRepository.uploadMedia/createPost; FeedNotifier.addPost; authControllerProvider; institutionalRepositoryProvider; postRepositoryProvider; feedProvider.notifier; features/feed/data/repositories/post_repository.dart; features/institutional/data/repositories/institutional_repository.dart; lib/features/institutional/data/repositories/institutional_repository.dart; lib/features/feed/data/repositories/post_repository.dart; Storage post_media upload; INSERT posts",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -1194,7 +1194,7 @@
       "profiles.read"
     ],
     "backend_path": "No search query/provider/RPC found in repo-wide search; handler onPressed is empty closure; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "DOCUMENTED_EXISTING_DEBT"
   },
   {
     "current_screen": "FEED-028",
@@ -1208,7 +1208,7 @@
       "profiles.read"
     ],
     "backend_path": "No filter UI/provider/RPC found in repo-wide search; handler onPressed is empty closure; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "DOCUMENTED_EXISTING_DEBT"
   },
   {
     "current_screen": "FEED-028",
@@ -1222,7 +1222,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE; handler context.push(/create-post); UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -1236,7 +1236,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE; handler context.push(/create-post); UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -1250,7 +1250,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE; handler context.push(/create-post); UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -1264,7 +1264,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE; handler forwards to supplied onTap from A004/A005; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -1278,7 +1278,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE; handler HapticFeedback then context.push(/create-post); UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "HOME-029",
@@ -2583,7 +2583,7 @@
       "posts.create"
     ],
     "backend_path": "NONE — local author mode; getCollegeForDean happens only on submit; handler setState toggles _postAsCollege; UI control only rendered with createAnnouncements; UNKNOWN_AFTER_TRACE — see source action row; NONE; NONE — local author mode; getCollegeForDean happens only on submit",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-027",
@@ -2596,7 +2596,7 @@
       "posts.create"
     ],
     "backend_path": "NONE; handler sets _detectedLink by URL regex; controller is local; UNKNOWN_AFTER_TRACE — see source action row; NONE; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-027",
@@ -2609,7 +2609,7 @@
       "posts.create"
     ],
     "backend_path": "SELECT departments filtered by college_id and active status; handler set selected college and call _loadDepartments → InstitutionalRepository.getDepartments; institutionalRepositoryProvider; features/feed/data/repositories/post_repository.dart; features/institutional/data/repositories/institutional_repository.dart; lib/features/institutional/data/repositories/institutional_repository.dart; lib/features/feed/data/repositories/post_repository.dart; SELECT departments filtered by college_id and active status",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-027",
@@ -2622,7 +2622,7 @@
       "posts.create"
     ],
     "backend_path": "NONE; handler setState updates _selectedDepartmentId; UNKNOWN_AFTER_TRACE — see source action row; NONE; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-027",
@@ -2635,7 +2635,7 @@
       "posts.create"
     ],
     "backend_path": "NONE until submit; passed as posts.link_url; handler TextEditingController stores link locally; UNKNOWN_AFTER_TRACE — see source action row; NONE; NONE until submit; passed as posts.link_url",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-027",
@@ -2648,7 +2648,7 @@
       "posts.create"
     ],
     "backend_path": "NONE; no Storage upload has occurred yet; handler setState removes selected File at index; UNKNOWN_AFTER_TRACE — see source action row; NONE; NONE; no Storage upload has occurred yet",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-027",
@@ -2661,7 +2661,7 @@
       "posts.create"
     ],
     "backend_path": "OS gallery picker; upload later only on submit to post_media; handler ImagePicker.pickMultiImage(limit:10); append returned Files; UNKNOWN_AFTER_TRACE — see source action row; NONE; OS gallery picker; upload later only on submit to post_media",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-027",
@@ -2674,7 +2674,7 @@
       "posts.create"
     ],
     "backend_path": "OS gallery picker; upload later to post_media; handler ImagePicker.pickVideo(gallery,maxDuration:5m); append File; UNKNOWN_AFTER_TRACE — see source action row; NONE; OS gallery picker; upload later to post_media",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-027",
@@ -2687,7 +2687,7 @@
       "posts.create"
     ],
     "backend_path": "NONE; handler setState toggles PostType.link/text; UNKNOWN_AFTER_TRACE — see source action row; NONE; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-027",
@@ -2700,7 +2700,7 @@
       "posts.create"
     ],
     "backend_path": "NONE; handler setState toggles PostType.announcement/text; UNKNOWN_AFTER_TRACE — see source action row; NONE; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-027",
@@ -2713,7 +2713,7 @@
       "posts.create"
     ],
     "backend_path": "NONE at forwarding widget; handler forwards to corresponding toolbar callback; Photo/Video/Link/Announcement are separately inventoried; UNKNOWN_AFTER_TRACE — see source action row; NONE; NONE at forwarding widget",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -2727,7 +2727,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE; handler Navigator.pop(context); UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -2741,7 +2741,7 @@
       "profiles.read"
     ],
     "backend_path": "INSERT post_comments returning profile join; handler _sendComment → PostRepository.addComment → invalidate comments/feed providers; commentsProvider; feedProvider; postRepositoryProvider; features/feed/data/repositories/post_repository.dart; lib/features/feed/data/repositories/post_repository.dart; INSERT post_comments returning profile join",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -2755,7 +2755,7 @@
       "profiles.read"
     ],
     "backend_path": "INSERT post_comments returning profile join; handler _sendComment → PostRepository.addComment → invalidate comments/feed providers; commentsProvider; feedProvider; postRepositoryProvider; features/feed/data/repositories/post_repository.dart; lib/features/feed/data/repositories/post_repository.dart; INSERT post_comments returning profile join",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -2769,7 +2769,7 @@
       "profiles.read"
     ],
     "backend_path": "No report/block operation found in feature/repository/search; handler empty closure; author options are separately shown only for own posts; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "DOCUMENTED_EXISTING_DEBT"
   },
   {
     "current_screen": "FEED-028",
@@ -2783,7 +2783,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE; handler setState toggles _expanded; UNKNOWN_AFTER_TRACE — see source action row; NONE; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -2797,7 +2797,7 @@
       "profiles.read"
     ],
     "backend_path": "INSERT/DELETE post_likes; optimistic local count/isLiked rollback on exception; handler _handleLike → FeedNotifier.toggleLike → PostRepository.likePost/unlikePost; feedProvider.notifier; features/feed/data/repositories/post_repository.dart; lib/features/feed/data/repositories/post_repository.dart; INSERT/DELETE post_likes; optimistic local count/isLiked rollback on exception",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -2811,7 +2811,7 @@
       "profiles.read"
     ],
     "backend_path": "SELECT post_comments on sheet load; handler _showComments opens _CommentSheet; sheet commentsProvider reads repository; commentsProvider; postRepositoryProvider; NONE; SELECT post_comments on sheet load",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -2825,7 +2825,7 @@
       "profiles.read"
     ],
     "backend_path": "No OS share package, share service, or backend operation used at callback; repository-wide search confirms no share implementation; handler empty closure; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "DOCUMENTED_EXISTING_DEBT"
   },
   {
     "current_screen": "FEED-028",
@@ -2839,7 +2839,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE at wrapper; handler delegates to Like/Comment/Share behavior; those controls individually traced; UNKNOWN_AFTER_TRACE — see source action row; NONE; NONE at wrapper",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -2853,7 +2853,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE at selection dispatch; child workflows traced separately; handler branches to _handleEdit or _confirmDelete; UNKNOWN_AFTER_TRACE — see source action row; NONE; NONE at selection dispatch; child workflows traced separately",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -2867,7 +2867,7 @@
       "profiles.read"
     ],
     "backend_path": "UPDATE posts.content,updated_at; joined select return; handler PostRepository.updatePost then invalidate(feedProvider); Navigator.pop; feedProvider (invalidate); postRepositoryProvider; features/feed/data/repositories/post_repository.dart; lib/features/feed/data/repositories/post_repository.dart; UPDATE posts.content,updated_at; joined select return",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -2881,7 +2881,7 @@
       "profiles.read"
     ],
     "backend_path": "NONE; handler Navigator.pop(context); UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "FEED-028",
@@ -2895,7 +2895,7 @@
       "profiles.read"
     ],
     "backend_path": "DELETE posts by id; RLS author-only; handler FeedNotifier.deletePost optimistic removal → PostRepository.deletePost; feedProvider.notifier; postRepositoryProvider; features/feed/data/repositories/post_repository.dart; lib/features/feed/data/repositories/post_repository.dart; DELETE posts by id; RLS author-only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "MIGRATED"
   },
   {
     "current_screen": "ONBO-035",

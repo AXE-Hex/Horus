@@ -1005,7 +1005,7 @@
     "future_domain": "FEED",
     "future_route_proposal": "/feed/compose",
     "route_decision": "NEST_LATER",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
     "missing_state_behavior_current": "optional/default in builder"
@@ -1059,7 +1059,7 @@
     "future_domain": "FEED",
     "future_route_proposal": "/feed",
     "route_decision": "KEEP_PATH",
-    "migration_status": "PLANNED",
+    "migration_status": "MIGRATED",
     "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
     "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
     "missing_state_behavior_current": "N/A"

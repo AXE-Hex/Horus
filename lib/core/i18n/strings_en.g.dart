@@ -331,6 +331,138 @@ class TranslationsFeedEn {
 
 	/// en: 'hours ago'
 	String get hours_ago => 'hours ago';
+
+	/// en: 'Feed'
+	String get title => 'Feed';
+
+	/// en: 'Latest updates'
+	String get latestUpdates => 'Latest updates';
+
+	/// en: 'Post search is not available yet'
+	String get searchUnavailable => 'Post search is not available yet';
+
+	/// en: 'Feed filters are not available yet'
+	String get filterUnavailable => 'Feed filters are not available yet';
+
+	/// en: 'Create post'
+	String get createPost => 'Create post';
+
+	/// en: 'Add images'
+	String get addImage => 'Add images';
+
+	/// en: 'Add video'
+	String get addVideo => 'Add video';
+
+	/// en: 'No posts yet'
+	String get emptyTitle => 'No posts yet';
+
+	/// en: 'Be the first to share something with your university community.'
+	String get emptyMessage => 'Be the first to share something with your university community.';
+
+	/// en: 'Official announcement'
+	String get officialAnnouncement => 'Official announcement';
+
+	/// en: 'User'
+	String get userFallback => 'User';
+
+	/// en: 'College'
+	String get collegeFallback => 'College';
+
+	/// en: 'See more'
+	String get showMore => 'See more';
+
+	/// en: 'Show less'
+	String get showLess => 'Show less';
+
+	/// en: 'Like'
+	String get like => 'Like';
+
+	/// en: 'Comment'
+	String get comment => 'Comment';
+
+	/// en: 'comments'
+	String get comments => 'comments';
+
+	/// en: 'Sharing is not available yet'
+	String get shareUnavailable => 'Sharing is not available yet';
+
+	/// en: 'Post options are not available for this post.'
+	String get nonAuthorOptionsUnavailable => 'Post options are not available for this post.';
+
+	/// en: 'Share'
+	String get share => 'Share';
+
+	/// en: 'Media unavailable'
+	String get mediaUnavailable => 'Media unavailable';
+
+	/// en: 'Open media'
+	String get openMedia => 'Open media';
+
+	/// en: 'Delete post?'
+	String get deletePostTitle => 'Delete post?';
+
+	/// en: 'Are you sure you want to delete this post?'
+	String get deletePostConfirmation => 'Are you sure you want to delete this post?';
+
+	/// en: 'Comments'
+	String get commentsTitle => 'Comments';
+
+	/// en: 'No comments yet'
+	String get noComments => 'No comments yet';
+
+	/// en: 'Be the first to comment.'
+	String get firstComment => 'Be the first to comment.';
+
+	/// en: 'Add a comment'
+	String get addComment => 'Add a comment';
+
+	/// en: 'Send comment'
+	String get submitComment => 'Send comment';
+
+	/// en: 'Share an update with your university community…'
+	String get shareThoughts => 'Share an update with your university community…';
+
+	/// en: 'Rector'
+	String get roleRector => 'Rector';
+
+	/// en: 'Dean'
+	String get roleDean => 'Dean';
+
+	/// en: 'Professor'
+	String get roleProfessor => 'Professor';
+
+	/// en: 'Teaching assistant'
+	String get roleTa => 'Teaching assistant';
+
+	/// en: 'Student'
+	String get roleStudent => 'Student';
+
+	/// en: 'Posting as an official announcement'
+	String get postingAsAnnouncement => 'Posting as an official announcement';
+
+	/// en: 'Public'
+	String get publicAudience => 'Public';
+
+	/// en: 'As college'
+	String get asCollege => 'As college';
+
+	/// en: 'Mention'
+	String get mention => 'Mention';
+
+	/// en: 'Choose a college'
+	String get chooseCollege => 'Choose a college';
+
+	/// en: 'Department'
+	String get department => 'Department';
+
+	/// en: 'Paste a link'
+	String get manualLinkHint => 'Paste a link';
+
+	/// en: 'Share an update with your university community…'
+	String get contentHint => 'Share an update with your university community…';
+
+	/// en: 'Add to post'
+	String get addToPost => 'Add to post';
 }
 
 // Path: dashboard
@@ -4808,6 +4940,50 @@ extension on Translations {
 			'feed.likes' => 'likes',
 			'feed.caption_sample' => 'This is a sample caption for post',
 			'feed.hours_ago' => 'hours ago',
+			'feed.title' => 'Feed',
+			'feed.latestUpdates' => 'Latest updates',
+			'feed.searchUnavailable' => 'Post search is not available yet',
+			'feed.filterUnavailable' => 'Feed filters are not available yet',
+			'feed.createPost' => 'Create post',
+			'feed.addImage' => 'Add images',
+			'feed.addVideo' => 'Add video',
+			'feed.emptyTitle' => 'No posts yet',
+			'feed.emptyMessage' => 'Be the first to share something with your university community.',
+			'feed.officialAnnouncement' => 'Official announcement',
+			'feed.userFallback' => 'User',
+			'feed.collegeFallback' => 'College',
+			'feed.showMore' => 'See more',
+			'feed.showLess' => 'Show less',
+			'feed.like' => 'Like',
+			'feed.comment' => 'Comment',
+			'feed.comments' => 'comments',
+			'feed.shareUnavailable' => 'Sharing is not available yet',
+			'feed.nonAuthorOptionsUnavailable' => 'Post options are not available for this post.',
+			'feed.share' => 'Share',
+			'feed.mediaUnavailable' => 'Media unavailable',
+			'feed.openMedia' => 'Open media',
+			'feed.deletePostTitle' => 'Delete post?',
+			'feed.deletePostConfirmation' => 'Are you sure you want to delete this post?',
+			'feed.commentsTitle' => 'Comments',
+			'feed.noComments' => 'No comments yet',
+			'feed.firstComment' => 'Be the first to comment.',
+			'feed.addComment' => 'Add a comment',
+			'feed.submitComment' => 'Send comment',
+			'feed.shareThoughts' => 'Share an update with your university community…',
+			'feed.roleRector' => 'Rector',
+			'feed.roleDean' => 'Dean',
+			'feed.roleProfessor' => 'Professor',
+			'feed.roleTa' => 'Teaching assistant',
+			'feed.roleStudent' => 'Student',
+			'feed.postingAsAnnouncement' => 'Posting as an official announcement',
+			'feed.publicAudience' => 'Public',
+			'feed.asCollege' => 'As college',
+			'feed.mention' => 'Mention',
+			'feed.chooseCollege' => 'Choose a college',
+			'feed.department' => 'Department',
+			'feed.manualLinkHint' => 'Paste a link',
+			'feed.contentHint' => 'Share an update with your university community…',
+			'feed.addToPost' => 'Add to post',
 			'dashboard.id_card.student_name' => 'Student Name',
 			'dashboard.id_card.college' => 'College',
 			'dashboard.id_card.id' => 'Student ID',
@@ -5143,6 +5319,8 @@ extension on Translations {
 			'professor.preparing_announcement' => 'Preparing Announcement...',
 			'professor.no_groups' => 'No Groups Available',
 			'professor.select_all' => 'Select All',
+			_ => null,
+		} ?? switch (path) {
 			'professor.deselect_all' => 'Deselect All',
 			'professor.selected_count' => ({required Object count}) => '${count} Selected',
 			'professor.action_clicked' => ({required Object action}) => 'Clicked: ${action}',
@@ -5187,8 +5365,6 @@ extension on Translations {
 			'roles.names.professor' => 'Professor / Instructor',
 			'roles.names.lecturer' => 'Lecturer',
 			'roles.names.teaching_assistant' => 'Teaching Assistant',
-			_ => null,
-		} ?? switch (path) {
 			'roles.names.registrar_officer' => 'Registrar Officer',
 			'roles.names.academic_advisor' => 'Academic Advisor',
 			'roles.names.librarian' => 'Librarian',
@@ -5657,6 +5833,8 @@ extension on Translations {
 			'students.transcript' => 'Transcript',
 			'students.progress' => 'Academic Progress',
 			'students.action_plan' => 'Degree Plan',
+			_ => null,
+		} ?? switch (path) {
 			'students.subject_results' => 'Subject Results',
 			'students.grades' => 'Grades',
 			'students.courses' => 'Courses',
@@ -5701,8 +5879,6 @@ extension on Translations {
 			'students.offline_copy' => 'Offline Copy',
 			'students.scan_for_secure_access' => 'Scan for Secure Access',
 			'students.send' => 'Send',
-			_ => null,
-		} ?? switch (path) {
 			'students.settings' => 'Settings',
 			'students.share_identity' => 'Share Identity',
 			'students.smart_digital_id' => 'Smart Digital ID',

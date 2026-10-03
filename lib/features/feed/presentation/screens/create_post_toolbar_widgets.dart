@@ -2,9 +2,9 @@ part of 'create_post_screen.dart';
 
 class _Toolbar extends StatelessWidget {
   final bool isDark;
-  final bool isArabic;
   final PostType currentType;
   final int selectedCount;
+  final bool canPostAnnouncement;
   final VoidCallback onPickImage;
   final VoidCallback onPickVideo;
   final VoidCallback onToggleLink;
@@ -12,9 +12,9 @@ class _Toolbar extends StatelessWidget {
 
   const _Toolbar({
     required this.isDark,
-    required this.isArabic,
     required this.currentType,
     required this.selectedCount,
+    required this.canPostAnnouncement,
     required this.onPickImage,
     required this.onPickVideo,
     required this.onToggleLink,
@@ -28,16 +28,16 @@ class _Toolbar extends StatelessWidget {
         bottom: MediaQuery.of(context).viewInsets.bottom > 0
             ? MediaQuery.of(context).viewInsets.bottom
             : MediaQuery.of(context).padding.bottom,
-        left: 12,
-        right: 12,
-        top: 10,
+        left: AppSpacing.md,
+        right: AppSpacing.md,
+        top: AppSpacing.itemSpacing,
       ),
       decoration: BoxDecoration(
-        color: isDark ? _kSurface : Colors.white,
+        color: isDark ? _kSurface : AppColors.white,
         border: Border(
           top: BorderSide(
             color: isDark
-                ? Colors.white.withValues(alpha: 0.10)
+                ? AppColors.white.withValues(alpha: 0.10)
                 : _kBorderLight,
           ),
         ),
@@ -45,38 +45,39 @@ class _Toolbar extends StatelessWidget {
       child: Row(
         children: [
           Text(
-            isArabic ? 'أضف للمنشور:' : 'Add to post:',
-            style: GoogleFonts.inter(
+            t.feed.addToPost,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontSize: 12,
               color: isDark
-                  ? Colors.white.withValues(alpha: 0.38)
-                  : Colors.black.withValues(alpha: 0.38),
+                  ? AppColors.white.withValues(alpha: 0.38)
+                  : AppColors.neutral900.withValues(alpha: 0.38),
             ),
           ),
           const SizedBox(width: 4),
           _ToolBtn(
             icon: LucideIcons.image,
-            color: const Color(0xFF10B981),
+            color: AppColors.success,
             onTap: onPickImage,
             badge: selectedCount > 0 ? '$selectedCount' : null,
           ),
           _ToolBtn(
             icon: LucideIcons.video,
-            color: const Color(0xFFEF4444),
+            color: AppColors.danger,
             onTap: onPickVideo,
           ),
           _ToolBtn(
             icon: LucideIcons.link,
-            color: const Color(0xFF3B82F6),
+            color: AppColors.info,
             onTap: onToggleLink,
             isActive: currentType == PostType.link,
           ),
-          _ToolBtn(
-            icon: LucideIcons.megaphone,
-            color: const Color(0xFFF59E0B),
-            onTap: onToggleAnnouncement,
-            isActive: currentType == PostType.announcement,
-          ),
+          if (canPostAnnouncement)
+            _ToolBtn(
+              icon: LucideIcons.megaphone,
+              color: AppColors.gold500,
+              onTap: onToggleAnnouncement,
+              isActive: currentType == PostType.announcement,
+            ),
           const Spacer(),
           Text(
             t.extracted.whats_on_your_mind.isNotEmpty ? '' : '',
@@ -135,7 +136,7 @@ class _ToolBtn extends StatelessWidget {
                   child: Text(
                     badge!,
                     style: const TextStyle(
-                      color: Colors.white,
+                      color: AppColors.white,
                       fontSize: 9,
                       fontWeight: FontWeight.bold,
                     ),

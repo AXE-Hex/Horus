@@ -2576,7 +2576,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -2605,7 +2605,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -2634,7 +2634,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact action test; post_media_path_test.dart covers helper only",
     "runtime_e2e_verified": false
   },
@@ -2662,9 +2662,9 @@
     "changed": false,
     "removed_intentionally": false,
     "replacement_action": "IMPLEMENT_LATER",
-    "nonworking_migration_decision": "IMPLEMENT_LATER",
-    "nonworking_reason": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise.",
-    "decision_state": "PLANNED",
+    "nonworking_migration_decision": "KEEP_DISABLED_UNTIL_IMPLEMENTED",
+    "nonworking_reason": "UI-A1 decision IMPLEMENT_LATER; current UI presents an intentionally disabled control with localized unavailable semantics.",
+    "decision_state": "DOCUMENTED_EXISTING_DEBT",
     "test_coverage": "feed_responsive_layout_test.dart references screen class only; search action not exercised",
     "runtime_e2e_verified": false
   },
@@ -2692,9 +2692,9 @@
     "changed": false,
     "removed_intentionally": false,
     "replacement_action": "IMPLEMENT_LATER",
-    "nonworking_migration_decision": "IMPLEMENT_LATER",
-    "nonworking_reason": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise.",
-    "decision_state": "PLANNED",
+    "nonworking_migration_decision": "KEEP_DISABLED_UNTIL_IMPLEMENTED",
+    "nonworking_reason": "UI-A1 decision IMPLEMENT_LATER; current UI presents an intentionally disabled control with localized unavailable semantics.",
+    "decision_state": "DOCUMENTED_EXISTING_DEBT",
     "test_coverage": "feed_responsive_layout_test.dart references screen class only; filter action not exercised",
     "runtime_e2e_verified": false
   },
@@ -2724,7 +2724,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -2754,7 +2754,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -2784,7 +2784,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -2814,7 +2814,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -2844,7 +2844,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -5781,7 +5781,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -5810,7 +5810,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -5839,7 +5839,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -5868,7 +5868,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -5897,7 +5897,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -5926,7 +5926,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -5955,7 +5955,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -5984,7 +5984,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6013,7 +6013,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6042,7 +6042,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6071,7 +6071,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6101,7 +6101,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6131,7 +6131,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact comment submit test",
     "runtime_e2e_verified": false
   },
@@ -6161,7 +6161,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact comment submit test",
     "runtime_e2e_verified": false
   },
@@ -6189,9 +6189,9 @@
     "changed": false,
     "removed_intentionally": false,
     "replacement_action": "IMPLEMENT_LATER",
-    "nonworking_migration_decision": "IMPLEMENT_LATER",
-    "nonworking_reason": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise.",
-    "decision_state": "PLANNED",
+    "nonworking_migration_decision": "KEEP_DISABLED_UNTIL_IMPLEMENTED",
+    "nonworking_reason": "UI-A1 decision IMPLEMENT_LATER; current UI presents an intentionally disabled control with localized unavailable semantics.",
+    "decision_state": "DOCUMENTED_EXISTING_DEBT",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6221,7 +6221,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6251,7 +6251,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact like test; feed_responsive_layout_test.dart does not exercise action",
     "runtime_e2e_verified": false
   },
@@ -6281,7 +6281,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6309,9 +6309,9 @@
     "changed": false,
     "removed_intentionally": false,
     "replacement_action": "IMPLEMENT_LATER",
-    "nonworking_migration_decision": "IMPLEMENT_LATER",
-    "nonworking_reason": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise.",
-    "decision_state": "PLANNED",
+    "nonworking_migration_decision": "KEEP_DISABLED_UNTIL_IMPLEMENTED",
+    "nonworking_reason": "UI-A1 decision IMPLEMENT_LATER; current UI presents an intentionally disabled control with localized unavailable semantics.",
+    "decision_state": "DOCUMENTED_EXISTING_DEBT",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6341,7 +6341,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6371,7 +6371,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6401,7 +6401,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact edit action test",
     "runtime_e2e_verified": false
   },
@@ -6431,7 +6431,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact widget/action test match located",
     "runtime_e2e_verified": false
   },
@@ -6461,7 +6461,7 @@
     "replacement_action": "Same capability at planned destination",
     "nonworking_migration_decision": "RETAIN_AND_MIGRATE",
     "nonworking_reason": "",
-    "decision_state": "PLANNED",
+    "decision_state": "MIGRATED",
     "test_coverage": "NO exact delete action test",
     "runtime_e2e_verified": false
   },

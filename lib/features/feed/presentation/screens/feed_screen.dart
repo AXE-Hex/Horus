@@ -1,14 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:timeago/timeago.dart' as timeago;
+import 'package:horus/core/theme/app_colors.dart';
+import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
+import 'package:horus/shared/widgets/horus_bottom_sheet.dart';
+import 'package:horus/shared/widgets/horus_dialog.dart';
+import 'package:horus/shared/widgets/app_text_field.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/app_skeleton.dart';
 
 import 'package:horus/core/auth/auth_provider.dart';
-import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/features/feed/data/repositories/post_repository.dart';
 import 'package:horus/features/feed/domain/models/post_model.dart';
@@ -22,111 +30,113 @@ part 'feed_comments.dart';
 part 'feed_comment_widgets.dart';
 
 // ─── Design Tokens ────────────────────────────────────────────────────────────
-const _kPrimary = Color(0xFF6366F1);
-const _kGold = Color(0xFFF59E0B);
-const _kDanger = Color(0xFFEF4444);
-const _kSurface = Color(0xFF1E293B);
-const _kBg = Color(0xFF0F172A);
-const _kSurfaceLight = Color(0xFFF8FAFC);
-const _kBorderLight = Color(0xFFE2E8F0);
+const _kPrimary = AppColors.navy600;
+const _kGold = AppColors.gold500;
+const _kDanger = AppColors.danger;
+const _kSurface = AppColors.darkSurfaceElevated;
+const _kBg = AppColors.darkBackground;
+const _kSurfaceLight = AppColors.lightBackground;
+const _kBorderLight = AppColors.neutral200;
 
 // ─── Feed Screen ──────────────────────────────────────────────────────────────
-class FeedScreen extends ConsumerWidget {
+class FeedScreen extends ConsumerStatefulWidget {
   const FeedScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<FeedScreen> createState() => _FeedScreenState();
+}
+
+class _FeedScreenState extends ConsumerState<FeedScreen> {
+  @override
+  Widget build(BuildContext context) {
     final feedState = ref.watch(feedProvider);
     final auth = ref.watch(authControllerProvider);
-    final isArabic = t.$meta.locale.languageCode == 'ar';
     final canPost = auth.hasPermission(RolePermission.createPost);
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
+    final feedController = ref.read(feedProvider.notifier);
+
     return Scaffold(
-      backgroundColor: isDark ? _kBg : _kSurfaceLight,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       body: RefreshIndicator(
         onRefresh: () => ref.read(feedProvider.notifier).refresh(),
         color: _kPrimary,
-        backgroundColor: isDark ? _kSurface : Colors.white,
+        backgroundColor: Theme.of(context).colorScheme.surface,
         displacement: 80,
-        child: CustomScrollView(
-          physics: const BouncingScrollPhysics(
-            parent: AlwaysScrollableScrollPhysics(),
-          ),
-          slivers: [
-            // ── Header ──────────────────────────────────────────────────────
-            _FeedHeader(canPost: canPost, isArabic: isArabic, isDark: isDark),
-
-            // ── Story-style quick-post bar ───────────────────────────────────
-            if (canPost)
-              SliverToBoxAdapter(
-                child: _QuickPostBar(
-                  auth: auth,
-                  isArabic: isArabic,
-                  isDark: isDark,
-                ),
-              ),
-
-            SliverToBoxAdapter(child: const SizedBox(height: 8)),
-
-            // ── Posts ────────────────────────────────────────────────────────
-            feedState.when(
-              data: (posts) {
-                if (posts.isEmpty) {
-                  return SliverFillRemaining(
-                    child: _EmptyFeedState(isArabic: isArabic, isDark: isDark),
-                  );
-                }
-                return SliverList(
-                  delegate: SliverChildBuilderDelegate((context, index) {
-                    return _PostCard(post: posts[index])
-                        .animate()
-                        .fadeIn(
-                          delay: Duration(milliseconds: index * 40),
-                          duration: 350.ms,
-                          curve: Curves.easeOut,
-                        )
-                        .slideY(
-                          begin: 0.08,
-                          end: 0,
-                          delay: Duration(milliseconds: index * 40),
-                          duration: 350.ms,
-                          curve: Curves.easeOut,
-                        );
-                  }, childCount: posts.length),
-                );
-              },
-              loading: () => SliverList(
-                delegate: SliverChildBuilderDelegate(
-                  (context, i) => _PostSkeleton(
-                    isDark: isDark,
-                  ).animate().fadeIn(delay: Duration(milliseconds: i * 60)),
-                  childCount: 5,
-                ),
-              ),
-              error: (err, _) => SliverFillRemaining(
-                child: _ErrorState(
-                  error: AppErrorMapper.safeMessage(err),
-                  isDark: isDark,
-                ),
-              ),
+        child: NotificationListener<ScrollNotification>(
+          onNotification: (notification) {
+            if (notification.metrics.extentAfter < 520 &&
+                feedController.hasMore &&
+                !feedController.isLoadingMore) {
+              feedController.loadMore();
+            }
+            return false;
+          },
+          child: CustomScrollView(
+            physics: const BouncingScrollPhysics(
+              parent: AlwaysScrollableScrollPhysics(),
             ),
+            slivers: [
+              // ── Header ──────────────────────────────────────────────────────
+              _FeedHeader(canPost: canPost, isDark: isDark),
 
-            const SliverToBoxAdapter(child: SizedBox(height: 100)),
-          ],
+              // ── Story-style quick-post bar ───────────────────────────────────
+              if (canPost)
+                SliverToBoxAdapter(
+                  child: _QuickPostBar(auth: auth, isDark: isDark),
+                ),
+
+              SliverToBoxAdapter(child: const SizedBox(height: 8)),
+
+              // ── Posts ────────────────────────────────────────────────────────
+              feedState.when(
+                data: (posts) {
+                  if (posts.isEmpty) {
+                    return SliverFillRemaining(child: const _EmptyFeedState());
+                  }
+                  return SliverList(
+                    delegate: SliverChildBuilderDelegate((context, index) {
+                      return _FeedContentWidth(
+                        child: _PostCard(post: posts[index]),
+                      );
+                    }, childCount: posts.length),
+                  );
+                },
+                loading: () => SliverList(
+                  delegate: SliverChildBuilderDelegate(
+                    (context, i) =>
+                        const _FeedContentWidth(child: _PostSkeleton()),
+                    childCount: 5,
+                  ),
+                ),
+                error: (err, _) => SliverFillRemaining(
+                  child: HorusErrorState(
+                    message: t.academic.error,
+                    onRetry: () => ref.read(feedProvider.notifier).refresh(),
+                  ),
+                ),
+              ),
+
+              if (feedState.hasValue)
+                SliverToBoxAdapter(
+                  child: _FeedContentWidth(
+                    child: _PaginationFooter(
+                      isLoading: feedController.isLoadingMore,
+                      hasMore: feedController.hasMore,
+                      hasError: feedController.loadMoreError != null,
+                      onRetry: feedController.loadMore,
+                    ),
+                  ),
+                ),
+
+              const SliverToBoxAdapter(child: SizedBox(height: 100)),
+            ],
+          ),
         ),
       ),
 
       // ── FAB ─────────────────────────────────────────────────────────────────
-      floatingActionButton: canPost
-          ? _PostFab(isArabic: isArabic).animate().scale(
-              begin: const Offset(0, 0),
-              end: const Offset(1, 1),
-              delay: 500.ms,
-              curve: Curves.elasticOut,
-              duration: 600.ms,
-            )
-          : null,
+      floatingActionButton: canPost ? const _PostFab() : null,
     );
   }
 }
@@ -134,13 +144,8 @@ class FeedScreen extends ConsumerWidget {
 // ─── Sliver App Bar / Header ──────────────────────────────────────────────────
 class _FeedHeader extends StatelessWidget {
   final bool canPost;
-  final bool isArabic;
   final bool isDark;
-  const _FeedHeader({
-    required this.canPost,
-    required this.isArabic,
-    required this.isDark,
-  });
+  const _FeedHeader({required this.canPost, required this.isDark});
 
   @override
   Widget build(BuildContext context) {
@@ -153,9 +158,14 @@ class _FeedHeader extends StatelessWidget {
       surfaceTintColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0.5,
-      shadowColor: Colors.black.withValues(alpha: 0.26),
+      shadowColor: AppColors.neutral900.withValues(alpha: 0.26),
       flexibleSpace: FlexibleSpaceBar(
-        titlePadding: const EdgeInsets.fromLTRB(20, 0, 20, 14),
+        titlePadding: const EdgeInsets.fromLTRB(
+          AppSpacing.xl,
+          0,
+          AppSpacing.xl,
+          14,
+        ),
         title: Row(
           children: [
             Container(
@@ -163,35 +173,46 @@ class _FeedHeader extends StatelessWidget {
               height: 32,
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [_kPrimary, Color(0xFF8B5CF6)],
+                  colors: [_kPrimary, AppColors.navy400],
                 ),
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(AppRadius.sm),
               ),
-              child: const Icon(LucideIcons.rss, color: Colors.white, size: 16),
+              child: const Icon(
+                LucideIcons.rss,
+                color: AppColors.white,
+                size: 16,
+              ),
             ),
             const SizedBox(width: 10),
-            Text(
-              isArabic ? 'المنشورات' : 'Feed',
-              style: GoogleFonts.outfit(
-                fontSize: 22,
-                fontWeight: FontWeight.w800,
-                color: isDark ? Colors.white : const Color(0xFF0F172A),
+            Flexible(
+              child: Text(
+                t.navigation.feed,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: Theme.of(context).colorScheme.onSurface,
+                ),
               ),
             ),
           ],
         ),
         background: Container(
           decoration: BoxDecoration(color: isDark ? _kBg : _kSurfaceLight),
-          padding: const EdgeInsets.fromLTRB(20, 56, 20, 0),
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.xl,
+            56,
+            AppSpacing.xl,
+            0,
+          ),
           child: Row(
             children: [
               Text(
-                isArabic ? 'آخر التحديثات' : 'Latest updates',
-                style: GoogleFonts.inter(
+                t.feed.latestUpdates,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   fontSize: 13,
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.38)
-                      : Colors.black.withValues(alpha: 0.38),
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
                 ),
               ),
             ],
@@ -200,23 +221,33 @@ class _FeedHeader extends StatelessWidget {
       ),
       actions: [
         IconButton(
-          onPressed: () {},
+          onPressed: null,
+          tooltip: t.feed.searchUnavailable,
+          constraints: const BoxConstraints(
+            minWidth: AppLayout.minimumTouchTarget,
+            minHeight: AppLayout.minimumTouchTarget,
+          ),
           icon: Icon(
             LucideIcons.search,
             size: 20,
             color: isDark
-                ? Colors.white.withValues(alpha: 0.70)
-                : Colors.black.withValues(alpha: 0.54),
+                ? AppColors.white.withValues(alpha: 0.70)
+                : AppColors.neutral900.withValues(alpha: 0.54),
           ),
         ),
         IconButton(
-          onPressed: () {},
+          onPressed: null,
+          tooltip: t.feed.filterUnavailable,
+          constraints: const BoxConstraints(
+            minWidth: AppLayout.minimumTouchTarget,
+            minHeight: AppLayout.minimumTouchTarget,
+          ),
           icon: Icon(
             LucideIcons.filter,
             size: 20,
             color: isDark
-                ? Colors.white.withValues(alpha: 0.70)
-                : Colors.black.withValues(alpha: 0.54),
+                ? AppColors.white.withValues(alpha: 0.70)
+                : AppColors.neutral900.withValues(alpha: 0.54),
           ),
         ),
         const SizedBox(width: 4),
@@ -228,83 +259,76 @@ class _FeedHeader extends StatelessWidget {
 // ─── Quick Post Bar ───────────────────────────────────────────────────────────
 class _QuickPostBar extends StatelessWidget {
   final AuthState auth;
-  final bool isArabic;
   final bool isDark;
-  const _QuickPostBar({
-    required this.auth,
-    required this.isArabic,
-    required this.isDark,
-  });
+  const _QuickPostBar({required this.auth, required this.isDark});
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 0, 16, 0),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: isDark ? _kSurface : Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: isDark ? Colors.white.withValues(alpha: 0.10) : _kBorderLight,
+    return _FeedContentWidth(
+      child: HorusCard(
+        margin: const EdgeInsetsDirectional.symmetric(
+          horizontal: AppSpacing.lg,
         ),
-        boxShadow: isDark
-            ? []
-            : [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.06),
-                  blurRadius: 16,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-      ),
-      child: Row(
-        children: [
-          _AvatarWidget(
-            avatarUrl: auth.profile?.avatarUrl,
-            name: auth.profile?.fullName,
-            radius: 20,
-            isDark: isDark,
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: GestureDetector(
-              onTap: () => context.push('/create-post'),
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 11,
-                ),
-                decoration: BoxDecoration(
-                  color: isDark
-                      ? Colors.white.withValues(alpha: 0.05)
-                      : const Color(0xFFF1F5F9),
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                child: Text(
-                  isArabic ? 'شاركنا رأيك...' : "What's on your mind?",
-                  style: GoogleFonts.inter(
-                    color: isDark
-                        ? Colors.white.withValues(alpha: 0.38)
-                        : Colors.black.withValues(alpha: 0.38),
-                    fontSize: 14,
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.md,
+        ),
+        child: Row(
+          children: [
+            _AvatarWidget(
+              avatarUrl: auth.profile?.avatarUrl,
+              name: auth.profile?.fullName,
+              radius: 20,
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Semantics(
+                button: true,
+                label: t.feed.createPost,
+                child: Material(
+                  color: Colors.transparent,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(AppRadius.full),
+                    onTap: () => context.push('/create-post'),
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: AppSpacing.lg,
+                        vertical: 11,
+                      ),
+                      decoration: BoxDecoration(
+                        color: isDark
+                            ? AppColors.white.withValues(alpha: 0.05)
+                            : AppColors.neutral100,
+                        borderRadius: BorderRadius.circular(AppRadius.full),
+                      ),
+                      child: Text(
+                        t.feed.shareThoughts,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: isDark
+                              ? AppColors.white.withValues(alpha: 0.38)
+                              : AppColors.neutral900.withValues(alpha: 0.38),
+                          fontSize: 14,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-          const SizedBox(width: 10),
-          _QuickActionBtn(
-            icon: LucideIcons.image,
-            color: const Color(0xFF10B981),
-            onTap: () => context.push('/create-post'),
-          ),
-          const SizedBox(width: 6),
-          _QuickActionBtn(
-            icon: LucideIcons.video,
-            color: _kDanger,
-            onTap: () => context.push('/create-post'),
-          ),
-        ],
+            const SizedBox(width: 10),
+            _QuickActionBtn(
+              icon: LucideIcons.image,
+              color: AppColors.success,
+              onTap: () => context.push('/create-post'),
+            ),
+            const SizedBox(width: 6),
+            _QuickActionBtn(
+              icon: LucideIcons.video,
+              color: _kDanger,
+              onTap: () => context.push('/create-post'),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -322,64 +346,85 @@ class _QuickActionBtn extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        padding: const EdgeInsets.all(9),
-        decoration: BoxDecoration(
-          color: color.withValues(alpha: 0.12),
-          shape: BoxShape.circle,
-        ),
-        child: Icon(icon, color: color, size: 16),
+    return IconButton(
+      onPressed: onTap,
+      tooltip: icon == LucideIcons.image ? t.feed.addImage : t.feed.addVideo,
+      constraints: const BoxConstraints(
+        minWidth: AppLayout.minimumTouchTarget,
+        minHeight: AppLayout.minimumTouchTarget,
       ),
+      style: IconButton.styleFrom(
+        foregroundColor: color,
+        backgroundColor: color.withValues(alpha: 0.12),
+      ),
+      icon: Icon(icon, size: 18),
     );
   }
 }
 
 // ─── FAB ──────────────────────────────────────────────────────────────────────
 class _PostFab extends StatelessWidget {
-  final bool isArabic;
-  const _PostFab({required this.isArabic});
+  const _PostFab();
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () {
+    return FloatingActionButton.extended(
+      onPressed: () {
         HapticFeedback.mediumImpact();
         context.push('/create-post');
       },
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(
-            colors: [_kPrimary, Color(0xFF8B5CF6)],
-          ),
-          borderRadius: BorderRadius.circular(50),
-          boxShadow: [
-            BoxShadow(
-              color: _kPrimary.withValues(alpha: 0.45),
-              blurRadius: 20,
-              offset: const Offset(0, 6),
-            ),
-          ],
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(LucideIcons.plus, color: Colors.white, size: 20),
-            const SizedBox(width: 8),
-            Text(
-              isArabic ? 'منشور جديد' : 'New Post',
-              style: GoogleFonts.outfit(
-                color: Colors.white,
-                fontWeight: FontWeight.w700,
-                fontSize: 14,
-              ),
-            ),
-          ],
-        ),
-      ),
+      icon: const Icon(LucideIcons.plus),
+      label: Text(t.feed.createPost),
     );
+  }
+}
+
+class _FeedContentWidth extends StatelessWidget {
+  const _FeedContentWidth({required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: AppLayout.readingWidth),
+      child: SizedBox(width: double.infinity, child: child),
+    ),
+  );
+}
+
+class _PaginationFooter extends StatelessWidget {
+  const _PaginationFooter({
+    required this.isLoading,
+    required this.hasMore,
+    required this.hasError,
+    required this.onRetry,
+  });
+  final bool isLoading;
+  final bool hasMore;
+  final bool hasError;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    if (isLoading) {
+      return const Padding(
+        padding: EdgeInsets.all(AppSpacing.lg),
+        child: HorusLoadingState(inline: true),
+      );
+    }
+    if (hasError) {
+      return Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Center(
+          child: TextButton.icon(
+            onPressed: onRetry,
+            icon: const Icon(Icons.refresh),
+            label: Text(t.shared.retry),
+          ),
+        ),
+      );
+    }
+    return SizedBox(height: hasMore ? AppSpacing.xxl : AppSpacing.lg);
   }
 }
 
