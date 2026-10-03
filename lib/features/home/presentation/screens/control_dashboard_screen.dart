@@ -23,11 +23,6 @@ class ControlDashboardScreen extends ConsumerWidget {
       ('/registration', t.registration.title, Icons.app_registration),
       ('/courses', t.academic.course_management, Icons.school_outlined),
       ('/schedule-builder', t.schedule.title, Icons.calendar_month_outlined),
-      (
-        '/professor-dashboard',
-        t.academic.academic_results,
-        Icons.analytics_outlined,
-      ),
       ('/attendance', t.attendance.title, Icons.event_available_outlined),
       ('/invoices', t.invoices.title, Icons.receipt_long_outlined),
       ('/home', t.students.horus_university, Icons.account_balance_outlined),

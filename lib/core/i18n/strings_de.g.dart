@@ -54,6 +54,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSubjectResultsDe subject_results = _TranslationsSubjectResultsDe._(_root);
 	@override late final _TranslationsActionPlanDe action_plan = _TranslationsActionPlanDe._(_root);
 	@override late final _TranslationsCoursesDe courses = _TranslationsCoursesDe._(_root);
+	@override late final _TranslationsCourseWorkspaceDe course_workspace = _TranslationsCourseWorkspaceDe._(_root);
 	@override late final _TranslationsScheduleDe schedule = _TranslationsScheduleDe._(_root);
 	@override late final _TranslationsExamScheduleDe exam_schedule = _TranslationsExamScheduleDe._(_root);
 	@override late final _TranslationsAttendanceDe attendance = _TranslationsAttendanceDe._(_root);
@@ -377,6 +378,40 @@ class _TranslationsCoursesDe extends TranslationsCoursesEn {
 	@override String get available => 'Verfügbar';
 	@override String get instructor => 'Dozent';
 	@override String get schedule => 'Zeitplan';
+}
+
+// Path: course_workspace
+class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
+	_TranslationsCourseWorkspaceDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get overview => 'Übersicht';
+	@override String get posts => 'Beiträge und Ankündigungen';
+	@override String get materials => 'Materialien und Dateien';
+	@override String get assignments => 'Aufgaben';
+	@override String get attendance => 'Anwesenheit';
+	@override String get grades => 'Noten';
+	@override String get schedule => 'Kurszeitplan';
+	@override String get exams => 'Kursprüfungen';
+	@override String get people => 'Personen';
+	@override String get groups => 'Gruppen und Abschnitte';
+	@override String get not_available => 'Dieser Kursbereich ist in der aktuellen Version nicht verfügbar.';
+	@override String get access_denied => 'Der Kurs ist nicht verfügbar oder du hast keinen Zugriff.';
+	@override String get no_announcements => 'Es gibt noch keine Kursankündigungen.';
+	@override String get no_materials => 'Es gibt noch keine Kursmaterialien.';
+	@override String get no_schedule => 'Für dieses Semester sind keine Kurstermine geplant.';
+	@override String get no_exams => 'Für dieses Semester sind keine Kursprüfungen geplant.';
+	@override String get upload_material => 'Material hochladen';
+	@override String get legacy_scope_notice => 'Diese Verwaltungsansichten verwenden dein Lehrprofil und filtern Datensätze noch nicht nach diesem Kurs.';
+	@override String get registered_section => 'Meine registrierte Gruppe und mein Abschnitt';
+	@override String get exam_midterm => 'Zwischenprüfung';
+	@override String get exam_final => 'Abschlussprüfung';
+	@override String get exam_quiz => 'Kurztest';
+	@override String get exam_makeup => 'Nachprüfung';
+	@override String get exam_unknown => 'Prüfung';
+	@override String get no_courses => 'Für dein Konto sind derzeit keine Kurse verfügbar.';
 }
 
 // Path: schedule
@@ -2391,6 +2426,31 @@ extension on TranslationsDe {
 			'courses.available' => 'Verfügbar',
 			'courses.instructor' => 'Dozent',
 			'courses.schedule' => 'Zeitplan',
+			'course_workspace.overview' => 'Übersicht',
+			'course_workspace.posts' => 'Beiträge und Ankündigungen',
+			'course_workspace.materials' => 'Materialien und Dateien',
+			'course_workspace.assignments' => 'Aufgaben',
+			'course_workspace.attendance' => 'Anwesenheit',
+			'course_workspace.grades' => 'Noten',
+			'course_workspace.schedule' => 'Kurszeitplan',
+			'course_workspace.exams' => 'Kursprüfungen',
+			'course_workspace.people' => 'Personen',
+			'course_workspace.groups' => 'Gruppen und Abschnitte',
+			'course_workspace.not_available' => 'Dieser Kursbereich ist in der aktuellen Version nicht verfügbar.',
+			'course_workspace.access_denied' => 'Der Kurs ist nicht verfügbar oder du hast keinen Zugriff.',
+			'course_workspace.no_announcements' => 'Es gibt noch keine Kursankündigungen.',
+			'course_workspace.no_materials' => 'Es gibt noch keine Kursmaterialien.',
+			'course_workspace.no_schedule' => 'Für dieses Semester sind keine Kurstermine geplant.',
+			'course_workspace.no_exams' => 'Für dieses Semester sind keine Kursprüfungen geplant.',
+			'course_workspace.upload_material' => 'Material hochladen',
+			'course_workspace.legacy_scope_notice' => 'Diese Verwaltungsansichten verwenden dein Lehrprofil und filtern Datensätze noch nicht nach diesem Kurs.',
+			'course_workspace.registered_section' => 'Meine registrierte Gruppe und mein Abschnitt',
+			'course_workspace.exam_midterm' => 'Zwischenprüfung',
+			'course_workspace.exam_final' => 'Abschlussprüfung',
+			'course_workspace.exam_quiz' => 'Kurztest',
+			'course_workspace.exam_makeup' => 'Nachprüfung',
+			'course_workspace.exam_unknown' => 'Prüfung',
+			'course_workspace.no_courses' => 'Für dein Konto sind derzeit keine Kurse verfügbar.',
 			'schedule.title' => 'Stundenplan',
 			'schedule.time' => 'Zeit',
 			'schedule.room' => 'Raum',
@@ -2518,6 +2578,8 @@ extension on TranslationsDe {
 			'feed.commentsTitle' => 'Kommentare',
 			'feed.noComments' => 'Noch keine Kommentare',
 			'feed.firstComment' => 'Schreibe den ersten Kommentar.',
+			_ => null,
+		} ?? switch (path) {
 			'feed.addComment' => 'Kommentar hinzufügen',
 			'feed.submitComment' => 'Kommentar senden',
 			'feed.shareThoughts' => 'Teile Neuigkeiten mit der Hochschulgemeinschaft …',
@@ -2543,8 +2605,6 @@ extension on TranslationsDe {
 			'professor.preparing_announcement' => 'Ankündigung wird vorbereitet...',
 			'professor.active_tas_count' => ({required Object count}) => '${count}Aktive TAs',
 			'professor.total_students_count' => ({required Object count}) => '${count}Gesamtzahl der Studierenden',
-			_ => null,
-		} ?? switch (path) {
 			'professor.no_groups' => 'Keine Gruppen verfügbar',
 			'professor.select_all' => 'Wählen Sie „Alle“ aus',
 			'professor.activating' => ({required Object target}) => 'Aktivieren:${target}',
@@ -3032,6 +3092,8 @@ extension on TranslationsDe {
 			'students.college' => 'Hochschule',
 			'students.department' => 'Abteilung',
 			'students.level' => 'Ebene',
+			_ => null,
+		} ?? switch (path) {
 			'students.gpa' => 'Notendurchschnitt',
 			'students.credits' => 'Credits',
 			'students.verified' => 'Verifiziert',
@@ -3057,8 +3119,6 @@ extension on TranslationsDe {
 			'students.subject_results' => 'Betreffergebnisse',
 			'students.action_plan' => 'Studienplan',
 			'students.grades' => 'Noten',
-			_ => null,
-		} ?? switch (path) {
 			'students.courses' => 'Kurse',
 			'students.attendance' => 'Teilnahme',
 			'students.registration' => 'Anmeldung',

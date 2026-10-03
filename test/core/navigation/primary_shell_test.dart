@@ -278,6 +278,14 @@ void main() {
       HorusPrimaryDestination.courses,
     );
     expect(
+      primaryDestinationForLocation('/courses/abc-123'),
+      HorusPrimaryDestination.courses,
+    );
+    expect(
+      primaryDestinationForLocation('/courses/abc-123/materials'),
+      HorusPrimaryDestination.courses,
+    );
+    expect(
       primaryDestinationForLocation('/registration'),
       HorusPrimaryDestination.university,
     );
@@ -290,6 +298,25 @@ void main() {
       HorusPrimaryDestination.more,
     );
     expect(primaryDestinationForLocation('/login'), isNull);
+  });
+
+  test('nested course routes keep the current course route capability', () {
+    expect(
+      requiredCapabilitiesForRoute('/courses/course-123'),
+      routeCapabilities['/courses'],
+    );
+    expect(
+      requiredCapabilitiesForRoute('/courses/course-123/people'),
+      routeCapabilities['/courses'],
+    );
+    expect(
+      canAccessRoute('/courses/course-123/materials', {'courses.enroll'}),
+      isTrue,
+    );
+    expect(
+      canAccessRoute('/courses/course-123/materials', {'profiles.read'}),
+      isFalse,
+    );
   });
 
   for (final widthCase in <(double, Type)>[

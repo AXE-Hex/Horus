@@ -99,7 +99,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch5_migration_status": "MIGRATED_WITH_DOCUMENTED_SCOPE_LIMITATION"
   },
   {
     "screen_id": "ACAD-004",
@@ -136,7 +137,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": true,
-    "placeholder_resolution": "Instructor is literal “—”; catalog/enrollment reads are real. Keep course catalog; do not invent an instructor."
+    "placeholder_resolution": "Instructor is literal “—”; catalog/enrollment reads are real. Keep course catalog; do not invent an instructor.",
+    "arch5_migration_status": "MIGRATED"
   },
   {
     "screen_id": "ACAD-005",
@@ -282,7 +284,8 @@
     "placeholder_data_classification": "PRODUCT_STATIC_CONTENT",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch5_migration_status": "MIGRATED_WITH_DOCUMENTED_SCOPE_LIMITATION"
   },
   {
     "screen_id": "ACAD-009",
@@ -316,7 +319,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": false,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch5_migration_status": "MIGRATED_WITH_DOCUMENTED_SCOPE_LIMITATION"
   },
   {
     "screen_id": "ACAD-010",
@@ -398,7 +402,8 @@
     "placeholder_data_classification": "REAL_BACKEND_DATA",
     "dashboard_legacy": true,
     "placeholder_runtime_data": false,
-    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen."
+    "placeholder_resolution": "NONE — A0C did not identify placeholder runtime values on this screen.",
+    "arch5_migration_status": "LEGACY_RETAINED; COURSE CAPABILITIES PARTIAL"
   },
   {
     "screen_id": "ACAD-012",

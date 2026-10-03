@@ -54,6 +54,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSubjectResultsZh subject_results = _TranslationsSubjectResultsZh._(_root);
 	@override late final _TranslationsActionPlanZh action_plan = _TranslationsActionPlanZh._(_root);
 	@override late final _TranslationsCoursesZh courses = _TranslationsCoursesZh._(_root);
+	@override late final _TranslationsCourseWorkspaceZh course_workspace = _TranslationsCourseWorkspaceZh._(_root);
 	@override late final _TranslationsScheduleZh schedule = _TranslationsScheduleZh._(_root);
 	@override late final _TranslationsExamScheduleZh exam_schedule = _TranslationsExamScheduleZh._(_root);
 	@override late final _TranslationsAttendanceZh attendance = _TranslationsAttendanceZh._(_root);
@@ -377,6 +378,40 @@ class _TranslationsCoursesZh extends TranslationsCoursesEn {
 	@override String get available => '可选';
 	@override String get instructor => '讲师';
 	@override String get schedule => '安排';
+}
+
+// Path: course_workspace
+class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
+	_TranslationsCourseWorkspaceZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get overview => '概览';
+	@override String get posts => '帖子与公告';
+	@override String get materials => '资料与文件';
+	@override String get assignments => '作业';
+	@override String get attendance => '出勤';
+	@override String get grades => '成绩';
+	@override String get schedule => '课程安排';
+	@override String get exams => '课程考试';
+	@override String get people => '人员';
+	@override String get groups => '小组与班级';
+	@override String get not_available => '此课程区域在当前版本中不可用。';
+	@override String get access_denied => '课程不可用，或您没有访问权限。';
+	@override String get no_announcements => '此课程暂无公告。';
+	@override String get no_materials => '此课程暂无资料。';
+	@override String get no_schedule => '本学期没有安排课程会议。';
+	@override String get no_exams => '本学期没有安排课程考试。';
+	@override String get upload_material => '上传资料';
+	@override String get legacy_scope_notice => '这些现有管理页面使用您的教学档案范围，尚未按此课程筛选记录。';
+	@override String get registered_section => '我已注册的小组和班级';
+	@override String get exam_midterm => '期中考试';
+	@override String get exam_final => '期末考试';
+	@override String get exam_quiz => '测验';
+	@override String get exam_makeup => '补考';
+	@override String get exam_unknown => '考试';
+	@override String get no_courses => '目前没有可用于您账户的课程。';
 }
 
 // Path: schedule
@@ -2391,6 +2426,31 @@ extension on TranslationsZh {
 			'courses.available' => '可选',
 			'courses.instructor' => '讲师',
 			'courses.schedule' => '安排',
+			'course_workspace.overview' => '概览',
+			'course_workspace.posts' => '帖子与公告',
+			'course_workspace.materials' => '资料与文件',
+			'course_workspace.assignments' => '作业',
+			'course_workspace.attendance' => '出勤',
+			'course_workspace.grades' => '成绩',
+			'course_workspace.schedule' => '课程安排',
+			'course_workspace.exams' => '课程考试',
+			'course_workspace.people' => '人员',
+			'course_workspace.groups' => '小组与班级',
+			'course_workspace.not_available' => '此课程区域在当前版本中不可用。',
+			'course_workspace.access_denied' => '课程不可用，或您没有访问权限。',
+			'course_workspace.no_announcements' => '此课程暂无公告。',
+			'course_workspace.no_materials' => '此课程暂无资料。',
+			'course_workspace.no_schedule' => '本学期没有安排课程会议。',
+			'course_workspace.no_exams' => '本学期没有安排课程考试。',
+			'course_workspace.upload_material' => '上传资料',
+			'course_workspace.legacy_scope_notice' => '这些现有管理页面使用您的教学档案范围，尚未按此课程筛选记录。',
+			'course_workspace.registered_section' => '我已注册的小组和班级',
+			'course_workspace.exam_midterm' => '期中考试',
+			'course_workspace.exam_final' => '期末考试',
+			'course_workspace.exam_quiz' => '测验',
+			'course_workspace.exam_makeup' => '补考',
+			'course_workspace.exam_unknown' => '考试',
+			'course_workspace.no_courses' => '目前没有可用于您账户的课程。',
 			'schedule.title' => '课程表',
 			'schedule.time' => '时间',
 			'schedule.room' => '教室',
@@ -2518,6 +2578,8 @@ extension on TranslationsZh {
 			'feed.commentsTitle' => '评论',
 			'feed.noComments' => '暂无评论',
 			'feed.firstComment' => '来发表第一条评论吧。',
+			_ => null,
+		} ?? switch (path) {
 			'feed.addComment' => '添加评论',
 			'feed.submitComment' => '发送评论',
 			'feed.shareThoughts' => '与大学社区分享动态…',
@@ -2543,8 +2605,6 @@ extension on TranslationsZh {
 			'professor.weekly_slots_count' => ({required Object count}) => '${count}每周时段',
 			'professor.select_all' => '选择全部',
 			'professor.announcement_to' => ({required Object count}) => '向${count}公告',
-			_ => null,
-		} ?? switch (path) {
 			'professor.no_groups' => '没有可用的组',
 			'professor.preparing_announcement' => '正在准备公告...',
 			'professor.selected_count' => ({required Object count}) => '${count}已选择',
@@ -3032,6 +3092,8 @@ extension on TranslationsZh {
 			'students.college' => '大学',
 			'students.gpa' => '平均绩点',
 			'students.student_id' => '学生证',
+			_ => null,
+		} ?? switch (path) {
 			'students.digital_id_title' => '数字身份证',
 			'students.level' => '等级',
 			'students.credits' => '制作人员',
@@ -3057,8 +3119,6 @@ extension on TranslationsZh {
 			'students.subject_results' => '科目结果',
 			'students.grades' => '成绩',
 			'students.courses' => '课程',
-			_ => null,
-		} ?? switch (path) {
 			'students.schedule' => '日程',
 			'students.action_plan' => '学位计划',
 			'students.attendance' => '出席率',

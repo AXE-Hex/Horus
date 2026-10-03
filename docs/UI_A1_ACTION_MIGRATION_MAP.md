@@ -1,6 +1,6 @@
 # UI-A1 Action Migration Map
 
-Exactly 274 user-meaningful action IDs from the A0C action inventory are represented below and in `docs/evidence/ui_a1/action_migration.json`. Callback-only sites excluded by A0C remain excluded. ARCH-4 has updated the four Messages-domain screen rows to MIGRATED or DOCUMENTED_EXISTING_DEBT; other domain targets remain PLANNED. Runtime E2E verification is not claimed.
+Exactly 274 user-meaningful action IDs from the A0C action inventory are represented below and in `docs/evidence/ui_a1/action_migration.json`. Callback-only sites excluded by A0C remain excluded. ARCH-4 has updated Messages-domain status and ARCH-5 adds `arch5_migration_status` only to the 28 Courses-owned action rows in `docs/evidence/ui_a1/action_migration.json`; the functional parity matrix reflects those results. Other domain targets remain PLANNED. Runtime E2E verification is not claimed.
 
 | Action ID | Current screen / action | A0C class | Permission | UI handler | Provider/controller → repository → backend/local/navigation | Future domain / surface / location | Retained / changed / removed | Non-working decision |
 |---|---|---|---|---|---|---|---|

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/features/academic/presentation/screens/courses_screen.dart';
+import 'package:horus/features/academic/presentation/screens/course_workspace_screen.dart';
 import 'package:horus/features/feed/presentation/screens/feed_screen.dart';
 import 'package:horus/features/messaging/presentation/screens/conversation_list_screen.dart';
 import 'package:horus/features/messaging/presentation/screens/conversation_thread_screen.dart';
@@ -40,6 +41,37 @@ final List<StatefulShellBranch> horusPrimaryBranches = [
       GoRoute(
         path: '/courses',
         builder: (context, state) => const CoursesScreen(),
+        routes: [
+          GoRoute(
+            path: ':courseId',
+            builder: (context, state) => CourseWorkspaceScreen(
+              courseId: state.pathParameters['courseId']!,
+            ),
+            routes: [
+              GoRoute(
+                path: ':section',
+                redirect: (context, state) {
+                  final courseId = Uri.encodeComponent(
+                    state.pathParameters['courseId']!,
+                  );
+                  final section = state.pathParameters['section'];
+                  if (section == 'files') {
+                    return '/courses/$courseId/materials';
+                  }
+                  return CourseWorkspaceSectionX.contains(section)
+                      ? null
+                      : '/courses/$courseId';
+                },
+                builder: (context, state) => CourseWorkspaceScreen(
+                  courseId: state.pathParameters['courseId']!,
+                  section: CourseWorkspaceSectionX.parse(
+                    state.pathParameters['section'],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     ],
   ),

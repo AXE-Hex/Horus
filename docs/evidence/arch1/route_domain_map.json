@@ -51,7 +51,7 @@
       "courses.enroll",
       "courses.manage"
     ],
-    "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+    "compatibility_behavior": "COURSE LIST ROOT; STATEFUL COURSES BRANCH",
     "route_decision": "KEEP_PATH",
     "reachability": "NORMAL_UI"
   },
@@ -1092,5 +1092,69 @@
     "compatibility_behavior": "NEW_ARCH1_DOMAIN_ROOT",
     "route_decision": "NEW_PRIMARY_ROOT",
     "reachability": "NORMAL_UI"
+  },
+  {
+    "route": "/courses/:courseId",
+    "screen_id": "ACAD-004",
+    "screen_class": "CourseWorkspaceScreen",
+    "declaration": "lib/core/router/routes/primary_routes.dart:Courses StatefulShellBranch",
+    "primary_domain": "COURSES",
+    "shell_behavior": "STATEFUL_NESTED_COURSE_WORKSPACE",
+    "legacy": false,
+    "requires_payload": false,
+    "path_parameters": [
+      "courseId"
+    ],
+    "payload": "Course ID in path; can_access_course RPC and RLS authorize data",
+    "permission": [
+      "courses.enroll",
+      "courses.manage"
+    ],
+    "compatibility_behavior": "Nested workspace overview; stable course ID; no state.extra.",
+    "route_decision": "NESTED_ARCH5",
+    "reachability": "NORMAL_UI"
+  },
+  {
+    "route": "/courses/:courseId/:section",
+    "screen_id": "ACAD-004",
+    "screen_class": "CourseWorkspaceScreen",
+    "declaration": "lib/core/router/routes/primary_routes.dart:Courses StatefulShellBranch",
+    "primary_domain": "COURSES",
+    "shell_behavior": "STATEFUL_NESTED_WORKSPACE_SECTION",
+    "legacy": false,
+    "requires_payload": false,
+    "path_parameters": [
+      "courseId",
+      "section"
+    ],
+    "payload": "Course ID and section in path; can_access_course RPC and RLS authorize data",
+    "permission": [
+      "courses.enroll",
+      "courses.manage"
+    ],
+    "compatibility_behavior": "Section enum; invalid section returns to overview.",
+    "route_decision": "NESTED_ARCH5",
+    "reachability": "CONTEXTUAL_UI"
+  },
+  {
+    "route": "/courses/:courseId/files",
+    "screen_id": "ACAD-004",
+    "screen_class": "CourseWorkspaceScreen",
+    "declaration": "lib/core/router/routes/primary_routes.dart:Courses StatefulShellBranch",
+    "primary_domain": "COURSES",
+    "shell_behavior": "COMPATIBILITY_ALIAS_TO_MATERIALS",
+    "legacy": true,
+    "requires_payload": false,
+    "path_parameters": [
+      "courseId"
+    ],
+    "payload": "Course ID and files section in path; authorization unchanged",
+    "permission": [
+      "courses.enroll",
+      "courses.manage"
+    ],
+    "compatibility_behavior": "Redirects to /courses/:courseId/materials because UI-A1 merges Files into Materials.",
+    "route_decision": "NESTED_ARCH5",
+    "reachability": "CONTEXTUAL_UI"
   }
 ]

@@ -20,6 +20,18 @@ const Map<String, HorusPrimaryDestination?> currentRouteDomains = {
   '/conversations': HorusPrimaryDestination.messages,
   '/conversations/:conversationId': HorusPrimaryDestination.messages,
   '/courses': HorusPrimaryDestination.courses,
+  '/courses/:courseId': HorusPrimaryDestination.courses,
+  '/courses/:courseId/overview': HorusPrimaryDestination.courses,
+  '/courses/:courseId/posts': HorusPrimaryDestination.courses,
+  '/courses/:courseId/materials': HorusPrimaryDestination.courses,
+  '/courses/:courseId/assignments': HorusPrimaryDestination.courses,
+  '/courses/:courseId/attendance': HorusPrimaryDestination.courses,
+  '/courses/:courseId/grades': HorusPrimaryDestination.courses,
+  '/courses/:courseId/schedule': HorusPrimaryDestination.courses,
+  '/courses/:courseId/exams': HorusPrimaryDestination.courses,
+  '/courses/:courseId/people': HorusPrimaryDestination.courses,
+  '/courses/:courseId/groups': HorusPrimaryDestination.courses,
+  '/courses/:courseId/files': HorusPrimaryDestination.courses,
   '/create-post': HorusPrimaryDestination.feed,
   '/dashboard': HorusPrimaryDestination.university,
   '/dean-assignment': HorusPrimaryDestination.university,
@@ -72,6 +84,9 @@ HorusPrimaryDestination? primaryDestinationForLocation(String location) {
   if (currentRouteDomains.containsKey(path)) return currentRouteDomains[path];
   if (RegExp(r'^/conversations/[^/]+$').hasMatch(path)) {
     return HorusPrimaryDestination.messages;
+  }
+  if (RegExp(r'^/courses/[^/]+(?:/[^/]+)?$').hasMatch(path)) {
+    return HorusPrimaryDestination.courses;
   }
   return null;
 }

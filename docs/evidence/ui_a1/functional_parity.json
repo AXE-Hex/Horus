@@ -38,7 +38,7 @@
       "attendance.read"
     ],
     "backend_path": "NONE; handler context.backToHorus(); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "current_screen": "ACAD-003",
@@ -52,7 +52,7 @@
       "attendance.read"
     ],
     "backend_path": "NONE; provider key causes SELECT attendance page; handler when _page > 0 setState(_page--); studentAttendanceProvider(_page) / local _page; NONE; NONE; provider key causes SELECT attendance page",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_MIGRATED_EXISTING_READ_ONLY"
   },
   {
     "current_screen": "ACAD-003",
@@ -66,7 +66,7 @@
       "attendance.read"
     ],
     "backend_path": "NONE; provider key causes SELECT attendance page; handler when records.length == 50 setState(_page++); studentAttendanceProvider(_page) / local _page; NONE; NONE; provider key causes SELECT attendance page",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_MIGRATED_EXISTING_READ_ONLY"
   },
   {
     "current_screen": "ACAD-004",
@@ -80,7 +80,7 @@
       "courses.manage"
     ],
     "backend_path": "NONE; handler context.backToHorus(); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_MIGRATED_COURSE_LIST"
   },
   {
     "current_screen": "ACAD-004",
@@ -94,7 +94,7 @@
       "courses.manage"
     ],
     "backend_path": "NONE; handler context.backToHorus(); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_MIGRATED_COURSE_LIST"
   },
   {
     "current_screen": "ACAD-005",
@@ -202,7 +202,7 @@
       "groups.manage"
     ],
     "backend_path": "NONE; handler context.backToHorus(); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "current_screen": "ACAD-008",
@@ -215,7 +215,7 @@
       "groups.manage"
     ],
     "backend_path": "NONE; handler _selectAllGroups sets/clears _selectedGroupIds; local Hook/state only; NONE — local/payload/navigation only; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "current_screen": "ACAD-008",
@@ -228,7 +228,7 @@
       "groups.manage"
     ],
     "backend_path": "NONE; handler _toggleGroupSelection(group.id); local Hook/state only; NONE — local/payload/navigation only; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "current_screen": "ACAD-008",
@@ -241,7 +241,7 @@
       "groups.manage"
     ],
     "backend_path": "NONE; handler _toggleGroupSelection(group.id); local Hook/state only; NONE — local/payload/navigation only; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "current_screen": "ACAD-008",
@@ -254,7 +254,7 @@
       "groups.manage"
     ],
     "backend_path": "No create-announcement service/RPC invocation in this callback; announcementRepository functions elsewhere are not called; handler HapticFeedback + snackbar `t.professor.preparing_announcement`; local Hook/state only; NONE — local/payload/navigation only; No create-announcement service/RPC invocation in this callback; announcementRepository functions elsewhere are not called",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "ARCH5_DOCUMENTED_EXISTING_DEBT"
   },
   {
     "current_screen": "ACAD-009",
@@ -267,7 +267,7 @@
       "teaching_assistants.manage"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "current_screen": "ACAD-009",
@@ -280,7 +280,7 @@
       "teaching_assistants.manage"
     ],
     "backend_path": "Open 70%-height add-TA modal bottom sheet; no backend operation until a listed TA Add control is chosen.; handler onPressed: () {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; NONE",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "current_screen": "ACAD-009",
@@ -293,7 +293,7 @@
       "teaching_assistants.manage"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => Navigator.pop(context, false),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "current_screen": "ACAD-009",
@@ -306,7 +306,7 @@
       "teaching_assistants.manage"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => Navigator.pop(context, true),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "current_screen": "ACAD-009",
@@ -319,7 +319,7 @@
       "teaching_assistants.manage"
     ],
     "backend_path": "professorRepositoryProvider.addTA(data) → BaseRepository.insert(teaching_assistants).; handler onPressed: () async {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; INSERT teaching_assistants(professor_id,profile_id,ta_role,is_active=true). RLS teaching_assistants_manage_scope requires teaching_assistants.manage and can_teach_course/can_manage_course scope; screen sends no course_id, so BACKEND_AUTH_PARTIAL for this row shape.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "current_screen": "ACAD-009",
@@ -332,7 +332,7 @@
       "teaching_assistants.manage"
     ],
     "backend_path": "_handleDelete → confirmation AlertDialog → professorRepositoryProvider.removeTA(ta.id) → BaseRepository.update.; handler onPressed: onDelete,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; UPDATE teaching_assistants SET is_active=false WHERE id=ta.id. Same teaching_assistants_manage_scope policy. BACKEND_AUTH_PARTIAL for row scope.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "current_screen": "ACAD-010",
@@ -411,7 +411,7 @@
       "grades.manage"
     ],
     "backend_path": "NO OPERATION IN CALLBACK. Read support exists; no view-all destination/action backend identified.; handler onTap: () {},; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "ARCH5_DOCUMENTED_EXISTING_DEBT"
   },
   {
     "current_screen": "ACAD-011",
@@ -425,7 +425,7 @@
       "grades.manage"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/manage-groups', extra: profile),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "current_screen": "ACAD-013",
@@ -2165,7 +2165,7 @@
       "grades.manage"
     ],
     "backend_path": "NO OPERATION IN CALLBACK. Professor announcement records are read by repository; no action-specific urgent-news mutation linked here.; handler onTap: () {},; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "ARCH5_DOCUMENTED_EXISTING_DEBT"
   },
   {
     "current_screen": "ACAD-011",
@@ -2179,7 +2179,7 @@
       "grades.manage"
     ],
     "backend_path": "Quick Upload Files ActionTile → `_showUploadDialog` → CourseFileUploadDialog → _upload → ProfessorRepository.uploadSharedFile.; handler onTap: () => _showUploadDialog(context, ref, profile),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; Storage INSERT course_files bucket at course/uploader/file path then INSERT shared_files metadata; compensating Storage DELETE on metadata failure. materials.upload plus auth uid and can_teach_course/can_manage_course scope.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_MIGRATED_EXISTING_UPLOAD"
   },
   {
     "current_screen": "ACAD-011",
@@ -2193,7 +2193,7 @@
       "grades.manage"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/professor-chat', extra: profile),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_MIGRATED_ARCH4_WITHOUT_COURSE_CONTEXT"
   },
   {
     "current_screen": "ACAD-011",
@@ -2207,7 +2207,7 @@
       "grades.manage"
     ],
     "backend_path": "_ActionTile GestureDetector invokes the callback passed from its parent; for this screen the concrete user actions are Urgent News (A003), Upload Files (A004), Messages (A005).; handler onTap: onTap,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; No independent backend operation at this reusable callback-forwarding site.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_RECONCILED_CALLBACK_FORWARDER"
   },
   {
     "current_screen": "ACAD-011",
@@ -2221,7 +2221,7 @@
       "grades.manage"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/advisor-approval'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_RETAINED_FOR_ARCH6_UNIVERSITY"
   },
   {
     "current_screen": "ACAD-011",
@@ -2235,7 +2235,7 @@
       "grades.manage"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/dean-assignment'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_RETAINED_FOR_ARCH6_UNIVERSITY"
   },
   {
     "current_screen": "ACAD-011",
@@ -2249,7 +2249,7 @@
       "grades.manage"
     ],
     "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/manage-tas', extra: profile),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "current_screen": "ACAD-011",
@@ -2263,7 +2263,7 @@
       "grades.manage"
     ],
     "backend_path": "NO OPERATION IN CALLBACK. Related read/upload support exists, but this row callback has no operation.; handler onTap: () {},; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
-    "migration_status": "IMPLEMENT_LATER"
+    "migration_status": "ARCH5_DOCUMENTED_EXISTING_DEBT"
   },
   {
     "current_screen": "ACAD-011",
@@ -2277,7 +2277,7 @@
       "grades.manage"
     ],
     "backend_path": "_ManagementRow GestureDetector forwards parent callback. Concrete rows are advisor approval (A007), dean assignment (A008), manage TAs (A009), Shared Files no-op (A010).; handler onTap: onTap,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; No independent backend operation at forwarding wrapper.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_RECONCILED_CALLBACK_FORWARDER"
   },
   {
     "current_screen": "ACAD-011",
@@ -2291,7 +2291,7 @@
       "grades.manage"
     ],
     "backend_path": "_SectionHeader GestureDetector forwards supplied callback. Main screen passes empty callback for Announcements (A001) and `/manage-groups` navigation callback for course management (A002).; handler onTap: onTap,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; No independent backend operation at forwarding wrapper.",
-    "migration_status": "RETAIN_AND_MIGRATE"
+    "migration_status": "ARCH5_RECONCILED_CALLBACK_FORWARDER"
   },
   {
     "current_screen": "ACAD-012",

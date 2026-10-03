@@ -55,6 +55,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSubjectResultsAr subject_results = _TranslationsSubjectResultsAr._(_root);
 	@override late final _TranslationsActionPlanAr action_plan = _TranslationsActionPlanAr._(_root);
 	@override late final _TranslationsCoursesAr courses = _TranslationsCoursesAr._(_root);
+	@override late final _TranslationsCourseWorkspaceAr course_workspace = _TranslationsCourseWorkspaceAr._(_root);
 	@override late final _TranslationsScheduleAr schedule = _TranslationsScheduleAr._(_root);
 	@override late final _TranslationsExamScheduleAr exam_schedule = _TranslationsExamScheduleAr._(_root);
 	@override late final _TranslationsAttendanceAr attendance = _TranslationsAttendanceAr._(_root);
@@ -433,6 +434,40 @@ class _TranslationsCoursesAr extends TranslationsCoursesEn {
 	@override String get available => 'المتاحة';
 	@override String get instructor => 'المحاضر';
 	@override String get schedule => 'الموعد';
+}
+
+// Path: course_workspace
+class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
+	_TranslationsCourseWorkspaceAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get overview => 'نظرة عامة';
+	@override String get posts => 'المنشورات والإعلانات';
+	@override String get materials => 'المواد والملفات';
+	@override String get assignments => 'الواجبات';
+	@override String get attendance => 'الحضور';
+	@override String get grades => 'الدرجات';
+	@override String get schedule => 'جدول المقرر';
+	@override String get exams => 'اختبارات المقرر';
+	@override String get people => 'الأشخاص';
+	@override String get groups => 'المجموعات والشعب';
+	@override String get not_available => 'هذا القسم من المقرر غير متاح في الإصدار الحالي.';
+	@override String get access_denied => 'المقرر غير متاح أو ليس لديك صلاحية الوصول إليه.';
+	@override String get no_announcements => 'لا توجد إعلانات لهذا المقرر بعد.';
+	@override String get no_materials => 'لا توجد مواد لهذا المقرر بعد.';
+	@override String get no_schedule => 'لا توجد محاضرات مجدولة لهذا المقرر في الفصل الحالي.';
+	@override String get no_exams => 'لا توجد اختبارات مجدولة لهذا المقرر في الفصل الحالي.';
+	@override String get upload_material => 'رفع مادة';
+	@override String get legacy_scope_notice => 'تستخدم شاشات الإدارة الحالية نطاق ملفك التدريسي ولا تصفي السجلات حسب هذا المقرر بعد.';
+	@override String get registered_section => 'المجموعة والشعبة المسجل بهما';
+	@override String get exam_midterm => 'اختبار منتصف الفصل';
+	@override String get exam_final => 'الاختبار النهائي';
+	@override String get exam_quiz => 'اختبار قصير';
+	@override String get exam_makeup => 'اختبار تعويضي';
+	@override String get exam_unknown => 'اختبار';
+	@override String get no_courses => 'لا توجد مقررات متاحة لحسابك حالياً.';
 }
 
 // Path: schedule
@@ -2511,6 +2546,31 @@ extension on TranslationsAr {
 			'courses.available' => 'المتاحة',
 			'courses.instructor' => 'المحاضر',
 			'courses.schedule' => 'الموعد',
+			'course_workspace.overview' => 'نظرة عامة',
+			'course_workspace.posts' => 'المنشورات والإعلانات',
+			'course_workspace.materials' => 'المواد والملفات',
+			'course_workspace.assignments' => 'الواجبات',
+			'course_workspace.attendance' => 'الحضور',
+			'course_workspace.grades' => 'الدرجات',
+			'course_workspace.schedule' => 'جدول المقرر',
+			'course_workspace.exams' => 'اختبارات المقرر',
+			'course_workspace.people' => 'الأشخاص',
+			'course_workspace.groups' => 'المجموعات والشعب',
+			'course_workspace.not_available' => 'هذا القسم من المقرر غير متاح في الإصدار الحالي.',
+			'course_workspace.access_denied' => 'المقرر غير متاح أو ليس لديك صلاحية الوصول إليه.',
+			'course_workspace.no_announcements' => 'لا توجد إعلانات لهذا المقرر بعد.',
+			'course_workspace.no_materials' => 'لا توجد مواد لهذا المقرر بعد.',
+			'course_workspace.no_schedule' => 'لا توجد محاضرات مجدولة لهذا المقرر في الفصل الحالي.',
+			'course_workspace.no_exams' => 'لا توجد اختبارات مجدولة لهذا المقرر في الفصل الحالي.',
+			'course_workspace.upload_material' => 'رفع مادة',
+			'course_workspace.legacy_scope_notice' => 'تستخدم شاشات الإدارة الحالية نطاق ملفك التدريسي ولا تصفي السجلات حسب هذا المقرر بعد.',
+			'course_workspace.registered_section' => 'المجموعة والشعبة المسجل بهما',
+			'course_workspace.exam_midterm' => 'اختبار منتصف الفصل',
+			'course_workspace.exam_final' => 'الاختبار النهائي',
+			'course_workspace.exam_quiz' => 'اختبار قصير',
+			'course_workspace.exam_makeup' => 'اختبار تعويضي',
+			'course_workspace.exam_unknown' => 'اختبار',
+			'course_workspace.no_courses' => 'لا توجد مقررات متاحة لحسابك حالياً.',
 			'schedule.title' => 'جدول المحاضرات',
 			'schedule.daily_title' => 'الجدول اليومي',
 			'schedule.no_lectures' => 'لا توجد محاضرات اليوم',
@@ -2591,6 +2651,8 @@ extension on TranslationsAr {
 			'payment.bank_transfer' => 'تحويل بنكي',
 			'payment.currency' => ({required Object amount}) => '${amount} ج.م',
 			'invoices.title' => 'الفواتير والمالية',
+			_ => null,
+		} ?? switch (path) {
 			'invoices.history' => 'سجل الدفع',
 			'invoices.unpaid' => 'غير مدفوع',
 			'invoices.paid' => 'تم الدفع',
@@ -2616,8 +2678,6 @@ extension on TranslationsAr {
 			'professor.weekly_slots_count' => ({required Object count}) => '${count} مواعيد أسبوعية',
 			'professor.announcement_to' => ({required Object count}) => 'إرسال إعلان لـ ${count}',
 			'professor.preparing_announcement' => 'جاري تجهيز الإعلان...',
-			_ => null,
-		} ?? switch (path) {
 			'professor.no_groups' => 'لا توجد مجموعات',
 			'professor.select_all' => 'تحديد الكل',
 			'professor.deselect_all' => 'إلغاء التحديد',
@@ -3105,6 +3165,8 @@ extension on TranslationsAr {
 			'academic.live' => 'يعيش',
 			'academic.logic_design' => 'التصميم المنطقي',
 			'academic.machine_learning' => 'التعلم الآلي',
+			_ => null,
+		} ?? switch (path) {
 			'academic.mathematics' => 'الرياضيات',
 			'academic.mat301_advanced_calculus' => 'MAT301 حساب التفاضل والتكامل المتقدم',
 			'academic.members' => 'أعضاء',
@@ -3130,8 +3192,6 @@ extension on TranslationsAr {
 			'academic.rank' => 'رتبة',
 			'academic.quiz_2' => 'الاختبار 2',
 			'academic.registration_requests' => 'طلبات التسجيل',
-			_ => null,
-		} ?? switch (path) {
 			'academic.rating' => 'تصنيف',
 			'academic.score' => 'نتيجة',
 			'academic.removed_successfully' => 'تمت الإزالة بنجاح',

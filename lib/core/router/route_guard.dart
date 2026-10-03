@@ -117,6 +117,8 @@ Set<RolePermission>? requiredCapabilitiesForRoute(String path) =>
     routeCapabilities[path] ??
     (RegExp(r'^/conversations/[^/]+$').hasMatch(path)
         ? routeCapabilities['/conversations/:conversationId']
+        : RegExp(r'^/courses/[^/]+(?:/[^/]+)?$').hasMatch(path)
+        ? routeCapabilities['/courses']
         : null);
 
 bool canAccessRoute(String path, Set<String> permissionCodes) {

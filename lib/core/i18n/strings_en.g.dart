@@ -56,6 +56,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsSubjectResultsEn subject_results = TranslationsSubjectResultsEn.internal(_root);
 	late final TranslationsActionPlanEn action_plan = TranslationsActionPlanEn.internal(_root);
 	late final TranslationsCoursesEn courses = TranslationsCoursesEn.internal(_root);
+	late final TranslationsCourseWorkspaceEn course_workspace = TranslationsCourseWorkspaceEn.internal(_root);
 	late final TranslationsScheduleEn schedule = TranslationsScheduleEn.internal(_root);
 	late final TranslationsExamScheduleEn exam_schedule = TranslationsExamScheduleEn.internal(_root);
 	late final TranslationsAttendanceEn attendance = TranslationsAttendanceEn.internal(_root);
@@ -820,6 +821,90 @@ class TranslationsCoursesEn {
 
 	/// en: 'Schedule'
 	String get schedule => 'Schedule';
+}
+
+// Path: course_workspace
+class TranslationsCourseWorkspaceEn {
+	TranslationsCourseWorkspaceEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Overview'
+	String get overview => 'Overview';
+
+	/// en: 'Posts & announcements'
+	String get posts => 'Posts & announcements';
+
+	/// en: 'Materials & files'
+	String get materials => 'Materials & files';
+
+	/// en: 'Assignments'
+	String get assignments => 'Assignments';
+
+	/// en: 'Attendance'
+	String get attendance => 'Attendance';
+
+	/// en: 'Grades'
+	String get grades => 'Grades';
+
+	/// en: 'Course schedule'
+	String get schedule => 'Course schedule';
+
+	/// en: 'Course exams'
+	String get exams => 'Course exams';
+
+	/// en: 'People'
+	String get people => 'People';
+
+	/// en: 'Groups & sections'
+	String get groups => 'Groups & sections';
+
+	/// en: 'This course area is not available in the current release.'
+	String get not_available => 'This course area is not available in the current release.';
+
+	/// en: 'This course is unavailable or you do not have access.'
+	String get access_denied => 'This course is unavailable or you do not have access.';
+
+	/// en: 'There are no course announcements yet.'
+	String get no_announcements => 'There are no course announcements yet.';
+
+	/// en: 'There are no course materials yet.'
+	String get no_materials => 'There are no course materials yet.';
+
+	/// en: 'No course meetings are scheduled for the current semester.'
+	String get no_schedule => 'No course meetings are scheduled for the current semester.';
+
+	/// en: 'No course exams are scheduled for the current semester.'
+	String get no_exams => 'No course exams are scheduled for the current semester.';
+
+	/// en: 'Upload material'
+	String get upload_material => 'Upload material';
+
+	/// en: 'These existing management views use your teaching profile scope; they do not filter records to this course yet.'
+	String get legacy_scope_notice => 'These existing management views use your teaching profile scope; they do not filter records to this course yet.';
+
+	/// en: 'My registered group and section'
+	String get registered_section => 'My registered group and section';
+
+	/// en: 'Midterm'
+	String get exam_midterm => 'Midterm';
+
+	/// en: 'Final exam'
+	String get exam_final => 'Final exam';
+
+	/// en: 'Quiz'
+	String get exam_quiz => 'Quiz';
+
+	/// en: 'Make-up exam'
+	String get exam_makeup => 'Make-up exam';
+
+	/// en: 'Exam'
+	String get exam_unknown => 'Exam';
+
+	/// en: 'No courses are available for your account yet.'
+	String get no_courses => 'No courses are available for your account yet.';
 }
 
 // Path: schedule
@@ -5228,6 +5313,31 @@ extension on Translations {
 			'courses.available' => 'Available',
 			'courses.instructor' => 'Instructor',
 			'courses.schedule' => 'Schedule',
+			'course_workspace.overview' => 'Overview',
+			'course_workspace.posts' => 'Posts & announcements',
+			'course_workspace.materials' => 'Materials & files',
+			'course_workspace.assignments' => 'Assignments',
+			'course_workspace.attendance' => 'Attendance',
+			'course_workspace.grades' => 'Grades',
+			'course_workspace.schedule' => 'Course schedule',
+			'course_workspace.exams' => 'Course exams',
+			'course_workspace.people' => 'People',
+			'course_workspace.groups' => 'Groups & sections',
+			'course_workspace.not_available' => 'This course area is not available in the current release.',
+			'course_workspace.access_denied' => 'This course is unavailable or you do not have access.',
+			'course_workspace.no_announcements' => 'There are no course announcements yet.',
+			'course_workspace.no_materials' => 'There are no course materials yet.',
+			'course_workspace.no_schedule' => 'No course meetings are scheduled for the current semester.',
+			'course_workspace.no_exams' => 'No course exams are scheduled for the current semester.',
+			'course_workspace.upload_material' => 'Upload material',
+			'course_workspace.legacy_scope_notice' => 'These existing management views use your teaching profile scope; they do not filter records to this course yet.',
+			'course_workspace.registered_section' => 'My registered group and section',
+			'course_workspace.exam_midterm' => 'Midterm',
+			'course_workspace.exam_final' => 'Final exam',
+			'course_workspace.exam_quiz' => 'Quiz',
+			'course_workspace.exam_makeup' => 'Make-up exam',
+			'course_workspace.exam_unknown' => 'Exam',
+			'course_workspace.no_courses' => 'No courses are available for your account yet.',
 			'schedule.title' => 'Weekly Schedule',
 			'schedule.daily_title' => 'Daily Schedule',
 			'schedule.no_lectures' => 'No lectures today',
@@ -5309,6 +5419,8 @@ extension on Translations {
 			'payment.currency' => ({required Object amount}) => '${amount} EGP',
 			'invoices.title' => 'Financial Invoices',
 			'invoices.history' => 'Payment History',
+			_ => null,
+		} ?? switch (path) {
 			'invoices.unpaid' => 'Unpaid',
 			'invoices.paid' => 'Paid',
 			'invoices.id' => 'Invoice ID',
@@ -5334,8 +5446,6 @@ extension on Translations {
 			'professor.announcement_to' => ({required Object count}) => 'Announce to ${count}',
 			'professor.preparing_announcement' => 'Preparing Announcement...',
 			'professor.no_groups' => 'No Groups Available',
-			_ => null,
-		} ?? switch (path) {
 			'professor.select_all' => 'Select All',
 			'professor.deselect_all' => 'Deselect All',
 			'professor.selected_count' => ({required Object count}) => '${count} Selected',
@@ -5823,6 +5933,8 @@ extension on Translations {
 			'shared.security_access' => 'Security Access',
 			'students.digital_id_title' => 'Digital ID Card',
 			'students.student_name' => 'Student Name',
+			_ => null,
+		} ?? switch (path) {
 			'students.student_id' => 'Student ID',
 			'students.college' => 'College',
 			'students.department' => 'Department',
@@ -5848,8 +5960,6 @@ extension on Translations {
 			'students.utilities_section' => 'Utilities',
 			'students.transcript' => 'Transcript',
 			'students.progress' => 'Academic Progress',
-			_ => null,
-		} ?? switch (path) {
 			'students.action_plan' => 'Degree Plan',
 			'students.subject_results' => 'Subject Results',
 			'students.grades' => 'Grades',

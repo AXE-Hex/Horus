@@ -86,7 +86,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "action_id": "ACAD-003-A002",
@@ -116,7 +117,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "MIGRATED_EXISTING_READ_ONLY"
   },
   {
     "action_id": "ACAD-003-A003",
@@ -146,7 +148,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "MIGRATED_EXISTING_READ_ONLY"
   },
   {
     "action_id": "ACAD-004-A001",
@@ -176,7 +179,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "MIGRATED_COURSE_LIST"
   },
   {
     "action_id": "ACAD-004-A002",
@@ -206,7 +210,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "MIGRATED_COURSE_LIST"
   },
   {
     "action_id": "ACAD-005-A001",
@@ -442,7 +447,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "action_id": "ACAD-008-A002",
@@ -471,7 +477,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "action_id": "ACAD-008-A003",
@@ -500,7 +507,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "action_id": "ACAD-008-A004",
@@ -529,7 +537,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "action_id": "ACAD-008-A005",
@@ -558,7 +567,8 @@
     "nonworking_reason": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete.",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact widget/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "DOCUMENTED_EXISTING_DEBT"
   },
   {
     "action_id": "ACAD-009-A001",
@@ -587,7 +597,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "action_id": "ACAD-009-A002",
@@ -616,7 +627,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "action_id": "ACAD-009-A003",
@@ -645,7 +657,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "action_id": "ACAD-009-A004",
@@ -674,7 +687,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "action_id": "ACAD-009-A005",
@@ -703,7 +717,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "action_id": "ACAD-009-A006",
@@ -732,7 +747,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "action_id": "ACAD-010-A001",
@@ -907,7 +923,8 @@
     "nonworking_reason": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise.",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "DOCUMENTED_EXISTING_DEBT"
   },
   {
     "action_id": "ACAD-011-A002",
@@ -937,7 +954,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "action_id": "ACAD-013-A001",
@@ -4869,7 +4887,8 @@
     "nonworking_reason": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise.",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "DOCUMENTED_EXISTING_DEBT"
   },
   {
     "action_id": "ACAD-011-A004",
@@ -4899,7 +4918,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "MIGRATED_EXISTING_UPLOAD"
   },
   {
     "action_id": "ACAD-011-A005",
@@ -4929,7 +4949,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "MIGRATED_ARCH4_WITHOUT_COURSE_CONTEXT"
   },
   {
     "action_id": "ACAD-011-A006",
@@ -4959,7 +4980,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "RECONCILED_CALLBACK_FORWARDER"
   },
   {
     "action_id": "ACAD-011-A007",
@@ -4989,7 +5011,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "RETAINED_FOR_ARCH6_UNIVERSITY"
   },
   {
     "action_id": "ACAD-011-A008",
@@ -5019,7 +5042,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "RETAINED_FOR_ARCH6_UNIVERSITY"
   },
   {
     "action_id": "ACAD-011-A009",
@@ -5049,7 +5073,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "LEGACY_ROUTE_COMPATIBILITY"
   },
   {
     "action_id": "ACAD-011-A010",
@@ -5079,7 +5104,8 @@
     "nonworking_reason": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise.",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "DOCUMENTED_EXISTING_DEBT"
   },
   {
     "action_id": "ACAD-011-A011",
@@ -5109,7 +5135,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "RECONCILED_CALLBACK_FORWARDER"
   },
   {
     "action_id": "ACAD-011-A012",
@@ -5139,7 +5166,8 @@
     "nonworking_reason": "",
     "decision_state": "PLANNED",
     "test_coverage": "NO exact screen/action test match located",
-    "runtime_e2e_verified": false
+    "runtime_e2e_verified": false,
+    "arch5_migration_status": "RECONCILED_CALLBACK_FORWARDER"
   },
   {
     "action_id": "ACAD-012-A001",

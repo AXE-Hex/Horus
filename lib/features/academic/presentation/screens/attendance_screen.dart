@@ -13,7 +13,9 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 
 class AttendanceScreen extends ConsumerStatefulWidget {
-  const AttendanceScreen({super.key});
+  const AttendanceScreen({super.key, this.courseId});
+
+  final String? courseId;
 
   @override
   ConsumerState<AttendanceScreen> createState() => _AttendanceScreenState();
@@ -28,7 +30,9 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
     final appStyle = ref.watch(styleControllerProvider);
     final isGlass = appStyle.value == AppStyle.glass;
 
-    final recordsAsync = ref.watch(studentAttendanceProvider(_page));
+    final recordsAsync = ref.watch(
+      studentAttendanceProvider((page: _page, courseId: widget.courseId)),
+    );
     if (recordsAsync.isLoading) {
       return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }

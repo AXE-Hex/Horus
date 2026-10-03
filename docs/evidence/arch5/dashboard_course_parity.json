@@ -1,0 +1,102 @@
+[
+  {
+    "current_dashboard": "DashboardScreen",
+    "function": "Attendance",
+    "permission": "['grades.manage', 'grades.read', 'students.progress.read']",
+    "data_dependency": "UI-A0 dashboard inventory: Attendance record and totals; details remain in UI-A0 data/action matrices",
+    "future_domain": "COURSES",
+    "target_surface": "Course Workspace > Attendance; global attendance view under University if cross-course",
+    "arch5_status": "PARTIAL",
+    "evidence": "Course-scoped read appears; global/cross-course or staff operations remain for University."
+  },
+  {
+    "current_dashboard": "ProfessorDashboardScreen",
+    "function": "Professor statistics",
+    "permission": "['courses.manage', 'grades.manage']",
+    "data_dependency": "UI-A0 dashboard inventory: Group student total, rating, TA count, office-hour sessions; details remain in UI-A0 data/action matrices",
+    "future_domain": "COURSES",
+    "target_surface": "Courses > teaching overview / course list summary",
+    "arch5_status": "NOT_MIGRATED_PRODUCT_DECISION",
+    "evidence": "No KPI cards were recreated. Aggregates lack selected-course scope and remain on the retained legacy route pending destination decision."
+  },
+  {
+    "current_dashboard": "ProfessorDashboardScreen",
+    "function": "Urgent announcements and view all",
+    "permission": "courses.manage; grades.manage",
+    "data_dependency": "UI-A0 dashboard inventory: Course-scoped announcement list; view-all no-op is debt; details remain in UI-A0 data/action matrices",
+    "future_domain": "COURSES",
+    "target_surface": "Course Workspace > Posts / Announcements",
+    "arch5_status": "PARTIAL",
+    "evidence": "Course announcement listing moved to Posts; legacy view-all/urgent callback is still no-op debt."
+  },
+  {
+    "current_dashboard": "ProfessorDashboardScreen",
+    "function": "Manage/view student groups",
+    "permission": "courses.manage; grades.manage",
+    "data_dependency": "UI-A0 dashboard inventory: Group membership and group details; details remain in UI-A0 data/action matrices",
+    "future_domain": "COURSES",
+    "target_surface": "Course Workspace > People > Groups",
+    "arch5_status": "PARTIAL",
+    "evidence": "Permission-gated workspace entry reuses legacy profile-wide group management; course scoping is not available."
+  },
+  {
+    "current_dashboard": "ProfessorDashboardScreen",
+    "function": "Upload files",
+    "permission": "['courses.manage', 'grades.manage']",
+    "data_dependency": "UI-A0 dashboard inventory: Course file selection/upload; details remain in UI-A0 data/action matrices",
+    "future_domain": "COURSES",
+    "target_surface": "Course Workspace > Materials / Files",
+    "arch5_status": "MIGRATED",
+    "evidence": "Materials provides existing upload dialog with the current workspace course preselected."
+  },
+  {
+    "current_dashboard": "ProfessorDashboardScreen",
+    "function": "Manage TAs",
+    "permission": "['courses.manage', 'grades.manage']",
+    "data_dependency": "UI-A0 dashboard inventory: TA membership; details remain in UI-A0 data/action matrices",
+    "future_domain": "COURSES",
+    "target_surface": "Course Workspace > People > Teaching team",
+    "arch5_status": "PARTIAL",
+    "evidence": "Permission-gated workspace entry reuses current manager; backend row scope and required payload remain."
+  },
+  {
+    "current_dashboard": "ProfessorDashboardScreen",
+    "function": "Shared files affordance",
+    "permission": "courses.manage; grades.manage",
+    "data_dependency": "UI-A0 dashboard inventory: Current affordance has no implemented action; details remain in UI-A0 data/action matrices",
+    "future_domain": "COURSES",
+    "target_surface": "Course Workspace > Files",
+    "arch5_status": "PARTIAL",
+    "evidence": "Real shared-file listing is shown in Materials; legacy row remains no-op and no open/download action exists."
+  },
+  {
+    "current_dashboard": "ControlDashboardScreen",
+    "function": "Courses shortcut",
+    "permission": "students.advise; registration.review; students.assign_advisor; courses.manage; registration.manage; schedules.manage",
+    "data_dependency": "UI-A0 dashboard inventory: Course list entry; details remain in UI-A0 data/action matrices",
+    "future_domain": "COURSES",
+    "target_surface": "Courses > My courses / Catalog",
+    "arch5_status": "MIGRATED",
+    "evidence": "Existing shortcut routes to canonical Courses root."
+  },
+  {
+    "current_dashboard": "ControlDashboardScreen",
+    "function": "Professor dashboard shortcut",
+    "permission": "students.advise; registration.review; students.assign_advisor; courses.manage; registration.manage; schedules.manage",
+    "data_dependency": "UI-A0 dashboard inventory: Replace dashboard-to-dashboard indirection; details remain in UI-A0 data/action matrices",
+    "future_domain": "COURSES",
+    "target_surface": "Courses > teaching course list; University ops by capability",
+    "arch5_status": "MERGED",
+    "evidence": "Dashboard-to-dashboard shortcut removed; same action now enters Courses. Legacy route remains for compatibility."
+  },
+  {
+    "current_dashboard": "ControlDashboardScreen",
+    "function": "Attendance shortcut",
+    "permission": "students.advise; registration.review; students.assign_advisor; courses.manage; registration.manage; schedules.manage",
+    "data_dependency": "UI-A0 dashboard inventory: Attendance operations; details remain in UI-A0 data/action matrices",
+    "future_domain": "COURSES",
+    "target_surface": "Course Workspace > Attendance / scoped attendance",
+    "arch5_status": "PARTIAL",
+    "evidence": "Existing attendance shortcut remains available through its current compatibility route; course-scoped student read is present, but staff/global operations are not migrated."
+  }
+]
