@@ -97,23 +97,17 @@ extension _CollegeDetailsSections on CollegeDetailsScreen {
             title: t.academic.no_data,
           );
         }
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            final itemWidth = constraints.maxWidth < 360
-                ? constraints.maxWidth
-                : 172.0;
-            return Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                for (final member in staff)
-                  SizedBox(
-                    width: itemWidth,
-                    child: _StaffCard(member: member, accent: accent),
-                  ),
-              ],
-            );
-          },
+        return SizedBox(
+          height: 172,
+          child: ListView.separated(
+            scrollDirection: Axis.horizontal,
+            itemCount: staff.length,
+            separatorBuilder: (context, index) => const SizedBox(width: 12),
+            itemBuilder: (context, index) => SizedBox(
+              width: 184,
+              child: _StaffCard(member: staff[index], accent: accent),
+            ),
+          ),
         );
       },
     );

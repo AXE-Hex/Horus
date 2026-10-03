@@ -7,7 +7,7 @@
 ## Closure changes
 
 - Directory list/detail routes now use constrained Horus page layouts, DS1 cards, themed typography, localized headings, directional navigation affordances, and canonical loading/error/empty states. College details no longer carry an inactive glass branch, repeated hand-built card palette, or unused painter. Real staff, college, and department providers and existing route payloads remain in use.
-- College-detail staff tiles wrap by available width. The staff section header now receives finite width constraints; a widget test covers 320–1920 px, Light/Dark, and RTL/LTR.
+- College-detail staff use a bounded lazy list. The staff section header now receives finite width constraints; a widget test covers 320–1920 px, Light/Dark, and RTL/LTR.
 - Transcript presentation shows only existing grade rows and values. Unsupported “excellent/active” standing and a zero-valued progress bar were removed. No S2 GPA or transcript semantics were added.
 - Action Plan retains the existing backend records and legacy passed-record count summary, restyled with DS1 surfaces. The summary remains explicitly non-authoritative for S2; no GPA trigger, advisor action, or automatic completion rule was added.
 - Exam Schedule uses theme surfaces, localized date formatting, canonical async states and no invented room/seat values. Existing read provider and date filtering remain. Calendar/map controls stay unavailable per the existing product decision.
