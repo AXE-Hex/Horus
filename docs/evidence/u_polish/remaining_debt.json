@@ -1,0 +1,59 @@
+{
+  "phase": "U-POLISH",
+  "status": "INCOMPLETE",
+  "remaining": [
+    {
+      "area": "University academic detail",
+      "screens": [
+        "/transcript",
+        "/exam-schedule",
+        "/action-plan",
+        "/schedule"
+      ],
+      "classification": "DOCUMENTED_EXISTING_DEBT",
+      "boundary": "S2/S3 logic and current data contracts unchanged"
+    },
+    {
+      "area": "Institution directory/detail",
+      "screens": [
+        "/college-portal",
+        "/college-details",
+        "/college-departments",
+        "/academic-staff",
+        "/department-detail",
+        "/staff-rating-detail"
+      ],
+      "classification": "DOCUMENTED_EXISTING_DEBT"
+    },
+    {
+      "area": "Registration and Schedule Builder form visual/localization",
+      "screens": [
+        "/registration",
+        "/schedule-builder"
+      ],
+      "classification": "DOCUMENTED_EXISTING_DEBT",
+      "boundary": "S1 behavior remains unchanged"
+    },
+    {
+      "area": "Payment provider and invoice export",
+      "screens": [
+        "/payment",
+        "/invoices"
+      ],
+      "classification": "BACKEND_DECISION"
+    },
+    {
+      "area": "Accessibility runtime verification",
+      "classification": "ACCESSIBILITY_RUNTIME_BLOCKED",
+      "reason": "No attached target device/desktop assistive technology session"
+    },
+    {
+      "area": "University responsive coverage outside updated screens",
+      "classification": "DOCUMENTED_EXISTING_DEBT"
+    }
+  ],
+  "database_modified": false,
+  "production_modified": false,
+  "s2_started": false,
+  "s3_started": false
+}

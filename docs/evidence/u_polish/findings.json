@@ -1,0 +1,147 @@
+{
+  "phase": "U-POLISH",
+  "baseline_head": "7db8980849687fcc47a139ff032871b891b55e5f",
+  "scope": {
+    "ui_a1_university_screens": 22,
+    "university_root": 1,
+    "production_dart_files_including_parts": 42,
+    "database_accessed": false
+  },
+  "findings": [
+    {
+      "id": "UP-01",
+      "severity": "HIGH",
+      "screens": [
+        "/grades",
+        "/transcript",
+        "/progress",
+        "/action-plan",
+        "/exam-schedule",
+        "/college-details",
+        "/department-detail",
+        "/staff-rating-detail"
+      ],
+      "problem": "Theme-driven surfaces contain fixed white, indigo, green or gray presentation colors, causing light/dark contrast and status-color drift.",
+      "ds1_violation": "Theme surfaces and Horus semantic state colors are not consistently used.",
+      "safe_correction": "Use ColorScheme and HorusSemanticColors only for presentation; retain all data and S2/S3 behavior.",
+      "status": "PARTIALLY_RESOLVED"
+    },
+    {
+      "id": "UP-02",
+      "severity": "HIGH",
+      "screens": [
+        "/advisor-approval",
+        "/dean-assignment"
+      ],
+      "problem": "Operations lists use fixed light text, custom gradient filters and locally styled form controls.",
+      "ds1_violation": "Management workflow hierarchy, selected state, contrast and controls differ from the shared Material 3 system.",
+      "safe_correction": "Use theme surfaces, semantic states and shared/Material controls while preserving providers, permissions, filters and scope.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "UP-03",
+      "severity": "HIGH",
+      "screens": [
+        "/invoices",
+        "/payment"
+      ],
+      "problem": "Finance uses an emerald portal hero, custom status palette and nested summary/list cards.",
+      "ds1_violation": "Finance visual identity and status colors diverge from Navy/neutral surfaces and DS1 semantic statuses.",
+      "safe_correction": "Use Horus palette and semantic colors with a restrained finance summary hierarchy; retain values and current incomplete actions.",
+      "status": "RESOLVED"
+    },
+    {
+      "id": "UP-04",
+      "severity": "HIGH",
+      "screens": [
+        "/college-portal",
+        "/college-details",
+        "/college-departments",
+        "/academic-staff",
+        "/department-detail",
+        "/staff-rating-detail"
+      ],
+      "problem": "Directory and staff screens repeat Glass wrappers, decorative hero art and route-local palette/font branches.",
+      "ds1_violation": "Glass exceeds the premium/identity boundary and reading content lacks a consistent restrained surface hierarchy.",
+      "safe_correction": "Keep college color as a small identity accent; use theme surfaces, readable widths and restrained decoration without changing directory data.",
+      "status": "PARTIALLY_RESOLVED"
+    },
+    {
+      "id": "UP-05",
+      "severity": "MEDIUM",
+      "screens": [
+        "/advisor-approval",
+        "/invoices",
+        "/payment"
+      ],
+      "problem": "Loading and error states vary; advisor errors lack retry and finance uses custom state widgets.",
+      "ds1_violation": "Shared loading/error states and explicit recovery are not used consistently.",
+      "safe_correction": "Use shared state components and only expose retry when a real provider invalidation/reload path exists.",
+      "status": "RESOLVED_FOR_TOUCHED_SURFACES"
+    },
+    {
+      "id": "UP-06",
+      "severity": "MEDIUM",
+      "screens": [
+        "/advisor-approval",
+        "/dean-assignment",
+        "/submit-rating",
+        "/schedule-builder",
+        "/registration"
+      ],
+      "problem": "Forms and action controls use route-local decoration and inconsistent touch/focus treatment.",
+      "ds1_violation": "Labels, field spacing, disabled states and button hierarchy do not consistently inherit Material 3 component themes.",
+      "safe_correction": "Standardize presentation only, preserving validators, callbacks, confirmation and business rules.",
+      "status": "PARTIALLY_RESOLVED"
+    },
+    {
+      "id": "UP-07",
+      "severity": "MEDIUM",
+      "screens": [
+        "/university",
+        "/invoices",
+        "/advisor-approval",
+        "/dean-assignment",
+        "/college-portal",
+        "/department-detail"
+      ],
+      "problem": "Responsive constraints and narrow-width behavior are not covered consistently beyond the root and S1 Schedule Builder.",
+      "ds1_violation": "Constrained readable widths and adaptive list/detail treatment lack representative coverage.",
+      "safe_correction": "Preserve the current hierarchy and add targeted compact/medium/expanded layout tests for University root and representative list/workflow screens.",
+      "status": "PARTIALLY_RESOLVED"
+    },
+    {
+      "id": "UP-08",
+      "severity": "MEDIUM",
+      "screens": [
+        "/registration",
+        "/schedule-builder",
+        "/submit-rating",
+        "/action-plan"
+      ],
+      "problem": "English user-facing literals remain in University forms and management operations.",
+      "ds1_violation": "University chrome is not consistently localized for Arabic RTL.",
+      "safe_correction": "Localize UI copy only; leave backend data, identifiers, course codes and technical values unchanged.",
+      "status": "REMAINS"
+    },
+    {
+      "id": "UP-09",
+      "severity": "LOW",
+      "screens": [
+        "/progress",
+        "/action-plan",
+        "/schedule",
+        "/grades",
+        "/transcript",
+        "/subject-result",
+        "/college-portal"
+      ],
+      "problem": "Screen and section headings use repeated local styles instead of shared text hierarchy/header patterns.",
+      "ds1_violation": "Page/section/metadata levels vary across routes.",
+      "safe_correction": "Adopt DS1 text roles and shared section headers during bounded edits; do not restructure routes.",
+      "status": "PARTIALLY_RESOLVED"
+    }
+  ],
+  "result": "INCOMPLETE",
+  "summary": "Finance and advisor operations, Academic Progress and Grades received targeted DS1 presentation updates. Directory detail and several legacy academic/form surfaces retain major debt."
+}

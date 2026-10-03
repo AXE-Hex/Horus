@@ -1,0 +1,48 @@
+{
+  "phase": "U-POLISH",
+  "baseline_head": "7db8980849687fcc47a139ff032871b891b55e5f",
+  "scope": {
+    "source": "docs/evidence/arch6/university_migration.json screen classes and declared part files",
+    "files": 42,
+    "includes_university_root": true,
+    "counts_are": "lexical constructor/color occurrences, not unique runtime styles",
+    "current_files": 41,
+    "removed_file": "lib/features/enrollment/presentation/screens/invoice_state_widgets.dart"
+  },
+  "before": {
+    "Color(0x...)": 64,
+    "Colors.*": 511,
+    "EdgeInsets(...)": 188,
+    "BorderRadius...(...)": 139,
+    "BoxShadow(...)": 25,
+    "TextStyle(...)": 23,
+    "total": 950
+  },
+  "after": {
+    "Color(0x...)": 31,
+    "Colors.*": 329,
+    "EdgeInsets(...)": 143,
+    "BorderRadius...(...)": 91,
+    "BoxShadow(...)": 17,
+    "TextStyle(...)": 18,
+    "total": 629
+  },
+  "reduction": {
+    "Color(0x...)": 33,
+    "Colors.*": 182,
+    "EdgeInsets(...)": 45,
+    "BorderRadius...(...)": 48,
+    "BoxShadow(...)": 8,
+    "TextStyle(...)": 5,
+    "total": 321,
+    "percentage": 33.8
+  },
+  "measurement_script": "docs/evidence/u_polish/measure_style_debt.py",
+  "hardcoded_ui_copy_candidates": {
+    "metric": "narrow literal UI-copy regex; includes false positives and misses composed/localized calls",
+    "before": 34,
+    "after": 34,
+    "reduction": 0,
+    "measurement_script": "docs/evidence/u_polish/measure_ui_copy.py"
+  }
+}
