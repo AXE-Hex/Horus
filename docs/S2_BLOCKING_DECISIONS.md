@@ -1,6 +1,6 @@
 # S2-D0 — S2-1 Blocking Decision Ledger
 
-Status: S2-1 database foundation is implemented and verified. S2-2 through S2-6 product workflows remain `NOT_STARTED`. This ledger records the seven decisions resolved for S2-1 and the remaining later-phase decision graph.
+Status: S2-1 database foundation and S2-2 teaching-staff structure/mark-entry workflow are implemented and locally verified. Later-phase decisions remain as listed below. This ledger records resolved S2-1/S2-2 decisions and the current later-phase decision graph.
 
 The exact seven blockers were extracted from `docs/evidence/s2_spec/s2_contract.json` before applying these final answers. The table preserves that initial set and records the current resolution.
 
@@ -34,4 +34,4 @@ No unrelated later-phase decision was resolved by this pass. These are specifica
 | S2D-04 | A | Component maxima, marks, and total use exact two-decimal numeric semantics; reject excess precision; compare exact totals to configured bands with no extra rounding. GPA precision remains S2D-07. | S2-2, S2-3, S2-4 | RESOLVED_BY_USER |
 | S2D-05 | A | ABS requires an explicit audited final-exam absence event, attempt/context scoped; only the authorized Lead Professor records or clears it until a future trusted exam-attendance integration is separately approved. NULL/missing/zero do not imply ABS; TA cannot record it. | S2-2, S2-3, S2-4 | RESOLVED_BY_USER |
 
-The S2-2 decision receipt is `docs/S2_2_DECISION_PACKET.md`. Decision resolution does not authorize implementation: S2-2 remains `NOT_STARTED`.
+The S2-2 decision receipt is `docs/S2_2_DECISION_PACKET.md`. The decisions are implemented in `docs/S2_2_IMPLEMENTATION.md`; remaining later-phase decisions still apply only to their listed phases.

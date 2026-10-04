@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
-import 'package:horus/core/auth/roles.dart';
 import 'package:horus/features/academic/data/repositories/academic_repository.dart';
+import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:horus/features/enrollment/data/repositories/enrollment_repository.dart';
 
@@ -33,6 +33,9 @@ final courseCatalogProvider = FutureProvider.family<CourseCatalogState, String>(
     final academic = ref.watch(academicRepositoryProvider);
     final canEnroll = auth.hasPermission(RolePermission.enrollCourses);
     final canManageCourses = auth.hasPermission(RolePermission.manageCourses);
+    final canManageGrades = auth.hasPermission(RolePermission.manageGrades);
+    final isTeachingAssistant =
+        auth.profile?.roles.contains(UserRole.teachingAssistant) == true;
 
     if (canEnroll) {
       final coursesFuture = academic.getCourses(limit: 100);
@@ -53,11 +56,17 @@ final courseCatalogProvider = FutureProvider.family<CourseCatalogState, String>(
           .where((record) => record.status == EnrollmentStatus.approved)
           .map((record) => record.courseId)
           .toSet();
-      if (auth.profile?.roles.containsAcademicStaff == true) {
-        final assigned = await academic.getCoursesByProfessor(profileId);
-        workspaceIds.addAll(assigned.map((course) => course.id));
+      if (canManageGrades) {
+        final semester = await ref.watch(currentSemesterProvider.future);
+        if (semester != null) {
+          final assigned = await academic.getCoursesForAssignedProfessor(
+            profileId,
+            semester.id,
+          );
+          workspaceIds.addAll(assigned.map((course) => course.id));
+        }
       }
-      if (auth.profile?.roles.contains(UserRole.teachingAssistant) == true) {
+      if (isTeachingAssistant) {
         final assigned = await academic.getCoursesForTeachingAssistant(
           profileId,
         );
@@ -96,7 +105,7 @@ final courseCatalogProvider = FutureProvider.family<CourseCatalogState, String>(
       );
     }
 
-    if (!canManageCourses) {
+    if (!canManageCourses && !canManageGrades && !isTeachingAssistant) {
       return const CourseCatalogState(
         courses: [],
         enrolledCourseIds: {},
@@ -107,13 +116,18 @@ final courseCatalogProvider = FutureProvider.family<CourseCatalogState, String>(
 
     final profile = auth.profile;
     final assignedCourses = <Course>[];
-    if (profile?.roles.contains(UserRole.teachingAssistant) == true) {
+    if (isTeachingAssistant) {
       assignedCourses.addAll(
         await academic.getCoursesForTeachingAssistant(profileId),
       );
     }
-    if (profile?.roles.containsAcademicStaff == true) {
-      assignedCourses.addAll(await academic.getCoursesByProfessor(profileId));
+    if (canManageGrades) {
+      final semester = await ref.watch(currentSemesterProvider.future);
+      if (semester != null) {
+        assignedCourses.addAll(
+          await academic.getCoursesForAssignedProfessor(profileId, semester.id),
+        );
+      }
     }
     if (profile?.departmentId case final departmentId?) {
       if (auth.hasPermission(RolePermission.manageDepartments)) {

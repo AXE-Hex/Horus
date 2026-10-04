@@ -1,0 +1,41 @@
+{
+  "phase": "S2-2",
+  "local_database": {
+    "isolated_project": true,
+    "fresh_reset": "PASS",
+    "migration_replay": "PASS",
+    "db_lint_fail_on_warning": "PASS",
+    "pgtap": {
+      "files": 11,
+      "assertions_passed": 479,
+      "status": "PASS",
+      "includes": ["S1 registration", "S2-1 foundation", "S2-2 grade entry"]
+    }
+  },
+  "flutter": {
+    "format_check": "PASS",
+    "analyze": "PASS",
+    "custom_lint": "PASS",
+    "tests_passed": 226,
+    "status": "PASS",
+    "previous_baseline": 216
+  },
+  "builds": {
+    "android_debug": "PASS",
+    "android_release": "PASS",
+    "android_appbundle": "PASS",
+    "web": "PASS",
+    "linux_debug": "PASS",
+    "linux_release": "PASS"
+  },
+  "runtime": {
+    "device": "BLOCKED",
+    "production_used": false
+  },
+  "result_precedence_decision": {
+    "decision_id": "S2D-06",
+    "open_for": ["S2-3", "S2-4"],
+    "preview_behavior": "RESULT_PRECEDENCE_REQUIRED",
+    "business_precedence_guessed": false
+  }
+}

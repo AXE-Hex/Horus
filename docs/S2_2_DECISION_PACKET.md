@@ -1,6 +1,6 @@
 # S2-D1 — Final Decision Receipt
 
-**Status:** Both S2-2 decisions are resolved by explicit user approval. S2-1 remains complete; S2-2 remains `NOT_STARTED`. This document records decisions only; it authorizes no implementation.
+**Decision status:** Both S2-2 decisions were resolved by explicit user approval. This is the decision receipt; implementation and validation are recorded in `docs/S2_2_IMPLEMENTATION.md` and `docs/S2_2_TEST_REPORT.md`.
 
 ## S2D-04 — Two-decimal marks and exact total
 
@@ -35,4 +35,4 @@
 | S2-5 | S2D-07, S2D-08, S2D-09 | 3 |
 | S2-6 | S2D-10 | 1 |
 
-No database, RLS, RPC, Flutter, S2-2 workflow, GPA, Action Plan, or S3 behavior was implemented by this decision closure.
+At decision closure, no database, RLS, RPC, Flutter, S2-2 workflow, GPA, Action Plan, or S3 behavior was implemented. The subsequent authorized S2-2 implementation is documented separately. No GPA, Action Plan, or S3 behavior was added in S2-2.

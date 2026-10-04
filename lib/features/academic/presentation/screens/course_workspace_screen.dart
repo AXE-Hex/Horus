@@ -7,6 +7,7 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/presentation/providers/course_workspace_provider.dart';
+import 'package:horus/features/academic/presentation/screens/course_grades_screen.dart';
 import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 import 'package:horus/features/academic/presentation/providers/student_attendance_provider.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
@@ -127,7 +128,7 @@ class CourseWorkspaceScreen extends ConsumerWidget {
   }
 }
 
-class _CourseWorkspaceContent extends StatelessWidget {
+class _CourseWorkspaceContent extends ConsumerWidget {
   const _CourseWorkspaceContent({
     required this.course,
     required this.section,
@@ -141,8 +142,8 @@ class _CourseWorkspaceContent extends StatelessWidget {
   final ValueChanged<CourseWorkspaceSection> onSectionSelected;
 
   @override
-  Widget build(BuildContext context) => HorusPageScaffold(
-    maxContentWidth: AppLayout.readingWidth,
+  Widget build(BuildContext context, WidgetRef ref) => HorusPageScaffold(
+    maxContentWidth: AppLayout.pageWidth,
     applyPagePadding: false,
     appBar: AppBar(
       leading: _BackButton(onPressed: onBack),
@@ -220,12 +221,12 @@ class _CourseWorkspaceContent extends StatelessWidget {
     CourseWorkspaceSection.exams => _CourseExams(courseId: course.id),
     CourseWorkspaceSection.people ||
     CourseWorkspaceSection.groups => const _CoursePeople(),
-    CourseWorkspaceSection.assignments ||
-    CourseWorkspaceSection.grades => HorusEmptyState(
+    CourseWorkspaceSection.assignments => HorusEmptyState(
       icon: _sectionIcon(section),
       title: section.label(context),
       subtitle: t.course_workspace.not_available,
     ),
+    CourseWorkspaceSection.grades => CourseGradesScreen(courseId: course.id),
   };
 
   IconData _sectionIcon(CourseWorkspaceSection section) => switch (section) {

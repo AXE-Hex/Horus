@@ -63,7 +63,12 @@ const Map<String, Set<RolePermission>> routeCapabilities = {
     RolePermission.viewSchedule,
     RolePermission.manageSchedules,
   },
-  '/courses': {RolePermission.enrollCourses, RolePermission.manageCourses},
+  '/courses': {
+    RolePermission.enrollCourses,
+    RolePermission.manageCourses,
+    RolePermission.manageGrades,
+    RolePermission.manageAttendance,
+  },
   '/specialization-projects': {
     RolePermission.enrollCourses,
     RolePermission.manageCourses,
@@ -144,7 +149,13 @@ String resolveInitialDestination(AuthState authState) {
   if (!authState.hasRole) return '/access-pending';
 
   if (canAccessRouteForState('/feed', authState)) return '/feed';
-  if (canAccessRouteForState('/courses', authState)) return '/courses';
+  // Teaching permissions open Course Workspace, but preserve the existing
+  // University landing for staff unless they also have student/course-manager
+  // entry rights. Deep links to assigned courses remain guarded separately.
+  if (authState.hasPermission(RolePermission.enrollCourses) ||
+      authState.hasPermission(RolePermission.manageCourses)) {
+    return '/courses';
+  }
   if (canAccessRouteForState('/conversations', authState)) {
     return '/conversations';
   }

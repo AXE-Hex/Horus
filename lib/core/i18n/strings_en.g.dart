@@ -906,6 +906,8 @@ class TranslationsCourseWorkspaceEn {
 
 	/// en: 'No courses are available for your account yet.'
 	String get no_courses => 'No courses are available for your account yet.';
+
+	late final TranslationsCourseWorkspaceS2GradesEn s2_grades = TranslationsCourseWorkspaceS2GradesEn.internal(_root);
 }
 
 // Path: schedule
@@ -4486,6 +4488,204 @@ class TranslationsAcademicProgressStatusEn {
 	String get requirement_met => 'Requirement Met';
 }
 
+// Path: course_workspace.s2_grades
+class TranslationsCourseWorkspaceS2GradesEn {
+	TranslationsCourseWorkspaceS2GradesEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Teaching staff grade entry for this course and term. Student results remain unavailable until a later S2 phase.'
+	String get intro => 'Teaching staff grade entry for this course and term. Student results remain unavailable until a later S2 phase.';
+
+	/// en: 'A grading context has not been set up for this course in the current term.'
+	String get not_configured => 'A grading context has not been set up for this course in the current term.';
+
+	/// en: 'You do not have permission to access this grading context.'
+	String get permission_denied => 'You do not have permission to access this grading context.';
+
+	/// en: 'Grades could not be loaded. Try again.'
+	String get load_error => 'Grades could not be loaded. Try again.';
+
+	/// en: 'Draft'
+	String get draft => 'Draft';
+
+	/// en: 'Submitted — editing is locked'
+	String get submitted => 'Submitted — editing is locked';
+
+	/// en: 'Returned — editing is available'
+	String get returned => 'Returned — editing is available';
+
+	/// en: 'Published — editing is locked'
+	String get published => 'Published — editing is locked';
+
+	/// en: 'Grade structure'
+	String get structure => 'Grade structure';
+
+	/// en: 'Component'
+	String get component => 'Component';
+
+	/// en: 'Maximum mark'
+	String get maximum => 'Maximum mark';
+
+	/// en: 'Component type'
+	String get kind => 'Component type';
+
+	/// en: 'Standard'
+	String get standard => 'Standard';
+
+	/// en: 'Final exam'
+	String get final_exam => 'Final exam';
+
+	/// en: 'Add component'
+	String get add_component => 'Add component';
+
+	/// en: 'Save component'
+	String get update_component => 'Save component';
+
+	/// en: 'Delete component'
+	String get delete_component => 'Delete component';
+
+	/// en: 'Component name (English)'
+	String get component_en => 'Component name (English)';
+
+	/// en: 'Component name (Arabic)'
+	String get component_ar => 'Component name (Arabic)';
+
+	/// en: 'Component key'
+	String get component_key => 'Component key';
+
+	/// en: 'Display order'
+	String get order => 'Display order';
+
+	/// en: 'Structure total'
+	String get total => 'Structure total';
+
+	/// en: 'Student marks'
+	String get student_marks => 'Student marks';
+
+	/// en: 'Not entered'
+	String get not_entered => 'Not entered';
+
+	/// en: 'Absent from final exam'
+	String get absent => 'Absent from final exam';
+
+	/// en: 'Clear absence'
+	String get clear_absence => 'Clear absence';
+
+	/// en: 'Save marks'
+	String get save_marks => 'Save marks';
+
+	/// en: 'Submit for Dean review'
+	String get submit => 'Submit for Dean review';
+
+	/// en: 'Resubmit for Dean review'
+	String get resubmit => 'Resubmit for Dean review';
+
+	/// en: 'Submit all course and term grades? Editing will lock until the Dean returns or publishes them.'
+	String get submit_confirm => 'Submit all course and term grades? Editing will lock until the Dean returns or publishes them.';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Confirm submission'
+	String get confirm => 'Confirm submission';
+
+	/// en: 'Incomplete — every component mark is required, or record an authorized final exam absence.'
+	String get incomplete => 'Incomplete — every component mark is required, or record an authorized final exam absence.';
+
+	/// en: 'Complete'
+	String get ready => 'Complete';
+
+	/// en: 'Invalid'
+	String get invalid => 'Invalid';
+
+	/// en: 'No approved student attempts are available for this course and term.'
+	String get no_students => 'No approved student attempts are available for this course and term.';
+
+	/// en: 'Student'
+	String get student => 'Student';
+
+	/// en: 'Marks saved by the server.'
+	String get marks_saved => 'Marks saved by the server.';
+
+	/// en: 'Grade structure saved.'
+	String get structure_saved => 'Grade structure saved.';
+
+	/// en: 'Grades submitted. Teaching edits are now locked.'
+	String get submitted_ok => 'Grades submitted. Teaching edits are now locked.';
+
+	/// en: 'Only up to two decimal places are allowed.'
+	String get invalid_precision => 'Only up to two decimal places are allowed.';
+
+	/// en: 'Enter a valid non-negative mark within the component maximum.'
+	String get invalid_number => 'Enter a valid non-negative mark within the component maximum.';
+
+	/// en: 'The change could not be saved. Review access and values, then reload.'
+	String get server_error => 'The change could not be saved. Review access and values, then reload.';
+
+	/// en: 'Reload'
+	String get reload => 'Reload';
+
+	/// en: 'Server preview'
+	String get preview => 'Server preview';
+
+	/// en: 'Validation state'
+	String get status => 'Validation state';
+
+	/// en: 'This is a draft teaching preview, not a published student result.'
+	String get gpa_preview_notice => 'This is a draft teaching preview, not a published student result.';
+
+	/// en: 'This grading context is read-only.'
+	String get locked => 'This grading context is read-only.';
+
+	/// en: 'Grades are not configured yet for this course and term.'
+	String get no_context => 'Grades are not configured yet for this course and term.';
+
+	/// en: 'Choose a student'
+	String get select_student => 'Choose a student';
+
+	/// en: 'Numeric total'
+	String get student_total => 'Numeric total';
+
+	/// en: 'Final exam absence recorded'
+	String get abs_status => 'Final exam absence recorded';
+
+	/// en: 'Published student grades will be available in a later S2 phase.'
+	String get future_student => 'Published student grades will be available in a later S2 phase.';
+
+	/// en: 'Edit structure'
+	String get manage_structure => 'Edit structure';
+
+	/// en: 'Mark entry'
+	String get enter_marks => 'Mark entry';
+
+	/// en: 'Save'
+	String get save => 'Save';
+
+	/// en: 'Edit'
+	String get edit => 'Edit';
+
+	/// en: 'Remove'
+	String get remove => 'Remove';
+
+	/// en: 'A later S2 decision is required before this score can be classified.'
+	String get not_classified => 'A later S2 decision is required before this score can be classified.';
+
+	/// en: 'Save at most 500 changed marks at a time.'
+	String get batch_too_large => 'Save at most 500 changed marks at a time.';
+
+	/// en: 'Manage TA access'
+	String get manage_ta_access => 'Manage TA access';
+
+	/// en: 'No teaching assistants are assigned to this course and term.'
+	String get no_assigned_tas => 'No teaching assistants are assigned to this course and term.';
+
+	/// en: 'TA component access updated.'
+	String get ta_access_saved => 'TA component access updated.';
+}
+
 // Path: attendance.subjects
 class TranslationsAttendanceSubjectsEn {
 	TranslationsAttendanceSubjectsEn.internal(this._root);
@@ -5201,6 +5401,69 @@ extension on Translations {
 			'course_workspace.exam_makeup' => 'Make-up exam',
 			'course_workspace.exam_unknown' => 'Exam',
 			'course_workspace.no_courses' => 'No courses are available for your account yet.',
+			'course_workspace.s2_grades.intro' => 'Teaching staff grade entry for this course and term. Student results remain unavailable until a later S2 phase.',
+			'course_workspace.s2_grades.not_configured' => 'A grading context has not been set up for this course in the current term.',
+			'course_workspace.s2_grades.permission_denied' => 'You do not have permission to access this grading context.',
+			'course_workspace.s2_grades.load_error' => 'Grades could not be loaded. Try again.',
+			'course_workspace.s2_grades.draft' => 'Draft',
+			'course_workspace.s2_grades.submitted' => 'Submitted — editing is locked',
+			'course_workspace.s2_grades.returned' => 'Returned — editing is available',
+			'course_workspace.s2_grades.published' => 'Published — editing is locked',
+			'course_workspace.s2_grades.structure' => 'Grade structure',
+			'course_workspace.s2_grades.component' => 'Component',
+			'course_workspace.s2_grades.maximum' => 'Maximum mark',
+			'course_workspace.s2_grades.kind' => 'Component type',
+			'course_workspace.s2_grades.standard' => 'Standard',
+			'course_workspace.s2_grades.final_exam' => 'Final exam',
+			'course_workspace.s2_grades.add_component' => 'Add component',
+			'course_workspace.s2_grades.update_component' => 'Save component',
+			'course_workspace.s2_grades.delete_component' => 'Delete component',
+			'course_workspace.s2_grades.component_en' => 'Component name (English)',
+			'course_workspace.s2_grades.component_ar' => 'Component name (Arabic)',
+			'course_workspace.s2_grades.component_key' => 'Component key',
+			'course_workspace.s2_grades.order' => 'Display order',
+			'course_workspace.s2_grades.total' => 'Structure total',
+			'course_workspace.s2_grades.student_marks' => 'Student marks',
+			'course_workspace.s2_grades.not_entered' => 'Not entered',
+			'course_workspace.s2_grades.absent' => 'Absent from final exam',
+			'course_workspace.s2_grades.clear_absence' => 'Clear absence',
+			'course_workspace.s2_grades.save_marks' => 'Save marks',
+			'course_workspace.s2_grades.submit' => 'Submit for Dean review',
+			'course_workspace.s2_grades.resubmit' => 'Resubmit for Dean review',
+			'course_workspace.s2_grades.submit_confirm' => 'Submit all course and term grades? Editing will lock until the Dean returns or publishes them.',
+			'course_workspace.s2_grades.cancel' => 'Cancel',
+			'course_workspace.s2_grades.confirm' => 'Confirm submission',
+			'course_workspace.s2_grades.incomplete' => 'Incomplete — every component mark is required, or record an authorized final exam absence.',
+			'course_workspace.s2_grades.ready' => 'Complete',
+			'course_workspace.s2_grades.invalid' => 'Invalid',
+			'course_workspace.s2_grades.no_students' => 'No approved student attempts are available for this course and term.',
+			'course_workspace.s2_grades.student' => 'Student',
+			'course_workspace.s2_grades.marks_saved' => 'Marks saved by the server.',
+			'course_workspace.s2_grades.structure_saved' => 'Grade structure saved.',
+			'course_workspace.s2_grades.submitted_ok' => 'Grades submitted. Teaching edits are now locked.',
+			'course_workspace.s2_grades.invalid_precision' => 'Only up to two decimal places are allowed.',
+			'course_workspace.s2_grades.invalid_number' => 'Enter a valid non-negative mark within the component maximum.',
+			'course_workspace.s2_grades.server_error' => 'The change could not be saved. Review access and values, then reload.',
+			'course_workspace.s2_grades.reload' => 'Reload',
+			'course_workspace.s2_grades.preview' => 'Server preview',
+			'course_workspace.s2_grades.status' => 'Validation state',
+			'course_workspace.s2_grades.gpa_preview_notice' => 'This is a draft teaching preview, not a published student result.',
+			'course_workspace.s2_grades.locked' => 'This grading context is read-only.',
+			'course_workspace.s2_grades.no_context' => 'Grades are not configured yet for this course and term.',
+			'course_workspace.s2_grades.select_student' => 'Choose a student',
+			'course_workspace.s2_grades.student_total' => 'Numeric total',
+			'course_workspace.s2_grades.abs_status' => 'Final exam absence recorded',
+			'course_workspace.s2_grades.future_student' => 'Published student grades will be available in a later S2 phase.',
+			'course_workspace.s2_grades.manage_structure' => 'Edit structure',
+			'course_workspace.s2_grades.enter_marks' => 'Mark entry',
+			'course_workspace.s2_grades.save' => 'Save',
+			'course_workspace.s2_grades.edit' => 'Edit',
+			'course_workspace.s2_grades.remove' => 'Remove',
+			'course_workspace.s2_grades.not_classified' => 'A later S2 decision is required before this score can be classified.',
+			'course_workspace.s2_grades.batch_too_large' => 'Save at most 500 changed marks at a time.',
+			'course_workspace.s2_grades.manage_ta_access' => 'Manage TA access',
+			'course_workspace.s2_grades.no_assigned_tas' => 'No teaching assistants are assigned to this course and term.',
+			'course_workspace.s2_grades.ta_access_saved' => 'TA component access updated.',
 			'schedule.title' => 'Weekly Schedule',
 			'schedule.daily_title' => 'Daily Schedule',
 			'schedule.no_lectures' => 'No lectures today',
@@ -5243,6 +5506,8 @@ extension on Translations {
 			'attendance.ratio' => 'Attendance Ratio',
 			'attendance.subjects.ai' => 'Artificial Intelligence',
 			'attendance.subjects.machine_learning' => 'Machine Learning',
+			_ => null,
+		} ?? switch (path) {
 			'attendance.subjects.ethics' => 'Ethics in IT',
 			'attendance.subjects.calculus' => 'Advanced Calculus',
 			'attendance.excused' => 'Excused',
@@ -5306,8 +5571,6 @@ extension on Translations {
 			'staff_ratings.optional_comments' => 'Optional Comments',
 			'staff_ratings.comment_hint' => 'Share more details...',
 			'staff_ratings.rating_value' => ({required Object rating}) => '${rating} out of 5',
-			_ => null,
-		} ?? switch (path) {
 			'professor.welcome_back_name' => ({required Object name}) => 'Welcome back, ${name}',
 			'professor.active_tas_count' => ({required Object count}) => '${count} Active TAs',
 			'professor.total_students_count' => ({required Object count}) => '${count} Total Students',
@@ -5757,6 +6020,8 @@ extension on Translations {
 			'shared.placeholder_subtitle' => 'This section is under development',
 			'shared.coming_soon' => 'Coming Soon',
 			'shared.under_development' => 'This feature is under development',
+			_ => null,
+		} ?? switch (path) {
 			'shared.back' => 'Back',
 			'shared.retry' => 'Retry',
 			'shared.loading' => 'Loading...',
@@ -5820,8 +6085,6 @@ extension on Translations {
 			'students.gradient_theme' => 'Gradient',
 			'students.holographic_theme' => 'Holographic',
 			'students.dark_matter_theme' => 'Dark Matter',
-			_ => null,
-		} ?? switch (path) {
 			'students.neon_pulse_theme' => 'Neon Pulse',
 			'students.aurora_theme' => 'Aurora',
 			'students.academic_section' => 'Academic',

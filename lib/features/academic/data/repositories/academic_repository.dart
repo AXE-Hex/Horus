@@ -76,6 +76,31 @@ class AcademicRepository extends BaseRepository {
     return rows.map((row) => Course.fromJson(row)).toList();
   }
 
+  /// Courses with a current-term schedule assignment for this authorized
+  /// Professor. This is the Course Workspace entry path for non-owner staff.
+  Future<List<Course>> getCoursesForAssignedProfessor(
+    String profileId,
+    String semesterId,
+  ) async {
+    final rows = await client
+        .from('schedules')
+        .select(
+          'courses(id,department_id,code,name_en,name_ar,description,credit_hours,is_active)',
+        )
+        .eq('professor_id', profileId)
+        .eq('semester_id', semesterId);
+    final courses = <String, Course>{};
+    for (final row in rows) {
+      final nested = row['courses'];
+      if (nested is Map) {
+        final course = Course.fromJson(Map<String, dynamic>.from(nested));
+        courses[course.id] = course;
+      }
+    }
+    return courses.values.toList(growable: false)
+      ..sort((a, b) => a.code.compareTo(b.code));
+  }
+
   /// Courses explicitly assigned to this teaching assistant. Row-level
   /// security remains authoritative for the assignment read and course read.
   Future<List<Course>> getCoursesForTeachingAssistant(String profileId) async {

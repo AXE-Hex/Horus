@@ -1,7 +1,7 @@
 # S2 Grades, Transcript, GPA, Academic Progress and Action Plan Specification
 
 Status: SPECIFICATION COMPLETE WITH LATER-PHASE DECISIONS
-Implementation: S2-1 FOUNDATION COMPLETE; S2-2 THROUGH S2-6 NOT_STARTED
+Implementation: S2-1 FOUNDATION AND S2-2 TEACHING GRADE STRUCTURE/MARK ENTRY COMPLETE; S2-3 THROUGH S2-6 NOT_STARTED
 This is the canonical detailed S2 contract. AGENTS.md remains the permanent project contract. S1 is complete; S3 remains NOT_STARTED.
 
 ## 1. Product placement
@@ -161,7 +161,7 @@ S2D-01, S2D-02, S2D-03, S2D-11, and S2D-12 are resolved by the user's approved d
 
 ## 18. Phase gates
 
-S2-1 foundation is complete. S2D-04 and S2D-05 are resolved by explicit user approval: mark precision is exactly two decimals with excess precision rejected and exact total comparison; ABS requires an explicit audited final-exam absence event recorded/cleared by the authorized Lead Professor. S2-2 has no remaining decision blockers but remains `NOT_STARTED` pending separate implementation authorization. S2-3 and S2-4 each remain blocked only by S2D-06; S2-5 by S2D-07/08/09; S2-6 by S2D-10. No phase may silently invent an unresolved rule.
+S2-1 foundation and S2-2 teaching-staff grade structure/mark entry are implemented; S2-2 ends at `SUBMITTED`. S2D-04 and S2D-05 were resolved by explicit user approval: mark precision is exactly two decimals with excess precision rejected and exact total comparison; ABS requires an explicit audited final-exam absence event recorded/cleared by the authorized Lead Professor. S2-3 and S2-4 each remain blocked only by S2D-06; S2-5 by S2D-07/08/09; S2-6 by S2D-10. No phase may silently invent an unresolved rule.
 
 ## 19. Contract contradiction check
 
@@ -169,4 +169,4 @@ AGENTS.md and this approved S2 specification now agree on phase status, componen
 
 UNRESOLVED_MATERIAL_CONTRADICTIONS: 0
 
-S2-1 foundation is complete; S2-2 through S2-6 remain NOT_STARTED. S3 remains NOT_STARTED.
+S2-1 foundation and S2-2 teaching staff grade structure/mark entry are implemented; S2-3 through S2-6 remain NOT_STARTED. S3 remains NOT_STARTED.

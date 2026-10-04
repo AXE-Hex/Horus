@@ -37,6 +37,18 @@ void main() {
     );
     expect(canAccessRoute('/manage-tas', {'profiles.read'}), isFalse);
     expect(canAccessRoute('/invoices', {'finance.read'}), isTrue);
+    expect(
+      canAccessRoute('/courses/course-1/grades', {'grades.manage'}),
+      isTrue,
+    );
+    expect(
+      canAccessRoute('/courses/course-1/grades', {'attendance.manage'}),
+      isTrue,
+    );
+    expect(
+      canAccessRoute('/courses/course-1/grades', {'profiles.read'}),
+      isFalse,
+    );
   });
 
   test('schedule builder is limited to the shared schedule capability', () {

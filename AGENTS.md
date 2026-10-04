@@ -1288,9 +1288,9 @@ Current project lifecycle status is `COMPLETE`. Preserve the evidence limitation
 
 ---
 
-# 58. FUTURE S2 CONTRACT — NOT STARTED
+# 58. S2 CONTRACT — PHASED IMPLEMENTATION
 
-S2 is `NOT_STARTED`. Do not implement these rules during any unrelated task. Implement them only after the user explicitly starts S2 and the blocking decisions in the canonical specification are resolved for the phase.
+S2-1 database foundation and S2-2 Professor/TA structure and mark entry are implemented. S2-3 Dean review/publication, S2-4 student results/Transcript, S2-5 GPA/Academic Progress, and S2-6 Action Plan remain `NOT_STARTED`. Do not implement a later phase during unrelated work; require explicit phase authorization and resolve that phase's blocking decisions first. The canonical detailed contract is `docs/S2_GRADES_TRANSCRIPT_GPA_SPEC.md`; implementation evidence is in the phase reports under `docs/`.
 
 - Exactly one explicitly designated Lead Professor owns the shared grading structure for each canonical Course + Academic Term and controls structure edits and Submit/Resubmit. Other assigned Professors may enter marks only when explicitly authorized. TAs may enter only the revocable component subset granted by the Lead Professor after a legitimate teaching assignment is verified.
 - Grade workflow: `Draft → Submit → Dean Review → Dean Publish`. A Dean may return work before publication. There is no Department Head approval step.
@@ -1300,7 +1300,7 @@ S2 is `NOT_STARTED`. Do not implement these rules during any unrelated task. Imp
 - `F`, `FR`, and `ABS` contribute 0 GPA points.
 - Preserve every attempt in the transcript. After a retake, the latest attempt is the one counted by the approved S2 GPA rule; do not erase historical attempts.
 - S2 adds authoritative Academic Progress semantics and an Academic Action Plan triggered by cumulative GPA `< 2.00`.
-- Transcript, GPA, publication/review, progress, and Action Plan behavior remain future until S2 is explicitly authorized. Current legacy read surfaces are not authoritative substitutes. The detailed canonical S2 business contract and phase gates are in `docs/S2_GRADES_TRANSCRIPT_GPA_SPEC.md`; S2-1 decisions are resolved, while later-phase decisions listed there remain blocking for their affected phases.
+- Dean review/Return/Publish, student final results/Transcript, GPA, Academic Progress, and Action Plan remain future S2 phases. Current legacy read surfaces are not authoritative substitutes. S2D-06/07/08/09/10 remain blocking for their affected later phases as listed in the canonical specification.
 
 ---
 
@@ -1334,7 +1334,7 @@ Attendance timing, deprivation, exam planning, room allocation, publication, and
 Use the latest ARCH, POST-ARCH, and U-POLISH reports for debt status; this snapshot is not a claim that the listed capabilities work:
 
 - University visual status is `MINOR_DEBT` after U-POLISH closure, not `MAJOR_DEBT`. Registration and Schedule Builder retain bounded presentation debt; their S1 rules remain unchanged.
-- S2 and S3 are `NOT_STARTED`. Transcript/grade/GPA/progress/Action Plan semantics remain future S2; attendance enforcement and exam operations remain future S3.
+- S2-1 and S2-2 are implemented. S2-3 through S2-6 remain `NOT_STARTED`; S3 remains `NOT_STARTED`. Student final results/Transcript, GPA/Progress/Action Plan remain future S2; attendance enforcement and exam operations remain future S3.
 - Feed retains documented search/filter/share and non-author-action debt; no Feed content Realtime is claimed.
 - Messages retains unsupported attachment, search, presence, receipt, and course-association capabilities; forums remain read-only pending product semantics.
 - Courses retains assignment, file open/download, course-chat, roster/scope, and manager limitations recorded by ARCH-5.

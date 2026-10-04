@@ -459,6 +459,7 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get exam_makeup => 'اختبار تعويضي';
 	@override String get exam_unknown => 'اختبار';
 	@override String get no_courses => 'لا توجد مقررات متاحة لحسابك حالياً.';
+	@override late final _TranslationsCourseWorkspaceS2GradesAr s2_grades = _TranslationsCourseWorkspaceS2GradesAr._(_root);
 }
 
 // Path: schedule
@@ -1900,6 +1901,78 @@ class _TranslationsAcademicProgressStatusAr extends TranslationsAcademicProgress
 	@override String get requirement_met => 'تم استيفاء المتطلب';
 }
 
+// Path: course_workspace.s2_grades
+class _TranslationsCourseWorkspaceS2GradesAr extends TranslationsCourseWorkspaceS2GradesEn {
+	_TranslationsCourseWorkspaceS2GradesAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'إدخال الدرجات لأعضاء هيئة التدريس لهذا المقرر والفصل. ستظل نتائج الطلاب غير متاحة حتى مرحلة لاحقة من S2.';
+	@override String get not_configured => 'لم يتم إعداد سياق درجات لهذا المقرر في الفصل الحالي.';
+	@override String get permission_denied => 'ليست لديك صلاحية الوصول إلى سياق الدرجات هذا.';
+	@override String get load_error => 'تعذر تحميل الدرجات. حاول مرة أخرى.';
+	@override String get draft => 'مسودة';
+	@override String get submitted => 'تم الإرسال — التعديل مقفل';
+	@override String get returned => 'معاد للمراجعة — يمكن التعديل';
+	@override String get published => 'منشور — التعديل مقفل';
+	@override String get structure => 'هيكل الدرجات';
+	@override String get component => 'المكوّن';
+	@override String get maximum => 'الدرجة القصوى';
+	@override String get kind => 'نوع المكوّن';
+	@override String get standard => 'عادي';
+	@override String get final_exam => 'اختبار نهائي';
+	@override String get add_component => 'إضافة مكوّن';
+	@override String get update_component => 'حفظ المكوّن';
+	@override String get delete_component => 'حذف المكوّن';
+	@override String get component_en => 'اسم المكوّن (بالإنجليزية)';
+	@override String get component_ar => 'اسم المكوّن (بالعربية)';
+	@override String get component_key => 'معرّف المكوّن';
+	@override String get order => 'ترتيب العرض';
+	@override String get total => 'مجموع الهيكل';
+	@override String get student_marks => 'درجات الطلاب';
+	@override String get not_entered => 'غير مدخلة';
+	@override String get absent => 'غياب عن الاختبار النهائي';
+	@override String get clear_absence => 'إلغاء الغياب';
+	@override String get save_marks => 'حفظ الدرجات';
+	@override String get submit => 'إرسال لمراجعة العميد';
+	@override String get resubmit => 'إعادة الإرسال لمراجعة العميد';
+	@override String get submit_confirm => 'إرسال درجات المقرر والفصل كاملة؟ سيُقفل التعديل حتى يعيدها العميد أو ينشرها.';
+	@override String get cancel => 'إلغاء';
+	@override String get confirm => 'تأكيد الإرسال';
+	@override String get incomplete => 'غير مكتمل — يلزم إدخال درجة لكل مكوّن أو تسجيل غياب مصرح به عن النهائي.';
+	@override String get ready => 'مكتمل';
+	@override String get invalid => 'غير صالح';
+	@override String get no_students => 'لا توجد محاولات طلاب معتمدة لهذا المقرر والفصل.';
+	@override String get student => 'الطالب';
+	@override String get marks_saved => 'تم حفظ الدرجات على الخادم.';
+	@override String get structure_saved => 'تم حفظ هيكل الدرجات.';
+	@override String get submitted_ok => 'تم إرسال الدرجات وأصبح التعديل مقفلاً.';
+	@override String get invalid_precision => 'يسمح بخانتين عشريتين كحد أقصى.';
+	@override String get invalid_number => 'أدخل درجة غير سالبة ضمن الحد الأقصى للمكوّن.';
+	@override String get server_error => 'تعذر الحفظ. تحقق من الصلاحية والقيم ثم أعد التحميل.';
+	@override String get reload => 'إعادة التحميل';
+	@override String get preview => 'معاينة الخادم';
+	@override String get status => 'حالة التحقق';
+	@override String get gpa_preview_notice => 'هذه معاينة تدريسية لمسودة وليست نتيجة منشورة للطالب.';
+	@override String get locked => 'سياق الدرجات للقراءة فقط.';
+	@override String get no_context => 'لم يتم إعداد الدرجات لهذا المقرر والفصل بعد.';
+	@override String get select_student => 'اختر طالباً';
+	@override String get student_total => 'المجموع العددي';
+	@override String get abs_status => 'تم تسجيل الغياب عن النهائي';
+	@override String get future_student => 'ستتوفر درجات الطالب المنشورة في مرحلة لاحقة من S2.';
+	@override String get manage_structure => 'تعديل الهيكل';
+	@override String get enter_marks => 'إدخال الدرجات';
+	@override String get save => 'حفظ';
+	@override String get edit => 'تعديل';
+	@override String get remove => 'إزالة';
+	@override String get not_classified => 'يتطلب تصنيف هذه الدرجة قراراً في مرحلة لاحقة من S2.';
+	@override String get batch_too_large => 'احفظ 500 درجة معدلة كحد أقصى في كل مرة.';
+	@override String get manage_ta_access => 'إدارة صلاحيات المعيدين';
+	@override String get no_assigned_tas => 'لا يوجد معيدون مكلفون بهذا المقرر والفصل.';
+	@override String get ta_access_saved => 'تم تحديث صلاحيات المعيد للمكوّن.';
+}
+
 // Path: attendance.subjects
 class _TranslationsAttendanceSubjectsAr extends TranslationsAttendanceSubjectsEn {
 	_TranslationsAttendanceSubjectsAr._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -2476,6 +2549,69 @@ extension on TranslationsAr {
 			'course_workspace.exam_makeup' => 'اختبار تعويضي',
 			'course_workspace.exam_unknown' => 'اختبار',
 			'course_workspace.no_courses' => 'لا توجد مقررات متاحة لحسابك حالياً.',
+			'course_workspace.s2_grades.intro' => 'إدخال الدرجات لأعضاء هيئة التدريس لهذا المقرر والفصل. ستظل نتائج الطلاب غير متاحة حتى مرحلة لاحقة من S2.',
+			'course_workspace.s2_grades.not_configured' => 'لم يتم إعداد سياق درجات لهذا المقرر في الفصل الحالي.',
+			'course_workspace.s2_grades.permission_denied' => 'ليست لديك صلاحية الوصول إلى سياق الدرجات هذا.',
+			'course_workspace.s2_grades.load_error' => 'تعذر تحميل الدرجات. حاول مرة أخرى.',
+			'course_workspace.s2_grades.draft' => 'مسودة',
+			'course_workspace.s2_grades.submitted' => 'تم الإرسال — التعديل مقفل',
+			'course_workspace.s2_grades.returned' => 'معاد للمراجعة — يمكن التعديل',
+			'course_workspace.s2_grades.published' => 'منشور — التعديل مقفل',
+			'course_workspace.s2_grades.structure' => 'هيكل الدرجات',
+			'course_workspace.s2_grades.component' => 'المكوّن',
+			'course_workspace.s2_grades.maximum' => 'الدرجة القصوى',
+			'course_workspace.s2_grades.kind' => 'نوع المكوّن',
+			'course_workspace.s2_grades.standard' => 'عادي',
+			'course_workspace.s2_grades.final_exam' => 'اختبار نهائي',
+			'course_workspace.s2_grades.add_component' => 'إضافة مكوّن',
+			'course_workspace.s2_grades.update_component' => 'حفظ المكوّن',
+			'course_workspace.s2_grades.delete_component' => 'حذف المكوّن',
+			'course_workspace.s2_grades.component_en' => 'اسم المكوّن (بالإنجليزية)',
+			'course_workspace.s2_grades.component_ar' => 'اسم المكوّن (بالعربية)',
+			'course_workspace.s2_grades.component_key' => 'معرّف المكوّن',
+			'course_workspace.s2_grades.order' => 'ترتيب العرض',
+			'course_workspace.s2_grades.total' => 'مجموع الهيكل',
+			'course_workspace.s2_grades.student_marks' => 'درجات الطلاب',
+			'course_workspace.s2_grades.not_entered' => 'غير مدخلة',
+			'course_workspace.s2_grades.absent' => 'غياب عن الاختبار النهائي',
+			'course_workspace.s2_grades.clear_absence' => 'إلغاء الغياب',
+			'course_workspace.s2_grades.save_marks' => 'حفظ الدرجات',
+			'course_workspace.s2_grades.submit' => 'إرسال لمراجعة العميد',
+			'course_workspace.s2_grades.resubmit' => 'إعادة الإرسال لمراجعة العميد',
+			'course_workspace.s2_grades.submit_confirm' => 'إرسال درجات المقرر والفصل كاملة؟ سيُقفل التعديل حتى يعيدها العميد أو ينشرها.',
+			'course_workspace.s2_grades.cancel' => 'إلغاء',
+			'course_workspace.s2_grades.confirm' => 'تأكيد الإرسال',
+			'course_workspace.s2_grades.incomplete' => 'غير مكتمل — يلزم إدخال درجة لكل مكوّن أو تسجيل غياب مصرح به عن النهائي.',
+			'course_workspace.s2_grades.ready' => 'مكتمل',
+			'course_workspace.s2_grades.invalid' => 'غير صالح',
+			'course_workspace.s2_grades.no_students' => 'لا توجد محاولات طلاب معتمدة لهذا المقرر والفصل.',
+			'course_workspace.s2_grades.student' => 'الطالب',
+			'course_workspace.s2_grades.marks_saved' => 'تم حفظ الدرجات على الخادم.',
+			'course_workspace.s2_grades.structure_saved' => 'تم حفظ هيكل الدرجات.',
+			'course_workspace.s2_grades.submitted_ok' => 'تم إرسال الدرجات وأصبح التعديل مقفلاً.',
+			'course_workspace.s2_grades.invalid_precision' => 'يسمح بخانتين عشريتين كحد أقصى.',
+			'course_workspace.s2_grades.invalid_number' => 'أدخل درجة غير سالبة ضمن الحد الأقصى للمكوّن.',
+			'course_workspace.s2_grades.server_error' => 'تعذر الحفظ. تحقق من الصلاحية والقيم ثم أعد التحميل.',
+			'course_workspace.s2_grades.reload' => 'إعادة التحميل',
+			'course_workspace.s2_grades.preview' => 'معاينة الخادم',
+			'course_workspace.s2_grades.status' => 'حالة التحقق',
+			'course_workspace.s2_grades.gpa_preview_notice' => 'هذه معاينة تدريسية لمسودة وليست نتيجة منشورة للطالب.',
+			'course_workspace.s2_grades.locked' => 'سياق الدرجات للقراءة فقط.',
+			'course_workspace.s2_grades.no_context' => 'لم يتم إعداد الدرجات لهذا المقرر والفصل بعد.',
+			'course_workspace.s2_grades.select_student' => 'اختر طالباً',
+			'course_workspace.s2_grades.student_total' => 'المجموع العددي',
+			'course_workspace.s2_grades.abs_status' => 'تم تسجيل الغياب عن النهائي',
+			'course_workspace.s2_grades.future_student' => 'ستتوفر درجات الطالب المنشورة في مرحلة لاحقة من S2.',
+			'course_workspace.s2_grades.manage_structure' => 'تعديل الهيكل',
+			'course_workspace.s2_grades.enter_marks' => 'إدخال الدرجات',
+			'course_workspace.s2_grades.save' => 'حفظ',
+			'course_workspace.s2_grades.edit' => 'تعديل',
+			'course_workspace.s2_grades.remove' => 'إزالة',
+			'course_workspace.s2_grades.not_classified' => 'يتطلب تصنيف هذه الدرجة قراراً في مرحلة لاحقة من S2.',
+			'course_workspace.s2_grades.batch_too_large' => 'احفظ 500 درجة معدلة كحد أقصى في كل مرة.',
+			'course_workspace.s2_grades.manage_ta_access' => 'إدارة صلاحيات المعيدين',
+			'course_workspace.s2_grades.no_assigned_tas' => 'لا يوجد معيدون مكلفون بهذا المقرر والفصل.',
+			'course_workspace.s2_grades.ta_access_saved' => 'تم تحديث صلاحيات المعيد للمكوّن.',
 			'schedule.title' => 'جدول المحاضرات',
 			'schedule.daily_title' => 'الجدول اليومي',
 			'schedule.no_lectures' => 'لا توجد محاضرات اليوم',
@@ -2517,6 +2653,8 @@ extension on TranslationsAr {
 			'attendance.late' => 'متأخر',
 			'attendance.ratio' => 'نسبة الحضور',
 			'attendance.subjects.ai' => 'الذكاء الاصطناعي',
+			_ => null,
+		} ?? switch (path) {
 			'attendance.subjects.machine_learning' => 'تعلم الآلة',
 			'attendance.subjects.ethics' => 'أخلاقيات المهنة',
 			'attendance.subjects.calculus' => 'تفاضل متقدم',
@@ -2580,8 +2718,6 @@ extension on TranslationsAr {
 			'staff_ratings.curriculum_quality_help' => 'تحديث المواد ومدى ملاءمتها وتنظيمها.',
 			'staff_ratings.optional_comments' => 'تعليقات اختيارية',
 			'staff_ratings.comment_hint' => 'شارك تفاصيل إضافية...',
-			_ => null,
-		} ?? switch (path) {
 			'staff_ratings.rating_value' => ({required Object rating}) => '${rating} من 5',
 			'professor.welcome_back_name' => ({required Object name}) => 'مرحباً بعودتك، ${name}',
 			'professor.active_tas_count' => ({required Object count}) => '${count} معيد حالي',
@@ -3031,6 +3167,8 @@ extension on TranslationsAr {
 			'academic.code_review' => 'مراجعة الكود',
 			'academic.completed_1' => 'مكتمل',
 			'academic.completion_rate' => 'معدل الإنجاز',
+			_ => null,
+		} ?? switch (path) {
 			'academic.computer_programming' => 'برمجة الكمبيوتر',
 			'academic.course_management' => 'إدارة الدورة',
 			'academic.confirm_removal' => 'تأكيد الإزالة',
@@ -3094,8 +3232,6 @@ extension on TranslationsAr {
 			'academic.prof_john_doe' => 'البروفيسور جون دو',
 			'academic.programming_basics' => 'أساسيات البرمجة',
 			'academic.overall_progress' => 'التقدم الشامل',
-			_ => null,
-		} ?? switch (path) {
 			'academic.progress' => 'تقدم',
 			'academic.psychology' => 'علم النفس',
 			'academic.quick_actions' => 'إجراءات سريعة',

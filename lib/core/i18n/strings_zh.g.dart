@@ -403,6 +403,7 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get exam_makeup => '补考';
 	@override String get exam_unknown => '考试';
 	@override String get no_courses => '目前没有可用于您账户的课程。';
+	@override late final _TranslationsCourseWorkspaceS2GradesZh s2_grades = _TranslationsCourseWorkspaceS2GradesZh._(_root);
 }
 
 // Path: schedule
@@ -1828,6 +1829,78 @@ class _TranslationsAcademicProgressStatusZh extends TranslationsAcademicProgress
 	@override String get requirement_met => '要求已满足';
 }
 
+// Path: course_workspace.s2_grades
+class _TranslationsCourseWorkspaceS2GradesZh extends TranslationsCourseWorkspaceS2GradesEn {
+	_TranslationsCourseWorkspaceS2GradesZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => '教师在本课程和学期内录入成绩。学生成绩将在后续 S2 阶段开放前保持不可用。';
+	@override String get not_configured => '当前学期尚未为此课程设置评分上下文。';
+	@override String get permission_denied => '您无权访问此评分上下文。';
+	@override String get load_error => '无法加载成绩，请重试。';
+	@override String get draft => '草稿';
+	@override String get submitted => '已提交 — 编辑已锁定';
+	@override String get returned => '已退回 — 可编辑';
+	@override String get published => '已发布 — 编辑已锁定';
+	@override String get structure => '评分结构';
+	@override String get component => '项目';
+	@override String get maximum => '最高分';
+	@override String get kind => '项目类型';
+	@override String get standard => '普通';
+	@override String get final_exam => '期末考试';
+	@override String get add_component => '添加项目';
+	@override String get update_component => '保存项目';
+	@override String get delete_component => '删除项目';
+	@override String get component_en => '项目名称（英文）';
+	@override String get component_ar => '项目名称（阿拉伯文）';
+	@override String get component_key => '项目键';
+	@override String get order => '显示顺序';
+	@override String get total => '结构总分';
+	@override String get student_marks => '学生成绩';
+	@override String get not_entered => '未录入';
+	@override String get absent => '期末考试缺席';
+	@override String get clear_absence => '清除缺席记录';
+	@override String get save_marks => '保存成绩';
+	@override String get submit => '提交院长审核';
+	@override String get resubmit => '重新提交院长审核';
+	@override String get submit_confirm => '提交此课程和学期的全部成绩？提交后将锁定编辑，直到院长退回或发布。';
+	@override String get cancel => '取消';
+	@override String get confirm => '确认提交';
+	@override String get incomplete => '未完成 — 必须录入每项成绩，或记录经授权的期末考试缺席。';
+	@override String get ready => '完整';
+	@override String get invalid => '无效';
+	@override String get no_students => '此课程和学期没有已批准的学生修读记录。';
+	@override String get student => '学生';
+	@override String get marks_saved => '成绩已由服务器保存。';
+	@override String get structure_saved => '评分结构已保存。';
+	@override String get submitted_ok => '成绩已提交，教学编辑已锁定。';
+	@override String get invalid_precision => '最多允许两位小数。';
+	@override String get invalid_number => '请输入不小于零且不超过项目最高分的有效成绩。';
+	@override String get server_error => '无法保存。请检查权限和值，然后重新加载。';
+	@override String get reload => '重新加载';
+	@override String get preview => '服务器预览';
+	@override String get status => '验证状态';
+	@override String get gpa_preview_notice => '这是教师草稿预览，不是已发布的学生成绩。';
+	@override String get locked => '此评分上下文为只读。';
+	@override String get no_context => '此课程和学期尚未配置成绩。';
+	@override String get select_student => '选择学生';
+	@override String get student_total => '数值总分';
+	@override String get abs_status => '已记录期末考试缺席';
+	@override String get future_student => '已发布的学生成绩将在后续 S2 阶段开放。';
+	@override String get manage_structure => '编辑结构';
+	@override String get enter_marks => '录入成绩';
+	@override String get save => '保存';
+	@override String get edit => '编辑';
+	@override String get remove => '移除';
+	@override String get not_classified => '此分数的等级判定需要后续 S2 决策。';
+	@override String get batch_too_large => '每次最多保存 500 条已更改成绩。';
+	@override String get manage_ta_access => '管理助教权限';
+	@override String get no_assigned_tas => '此课程和学期没有已分配的助教。';
+	@override String get ta_access_saved => '助教项目权限已更新。';
+}
+
 // Path: attendance.subjects
 class _TranslationsAttendanceSubjectsZh extends TranslationsAttendanceSubjectsEn {
 	_TranslationsAttendanceSubjectsZh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -2357,6 +2430,69 @@ extension on TranslationsZh {
 			'course_workspace.exam_makeup' => '补考',
 			'course_workspace.exam_unknown' => '考试',
 			'course_workspace.no_courses' => '目前没有可用于您账户的课程。',
+			'course_workspace.s2_grades.intro' => '教师在本课程和学期内录入成绩。学生成绩将在后续 S2 阶段开放前保持不可用。',
+			'course_workspace.s2_grades.not_configured' => '当前学期尚未为此课程设置评分上下文。',
+			'course_workspace.s2_grades.permission_denied' => '您无权访问此评分上下文。',
+			'course_workspace.s2_grades.load_error' => '无法加载成绩，请重试。',
+			'course_workspace.s2_grades.draft' => '草稿',
+			'course_workspace.s2_grades.submitted' => '已提交 — 编辑已锁定',
+			'course_workspace.s2_grades.returned' => '已退回 — 可编辑',
+			'course_workspace.s2_grades.published' => '已发布 — 编辑已锁定',
+			'course_workspace.s2_grades.structure' => '评分结构',
+			'course_workspace.s2_grades.component' => '项目',
+			'course_workspace.s2_grades.maximum' => '最高分',
+			'course_workspace.s2_grades.kind' => '项目类型',
+			'course_workspace.s2_grades.standard' => '普通',
+			'course_workspace.s2_grades.final_exam' => '期末考试',
+			'course_workspace.s2_grades.add_component' => '添加项目',
+			'course_workspace.s2_grades.update_component' => '保存项目',
+			'course_workspace.s2_grades.delete_component' => '删除项目',
+			'course_workspace.s2_grades.component_en' => '项目名称（英文）',
+			'course_workspace.s2_grades.component_ar' => '项目名称（阿拉伯文）',
+			'course_workspace.s2_grades.component_key' => '项目键',
+			'course_workspace.s2_grades.order' => '显示顺序',
+			'course_workspace.s2_grades.total' => '结构总分',
+			'course_workspace.s2_grades.student_marks' => '学生成绩',
+			'course_workspace.s2_grades.not_entered' => '未录入',
+			'course_workspace.s2_grades.absent' => '期末考试缺席',
+			'course_workspace.s2_grades.clear_absence' => '清除缺席记录',
+			'course_workspace.s2_grades.save_marks' => '保存成绩',
+			'course_workspace.s2_grades.submit' => '提交院长审核',
+			'course_workspace.s2_grades.resubmit' => '重新提交院长审核',
+			'course_workspace.s2_grades.submit_confirm' => '提交此课程和学期的全部成绩？提交后将锁定编辑，直到院长退回或发布。',
+			'course_workspace.s2_grades.cancel' => '取消',
+			'course_workspace.s2_grades.confirm' => '确认提交',
+			'course_workspace.s2_grades.incomplete' => '未完成 — 必须录入每项成绩，或记录经授权的期末考试缺席。',
+			'course_workspace.s2_grades.ready' => '完整',
+			'course_workspace.s2_grades.invalid' => '无效',
+			'course_workspace.s2_grades.no_students' => '此课程和学期没有已批准的学生修读记录。',
+			'course_workspace.s2_grades.student' => '学生',
+			'course_workspace.s2_grades.marks_saved' => '成绩已由服务器保存。',
+			'course_workspace.s2_grades.structure_saved' => '评分结构已保存。',
+			'course_workspace.s2_grades.submitted_ok' => '成绩已提交，教学编辑已锁定。',
+			'course_workspace.s2_grades.invalid_precision' => '最多允许两位小数。',
+			'course_workspace.s2_grades.invalid_number' => '请输入不小于零且不超过项目最高分的有效成绩。',
+			'course_workspace.s2_grades.server_error' => '无法保存。请检查权限和值，然后重新加载。',
+			'course_workspace.s2_grades.reload' => '重新加载',
+			'course_workspace.s2_grades.preview' => '服务器预览',
+			'course_workspace.s2_grades.status' => '验证状态',
+			'course_workspace.s2_grades.gpa_preview_notice' => '这是教师草稿预览，不是已发布的学生成绩。',
+			'course_workspace.s2_grades.locked' => '此评分上下文为只读。',
+			'course_workspace.s2_grades.no_context' => '此课程和学期尚未配置成绩。',
+			'course_workspace.s2_grades.select_student' => '选择学生',
+			'course_workspace.s2_grades.student_total' => '数值总分',
+			'course_workspace.s2_grades.abs_status' => '已记录期末考试缺席',
+			'course_workspace.s2_grades.future_student' => '已发布的学生成绩将在后续 S2 阶段开放。',
+			'course_workspace.s2_grades.manage_structure' => '编辑结构',
+			'course_workspace.s2_grades.enter_marks' => '录入成绩',
+			'course_workspace.s2_grades.save' => '保存',
+			'course_workspace.s2_grades.edit' => '编辑',
+			'course_workspace.s2_grades.remove' => '移除',
+			'course_workspace.s2_grades.not_classified' => '此分数的等级判定需要后续 S2 决策。',
+			'course_workspace.s2_grades.batch_too_large' => '每次最多保存 500 条已更改成绩。',
+			'course_workspace.s2_grades.manage_ta_access' => '管理助教权限',
+			'course_workspace.s2_grades.no_assigned_tas' => '此课程和学期没有已分配的助教。',
+			'course_workspace.s2_grades.ta_access_saved' => '助教项目权限已更新。',
 			'schedule.title' => '课程表',
 			'schedule.time' => '时间',
 			'schedule.room' => '教室',
@@ -2445,6 +2581,8 @@ extension on TranslationsZh {
 			'invoices.id' => '发票编号',
 			'invoices.status' => '地位',
 			'notifications.title' => '通知',
+			_ => null,
+		} ?? switch (path) {
 			'notifications.empty' => '无新通知',
 			'support.title' => '支持与帮助',
 			'support.contact_us' => '联系我们',
@@ -2508,8 +2646,6 @@ extension on TranslationsZh {
 			'staff_ratings.curriculum_quality_help' => '材料更新、相关性和结构。',
 			'staff_ratings.optional_comments' => '可选评论',
 			'staff_ratings.comment_hint' => '分享更多详情……',
-			_ => null,
-		} ?? switch (path) {
 			'staff_ratings.rating_value' => ({required Object rating}) => '${rating} / 5',
 			'professor.active_tas_count' => ({required Object count}) => '${count}主动 TA',
 			'professor.uploaded_files_count' => ({required Object count}) => '${count}上传的文件',
@@ -2959,6 +3095,8 @@ extension on TranslationsZh {
 			'shared.retry' => '重试',
 			'shared.transition_title' => '加载中...',
 			'shared.error' => '错误',
+			_ => null,
+		} ?? switch (path) {
 			'shared.close' => '关闭',
 			'shared.cancel' => '取消',
 			'shared.confirm' => '确认',
@@ -3022,8 +3160,6 @@ extension on TranslationsZh {
 			'students.aurora_theme' => '极光',
 			'students.neon_pulse_theme' => '霓虹灯脉冲',
 			'students.academic_section' => '学术的',
-			_ => null,
-		} ?? switch (path) {
 			'students.enrollment_section' => '注册',
 			'students.utilities_section' => '公用事业',
 			'students.transcript' => '成绩单',

@@ -403,6 +403,7 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get exam_makeup => 'Nachprüfung';
 	@override String get exam_unknown => 'Prüfung';
 	@override String get no_courses => 'Für dein Konto sind derzeit keine Kurse verfügbar.';
+	@override late final _TranslationsCourseWorkspaceS2GradesDe s2_grades = _TranslationsCourseWorkspaceS2GradesDe._(_root);
 }
 
 // Path: schedule
@@ -1828,6 +1829,78 @@ class _TranslationsAcademicProgressStatusDe extends TranslationsAcademicProgress
 	@override String get requirement_met => 'Anforderung erfüllt';
 }
 
+// Path: course_workspace.s2_grades
+class _TranslationsCourseWorkspaceS2GradesDe extends TranslationsCourseWorkspaceS2GradesEn {
+	_TranslationsCourseWorkspaceS2GradesDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Noteneingabe für Lehrkräfte in diesem Kurs und Semester. Studierendenergebnisse bleiben bis zu einer späteren S2-Phase nicht verfügbar.';
+	@override String get not_configured => 'Für diesen Kurs ist im aktuellen Semester kein Bewertungskontext eingerichtet.';
+	@override String get permission_denied => 'Sie haben keinen Zugriff auf diesen Bewertungskontext.';
+	@override String get load_error => 'Noten konnten nicht geladen werden. Bitte erneut versuchen.';
+	@override String get draft => 'Entwurf';
+	@override String get submitted => 'Eingereicht — Bearbeitung gesperrt';
+	@override String get returned => 'Zurückgegeben — Bearbeitung möglich';
+	@override String get published => 'Veröffentlicht — Bearbeitung gesperrt';
+	@override String get structure => 'Notenstruktur';
+	@override String get component => 'Komponente';
+	@override String get maximum => 'Maximalpunktzahl';
+	@override String get kind => 'Komponententyp';
+	@override String get standard => 'Standard';
+	@override String get final_exam => 'Abschlussprüfung';
+	@override String get add_component => 'Komponente hinzufügen';
+	@override String get update_component => 'Komponente speichern';
+	@override String get delete_component => 'Komponente löschen';
+	@override String get component_en => 'Komponentenname (Englisch)';
+	@override String get component_ar => 'Komponentenname (Arabisch)';
+	@override String get component_key => 'Komponentenschlüssel';
+	@override String get order => 'Anzeigereihenfolge';
+	@override String get total => 'Strukturgesamtwert';
+	@override String get student_marks => 'Studierendennoten';
+	@override String get not_entered => 'Nicht eingetragen';
+	@override String get absent => 'Abwesenheit bei Abschlussprüfung';
+	@override String get clear_absence => 'Abwesenheit aufheben';
+	@override String get save_marks => 'Noten speichern';
+	@override String get submit => 'Zur Dekansprüfung einreichen';
+	@override String get resubmit => 'Erneut zur Dekansprüfung einreichen';
+	@override String get submit_confirm => 'Alle Kurs- und Semesternoten einreichen? Die Bearbeitung wird gesperrt, bis der Dekan sie zurückgibt oder veröffentlicht.';
+	@override String get cancel => 'Abbrechen';
+	@override String get confirm => 'Einreichung bestätigen';
+	@override String get incomplete => 'Unvollständig — jede Komponentennote ist erforderlich oder eine autorisierte Prüfungsabwesenheit muss erfasst werden.';
+	@override String get ready => 'Vollständig';
+	@override String get invalid => 'Ungültig';
+	@override String get no_students => 'Keine genehmigten Studienversuche für diesen Kurs und dieses Semester.';
+	@override String get student => 'Studierende';
+	@override String get marks_saved => 'Noten wurden serverseitig gespeichert.';
+	@override String get structure_saved => 'Notenstruktur gespeichert.';
+	@override String get submitted_ok => 'Noten eingereicht. Bearbeitung ist gesperrt.';
+	@override String get invalid_precision => 'Es sind höchstens zwei Dezimalstellen zulässig.';
+	@override String get invalid_number => 'Geben Sie eine nicht negative Note innerhalb des Komponentenmaximums ein.';
+	@override String get server_error => 'Änderung konnte nicht gespeichert werden. Berechtigung und Werte prüfen und neu laden.';
+	@override String get reload => 'Neu laden';
+	@override String get preview => 'Servervorschau';
+	@override String get status => 'Prüfstatus';
+	@override String get gpa_preview_notice => 'Dies ist eine Entwurfsvorschau für Lehrkräfte, kein veröffentlichtes Ergebnis.';
+	@override String get locked => 'Dieser Bewertungskontext ist schreibgeschützt.';
+	@override String get no_context => 'Für diesen Kurs und dieses Semester sind noch keine Noten eingerichtet.';
+	@override String get select_student => 'Studierende auswählen';
+	@override String get student_total => 'Numerische Gesamtpunktzahl';
+	@override String get abs_status => 'Abwesenheit bei Abschlussprüfung erfasst';
+	@override String get future_student => 'Veröffentlichte Studierendennoten sind in einer späteren S2-Phase verfügbar.';
+	@override String get manage_structure => 'Struktur bearbeiten';
+	@override String get enter_marks => 'Noteneingabe';
+	@override String get save => 'Speichern';
+	@override String get edit => 'Bearbeiten';
+	@override String get remove => 'Entfernen';
+	@override String get not_classified => 'Für die Klassifizierung dieser Punktzahl ist eine spätere S2-Entscheidung erforderlich.';
+	@override String get batch_too_large => 'Speichern Sie höchstens 500 geänderte Noten gleichzeitig.';
+	@override String get manage_ta_access => 'TA-Zugriff verwalten';
+	@override String get no_assigned_tas => 'Diesem Kurs und Semester sind keine Lehrassistenten zugewiesen.';
+	@override String get ta_access_saved => 'Der Komponentenzugriff wurde aktualisiert.';
+}
+
 // Path: attendance.subjects
 class _TranslationsAttendanceSubjectsDe extends TranslationsAttendanceSubjectsEn {
 	_TranslationsAttendanceSubjectsDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -2357,6 +2430,69 @@ extension on TranslationsDe {
 			'course_workspace.exam_makeup' => 'Nachprüfung',
 			'course_workspace.exam_unknown' => 'Prüfung',
 			'course_workspace.no_courses' => 'Für dein Konto sind derzeit keine Kurse verfügbar.',
+			'course_workspace.s2_grades.intro' => 'Noteneingabe für Lehrkräfte in diesem Kurs und Semester. Studierendenergebnisse bleiben bis zu einer späteren S2-Phase nicht verfügbar.',
+			'course_workspace.s2_grades.not_configured' => 'Für diesen Kurs ist im aktuellen Semester kein Bewertungskontext eingerichtet.',
+			'course_workspace.s2_grades.permission_denied' => 'Sie haben keinen Zugriff auf diesen Bewertungskontext.',
+			'course_workspace.s2_grades.load_error' => 'Noten konnten nicht geladen werden. Bitte erneut versuchen.',
+			'course_workspace.s2_grades.draft' => 'Entwurf',
+			'course_workspace.s2_grades.submitted' => 'Eingereicht — Bearbeitung gesperrt',
+			'course_workspace.s2_grades.returned' => 'Zurückgegeben — Bearbeitung möglich',
+			'course_workspace.s2_grades.published' => 'Veröffentlicht — Bearbeitung gesperrt',
+			'course_workspace.s2_grades.structure' => 'Notenstruktur',
+			'course_workspace.s2_grades.component' => 'Komponente',
+			'course_workspace.s2_grades.maximum' => 'Maximalpunktzahl',
+			'course_workspace.s2_grades.kind' => 'Komponententyp',
+			'course_workspace.s2_grades.standard' => 'Standard',
+			'course_workspace.s2_grades.final_exam' => 'Abschlussprüfung',
+			'course_workspace.s2_grades.add_component' => 'Komponente hinzufügen',
+			'course_workspace.s2_grades.update_component' => 'Komponente speichern',
+			'course_workspace.s2_grades.delete_component' => 'Komponente löschen',
+			'course_workspace.s2_grades.component_en' => 'Komponentenname (Englisch)',
+			'course_workspace.s2_grades.component_ar' => 'Komponentenname (Arabisch)',
+			'course_workspace.s2_grades.component_key' => 'Komponentenschlüssel',
+			'course_workspace.s2_grades.order' => 'Anzeigereihenfolge',
+			'course_workspace.s2_grades.total' => 'Strukturgesamtwert',
+			'course_workspace.s2_grades.student_marks' => 'Studierendennoten',
+			'course_workspace.s2_grades.not_entered' => 'Nicht eingetragen',
+			'course_workspace.s2_grades.absent' => 'Abwesenheit bei Abschlussprüfung',
+			'course_workspace.s2_grades.clear_absence' => 'Abwesenheit aufheben',
+			'course_workspace.s2_grades.save_marks' => 'Noten speichern',
+			'course_workspace.s2_grades.submit' => 'Zur Dekansprüfung einreichen',
+			'course_workspace.s2_grades.resubmit' => 'Erneut zur Dekansprüfung einreichen',
+			'course_workspace.s2_grades.submit_confirm' => 'Alle Kurs- und Semesternoten einreichen? Die Bearbeitung wird gesperrt, bis der Dekan sie zurückgibt oder veröffentlicht.',
+			'course_workspace.s2_grades.cancel' => 'Abbrechen',
+			'course_workspace.s2_grades.confirm' => 'Einreichung bestätigen',
+			'course_workspace.s2_grades.incomplete' => 'Unvollständig — jede Komponentennote ist erforderlich oder eine autorisierte Prüfungsabwesenheit muss erfasst werden.',
+			'course_workspace.s2_grades.ready' => 'Vollständig',
+			'course_workspace.s2_grades.invalid' => 'Ungültig',
+			'course_workspace.s2_grades.no_students' => 'Keine genehmigten Studienversuche für diesen Kurs und dieses Semester.',
+			'course_workspace.s2_grades.student' => 'Studierende',
+			'course_workspace.s2_grades.marks_saved' => 'Noten wurden serverseitig gespeichert.',
+			'course_workspace.s2_grades.structure_saved' => 'Notenstruktur gespeichert.',
+			'course_workspace.s2_grades.submitted_ok' => 'Noten eingereicht. Bearbeitung ist gesperrt.',
+			'course_workspace.s2_grades.invalid_precision' => 'Es sind höchstens zwei Dezimalstellen zulässig.',
+			'course_workspace.s2_grades.invalid_number' => 'Geben Sie eine nicht negative Note innerhalb des Komponentenmaximums ein.',
+			'course_workspace.s2_grades.server_error' => 'Änderung konnte nicht gespeichert werden. Berechtigung und Werte prüfen und neu laden.',
+			'course_workspace.s2_grades.reload' => 'Neu laden',
+			'course_workspace.s2_grades.preview' => 'Servervorschau',
+			'course_workspace.s2_grades.status' => 'Prüfstatus',
+			'course_workspace.s2_grades.gpa_preview_notice' => 'Dies ist eine Entwurfsvorschau für Lehrkräfte, kein veröffentlichtes Ergebnis.',
+			'course_workspace.s2_grades.locked' => 'Dieser Bewertungskontext ist schreibgeschützt.',
+			'course_workspace.s2_grades.no_context' => 'Für diesen Kurs und dieses Semester sind noch keine Noten eingerichtet.',
+			'course_workspace.s2_grades.select_student' => 'Studierende auswählen',
+			'course_workspace.s2_grades.student_total' => 'Numerische Gesamtpunktzahl',
+			'course_workspace.s2_grades.abs_status' => 'Abwesenheit bei Abschlussprüfung erfasst',
+			'course_workspace.s2_grades.future_student' => 'Veröffentlichte Studierendennoten sind in einer späteren S2-Phase verfügbar.',
+			'course_workspace.s2_grades.manage_structure' => 'Struktur bearbeiten',
+			'course_workspace.s2_grades.enter_marks' => 'Noteneingabe',
+			'course_workspace.s2_grades.save' => 'Speichern',
+			'course_workspace.s2_grades.edit' => 'Bearbeiten',
+			'course_workspace.s2_grades.remove' => 'Entfernen',
+			'course_workspace.s2_grades.not_classified' => 'Für die Klassifizierung dieser Punktzahl ist eine spätere S2-Entscheidung erforderlich.',
+			'course_workspace.s2_grades.batch_too_large' => 'Speichern Sie höchstens 500 geänderte Noten gleichzeitig.',
+			'course_workspace.s2_grades.manage_ta_access' => 'TA-Zugriff verwalten',
+			'course_workspace.s2_grades.no_assigned_tas' => 'Diesem Kurs und Semester sind keine Lehrassistenten zugewiesen.',
+			'course_workspace.s2_grades.ta_access_saved' => 'Der Komponentenzugriff wurde aktualisiert.',
 			'schedule.title' => 'Stundenplan',
 			'schedule.time' => 'Zeit',
 			'schedule.room' => 'Raum',
@@ -2445,6 +2581,8 @@ extension on TranslationsDe {
 			'invoices.id' => 'Rechnungs-ID',
 			'invoices.status' => 'Status',
 			'notifications.title' => 'Benachrichtigungen',
+			_ => null,
+		} ?? switch (path) {
 			'notifications.empty' => 'Keine neuen Benachrichtigungen',
 			'support.title' => 'Support & Hilfe',
 			'support.contact_us' => 'Kontaktieren Sie uns',
@@ -2508,8 +2646,6 @@ extension on TranslationsDe {
 			'staff_ratings.curriculum_quality_help' => 'Aktualität, Relevanz und Struktur der Materialien.',
 			'staff_ratings.optional_comments' => 'Optionale Kommentare',
 			'staff_ratings.comment_hint' => 'Weitere Details teilen...',
-			_ => null,
-		} ?? switch (path) {
 			'staff_ratings.rating_value' => ({required Object rating}) => '${rating} von 5',
 			'professor.welcome_back_name' => ({required Object name}) => 'Willkommen zurück,${name}',
 			'professor.uploaded_files_count' => ({required Object count}) => 'Von${count}hochgeladene Dateien',
@@ -2959,6 +3095,8 @@ extension on TranslationsDe {
 			'shared.back' => 'Zurück',
 			'shared.under_development' => 'Diese Funktion befindet sich in der Entwicklung',
 			'shared.loading' => 'Laden...',
+			_ => null,
+		} ?? switch (path) {
 			'shared.close' => 'Schließen',
 			'shared.cancel' => 'Stornieren',
 			'shared.save' => 'Speichern',
@@ -3022,8 +3160,6 @@ extension on TranslationsDe {
 			'students.aurora_theme' => 'Aurora',
 			'students.academic_section' => 'Akademisch',
 			'students.enrollment_section' => 'Einschreibung',
-			_ => null,
-		} ?? switch (path) {
 			'students.utilities_section' => 'Dienstprogramme',
 			'students.transcript' => 'Transkript',
 			'students.student_name' => 'Name des Studenten',
