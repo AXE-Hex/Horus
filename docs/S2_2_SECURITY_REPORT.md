@@ -22,3 +22,15 @@ Lead authority is the explicit current S2-1 Lead identity, not a role label. Oth
 ## Evidence and limitation
 
 Fresh local migration replay, DB lint, and the full pgTAP suite pass; the S2-2 tests include cross-actor, cross-context, grant, parent, student, and workflow-lock cases. Runtime verification against institutional identities was not performed. The S2-3 Dean authorization contract remains separate and unresolved as recorded in the canonical decision graph.
+
+## R1 authorization repair — 2026-10-04
+
+The historical recent-change audit established HA-01, HA-02 and HA-04. Migration `20261004043811_s2_r1_canonical_grading_authorization.sql` repairs those paths without changing public RPC signatures:
+
+- Canonical RBAC and S2 now share `private.has_permission_for_user`; recognized roles, active accounts, grant timing/expiry and permission membership have one evaluation. The arbitrary-user predicate is not executable by client roles.
+- Retained `grant_s2_ta_component` and `revoke_s2_ta_component` require the same current assigned-Lead predicate used by S2-2 set-grants. A removed teaching assignment does not retain grant/revoke authority.
+- Revoke requires DRAFT or RETURNED, including idempotent repeat calls; SUBMITTED and PUBLISHED return SQLSTATE `55000`. Unauthorized actors return `42501`.
+
+The new authenticated regression suite passes 22/22 after reproducing six failed assertions before repair. Complete local pgTAP passes 501/501 across 12 files, with fresh replay and strict DB lint passing. See [R1 repair evidence](audits/HORUS_REPAIR_R1_2026-10-04.md).
+
+This closes only HA-01/02/04. HA-03 submitted-attempt capture, HA-05 enrollment eligibility, HA-06 final-component semantics and S2D-06 remain unresolved. This addendum does not certify those boundaries or implement Dean publication. Earlier validation counts above remain historical; the original audit remains unchanged.

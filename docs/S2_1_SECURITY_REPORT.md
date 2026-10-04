@@ -21,3 +21,10 @@ Policy configuration uses existing `colleges.manage` for the global scope and ma
 ## Test evidence
 
 Fresh local migration replay and the full database suite passed: 387 assertions in 10 files, including 48 S2-1 assertions, existing RBAC/RLS suites, and S1 registration regression. See [test report](S2_1_TEST_REPORT.md) and machine-readable security matrix under `docs/evidence/s2_1/`.
+
+
+## R1 authorization repair — 2026-10-04
+
+The historical audit found weaker S2-1 permission and retained grant/revoke paths (HA-01/02/04). Forward migration `20261004043811_s2_r1_canonical_grading_authorization.sql` now shares canonical RBAC permission evaluation and applies the S2-2 current assigned-Lead/editable-state contract to those compatibility RPCs. Public signatures and existing history remain intact.
+
+See [R1 repair evidence](audits/HORUS_REPAIR_R1_2026-10-04.md) and the [S2-2 security addendum](S2_2_SECURITY_REPORT.md#r1-authorization-repair--2026-10-04) for the 22 new regressions and current 501-assertion suite. The earlier 387-assertion evidence remains historical. Only HA-01/02/04 close; other audit findings and later S2 decisions remain unresolved.
