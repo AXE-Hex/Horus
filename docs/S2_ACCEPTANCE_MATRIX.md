@@ -2,6 +2,16 @@
 
 Each row is a future implementation acceptance gate. Widget tests do not count as runtime end-to-end evidence.
 
+R2-D0 HA-03/05/06 are APPROVED_FOR_IMPLEMENTATION — OPTION A, **NOT_IMPLEMENTED**; audit findings remain OPEN. Detailed policy is in [S2 spec §3.1](S2_GRADES_TRANSCRIPT_GPA_SPEC.md#31-r2-approved-enrollment-eligibility-and-submitted-membership) and [§4](S2_GRADES_TRANSCRIPT_GPA_SPEC.md#4-component-structure). Acceptance additionally requires:
+
+| R2 gate | Required proof after authorized repair |
+|---|---|
+| HA-03 | Submitted-version membership stays frozen; late captures preserve history without joining it or fabricating an incomplete submitted set; enrollment/capture/context creation/Submit races serialize on Course + Term. Future Publish cannot proceed with unreconciled discrepancies; only Dean Return and Lead completion/Resubmit reconcile inclusion. |
+| HA-05 | Only exact originating enrollment currently approved permits grading edits/next-Submit membership; pending/rejected/withdrawn/cancelled are denied/excluded; legitimate reapproval reuses history. Post-Submit changes preserve submitted evidence and hold future Publish pending canonical reconciliation; attempt/result identities survive. |
+| HA-06 | Zero finals fails Submit, exactly one typed FINAL_EXAM succeeds subject to all other validations, multiple finals fail; full total exactly100.00; no R2 no-final exception. |
+
+These are future regression gates, not new passing-test claims. S2D-06 precedence remains unresolved, Dean flows remain S2-3, and no GPA/S1 semantics are changed.
+
 | Capability | Business acceptance | Security acceptance | Data acceptance | UI acceptance | Test acceptance | Runtime acceptance |
 |---|---|---|---|---|---|---|
 | Grade config | Exact approved bands/ratio; College active policy overrides University-global fallback | Only scoped config permission may change; server validates all ranges | Immutable effective policy version retained by each result | University → Operations; no Admin Dashboard; current policy/status truthful | scope precedence, version, boundary/gap/overlap/permission tests | local/staging config and result smoke |

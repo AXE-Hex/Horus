@@ -35,3 +35,15 @@ No unrelated later-phase decision was resolved by this pass. These are specifica
 | S2D-05 | A | ABS requires an explicit audited final-exam absence event, attempt/context scoped; only the authorized Lead Professor records or clears it until a future trusted exam-attendance integration is separately approved. NULL/missing/zero do not imply ABS; TA cannot record it. | S2-2, S2-3, S2-4 | RESOLVED_BY_USER |
 
 The S2-2 decision receipt is `docs/S2_2_DECISION_PACKET.md`. The decisions are implemented in `docs/S2_2_IMPLEMENTATION.md`; remaining later-phase decisions still apply only to their listed phases.
+
+## R2-D0 decisions — approved 2026-10-04
+
+The user explicitly approved A/A/A. Detailed canonical rules live in [the S2 specification](S2_GRADES_TRANSCRIPT_GPA_SPEC.md#31-r2-approved-enrollment-eligibility-and-submitted-membership) and [component contract](S2_GRADES_TRANSCRIPT_GPA_SPEC.md#4-component-structure); [the R2 packet](audits/HORUS_R2_DECISION_PACKET_2026-10-04.md) records the receipt and historical alternatives.
+
+| Audit ID | User decision | Contract reference | Repair state | Implementation |
+|---|---|---|---|---|
+| HA-03 | APPROVED — OPTION A | §3.1: frozen submitted membership, late-attempt reconciliation through Dean Return and Lead Resubmit, Publish hold and common Course + Term serialization | APPROVED_FOR_IMPLEMENTATION; audit finding OPEN | NOT_IMPLEMENTED |
+| HA-05 | APPROVED — OPTION A | §3.1: current approved enrollment required for grading/next Submit; retain history and reconcile post-Submit eligibility discrepancies | APPROVED_FOR_IMPLEMENTATION; audit finding OPEN | NOT_IMPLEMENTED |
+| HA-06 | APPROVED — OPTION A | §4: exactly one FINAL_EXAM before Submit; total100.00; no R2 exemption flag | APPROVED_FOR_IMPLEMENTATION; audit finding OPEN | NOT_IMPLEMENTED |
+
+Decision approval is not audit closure or authorization to implement. R2 repair requires a separate instruction and implementation/regression validation. S2D-06 remains **UNRESOLVED**; final-component applicability does not select ABS/FR/F/normal-result precedence. S2-3+ remains NOT_STARTED. The phase decision counts above concern S2D decisions, not completion of the R2 repair gate.

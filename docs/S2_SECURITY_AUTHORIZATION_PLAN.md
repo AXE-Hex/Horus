@@ -10,6 +10,8 @@ Current source includes permission catalog codes grades.manage, grades.read, stu
 
 ## Operation plan
 
+R2-D0 approved A/A/A on 2026-10-04. The [canonical eligibility/membership contract](S2_GRADES_TRANSCRIPT_GPA_SPEC.md#31-r2-approved-enrollment-eligibility-and-submitted-membership) and [final-component rule](S2_GRADES_TRANSCRIPT_GPA_SPEC.md#4-component-structure) require current approved enrollment for grading/next Submit, frozen submitted membership, discrepancy detection and future Publish hold, and exactly one FINAL_EXAM with total100.00. Enrollment/capture/context creation/membership/Submit must serialize per Course + Term. These requirements are **NOT_IMPLEMENTED**; HA-03/05/06 remain OPEN. No automatic Return or Lead bypass is permitted; authorized Dean Return → Lead reconciliation → Resubmit is the required route. Dean Return/Publish remains future S2-3, and S2D-06 remains unresolved.
+
 | Operation | Required server validation |
 |---|---|
 | Read student Subject Result / Transcript / GPA | auth.uid() is the student, grades.read, published result only; advisor/staff reads are separate scoped endpoints and cannot broaden student self-read. |
@@ -38,7 +40,7 @@ Current source includes permission catalog codes grades.manage, grades.read, stu
 1. Revoke broad direct client mutation paths that could bypass the state machine.
 2. Keep student SELECT constrained to own PUBLISHED records and active authorized identity.
 3. Provide narrow, atomic RPCs for structural changes, mark writes where needed, submit, return, publish, and GPA publication; use row locks/version checks as justified by concurrency tests.
-4. Validate final grade/write rows against approved enrollment and resolved course offering, not just client IDs.
+4. Validate grading/write rows against the exact originating enrollment currently approved and canonical Course + Term, not just client IDs or captured attempt existence; preserve excluded historical attempt/result identities.
 5. Enforce configured-scale selection and component grant in database transaction.
 6. Validate Dean college scope on server; validate Professor/TA course assignment each write.
 7. Keep advisor plan access advisee-scoped and student self-read-only.

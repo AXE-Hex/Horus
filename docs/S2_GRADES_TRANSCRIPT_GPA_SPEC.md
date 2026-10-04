@@ -4,6 +4,8 @@ Status: SPECIFICATION COMPLETE WITH LATER-PHASE DECISIONS
 Implementation: S2-1 FOUNDATION AND S2-2 TEACHING GRADE STRUCTURE/MARK ENTRY COMPLETE; S2-3 THROUGH S2-6 NOT_STARTED
 This is the canonical detailed S2 contract. AGENTS.md remains the permanent project contract. S1 is complete; S3 remains NOT_STARTED.
 
+R2-D0 decision closure (2026-10-04): HA-03/05/06 are **APPROVED_FOR_IMPLEMENTATION — OPTION A**, with implementation **NOT_IMPLEMENTED**. The rules below are required business contracts, not claims of current enforcement. The historical audit findings remain OPEN until repair and regression validation; this documentation does not authorize R2 implementation or S2-3.
+
 ## 1. Product placement
 
 Keep the five domains: Feed, Messages, Courses, University, Profile / More.
@@ -38,7 +40,21 @@ There is no course_offering entity. The canonical grade structure is uniquely sc
 
 One course-term grading structure is shared across all sections/subsections. S2D-13 resolves one result per unique approved enrollment/attempt. S1 schedules may assign staff per subsection, but grading ownership is governed by an explicit Lead Professor for the shared course-term context, not inferred from `courses.professor_id`, schedule order, or first-created assignment.
 
+### 3.1 R2 approved enrollment eligibility and submitted membership
+
+**HA-05 — A:** Current enrollment eligibility is authoritative for current grading operations. Mark editing and membership in the next Submit set require the exact originating enrollment to currently be `approved`. `pending`, `rejected`, `withdrawn` and `cancelled` are not currently gradable and are excluded from that next set unless legitimately restored to approved through the existing institutional process. An immutable Academic Attempt is historical identity, not permanent grading entitlement. Preserve historical attempt/result identities and audit evidence; do not delete academic history when eligibility changes. Existing actor, assignment, component and editable-state authorization still applies; no student post-confirm add/drop is introduced.
+
+**HA-03 — A:** Submit freezes the eligible grading membership for that submitted version of the Course + Term context. A legitimate approval after Submit may capture/preserve its historical Academic Attempt, but must remain pending grading reconciliation: it must not silently join the submitted set or create an incomplete submitted result set. Before inclusion, an authorized in-scope Dean must Return the context, the current authorized Lead must reconcile eligible membership and complete required marks/results, and the Lead must Resubmit. No automatic Return, dedicated late-add workflow or Lead bypass of Dean Return is permitted.
+
+Eligibility changes after Submit must be recorded/detected without rewriting that submitted historical set. **Future Publish must be blocked while any membership/eligibility discrepancy is unreconciled.** Reconcile through Dean Return → Lead correction → Resubmit. Preserve earlier submitted evidence and immutable published history. Published correction remains outside S2 and requires a separate decision.
+
+Enrollment eligibility changes, attempt capture, grading-context membership, relevant policy/context creation and Submit must share one Course + Term serialization/locking model. Submit must validate and commit the same authoritative set; it cannot validate X while a concurrent transaction changes membership to X+1. Include absent-context creation/policy pinning and insertion races, not only locks on existing attempts. A Grade Result foundation may predate Submit; its existence alone is not evidence of membership in a submitted version. No specific schema or locking implementation is selected by this contract clarification.
+
+Dean Return/Publish remain future S2-3 implementation. Their required reconciliation contract does not imply an existing callable Dean flow or authorize starting that phase. Decision receipt and trade-offs: [R2 decision packet](audits/HORUS_R2_DECISION_PACKET_2026-10-04.md). Implementation status for HA-03/05: **NOT_IMPLEMENTED**.
+
 ## 4. Component structure
+
+**HA-06 — A (approved 2026-10-04, NOT_IMPLEMENTED):** Every S2 grading structure must contain **exactly one typed `FINAL_EXAM` component before Submit**, and the full structure must total exactly `100.00`. Zero finals is invalid for Submit; one is valid subject to all other structure rules; more than one is invalid. Incomplete editable drafts are not an exemption from Submit validation. ABS, FR and `final_exam_minimum_ratio` therefore always have a defined final component target. No no-final course exception flag is authorized in R2; any future exception requires a separate explicit policy change. This decides final applicability only, not S2D-06 result precedence.
 
 Component labels such as Assignments, Quiz, Midterm, Practical, Project and Final are examples only. Each structure uses distinct stable component identities, labels and maxima. There is exactly one structure per canonical course + academic term, shared across sections/subsections. The explicitly designated Lead Professor owns it. Server enforces positive maxima <=100; sum exactly100; marks in [0,max]; two-decimal maxima and marks with excess precision rejected; uniqueness within structure/version; correct course/term scope; student/enrollment binding; component grant; and server-derived or server-validated total/grade. Total is the exact sum of validated marks and is compared directly with configured thresholds without an additional rounding stage. Flutter is not numeric authority. Implement immutable structure/component versions as required for safe edits and history. Legacy fixed columns need not dictate the new model.
 
@@ -161,7 +177,7 @@ S2D-01, S2D-02, S2D-03, S2D-11, and S2D-12 are resolved by the user's approved d
 
 ## 18. Phase gates
 
-S2-1 foundation and S2-2 teaching-staff grade structure/mark entry are implemented; S2-2 ends at `SUBMITTED`. S2D-04 and S2D-05 were resolved by explicit user approval: mark precision is exactly two decimals with excess precision rejected and exact total comparison; ABS requires an explicit audited final-exam absence event recorded/cleared by the authorized Lead Professor. S2-3 and S2-4 each remain blocked only by S2D-06; S2-5 by S2D-07/08/09; S2-6 by S2D-10. No phase may silently invent an unresolved rule.
+S2-1 foundation and S2-2 teaching-staff grade structure/mark entry are implemented; S2-2 ends at `SUBMITTED`. S2D-04 and S2D-05 were resolved by explicit user approval: mark precision is exactly two decimals with excess precision rejected and exact total comparison; ABS requires an explicit audited final-exam absence event recorded/cleared by the authorized Lead Professor. R2 HA-03/05/06 decisions are approved, but their implementation/regression gate remains open. S2-3 and S2-4 retain S2D-06 as their unresolved result-precedence decision and must also respect the R2 repair gate; S2-5 retains S2D-07/08/09; S2-6 retains S2D-10. No phase may silently invent an unresolved rule, and decision approval authorizes no implementation by itself.
 
 ## 19. Contract contradiction check
 
