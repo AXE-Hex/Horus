@@ -292,7 +292,9 @@ The student should be able to see:
 - Total amount currently owed by the student.
 - Total amount already paid.
 - Any credit/balance owed back to the student by the university.
+- Student credit balance is **carried forward** to later semesters/academic years automatically.
 - Paid, unpaid, overdue, and refunded/credit states where applicable.
+- Credit withdrawal/refund availability is **not yet confirmed** as a university policy and must not be exposed as an available action until verified.
 - Due dates and payment history.
 - Financial records grouped by academic year so each study year has its own history.
 - A global **All** view across all years.
