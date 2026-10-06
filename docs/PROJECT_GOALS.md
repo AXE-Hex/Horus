@@ -1459,8 +1459,24 @@ Where practical, reuse the social-feed interaction patterns rather than building
 
 ## 10. Product Architecture — Two-App Split
 
+### Status / execution rule
+This section is a **future architecture decision only**.
+
+Current reality:
+- Only the current Horus application exists today.
+- A separate Horus Admin App has **not been created yet**.
+- The existing codebase must continue to be treated as the current working application during this audit.
+
+AI/automation rule:
+- Do **not** create, split, migrate, rename, or reorganize the repository into two apps automatically because this section exists.
+- Do **not** assume an Admin App already exists.
+- Do **not** move current screens/features out of the existing app until the user explicitly starts the future Admin App implementation phase.
+- Continue auditing and improving the current app normally.
+- Use the two-app split only as a **classification/planning target** when deciding which future app should own a feature.
+- Any actual repository split, new app scaffolding, auth-boundary implementation, or screen migration requires an explicit user instruction.
+
 ### Decision
-Horus will be split into **two separate applications** that use the same authoritative backend and security model.
+Horus is planned to be split in the future into **two separate applications** that use the same authoritative academic data source while maintaining separate privileged admin authentication boundaries.
 
 ### App A — Horus User App
 Audience:
@@ -1657,7 +1673,7 @@ Preferred:
 - Embedding privileged backend secrets in the Admin App.
 
 ### Current status
-✅ Architecture direction agreed: two apps, one backend/security source of truth
+🟦 **Future architecture agreed, not implemented yet.** Current work remains on the existing Horus app until an explicit split/build instruction is given.
 
 ---
 
