@@ -233,7 +233,7 @@ The schedule is a strong feature foundation but has correctness issues.
 
 Confirmed issues:
 - Current `LIVE` state compares clock time but does not verify that the slot's day matches today's day, so a slot from another day can be shown active at the same clock time.
-- Friday is explicitly absent from the day-picker list. This must either be encoded as an intentional Horus University scheduling rule or fixed if Friday sessions are possible.
+- Friday is intentionally absent from the day-picker list because Friday is an official university holiday with no scheduled lectures/sections. This is an expected product rule, not a bug.
 - The initial day uses `DateFormat('EEEE')` while stored day keys are English enum names; locale behavior must be normalized so Arabic/localized day names cannot break matching.
 
 Still needed:
@@ -288,16 +288,23 @@ The finance data must be **fully dynamic and student-specific**:
 - Student access must remain protected by the existing authorization/RLS model.
 
 The student should be able to see:
-- All university invoices/charges.
+- A complete financial ledger/history.
 - Total amount currently owed by the student.
+- Total amount already paid.
 - Any credit/balance owed back to the student by the university.
 - Paid, unpaid, overdue, and refunded/credit states where applicable.
 - Due dates and payment history.
+- Financial records grouped by academic year so each study year has its own history.
+- A global **All** view across all years.
+- Filters/views for **Paid** and **Outstanding / Debt**.
+- Per-year totals and transaction/invoice history.
 - Official payment methods supported by the university:
   - **Bank account / bank transfer.**
   - **Fawry.**
 - Payment instructions/reference data required to complete payment.
 - Receipt/proof or payment confirmation once the university/payment workflow supports it.
+
+The annual tuition increase is university business data and must not be hard-coded as a visible fixed percentage in the product goal. The system should display the actual invoice amounts provided by the university for each academic year.
 
 ### Current implementation gap
 The current repository already reads student invoices from the Supabase `invoices` table filtered by `student_id`, which matches the agreed dynamic direction. However, the current `PaymentScreen` mainly summarizes outstanding invoices and routes back to Invoices. It does not yet represent the full university finance model above, including student credit balance and the agreed bank/Fawry payment workflow.
