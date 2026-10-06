@@ -580,6 +580,129 @@ Professor workspace does not currently provide a complete course/section attenda
 
 ---
 
+## 5. Registration / Advisor / Dean / Control Workflow
+
+### Product goal
+Provide a reliable end-to-end course-registration workflow from student course selection through academic-advisor review and final enrollment, with dean/leadership assignment of advisors where needed.
+
+### Expected workflow
+1. Student opens registration for the active semester.
+2. System shows only eligible courses for that student/semester.
+3. Prerequisites are enforced.
+4. Student selects course sections/sub-sections and reviews timetable conflicts.
+5. Student submits the registration request to the assigned academic advisor.
+6. Advisor reviews courses/sections, adds notes, and approves or rejects.
+7. **Approval must atomically create/update the student's final course registrations/enrollments.**
+8. Student sees the final approved state and the schedule/course workspace updates from the same authoritative registration data.
+9. Dean/authorized leadership can assign or remove academic advisors within the correct college scope.
+
+### Current implementation observed
+- Registration has a real multi-step student flow for course choice, schedule selection, review, submission, and request-status display.
+- Prerequisite evaluation exists.
+- Requests are stored in `registration_requests` with line items in `registration_request_courses`.
+- Advisor review UI supports All / Pending / Approved / Rejected filters.
+- Advisor can approve/reject and attach notes.
+- Student can see advisor name, status, notes, semester, requested courses, sections/sub-sections, and resubmit after rejection.
+- Dean advisor assignment uses college-scoped student/advisor data and an RPC-backed `assign_student_advisor` operation.
+- Search and "unassigned only" filtering exist for dean assignment.
+- Route permissions distinguish student registration, advisor review, and dean assignment.
+
+### Critical approval gap
+The current advisor approval path only updates:
+- request `status = approved`
+- advisor notes
+- reviewed timestamp
+
+The reviewed current migrations do **not** contain an active `on_registration_request_approved()` function/trigger that materializes the approved request into final registrations. The function name appears only in reset cleanup, not as an active definition.
+
+Therefore the current UI text indicating that courses were registered after approval is stronger than the actual implemented behavior.
+
+**Decision:** approval must be replaced by one authoritative backend transaction/RPC that:
+- verifies reviewer authorization,
+- re-validates prerequisites and eligibility,
+- verifies semester/course/section validity,
+- prevents schedule conflicts according to university rules,
+- upserts final `student_course_registrations`,
+- creates/updates canonical `enrollments` rows,
+- marks the request approved,
+- records reviewer/time/audit metadata,
+- rolls back all changes if any step fails,
+- generates the appropriate notifications.
+
+The client should never simulate final registration by status text alone.
+
+### Semester/course catalog issue
+`fetchCoursesBySemester(String semester)` currently accepts a semester argument but does not apply that value to the course query.
+
+**Decision:** registration eligibility must be driven by an explicit authoritative semester/course offering model. Do not infer semester availability from an unfiltered global course catalog.
+
+If courses are reusable catalog entities across semesters, introduce/use a semester offering/section relationship rather than adding a misleading semester field to the base course entity.
+
+### Schedule selection
+Current registration allows one selected schedule option per selected course.
+
+Still required:
+- Detect conflicts between selected course schedules before submission.
+- Distinguish lecture, section/tutorial, and lab requirements correctly when a course requires more than one scheduled component.
+- Validate section capacity if the university exposes capacity limits.
+- Prevent selection of stale/cancelled/unavailable sections.
+- Revalidate selected schedules server-side at approval time.
+
+### Advisor review
+The Advisor Approval screen is worth keeping.
+
+Improvements required:
+- Show academic context useful to a reviewer: prerequisite status, registered/attempted credits, current GPA/standing where policy allows, and schedule conflicts.
+- Clearly distinguish advisory notes from rejection reason.
+- Require a rejection reason if university policy requires it.
+- Prevent duplicate/double approval actions.
+- Show an explicit final-enrollment result after approval.
+- Add audit history when requests are modified or re-reviewed.
+
+### Dean advisor assignment
+The dean assignment flow has real backend operations and is useful.
+
+**Decision:** keep it as a leadership function, not a student/professor feature.
+
+Improvements:
+- Show advisor student-load/count to avoid uneven assignments.
+- Optional filtering by department/program/year if this reflects university policy.
+- Bulk assignment only if the university workflow actually needs it.
+- Keep all assignments college-scoped and server-authorized.
+
+### Control Dashboard
+`ControlDashboardScreen` is mainly a permission-filtered launcher to other screens rather than a true control/analytics dashboard.
+
+**Decision:**
+- Keep it only as a **role-aware leadership/admin launchpad** if users with multiple operational roles need one place to access their tools.
+- Do not treat it as a core product dashboard until it has real operational summaries.
+- Avoid duplicating Professor Dashboard, Advisor Approval, Dean Assignment, Registration, Courses, Attendance, and Finance as unexplained cards.
+- If retained, surface only actionable role-specific items such as pending approvals, unassigned students, unresolved registration exceptions, and finance/academic alerts relevant to that role.
+
+### Keep / merge / remove decisions
+- **Keep:** RegistrationScreen.
+- **Keep:** AdvisorApprovalScreen.
+- **Keep:** DeanAdvisorAssignmentScreen.
+- **Keep conditionally:** ControlDashboard as a role-based operations launchpad.
+- **Do not add another separate registration-status page:** the student's registration screen should own request + final status.
+- **Do not rely on client-only approval sequencing:** final enrollment must be server-side and atomic.
+
+### Required additions
+- Atomic approval/final-enrollment RPC/transaction.
+- Canonical semester course-offering model.
+- Schedule-conflict detection.
+- Server-side revalidation at approval.
+- Registration audit trail.
+- Student/advisor notifications on submit/approve/reject.
+- Final enrollment confirmation visible to student.
+- Advisor load visibility for dean assignment.
+- Capacity/waitlist support only if the university actually uses those rules.
+
+### Current status
+🟡 Partially achieved / strong request workflow, but final approval-to-enrollment path is incomplete
+
+---
+
 ## Audit rule
 
 For every remaining screen/module, record:
