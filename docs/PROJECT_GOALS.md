@@ -1457,6 +1457,190 @@ Where practical, reuse the social-feed interaction patterns rather than building
 
 ---
 
+## 10. Product Architecture — Two-App Split
+
+### Decision
+Horus will be split into **two separate applications** that use the same authoritative backend and security model.
+
+### App A — Horus User App
+Audience:
+- Visitors / guests.
+- Students.
+- Professors / lecturers.
+- Teaching assistants and ordinary teaching staff.
+- Other non-administrative university users that need normal academic or communication workflows.
+
+Primary responsibilities:
+- Public/university/college browsing for visitors where allowed.
+- Authentication and account activation.
+- Home / Social Feed.
+- Student Dashboard / Academic Hub.
+- My Courses / Student Course Workspace.
+- Professor Course Workspace.
+- Schedule.
+- Attendance.
+- Grades / Academic Record.
+- Exams / assessments.
+- Registration.
+- Advisor review when the advisor role is part of the academic workflow.
+- Messaging.
+- Communities.
+- Notifications.
+- Digital ID.
+- Profile / Settings / Security.
+- Student Finance / Payment / Invoices.
+- Teaching actions such as course materials, announcements, grades, attendance, TA/course-group management, and lecture changes when permitted.
+
+### App B — Horus Admin App
+Audience:
+- Admin.
+- Super Admin.
+- Trusted university operations / privileged management roles.
+- Internal developer/operations access only where explicitly required.
+
+Primary responsibilities:
+- User/account administration.
+- Role and permission assignment.
+- College/department/course master-data CRUD.
+- Semester and academic-structure administration.
+- System-wide scheduling/configuration tools.
+- Finance administration: invoice generation/management, payment reconciliation, university billing rules.
+- Administrative registration exceptions/overrides where policy permits.
+- Institutional content management.
+- Moderation and abuse-management tools.
+- Audit/security/admin reporting.
+- System settings and operational configuration.
+- Other high-privilege actions that ordinary students/faculty should never receive in the User App.
+
+### Important role rule
+A person's job title does not by itself decide which app owns a feature.
+
+Use **task sensitivity**:
+- Teaching/academic interaction -> User App.
+- System administration / institutional configuration / privileged CRUD -> Admin App.
+
+Examples:
+- Professor entering grades -> User App.
+- Professor uploading course materials -> User App.
+- Academic advisor reviewing a student's registration -> User App, if this is a normal academic duty.
+- Creating/deleting university roles -> Admin App.
+- Creating a college/department/course master record -> Admin App.
+- Assigning system-wide permissions -> Admin App.
+- Generating/adjusting official student invoices -> Admin App.
+- Student viewing/paying their invoice -> User App.
+
+A user with both academic and administrative responsibilities may use both apps with the same identity, but each app exposes only its authorized surface.
+
+### Backend architecture
+Both apps should use the **same Supabase backend / source of truth** unless a future compliance requirement justifies physical separation.
+
+Shared backend:
+- Auth.
+- Profiles.
+- RBAC.
+- RLS.
+- Academic records.
+- Messaging.
+- Social data.
+- Finance.
+- Storage.
+- Notifications.
+
+### Security rule
+The Admin App must **not** contain a Supabase `service_role` or secret key.
+
+It should authenticate normally and use:
+- publishable/anon client credentials,
+- server-enforced RLS,
+- permission checks,
+- SECURITY DEFINER RPCs where justified,
+- trusted Edge Functions/backend services for operations that must never be client-authorized directly.
+
+UI hiding is not an authorization boundary.
+
+### Codebase structure target
+Prefer a monorepo/shared-code architecture rather than two duplicated projects.
+
+Suggested structure:
+
+```text
+apps/
+  horus_user/
+  horus_admin/
+
+packages/
+  horus_core/
+  horus_auth/
+  horus_data/
+  horus_design_system/
+  horus_models/
+```
+
+Shared packages may contain:
+- models/contracts,
+- Supabase client abstractions,
+- authentication primitives,
+- design tokens/components,
+- localization primitives,
+- common validation.
+
+App-specific navigation, screens, and privileged workflows remain isolated.
+
+### Existing screen migration implications
+Likely User App:
+- Home / Feed.
+- College / University browsing.
+- Student Dashboard.
+- Courses / Course Workspace.
+- Professor Dashboard / Professor Course Workspace.
+- Schedule / Attendance / Grades.
+- Registration.
+- Advisor approval where it is a normal academic function.
+- Messaging / Communities.
+- Finance viewing/payment.
+- Profile / Settings / Notifications.
+
+Likely Admin App:
+- Control Dashboard, if retained.
+- Role/user administration.
+- Institutional master-data CRUD.
+- System-level course/semester setup.
+- Dean/admin assignment tools when they are institutional administration rather than ordinary academic work.
+- Finance/invoice administration.
+- Global moderation.
+- Audit/security/system configuration.
+
+The final mapping should be completed screen-by-screen during the remaining audit.
+
+### Developer role caution
+"Developer" should not be treated as a normal university business role unless there is a real operational need.
+
+Preferred:
+- keep developer/ops privileges internal,
+- minimize production access,
+- use auditable privileged operations,
+- avoid broad permanent superuser access from a mobile/desktop client.
+
+### Benefits of the split
+- Smaller, clearer User App.
+- Lower chance of exposing dangerous admin controls to ordinary users.
+- Cleaner navigation and product identity.
+- Easier security review.
+- Easier release/testing scope.
+- Admin UX can optimize for tables, bulk actions, review queues, and desktop workflows without compromising the student/faculty experience.
+
+### Risks to avoid
+- Duplicating the same business rules in both apps.
+- Forking models and API contracts.
+- Using different authorization logic between apps.
+- Treating the Admin App as trusted merely because it is a separate executable.
+- Embedding privileged backend secrets in the Admin App.
+
+### Current status
+✅ Architecture direction agreed: two apps, one backend/security source of truth
+
+---
+
 ## Audit rule
 
 For every remaining screen/module, record:
