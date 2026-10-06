@@ -306,6 +306,20 @@ The student should be able to see:
 
 The annual tuition increase is university business data and must not be hard-coded as a visible fixed percentage in the product goal. The system should display the actual invoice amounts provided by the university for each academic year.
 
+### Billing calculation model
+Invoices are generated **semester by semester** according to the student's academic billing model and actual registration data.
+
+Supported billing models:
+- **Module / semester-package model:** the student is charged for the full set of modules/courses registered for that semester according to the university's configured pricing rules.
+- **Credit-hour model:** the invoice is calculated from the number of registered credit hours multiplied by the university-configured price per credit hour, plus any officially configured applicable fees.
+
+Billing rules:
+- The app must not calculate tuition from hard-coded percentages or client-side constants.
+- Pricing/rates and generated invoice amounts are authoritative university data stored in the backend.
+- The invoice must be tied to the student's actual semester registration.
+- Different semesters and academic years keep separate financial records.
+- If the university changes tuition/rates, the app should display the resulting backend invoice amounts without exposing a fixed annual-increase assumption.
+
 ### Current implementation gap
 The current repository already reads student invoices from the Supabase `invoices` table filtered by `student_id`, which matches the agreed dynamic direction. However, the current `PaymentScreen` mainly summarizes outstanding invoices and routes back to Invoices. It does not yet represent the full university finance model above, including student credit balance and the agreed bank/Fawry payment workflow.
 
