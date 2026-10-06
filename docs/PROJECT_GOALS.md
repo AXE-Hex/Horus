@@ -703,6 +703,231 @@ Improvements:
 
 ---
 
+## 6. Authentication / Profile / Settings / Security
+
+### Product goal
+Provide a secure university-account experience with simple login, trustworthy recovery, least-privilege onboarding, controlled profile editing, real notification preferences, and genuine—not decorative—security controls.
+
+### Authentication
+
+#### Login
+`LoginScreen` is a real Supabase email/password login flow.
+
+Current strengths:
+- University email validation.
+- `@horus.edu.eg` normalization.
+- Debug-only `@horus.local` support.
+- Auth error mapping.
+- Permission/role-aware initial destination.
+- Account/profile/role authorization is reloaded from canonical database records rather than trusting client metadata.
+
+**Decision:** keep.
+
+#### Self-signup / "Guest Registration"
+The current `GuestRegistrationScreen` performs a real Supabase signup and requires a university-domain email.
+
+Security behavior is good:
+- New self-signups receive only the canonical `guest` role.
+- Raw user metadata is not trusted for authorization.
+- Guest role does not receive academic/profile-directory/finance/registration/forum permissions.
+
+**Decision:** keep the least-privilege flow, but rename/reframe it from **Guest Registration** to something clearer such as **Account Activation / Access Request**.
+
+Target flow:
+- Verify university email ownership.
+- Create a least-privilege account.
+- Keep the user outside protected academic resources until the university links/approves the official role/profile.
+- Show clear pending/activation status.
+- Never let the client self-assign student/staff roles.
+
+#### Access Pending
+`AccessPendingScreen` is useful for authenticated users whose profile/authorization is not ready or cannot be loaded.
+
+**Decision:** keep as an exception/onboarding state, not as a primary navigation destination.
+
+### Password recovery
+The current `ForgotPasswordScreen` is **not a real recovery workflow**:
+- Online submission waits two seconds and shows success.
+- ID upload is simulated with a boolean toggle.
+- Phone number is collected but not verified.
+- The screen does not call the existing real `AuthController.resetPassword()` method.
+
+Meanwhile, the auth layer already supports Supabase password-reset email delivery.
+
+**Decision:** replace the simulated online flow.
+
+Target:
+- Primary: verified university-email reset link using Supabase/Auth email flow.
+- Secondary: Student Affairs recovery instructions if university policy requires in-person verification.
+- Do not request phone or identity-document upload unless there is a real, secure, university-approved verification backend.
+- Never show success for a recovery request that was not actually submitted.
+
+### Change password
+`ChangePasswordScreen` performs a real authenticated Supabase password update.
+
+Current issue:
+- Signup requires at least 12 characters, while Change Password allows 6. Security policy is inconsistent.
+
+**Decision:** keep but normalize one password policy across signup/reset/change-password.
+Recommended target:
+- At least the same minimum used during signup.
+- Strength validation.
+- Re-authentication/recent-auth challenge for sensitive credential changes when supported by the chosen auth policy.
+- Security notification after password change.
+
+### Profile
+`ProfileScreen` uses the secure `update_my_profile` RPC.
+
+Current editable fields:
+- Full name.
+- Phone.
+- Bio.
+- Avatar.
+
+Correctly immutable/read-only in the client:
+- University email.
+- National ID.
+
+**Decision:** keep this model.
+
+Improvements:
+- Validate/normalize phone values.
+- Enforce server-side limits for name/bio.
+- Define whether full name is student-editable or university-controlled according to official policy; do not let UI policy diverge from university records.
+- Avatar replacement/removal needs complete storage lifecycle handling.
+- Current "Remove photo" interaction does not clearly delete/clear an already persisted remote avatar; implement true removal if allowed.
+- Avoid orphaning old avatar objects after repeated replacements.
+
+### Settings
+Current working settings:
+- Theme mode works and persists locally.
+- Language switching works.
+- Logout is real.
+- Links to Profile, Notifications, About, and Privacy exist.
+
+#### Language scope
+The selector currently exposes Arabic, English, German, and Chinese.
+
+The agreed product scope is Arabic + English.
+
+**Decision:** expose **Arabic and English only** unless German/Chinese become an officially supported, fully translated product requirement.
+
+#### Notification setting mismatch
+The Settings notification toggle currently writes only:
+`SharedPreferences['notifications_enabled']`.
+
+However, the database already has:
+- `user_preferences.notifications_on`
+- `notification_preferences.in_app_enabled`
+- `email_enabled`
+- `sms_enabled`
+- `push_enabled`
+- event/channel overrides
+- quiet hours
+
+No current client code was found using those database preference tables.
+
+**Decision:** replace the local-only toggle with canonical backend notification preferences, optionally caching locally for UX.
+
+Target preferences:
+- In-app.
+- Push.
+- Email if the university uses it.
+- SMS only if officially supported.
+- Event-level controls: lecture reminders, schedule changes, exams/quizzes, grades, finance, announcements, security.
+- Quiet hours where appropriate.
+- Preferences should follow the user across devices.
+
+### Notifications Center
+`NotificationsScreen` is backed by real Supabase notification records and supports mark-read / mark-all-read.
+
+**Decision:** keep and expand.
+
+Current gaps:
+- Notification records contain `action_url` and metadata, but the presentation model currently drops them.
+- Tapping a notification marks it read but does not navigate to the relevant course, invoice, exam, message, registration request, etc.
+- Current UI category mapping is generic and does not preserve a robust academic/finance/social/security event taxonomy.
+- No realtime/subscription behavior was confirmed in the reviewed notification client flow.
+
+Target:
+- Deep-link/action routing.
+- Correct event/category typing.
+- Unread badge/count.
+- Realtime delivery where appropriate.
+- Event-driven generation from schedule changes, grades, attendance warnings, finance, messages, registrations, and security events.
+
+### Security page
+The current `SecurityScreen` is largely decorative:
+- Biometric login switch is hard-coded ON with no functional `onChanged`.
+- 2FA switch is hard-coded OFF with no functional `onChanged`.
+- Change Password row has an empty callback.
+- Active Sessions navigation opens a screen, but session-control semantics are incomplete.
+
+**Decision:** do not expose fake security controls.
+
+Keep a Security area only with features that actually work:
+- Change password.
+- Active sessions/devices once real.
+- Biometric app unlock only after real local-auth implementation.
+- 2FA only after real enrollment/challenge/recovery implementation.
+
+Until implemented, hide Biometrics and 2FA rather than displaying inert switches.
+
+### Sessions / device management
+The database contains a `user_sessions` table and the repository contains `revokeSession()`.
+
+However:
+- No current client code was found creating/updating `user_sessions`.
+- `SessionsScreen` only displays rows; it provides no revoke action.
+- `revokeSession()` only flips the custom database row's `is_active` flag.
+- No reviewed code links that flag to invalidating the actual Supabase Auth refresh/access token.
+
+Therefore the current feature must not be represented as authoritative active-session security management.
+
+**Decision:** hide/de-prioritize Sessions until it is connected to real session lifecycle and token revocation.
+
+Target:
+- Register trusted device/session metadata from a secure source.
+- Show current device distinctly.
+- Show last active time and meaningful device identity.
+- Revoke other sessions using the actual auth/session mechanism.
+- Keep custom audit/device metadata synchronized with real auth state.
+- Security notification for new login/device and revocation.
+
+### Fake / placeholder Settings actions
+Current settings contain several UI actions that do not perform the claimed operation:
+- **Test Notification** only displays a local snackbar.
+- **Rate the App** only displays a thank-you snackbar.
+- **Send Feedback** collects input/rating but only displays a success snackbar; no submission is persisted.
+- Support contact options close the sheet without launching a verified channel.
+- The displayed support phone is placeholder-like and must not be treated as an official contact without verification.
+
+**Decision:**
+- Remove/hide these actions until they are real.
+- Feedback should submit to a backend/support system if retained.
+- Rate App should open the real platform store listing when production distribution exists.
+- Test Notification should only exist for developer/admin diagnostics, not normal users.
+- Support should use verified official university contact details or the future ticket system.
+
+### Keep / merge / remove decisions
+- **Keep:** Login.
+- **Keep/reframe:** Guest Registration -> Account Activation / Access Request.
+- **Keep:** Access Pending.
+- **Keep and rebuild:** Forgot Password.
+- **Keep:** Profile.
+- **Keep:** Settings.
+- **Keep:** Change Password.
+- **Keep:** Notifications Center.
+- **Rebuild/trim:** Security.
+- **Hide until real:** Biometrics, 2FA, Sessions/device revocation.
+- **Remove/hide until implemented:** fake Test Notification, fake Rate App, fake Feedback success, unverified support actions.
+- **Limit languages:** Arabic + English unless product scope changes.
+
+### Current status
+🟡 Core auth/profile are strong; recovery, preferences, and security UX contain significant placeholder behavior
+
+---
+
 ## Audit rule
 
 For every remaining screen/module, record:
