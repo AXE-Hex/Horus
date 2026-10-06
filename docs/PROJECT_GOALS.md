@@ -408,6 +408,178 @@ Digital ID is a real student-specific function and should remain.
 
 ---
 
+## 4. Professor Dashboard / Course Workspace
+
+### Product goal
+Give professors one operational workspace for every course they teach, with controlled access to course delivery, teaching assistants, student groups, announcements, files, assessments, grades, attendance-related actions, schedule changes, and course communication.
+
+### Expected primary experience
+The professor should not need to jump between multiple disconnected profile/dashboard/chat/group screens to run a course.
+
+Primary priorities:
+- Today's teaching schedule and upcoming classes.
+- Courses currently taught.
+- Course-specific student groups/sections.
+- Teaching assistants assigned to the professor/course.
+- Course announcements.
+- Course files/materials.
+- Student communication.
+- Assessments/quizzes/exams.
+- Grade entry and publish workflow.
+- Lecture cancellation/rescheduling.
+- Registration/advisor tasks only when the professor also has those roles.
+
+### Current implementation observed
+- `ProfessorDashboardScreen` exists and loads a database-backed professor profile.
+- The dashboard displays student-group totals, professor rating, TA count, office-hour count, recent announcements, groups, file upload, advisor/dean management shortcuts, and TA management.
+- Professor profile data is assembled from `profiles`, `professor_details`, `teaching_assistants`, `student_groups`, `announcements`, `shared_files`, and `office_hours`.
+- Course file upload is functional and requires selecting one of the professor's courses.
+- Upload validation includes authentication, non-empty content/title, a 50 MB limit, supported file types, course-scoped storage paths, and cleanup when metadata insertion fails.
+- TA management has a real add/remove flow backed by `teaching_assistants`.
+- Advisor/dean registration-management shortcuts are permission-aware.
+- The repository contains backend operations for groups and office hours.
+- Grade submission exists at repository level through `AcademicRepository.submitGrade`.
+
+### Structural findings
+
+#### Dashboard vs Profile duplication
+`ProfessorDashboardScreen` and `ProfessorProfileScreen` overlap heavily in announcements, groups, TAs, files, and office-hours presentation.
+
+**Decision:** separate the concepts:
+- **Professor Workspace / Dashboard:** operational teaching actions.
+- **Professor Public Profile:** identity, department, rating, office location/hours, public bio, and public-facing information.
+
+Do not keep duplicated management sections in both.
+
+#### Course Workspace
+Professor functionality is currently professor-centric rather than course-centric.
+
+**Decision:** create a **Professor Course Workspace** for each course.
+
+Target course workspace:
+- Course overview and enrolled sections/sub-sections.
+- Lecture/section schedule.
+- Student roster.
+- Assigned TAs and their course responsibilities.
+- Course announcements.
+- Files/materials.
+- Course group/chat.
+- Quizzes/assessments.
+- Grade entry and publish controls.
+- Attendance management where permitted.
+- Cancel/reschedule lecture.
+- Course-specific notifications.
+- Course analytics only where they represent real university data.
+
+#### Teaching assistants
+`ManageTasScreen` has real add/remove functionality, but assignment is currently professor-level.
+
+Current limitations:
+- TA email is constructed as an empty string in the available-TA model.
+- The current relationship does not clearly express per-course or per-section responsibility in the UI.
+
+**Decision:** keep TA management, but evolve it to course/section assignments where the university workflow requires that specificity.
+
+#### Groups
+Group data is real, but `ManageGroupsScreen` is largely a selection UI.
+
+Confirmed gap:
+- The contextual **Announcement** action only shows a snackbar; it does not create/send an announcement.
+- `ProfessorRepository.createGroup` exists, but code search shows no current UI using it.
+
+**Decision:** keep groups as a course capability, not as a standalone pseudo-management screen unless it provides real create/edit/member operations.
+
+#### Announcements
+Professor announcements are loaded and displayed.
+
+Current gap:
+- Repository support for announcement creation exists elsewhere, but the current professor workflow does not provide a complete create/edit/publish/expire targeting flow.
+
+**Decision:** announcements belong inside Course Workspace with course/group targeting and notification delivery.
+
+#### Shared files
+Course file upload is one of the stronger implemented professor actions.
+
+Current gaps:
+- The dashboard Shared Files row has no action.
+- Professor profile file open/download controls currently display snackbars instead of performing the actual file-open/download experience.
+- File management needs course filtering, delete/archive controls where permitted, and student-side Course Workspace integration.
+
+**Decision:** keep and integrate into Course Workspace.
+
+#### Professor Chat
+`ProfessorChatScreen` is currently a placeholder that displays no data.
+
+The application already has a more real messaging system under `/conversations`.
+
+**Decision:** remove/retire the standalone Professor Chat experience and use the unified Messaging system, with course/group conversations surfaced from Course Workspace.
+
+#### Office hours
+Office hours are loaded and displayed, and repository add/remove methods exist.
+
+Confirmed gap:
+- Code search shows no current UI using `addOfficeHour` or `removeOfficeHour`.
+
+**Decision:** keep office hours as professor-profile data and add management controls only if professors are allowed to maintain them themselves; otherwise they should remain university-managed data.
+
+#### Grades
+The data layer supports grade submission, including coursework, midterm, practical, final exam, and publish-related fields in the grade model.
+
+Confirmed gap:
+- Code search finds `submitGrade` only in the repository; there is no current professor grade-entry UI using it.
+
+**Decision:** grade management is a required missing feature and should be implemented inside the course workspace with authorization, draft/publish state, auditability, and safeguards against publishing unauthorized changes.
+
+#### Lecture cancellation/rescheduling
+No complete professor-facing cancel/reschedule workflow was found in the reviewed UI.
+
+**Decision:** required missing feature.
+Target:
+- Select affected lecture/section.
+- Cancel or reschedule.
+- Require date/time/room information for reschedule.
+- Persist the change in the backend.
+- Notify affected students and TAs.
+- Reflect the updated state in student schedules.
+
+#### Assessments / online quizzes
+No complete professor workflow for creating and managing online quizzes/exams was found in the reviewed Professor Dashboard flow.
+
+**Decision:** required missing feature if Horus is to support in-app quizzes/exams as agreed.
+
+#### Attendance
+Professor workspace does not currently provide a complete course/section attendance management workflow.
+
+**Decision:** add only according to university authority rules. Professor/TA permissions must determine who can record or edit attendance.
+
+### Keep / merge / remove decisions
+- **Keep:** Professor Dashboard concept, but refocus it on operational teaching.
+- **Keep:** TA management, file upload, announcements, groups, office hours, grades as capabilities.
+- **Merge:** course-related management into Professor Course Workspace.
+- **Separate:** public Professor Profile from management/dashboard functionality.
+- **Remove/retire:** standalone `ProfessorChatScreen` once unified Messaging is wired in.
+- **De-prioritize as standalone:** `ManageGroupsScreen` if it remains only a selection UI; group management should live inside Course Workspace.
+- **Do not keep fake actions:** snackbar-only actions for announcement/file/open/download should be replaced by real behavior or removed from the UI until implemented.
+
+### New functionality that should be added
+- Professor Course Workspace.
+- Course/section roster.
+- Course-specific TA assignment.
+- Real create/edit/target announcement flow.
+- Unified course/group messaging.
+- Grade entry, draft, approval/publish workflow.
+- Quiz/assessment creation and management.
+- Lecture cancellation/rescheduling with student notifications.
+- Office-hours management if university policy permits professor self-service.
+- Real file browsing/open/download/delete/archive workflow.
+- Course-specific attendance management based on permissions.
+- Event-driven notifications to enrolled students.
+
+### Current status
+🟡 Partially achieved / strong backend pieces, incomplete operational workflow
+
+---
+
 ## Audit rule
 
 For every remaining screen/module, record:
