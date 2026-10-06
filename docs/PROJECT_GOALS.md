@@ -1677,6 +1677,132 @@ Preferred:
 
 ---
 
+## 11. Visitor Experience / Onboarding / Public University Browsing
+
+### Product goal
+Provide a clear public/visitor path into Horus so a person can explore the university, colleges, departments, and public academic information without being forced into a student login flow.
+
+### Current implementation observed
+- `SplashScreen` correctly resolves the authenticated user's initial destination after auth loading finishes.
+- `WelcomeScreen` is visually complete, but both primary actions currently lead to `/login`.
+- `CollegesScreen` displays the college directory from static local `allColleges` data and opens `/college-portal`.
+- College/departments/staff screens are split across overlapping onboarding/institutional flows.
+- Academic staff directory already uses real profile-directory data when a valid college ID is available.
+- Department detail uses real institutional department data and rating summary where available.
+- Rating/review screens are incomplete: `SubmitRatingScreen` explicitly reports reviews unavailable, while `StaffRatingDetailScreen` still presents a rate action and expects map-shaped placeholder-style staff data.
+
+### Visitor entry decision
+The public experience should not present two buttons that perform the same action.
+
+**Decision:** Welcome should have two distinct primary paths:
+- **Sign in / University account** -> Login.
+- **Explore Horus University** -> public visitor browsing.
+
+A visitor should be able to browse public institutional content without creating an account.
+
+### Public visitor scope
+Visitors may access only public/non-sensitive information such as:
+- University overview.
+- Colleges.
+- Departments/programs.
+- Public leadership and academic-staff profiles where officially published.
+- Vision/mission/history.
+- Public achievements, news, activities, and contact/location information once backed by trusted data.
+
+Visitors must not receive access to:
+- student records,
+- course private workspaces/materials,
+- messaging,
+- grades,
+- attendance,
+- registration,
+- invoices/payment records,
+- internal groups,
+- privileged profile-directory fields.
+
+### College directory / portfolio duplication
+The current visitor/onboarding college flow overlaps with `CollegePortalScreen` and older onboarding detail screens.
+
+**Decision:** converge on one public institutional hierarchy:
+`University -> Colleges -> Departments -> Public staff/leadership`.
+
+Do not maintain separate duplicated college-detail products for onboarding vs authenticated users.
+The same public institutional source of truth should be reusable before and after login, with authenticated-only actions layered on top where relevant.
+
+### Static college data
+`CollegesScreen` currently depends on `allColleges` / local static college metadata.
+
+**Decision:** static assets may remain for presentation fallbacks (theme/image), but authoritative college identity/content should move to the institutional backend already used elsewhere.
+
+Avoid duplicated names, establishment dates, departments, and leadership information in local Dart constants when the backend owns the same data.
+
+### Academic staff directory
+The current `AcademicStaffScreen` uses real directory data and role filtering.
+
+**Decision:** keep the public staff-directory concept, but define a public-safe profile contract.
+Only fields explicitly approved for public display should be queryable before login.
+Do not expose internal contact, identity, role-assignment, or operational fields merely because they exist in `profiles`.
+
+### Staff ratings / reviews
+The current rating experience is inconsistent:
+- detail UI shows rating metrics and a "Rate this Professional" action,
+- submission UI states reviews are unavailable,
+- no complete trusted review workflow is currently implemented.
+
+**Decision:** hide/remove staff-rating submission and rating-detail routes from the production visitor experience until a real product policy and backend exist.
+
+If ratings are introduced later, require:
+- authenticated eligible reviewers,
+- one clear review policy,
+- abuse/moderation controls,
+- duplicate/self-rating prevention,
+- auditability,
+- privacy and staff-governance approval,
+- real database-backed aggregates/reviews.
+
+Do not show fabricated/default ratings or actions that cannot complete.
+
+### Splash / startup
+`SplashScreen` has real auth-state routing and should remain.
+
+Improvement target:
+- keep startup deterministic,
+- avoid artificial delay beyond what is necessary for branding/auth resolution,
+- authenticated users should bypass visitor onboarding,
+- unauthenticated users should land on the Welcome/Public entry point.
+
+### Transition screen
+The generic transition screen is not a product destination by itself.
+
+**Decision:** keep only where it provides a real locale/refresh/navigation transition; do not use it to hide slow or unclear routing logic.
+
+### Keep / merge / remove decisions
+- **Keep:** Splash.
+- **Keep and redesign action hierarchy:** Welcome.
+- **Keep:** public Colleges discovery, but make it backend-driven.
+- **Merge:** duplicate college/onboarding detail flows into the canonical College Portal / institutional hierarchy.
+- **Keep:** public-safe Academic Staff directory.
+- **Hide/remove for now:** staff rating submission/detail experience until genuinely implemented.
+- **Keep conditionally:** TransitionScreen only for real transition use cases.
+
+### Priority implementation order
+**P0**
+- Add a real **Explore University** visitor path from Welcome.
+- Make Login and Explore distinct actions.
+- Define public route guard rules.
+- Reuse canonical College Portal/institutional backend for visitor browsing.
+- Remove/hide incomplete staff-rating actions.
+
+**P1**
+- Replace static college authority data with backend records.
+- Add public-safe department/staff navigation.
+- Add public achievements/news/contact data when authoritative sources exist.
+
+### Current status
+🟡 Public browsing pieces exist, but the visitor journey is not yet coherent and contains duplicated/static/incomplete flows.
+
+---
+
 ## Audit rule
 
 For every remaining screen/module, record:
