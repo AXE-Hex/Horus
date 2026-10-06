@@ -1213,6 +1213,250 @@ Schedule/virtual-class information should be surfaced contextually in Overview a
 
 ---
 
+## 8. Messaging
+
+### Product goal
+Provide one unified university messaging system for direct and group communication across students, professors, TAs, advisors, courses, and communities.
+
+### Current implementation observed
+The messaging module is real and database-backed.
+
+Working today:
+- Conversation list.
+- Direct and group conversation rendering.
+- Text-message sending.
+- Message pagination / load older.
+- Conversation pagination.
+- Last-read tracking.
+- Unread indicator.
+- Member-scoped RLS.
+- Sender identity in group conversations.
+- Responsive split-pane layout on wider screens.
+
+The database already supports more than the current UI:
+- `media_url`
+- `reply_to_id`
+- message `status`
+- edit/delete fields
+- `message_reactions`
+- realtime publication for `messages` and `conversations`
+
+### Major gaps
+
+#### No new-conversation flow
+There is no current client flow to:
+- find a university member,
+- start a direct conversation,
+- create a group,
+- select members,
+- attach a conversation to a course/community.
+
+The RLS/schema allow creator-owned conversation creation and membership insertion, but the client repository has no creation API.
+
+**Decision:** add a controlled conversation-creation workflow instead of relying on pre-created rows.
+
+#### Realtime not wired in client
+The database publication includes messages/conversations, but the current UI still uses explicit refresh/provider invalidation.
+
+**Decision:** add realtime subscriptions to the active conversation and conversation list.
+
+#### Media / voice
+The data model has `media_url`, but `sendMessage()` only accepts text.
+
+**Decision:** add secure media attachments later through the existing conversation-scoped storage rules.
+
+Agreed target includes:
+- images/files,
+- voice recordings/messages,
+- upload progress,
+- file/type limits,
+- secure cleanup.
+
+#### Replies
+Schema and validation support `reply_to_id`, but the current UI does not expose reply selection or reply preview.
+
+**Decision:** implement reply UI using the existing field; do not create a parallel reply model.
+
+#### Reactions
+`message_reactions` exists in the database, but no client UI/repository flow uses it.
+
+**Decision:** optional P1 feature after realtime/replies/media are stable.
+
+#### Status / receipts
+The schema has message statuses, but the current UI only renders content/time.
+
+Target:
+- sent,
+- delivered where technically meaningful,
+- read,
+- edited/deleted state.
+
+Do not fake delivery/read state if the backend has not recorded it.
+
+### Course integration
+Messaging must be the single chat engine used by Course Workspace.
+
+Target course behavior:
+- official course conversation where applicable,
+- section/group conversations,
+- professor/TA contact paths,
+- membership derived from approved course/section relationships,
+- removal/access updates when enrollment changes.
+
+Do not restore a separate `ProfessorChatScreen`.
+
+### Community integration
+Communities may expose a community/group conversation where needed, but should reuse Messaging rather than implement another chat system.
+
+### Permission/security direction
+Current member-scoped message RLS is a strong base.
+
+Creation flow must additionally enforce:
+- eligible user/member types,
+- course/community membership where scoped,
+- creator/admin membership rules,
+- no arbitrary addition to protected academic groups,
+- server-authoritative membership for official course conversations.
+
+### Keep / merge / remove decisions
+- **Keep:** ConversationListScreen.
+- **Keep:** ConversationThreadScreen.
+- **Remove/retire:** standalone ProfessorChat after migration.
+- **Add:** new-conversation/member discovery flow.
+- **Add:** realtime.
+- **Add:** reply/media/voice/status features incrementally.
+- **Integrate:** Course Workspace and Communities into the same messaging backend.
+
+### Current status
+🟡 Strong database/RLS foundation and usable text chat; creation, realtime, media, replies, and product integration are incomplete
+
+---
+
+## 9. Communities / Student Life
+
+### Product goal
+Create a real student-life/community layer for official and interest-based university groups, separate from course delivery.
+
+Examples include:
+- ICPC / problem solving.
+- College clubs.
+- Specialization communities.
+- Academic interest groups.
+- Official student activities.
+
+### Current implementation observed
+The current `ForumsScreen` only lists active forums with:
+- name,
+- description,
+- category icon.
+
+The list items do not open a forum/community experience.
+
+The repository already has:
+- `getForums()`
+- `getForumPosts()`
+- `createPost()`
+
+The database also has:
+- `forums`
+- `forum_posts`
+- `student_groups`
+- `group_members`
+
+However, these currently represent different concepts and are not unified into a complete Communities product.
+
+### Product separation
+
+#### Course groups
+`student_groups.course_id` and `group_members` are academically scoped groups.
+
+**Decision:** course groups belong to **Course Workspace**, not the general Communities catalog.
+
+#### Student-life communities
+General communities should represent clubs/interest/college/specialization communities.
+
+**Decision:** rebuild the current Forums concept into **Communities** rather than keeping a read-only forum list.
+
+### Required community model
+A complete community should support:
+- identity/name/description/avatar/banner,
+- official vs student-created status if allowed,
+- college/department/specialization scope,
+- eligibility rules,
+- membership state,
+- join/request/leave behavior,
+- member roles/admin/moderator,
+- community posts/feed,
+- pinned announcements,
+- optional unified Messaging group,
+- moderation/reporting,
+- active/inactive/archive state.
+
+### Current forum limitations
+- No community detail screen.
+- No forum-post list screen exposed from ForumsScreen.
+- No join/leave membership workflow.
+- No member directory.
+- No moderation UI.
+- No community discovery/filtering.
+- No relationship to college/department eligibility in the current forum model.
+- No community-specific chat integration.
+
+### Forums vs Communities decision
+**Decision:** do not keep both as competing top-level concepts.
+
+Recommended direction:
+- Rename/rebuild `ForumsScreen` -> `CommunitiesScreen`.
+- Keep/reuse forum-post infrastructure only if it fits the final community feed model.
+- Extend or replace the current `forums` table with proper community identity/membership data.
+- Keep academic `student_groups` course-scoped and separate.
+
+### Discovery target
+Student should be able to browse:
+- My Communities.
+- Recommended/eligible Communities.
+- College communities.
+- Department/specialization communities.
+- Official university clubs.
+
+Search/filter should be added only when the volume justifies it.
+
+### Membership
+Membership must be server-authoritative.
+
+Target states:
+- joined,
+- eligible to join,
+- request pending if approval is required,
+- not eligible,
+- blocked/removed where moderation requires it.
+
+Do not infer community membership from simply viewing a forum.
+
+### Posts
+Community posts should support:
+- author identity,
+- text/media where appropriate,
+- pinned posts,
+- comments/replies,
+- moderation,
+- permissions based on membership/role.
+
+Where practical, reuse the social-feed interaction patterns rather than building an entirely different post system.
+
+### Keep / merge / remove decisions
+- **Replace/rebuild:** ForumsScreen as Communities.
+- **Keep separately:** course-scoped `student_groups` inside Course Workspace.
+- **Reuse selectively:** forum-post backend pieces.
+- **Do not keep:** a dead-end forum list that cannot be opened.
+- **Add:** community membership and detail flow.
+- **Integrate optionally:** Messaging for community group chat.
+
+### Current status
+🔴 Product experience not implemented yet; only partial forum/group backend primitives exist
+
+---
+
 ## Audit rule
 
 For every remaining screen/module, record:
