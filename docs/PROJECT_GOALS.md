@@ -1529,34 +1529,54 @@ Examples:
 - Generating/adjusting official student invoices -> Admin App.
 - Student viewing/paying their invoice -> User App.
 
-A user with both academic and administrative responsibilities may use both apps with the same identity, but each app exposes only its authorized surface.
+A person with both academic and administrative responsibilities may use both apps, but the Admin App must use a **separate privileged identity/authentication boundary** from the normal User App account.
 
-### Backend architecture
-Both apps should use the **same Supabase backend / source of truth** unless a future compliance requirement justifies physical separation.
+### Backend and identity architecture
+Both apps may share the **same authoritative academic data source**, but they must **not share the same authentication boundary or credentials for privileged administration**.
 
-Shared backend:
-- Auth.
-- Profiles.
-- RBAC.
-- RLS.
-- Academic records.
-- Messaging.
-- Social data.
-- Finance.
-- Storage.
-- Notifications.
+#### User App identity
+Used by:
+- students,
+- professors,
+- TAs,
+- ordinary staff,
+- guests/visitors where applicable.
+
+Compromise of a User App account must **not** grant the attacker an authentication path into the Admin App.
+
+#### Admin App identity
+Admin access must use a **separate privileged identity/account**, even when the same human is also a professor or staff member.
+
+Rules:
+- Do not reuse the professor/student User App password as the Admin App credential.
+- Admin eligibility must be explicitly provisioned by trusted operations.
+- Require phishing-resistant MFA where possible (passkey/WebAuthn/security key preferred; TOTP as fallback).
+- Require recent re-authentication for destructive/sensitive actions.
+- Consider trusted-device / managed-device restrictions for privileged roles.
+- Record admin logins and privileged actions in an audit trail.
+- Lock or revoke admin identity independently from the normal university user account.
+
+A professor who is also an administrator therefore has:
+- normal User App identity for academic work,
+- separate Admin App identity for privileged administration.
+
+Stealing the User App email/password alone must not be sufficient to authenticate to the Admin App.
+
+### Data/backend separation
+The academic/business data may remain in the main Supabase data source, but privileged admin writes should be mediated through a trusted backend boundary.
+
+Preferred architecture:
+- User App -> normal Supabase Auth + RLS/RPC.
+- Admin App -> separate privileged authentication boundary.
+- Admin App privileged actions -> trusted backend/Edge Function/API.
+- Trusted backend -> main database using server-side credentials and explicit authorization checks.
+
+This provides stronger isolation than putting `service_role` or any database master secret inside the Admin App.
 
 ### Security rule
-The Admin App must **not** contain a Supabase `service_role` or secret key.
+The Admin App must **never** contain a Supabase `service_role`, database password, or other master secret.
 
-It should authenticate normally and use:
-- publishable/anon client credentials,
-- server-enforced RLS,
-- permission checks,
-- SECURITY DEFINER RPCs where justified,
-- trusted Edge Functions/backend services for operations that must never be client-authorized directly.
-
-UI hiding is not an authorization boundary.
+UI hiding is not an authorization boundary, and possession of a normal university account must never be accepted as proof of admin authority.
 
 ### Codebase structure target
 Prefer a monorepo/shared-code architecture rather than two duplicated projects.
