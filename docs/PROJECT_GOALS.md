@@ -280,6 +280,13 @@ Important implementation issue:
 The university payment experience is a required product feature and **must remain as a dedicated area**.
 
 ### Agreed finance/payment goal
+The finance data must be **fully dynamic and student-specific**:
+- The university system creates/updates invoices in Supabase automatically.
+- Invoices are associated with the correct student account.
+- The student's page reads these records automatically from Supabase after authentication.
+- No invoice list should be hard-coded or maintained as static local files.
+- Student access must remain protected by the existing authorization/RLS model.
+
 The student should be able to see:
 - All university invoices/charges.
 - Total amount currently owed by the student.
@@ -293,7 +300,7 @@ The student should be able to see:
 - Receipt/proof or payment confirmation once the university/payment workflow supports it.
 
 ### Current implementation gap
-The current `PaymentScreen` mainly summarizes outstanding invoices and routes back to Invoices. It does not yet represent the full university finance model above, and it does not yet expose the agreed bank/Fawry payment workflow.
+The current repository already reads student invoices from the Supabase `invoices` table filtered by `student_id`, which matches the agreed dynamic direction. However, the current `PaymentScreen` mainly summarizes outstanding invoices and routes back to Invoices. It does not yet represent the full university finance model above, including student credit balance and the agreed bank/Fawry payment workflow.
 
 **Decision:**
 - **Keep Invoices.**
