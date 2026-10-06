@@ -928,6 +928,291 @@ Current settings contain several UI actions that do not perform the claimed oper
 
 ---
 
+## 7. Student Course Workspace
+
+### Product goal
+Turn **My Courses** into the student's single operational entry point for each approved course, instead of a catalog card that only shows name/code/credits.
+
+The Course Workspace should connect the academic data and communication already distributed across Horus into one course-scoped experience.
+
+### Core product rule
+**Courses and Registration are different products:**
+- **Registration** owns discovery/eligibility/prerequisites/available offerings/section choice and approval.
+- **My Courses** owns only the courses the student is **finally approved/enrolled in** and their active academic workspace.
+
+Do not duplicate the available-course catalog inside My Courses.
+
+### Current implementation observed
+`CoursesScreen` currently has two tabs:
+- Enrolled.
+- Available.
+
+The enrolled/available split is built from the global course catalog plus the student's `enrollments`.
+
+On larger screens the current UI displays a panel named like a workspace, but it only contains:
+- Course code.
+- Course name.
+- Credit hours.
+- Description.
+
+There is no actual per-course route such as `/courses/:courseId`, and no student Course Workspace screen was found.
+
+### Enrollment-state issue
+The current `courseCatalogProvider` treats both:
+- `EnrollmentStatus.approved`
+- `EnrollmentStatus.pending`
+
+as enrolled courses.
+
+**Decision:** pending requests/enrollments must not unlock or appear as a fully enrolled Course Workspace.
+
+Target states:
+- **Approved** -> visible in My Courses and can access private course resources.
+- **Pending** -> shown only as registration/request status.
+- **Rejected / Cancelled / Withdrawn** -> no active Course Workspace.
+- **Available/eligible** -> shown in Registration, not My Courses.
+
+This also aligns product behavior with course-resource RLS, which is based on approved enrollment for private course access.
+
+### Available Courses duplication
+The Available tab in `CoursesScreen` duplicates responsibilities already owned by `RegistrationScreen`.
+
+**Decision:** remove the Available tab from My Courses after the registration flow becomes the authoritative offering/eligibility source.
+
+The student should not have two different places making different claims about which courses are available.
+
+### Backend building blocks already available
+
+The database already contains substantial course-scoped infrastructure:
+
+#### Course identity / offering
+- `courses`
+- `course_sections`
+- `course_sub_sections`
+- `schedules`
+- professor relationship
+- credit hours
+- semester / semester_id legacy/current fields
+
+#### Course files
+- `shared_files.course_id`
+- secure course-scoped storage model
+- file type/size/title metadata
+
+#### Announcements
+- `announcements.course_id`
+- priority
+- pinned state
+- expiry
+- bilingual title/content
+
+#### Academic records
+- published grades by course
+- attendance by course
+- exam schedule by course
+- lecture/section/lab schedule by course
+
+#### Teaching staff
+- professor relationship
+- `teaching_assistants.course_id` exists
+
+#### Student groups
+- `student_groups.course_id`
+- `group_members`
+
+#### Virtual classes
+- `virtual_classes.course_id`
+- provider/join URL
+- schedule/status
+- recording URL
+- attendance data
+
+These are useful backend foundations, but most are not currently exposed through a student Course Workspace.
+
+### Course Workspace target
+
+Each approved course should have one course page/workspace with the following areas.
+
+#### 1. Overview
+- Course name/code.
+- Credit hours.
+- Current semester.
+- Professor.
+- Assigned TA(s).
+- Student's section/sub-section.
+- Next lecture/section/lab.
+- Room/building or online session.
+- Important pinned announcement.
+- Upcoming assessment/exam where available.
+
+#### 2. Schedule
+Course-filtered schedule only:
+- Lecture.
+- Tutorial/section.
+- Lab.
+- Online class.
+- Updated/cancelled/rescheduled state once the schedule-change workflow exists.
+
+Do not duplicate the full university schedule UI; show only this course here and deep-link to the main Schedule if needed.
+
+#### 3. Announcements
+Use the existing course-scoped `announcements` data.
+
+Target:
+- Pinned first.
+- Priority indicator.
+- Arabic/English content.
+- Expiration handling.
+- Deep links from Notifications.
+- Professor/authorized-staff identity.
+
+#### 4. Materials / Files
+Use `shared_files` filtered by the course.
+
+Target:
+- Lecture materials.
+- Section/tutorial materials.
+- Lab materials.
+- PDFs/slides/docs/images/video where supported.
+- File title/type/size/upload date/uploader.
+- Real open/download action.
+- Search/filter if the list becomes large.
+
+The current backend does not explicitly classify a shared file as lecture vs section vs lab.
+
+**Decision:** add a trusted material category/type or folder/module structure if the university needs this distinction, rather than inferring it from file names.
+
+#### 5. Course communication
+Course Workspace should expose the correct course/group conversation entry.
+
+Do not build another independent chat implementation inside Courses.
+
+**Decision:** integrate with the unified Messaging system that will be audited next.
+
+Target:
+- Official course group/chat where applicable.
+- Professor/TA contact entry according to communication policy.
+- Group conversations scoped to the student's course/section.
+
+#### 6. Grades
+Display **published** course-specific student grades only:
+- Coursework/year work.
+- Quiz components when implemented.
+- Midterm.
+- Practical/lab.
+- Final.
+- Total/letter grade.
+
+This should be a course-specific view of the canonical Academic Record, not a second grades database or duplicated calculation.
+
+#### 7. Attendance
+Course-specific attendance:
+- Present / absent / late / excused history.
+- Course attendance percentage.
+- Absence count.
+- Warning/risk state according to official policy.
+
+This should reuse the canonical attendance data.
+
+#### 8. Exams / assessments
+Current backend supports physical exam schedules but does not contain a complete quiz/assignment domain model.
+
+**Decision:**
+- Show existing course exam schedule now.
+- Do not display fake Quiz/Assignment tabs until there is a real backend workflow.
+- Add proper assessment entities later for quizzes/assignments/online exams, attempts, deadlines, grading, and results.
+
+#### 9. Virtual classes
+The backend already contains `virtual_classes`, but no student UI using them was found.
+
+**Decision:** surface virtual classes inside the Course Workspace only when relevant.
+
+Target:
+- Upcoming online class.
+- Join action.
+- Status.
+- Time/duration.
+- Recording after publication.
+- Never expose privileged host credentials to students.
+
+### Missing student-side wiring
+Although the backend has course announcements, shared files, groups, virtual classes, grades, attendance, and schedules, the current student client does not connect these pieces into the Courses experience.
+
+Code search found:
+- No student UI calling course-scoped `getAnnouncements()`.
+- No student UI calling course-scoped `getSharedFiles()`.
+- No student UI for `virtual_classes`.
+- No student group UI connected from a course.
+- No course detail route.
+
+**Decision:** this is a major missing product workflow, not simply a visual redesign.
+
+### Catalog / semester architecture
+The base `courses` table currently includes legacy `semester` and `semester_id`, while sections and schedules also have semester scope.
+
+As already recorded in the Registration audit, the long-term source of truth should distinguish:
+- reusable course catalog identity,
+- semester offering,
+- sections/sub-sections,
+- professor/staff assignment,
+- schedules.
+
+**Decision:** Course Workspace must open the student's **approved offering for that semester**, not an ambiguous timeless course record.
+
+### Keep / merge / remove decisions
+- **Keep:** My Courses as a primary Student Hub destination.
+- **Rebuild:** current `CoursesScreen` around approved courses.
+- **Remove from My Courses:** Available Courses tab after Registration owns availability.
+- **Add:** `/courses/:courseId` or equivalent course-offering workspace route.
+- **Merge into workspace as course-scoped views:** materials, announcements, schedule, grades, attendance, exam information, virtual class.
+- **Do not duplicate:** full Grades, Attendance, Schedule, or Messaging systems; Course Workspace should reuse/deep-link their canonical data.
+- **Do not add fake tabs:** quizzes/assignments until backend support exists.
+- **Do not grant workspace access to pending enrollments.**
+
+### Recommended student workspace navigation
+A compact structure is preferable to a large number of cards:
+
+1. **Overview**
+2. **Materials**
+3. **Announcements**
+4. **Academic**
+   - Grades
+   - Attendance
+   - Exams/assessments
+5. **People & Chat**
+   - Professor
+   - TA(s)
+   - Course/group messaging
+
+Schedule/virtual-class information should be surfaced contextually in Overview and Academic rather than creating unnecessary standalone tabs unless content volume requires it.
+
+### Priority implementation order
+**P0**
+- Approved-course-only My Courses.
+- Real course detail/workspace route.
+- Course overview.
+- Course schedule.
+- Course announcements.
+- Course files.
+- Professor/TA identities.
+- Course-specific grades and attendance.
+
+**P1**
+- Course/group Messaging integration.
+- Student-group/section integration.
+- Virtual classes.
+- Course notification deep links.
+- Attendance warning summary.
+
+**P2**
+- Full quizzes/assignments/online assessment domain after backend design.
+- Rich course analytics only if they serve a real student need.
+
+### Current status
+🟡 Backend foundations are substantial, but the student Course Workspace itself is largely missing
+
+---
+
 ## Audit rule
 
 For every remaining screen/module, record:
