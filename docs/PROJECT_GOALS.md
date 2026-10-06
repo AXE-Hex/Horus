@@ -277,12 +277,30 @@ Important implementation issue:
 #### Finance / Payment
 `InvoicesScreen` is a useful real-data financial view.
 
-`PaymentScreen` currently only shows outstanding balance/invoice summary and routes the user back to Invoices. It does not execute a payment transaction.
+The university payment experience is a required product feature and **must remain as a dedicated area**.
+
+### Agreed finance/payment goal
+The student should be able to see:
+- All university invoices/charges.
+- Total amount currently owed by the student.
+- Any credit/balance owed back to the student by the university.
+- Paid, unpaid, overdue, and refunded/credit states where applicable.
+- Due dates and payment history.
+- Official payment methods supported by the university:
+  - **Bank account / bank transfer.**
+  - **Fawry.**
+- Payment instructions/reference data required to complete payment.
+- Receipt/proof or payment confirmation once the university/payment workflow supports it.
+
+### Current implementation gap
+The current `PaymentScreen` mainly summarizes outstanding invoices and routes back to Invoices. It does not yet represent the full university finance model above, and it does not yet expose the agreed bank/Fawry payment workflow.
 
 **Decision:**
 - **Keep Invoices.**
-- **Merge/remove the standalone Payment page for now** unless a real university payment provider/workflow is integrated.
-- When real payment exists, restore a dedicated payment flow with transaction state, receipt, failure handling, and reconciliation.
+- **Keep PaymentScreen as a dedicated feature.**
+- Expand Payment into the student's university financial account/payment center rather than deleting or merging it.
+- Do not add unrelated payment methods unless the university officially supports them.
+- Bank transfer and Fawry are the currently agreed payment methods.
 
 #### Tutorials
 `TutorialsScreen` contains three hard-coded tutorial cards. The visible play control has no actual tutorial playback/navigation action.
@@ -333,12 +351,11 @@ Digital ID is a real student-specific function and should remain.
 - `GradesScreen` + `SubjectResultsScreen` + `AcademicProgressScreen` -> **Academic Record** sections.
 - Keep `TranscriptScreen` as a section/route inside Academic Record rather than a separate dashboard card.
 - `ActionPlanScreen` -> Degree Plan section, not top-level.
-- `PaymentScreen` -> merge into Invoices until real payment exists.
+- `PaymentScreen` remains standalone; expand it into the university finance/payment center.
 - Current `ForumsScreen` -> replace with Communities.
 
 ### Removal / de-prioritization candidates
 - Tutorials as a dashboard item: **remove now**.
-- Standalone Payment screen: **remove/merge now unless real payment integration is imminent**.
 - Multiple duplicate grade/progress dashboard cards: **remove as independent shortcuts after Academic Record consolidation**.
 - Action Plan as a primary dashboard item: **remove from primary dashboard; retain as nested capability pending university validation**.
 - Static Support as a primary card: **move to secondary Help/Settings**.
