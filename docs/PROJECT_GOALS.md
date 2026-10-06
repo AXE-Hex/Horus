@@ -127,6 +127,240 @@ while keeping role-based access and bilingual presentation.
 
 ---
 
+## 3. Student Dashboard / Academic Hub
+
+### Product goal
+Make the student area the operational center of university life: what the student needs today, their courses, schedule, attendance, assessments, academic record, registration, communities, messaging, finance, and university services.
+
+### Expected primary experience
+The dashboard should prioritize **current and actionable information**, not behave as a grid of unrelated shortcuts.
+
+Primary priorities:
+- Today's next lecture/section/lab and current lecture state.
+- Upcoming exam/quiz/deadline.
+- Attendance risk or absence warning.
+- Important course/university announcement.
+- Unread conversations.
+- Course workspace entry.
+- Registration/advisor status when relevant.
+- Financial alert only when an invoice/action actually needs attention.
+- Student Digital ID as a fast-access identity function.
+
+### Current implementation observed
+- `DashboardScreen` is permission-aware and shows Digital ID, academic, enrollment/finance, and utility sections.
+- Digital ID is backed by the authenticated profile and has a dedicated full screen.
+- Published grades, transcript, subject score breakdown, GPA/progress, attendance, schedule, exam schedule, courses, registration, invoices, notifications, forums, support, and security all have routes.
+- Student schedule is derived from the student's registered course/section/sub-section records.
+- Schedule UI already calculates time progress and visually distinguishes active/past sessions.
+- Exam schedule is database-backed and has date filtering/countdown presentation.
+- Attendance records are database-backed and paginated.
+- Registration has a real multi-step flow: course choice, prerequisite checks, section selection, review, advisor request, and request status.
+- Conversations support direct/group records, text messages, pagination, last-read state, unread indication, and group rendering.
+- Shared-file, announcement, forum, group, and course-related backend building blocks exist in the project.
+
+### Product/architecture findings
+
+#### Academic record duplication
+`GradesScreen`, `SubjectResultsScreen`, `TranscriptScreen`, and `AcademicProgressScreen` are largely different presentations of the same grade data.
+
+**Decision:** merge them into one **Academic Record** product area:
+- Overview: GPA, completed credits, academic standing/progress.
+- Results: coursework/midterm/practical/final breakdown.
+- Transcript: semester-by-semester official history.
+
+Keep the underlying functionality, but reduce separate top-level entry points.
+
+#### Action Plan
+`ActionPlanScreen` has real database-backed `action_plan_items`, but it is not one of the core everyday student goals and requires authoritative degree-plan data to be trustworthy.
+
+**Decision:** keep the capability for now, but move it under Academic Record / Degree Plan rather than treating it as a primary dashboard card. If Horus University does not officially provide this data, it becomes a future removal candidate.
+
+#### Courses
+`CoursesScreen` currently shows enrolled/available courses and basic catalog details only.
+
+**Decision:** keep and evolve it into the **Course Workspace** entry point instead of leaving it as a catalog-only screen.
+
+Target per-course workspace:
+- Course overview.
+- Professor / TA contacts.
+- Announcements.
+- Lecture files.
+- Section/lab files.
+- Course group/chat.
+- Quizzes/assessments.
+- Grades.
+- Attendance.
+- Schedule/room.
+- Important links/resources.
+
+#### Communities / Forums
+The current `ForumsScreen` only lists active forums; the UI does not open a full community/post workflow from the list even though forum-post repository functions exist.
+
+**Decision:** rebuild/replace the current Forums experience as **Communities** rather than keeping Forums as a separate major concept.
+
+Target:
+- Communities visible by college/department/eligibility.
+- Join/leave where applicable.
+- Community feed/posts.
+- Member roles/moderation.
+- Community group chat where needed.
+- Official communities such as problem solving/ICPC and academic clubs.
+
+#### Messaging
+The messaging foundation is valuable and should remain.
+
+Current working foundation:
+- Conversation list.
+- Direct/group distinction.
+- Text send.
+- Pagination.
+- Last-read state.
+- Unread indicator.
+
+Still missing:
+- New-conversation discovery/start flow.
+- Media sending despite `media_url` existing in the message model.
+- Reply UI despite `reply_to_id` existing in the model.
+- Realtime delivery in the current client flow.
+- Presence/online state.
+- Complete read/delivered message-status UI.
+- Course/community integration.
+
+**Decision:** promote Messaging to a primary Student Hub destination.
+
+#### Schedule
+The schedule is a strong feature foundation but has correctness issues.
+
+Confirmed issues:
+- Current `LIVE` state compares clock time but does not verify that the slot's day matches today's day, so a slot from another day can be shown active at the same clock time.
+- Friday is explicitly absent from the day-picker list. This must either be encoded as an intentional Horus University scheduling rule or fixed if Friday sessions are possible.
+- The initial day uses `DateFormat('EEEE')` while stored day keys are English enum names; locale behavior must be normalized so Arabic/localized day names cannot break matching.
+
+Still needed:
+- Notification before lecture (target discussed: 15 minutes).
+- Start/reschedule/cancellation notifications.
+- Robust Upcoming / In Progress / Finished state based on both day and time.
+- Exam-period mode that can prioritize exams over normal lecture schedule.
+- Calendar integration only if it provides real user value.
+
+**Decision:** keep and upgrade; this should remain a primary feature.
+
+#### Attendance
+Current page is primarily a raw paginated attendance-history list.
+
+Still needed:
+- Attendance percentage by course.
+- Absent/late/excused summary.
+- Allowed absence threshold.
+- Risk/warning state.
+- Course-level drill-down.
+- University-policy integration for how attendance is actually recorded.
+
+**Decision:** keep, but redesign around actionable status instead of raw records.
+
+#### Registration
+The registration workflow is one of the stronger student flows.
+
+Working foundation:
+- Current-semester flow.
+- Course selection.
+- Prerequisite evaluation.
+- Section/sub-section schedule selection.
+- Advisor approval request.
+- Approved/pending/rejected state.
+
+Important implementation issue:
+- `fetchCoursesBySemester(String semester)` currently accepts a semester argument but its course query does not apply a semester filter. This contract must be reviewed against the database model so registration cannot expose an incorrect course set.
+
+**Decision:** keep and harden.
+
+#### Finance / Payment
+`InvoicesScreen` is a useful real-data financial view.
+
+`PaymentScreen` currently only shows outstanding balance/invoice summary and routes the user back to Invoices. It does not execute a payment transaction.
+
+**Decision:**
+- **Keep Invoices.**
+- **Merge/remove the standalone Payment page for now** unless a real university payment provider/workflow is integrated.
+- When real payment exists, restore a dedicated payment flow with transaction state, receipt, failure handling, and reconciliation.
+
+#### Tutorials
+`TutorialsScreen` contains three hard-coded tutorial cards. The visible play control has no actual tutorial playback/navigation action.
+
+**Decision:** remove Tutorials from the Student Dashboard now. Keep the route only if there is a near-term plan for real help content; otherwise it is a future deletion candidate. Product help can later live under Settings / Help.
+
+#### Support
+The current Support screen is static contact information. It does not implement the agreed ticket workflow.
+
+**Decision:** keep Support as a secondary Help/Settings destination, not a primary Student Hub card. Future target is ticket creation, category, status, replies, assignment, and history.
+
+#### Digital ID
+Digital ID is a real student-specific function and should remain.
+
+**Decision:** keep the dedicated Digital ID screen, but consider a more compact dashboard representation so the identity card does not consume disproportionate dashboard space.
+
+### Permission/routing issues found
+- Dashboard Invoices shortcut currently checks the grade-view permission instead of the finance permission.
+- Dashboard Payment shortcut currently checks course-enrollment permission instead of the finance permission.
+- Router-level `/invoices` and `/payment` correctly use `finance.read`, so the dashboard shortcut gating is inconsistent and should be fixed.
+- `/dashboard` currently accepts any of `grades.read`, `grades.manage`, or `students.progress.read`; role/product intent should be reviewed so a student-specific dashboard is not exposed to unrelated staff roles just because they can manage grades.
+
+### Recommended dashboard structure
+
+#### Primary: Today
+- Current/next class.
+- Upcoming exam/quiz.
+- Attendance warning.
+- Important announcement.
+- Unread messages.
+
+#### Primary destinations
+- My Courses / Course Workspace.
+- Schedule.
+- Messages.
+- Communities.
+- Academic Record.
+- Registration.
+
+#### Secondary destinations
+- Digital ID.
+- Finance / Invoices.
+- Notifications.
+- Support / Help.
+- Security/Profile.
+
+### Merge candidates
+- `GradesScreen` + `SubjectResultsScreen` + `AcademicProgressScreen` -> **Academic Record** sections.
+- Keep `TranscriptScreen` as a section/route inside Academic Record rather than a separate dashboard card.
+- `ActionPlanScreen` -> Degree Plan section, not top-level.
+- `PaymentScreen` -> merge into Invoices until real payment exists.
+- Current `ForumsScreen` -> replace with Communities.
+
+### Removal / de-prioritization candidates
+- Tutorials as a dashboard item: **remove now**.
+- Standalone Payment screen: **remove/merge now unless real payment integration is imminent**.
+- Multiple duplicate grade/progress dashboard cards: **remove as independent shortcuts after Academic Record consolidation**.
+- Action Plan as a primary dashboard item: **remove from primary dashboard; retain as nested capability pending university validation**.
+- Static Support as a primary card: **move to secondary Help/Settings**.
+
+### New functionality that should be added
+- Today/Next event module.
+- Smart lecture reminders.
+- Integrated exam/quiz priority mode.
+- Attendance risk summary.
+- Communities discovery by college/department.
+- Primary Messages entry.
+- Course Workspace.
+- Course announcements/files/groups/assessments integration.
+- Advisor/registration status card when active.
+- Finance alert card only when actionable.
+- Event-driven notifications tied to academic events.
+
+### Current status
+🟡 Partially achieved / needs structural consolidation
+
+---
+
 ## Audit rule
 
 For every remaining screen/module, record:
