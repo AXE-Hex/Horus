@@ -62,6 +62,71 @@ Make the Home experience the university social hub, with a Facebook-like feed ad
 
 ---
 
+## 2. College Portal / University Portfolio
+
+### Product goal
+Provide a complete institutional portfolio for each college so students can understand the college, leadership, departments, staff, scale, achievements, and other official information from one trusted place.
+
+### Agreed capabilities
+- College identity and overview.
+- Founding/establishment information.
+- Origins/history.
+- Vision and mission.
+- Strategic goals.
+- Dean and college leadership.
+- Academic staff and teaching assistants.
+- Scientific/academic departments.
+- Head of department information.
+- Student and staff counts.
+- College achievements.
+- Research/publication information where a trusted source exists.
+- Department details and navigation.
+- Dynamic data backed by the university database rather than duplicated static content.
+- Arabic and English presentation.
+
+### Current implementation observed
+- `CollegePortalScreen` exists as a dedicated college portfolio page.
+- The page contains overview, statistics, about, dean, staff, and departments sections.
+- Student, faculty, and teaching-assistant counts are read dynamically from `profile_directory` through `collegeRealTimeStatsProvider`.
+- Dean and college staff are loaded dynamically from the profile directory.
+- Staff identity includes name, avatar, and role data when available.
+- Arabic/English college content is supported.
+- College origins, vision, mission, and strategic goals are displayed.
+- College establishment data is displayed.
+- A department-detail flow exists elsewhere in the application and can show department description, head of department, office/building/floor information, and rating data where available.
+- The institutional repository already supports database-backed colleges and departments through the `colleges` and `departments` tables.
+- The repository also supports `department_projects`.
+
+### Current data architecture
+- **Dynamic/backend-backed:** college people counts, dean, staff directory, institutional college records, institutional department records.
+- **Static/local in the current College Portal flow:** college name/catalog selection object, establishment value used by this screen, origins, vision, mission, strategic goals, and department-name list from `colleges_data.dart`.
+- This means the current College Portal is a hybrid of authoritative backend data and duplicated static catalog data.
+
+### Still missing / incomplete
+- The College Portal does not yet use one canonical database-backed college model for all portfolio information.
+- About/history/vision/mission/goals remain static instead of being managed centrally in the database/CMS layer.
+- The department list inside the current College Portal is static and is not the same dynamic department-detail workflow used elsewhere.
+- Department rows in the current portal are presented visually but do not provide a complete navigation/workspace flow.
+- College achievements are not implemented as a complete portfolio section.
+- Research/publication information is not implemented; the current repository intentionally avoids misrepresenting shared-file counts as research statistics.
+- College projects/department projects are supported by repository infrastructure but are not surfaced as a complete College Portal section.
+- Leadership beyond the dean is not presented as a complete organizational structure.
+- Staff discovery/filtering by department, academic rank, or role is not yet a complete experience.
+- The current staff list query is bounded and the UI does not provide full directory pagination/search.
+- College media/gallery/news/official announcements are not integrated into the portfolio.
+- The app currently has overlapping college flows (`CollegePortalScreen`, onboarding college details, departments, academic staff), which should be unified into one coherent institutional navigation model.
+- Final responsive and screenshot QA is still pending.
+
+### Improvement target
+Move the College Portal to a single backend-driven institutional source of truth:
+`colleges -> departments -> leadership/staff -> achievements/projects/research/news`,
+while keeping role-based access and bilingual presentation.
+
+### Current status
+🟡 Partially achieved / needs improvement
+
+---
+
 ## Audit rule
 
 For every remaining screen/module, record:
