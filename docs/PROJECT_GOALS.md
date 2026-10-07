@@ -2277,3 +2277,210 @@ This section records the intended identity/security contract; it does not author
 ### Current status
 🟡 The Digital ID is a real authenticated profile-backed identity display with useful tests, but it is not yet a cryptographically/verifiably scannable university credential. The main current issues are permission metadata, dashboard/full-screen eligibility consistency, and unused route-extra plumbing.
 
+---
+
+## 18. Final Project-Wide Audit / Execution Backlog
+
+### Goal
+Close the product audit with one canonical execution backlog. This section consolidates the remaining route, placeholder, duplication, and access-contract issues so implementation can start without reopening product decisions already completed in earlier sections.
+
+### Final findings
+
+#### P0 — Guest/public browsing is currently blocked by the route guard
+- The product decision requires a real visitor flow for public university information.
+- Current `publicRoutes` only includes `/splash`, `/login`, `/forgot-password`, and `/guest-registration`.
+- `/`, `/welcome`, `/colleges-selection`, and the public college/staff discovery routes are not public in the current guard.
+- Because `redirectForAuthState` sends unauthenticated users away from every non-public route, the intended guest exploration experience cannot currently function end-to-end.
+
+**Decision**
+- Define an explicit public-safe route set for Welcome + university/college/department/staff exploration.
+- Public browsing must expose only approved institutional/public profile data.
+- Grades, attendance, finance, registration, private course content, messaging, sessions, security settings, and private profile data remain authenticated.
+- Do not solve this by broadly disabling the route guard.
+- Backend RLS/public views remain authoritative; route visibility alone is not authorization.
+
+#### P0 — Digital ID route permission mismatch
+- `/digital-id` currently depends on `courses.enroll`.
+- Digital identity eligibility is not a course-enrollment permission boundary.
+
+**Decision**
+- Replace the route capability with a student/profile identity capability aligned with backend rules.
+- Apply the same eligibility condition to the dashboard card and full Digital ID screen.
+
+#### P0 — Placeholder/security-claim cleanup
+The following UI currently overstates implemented functionality:
+- `SecurityScreen`: biometric and 2FA controls are decorative/nonfunctional.
+- `/biometrics`: route naming claims a biometric feature that is not implemented.
+- Digital ID translation/content includes QR/share/download/verification concepts without a secure verification flow.
+- Staff rating flow is contradictory/incomplete.
+
+**Decision**
+- Hide or neutralize unimplemented security claims until there is real behavior.
+- Prefer a generic Account Security destination over `/biometrics`.
+- Keep Digital ID verification controls hidden until backend-issued verification exists.
+- Hide/remove staff rating entry points until rating submission/detail is implemented coherently.
+
+#### P1 — Retire duplicate/legacy product routes
+The following are compatibility/legacy routes, not separate products:
+- `/feed` duplicates the canonical Home/feed destination.
+- `/professor-chat` duplicates the unified Messaging direction.
+- `/forums` conflicts with the future unified Communities direction.
+- `/tutorials` is static placeholder content.
+- `/welcome` duplicates the root Welcome destination.
+
+**Decision**
+- Canonical social route: `/home`.
+- Retire `/feed` after callers are migrated.
+- Retire `ProfessorChatScreen`; use unified Messaging.
+- Remove Forums from primary navigation; future Communities is a separate explicit implementation phase.
+- Remove Tutorials from primary navigation; future help content belongs under Help/Support.
+- Keep one canonical Welcome destination; use temporary redirect/alias compatibility only if needed.
+
+#### P1 — Academic navigation consolidation
+Existing implementations remain split across:
+- `/grades`
+- `/subject-result`
+- `/transcript`
+- `/progress`
+- `/schedule`
+- `/exam-schedule`
+
+**Decision**
+- Product navigation exposes one **Academic Records** destination for grades/transcript/progress.
+- Product navigation exposes one **Schedule** destination with class/exam subviews.
+- Keep old routes only during controlled migration.
+- Do not remove backend-backed functionality before replacement navigation preserves it.
+
+#### P1 — Professor workspace route-extra fragility
+Several professor routes require a `ProfessorProfile` passed through `state.extra`:
+- `/professor-profile`
+- `/manage-tas`
+- `/manage-groups`
+- `/professor-chat`
+
+Direct/deep navigation therefore falls back to "Professor profile not available" instead of resolving canonical authenticated/domain state.
+
+**Decision**
+- Long-term feature screens should resolve their required identity/course context from canonical providers/repositories or stable route identifiers.
+- Do not use transient navigation extras as the authoritative source for authenticated professor identity.
+- `/professor-chat` is retired instead of repaired as a standalone flow.
+- TA/group management should move into the Professor Course Workspace where the selected course supplies the correct context.
+
+#### P1 — Onboarding/institutional route-extra fragility
+The current onboarding routes pass map-shaped models/colors through `state.extra` for:
+- department detail
+- academic staff
+- college details
+- college departments
+- staff rating
+
+This makes deep links/restart restoration fragile and duplicates institutional state in navigation.
+
+**Decision**
+- Canonical public/institutional routes should use stable IDs/slugs and load current data from providers/repositories.
+- Visual colors or display-only objects must not be required navigation authority.
+- Merge overlapping college detail flows into the canonical College Portal/institutional hierarchy.
+
+#### P1 — Support permission mismatch
+- Support currently contains static contact/help information and no ticket submission backend.
+- The route is nevertheless guarded by `support.submit`.
+
+**Decision**
+- Until a real ticket system exists, Support/Help should use a read-safe access model appropriate to its actual content.
+- Do not create a fake ticket action to justify the existing permission.
+- If future ticket submission is added, introduce the permission/backend/RLS contract together.
+
+#### P2 — Transition route review
+- `TransitionScreen` has no confirmed independent product purpose beyond transitional navigation/locale effects.
+- Search shows no clear first-class product destination requiring it.
+
+**Decision**
+- Keep only if there is a concrete transition use case after route cleanup.
+- Otherwise remove the route/screen after callers are confirmed absent.
+- Never use it to hide routing/loading problems that should be handled by the destination screen.
+
+### Final Keep / Merge / Retire matrix
+
+#### Keep
+- Home / Social Feed as one canonical experience.
+- Student Dashboard / Academic Hub.
+- Student and Professor Course Workspaces.
+- Registration/Advisor/Dean workflow.
+- Authentication/Profile/Settings/Sessions.
+- Digital ID with real profile-backed data only.
+- Unified Messaging.
+- Notifications.
+- Attendance.
+- Institutional/college/staff public browsing using public-safe data.
+- Support/Help as a real read/help surface.
+- Specialization Projects under the department-scoped model.
+- Official backend-backed academic records.
+
+#### Merge
+- Grades + Subject Results + Transcript + Academic Progress -> Academic Records.
+- Daily Schedule + Exam Schedule -> Schedule.
+- Course groups -> Course Workspace.
+- Professor/course/community chat -> unified Messaging.
+- Duplicate college/onboarding detail flows -> canonical institutional hierarchy.
+- Tutorials/help content -> future Help Center if real content is built.
+
+#### Retire / hide
+- Standalone Professor Chat.
+- Old Forums as a separate product.
+- Tutorials placeholder from primary navigation.
+- Decorative biometric/2FA controls.
+- Staff rating submission/detail until fully implemented.
+- `/feed` after migration to `/home`.
+- Duplicate Welcome route after compatibility migration.
+- Unused Digital ID navigation extras.
+- Any route that exists only for a placeholder screen with no product contract.
+
+### Implementation order
+
+#### Phase 1 — P0 correctness/security
+1. Fix public-route contract for visitor browsing.
+2. Fix Digital ID eligibility/route permission.
+3. Remove or hide false security/verification claims.
+4. Hide broken staff-rating actions.
+
+#### Phase 2 — Route consolidation
+1. Migrate `/feed` callers to `/home`.
+2. Retire standalone Professor Chat.
+3. Remove Forums/Tutorials from primary navigation.
+4. Normalize Security route naming.
+5. Consolidate Welcome aliases safely.
+
+#### Phase 3 — Domain navigation
+1. Build Academic Records navigation shell.
+2. Build unified Schedule shell.
+3. Complete Student Course Workspace.
+4. Complete Professor Course Workspace.
+5. Move TA/group/course chat actions into course context.
+
+#### Phase 4 — Stable navigation contracts
+1. Replace map/model route extras with stable IDs where appropriate.
+2. Load canonical data from repositories/providers.
+3. Add deep-link/restoration tests for important destinations.
+4. Keep route-guard tests synchronized with every route change.
+
+#### Phase 5 — Feature completion
+1. Messaging realtime/start-conversation/media/replies.
+2. Communities as a deliberate future product.
+3. Help Center only when real content exists.
+4. Secure Digital ID verification only after backend credential design.
+
+### AI-agent execution rule
+The audit is complete enough to begin implementation, but product decisions in this file remain authoritative.
+- Implement in the priority order above unless the user explicitly changes priority.
+- Do not resurrect retired features because old routes/files still exist.
+- Do not invent backend features to make placeholder UI appear functional.
+- Do not broadly delete working routes in one change; migrate one family at a time with tests.
+- Do not weaken RLS/RBAC.
+- Do not create or split the future Admin App unless explicitly requested.
+- When a route contract changes, update route-guard tests and affected navigation tests in the same change.
+
+### Audit status
+✅ Product-level review is complete for the currently inventoried user-facing flows.
+🟡 Implementation cleanup and feature completion remain.
+🔴 The guest/public route contract is the highest-priority functional blocker discovered in the final audit.
+
