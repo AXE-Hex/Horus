@@ -1037,6 +1037,31 @@ Validation         > Optimistic claims
 
 ---
 
+# License
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/License-Proprietary-B58D3B?style=for-the-badge" alt="Proprietary license">
+<img src="https://img.shields.io/badge/All%20Rights-Reserved-0B2545?style=for-the-badge" alt="All rights reserved">
+<img src="https://img.shields.io/badge/Open%20Source-No-7A1F1F?style=for-the-badge" alt="Not open source">
+
+</div>
+
+Horus is **proprietary, closed-source software**.
+
+Viewing or possessing the source code does not grant permission to copy,
+modify, redistribute, republish, reuse, sublicense, commercialize, or create
+derivative works from Horus or its protected project materials.
+
+See the full **[LICENSE](LICENSE)**.
+
+> [!IMPORTANT]
+> Public repository visibility is not a software license. If this repository is public,
+> GitHub users may still be able to view or fork it under GitHub's platform terms.
+> Repository privacy and software licensing are separate controls.
+
+---
+
 # Ownership
 
 Horus is a proprietary project.
