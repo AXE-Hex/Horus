@@ -80,20 +80,25 @@ This section may be refined later if repeated real project work shows a clearer,
 
 ---
 
-# 3. NEVER MAKE UNRELATED CHANGES
+# 3. SCOPE BOUNDARY AND CHANGE DISCIPLINE
 
-A task must remain scoped.
+Every change must have a direct, explainable relationship to the requested task.
 
-Do not:
+Each modified file must have a concrete reason to be part of the change.
 
-- redesign unrelated screens;
-- rename unrelated classes;
-- move unrelated directories;
-- change behavior outside the requested feature;
-- rewrite working modules without a technical reason;
-- perform opportunistic large refactors during a small fix.
+Do not combine unrelated feature work, refactoring, cleanup, dependency upgrades, broad formatting, or architectural changes unless the user explicitly requests them together.
 
-If another problem is discovered, document it separately unless fixing it is required for the current task.
+Do not perform opportunistic cleanup while working on an unrelated task.
+
+If another issue is discovered:
+
+- do not fix it automatically when it is not required for the current task;
+- record it as a follow-up when it is worth surfacing;
+- fix only the minimum necessary part when it directly blocks correct completion of the requested task.
+
+Do not redesign, rename, move, restructure, or rewrite working code merely because another approach appears cleaner.
+
+If a change cannot be directly justified by the requested task or by a blocking dependency of that task, it should not be included.
 
 ---
 
