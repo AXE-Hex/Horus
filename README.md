@@ -1068,7 +1068,7 @@ Project architecture, implementation, documentation, branding, and protected ass
 
 **GT** retains company rights associated with the project and its deliverables unless superseded by a separate written agreement.
 
-Development and technical direction are led under **Axe**.
+**Developed and led by Axe under GT.**
 
 Unauthorized redistribution, resale, publication, or reuse of protected project material is not permitted without explicit authorization.
 
