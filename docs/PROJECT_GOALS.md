@@ -2002,3 +2002,103 @@ These are **future product additions**, not features that should be fabricated f
 
 ### Current status
 🟡 Real backend-backed feature, but currently only a read-only department project catalog; collaboration/workspace behavior is not implemented.
+
+
+---
+
+## 15. Academic Records / Progress / Schedule / Attendance
+
+### Product goal
+Keep the student's official academic information complete and easy to understand without scattering the same grade data across multiple unrelated navigation destinations.
+
+### Current implementation observed
+
+#### Grades
+- `GradesScreen` uses the real `studentGradesProvider`.
+- It shows a compact course result list with course identity, semester, credit hours, and published letter grade.
+
+#### Subject Results
+- `SubjectResultsScreen` uses the same real `studentGradesProvider`.
+- It adds the detailed grade breakdown: coursework, midterm, practical, final exam, and total.
+- It is therefore a detailed view of the same grade domain rather than an independent backend product.
+
+#### Transcript
+- `TranscriptScreen` uses the same real grade source.
+- It groups published course results by semester and provides the student's historical academic journey.
+
+#### Academic Progress
+- `AcademicProgressScreen` uses `academicSummaryProvider`, which derives academic summary information from the student's real grade data.
+- It currently presents cumulative GPA and recorded credits when published grade data exists.
+
+#### Action Plan
+- `ActionPlanScreen` is backed by the real `action_plan_items` table.
+- The student may read their own plan.
+- RLS allows an eligible advisor/reviewer to manage the plan only when the advisor permission contract is satisfied.
+- This is an advising workflow, not simply another grades screen.
+
+#### Daily Schedule
+- The student schedule is built from the student's course registrations and the real `schedules` table for the current semester.
+- Schedule access is course-scoped by backend authorization.
+
+#### Exam Schedule
+- `ExamScheduleScreen` reads the real `exam_schedules` data for the selected/current semester.
+- Backend read access follows course access.
+
+#### Attendance
+- `AttendanceScreen` uses the real student attendance provider and paginated attendance records.
+- Student reads are owner-scoped and require the attendance read capability.
+- Teaching/management access is separately protected by backend permissions and course scope.
+
+### Consolidation decision
+
+#### Academic Records Hub
+Keep the information from:
+- Grades,
+- Subject Results,
+- Transcript,
+- Academic Progress,
+
+but converge them into a coherent **Academic Records** experience instead of treating all four as equal standalone destinations.
+
+Recommended information architecture:
+- **Overview** -> cumulative GPA, recorded/earned credits, summary.
+- **Current Results** -> current/published course results.
+- **Course Detail** -> component breakdown for a selected course.
+- **Transcript** -> semester-by-semester official history.
+
+The existing screens may remain as implementation routes during migration, but navigation should present one academic-records concept.
+
+### Action Plan decision
+- **Keep Action Plan**, but place it under **Academic Advising / Student Planning**, not inside the grade/transcript hierarchy.
+- Student view remains read-only unless a specific student action is deliberately designed.
+- Advisor edits remain backend-authorized and auditable.
+- Do not merge advisor recommendations into general grades merely because both are academic data.
+
+### Schedule decision
+- **Keep Daily Schedule** and **Exam Schedule** as real features.
+- Present them through one broader **Schedule** area with clear subviews for classes and exams.
+- Course Workspace may also surface the course-specific schedule/exam information, while the global Schedule area remains the cross-course aggregate.
+
+### Attendance decision
+- **Keep Attendance**.
+- Maintain a global attendance summary/history for the student.
+- Also expose course-specific attendance inside the Student Course Workspace so the student can understand attendance in context.
+- Do not duplicate or fork attendance data; both views must use the same backend source.
+
+### Security decisions
+- Published-grade visibility must continue to be enforced by backend RLS; the UI must not expose unpublished student grades.
+- Detailed grade component screens must not bypass the same grade authorization used by summary screens.
+- Attendance remains owner/course/role scoped according to backend policy.
+- Action-plan management remains advisor scoped; a student-facing route must not imply edit authority.
+- Schedule/exam visibility must continue to derive from actual course access.
+
+### Keep / merge / remove decisions
+- **Keep:** all official academic data sources.
+- **Merge navigation:** Grades + Subject Results + Transcript + Academic Progress -> Academic Records.
+- **Keep separately:** Action Plan under Advising.
+- **Merge navigation:** Daily Schedule + Exam Schedule -> Schedule.
+- **Keep:** Attendance, with both global and course-context views.
+- **Remove later:** redundant top-level navigation entries after the consolidated hubs exist; do not delete working backend-backed routes before replacements are complete.
+
+### Current status
+🟡 Core academic records, action plan, schedules, exams, and attendance are backed by real data; the main remaining problem is fragmented information architecture and duplicated navigation around the grade domain.
