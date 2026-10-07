@@ -1154,7 +1154,9 @@ Logging is for observability and debugging, not a substitute for proper error ha
 
 # 31. FINANCIAL DATA
 
-Client applications must not be authoritative for payment completion.
+Financial state is authoritative only when established by trusted backend verification.
+
+Client applications may initiate, display, or request financial workflows, but they must never be able to declare payment completion or mutate authoritative settlement state directly.
 
 A client must never be able to simply set:
 
@@ -1162,117 +1164,194 @@ A client must never be able to simply set:
 invoice.status = paid
 ```
 
-Payment state must come from trusted backend verification or payment-provider events.
+Authoritative payment state must come from trusted sources such as:
 
-Financial operations require:
+- verified payment-provider webhooks;
+- secure backend services;
+- carefully scoped database functions;
+- approved financial administration workflows.
 
+Financial operations must provide:
+
+- authentication;
 - authorization;
-- validation;
+- input validation;
+- idempotency where applicable;
 - auditability;
-- idempotency where relevant.
+- replay/duplicate protection where relevant;
+- clear failure and reconciliation behavior.
+
+Do not trust client-provided totals, discounts, settlement state, or provider success flags without backend verification.
+
+Separate user-visible payment UX from authoritative accounting state.
+
+Financial records must preserve traceability for state changes and reversals.
 
 ---
 
 # 32. STORAGE
 
-Supabase Storage buckets and policies must be defined and reproducible.
+Supabase Storage configuration is infrastructure and must be reproducible from the repository.
 
-Do not depend on manually configured buckets that are absent from repository infrastructure.
+Do not depend on manually configured buckets or policies that are absent from migrations/infrastructure definitions.
 
-When introducing storage:
+For each bucket or storage workflow, define:
 
-- define bucket purpose;
-- define ownership;
-- define read policy;
-- define upload policy;
-- define delete policy;
-- define size/type restrictions where appropriate.
+- purpose;
+- ownership model;
+- public/private status;
+- read policy;
+- upload policy;
+- update/replace behavior;
+- delete policy;
+- path/naming convention;
+- accepted MIME types;
+- file-size limits;
+- authorization scope.
+
+Do not make a bucket public merely to simplify client access.
+
+Prefer signed URLs or scoped access for private content.
+
+Validate file type and size at trusted boundaries where appropriate.
+
+Storage paths must not encode sensitive information unnecessarily.
+
+Deleting database records and deleting associated storage objects must have a deliberate consistency strategy.
+
+Do not assume storage RLS is equivalent to database RLS; verify storage policies explicitly.
 
 ---
 
 # 33. REALTIME
 
-Realtime subscriptions must have lifecycle management.
+Realtime subscriptions must be scoped, authorized, and lifecycle-safe.
 
-Always consider:
+Every subscription should define:
 
-- unsubscribe/dispose;
-- duplicate subscriptions;
-- reconnect behavior;
+- exact data scope;
 - filtering;
-- authorization;
-- unnecessary bandwidth.
+- authorization expectations;
+- subscribe lifecycle;
+- unsubscribe/dispose behavior;
+- reconnect behavior;
+- duplicate-subscription prevention;
+- stale-state handling;
+- bandwidth implications.
 
-Do not subscribe entire large tables when a filtered stream is sufficient.
+Do not subscribe to entire large tables when a narrower stream can satisfy the feature.
+
+Do not create multiple listeners for the same logical data source unless intentional.
+
+Realtime updates must not become an alternate authorization path; server-side access rules remain authoritative.
+
+Handle reconnect and resubscribe behavior without duplicating messages or state.
+
+When realtime is not required for UX, prefer normal fetch/cache flows rather than introducing persistent subscriptions.
+
+Measure high-volume realtime usage before optimizing or expanding it.
 
 ---
 
 # 34. PERFORMANCE
 
-Avoid premature optimization, but prevent obvious performance problems.
+Optimize for clear, bounded behavior before pursuing micro-optimizations.
 
-Watch for:
+Prevent obvious performance problems such as:
 
-- unnecessary rebuilds;
-- repeated database requests;
-- N+1 queries;
+- unnecessary widget rebuilds;
+- repeated identical database requests;
+- N+1 query patterns;
 - oversized realtime subscriptions;
 - loading entire tables unnecessarily;
 - unbounded lists;
 - repeated expensive computations;
-- large images without optimization.
+- unoptimized large images or media;
+- redundant parsing/mapping;
+- excessive provider invalidation.
 
-Use pagination for potentially large datasets.
+Use pagination, lazy loading, caching, and targeted queries for potentially large datasets where appropriate.
+
+Prefer reducing work over adding complex optimization layers.
+
+Do not cache data without defining ownership, invalidation, and freshness expectations.
+
+Performance changes must preserve correctness and data freshness requirements.
+
+Profile or measure when performance is uncertain instead of guessing.
+
+Do not broaden task scope into speculative optimization unless a concrete problem is observed or requested.
 
 ---
 
 # 35. SECURITY-SENSITIVE DATA
 
-Personally identifiable and sensitive information must receive special treatment.
+Personally identifiable, academic, financial, and authentication-related data must follow least-exposure principles.
 
-Examples:
+Sensitive examples include:
 
 - national ID;
 - phone;
 - email;
 - academic records;
-- warnings;
+- disciplinary/warning records;
 - payment records;
-- authentication information.
+- authentication/session information;
+- privileged role assignments.
 
-Do not expose full profile database rows as a public directory.
+Do not expose complete profile rows merely because a user is authenticated.
 
-Create restricted views/RPCs when public subsets are needed.
+Expose only the minimum fields required for the intended workflow.
+
+For public or directory use cases, prefer restricted views, RPCs, or curated models containing intentionally public fields only.
+
+Avoid copying sensitive records into logs, analytics, local preferences, route extras, or client caches without a justified need.
+
+Mask or redact sensitive values when full visibility is unnecessary.
+
+Client-side hiding is not data protection; the backend must enforce field/row access appropriately.
+
+When uncertain whether data is public, treat it as private until the product contract explicitly says otherwise.
 
 ---
 
 # 36. TESTING REQUIREMENT
 
-Every meaningful behavior change should include or update tests.
+Meaningful behavior changes should include focused tests proportional to risk.
 
-Prioritize tests for:
+Prioritize automated coverage for:
 
 - authentication;
-- permissions;
+- authorization and permissions;
 - route guards;
-- registration;
-- enrollment;
-- grades;
+- registration and enrollment;
+- grades and academic records;
 - attendance;
-- payments;
+- financial workflows;
 - repositories;
-- RLS;
-- database functions.
+- state-management behavior;
+- database functions;
+- RLS-sensitive flows.
 
-Bug fixes should receive regression tests whenever practical.
+Bug fixes should receive regression tests whenever practical so the defect does not silently return.
+
+Do not add low-value tests that merely duplicate implementation details.
+
+Prefer testing observable contracts, domain rules, state transitions, and security boundaries.
+
+Keep tests deterministic and isolated from production services.
+
+A small low-risk presentation-only change may not need a new test if existing coverage is sufficient, but do not use this as an excuse to skip tests for logic or security changes.
+
+When testability is poor, treat that as an architectural signal rather than bypassing validation.
 
 ---
 
 # 37. DATABASE TESTING
 
-RLS and database authorization must be tested as different users.
+Database authorization must be tested from the perspective of different caller identities and permission sets.
 
-At minimum consider:
+At minimum, consider relevant actors such as:
 
 ```text
 anonymous
@@ -1285,18 +1364,28 @@ registrar
 administrator
 ```
 
-Tests should verify both:
+Only test roles relevant to the affected contract; do not expand every small change into a full matrix unnecessarily.
+
+Authorization tests should verify both:
 
 - allowed operations succeed;
 - forbidden operations fail.
+
+Test relevant SELECT, INSERT, UPDATE, DELETE, RPC, and storage behaviors where applicable.
+
+Include ownership and institutional-scope boundaries when those rules matter.
+
+Do not validate RLS using service-role access and assume client policies are correct.
+
+Security tests should target the real policy/function behavior rather than only checking policy existence.
 
 ---
 
 # 38. BUILD VALIDATION
 
-After substantial Flutter changes, run the relevant available checks.
+Validation must match the scope and risk of the change.
 
-At minimum:
+For substantial Flutter changes, run the relevant available checks, typically including:
 
 ```bash
 dart format .
@@ -1304,7 +1393,9 @@ flutter analyze
 flutter test
 ```
 
-When the affected platform requires it, also run an appropriate build.
+Run targeted tests first when they provide faster feedback, then broader validation when the task warrants it.
+
+When platform-specific behavior is affected, run an appropriate build or platform check where the environment supports it.
 
 Examples:
 
@@ -1313,27 +1404,45 @@ flutter build web
 flutter build apk --debug
 ```
 
-Do not claim success if checks were not actually run.
+Do not run unrelated expensive builds merely for ceremony.
 
-If a check cannot be run, clearly report it.
+Do not claim a check passed unless it was actually executed successfully.
+
+If a required validation step cannot run, report exactly what was not validated and why.
+
+Generated-code projects should also verify code generation consistency when the affected change depends on generated output.
 
 ---
 
 # 39. DATABASE VALIDATION
 
-After changing Supabase migrations or database behavior:
+Database changes require database-specific validation.
 
-- validate migration syntax;
-- run local migration/database tests where available;
-- verify RLS;
-- verify affected queries;
-- ensure migration ordering is correct.
+After changing migrations, schema, RLS, database functions, storage policies, or backend data behavior, verify the relevant subset of:
 
-Never claim the database is valid solely because Dart compiles.
+- migration syntax;
+- migration ordering;
+- local apply/reset behavior where safe and available;
+- database tests/pgTAP where present;
+- RLS and permission behavior;
+- affected queries;
+- RPC/function behavior;
+- constraints and data migration results;
+- storage policies where applicable.
+
+Do not claim database correctness solely because Flutter or Dart compiles.
+
+Do not use production or remote destructive operations as a substitute for local validation.
+
+When a migration includes backfill or transformation, verify resulting data assumptions explicitly.
+
+If local Supabase validation is unavailable, state that limitation instead of presenting the database change as fully verified.
 
 ---
 
 # 40. NO FALSE SUCCESS
+
+Completion claims must match what was actually implemented and verified.
 
 Never report:
 
@@ -1342,16 +1451,27 @@ completed
 fixed
 working
 verified
+tested
+production-ready
 ```
 
-unless the relevant change has actually been implemented and checked.
+unless the statement is supported by the work performed.
 
-Use precise language.
+Distinguish clearly between:
 
-Example:
+- implemented;
+- statically checked;
+- unit tested;
+- integration tested;
+- database validated;
+- platform-built;
+- manually verified;
+- not verified.
+
+Use precise statements such as:
 
 ```text
-Implemented and verified with flutter analyze and 42 tests.
+Implemented and verified with flutter analyze and 42 passing tests.
 ```
 
 or:
@@ -1359,6 +1479,12 @@ or:
 ```text
 Implemented, but Android build was not run because the Android SDK is unavailable in this environment.
 ```
+
+Do not imply end-to-end success from a narrower check.
+
+Do not hide failed checks, skipped validation, or known blockers.
+
+A successful commit or code edit is not evidence that the feature works.
 
 ---
 
