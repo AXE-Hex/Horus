@@ -825,163 +825,273 @@ When migrating legacy raw-map code, convert feature by feature and preserve beha
 
 # 21. REPOSITORY RESPONSIBILITY
 
-Repositories handle data operations.
+Repositories own data-access behavior and external data contracts.
 
-They must not contain UI logic.
+Repositories may:
 
-Widgets must not contain raw Supabase queries unless there is an exceptional documented reason.
+- query Supabase or external APIs;
+- map transport/database rows into typed DTOs or domain models;
+- coordinate data-source calls;
+- normalize infrastructure errors into repository/application errors;
+- perform data-layer caching when ownership is clear.
 
-Prefer:
+Repositories must not:
+
+- contain Flutter UI code;
+- own widget state;
+- navigate routes;
+- show dialogs/snackbars;
+- format data purely for a specific screen;
+- make presentation decisions.
+
+Prefer the flow:
 
 ```text
 UI
 ↓
-Controller / State
+State / Controller
 ↓
-Use Case / Application Logic
+Application / Domain Logic
 ↓
 Repository
 ↓
-Supabase / API
+Supabase / API / Storage
 ```
+
+Widgets must not issue raw Supabase queries when an existing repository boundary owns the data.
+
+Do not create repositories that merely rename a single SDK call without adding a meaningful boundary, contract, mapping, or ownership benefit.
+
+Repository APIs should be typed, intention-revealing, and feature-owned.
 
 ---
 
 # 22. BUSINESS LOGIC
 
-Business rules must not be embedded deeply inside UI widgets.
+Business rules must live outside presentation widgets.
 
-Examples:
+Examples include:
 
 - prerequisite validation;
 - registration eligibility;
-- GPA logic;
+- GPA calculation and interpretation;
 - payment eligibility;
 - academic standing;
-- permissions;
-- enrollment limits.
+- enrollment limits;
+- permission-dependent actions;
+- scheduling constraints;
+- policy-driven status transitions.
 
-These must live in testable application/domain layers.
+Place business logic in the narrowest testable layer that owns the rule, such as:
+
+- domain/application services;
+- use cases when they add value;
+- feature controllers/notifiers for orchestration;
+- repositories only when the rule is inseparable from persistence/data access.
+
+Do not duplicate the same business rule across screens.
+
+Do not rely on UI visibility as enforcement for sensitive rules.
+
+Keep pure calculations separate from I/O whenever practical so they can be tested deterministically.
+
+When a rule is authoritative on the backend, the client may mirror it for UX but must not replace backend enforcement.
 
 ---
 
 # 23. STATE MANAGEMENT
 
-Do not introduce a second state-management system casually.
+Riverpod is the approved application state-management system for Horus.
 
-Follow the currently approved project direction.
+Use:
 
-When migrating state-management architecture, migrate systematically feature by feature.
+- `flutter_riverpod` for application and feature state;
+- generated Riverpod APIs where they fit the existing local pattern;
+- `hooks_riverpod` and `flutter_hooks` for concise widget-local lifecycle/state where they improve clarity.
 
-Do not create a permanent uncontrolled mixture of:
+Do not introduce BLoC, Provider, GetX, Signals, MobX, or another competing application state-management system without an explicit architectural decision.
 
-- Riverpod;
-- BLoC;
-- Provider;
-- GetX;
-- custom global state.
+Hooks are not a replacement for application state management.
 
-Any state-management migration must have an explicit plan.
+Keep state ownership close to the feature or behavior that owns it.
+
+Avoid:
+
+- global providers for feature-local state;
+- giant notifiers/controllers that own unrelated concerns;
+- duplicating the same state in multiple providers;
+- storing derived state when it can be computed safely;
+- UI widgets mutating repository internals directly.
+
+Prefer typed state that represents meaningful conditions explicitly.
+
+Async state must expose clear loading, data, empty, and error behavior rather than relying on ad-hoc booleans.
+
+State-management migrations must be performed feature by feature with behavior preservation and tests.
+
+Do not rewrite working state architecture merely to adopt a newer pattern unless the migration has a concrete benefit.
 
 ---
 
 # 24. UI CONSISTENCY
 
-Use the shared design system.
+Use the shared design system as the default source for visual decisions.
 
-Do not hardcode random:
+Prefer existing:
 
-- colors;
-- font sizes;
-- border radii;
+- color tokens;
+- typography;
 - spacing;
+- radii;
 - shadows;
-- animation durations.
+- motion values;
+- reusable components;
+- interaction states.
 
-Reusable design tokens and components should be used.
+Do not hardcode arbitrary visual values when an existing token or component already represents the intended design.
 
-Pages may have unique layouts while still using common design foundations.
+A unique page layout is allowed; a unique visual language is not.
+
+Before creating a new shared component, verify that an existing component cannot satisfy the need cleanly.
+
+Before modifying a shared component, consider all current consumers and preserve behavior unless the task explicitly changes the contract.
+
+Design-system exceptions must be intentional, local, and justified by a real product requirement rather than personal styling preference.
+
+Avoid one-off styling that creates visual drift across features.
 
 ---
 
 # 25. RESPONSIVE DESIGN
 
-Screens must not assume one device size.
+Responsive behavior must be designed intentionally for the form factors a feature supports.
 
-Verify layouts for relevant form factors:
+Do not assume a single screen width, aspect ratio, pointer type, or input method.
+
+Consider where relevant:
 
 - phone;
 - tablet;
 - desktop;
-- web.
+- web;
+- portrait/landscape;
+- mouse/keyboard;
+- touch.
 
-Avoid fixed dimensions where responsive constraints are more appropriate.
+Prefer constraints, adaptive layouts, wrapping, flexible sizing, and breakpoints over fragile fixed dimensions.
 
-Administrative dashboards should prioritize desktop and large-screen usability.
+Do not solve responsiveness with arbitrary per-device magic numbers.
+
+Administrative and data-dense experiences should prioritize large-screen efficiency without making smaller supported layouts unusable.
+
+Responsive changes must preserve information hierarchy and primary actions across form factors.
+
+Test representative widths for the affected screen rather than attempting every possible device size.
+
+When a platform/form factor is intentionally unsupported for a feature, document that limitation instead of pretending it is responsive.
 
 ---
 
 # 26. LOCALIZATION
 
-User-visible text must use the localization system.
+All user-visible product text must use the localization system unless explicitly exempted for technical/debug-only output.
 
-Do not hardcode interface strings into widgets unless explicitly exempted.
+Use stable, descriptive localization keys.
 
-Current supported localization infrastructure must remain compatible with:
+Do not hardcode interface copy into widgets.
 
-- Arabic;
-- English;
-- German;
-- Chinese.
+Do not rename or delete existing keys casually when they are already consumed; use a deliberate migration when key structure changes.
 
-Arabic layouts must remain RTL-safe.
+Layouts must tolerate:
+
+- longer translated text;
+- shorter translated text;
+- pluralization;
+- interpolation;
+- different word order;
+- RTL direction.
+
+Arabic must remain RTL-safe.
+
+The current localization infrastructure includes Arabic, English, German, and Chinese, but advertised language support must match actual translation completeness.
+
+Translation catalogs should maintain key parity through automated validation where practical.
+
+Do not manually edit generated localization output.
+
+When adding product copy, update all required source translation files according to the project's current language-support policy.
 
 ---
 
 # 27. ACCESSIBILITY
 
-Interactive controls must remain understandable and usable.
+Accessibility is a delivery requirement, not optional polish.
 
-Where relevant:
+Interactive UI should support, where applicable:
 
-- provide semantic labels;
-- preserve readable contrast;
-- support keyboard navigation on desktop/web;
-- avoid tiny tap targets;
-- handle text scaling;
-- avoid conveying status only through color.
+- semantic labels and meaningful control names;
+- readable color contrast;
+- logical focus order;
+- visible focus states;
+- keyboard navigation on desktop/web;
+- appropriate touch target sizes;
+- text scaling without broken layouts;
+- screen-reader-friendly structure;
+- status communication that does not rely on color alone;
+- reduced-motion considerations for nonessential animation.
+
+Every feature owns the accessibility quality of the UI it introduces.
+
+Do not defer obvious accessibility defects to a hypothetical later cleanup phase.
+
+For substantial UI changes, perform a targeted accessibility review of the affected flow and add automated coverage where practical.
+
+Accessibility improvements should follow the existing design system rather than creating unrelated visual changes.
 
 ---
 
 # 28. NAVIGATION
 
-Routes must be intentional and permission-aware.
+Navigation contracts must be intentional, stable, deep-link-safe where required, and permission-aware.
 
-Sensitive routes should use deny-by-default principles.
+Routes should use stable identifiers or slugs rather than depending on transient in-memory objects when the destination can be reloaded independently.
 
-Do not rely only on hiding navigation buttons.
+Sensitive routes must follow deny-by-default authorization.
 
-A user manually navigating to a restricted route must still be denied.
+Do not rely on hiding navigation buttons as access control.
 
-Unknown sensitive routes must not automatically become accessible.
+A user manually entering or restoring a restricted route must still be denied safely.
+
+Route guards, backend authorization, and destination behavior must agree.
+
+Avoid passing large mutable models or raw maps through route extras when the destination can load canonical data by ID.
+
+When route contracts change:
+
+- migrate callers;
+- preserve compatibility when needed;
+- update route-guard tests;
+- update deep-link/restoration tests for important destinations.
+
+Unknown or malformed sensitive routes must fail closed rather than becoming accessible accidentally.
 
 ---
 
 # 29. ERROR HANDLING
 
-Do not silently swallow exceptions.
+Errors must be explicit, typed where practical, and meaningful to the layer receiving them.
 
-Avoid:
+Do not silently swallow exceptions unless silence is intentional, safe, and documented.
+
+Avoid broad patterns such as:
 
 ```dart
 catch (_) {}
 ```
 
-unless silence is explicitly intentional and documented.
+Infrastructure errors should be translated before reaching presentation code.
 
-Translate infrastructure failures into controlled application errors.
-
-The UI should receive meaningful states such as:
+UI state should distinguish meaningful outcomes such as:
 
 ```text
 loading
@@ -991,26 +1101,54 @@ permissionDenied
 validationError
 networkError
 serverError
+notFound
+conflict
 ```
 
-instead of raw Supabase exceptions.
+Do not expose raw Supabase/PostgREST/internal exception text directly to end users when it leaks implementation detail or produces poor UX.
+
+Preserve diagnostic context for developers without exposing sensitive data.
+
+Retry only when the operation is safe to retry.
+
+Do not convert every failure into a generic "Something went wrong" state when the application can provide a more useful and safe explanation.
+
+Unexpected errors must remain observable through approved diagnostics rather than disappearing silently.
 
 ---
 
 # 30. LOGGING
 
-Logging should help debugging without leaking sensitive data.
+Logging must provide useful operational and development context without leaking sensitive data.
 
 Never log:
 
-- tokens;
 - passwords;
+- access or refresh tokens;
+- service keys;
 - private keys;
 - full national IDs;
 - payment credentials;
-- sensitive personal records.
+- sensitive personal or academic records;
+- unrestricted raw profile/database rows.
 
-Development diagnostics should be disabled or reduced in release builds.
+Prefer structured, minimal context such as:
+
+- operation name;
+- feature/domain;
+- safe identifiers when appropriate;
+- error category;
+- correlation/request identifiers when available.
+
+Do not log entire request/response payloads by default.
+
+Release builds should reduce development-only diagnostics and noisy logging.
+
+Security-sensitive failures should be diagnosable without exposing secrets.
+
+Avoid duplicate logging of the same error at every layer.
+
+Logging is for observability and debugging, not a substitute for proper error handling or audit logs.
 
 ---
 
