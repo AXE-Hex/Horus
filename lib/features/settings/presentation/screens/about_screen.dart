@@ -85,7 +85,7 @@ class AboutScreen extends ConsumerWidget {
                       context,
                       LucideIcons.users,
                       t.settings.developer,
-                      'GT-AXE Team',
+                      'Developed and led by Axe under GT',
                     ),
                     const Divider(height: 24),
                     _buildInfoRow(
