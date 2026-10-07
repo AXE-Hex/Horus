@@ -50,8 +50,6 @@
 <img src="https://cdn.simpleicons.org/postgresql/4169E1" height="34" alt="PostgreSQL">
 &nbsp;&nbsp;
 <img src="https://cdn.simpleicons.org/githubactions/2088FF" height="34" alt="GitHub Actions">
-&nbsp;&nbsp;
-<img src="https://cdn.simpleicons.org/docker/2496ED" height="34" alt="Docker">
 
 <br><br>
 
