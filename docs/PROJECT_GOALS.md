@@ -2213,3 +2213,67 @@ This section is a product/navigation decision record, not authorization to perfo
 
 ### Current status
 🟡 The router still contains duplicate and legacy entry points. Product direction is now defined; implementation cleanup remains a future controlled migration.
+
+---
+
+## 17. Student Digital ID / Identity Card
+
+### Product goal
+Keep the Digital ID as a fast student identity surface backed only by trusted authenticated profile data. Do not present visual identity features as verification features unless a real verification contract exists.
+
+### Current implementation observed
+- `DigitalIDScreen` reads the canonical authenticated `auth.profile`; it does not trust route-provided identity fields.
+- The current card displays the student's name, roles, and `studentId`.
+- When the authenticated profile or `studentId` is missing, the full Digital ID screen shows an unavailable state instead of fabricating an identifier.
+- Existing widget tests explicitly verify that a missing identifier does not fall back to a fake value and that the identity surface remains usable at 320 px with large text in English and Arabic.
+- The dashboard embeds the same `HorusIdentityCard`, but currently renders it for any non-null profile; if `studentId` is missing, the embedded card can show `—` and still navigate to a full screen that reports the ID as unavailable.
+- `DigitalIDScreen.studentData` and the `state.extra` map passed by `/digital-id` are currently unused by the identity rendering path.
+- Translation resources contain labels for QR, share, download, verification, and themes, but the current implementation does not provide a real QR verification flow, signed credential, expiry, revocation, or verification endpoint.
+- Route permission metadata currently protects `/digital-id` with `courses.enroll`, which is a course-enrollment capability rather than the actual identity/profile authorization boundary.
+
+### Decisions
+
+#### Canonical identity source
+- Keep `auth.profile` as the only client-side source for the signed-in user's Digital ID.
+- Do not accept student name, identifier, role, college, or identity status from navigation extras as authoritative identity data.
+- Remove the unused `studentData` / route-extra identity parameter after callers are confirmed migrated.
+
+#### Eligibility and UI consistency
+- The Digital ID is a student identity function, not a generic profile card.
+- Only expose an active Digital ID entry point when the authenticated account has the required student identity record/identifier.
+- The dashboard card and the full Digital ID screen must use the same eligibility rule so a user cannot see an incomplete `—` card that opens an unavailable screen.
+- Non-student or incomplete profiles should receive a neutral unavailable/not-issued state rather than a fabricated card.
+
+#### Verification / QR
+- Do **not** add a decorative QR code that simply encodes raw student PII or the student number.
+- A future scannable ID must use a backend-issued, verifiable credential or signed short-lived token with expiry/revocation behavior and minimal disclosed data.
+- Verification must occur against a trusted university backend/RPC/endpoint; the visual card alone is not proof of identity.
+- QR/share/download controls remain hidden until that verification contract is implemented end-to-end.
+
+#### Security and privacy
+- The client must never hold signing secrets or service-role credentials for Digital ID verification.
+- Verification responses should disclose only the minimum identity/status data required for the use case.
+- If screenshot/export/share support is later added, define explicitly which fields may leave the app and add user-visible privacy behavior.
+- Lost/stolen account handling must be able to invalidate verification credentials independently of the decorative card UI.
+
+#### Route authorization
+- Replace the misleading `courses.enroll` route permission for `/digital-id` with an identity/profile/student-specific capability that matches the backend authorization model.
+- Client route guards remain navigation convenience only; Supabase RLS/RPC or the future verification endpoint remains the security authority.
+
+### Keep / improve / remove decisions
+- **Keep:** Digital ID as a primary student utility.
+- **Keep:** the current canonical `auth.profile` data source and no-fabrication behavior.
+- **Improve:** dashboard/full-screen eligibility parity and route permission metadata.
+- **Remove later:** unused `studentData` / `state.extra` identity plumbing.
+- **Do not expose yet:** QR verification, Share ID, Download ID, or verification status controls until backed by a real secure verification system.
+
+### Implementation rule for AI agents
+This section records the intended identity/security contract; it does not authorize an AI agent to invent a QR scheme, token format, cryptographic protocol, public verification endpoint, or new backend secrets.
+- Preserve the current no-fabrication behavior.
+- Do not encode raw student PII into a QR as a substitute for verification.
+- Do not weaken route/RLS checks to make the card easier to display.
+- Implement a verification feature only after its backend credential lifecycle and privacy contract are explicitly designed.
+
+### Current status
+🟡 The Digital ID is a real authenticated profile-backed identity display with useful tests, but it is not yet a cryptographically/verifiably scannable university credential. The main current issues are permission metadata, dashboard/full-screen eligibility consistency, and unused route-extra plumbing.
+
