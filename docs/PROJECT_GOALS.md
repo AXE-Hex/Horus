@@ -2484,3 +2484,300 @@ The audit is complete enough to begin implementation, but product decisions in t
 🟡 Implementation cleanup and feature completion remain.
 🔴 The guest/public route contract is the highest-priority functional blocker discovered in the final audit.
 
+---
+
+## 19. Repository-Wide Coverage Audit — Missing Domains and Non-UI Contracts
+
+### Scope
+This section closes gaps found by comparing the complete repository tree, feature modules, repositories/providers, Supabase migrations, RLS matrix, CI/release configuration, localization catalogs, and current documentation against the product decisions above.
+
+The repository currently contains:
+- 15 top-level feature domains under `lib/features`.
+- 54 named `*_screen.dart` modules.
+- 11 feature repositories and 11 feature/provider modules.
+- 23 Supabase migration files.
+- 28 Dart/Flutter test files.
+- 21 Markdown documentation files.
+- Android, iOS, macOS, Linux, Windows, and Web platform projects.
+
+A screen-only audit is therefore insufficient; backend-only capabilities and platform/release contracts must also be classified.
+
+### 19.1 Library domain
+
+#### Current implementation observed
+The database already contains:
+- `library_items`
+- `library_borrows`
+- `library_reservations`
+- `library_reading_history`
+
+RLS is already defined:
+- active users can read the college-scoped catalog;
+- library management writes require `library.manage`;
+- users can read their own borrow/history records and reserve eligible items;
+- librarians operate within institutional scope.
+
+There is currently no dedicated Library feature/module or student-facing Library UI in `lib/features`.
+
+#### Decision
+- Treat Library as a real backend-supported future product domain, not a placeholder.
+- Do not claim Library is implemented in the current app.
+- When implementation begins, create a dedicated feature domain rather than placing it under generic Shared screens.
+- Student scope should include catalog, current borrows, due dates/fines, reservations, and reading history where appropriate.
+- Librarian management belongs to the future Admin/Control application direction, not the current user app, unless explicitly requested otherwise.
+
+### 19.2 Online Exams domain
+
+#### Current implementation observed
+The schema contains:
+- `online_exams`
+- `exam_questions`
+- `question_options`
+- `exam_attempts`
+- `attempt_answers`
+- `exam_cheat_events`
+- `exam_similarity_reports`
+
+However, the current RLS/security contract intentionally grants no client access to the exam workflow tables. The RLS matrix explicitly defers exam-specific authorization and answer submission.
+
+There is no corresponding Flutter Online Exams feature.
+
+#### Decision
+- Online Exams are backend foundation only and are not an implemented product feature.
+- Do not expose an Online Exams UI until exam authorization, secure question delivery, attempt lifecycle, answer submission, timing, anti-cheat handling, and trusted grading flows are explicitly designed.
+- AI agents must not infer that schema existence authorizes client implementation.
+- This domain requires its own future security design before frontend work.
+
+### 19.3 Finance — scholarships and trusted payment internals
+
+#### Current implementation observed
+Student-visible finance currently focuses on invoices and outstanding balances.
+
+The database additionally contains:
+- `scholarships`
+- `scholarship_applications`
+- `payment_transactions`
+- `invoice_schedules`
+
+Authorization differs by table:
+- scholarship catalog/application has client-facing read/application behavior;
+- payment transaction state and invoice schedules are trusted-backend-only and have no client table access.
+
+#### Decision
+- Add Scholarships / Financial Aid as a future student-service product flow because the backend contract already supports listing and applications.
+- Do not treat `payment_transactions` as a client-editable feature.
+- Payment settlement/status changes remain trusted-backend operations.
+- Installment schedules may be surfaced only through a safe read contract/RPC/view designed for the user; do not grant direct table access just to render them.
+- Keep the existing Payment/Invoices UI separate from the future scholarship workflow.
+
+### 19.4 Office Hours contract mismatch
+
+#### Current implementation observed
+- Professor profile/dashboard reads `office_hours`.
+- `ProfessorRepository` exposes `addOfficeHour` and `removeOfficeHour` client methods.
+- Current RLS grants `office_hours` SELECT only; direct client writes are intentionally denied until an explicit scheduling workflow exists.
+
+#### Decision
+- Current add/remove Office Hours repository methods must not be wired to production UI as if supported.
+- Either remove/deprecate the unused mutation methods, or explicitly design and authorize an Office Hours management workflow with matching permissions/RLS.
+- Until then, Office Hours remain read-only in the user app.
+
+### 19.5 Virtual Classes
+
+#### Current implementation observed
+The database already supports:
+- `virtual_classes`
+- `virtual_class_attendance`
+- provider/join/host metadata;
+- scheduling;
+- attendance tracking;
+- recordings;
+- scoped teacher/student RLS.
+
+The Student Course Workspace goals already mention Virtual Class, but there is no complete current UI flow.
+
+#### Decision
+- Keep Virtual Classes as a real Course Workspace sub-feature.
+- Student: upcoming class, join link, status, recording when authorized.
+- Teaching staff: class management belongs inside Professor Course Workspace.
+- Do not create a separate top-level product unless the course experience later requires it.
+
+### 19.6 System, audit, encryption, analytics, and delivery internals
+
+The database includes:
+- `system_settings`
+- `encryption_keys`
+- `encrypted_data`
+- `audit_logs`
+- `analytics_events`
+- `notification_deliveries`
+
+Current authorization intentionally denies normal client access to these tables.
+
+#### Decision
+- These are platform/backend infrastructure, not user-app features.
+- Do not add direct Flutter CRUD for them.
+- Audit/system/analytics administration belongs to trusted backend services and, where appropriate, the future Admin/Control application using secure server-side APIs.
+- Encryption key material must never be exposed to any client.
+- Notification delivery internals remain worker/backend-owned.
+
+### 19.7 Grade scale / GPA configuration
+
+#### Current implementation observed
+- `grade_scales` is a managed academic configuration table.
+- `semester_gpa` stores official academic GPA records.
+- Current UI also computes some academic summary values from grades.
+
+#### Decision
+- Student UI must display official GPA data where the backend marks records official.
+- Client-calculated GPA may be used only as a clearly non-authoritative summary/fallback where product behavior explicitly permits it.
+- Grade-scale configuration is an academic-management capability and should not be casually edited from the current user app.
+- Future management UI belongs to controlled academic administration.
+
+### 19.8 Guest/public data requires backend support, not route changes only
+
+#### Critical finding
+Earlier audit identified that guest exploration is blocked by the route guard. Repository-wide review found a second boundary:
+- anonymous users have no direct table access;
+- guest-role users are intentionally denied `profile_directory` and other private institutional/member datasets.
+
+#### Decision
+A real public visitor experience requires public-safe backend contracts, such as:
+- restricted public views;
+- dedicated read-only RPCs;
+- or a separate curated public content source.
+
+Do not make `profile_directory` public just to support visitor browsing.
+Public endpoints must expose only intentionally public university data.
+
+### 19.9 Localization parity
+
+#### Current implementation observed
+The app advertises Arabic, English, German, and Chinese.
+
+Key counts currently differ:
+- English: 1283 translation leaves
+- Arabic: 1284
+- German: 1211
+- Chinese: 1211
+
+German and Chinese are missing multiple recently added keys that exist in English; Arabic also contains one extra academic-progress key.
+
+#### Decision
+- Add locale parity as a required quality gate.
+- English/Arabic may remain the primary product languages if desired, but any language presented as supported must not silently fall behind.
+- Add an automated translation-key parity test/check in CI.
+- Generated Slang files must continue to be regenerated and verified, not manually edited.
+
+### 19.10 Platform and release readiness
+
+#### Current implementation observed
+The repository contains six platform targets:
+- Android
+- iOS
+- macOS
+- Linux
+- Windows
+- Web
+
+However:
+- production application identifiers still use `com.example.horus` on Android/iOS/macOS/Linux;
+- Android production release signing is intentionally not configured;
+- CI currently validates Flutter quality, Supabase database reset/tests/lint, Android debug APK, and Web release build;
+- the release workflow publishes a Web artifact only;
+- iOS/macOS/Windows/Linux builds are not currently validated in CI.
+
+#### Decision
+Production readiness is not complete until:
+- final bundle/application identifiers are selected;
+- production signing is configured for shipping platforms;
+- required target-platform builds are validated;
+- release ownership/environment rules are defined per platform;
+- public deployment is separated from local/backend migration operations.
+
+Do not describe all six platforms as production-ready merely because platform folders exist.
+
+### 19.11 Documentation drift
+
+#### Current implementation observed
+`README.md` is stale compared with the current repository:
+- it references feature directories such as `admin` and `staff` that are not present in the current feature tree;
+- it omits current `institutional`, `messaging`, and `profiles` domains;
+- it lists “add CI/CD workflows” as a future task even though CI, release, and security workflows already exist;
+- some feature descriptions still refer to Forums/Tutorials as current product features despite later product decisions to retire/hide them.
+
+#### Decision
+- README and high-level docs must be reconciled after the product cleanup.
+- `PROJECT_GOALS.md` remains the canonical product decision source.
+- Documentation should distinguish: implemented, partial, backend-only, future, retired.
+- Do not let README claims override the actual code/database contract.
+
+### 19.12 Architecture / data-layer cleanup discovered during audit
+
+Repository review still shows substantial use of raw `Map<String, dynamic>` across repositories and route extras, despite the typed-data direction.
+
+#### Decision
+Continue the typed-data migration:
+- map PostgREST results at repository boundaries;
+- use typed domain records in UI/state;
+- reduce raw map propagation;
+- replace route-extra domain objects/maps with stable identifiers and provider/repository loading for deep-linkable flows.
+
+This is a quality/architecture backlog and should be implemented feature-by-feature, not as one giant rewrite.
+
+### Final repository-wide classification
+
+#### Implemented / real product areas
+- Authentication / profile / sessions
+- Home/feed
+- Registration workflow
+- Core academic records
+- Attendance/schedules
+- Invoices read experience
+- Messaging baseline
+- Institutional data browsing for authenticated users
+- Notifications baseline
+- Digital ID display baseline
+
+#### Real backend support but incomplete/no frontend
+- Library
+- Scholarships
+- Virtual Classes
+- portions of Course Workspace
+- official GPA/configuration integration
+
+#### Backend foundation only / intentionally client-blocked
+- Online Exams
+- payment transactions
+- invoice schedule internals
+- system settings
+- encryption internals
+- audit log tables
+- analytics ingestion
+- notification delivery internals
+
+#### Retire/hide until rebuilt
+- Professor Chat
+- Forums as current product
+- Tutorials placeholder
+- fake/decorative security controls
+- incomplete staff ratings
+- duplicate legacy navigation aliases
+
+#### Cross-cutting work still required
+- public-safe visitor backend contract
+- route/RBAC alignment
+- localization parity
+- typed domain migration
+- deep-link-safe navigation
+- platform identifiers/signing/build validation
+- README/documentation synchronization
+- broader test coverage and visual/accessibility verification
+
+### Audit status
+✅ User-facing screen/product audit completed.
+✅ Database/RLS domain cross-check completed.
+✅ Repository structure/repository/provider cross-check completed.
+✅ Localization/platform/CI/documentation cross-check completed.
+🟡 Implementation, cleanup, and future-feature execution remain.
+
