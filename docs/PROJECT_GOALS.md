@@ -1937,3 +1937,68 @@ Provide a secondary Help & Support area for students, professors, staff, and vis
 - About: 🟡 Informational screen, requires dynamic metadata and release-content review.
 - Privacy Policy: 🔴 Current text is not production-authoritative legal content.
 - Tutorials: 🔴 Presentation-only placeholder; remove from primary navigation.
+
+
+---
+
+## 14. Specialization / Department Projects
+
+### Product goal
+Give authenticated students and academic staff a trustworthy view of projects that belong to their department, without presenting the current read-only catalog as a full project collaboration workspace.
+
+### Current implementation observed
+- `SpecializationProjectsScreen` resolves the signed-in user's `departmentId` from the canonical auth profile.
+- If no department is assigned, the screen shows an empty/no-project state.
+- Projects are loaded from Supabase through `AcademicRepository.getDepartmentProjects(departmentId)`.
+- The repository queries the real `department_projects` table and returns:
+  - project id,
+  - department id,
+  - Arabic/English title,
+  - Arabic/English description,
+  - status,
+  - creation date.
+- The UI currently renders read-only project cards with title, description, status, and creation date.
+- There is no project detail route, membership, supervisor assignment, files, milestones, submissions, comments, chat, or project actions in the current client.
+- The current database model is also intentionally minimal and does not contain those collaboration concepts.
+
+### Security / authorization observed
+- `department_projects` has RLS enabled and forced.
+- Authenticated users may read projects only when their profile belongs to the same department, or when they can manage that department.
+- Create/update/delete is restricted through `can_manage_department(department_id)`.
+- Therefore the main current gap is product depth, not an open client-side authorization bypass.
+- The route inventory currently associates `/specialization-projects` with course permissions, but the real database authorization is department-scoped; route permission metadata should be aligned with the actual backend contract instead of implying course enrollment controls access.
+
+### Decision
+- **Keep the feature**, but define it accurately as a **department project catalog** in the current version.
+- Keep it as a **secondary academic/department destination**, not a primary Student Hub destination.
+- Do not describe the current screen as a project workspace or collaboration system.
+- Do not invent project members, supervisors, deadlines, progress, submissions, or files in the UI until the backend owns those concepts.
+- Preserve department-scoped access.
+- Department-level create/edit/archive actions are privileged academic/administrative operations and must remain protected by backend authorization; UI visibility alone is never sufficient.
+- Project status should continue to come from the backend contract (`active`, `completed`, `paused`, `cancelled`).
+
+### Future expansion, only if Horus needs real project collaboration
+A later project workspace may add explicit backend entities for:
+- project members / teams,
+- supervisor or mentor assignment,
+- academic year / semester,
+- project category/type,
+- milestones and deadlines,
+- deliverables/submissions,
+- shared files,
+- announcements/comments,
+- optional Messaging integration,
+- archival/history and audit events.
+
+These are **future product additions**, not features that should be fabricated from the current `department_projects` table.
+
+### Keep / merge / remove decision
+- **Keep:** backend-driven department project list.
+- **Keep:** bilingual project title/description and backend lifecycle status.
+- **Improve:** empty/error/loading states and navigation placement.
+- **Align:** route permission metadata with department-scoped authorization.
+- **Do not add yet:** collaboration/workspace actions without a real backend contract.
+- **Future:** a dedicated Project Workspace only after its domain model and permissions are designed.
+
+### Current status
+🟡 Real backend-backed feature, but currently only a read-only department project catalog; collaboration/workspace behavior is not implemented.
