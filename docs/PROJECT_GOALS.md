@@ -1858,3 +1858,82 @@ Provide a secondary Help & Support area for students, professors, staff, and vis
 
 ### Current status
 🟡 Partially achieved / contact information only; transactional support workflow not implemented.
+
+
+---
+
+## 13. Notifications / About / Privacy / Tutorials
+
+### Notifications
+
+#### Current implementation observed
+- Notifications are loaded from Supabase through `notificationControllerProvider -> SharedRepository.getNotifications(userId)`.
+- Per-notification read state is persisted through `markAsRead(id)`.
+- `Mark all as read` is persisted through the repository as well.
+- The current UI supports loading, empty, error, unread styling, and broad visual categories.
+- Tapping a notification currently marks it as read, but does **not** navigate to the related course, invoice, message, security event, or academic item.
+- The current client maps backend notification type into broad client categories, so richer product-specific routing/context is not yet present.
+
+#### Decision
+- **Keep Notifications as a real product feature.**
+- Add deep-link/navigation metadata so notifications can open their source object when appropriate.
+- Target categories should align with real university events, including academic, finance, registration, messaging/community, and security.
+- Realtime/push delivery should be treated separately from the in-app notification inbox and must be implemented explicitly rather than assumed.
+- Notification preferences must control real server/client behavior before exposing detailed toggles.
+
+### About
+
+#### Current implementation observed
+- The About screen is informational and local/static.
+- It displays:
+  - Horus Portal.
+  - Hard-coded version `v1.0.0`.
+  - Horus University.
+  - `GT-AXE Team`.
+  - Flutter / Dart.
+  - Supabase.
+  - A static copyright line.
+
+#### Decision
+- Keep About as a secondary Settings item.
+- App version/build should come from application package metadata rather than a hard-coded display string.
+- Technical stack details are optional product information and should not be treated as authoritative university content unless intentionally approved.
+- University/legal ownership wording must be reviewed before release.
+
+### Privacy Policy
+
+#### Current implementation observed
+- The Privacy Policy is stored as hard-coded Arabic and English strings in the Flutter source.
+- The screen claims specific data practices, security controls, user rights, and sharing rules.
+- It contains hard-coded contact/location data, including a privacy email and a Cairo address.
+- It shows a hard-coded "last updated" label.
+
+#### Decision
+- **Do not treat the current text as the final legal privacy policy.**
+- Privacy/legal content must be approved by the university/legal owner before production release.
+- Move policy content to an authoritative remotely maintainable source or managed configuration/CMS so legal updates do not require an app binary release.
+- The UI must not make guarantees such as deletion/export rights, third-party sharing rules, or security claims unless those guarantees are actually supported by university policy and implementation.
+- Contact information and last-updated date must be authoritative, not hard-coded placeholders.
+- Keep the Privacy Policy route, but classify its current content as draft/product placeholder pending formal approval.
+
+### Tutorials
+
+#### Current implementation observed
+- Tutorials are three hard-coded cards:
+  - Navigating Horus.
+  - Degree Planning.
+  - E-Payment Guide.
+- The play icon has no tap handler and no video/content destination.
+- No tutorial content, playback, progress, or help article workflow is implemented.
+
+#### Decision
+- Remove Tutorials from primary navigation.
+- Do not present the current screen as a functioning tutorial center.
+- If help content is added later, merge it into the broader **Help Center** rather than maintaining a separate empty Tutorials product.
+- Future help content may include searchable articles, contextual guides, videos, and FAQs, but only when real content is available.
+
+### Current status
+- Notifications: 🟡 Real backend feature, incomplete action/deep-link experience.
+- About: 🟡 Informational screen, requires dynamic metadata and release-content review.
+- Privacy Policy: 🔴 Current text is not production-authoritative legal content.
+- Tutorials: 🔴 Presentation-only placeholder; remove from primary navigation.
