@@ -1734,191 +1734,255 @@ When a rule conflicts with a temporary work item, preserve the engineering rule 
 
 ---
 
-# 51. KNOWN CONTRACT RISKS
+# 51. CONTRACT VERIFICATION BEFORE CHANGE
 
-The repository has previously shown schema-contract inconsistencies.
+Known historical inconsistencies must never be treated as permanent assumptions.
 
-Examples that must be verified before related work:
+Before changing a contract, verify the current implementation that directly governs it.
 
-```text
-courses.name vs courses.name_en/name_ar
-courses.credits vs courses.credit_hours
-course prerequisites
-posts.department_id
-post_comments.parent_id
-shared_files.college_id
-support_tickets
-department/college name fields
-```
+Relevant contracts may include:
 
-Treat these as audit targets, not assumptions.
+- schema names and types;
+- DTO/model fields;
+- repository inputs and outputs;
+- route parameters;
+- permission names;
+- localization keys;
+- storage paths;
+- RPC/function signatures;
+- public feature APIs.
 
-Check the current repository because they may have been corrected since this file was written.
+Do not copy historical bug lists into this constitution.
+
+If a prior audit, TODO, or document reports a mismatch, verify whether it still exists before acting on it.
+
+When a real mismatch is confirmed, fix or report it within task scope using the canonical source of truth for that contract.
 
 ---
 
 # 52. USER DATA PROTECTION
 
-Never expose sensitive profile fields merely because a user is authenticated.
+Access to user data must follow least exposure and purpose limitation.
 
-Public or directory profile interfaces should return only intentionally public fields.
+Authentication alone does not authorize access to sensitive profile or institutional data.
 
-Authorization must distinguish between:
+Interfaces must distinguish between scopes such as:
 
 - self;
-- public profile;
-- teaching staff;
+- intentionally public profile;
+- teaching staff access;
 - academic administration;
 - privileged administration.
+
+Expose only the fields required for the current workflow.
+
+Public or directory experiences must use intentionally public data contracts rather than unrestricted profile rows.
+
+Sensitive fields must not be copied unnecessarily into logs, analytics, route state, local preferences, or caches.
+
+When the required visibility is unclear, default to private until the product contract explicitly defines otherwise.
 
 ---
 
 # 53. ADMINISTRATION SECURITY
 
-Horus Control must use least privilege.
+Administrative access must follow least privilege.
 
-An administrative user should receive only capabilities required by their permissions.
+Access to Horus Control or an administrative screen does not imply unrestricted backend capability.
 
-Being able to access the Control application does not automatically grant unrestricted database access.
+Every privileged action must be independently authorized according to the canonical permission model.
 
-Every privileged action should be independently authorized.
+Administrative workflows should:
 
-Critical operations should create audit records.
+- validate actor permissions;
+- validate target scope;
+- validate requested state transitions;
+- enforce server-side authorization;
+- create audit context for critical actions.
+
+Avoid broad “admin” bypasses when narrower permissions can express the required capability.
+
+Administrative UI must reflect authorization state, but backend enforcement remains authoritative.
 
 ---
 
 # 54. AUDITABILITY
 
-Important administrative and financial operations should produce audit events.
+Important privileged, financial, and sensitive state changes should produce auditable events.
 
-Examples:
+Audit events should capture the minimum context needed to reconstruct what happened, such as:
 
-- role changes;
-- account suspension;
-- grade publication;
-- enrollment overrides;
-- payment state changes;
-- sensitive record changes.
+- actor;
+- action;
+- target;
+- timestamp;
+- result/status;
+- relevant request or correlation identifier where appropriate.
 
-Audit information should include appropriate actor, action, target, and timestamp without storing unnecessary secrets.
+Do not store unnecessary secrets or sensitive payloads in audit records.
 
----
+Audit logging must be tamper-resistant from ordinary client paths.
 
-# 55. FUTURE MONOREPO DIRECTION
+Examples of commonly auditable actions include role changes, account suspension, grade publication, enrollment overrides, payment state changes, and sensitive administrative updates.
 
-When Horus is split into separate clients, the preferred direction is:
-
-```text
-horus/
-├── apps/
-│   ├── campus/
-│   └── control/
-│
-├── packages/
-│   ├── horus_core/
-│   ├── horus_auth/
-│   ├── horus_models/
-│   ├── horus_api/
-│   ├── horus_permissions/
-│   ├── horus_design_system/
-│   ├── horus_localization/
-│   └── horus_utils/
-│
-├── supabase/
-├── docs/
-└── tooling/
-```
-
-Do not migrate to this structure casually during unrelated tasks.
-
-The migration must be performed as a dedicated verified phase.
+Auditability must support accountability without becoming a duplicate copy of sensitive application data.
 
 ---
 
-# 56. DO NOT DUPLICATE CAMPUS AND CONTROL LOGIC
+# 55. FUTURE REPOSITORY SPLIT AND MONOREPO MIGRATION
 
-When splitting applications:
+A future split into multiple applications or packages must be treated as an explicit migration program, not a routine refactor.
 
-Do not copy common source files into both apps.
+A possible target structure may include separate application and shared-package boundaries, but no exact folder layout is mandatory until the migration is approved.
 
-Move genuinely shared functionality into packages.
+Any migration must define:
 
-However, do not put administrative-only functionality in packages shipped unnecessarily to Campus.
+- application boundaries;
+- shared-package ownership;
+- dependency direction;
+- build and release strategy;
+- environment/configuration strategy;
+- migration order;
+- validation checkpoints;
+- rollback/recovery expectations where relevant.
 
-Maintain clear security and domain boundaries.
+Do not introduce speculative monorepo scaffolding during unrelated tasks.
+
+Prefer incremental migration that keeps the current application working at every stage.
+
+The target structure should emerge from verified ownership and dependency needs, not from a template copied in advance.
+
+---
+
+# 56. SHARED LOGIC ACROSS MULTIPLE CLIENTS
+
+When multiple Horus clients exist, genuinely shared logic should be extracted deliberately rather than copied between applications.
+
+Good candidates for shared packages include stable contracts and foundations such as:
+
+- authentication primitives;
+- permission primitives;
+- shared models;
+- API contracts;
+- localization foundations;
+- design-system foundations;
+- reusable utilities with clear ownership.
+
+Do not move client-specific or administrative-only capabilities into shared packages merely to reduce duplication.
+
+Do not force similar-looking UI or workflows into one shared implementation when their behavior, security, or lifecycle differs.
+
+Shared code must reduce duplication without weakening domain or security boundaries.
 
 ---
 
 # 57. DEFINITION OF DONE
 
-A task is not complete merely because code was written.
+A task is complete only when the requested scope is implemented and the relevant verification has been performed.
 
-Before reporting completion:
+Before reporting completion, confirm the applicable subset of:
 
 - requested behavior exists;
 - architecture remains coherent;
-- no unrelated behavior was changed;
-- formatting passes;
-- analyzer passes where applicable;
+- unrelated behavior was not changed;
+- formatting is valid;
+- static analysis passes;
 - relevant tests pass;
 - database validation passes when applicable;
-- security implications were checked;
-- no sensitive data was introduced;
+- security implications were reviewed;
+- no sensitive data or secrets were introduced;
+- generated output is current when relevant;
 - final diff was reviewed;
-- documentation was updated when needed.
+- required documentation was updated.
+
+Not every task requires every validation type.
+
+Use the validations appropriate to the change and report any missing verification precisely.
+
+Code written without relevant validation is implementation progress, not automatically completion.
 
 ---
 
 # 58. FINAL REPORT REQUIREMENT
 
-After completing any substantial task, provide a concise engineering report containing:
+After any substantial task, provide a concise factual engineering report.
+
+Include only relevant sections from:
 
 ## Completed
-What was actually changed.
+What was actually implemented.
 
 ## Files Changed
 Important files created, modified, moved, or deleted.
 
 ## Architecture
-Any structural decisions made.
+Structural or ownership decisions that changed.
 
 ## Database
-Migrations, policies, functions, tables, or contracts affected.
+Migrations, policies, functions, tables, storage, or contracts affected.
 
 ## Security
-Security implications and authorization changes.
+Authorization, privacy, or security implications.
 
 ## Validation
-Commands and tests actually executed, including results.
+Commands, tests, builds, and checks actually executed, including their results.
 
 ## Remaining Issues
-Known relevant issues that were intentionally not included in the task.
+Relevant blockers or out-of-scope issues intentionally left unresolved.
 
-Never hide failures or incomplete work.
+Do not include empty ceremonial sections when they add no value.
+
+Never hide failures, skipped checks, or incomplete work.
+
+The report must distinguish implementation from verification.
 
 ---
 
 # 59. WHEN UNCERTAIN
 
-Do not invent behavior.
+Do not invent project behavior, contracts, or architecture.
 
-Inspect the repository.
+Inspect the minimum relevant source of truth needed to resolve the uncertainty.
 
-Prefer existing project conventions unless they violate this constitution or the explicit task.
+Prefer existing local conventions unless they conflict with:
 
-When several valid implementations exist, choose the one with:
+- this constitution;
+- the explicit user task;
+- a verified product decision;
+- security or data-integrity requirements.
+
+When several valid implementations exist, prefer the option with:
 
 1. clearer ownership;
 2. lower coupling;
 3. stronger typing;
 4. easier testing;
 5. safer security boundaries;
-6. lower long-term maintenance cost.
+6. lower long-term maintenance cost;
+7. less unnecessary complexity.
+
+If uncertainty cannot be resolved from the relevant code or contract, report the uncertainty rather than silently guessing.
 
 ---
 
 # 60. CORE PRINCIPLE
 
-Every change must leave Horus easier to understand, safer to operate, and easier to extend than it was before.
+Every change must leave Horus easier to understand, safer to operate, and easier to extend within the requested scope.
+
+The engineering constitution exists to guide how work is performed, not to create work by itself.
+
+Prefer:
+
+- correctness over shortcuts;
+- verified contracts over assumptions;
+- least privilege over convenience;
+- clear ownership over architectural ceremony;
+- focused changes over opportunistic refactors;
+- durable solutions over temporary bypasses;
+- truthful validation over optimistic claims.
 
 Do not trade long-term project integrity for short-term convenience.
+
+Do not use long-term architecture goals as justification for unrelated work.
+
+Implement what was requested, follow the established engineering rules, verify the relevant behavior, and stop when the task is complete.
