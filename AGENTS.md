@@ -197,31 +197,45 @@ Never manually edit generated files unless the generation system explicitly requ
 
 # 6. LARGE SCREEN POLICY
 
-Large Flutter screens must not contain the entire feature implementation.
+Large Flutter screens should coordinate feature sections, not own the entire feature implementation.
 
-A screen should primarily coordinate layout and feature components.
+A screen should primarily:
 
-Extract:
+- compose layout and feature sections;
+- connect presentation state to the UI;
+- pass clear inputs and callbacks;
+- coordinate screen-level navigation and interaction.
 
-- reusable widgets;
-- sections;
-- dialogs;
-- sheets;
-- forms;
-- controllers;
-- state;
-- formatters;
-- validators;
-- data transformations;
-- business rules.
+Do not keep business rules, raw data access, DTO mapping, permission resolution, complex validation, or heavy data transformation inside screen widgets when those responsibilities belong elsewhere in the existing architecture.
 
-Avoid enormous private widget methods such as:
+Extract code when doing so improves at least one of:
+
+- ownership clarity;
+- readability;
+- testability;
+- reuse;
+- state isolation;
+- rebuild boundaries.
+
+Do not extract code merely to reduce line count.
+
+Avoid oversized private widget methods such as:
 
 ```dart
 Widget _buildEverything(...)
 ```
 
-Prefer dedicated widgets with clear inputs.
+Prefer dedicated widgets or sections with clear inputs when the extracted unit has a meaningful responsibility.
+
+Do not perform fake refactors by moving a large screen into one equally large helper or `widgets.dart` file.
+
+Do not over-fragment simple one-off UI into excessive tiny files when keeping it local is clearer.
+
+Keep state ownership as close as practical to the behavior that uses it, while following the project's approved state-management pattern.
+
+When performance matters, prefer smaller rebuild scopes and focused listeners, but do not introduce complexity for premature optimization.
+
+Large-screen decomposition must preserve behavior, styling, navigation, state flow, and feature contracts unless the task explicitly requires changing them.
 
 ---
 
@@ -229,11 +243,17 @@ Prefer dedicated widgets with clear inputs.
 
 Horus uses feature-oriented architecture.
 
-New functionality must belong to the feature that owns it.
+Code should live with the feature that owns the behavior.
+
+Prefer clear ownership over architectural ceremony.
 
 Do not create random global folders for feature-specific code.
 
-Preferred conceptual structure:
+Feature boundaries are more important than making every feature folder look identical.
+
+Use layers only when they provide real value. Do not create empty or ceremonial `data`, `domain`, `usecases`, `services`, or other layers solely to imitate a pattern.
+
+Preferred conceptual structure when the feature complexity justifies it:
 
 ```text
 feature/
@@ -255,15 +275,47 @@ feature/
     └── controllers/
 ```
 
-The exact structure may adapt to the existing codebase, but responsibilities must remain separated.
+Dependency direction should remain clear:
+
+```text
+Presentation
+    ↓
+Application / Domain
+    ↓
+Repository Contract
+    ↓
+Data / Supabase
+```
+
+Presentation code must not depend directly on raw database implementation details when an existing repository/application boundary exists.
+
+Data-layer code must not depend on presentation code.
+
+Domain logic should remain independent from Flutter widgets and concrete Supabase implementation details whenever practical.
+
+Cross-feature dependencies must use clear, minimal contracts rather than importing another feature's internal presentation or implementation details.
+
+Features must not form circular dependencies.
+
+Each feature should expose only the minimum contract required by other parts of the application.
+
+Any architectural migration to a different pattern must be explicit, planned, and performed as a dedicated or clearly scoped migration rather than emerging accidentally during unrelated work.
+
+The exact internal structure may adapt to the existing codebase, but ownership, dependency direction, and responsibility boundaries must remain clear.
 
 ---
 
 # 8. SHARED CODE RULE
 
-Code belongs in shared/core packages only when it is genuinely reusable.
+Code belongs in shared/core only when it represents genuinely shared behavior, contracts, or foundations.
 
-Do not move feature-specific logic into `core` merely to reduce duplication.
+Do not move feature-specific logic into `core` or `shared` merely to reduce duplication.
+
+Similarity alone is not enough reason to create shared code.
+
+Before extracting shared code, verify that the consumers share the same responsibility and contract rather than only similar syntax or UI structure.
+
+When two features have similar code but different behavior, ownership, lifecycle, permissions, or future evolution, prefer keeping the implementations local.
 
 Shared code may include:
 
@@ -271,19 +323,26 @@ Shared code may include:
 - Supabase setup;
 - authentication infrastructure;
 - common error types;
-- localization;
+- localization foundations;
 - reusable UI foundations;
 - app-wide configuration;
 - shared domain primitives;
-- permissions infrastructure.
+- permissions infrastructure;
+- stable cross-feature contracts.
 
-Feature-specific rules stay inside the feature.
+Feature-specific business rules must stay inside the owning feature.
+
+Avoid turning `core`, `shared`, `utils`, or `common` into catch-all directories for code with unclear ownership.
+
+Do not generalize code prematurely. Prefer duplication over a bad abstraction when the shared contract is not yet clear.
+
+When shared code is introduced, keep its public API minimal and avoid leaking feature-specific assumptions into it.
 
 ---
 
-# 9. FUTURE HORUS APPLICATION ARCHITECTURE
+# 9. FUTURE MULTI-APPLICATION ARCHITECTURE
 
-The repository is expected to evolve toward:
+Horus is expected to evolve toward multiple clients:
 
 ```text
 Horus Platform
@@ -291,13 +350,33 @@ Horus Platform
 └── Horus Control
 ```
 
-`Horus Campus` serves academic users such as:
+This is a strategic direction, not an instruction to split the repository during unrelated work.
+
+The current application remains the authoritative implementation until the user explicitly requests a migration phase.
+
+## Horus Campus
+
+`Horus Campus` serves academic and day-to-day university users such as:
 
 - students;
 - professors;
 - lecturers;
 - teaching assistants;
 - academic advisors.
+
+Typical Campus-owned experiences include:
+
+- courses and course workspaces;
+- registration;
+- grades and academic records;
+- attendance;
+- schedules;
+- messaging;
+- Digital ID;
+- student-facing library services;
+- scholarships and student services.
+
+## Horus Control
 
 `Horus Control` serves management and operational roles such as:
 
@@ -308,13 +387,75 @@ Horus Platform
 - academic coordinator;
 - registrar;
 - finance;
-- library;
+- library administration;
 - dormitory administration;
 - security administration.
 
-Do not prematurely duplicate shared code between these applications.
+Typical Control-owned capabilities include:
 
-Shared functionality must eventually be extracted into reusable packages.
+- administrative workflows;
+- user and role management;
+- academic management;
+- financial operations;
+- library administration;
+- operational dashboards;
+- audit and system administration.
+
+## Domain Ownership
+
+Every capability should be classified as one of:
+
+- Campus-owned;
+- Control-owned;
+- shared foundation;
+- backend-only.
+
+Examples:
+
+```text
+Messaging              -> Campus
+Student registration   -> Campus
+Role administration    -> Control
+Payment settlement     -> Backend / Control
+Authentication         -> Shared foundation
+Permission contracts   -> Shared foundation
+Audit infrastructure   -> Backend / Control
+```
+
+Shared does not mean unrestricted.
+
+Shared packages should contain only genuinely shared contracts, primitives, and foundations.
+
+Do not place administrative-only capabilities into packages shipped unnecessarily to Campus.
+
+Application separation is not a security boundary by itself.
+
+RLS, permissions, and trusted backend authorization must continue to enforce access independently of which client exposes a screen.
+
+## No Premature Split
+
+AI agents must not create `apps/campus`, `apps/control`, shared packages, duplicate clients, or a monorepo migration unless the user explicitly requests that migration phase.
+
+Do not prepare for the split through speculative duplication or unrelated architectural changes.
+
+## Migration Preconditions
+
+A future split should begin only as an explicit migration task with:
+
+1. defined domain boundaries;
+2. dependency inventory;
+3. shared-package ownership;
+4. build and release strategy;
+5. environment and configuration strategy;
+6. migration order;
+7. behavior and security validation;
+8. rollback or recovery planning where appropriate.
+
+Prefer incremental extraction with a working application at every stage rather than a single big-bang migration.
+
+Share contracts deliberately; separate capabilities aggressively.
+
+The future split must improve ownership, security, deployment independence, and maintainability. If a proposed split increases coupling, duplicates sensitive logic, or adds complexity without clear operational benefit, do not perform it.
 
 ---
 
