@@ -1,0 +1,93 @@
+name: Bug report
+description: Report a reproducible Horus defect
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for non-security bugs. Do not disclose vulnerabilities, credentials, tokens, or private data here. Security issues must follow SECURITY.md.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the defect clearly.
+      placeholder: What is broken?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Flutter / UI
+        - Authentication
+        - Academic
+        - Enrollment / registration
+        - Messaging / social
+        - Institutional
+        - Supabase / database
+        - RLS / RBAC / permissions
+        - Storage
+        - CI/CD / tooling
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      description: Provide the smallest reliable sequence that reproduces the issue.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Horus version / commit
+      placeholder: v1.0.0 or commit SHA
+
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      placeholder: Android / iOS / Web / Windows / macOS / Linux
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Remove secrets, tokens, credentials, and private user data before attaching anything.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Confirmation
+      options:
+        - label: I checked that this is not a security vulnerability.
+          required: true
+        - label: I removed secrets, credentials, tokens, and private user data from this report.
+          required: true
