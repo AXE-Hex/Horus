@@ -1,204 +1,338 @@
-# HORUS
+<!--
+  HORUS README
+  Product entry point for the Horus University Operating Platform.
+  Keep product status in docs/PROJECT_GOALS.md and engineering rules in AGENTS.md.
+-->
+
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=220&color=0:071426,45:0B2545,75:B58D3B,100:E0B75B&text=HORUS&fontColor=FFFFFF&fontSize=64&fontAlignY=38&desc=University%20Operating%20Platform&descAlignY=58&descSize=20&animation=fadeIn" width="100%" alt="Horus banner">
+</p>
 
 <div align="center">
 
-<img src="assets/images/Logo_light.png" width="170" alt="Horus logo">
+<img src="assets/images/Logo_light.png" width="155" alt="Horus logo">
 
-# University Operating Platform
+<br>
 
-### One academic ecosystem. One authoritative backend. Multiple institutional domains.
+<img src="https://readme-typing-svg.demolab.com?font=Inter&weight=700&size=22&duration=2800&pause=900&color=B58D3B&center=true&vCenter=true&width=900&lines=One+academic+ecosystem.;One+authoritative+backend.;Multiple+institutional+domains.;Built+as+a+platform%2C+not+a+collection+of+screens." alt="Horus animated description">
 
-**Horus App** — Flutter client  
-**Horus Backend** — Supabase Auth · PostgreSQL · RLS · Storage · Realtime · RPCs · Versioned migrations
+<br><br>
+
+<a href="https://flutter.dev">
+  <img src="https://img.shields.io/badge/Flutter-Client-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter">
+</a>
+<a href="https://supabase.com">
+  <img src="https://img.shields.io/badge/Supabase-Backend-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase">
+</a>
+<a href="https://www.postgresql.org">
+  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL">
+</a>
+<a href="https://riverpod.dev">
+  <img src="https://img.shields.io/badge/Riverpod-State-0EA5E9?style=for-the-badge&logo=dart&logoColor=white" alt="Riverpod">
+</a>
+
+<br>
+
+<img src="https://img.shields.io/badge/Feature%20Domains-15-0B2545?style=flat-square" alt="15 feature domains">
+<img src="https://img.shields.io/badge/DB%20Migrations-23-0B2545?style=flat-square" alt="23 database migrations">
+<img src="https://img.shields.io/badge/Storage%20Buckets-4-0B2545?style=flat-square" alt="4 storage buckets">
+<img src="https://img.shields.io/badge/CI%2FCD%20Workflows-3-0B2545?style=flat-square" alt="3 CI/CD workflows">
+<img src="https://img.shields.io/badge/Engineering%20Rules-60-B58D3B?style=flat-square" alt="60 engineering rules">
+
+<br><br>
+
+<img src="https://cdn.simpleicons.org/flutter/02569B" height="34" alt="Flutter">
+&nbsp;&nbsp;
+<img src="https://cdn.simpleicons.org/dart/0175C2" height="34" alt="Dart">
+&nbsp;&nbsp;
+<img src="https://cdn.simpleicons.org/supabase/3FCF8E" height="34" alt="Supabase">
+&nbsp;&nbsp;
+<img src="https://cdn.simpleicons.org/postgresql/4169E1" height="34" alt="PostgreSQL">
+&nbsp;&nbsp;
+<img src="https://cdn.simpleicons.org/githubactions/2088FF" height="34" alt="GitHub Actions">
+&nbsp;&nbsp;
+<img src="https://cdn.simpleicons.org/docker/2496ED" height="34" alt="Docker">
+
+<br><br>
+
+<strong>Horus App</strong> · Flutter / Dart  
+<strong>Horus Backend</strong> · Supabase Auth / PostgreSQL / RLS / Storage / Realtime / RPCs
 
 </div>
 
 ---
 
-## Executive Overview
+<div align="center">
 
-**Horus is a large-scale university operating platform, not a single-purpose student app.**
+### Explore Horus
 
-It is designed to unify the digital surface of a university across academic operations, student services, institutional data, communication, identity, authorization, finance, and administrative workflows.
+[**Platform**](#platform-at-a-glance) ·
+[**Product Domains**](#product-domains) ·
+[**Architecture**](#system-architecture) ·
+[**Security**](#security-architecture) ·
+[**Backend**](#supabase-backend) ·
+[**CI/CD**](#cicd) ·
+[**Development**](#local-development) ·
+[**Docs**](#documentation-map)
 
-The platform is built around a strict architectural separation:
+</div>
 
-```text
-Horus App
-Flutter / Dart
-        │
-        │ typed client contracts
-        ▼
-Horus Backend
-Supabase / PostgreSQL
-        │
-        ├── Authentication
-        ├── Authorization
-        ├── Academic data
-        ├── Institutional data
-        ├── Registration
-        ├── Grades
-        ├── Messaging
-        ├── Finance
-        ├── Storage
-        ├── Realtime
-        └── System services
-```
+---
 
-The Flutter application presents workflows.
+# Platform at a Glance
 
-The backend remains authoritative for identity, data integrity, permissions, privileged operations, academic state, and financial state.
+> [!IMPORTANT]
+> **Horus is not a single-purpose student application.**  
+> It is a university operating platform spanning academic operations, identity, authorization, institutional data, registration, communication, finance, storage, and administrative workflows.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### 📱 Horus App
+
+The user-facing Flutter client.
+
+- Responsive product UI
+- Riverpod application state
+- GoRouter navigation
+- Slang localization
+- Feature-oriented architecture
+- Typed repository boundaries
+- Permission-aware workflows
+- Android / iOS / Web / Desktop scaffolding
+
+</td>
+<td width="50%" valign="top">
+
+### 🟩 Horus Backend
+
+The authoritative Supabase backend.
+
+- Supabase Auth
+- PostgreSQL
+- Canonical RBAC
+- Row Level Security
+- RPCs / database functions
+- Storage access contracts
+- Realtime foundations
+- Versioned migrations
+
+</td>
+</tr>
+</table>
+
+The core architectural rule is simple:
+
+> **The app presents workflows. The backend decides truth.**
+
+Identity, data integrity, permissions, privileged operations, academic state, and financial state remain backend-authoritative.
 
 ---
 
 # Platform Scale
 
-At the repository level, Horus currently contains:
+| Dimension | Repository state |
+| :--- | ---: |
+| 🧩 Flutter feature domains | **15** |
+| 🗃️ Supabase migrations | **23** |
+| 📦 Storage buckets with explicit contracts | **4** |
+| ⚙️ GitHub Actions workflows | **3** |
+| 🖥️ Flutter platform scaffolds | **6** |
+| 📜 Engineering constitution sections | **60** |
+| 🔐 Authorization model | **RBAC + RLS + scoped RPCs** |
+| 🎯 Product source of truth | **docs/PROJECT_GOALS.md** |
+| 🧭 Engineering source of truth | **AGENTS.md** |
 
-| Dimension | Current repository |
-| --- | ---: |
-| Flutter feature domains | **15** |
-| Supabase migrations | **23** |
-| Storage buckets with explicit contracts | **4** |
-| GitHub Actions workflows | **3** |
-| Supported Flutter platform scaffolds | **6** |
-| Engineering constitution sections | **60** |
-| Backend model | PostgreSQL + RLS + RBAC + RPC |
-| Product reference | `docs/PROJECT_GOALS.md` |
-| Engineering reference | `AGENTS.md` |
+### Feature domains
 
-Current feature domains:
+<div align="center">
 
-```text
-academic
-auth
-colleges
-enrollment
-feed
-home
-institutional
-messaging
-onboarding
-profiles
-settings
-shared
-splash
-students
-welcome
-```
+`academic` ·
+`auth` ·
+`colleges` ·
+`enrollment` ·
+`feed` ·
+`home` ·
+`institutional` ·
+`messaging` ·
+`onboarding` ·
+`profiles` ·
+`settings` ·
+`shared` ·
+`splash` ·
+`students` ·
+`welcome`
 
-This structure reflects a platform with multiple bounded domains rather than a collection of disconnected screens.
+</div>
 
 ---
 
-# Product Surface
+# Product Domains
 
-Horus brings together several university systems inside one application architecture.
+<table>
+<tr>
+<td width="33%" valign="top">
 
-## Identity & Account
+### 🎓 Academic
 
-- authentication;
-- session restoration;
-- password recovery;
-- private profile access;
-- self-service profile updates;
-- account preferences;
-- user session visibility;
-- Digital ID foundation.
+- Course catalog
+- Enrollment state
+- Schedules
+- Exam schedules
+- Attendance
+- Grades
+- Transcript
+- Academic progress
+- Prerequisites
+- Office hours
 
-## Academic Operations
+</td>
+<td width="33%" valign="top">
 
-- course catalog;
-- course enrollment state;
-- schedules;
-- exam schedules;
-- attendance;
-- grades;
-- transcript;
-- academic progress;
-- prerequisites;
-- office hours;
-- professor relationships;
-- teaching-assistant relationships;
-- virtual-class backend foundation.
+### 🪪 Identity
 
-## Registration & Advising
+- Authentication
+- Session restoration
+- Password recovery
+- Profile access
+- Account preferences
+- Session visibility
+- Digital ID foundation
 
-- course selection;
-- prerequisite validation;
-- section and subsection selection;
-- registration requests;
-- advisor review;
-- advisor assignment;
-- scoped approval workflows;
-- registration state tracking.
+</td>
+<td width="33%" valign="top">
 
-## University & Institutional Data
+### 🧭 Registration
 
-- colleges;
-- departments;
-- deans and department leadership;
-- academic staff;
-- institutional directories;
-- department projects;
-- university information;
-- college and department navigation.
+- Course selection
+- Prerequisite validation
+- Section selection
+- Registration requests
+- Advisor review
+- Advisor assignment
+- Approval workflows
 
-## Community & Communication
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
 
-- university social feed;
-- posts;
-- comments;
-- likes;
-- announcements;
-- forums;
-- direct/group conversation foundations;
-- conversation membership;
-- message history;
-- notifications.
+### 🏛️ Institutional
 
-## Student Finance
+- Colleges
+- Departments
+- Leadership
+- Academic staff
+- Institutional directory
+- Department projects
+- University information
 
-- invoices;
-- payment-related records;
-- installment schedules;
-- scholarship data;
-- scholarship application foundations.
+</td>
+<td width="33%" valign="top">
 
-Authoritative settlement is intentionally not controlled by Flutter. Payment completion belongs to trusted backend workflows.
+### 💬 Community
 
-## Library
+- University feed
+- Posts
+- Comments
+- Likes
+- Announcements
+- Forums
+- Conversations
+- Notifications
 
-The backend includes foundations for:
+</td>
+<td width="33%" valign="top">
 
-- library catalog;
-- borrowing;
-- reservations;
-- reading history.
+### 💳 Finance
 
-Client exposure remains governed by product readiness and authorization.
+- Invoices
+- Payment records
+- Installment schedules
+- Scholarships
+- Scholarship applications
+- Trusted-backend settlement boundary
 
-## Online Exams
+</td>
+</tr>
+<tr>
+<td width="33%" valign="top">
 
-The backend contains restricted foundations for:
+### 📚 Library
 
-- exams;
-- exam questions;
-- answer options;
-- attempts;
-- answers;
-- anti-cheat events;
-- similarity reports.
+- Catalog foundations
+- Borrowing
+- Reservations
+- Reading history
 
-These backend capabilities are not automatically exposed in the client. Secure frontend activation requires an explicit workflow and security design.
+</td>
+<td width="33%" valign="top">
+
+### 🧪 Online Exams
+
+- Exams
+- Questions
+- Attempts
+- Answers
+- Anti-cheat events
+- Similarity reports
+
+</td>
+<td width="33%" valign="top">
+
+### 🛡️ Platform Services
+
+- RBAC
+- RLS
+- Storage
+- Realtime
+- Audit foundations
+- CI/CD
+- Validation tooling
+
+</td>
+</tr>
+</table>
+
+> [!NOTE]
+> A backend table or migration does **not** automatically mean a complete client feature exists.  
+> Horus distinguishes between implemented flows, partial flows, backend foundations, and future work in [`docs/PROJECT_GOALS.md`](docs/PROJECT_GOALS.md).
 
 ---
 
 # System Architecture
 
-## Client Architecture — Horus App
+```mermaid
+flowchart TB
+    U["Users<br/>Students · Faculty · Leadership · Operations"]
 
-The Flutter client is organized around feature ownership.
+    subgraph APP["HORUS APP · Flutter / Dart"]
+        UI["Presentation<br/>Responsive UI · Localization · Accessibility"]
+        STATE["Application State<br/>Riverpod · Controllers · Typed State"]
+        DOMAIN["Application / Domain Logic<br/>Rules · Validation · Orchestration"]
+        REPO["Repositories<br/>Typed Data Contracts"]
+        UI --> STATE --> DOMAIN --> REPO
+    end
+
+    subgraph BACKEND["HORUS BACKEND · Supabase"]
+        AUTH["Auth<br/>Identity · Sessions"]
+        DB["PostgreSQL<br/>Academic · Social · Finance · Messaging"]
+        SEC["Authorization<br/>RBAC · RLS · Scoped RPCs"]
+        STORAGE["Storage<br/>Private + Public Buckets"]
+        RT["Realtime<br/>Scoped Subscriptions"]
+    end
+
+    U --> UI
+    REPO --> AUTH
+    REPO --> DB
+    REPO --> STORAGE
+    REPO --> RT
+    SEC --> DB
+    AUTH --> SEC
+```
+
+### Preferred dependency direction
 
 ```text
 UI
@@ -212,42 +346,63 @@ Repository
 Supabase / API / Storage
 ```
 
-The client is responsible for:
+The client is responsible for presentation, interaction, and orchestration.
 
-- responsive presentation;
-- navigation;
-- localization;
-- typed application state;
-- user interaction;
-- client-side validation;
-- calling authorized backend contracts;
-- presenting permission-aware workflows.
-
-The client is **not** trusted to decide security-sensitive state.
-
-Examples:
-
-- hiding a button is not authorization;
-- route visibility is not database security;
-- a client cannot assign itself a privileged role;
-- a client cannot mark an invoice as paid;
-- a client cannot bypass RLS because a screen expects more data;
-- a client cannot turn private institutional data into public data.
+It is **not** trusted to decide security-sensitive or authoritative institutional state.
 
 ---
 
-## Backend Architecture — Supabase
+# Horus App
 
-Supabase provides the authoritative platform backend.
+<div align="center">
 
-### Authentication
+<img src="https://img.shields.io/badge/Flutter-Application-02569B?style=for-the-badge&logo=flutter&logoColor=white">
+<img src="https://img.shields.io/badge/Dart-Language-0175C2?style=for-the-badge&logo=dart&logoColor=white">
+<img src="https://img.shields.io/badge/Riverpod-State-0EA5E9?style=for-the-badge">
+<img src="https://img.shields.io/badge/GoRouter-Navigation-5C2D91?style=for-the-badge">
 
-Supabase Auth owns identity and sessions.
+</div>
 
-Authentication is centralized across:
+The Flutter application owns:
 
-- sign-in;
-- sign-out;
+- adaptive and responsive presentation;
+- navigation;
+- localization;
+- typed state management;
+- client-side validation;
+- feature orchestration;
+- loading / empty / error UX;
+- permission-aware presentation;
+- authorized backend calls.
+
+It does **not** own backend truth.
+
+> [!WARNING]
+> Hiding a button is not authorization.  
+> Route visibility is not database security.  
+> A client cannot grant itself a role, mark an invoice as paid, or widen its own data access.
+
+---
+
+# Supabase Backend
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/Supabase-Platform-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white">
+<img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white">
+<img src="https://img.shields.io/badge/RLS-Enforced-B58D3B?style=for-the-badge">
+<img src="https://img.shields.io/badge/RBAC-Canonical-0B2545?style=for-the-badge">
+
+</div>
+
+Supabase is the authoritative backend foundation for Horus.
+
+## Authentication
+
+Supabase Auth owns identity and session lifecycle:
+
+- sign in;
+- sign out;
 - session restoration;
 - password recovery;
 - token lifecycle;
@@ -261,17 +416,17 @@ Authorization answers:
 
 > **What is this user allowed to do?**
 
-Those concerns remain deliberately separate.
+Horus treats these as separate responsibilities.
 
-### PostgreSQL
+## PostgreSQL
 
-The schema is versioned through:
+The schema is versioned under:
 
 ```text
 supabase/migrations/
 ```
 
-Current migration history covers:
+The migration history currently covers:
 
 ```text
 identity
@@ -293,15 +448,26 @@ storage access
 security remediation
 ```
 
-The ordered migrations are the schema authority.
-
-Historical migrations are not rewritten casually. Corrections are introduced through forward migrations.
+The ordered migrations are the database source of truth.
 
 ---
 
-# Authorization Model
+# Security Architecture
 
-Horus uses a canonical RBAC foundation:
+```mermaid
+flowchart LR
+    CLIENT["Flutter Client"] --> AUTH["Supabase Auth"]
+    CLIENT --> API["Typed Repository Calls"]
+    AUTH --> ID["Authenticated Identity"]
+    ID --> RBAC["Canonical RBAC"]
+    RBAC --> PERM["Permissions"]
+    API --> RLS["PostgreSQL RLS"]
+    PERM --> RLS
+    RLS --> DATA["Authorized Rows / Operations"]
+    CLIENT -. never trusted for .-> DATA
+```
+
+## Canonical RBAC
 
 ```text
 role_definitions
@@ -310,11 +476,9 @@ permissions
 role_permissions
 ```
 
-Roles group capabilities.
+Roles group capabilities. Permissions authorize actions.
 
-Permissions authorize actions.
-
-Examples of capability-oriented permissions include:
+Examples:
 
 ```text
 grades.read
@@ -327,19 +491,11 @@ students.assign_advisor
 users.manage_roles
 ```
 
-The application should not rely on hard-coded role assumptions when a permission contract can express the capability directly.
+## Row Level Security
 
----
+**Client-side permissions are UX. RLS is security.**
 
-# Row Level Security
-
-Client-side permissions are UX.
-
-**RLS is security.**
-
-Client-accessible database operations are governed by PostgreSQL/Supabase authorization rules.
-
-Policies consider boundaries such as:
+Policies may enforce:
 
 - ownership;
 - institutional scope;
@@ -352,32 +508,35 @@ Policies consider boundaries such as:
 - account state;
 - guest restrictions.
 
-A modified client must still fail when attempting an unauthorized read or write.
+A modified or malicious client must still fail when attempting unauthorized access.
 
 ---
 
 # Storage Architecture
 
-Horus defines explicit storage contracts.
+| Bucket | Visibility | Purpose |
+| :--- | :---: | :--- |
+| 👤 `avatars` | Public read | Profile images |
+| 🖼️ `post_media` | Private | Social post media |
+| 💬 `chat_media` | Private | Conversation attachments |
+| 📚 `course_files` | Private | Course and academic files |
 
-| Bucket | Visibility | Primary use |
-| --- | --- | --- |
-| `avatars` | Public read | User profile images |
-| `post_media` | Private | Social post media |
-| `chat_media` | Private | Conversation attachments |
-| `course_files` | Private | Course and academic files |
+Private access is controlled through ownership, membership, course authorization, metadata contracts, and signed URLs where appropriate.
 
-Private storage uses scoped access rules based on ownership, membership, course authorization, metadata, and signed URLs where appropriate.
+Full contract:
 
-Storage access is documented separately in:
-
-[`docs/STORAGE_ACCESS.md`](docs/STORAGE_ACCESS.md)
+**[`docs/STORAGE_ACCESS.md`](docs/STORAGE_ACCESS.md)**
 
 ---
 
-# State Management
+# Application Architecture
 
-**Riverpod is the approved application state-management system.**
+<details open>
+<summary><strong>🧠 State Management — Riverpod</strong></summary>
+
+<br>
+
+Riverpod is the approved application state-management system.
 
 The project uses:
 
@@ -388,145 +547,133 @@ The project uses:
 - `riverpod_lint`;
 - `flutter_hooks` for widget-local lifecycle concerns.
 
-The architecture intentionally avoids mixing multiple competing application state-management systems.
+Horus intentionally avoids mixing multiple competing application state-management systems.
 
----
+</details>
 
-# Navigation
+<details>
+<summary><strong>🧭 Navigation — GoRouter</strong></summary>
 
-Horus uses **GoRouter** for navigation.
+<br>
 
 Navigation is treated as a contract, not only a screen transition mechanism.
 
-Sensitive routes must remain:
+Sensitive routes are expected to remain:
 
 - permission-aware;
 - fail-closed;
-- deep-link safe where required;
+- deep-link-safe where required;
 - compatible with reload/restoration;
 - backed by server-side authorization.
 
-The backend remains authoritative even when the route guard allows entry.
+</details>
 
----
+<details>
+<summary><strong>🌍 Localization — Slang</strong></summary>
 
-# Localization
+<br>
 
-Horus uses **Slang** as its localization system.
-
-Current localization infrastructure includes:
+Localization infrastructure includes:
 
 - Arabic;
 - English;
 - German;
 - Chinese.
 
-The UI is designed to account for:
+Layouts are designed to tolerate RTL, text expansion, interpolation, pluralization, and different language ordering.
 
-- RTL;
-- longer translated text;
-- pluralization;
-- interpolation;
-- layout expansion;
-- language-specific word order.
+Language availability does not imply complete translation parity.
 
-Language support is not considered complete merely because a locale file exists; translation parity remains a quality requirement.
+</details>
 
----
+<details>
+<summary><strong>🎨 Design System</strong></summary>
 
-# Design System
+<br>
 
-Horus has a dedicated design system rather than screen-by-screen visual styling.
-
-It defines:
+The design system defines:
 
 - brand identity;
-- light and dark behavior;
+- theme behavior;
 - color tokens;
 - typography;
 - spacing;
 - radii;
-- shadows/elevation;
-- interaction states;
-- motion guidance;
+- elevation;
+- semantic states;
 - responsive behavior;
 - accessibility expectations;
-- component foundations.
+- component foundations;
+- motion guidance.
 
-Reference:
+See **[`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md)**.
 
-[`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md)
-
-The goal is consistency without forcing every feature into the same layout.
+</details>
 
 ---
 
-# Responsive Strategy
+# Responsive Product Strategy
 
-The interface is designed around adaptive behavior rather than one fixed viewport.
+<div align="center">
 
-Primary form factors:
+| Compact | Medium | Expanded |
+| :---: | :---: | :---: |
+| 📱 Phone | 📲 Tablet | 🖥️ Desktop / Wide Web |
+| Focused navigation | Adaptive two-pane | Dense institutional workspace |
+| Touch-first | Hybrid | Keyboard / pointer aware |
 
-```text
-Compact   → phone
-Medium    → tablet
-Expanded  → desktop / wide web
-```
+</div>
 
-Responsive decisions consider:
+Horus does not treat responsiveness as scaling one phone screen up and down.
 
-- content density;
-- master/detail layouts;
-- touch vs pointer interaction;
-- keyboard navigation;
-- bounded forms;
-- data-heavy academic screens;
-- feed layouts;
-- app-shell behavior.
+Layouts may change hierarchy, density, panes, navigation, and interaction model according to the form factor.
 
 ---
 
 # Platform Targets
 
-The repository contains Flutter targets for:
+<div align="center">
 
-- Android;
-- iOS;
-- Web;
-- Windows;
-- macOS;
-- Linux.
+<img src="https://img.shields.io/badge/Android-Target-3DDC84?style=flat-square&logo=android&logoColor=white">
+<img src="https://img.shields.io/badge/iOS-Target-000000?style=flat-square&logo=apple&logoColor=white">
+<img src="https://img.shields.io/badge/Web-Target-4285F4?style=flat-square&logo=googlechrome&logoColor=white">
+<img src="https://img.shields.io/badge/Windows-Target-0078D4?style=flat-square&logo=windows&logoColor=white">
+<img src="https://img.shields.io/badge/macOS-Target-000000?style=flat-square&logo=apple&logoColor=white">
+<img src="https://img.shields.io/badge/Linux-Target-FCC624?style=flat-square&logo=linux&logoColor=black">
 
-A platform directory does **not** automatically imply production readiness.
+</div>
 
-Current automated build validation focuses primarily on Android and Web, while the remaining platforms still require their own release configuration, identifiers, signing, packaging, and target-specific verification.
+The repository contains Flutter scaffolding for all six targets.
+
+> [!CAUTION]
+> A platform directory does **not** mean that target is production-ready. Current automated build validation is focused primarily on Android and Web; other targets still require target-specific release validation, signing, packaging, and identifiers.
 
 ---
 
 # Technology Stack
 
-| Responsibility | Technology |
-| --- | --- |
-| Application | Flutter |
-| Language | Dart |
-| State management | Riverpod |
-| Widget-local lifecycle | Flutter Hooks |
-| Navigation | GoRouter |
-| Backend platform | Supabase |
-| Database | PostgreSQL |
-| Authentication | Supabase Auth |
-| Authorization | RBAC + PostgreSQL RLS |
-| Storage | Supabase Storage |
-| Realtime | Supabase Realtime |
-| Localization | Slang |
-| Code generation | build_runner |
-| Riverpod generation | riverpod_generator |
-| UI motion | flutter_animate |
-| Image caching | cached_network_image |
-| Video | video_player + Chewie |
-| Preferences | shared_preferences |
-| Static analysis | flutter_lints + custom_lint + riverpod_lint |
-| CI/CD | GitHub Actions |
+<div align="center">
+
+| Layer | Technology |
+| :--- | :--- |
+| 📱 Application | Flutter |
+| 🎯 Language | Dart |
+| 🧠 State | Riverpod |
+| 🪝 Local lifecycle | Flutter Hooks |
+| 🧭 Routing | GoRouter |
+| 🟩 Backend | Supabase |
+| 🐘 Database | PostgreSQL |
+| 🔑 Identity | Supabase Auth |
+| 🛡️ Authorization | RBAC + PostgreSQL RLS |
+| 📦 Storage | Supabase Storage |
+| ⚡ Realtime | Supabase Realtime |
+| 🌍 Localization | Slang |
+| 🧬 Code generation | build_runner + Riverpod Generator |
+| ✨ Motion | flutter_animate |
+| 🧪 Quality | flutter_lints + custom_lint + riverpod_lint |
+| ⚙️ Automation | GitHub Actions |
+
+</div>
 
 ---
 
@@ -534,44 +681,44 @@ Current automated build validation focuses primarily on Android and Web, while t
 
 ```text
 Horus/
-├── AGENTS.md
-├── README.md
+├── AGENTS.md                    # 60-rule engineering constitution
+├── README.md                    # Platform entry point
 ├── pubspec.yaml
+│
 ├── lib/
-│   ├── core/
-│   ├── features/
-│   │   ├── academic/
-│   │   ├── auth/
-│   │   ├── colleges/
-│   │   ├── enrollment/
-│   │   ├── feed/
-│   │   ├── home/
-│   │   ├── institutional/
-│   │   ├── messaging/
-│   │   ├── onboarding/
-│   │   ├── profiles/
-│   │   ├── settings/
-│   │   ├── shared/
-│   │   ├── splash/
-│   │   ├── students/
-│   │   └── welcome/
-│   └── main.dart
+│   ├── core/                    # App-wide infrastructure
+│   └── features/                # 15 feature domains
+│       ├── academic/
+│       ├── auth/
+│       ├── colleges/
+│       ├── enrollment/
+│       ├── feed/
+│       ├── home/
+│       ├── institutional/
+│       ├── messaging/
+│       ├── onboarding/
+│       ├── profiles/
+│       ├── settings/
+│       ├── shared/
+│       ├── splash/
+│       ├── students/
+│       └── welcome/
 │
 ├── supabase/
-│   ├── migrations/
-│   ├── tests/
+│   ├── migrations/              # 23 versioned migrations
+│   ├── tests/                   # Database / authorization validation
 │   ├── config.toml
 │   └── README.md
 │
-├── test/
-├── tool/
-├── scripts/
-├── docs/
-├── .github/
-│   └── workflows/
-│       ├── ci.yml
-│       ├── security.yml
-│       └── release.yml
+├── test/                        # Flutter/Dart tests
+├── tool/                        # Repository verification tooling
+├── scripts/                     # Database / repository utilities
+├── docs/                        # Product + architecture references
+│
+├── .github/workflows/
+│   ├── ci.yml
+│   ├── security.yml
+│   └── release.yml
 │
 ├── android/
 ├── ios/
@@ -585,17 +732,21 @@ Horus/
 
 # Engineering Constitution
 
-Horus maintains a dedicated engineering constitution:
+<div align="center">
 
-[`AGENTS.md`](AGENTS.md)
+<img src="https://img.shields.io/badge/AGENTS.md-60%20Durable%20Rules-B58D3B?style=for-the-badge" alt="60 engineering rules">
 
-It contains **60 durable engineering rules** covering:
+</div>
+
+[`AGENTS.md`](AGENTS.md) is the engineering constitution of Horus.
+
+It defines how engineering work must be performed across:
 
 - task scope;
 - architecture;
-- code ownership;
-- large-file refactoring;
-- state management;
+- ownership;
+- refactoring;
+- Riverpod;
 - database contracts;
 - migrations;
 - RLS;
@@ -609,20 +760,27 @@ It contains **60 durable engineering rules** covering:
 - localization;
 - navigation;
 - logging;
-- validation;
 - dependencies;
-- definition of done;
-- truthful completion reporting.
+- validation;
+- definition of done.
 
-The constitution is deliberately not a backlog.
-
-It defines **how work must be performed**, not **what task should be started next**.
+> [!IMPORTANT]
+> `AGENTS.md` is **not a backlog**.  
+> It defines engineering behavior and constraints, not which task should be started next.
 
 ---
 
 # CI/CD
 
-Horus currently includes three GitHub Actions workflows:
+<div align="center">
+
+<img src="https://github.com/AXE-Hex/Horus/actions/workflows/ci.yml/badge.svg" alt="CI">
+<img src="https://github.com/AXE-Hex/Horus/actions/workflows/security.yml/badge.svg" alt="Security">
+<img src="https://github.com/AXE-Hex/Horus/actions/workflows/release.yml/badge.svg" alt="Release">
+
+</div>
+
+The repository includes:
 
 ```text
 .github/workflows/
@@ -631,12 +789,12 @@ Horus currently includes three GitHub Actions workflows:
 └── release.yml
 ```
 
-The repository validation pipeline covers relevant combinations of:
+Validation covers relevant combinations of:
 
 - lockfile-enforced dependency installation;
 - generated-code verification;
 - formatting;
-- Flutter analyzer;
+- Flutter analysis;
 - custom lint;
 - Flutter tests;
 - coverage output;
@@ -646,13 +804,10 @@ The repository validation pipeline covers relevant combinations of:
 - Android debug build;
 - Web release build;
 - secret scanning;
-- vulnerability scanning;
-- configuration scanning;
+- vulnerability/configuration scanning;
 - tagged Web release artifacts.
 
-Detailed behavior:
-
-[`docs/CI_CD.md`](docs/CI_CD.md)
+See **[`docs/CI_CD.md`](docs/CI_CD.md)**.
 
 ---
 
@@ -662,50 +817,49 @@ Detailed behavior:
 
 Use versions compatible with the checked-in lockfile and CI configuration.
 
-Primary tooling:
+- Flutter
+- Dart
+- Git
+- Node / npm
+- Docker-compatible runtime for local Supabase
 
-- Flutter;
-- Dart;
-- Git;
-- Node/npm;
-- Docker-compatible runtime for local Supabase.
-
-## Clone
+### 1. Clone
 
 ```bash
 git clone https://github.com/AXE-Hex/Horus.git
 cd Horus
 ```
 
-## Install dependencies
+### 2. Install dependencies
 
 ```bash
 flutter pub get --enforce-lockfile
 ```
 
-## Configure environment
+### 3. Configure environment
 
 ```bash
 cp .env.example .env
 ```
 
-At minimum configure:
+Set at minimum:
 
 ```env
 SUPABASE_URL=...
 SUPABASE_PUBLISHABLE_KEY=...
 ```
 
-Never place a Supabase secret or `service_role` key in Flutter.
+> [!WARNING]
+> Never use a Supabase secret or `service_role` key in the Flutter client.
 
-## Generate code
+### 4. Generate code
 
 ```bash
 dart run build_runner build
 dart run slang
 ```
 
-## Run
+### 5. Run Horus
 
 ```bash
 flutter run --dart-define-from-file=.env
@@ -715,10 +869,6 @@ flutter run --dart-define-from-file=.env
 
 # Local Supabase
 
-The local database is reconstructed from versioned migrations.
-
-Typical local flow:
-
 ```bash
 npx supabase start
 npx supabase db reset --local
@@ -726,164 +876,164 @@ npx supabase test db --local
 npx supabase db lint --local
 ```
 
-Development identities and expected access are documented in:
+Local identities and expected access are documented in:
 
-[`docs/DEVELOPMENT_ACCOUNTS.md`](docs/DEVELOPMENT_ACCOUNTS.md)
+**[`docs/DEVELOPMENT_ACCOUNTS.md`](docs/DEVELOPMENT_ACCOUNTS.md)**
 
-Those credentials are local fixtures only.
+Development credentials are fixtures only and must never be reused in production.
 
 ---
 
-# Full Repository Verification
+# Repository Verification
 
-The repository includes a verification entry point:
+<div align="center">
+
+<img src="https://img.shields.io/badge/Verification-tool%2Fverify.sh-0B2545?style=for-the-badge&logo=gnubash&logoColor=white">
+
+</div>
+
+Run the repository verification entry point:
 
 ```bash
 bash tool/verify.sh
 ```
 
-The checked-in script and CI workflow are authoritative for current verification behavior.
-
-The project deliberately avoids documenting stale command lists as permanent truth when tooling evolves.
+The checked-in verification script and CI workflows are authoritative for the current validation sequence.
 
 ---
 
 # Documentation Map
 
-| Document | Responsibility |
-| --- | --- |
-| [`AGENTS.md`](AGENTS.md) | Engineering constitution |
-| [`PROJECT_GOALS.md`](docs/PROJECT_GOALS.md) | Canonical product scope, decisions, status, and future direction |
-| [`DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Product design system |
-| [`DATABASE_CONTRACT.md`](docs/DATABASE_CONTRACT.md) | Flutter ↔ Supabase data contract |
-| [`DATABASE_INVENTORY.md`](docs/DATABASE_INVENTORY.md) | Generated database catalog snapshot |
-| [`RLS_MATRIX.md`](docs/RLS_MATRIX.md) | Database authorization matrix |
-| [`STORAGE_ACCESS.md`](docs/STORAGE_ACCESS.md) | Storage access contract |
-| [`CI_CD.md`](docs/CI_CD.md) | CI/CD and release behavior |
-| [`DEVELOPMENT_ACCOUNTS.md`](docs/DEVELOPMENT_ACCOUNTS.md) | Local development identities |
-| [`SCREEN_INVENTORY.md`](docs/SCREEN_INVENTORY.md) | Screen and route inventory |
+| Reference | Purpose |
+| :--- | :--- |
+| 🧭 [`AGENTS.md`](AGENTS.md) | Engineering constitution |
+| 🎯 [`PROJECT_GOALS.md`](docs/PROJECT_GOALS.md) | Canonical product scope, status, decisions, and future direction |
+| 🎨 [`DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Product design language |
+| 🔗 [`DATABASE_CONTRACT.md`](docs/DATABASE_CONTRACT.md) | Flutter ↔ Supabase contract |
+| 🗃️ [`DATABASE_INVENTORY.md`](docs/DATABASE_INVENTORY.md) | Generated database catalog snapshot |
+| 🛡️ [`RLS_MATRIX.md`](docs/RLS_MATRIX.md) | Authorization matrix |
+| 📦 [`STORAGE_ACCESS.md`](docs/STORAGE_ACCESS.md) | Storage contract |
+| ⚙️ [`CI_CD.md`](docs/CI_CD.md) | CI/CD and release behavior |
+| 🧪 [`DEVELOPMENT_ACCOUNTS.md`](docs/DEVELOPMENT_ACCOUNTS.md) | Local development identities |
+| 🖥️ [`SCREEN_INVENTORY.md`](docs/SCREEN_INVENTORY.md) | Screen and route inventory |
 
-Historical evidence may also exist under `docs/archive/`.
-
-Archived reports are historical records, not current product requirements.
+Historical evidence may exist under `docs/archive/`. Archived reports are historical records, not current requirements.
 
 ---
 
 # Strategic Direction
 
-The current repository is one Flutter application backed by one authoritative Supabase backend.
+```mermaid
+flowchart TB
+    P["Horus Platform"]
+    P --> C["Horus Campus"]
+    P --> O["Horus Control"]
 
-The approved long-term direction may evolve into:
+    C --> C1["Students"]
+    C --> C2["Professors"]
+    C --> C3["Lecturers / TAs"]
+    C --> C4["Academic Advisors"]
 
-```text
-Horus Platform
-├── Horus Campus
-└── Horus Control
+    O --> O1["Rector / Deans"]
+    O --> O2["Department Leadership"]
+    O --> O3["Registrar / Finance"]
+    O --> O4["Library / Operations"]
+
+    P --> B["One authoritative backend"]
 ```
 
 ### Horus Campus
 
-Primary users:
-
-- students;
-- professors;
-- lecturers;
-- teaching assistants;
-- academic advisors.
+Academic-facing client direction for students and teaching roles.
 
 ### Horus Control
 
-Primary users:
+Institutional and operational client direction for privileged administrative roles.
 
-- rector;
-- deans;
-- department leadership;
-- registrars;
-- finance roles;
-- library administration;
-- security/operations roles.
-
-This is a strategic architecture direction, not an instruction to split the current codebase prematurely.
-
-No duplicate clients, monorepo migration, or speculative package extraction should happen unless that phase is explicitly approved.
+> [!NOTE]
+> This is a strategic direction, **not** an instruction to split the repository prematurely. No duplicate client, monorepo migration, or speculative package extraction should happen without an explicitly approved migration phase.
 
 ---
 
 # Product Truth vs Implementation Truth
 
-Horus deliberately distinguishes between:
-
 | State | Meaning |
-| --- | --- |
-| **Implemented** | Backed by real application and data behavior |
-| **Partial** | Existing flow requires further product or technical completion |
-| **Backend foundation** | Schema/contracts exist while frontend exposure remains intentionally incomplete |
-| **Future** | Approved direction that must not be fabricated in UI |
+| :--- | :--- |
+| ✅ **Implemented** | Backed by real application and data behavior |
+| 🟡 **Partial** | Existing flow still needs product or technical completion |
+| 🧱 **Backend foundation** | Schema/contracts exist while frontend exposure remains intentionally incomplete |
+| 🔭 **Future** | Approved direction that must not be fabricated in UI |
 
-The canonical feature-by-feature state lives in:
+Canonical status:
 
-[`docs/PROJECT_GOALS.md`](docs/PROJECT_GOALS.md)
+**[`docs/PROJECT_GOALS.md`](docs/PROJECT_GOALS.md)**
 
-This separation prevents the platform from presenting a database table, placeholder screen, or future concept as a finished product feature.
+Horus intentionally separates implemented capability from future ambition.
 
 ---
 
 # Production Readiness
 
-Horus already contains substantial production-oriented engineering:
+<table>
+<tr>
+<td width="50%" valign="top">
 
-- centralized authentication;
-- canonical RBAC;
-- database-enforced RLS;
-- forward-only migration discipline;
-- typed repository boundaries;
-- scoped RPC/database functions;
-- private Storage contracts;
-- structured state management;
-- feature-oriented architecture;
-- automated CI;
-- security workflows;
-- application tests;
-- database tests;
-- local verification tooling;
-- responsive Flutter architecture;
-- design-system documentation;
-- product-goal documentation;
-- explicit engineering governance.
+### ✅ Production-oriented foundations
 
-The repository still avoids claiming universal production completeness.
+- Centralized authentication
+- Canonical RBAC
+- Database-enforced RLS
+- Forward migration discipline
+- Typed repository boundaries
+- Scoped RPCs/functions
+- Private storage contracts
+- Automated CI
+- Security workflows
+- Application tests
+- Database tests
+- Verification tooling
+- Design system
+- Product documentation
+- Engineering governance
 
-Examples requiring further explicit completion include:
+</td>
+<td width="50%" valign="top">
 
-- final production application identifiers;
-- signing and store release configuration;
-- full release validation for every desktop/mobile target;
-- selected product flows still marked partial in `PROJECT_GOALS.md`;
-- provider-verified payment settlement;
-- safe client activation of backend-only domains such as online exams;
-- complete localization parity;
-- finalized production deployment ownership and environment design.
+### 🚧 Explicitly not overclaimed
 
-This distinction is intentional.
+- Final production identifiers
+- Signing / store release configuration
+- Full validation for every platform
+- Partial product flows
+- Provider-verified payment settlement
+- Secure frontend activation of online exams
+- Full localization parity
+- Final production deployment ownership
 
-**Horus documents what exists, what is partial, and what remains future work separately.**
+</td>
+</tr>
+</table>
+
+> Horus documents **what exists**, **what is partial**, and **what is future** separately.
 
 ---
 
-# Security Principles
+# Engineering Principles
+
+<div align="center">
 
 ```text
-Correctness before convenience
-Backend authority before UI assumptions
-Permissions before hard-coded roles
-RLS before client trust
-Least privilege before broad access
-Typed contracts before raw maps
-Forward migrations before manual database drift
-Validation before completion claims
+Correctness        > Convenience
+Backend authority  > UI assumptions
+Permissions        > Hard-coded roles
+RLS                > Client trust
+Least privilege    > Broad access
+Typed contracts    > Raw maps
+Forward migrations > Manual drift
+Validation         > Optimistic claims
 ```
 
-These are enforced in detail through `AGENTS.md` and the database contracts.
+</div>
 
 ---
 
@@ -901,13 +1051,17 @@ Unauthorized redistribution, resale, publication, or reuse of protected project 
 
 ---
 
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&height=150&section=footer&color=0:071426,55:0B2545,100:B58D3B" width="100%" alt="">
+</p>
+
 <div align="center">
 
-# HORUS
+## HORUS
 
-### A university platform engineered as a system, not assembled as a collection of screens.
+### A university platform engineered as a system — not assembled as a collection of screens.
 
-**Flutter at the edge. Supabase at the core.  
-Typed contracts between them. Security underneath them.**
+**Flutter at the edge · Supabase at the core**  
+**Typed contracts between them · Security underneath them**
 
 </div>
