@@ -2102,3 +2102,114 @@ The existing screens may remain as implementation routes during migration, but n
 
 ### Current status
 🟡 Core academic records, action plan, schedules, exams, and attendance are backed by real data; the main remaining problem is fragmented information architecture and duplicated navigation around the grade domain.
+
+---
+
+## 16. Legacy Routes / Navigation Consolidation
+
+### Product goal
+Keep navigation aligned with the product decisions already recorded in this document, remove duplicate entry points, and prevent legacy or placeholder routes from being treated as independent features.
+
+### Current implementation observed
+
+#### Home / Feed duplication
+- `HomeScreen` currently renders `FeedScreen` directly.
+- `/home` therefore opens the live social feed.
+- `/feed` separately opens the same `FeedScreen`.
+- Both routes represent the same product destination and should not remain equal first-class navigation entries.
+
+#### Welcome duplication
+- `/` and `/welcome` both render the same `WelcomeScreen`.
+- This is a route alias rather than two different product screens.
+
+#### Professor Chat
+- `/professor-chat` opens `ProfessorChatScreen`.
+- The current screen is only an empty/no-data placeholder and does not implement a separate professor messaging workflow.
+- The canonical Messaging product already exists at `/conversations` and `/conversations/:conversationId`.
+
+#### Forums
+- `/forums` is still registered and reads the existing forums list.
+- The current screen only lists forum records and does not open a complete community experience.
+- This conflicts with the earlier product decision that the old Forums concept should become a future unified Communities experience rather than remain a separate product beside Messaging.
+
+#### Tutorials
+- `/tutorials` is still registered even though the current screen is static presentation-only content with no playable/openable tutorial behavior.
+- Earlier product review already decided that Tutorials should leave primary navigation and later merge into a real Help Center only when real content exists.
+
+#### Biometrics route naming
+- `/biometrics` opens the generic `SecurityScreen`.
+- Biometric authentication is not currently implemented as a complete backend/device security feature.
+- The route name therefore overstates the feature and is inconsistent with the actual screen.
+
+#### Academic route fragmentation
+- `/grades`, `/subject-result`, `/transcript`, and `/progress` remain separate implementation routes.
+- These routes use the same academic-record domain and are already planned to converge under one Academic Records experience.
+- `/schedule` and `/exam-schedule` are similarly separate implementation routes that should be presented under one Schedule area.
+- Working routes should not be deleted before consolidated replacement navigation exists.
+
+#### Specialization Projects permission metadata
+- `/specialization-projects` is currently mapped in the route guard to course permissions.
+- The real data authorization is department-scoped in the backend.
+- Route metadata should be aligned with the real department authorization contract rather than implying course enrollment is the security boundary.
+
+### Decisions
+
+#### Canonical routes
+- **Canonical social destination:** `/home`.
+- Treat `/feed` as a legacy alias and retire it from normal navigation after internal links are migrated.
+- Keep only one canonical Welcome destination; `/welcome` may remain temporarily as a compatibility alias but should not appear as a separate product destination.
+
+#### Messaging consolidation
+- Retire `ProfessorChatScreen` as a separate product.
+- Professor/student/course/community messaging must use the unified Messaging system.
+- `/professor-chat` should eventually redirect into the canonical conversations flow or be removed after callers are migrated.
+
+#### Community consolidation
+- Do not maintain Forums and Communities as two separate products.
+- Remove `/forums` from primary navigation.
+- Keep legacy forum data only as migration/reference data until the future Communities domain is explicitly designed and implemented.
+- Do not fabricate a Community detail/feed workflow from the current list-only screen.
+
+#### Tutorials / Help
+- Remove `/tutorials` from primary navigation.
+- Keep the current route only temporarily if needed for compatibility while callers are removed.
+- Future tutorials belong inside a real Help Center with actual articles/videos/actions.
+
+#### Security route naming
+- Do not advertise `/biometrics` as a real biometric feature.
+- The current Security screen should be reached through a neutral security/account-security destination.
+- A true biometrics route should only exist after device authentication behavior, persistence, failure handling, and security policy are implemented.
+
+#### Academic consolidation
+- Navigation should expose **Academic Records** rather than four equal grade-related destinations.
+- Navigation should expose **Schedule** with class/exam subviews rather than two equal top-level destinations.
+- Existing implementation routes may remain temporarily during migration.
+- Remove legacy top-level entries only after consolidated destinations fully preserve functionality.
+
+#### Route authorization
+- Client route permissions are a navigation convenience only; Supabase RLS/RPC remains the security authority.
+- Route permission metadata must describe the same domain boundary enforced by the backend.
+- Fix the specialization-projects route metadata so it no longer implies course permissions control department-project access.
+
+### Keep / merge / remove decisions
+- **Keep:** `/home`, canonical Messaging routes, account/security, real academic data routes during migration.
+- **Merge:** grade/progress/transcript destinations into Academic Records navigation.
+- **Merge:** class + exam schedule into one Schedule navigation area.
+- **Retire alias:** `/feed` after internal navigation migration.
+- **Retire separate feature:** `/professor-chat`.
+- **Remove from primary navigation:** `/forums`, `/tutorials`.
+- **Rename/reframe:** `/biometrics` to neutral security until actual biometrics exists.
+- **Compatibility only:** duplicate Welcome route until callers are migrated.
+- **Align:** route permission metadata for department projects with the backend authorization model.
+
+### Implementation rule for AI agents
+This section is a product/navigation decision record, not authorization to perform a broad route deletion refactor automatically.
+- Preserve working behavior while migrating callers.
+- Change one route family at a time.
+- Add redirect/compatibility handling where needed.
+- Update route-guard tests with every route contract change.
+- Do not weaken RLS, permissions, or backend checks to make route migration easier.
+- Do not implement the future separate Admin App unless explicitly requested.
+
+### Current status
+🟡 The router still contains duplicate and legacy entry points. Product direction is now defined; implementation cleanup remains a future controlled migration.
