@@ -1488,42 +1488,62 @@ A successful commit or code edit is not evidence that the feature works.
 
 ---
 
-# 41. NO SECRET MODIFICATIONS
+# 41. INTEGRITY OF VALIDATION AND SAFEGUARDS
 
-Do not:
+Do not weaken the project merely to obtain a passing result.
 
-- disable tests to obtain green status;
-- delete failing tests without justification;
+Never:
+
+- disable tests to make CI green;
+- delete failing tests without technical justification;
 - weaken security checks;
-- remove RLS to make queries work;
+- remove or bypass RLS to make queries succeed;
 - bypass validation;
-- suppress analyzer errors broadly;
-- replace real functionality with mocks.
+- suppress analyzer or lint errors broadly;
+- replace real functionality with mocks in production code paths;
+- hide failures instead of resolving or reporting them.
 
-Fix the root problem.
+Fix the underlying issue whenever it is within the task scope.
+
+If the root cause is outside the task scope, preserve the safeguard and report the blocker instead of bypassing it.
 
 ---
 
-# 42. COMMENTS
+# 42. COMMENTS AND CODE EXPLANATION
 
-Comments should explain why, not restate obvious code.
+Comments should explain intent, constraints, or non-obvious reasoning.
 
-Avoid excessive comments.
+Do not use comments to restate obvious code.
 
-Document:
+Prefer self-explanatory names and structure over excessive commentary.
+
+Use comments for:
 
 - non-obvious business constraints;
 - security assumptions;
-- architectural decisions;
-- unusual workarounds.
+- architectural boundaries;
+- compatibility requirements;
+- unusual workarounds;
+- temporary constraints with a clear reason.
+
+Do not leave stale comments that no longer match the implementation.
+
+Do not use comments as a substitute for proper documentation when a decision affects multiple files or features.
 
 ---
 
 # 43. NAMING
 
-Names must communicate intent.
+Names must communicate domain intent clearly.
 
-Avoid generic names such as:
+Prefer names that describe:
+
+- the owned concept;
+- the action performed;
+- the state represented;
+- the responsibility of the type or function.
+
+Avoid vague names such as:
 
 ```text
 data
@@ -1532,11 +1552,11 @@ helper2
 temp
 newFile
 managerThing
+utils2
+misc
 ```
 
-Prefer domain names.
-
-Examples:
+Prefer domain-oriented names such as:
 
 ```text
 EnrollmentRepository
@@ -1545,60 +1565,95 @@ StudentRegistrationState
 RolePermissionResolver
 ```
 
+Do not encode temporary implementation history into permanent names.
+
+Follow the local naming conventions of the affected feature unless there is an explicit migration plan.
+
 ---
 
-# 44. DEAD CODE
+# 44. DEAD CODE AND OBSOLETE IMPLEMENTATIONS
 
-Do not retain obsolete duplicate implementations indefinitely.
+Do not keep obsolete, duplicate, or superseded implementations indefinitely.
 
-After a successful migration:
+After a successful and verified migration, remove code that is no longer needed, including:
 
-- remove unused imports;
-- remove dead code;
-- remove abandoned widgets;
-- remove obsolete services;
-- update documentation.
+- unused imports;
+- unreachable code;
+- abandoned widgets;
+- superseded services;
+- duplicate implementations;
+- obsolete compatibility layers whose migration is complete.
 
-But never delete code merely because it appears unused without checking references and runtime usage.
+Never delete code merely because it appears unused.
+
+Before removal, verify relevant references, generated usage, runtime registration, routing, reflection-like patterns, and configuration where applicable.
+
+Dead-code cleanup must remain within task scope and must not become an unrelated refactor.
 
 ---
 
 # 45. DEPENDENCY POLICY
 
-Do not add packages unnecessarily.
+Dependencies must be introduced deliberately.
 
-Before introducing a dependency:
+Before adding a package:
 
-1. determine whether current dependencies already solve the problem;
-2. check maintenance and compatibility;
-3. understand platform impact;
-4. avoid packages for trivial utilities.
+1. confirm the problem cannot be solved cleanly with existing project dependencies or platform capabilities;
+2. verify maintenance status and compatibility;
+3. evaluate platform support;
+4. understand security and transitive dependency impact;
+5. avoid packages for trivial utilities;
+6. verify licensing when relevant;
+7. confirm the dependency fits the current architecture.
 
-Large architectural dependencies require strong justification.
+Do not add multiple libraries that solve the same core responsibility without an explicit architectural reason.
+
+Pin or constrain dependency versions appropriately; avoid unconstrained dependencies when predictable builds matter.
+
+Large architectural dependencies require a dedicated decision and migration plan.
+
+Removing or replacing a dependency must preserve behavior and be validated across affected platforms.
 
 ---
 
 # 46. DOCUMENTATION
 
-Major architecture changes must update relevant documentation.
+Documentation must describe the current implemented system and its approved operating rules.
 
-Documentation must describe the current system, not an aspirational system that does not yet exist.
+Do not present planned, hypothetical, partial, or retired behavior as if it already exists.
 
-If implementation and README disagree, correct the documentation as part of the appropriate task.
+Architecture or contract changes must update the documentation that governs or explains them.
+
+Use the correct document for the correct purpose:
+
+- `AGENTS.md` defines how engineering work must be performed;
+- `PROJECT_GOALS.md` defines product direction, feature decisions, priorities, and implementation intent;
+- audit/backlog documents track discovered issues, temporary remediation items, and current work;
+- README files describe the current project and usage at an appropriate level.
+
+Do not place temporary defects, current bug lists, or implementation backlogs into this engineering constitution.
+
+When implementation and documentation disagree, verify the current system and update the appropriate documentation rather than assuming the documentation is authoritative.
 
 ---
 
 # 47. GIT CHANGE DISCIPLINE
 
-Keep changes logically grouped.
+Keep changes logically grouped and easy to review.
 
-Avoid formatting the entire repository during an unrelated change.
+A commit or task should contain one coherent purpose whenever practical.
 
-Do not modify generated lockfiles or platform files unless the change actually requires it.
+Do not:
+
+- format the entire repository during an unrelated task;
+- modify generated lockfiles without a dependency-related reason;
+- touch platform files without a platform-related reason;
+- include unrelated cleanup in the same change;
+- overwrite unrelated user changes.
 
 Review the final diff before considering work complete.
 
-Use:
+Use tools such as:
 
 ```bash
 git diff --check
@@ -1606,77 +1661,76 @@ git diff --check
 
 where appropriate.
 
+The final diff should make it clear why each changed file belongs to the task.
+
 ---
 
 # 48. REFACTORING LARGE FILES
 
-When the task is specifically to split oversized files:
+When a task explicitly requires decomposition of a large file, refactor incrementally and preserve behavior.
 
-Do not redesign them.
+For each file:
 
-Process each file as follows:
-
-1. understand the file;
-2. identify responsibilities;
-3. extract cohesive widgets/classes;
-4. preserve public API;
+1. understand the current responsibility and execution flow;
+2. identify meaningful responsibility boundaries;
+3. extract cohesive widgets/classes/functions;
+4. preserve public contracts;
 5. preserve state behavior;
-6. preserve UI appearance;
-7. format;
-8. analyze;
-9. test;
-10. compare behavior;
-11. continue to the next file.
+6. preserve UI appearance unless explicitly changing it;
+7. preserve navigation and side effects;
+8. format;
+9. analyze;
+10. run relevant tests;
+11. compare behavior;
+12. continue only after the current step is stable.
 
-Do not refactor all files simultaneously without intermediate verification.
+Do not split files mechanically by line count.
 
----
+Do not refactor many unrelated large files simultaneously without intermediate verification.
 
-# 49. CURRENT HIGH-PRIORITY LARGE FILES
-
-The following existing files are known candidates for decomposition:
-
-```text
-feed_screen.dart
-settings_screen.dart
-digital_id_screen.dart
-registration_screen.dart
-profile_screen.dart
-invoices_screen.dart
-create_post_screen.dart
-professor_dashboard_screen.dart
-student_dashboard_screen.dart
-```
-
-Exact current paths and sizes must be verified before modification.
-
-Do not assume this list is exhaustive.
-
-Search the repository for additional oversized source files.
+Do not combine decomposition with redesign, behavior changes, or unrelated cleanup unless explicitly requested.
 
 ---
 
-# 50. CURRENT DATABASE REMEDIATION PRIORITIES
+# 49. TEMPORARY WORK DOES NOT BELONG IN THE CONSTITUTION
 
-After structural cleanup, high-priority backend work includes:
+This file must contain durable engineering rules, not temporary project problems.
 
-1. canonical roles and permissions;
-2. profile privacy and update restrictions;
-3. missing RLS policies;
-4. Flutter ↔ SQL schema mismatches;
-5. course prerequisite schema;
-6. feed schema mismatches;
-7. support ticket schema;
-8. registration workflow policies;
-9. grade write permissions;
-10. attendance policies;
-11. notification policies;
-12. storage buckets and storage RLS;
-13. trusted financial workflows;
-14. typed repository contracts;
-15. database authorization tests.
+Do not add:
 
-Do not attempt to hide these problems with client-side workarounds.
+- current bug lists;
+- known broken screens;
+- one-time migration tasks;
+- temporary remediation priorities;
+- oversized-file inventories;
+- short-term cleanup targets;
+- feature backlogs;
+- release checklists tied to one milestone;
+- issues that may become outdated after implementation.
+
+Temporary work belongs in the appropriate product-goals, audit, backlog, issue-tracker, or task document.
+
+If a temporary problem reveals a reusable engineering lesson, encode only the durable rule here and keep the specific problem elsewhere.
+
+---
+
+# 50. SEPARATION OF POLICY, PRODUCT DECISIONS, AND WORK ITEMS
+
+Engineering policy, product direction, and current work must remain separate.
+
+Use:
+
+- `AGENTS.md` for durable engineering behavior and constraints;
+- `PROJECT_GOALS.md` for product scope, feature decisions, priorities, and approved future direction;
+- audit/backlog/task documents for current defects, remediation items, and implementation work.
+
+AI agents must not interpret this constitution as a to-do list.
+
+Rules in this file define how to think and execute when a task is assigned.
+
+They do not authorize starting unrelated work merely because a rule mentions a domain, risk, or architectural concern.
+
+When a rule conflicts with a temporary work item, preserve the engineering rule and resolve the work item within that constraint unless the user explicitly overrides the rule.
 
 ---
 
