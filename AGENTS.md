@@ -104,7 +104,7 @@ If a change cannot be directly justified by the requested task or by a blocking 
 
 # 4. PRESERVE WORKING BEHAVIOR
 
-Refactoring must preserve behavior unless behavior change is explicitly required.
+Refactoring must preserve externally observable behavior and existing contracts unless the task explicitly requires a behavior change.
 
 When performing structural refactoring:
 
@@ -114,9 +114,15 @@ When performing structural refactoring:
 - do not alter business rules;
 - do not change user-visible copy;
 - do not change permissions;
-- do not silently remove functionality.
+- do not silently remove functionality;
+- do not change public method signatures, provider contracts, repository outputs, route parameters, or model semantics unless explicitly required;
+- preserve relevant state transitions, side effects, execution order, and request/write timing unless explicitly required to change.
 
-Structural refactoring and behavioral changes must be separate whenever reasonably possible.
+Existing relevant tests should be treated as behavior contracts unless the requested task intentionally changes that behavior.
+
+If behavior changes, do not describe the work as refactoring only. The behavior change must be explicit, intentional, and reflected in the relevant tests and documentation when applicable.
+
+Structural refactoring and behavioral changes must remain separate whenever reasonably possible.
 
 ---
 
