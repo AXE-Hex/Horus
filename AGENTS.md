@@ -461,125 +461,178 @@ The future split must improve ownership, security, deployment independence, and 
 
 # 10. ONE BACKEND — MULTIPLE CLIENTS
 
-Horus Campus and Horus Control must use the same authoritative backend where appropriate.
+Horus Campus and Horus Control must consume one authoritative backend and one coherent set of business contracts.
 
-They may share:
+Clients may expose different workflows, navigation, release cycles, and capabilities, but they must not create separate sources of truth for shared institutional state.
 
-- Supabase Auth;
-- database;
-- domain contracts;
-- common models;
+The backend is authoritative for:
+
+- identity;
+- authorization;
+- academic state;
+- financial state;
+- shared institutional records;
+- audit-sensitive operations.
+
+Shared contracts may include:
+
+- Supabase Auth identity;
+- database schema contracts;
+- typed models/DTOs;
+- permission vocabulary;
 - localization foundations;
-- design primitives.
+- stable API/RPC contracts;
+- design primitives where appropriate.
 
-They must not share unrestricted administrative capabilities.
+Client separation is not a security boundary.
 
-Administrative operations must remain protected server-side.
+Security must remain enforced by RLS, permissions, trusted database functions, and secure server-side services.
+
+Do not create client-specific forks of the same business rule or conflicting schema contracts for Campus and Control.
+
+Backend changes that affect multiple clients must consider backward compatibility, migration order, and coordinated rollout when the contract changes.
+
+Privileged capabilities must remain server-authorized even when exposed only in Horus Control.
+
+Shared backend does not require identical UI or state-management structures across clients.
 
 ---
 
 # 11. DATABASE IS A CONTRACT
 
-Never guess the database schema.
+The database schema and authorization model are executable contracts, not implementation details to guess from UI code.
 
-Before writing or modifying code that interacts with Supabase:
+Before changing code that reads or writes Supabase data, inspect only the directly relevant contract and verify:
 
-1. inspect the relevant migration;
-2. verify table names;
-3. verify column names;
-4. verify column types;
-5. verify relationships;
-6. verify nullable fields;
-7. verify constraints;
-8. verify RLS policies;
-9. verify expected permissions.
+1. table/view/RPC name;
+2. column names and types;
+3. nullability and defaults;
+4. primary/foreign keys;
+5. relationship direction;
+6. constraints and enums;
+7. RLS policies;
+8. required permissions;
+9. expected insert/update/delete behavior;
+10. storage or function dependencies when relevant.
 
-Flutter models, repositories, database migrations, and RLS must agree.
+Flutter models, DTOs, repositories, database schema, RPCs, and RLS must agree on the same contract.
 
-Any mismatch must be corrected explicitly.
+Do not infer a schema from old documentation, stale generated code, or UI assumptions when the migration/schema source can be verified.
+
+When a mismatch is found, identify which side is authoritative and correct the mismatch explicitly.
+
+Do not silently compensate for schema mistakes with fragile client-side mapping hacks.
+
+Database contract checks must remain targeted to the affected data path unless evidence shows a wider inconsistency.
 
 ---
 
 # 12. DATABASE CHANGES MUST USE MIGRATIONS
 
-Never rely on undocumented manual database modifications.
+Every persistent schema or policy change must be reproducible through versioned repository-managed migrations.
 
-All schema changes must be represented as versioned migrations.
+Do not rely on undocumented manual changes in Supabase dashboards or direct production edits.
 
-Do not modify historical migrations that may already have been applied unless the task specifically concerns an unreleased clean schema.
+For released or remotely applied schemas:
 
-Prefer creating a new migration.
+- prefer a new forward migration;
+- do not rewrite historical migrations merely to make local history look cleaner;
+- preserve migration ordering;
+- make the migration safe to apply once and easy to reason about.
 
-Never use destructive reset commands against a remote or production database.
+Historical migrations may be edited only when the repository is explicitly treating the schema as unreleased/resettable and the task permits it.
 
-Never run:
+Migration files should describe one coherent change whenever practical.
 
-```text
-DROP DATABASE
-```
+Never use destructive reset commands against remote or production databases.
 
-or destructive equivalent against production.
+Never wipe remote data to resolve migration problems.
 
-Never wipe remote data to make migrations easier.
+Any required manual operational step must be documented explicitly and should be eliminated through automation when practical.
 
 ---
 
 # 13. DATABASE SAFETY
 
-Before performing destructive operations such as:
+Database changes must default to preserving user and institutional data.
+
+Before any destructive or potentially lossy operation, determine:
+
+- what data can be lost;
+- who owns that data;
+- whether the operation is reversible;
+- whether a backup or verification step is required;
+- whether dependent clients or constraints will break.
+
+Destructive operations include, but are not limited to:
 
 - DROP TABLE;
 - DROP COLUMN;
 - TRUNCATE;
 - mass DELETE;
 - destructive type conversion;
-- constraint changes capable of deleting data;
+- enum contraction;
+- constraint changes that may delete or invalidate rows;
+- replacing populated structures without migration.
 
-first determine whether the operation can cause data loss.
-
-Prefer safe migration patterns:
+Prefer expand-and-contract migrations:
 
 1. add new structure;
-2. migrate data;
-3. verify data;
+2. backfill or migrate data;
+3. verify migrated data;
 4. switch application reads/writes;
-5. remove obsolete structure later.
+5. observe correctness;
+6. remove obsolete structure in a later safe step.
+
+When data loss is intentional, it must be explicit in the task and reported clearly.
+
+Do not treat local success as proof that a destructive migration is safe for production data.
 
 ---
 
 # 14. RLS IS MANDATORY
 
-Client-side permissions are not security.
+Client-side checks are UX controls, not authorization.
 
-Every Supabase table exposed to client applications must have appropriate Row Level Security.
+Every client-accessible Supabase table, view, storage path, or sensitive RPC must have an explicit server-enforced access model.
 
-Do not solve authorization only with:
+For affected client-accessible data, verify:
 
-```dart
-if (user.isAdmin)
-```
+- RLS is enabled where applicable;
+- SELECT behavior;
+- INSERT behavior;
+- UPDATE behavior;
+- DELETE behavior;
+- ownership scope;
+- institutional scope;
+- role/permission conditions;
+- anonymous/guest behavior;
+- privileged bypass paths;
+- storage policies when files are involved.
 
-The database must independently enforce access.
+Deny by default when access is ambiguous.
 
-When a client-used table is introduced or modified, verify:
+Do not broaden RLS simply to make a client query succeed.
 
-- RLS enabled;
-- SELECT rules;
-- INSERT rules;
-- UPDATE rules;
-- DELETE rules;
-- ownership rules;
-- role/permission rules.
+Do not duplicate authorization only in Dart.
+
+When a feature needs access not currently allowed by RLS, decide whether the correct fix is:
+
+- a new scoped policy;
+- a restricted view;
+- a secure RPC/database function;
+- a trusted backend operation;
+- or no client access at all.
+
+Every authorization change should include corresponding database tests where practical.
 
 ---
 
 # 15. RBAC SOURCE OF TRUTH
 
-Horus must have one canonical authorization system.
+Horus must maintain one canonical authorization model.
 
-Roles and permissions must not diverge across multiple independent representations.
-
-The long-term authorization source of truth is:
+The canonical role/permission foundation is:
 
 ```text
 role_definitions
@@ -588,15 +641,27 @@ permissions
 role_permissions
 ```
 
-Legacy role fields must not become a second security authority.
+Legacy role fields, UI labels, cached role names, profile metadata, or route-local assumptions must not become independent security authorities.
 
-UI role information may be cached or denormalized for presentation, but security decisions must use the canonical authorization system.
+Roles group permissions.
+
+Permissions authorize capabilities.
+
+Security-sensitive decisions should resolve from the canonical authorization model or trusted backend logic derived from it.
+
+UI may cache or denormalize role information for presentation, but cached values must not override server-side authorization.
+
+When legacy authorization representations exist, treat them as migration/compatibility concerns, not a second source of truth.
+
+Any future authorization redesign must explicitly define migration from the canonical model rather than silently introducing a parallel system.
 
 ---
 
 # 16. PERMISSIONS OVER ROLE CHECKS
 
-For sensitive operations prefer permission checks such as:
+Authorize sensitive capabilities through permissions whenever practical.
+
+Prefer capability checks such as:
 
 ```text
 students.read
@@ -609,103 +674,152 @@ finance.manage
 users.manage_roles
 ```
 
-instead of hardcoding:
+instead of hardcoding role identity such as:
 
 ```text
 role == dean
 ```
 
-Roles should grant permissions.
+Roles should grant permissions; features should depend on the permissions they require.
 
-Features should depend on permissions whenever practical.
+Direct role checks are acceptable only when the role identity itself is the domain rule, not merely a shortcut for authorization.
+
+Avoid permission logic scattered across widgets.
+
+Use shared permission-resolution infrastructure and keep permission names stable, documented, and domain-oriented.
+
+When adding a new permission:
+
+- define its exact capability;
+- avoid overlapping or vague names;
+- wire it into the canonical RBAC model;
+- update RLS/backend enforcement where relevant;
+- test both allowed and denied behavior.
 
 ---
 
 # 17. PRIVILEGED OPERATIONS
 
-Never place Supabase `service_role` credentials inside:
+Privileged credentials and privileged authority must never be shipped to client applications.
 
-- Flutter;
-- Android;
-- iOS;
-- Web;
-- Windows;
-- Linux;
-- macOS clients.
+Never place Supabase `service_role` credentials or equivalent secrets inside Flutter, Android, iOS, Web, Windows, Linux, or macOS clients.
 
-Privileged operations must use secure server-side execution such as:
+Privileged operations must execute through trusted server-side boundaries such as:
 
 - Supabase Edge Functions;
 - trusted backend services;
-- secure database functions with carefully controlled permissions.
+- carefully scoped SECURITY DEFINER/database functions;
+- payment-provider webhooks;
+- controlled administrative services.
 
 Examples include:
 
-- deleting users;
+- deleting or banning users;
 - assigning privileged roles;
-- banning users;
 - financial settlement;
-- changing payment status;
-- administrative bulk actions.
+- changing authoritative payment status;
+- bulk administrative actions;
+- sensitive overrides;
+- operations requiring auditability beyond normal client writes.
+
+Server-side execution alone is not sufficient: the operation must still authenticate the caller, authorize the requested capability, validate inputs, and record audit context when appropriate.
+
+Never expose a generic privileged endpoint that accepts arbitrary tables, SQL, roles, or unrestricted mutations.
+
+Use least privilege for every trusted service.
 
 ---
 
 # 18. AUTHENTICATION
 
-Authentication logic must remain centralized.
+Authentication must remain centralized and consistent across the platform.
 
-Do not implement different independent authentication mechanisms for individual features.
+Features must not invent independent login/session mechanisms.
 
-Never expose secrets.
+Use the approved authentication infrastructure for:
 
-Never log:
+- sign-in/sign-out;
+- session restoration;
+- token refresh;
+- password reset;
+- identity state;
+- auth-driven navigation.
+
+Never expose, persist insecurely, print, or log:
 
 - passwords;
 - access tokens;
 - refresh tokens;
 - service keys;
-- private credentials.
+- private credentials;
+- authentication secrets.
 
-Development authentication shortcuts must never become production behavior.
+Development shortcuts, debug accounts, local-domain exceptions, or bypasses must be explicitly environment-scoped and impossible to activate accidentally in production.
+
+Authentication answers who the user is.
+
+Authorization answers what the user may do.
+
+Do not treat successful authentication as permission to access sensitive data.
+
+Auth failures should produce controlled application states without leaking security-sensitive implementation details.
 
 ---
 
 # 19. MOCK DATA POLICY
 
-Do not introduce fake production data.
+Production behavior must not depend on fake, placeholder, or fabricated data presented as real.
 
 Mocks are allowed only for:
 
-- tests;
+- automated tests;
 - isolated development fixtures;
-- explicitly marked prototypes;
-- development-only environments.
+- story/demo environments clearly marked as non-production;
+- explicitly approved prototypes.
 
-Mock authentication accounts and prototype content must be guarded against production use.
+Mock authentication, fake accounts, sample records, and prototype content must be guarded by environment or test boundaries.
+
+Do not fall back silently from a failed real backend request to mock data.
+
+Do not display decorative values that imply a real backend capability exists when it does not.
+
+If a feature is not implemented, prefer an honest empty/unavailable state or hide the action according to product goals.
+
+Test fixtures should be deterministic, minimal, and owned by tests rather than copied into production code paths.
 
 ---
 
 # 20. STRONG TYPING
 
-Avoid unstructured `dynamic` and raw `Map<String, dynamic>` propagation through the application.
+Typed boundaries are the default for application and domain code.
 
-Database rows should be mapped into typed DTOs/models.
+Avoid propagating unstructured `dynamic`, raw `Map<String, dynamic>`, or database JSON shapes through the application.
 
-Domain code should operate on typed entities.
-
-Prefer:
+Preferred flow:
 
 ```text
-Supabase response
+Supabase / API response
         ↓
-DTO
+DTO / row mapper
         ↓
 Domain model
         ↓
-UI state
+Typed state
+        ↓
+UI
 ```
 
-Do not let database JSON structures leak throughout presentation code.
+Raw maps may exist briefly at external boundaries, but they should be converted as close to the repository/data boundary as practical.
+
+Do not cast blindly to silence type errors.
+
+Model nullability, enums, identifiers, and state variants explicitly when they carry domain meaning.
+
+Prefer immutable typed models where practical.
+
+Do not introduce excessive DTO/entity duplication when one well-defined type is sufficient; strong typing should reduce ambiguity, not create ceremonial layers.
+
+When migrating legacy raw-map code, convert feature by feature and preserve behavior rather than attempting a repository-wide rewrite.
 
 ---
 
