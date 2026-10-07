@@ -1817,3 +1817,44 @@ For every remaining screen/module, record:
 9. What is missing.
 10. Improvement items.
 11. Final status.
+
+
+---
+
+## 12. Support / Help / Shared Service Flows
+
+### Product goal
+Provide a secondary Help & Support area for students, professors, staff, and visitors without presenting non-functional support actions as complete features.
+
+### Current implementation observed
+- `SupportScreen` exists at `lib/features/shared/presentation/screens/support_screen.dart`.
+- It currently shows four visual support categories: email support, student affairs, financial aid, and library.
+- The category cards have no navigation or action handlers; they are presentation-only.
+- Contact details are hard-coded in the client:
+  - `support@hue.edu.eg`
+  - `19XXX`
+- The `/support` route exists in `shared_routes.dart`.
+- The route inventory associates Support with `support.submit`, but the current client does not implement ticket submission.
+- The canonical database contract explicitly states that there is **no active `support_tickets` table and no active ticket-submission flow**.
+- Legacy reset SQL still contains a defensive `DROP TABLE IF EXISTS public.support_tickets`, which must not be interpreted as evidence that the table currently exists.
+- Tutorials remain a separate shared route, but the Student Hub decision is still to remove Tutorials from primary navigation until real help content exists.
+
+### Decisions
+- **Keep Support**, but as a secondary destination under **Settings / Help**, not as a primary Student Hub feature.
+- Do not present the existing four category cards as actionable services until they have real destinations/workflows.
+- Hard-coded support contact data should move to authoritative backend/configuration data so university contact changes do not require an app release.
+- Do not build UI that claims ticket creation, assignment, replies, or status tracking until the backend contract exists.
+- When the university support workflow is implemented, the target Help Center should support:
+  - Create support ticket.
+  - Category/department routing.
+  - Ticket status.
+  - Replies/history.
+  - Attachments where required.
+  - Assignment/escalation on the administrative side.
+  - Student/user-visible ticket history.
+- Any future ticket system must have explicit RLS/authorization and audit rules before client actions are enabled.
+- `support.submit` should be reviewed when the real backend workflow is designed; a permission name alone is not sufficient evidence of an implemented capability.
+- Existing contact-only support can remain available meanwhile, but labels should clearly communicate that these are contact channels rather than interactive ticket functions.
+
+### Current status
+🟡 Partially achieved / contact information only; transactional support workflow not implemented.
