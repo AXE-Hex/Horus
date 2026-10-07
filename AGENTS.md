@@ -10,22 +10,31 @@ Every task must follow this document unless the user explicitly overrides a spec
 
 # 1. PRIMARY OBJECTIVE
 
-Horus is a production-grade university platform.
+Horus must be engineered toward production-grade quality.
+
+Production-grade discipline does not mean unnecessary complexity. Changes must be proportional to the task: secure, correct, maintainable, and appropriately designed without introducing abstractions, infrastructure, or architectural complexity merely to appear production-grade.
 
 All changes must prioritize:
 
 1. Correctness
-2. Security
+2. Security and privacy
 3. Data integrity
-4. Maintainability
-5. Clear architecture
-6. Testability
-7. Performance
-8. Accessibility
-9. Consistent UX
-10. Long-term scalability
+4. Authorization correctness
+5. Reliability
+6. Maintainability
+7. Clear architecture
+8. Testability
+9. User experience
+10. Accessibility
+11. Performance
+12. Observability
+13. Long-term scalability
 
-Never optimize for speed of implementation at the expense of architecture, security, or maintainability.
+When priorities conflict, correctness, security, privacy, authorization correctness, and data integrity take precedence over convenience, visual polish, or delivery speed.
+
+Never optimize for implementation speed at the expense of security, privacy, data integrity, correctness, maintainability, or architectural integrity.
+
+Do not introduce unnecessary abstractions, services, dependencies, layers, or infrastructure merely to make a change appear more sophisticated or production-grade.
 
 ---
 
