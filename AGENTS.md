@@ -128,17 +128,40 @@ Structural refactoring and behavioral changes must remain separate whenever reas
 
 # 5. FILE SIZE POLICY
 
-Source files must remain focused and maintainable.
+Prefer small, cohesive, maintainable source files, but optimize for clear responsibility boundaries rather than arbitrary line counts.
 
-Target:
+Line counts are review thresholds, not automatic refactoring triggers.
 
-- Prefer files below 400 lines.
-- 400–600 lines is acceptable only when the file remains cohesive.
-- More than 600 lines requires refactoring unless there is a clear technical justification.
+Guidelines:
 
-Do not split files mechanically only to satisfy line counts.
+- below 400 lines is generally comfortable when the file has a clear responsibility;
+- 400–600 lines is acceptable when the file remains cohesive, understandable, and testable;
+- more than 600 lines should trigger an architectural review, not an automatic split.
 
-Split by responsibility.
+When reviewing a large file, evaluate whether:
+
+- it has more than one meaningful responsibility;
+- business logic is mixed into UI code;
+- reusable sections can be extracted cleanly;
+- validation, formatting, transformation, or state logic is mixed together;
+- testing is difficult because responsibilities are coupled;
+- navigation, lifecycle, or state behavior is becoming hard to follow;
+- the file contains excessive private methods or repeated patterns.
+
+Never split a cohesive file only to satisfy a line-count target.
+
+Any extraction must create a meaningful responsibility boundary, not merely move lines into another file.
+
+Do not expand a focused task into a large-file refactor solely because the touched file exceeds these guidelines.
+
+Evaluate both:
+
+- the complexity already present in the file; and
+- the complexity introduced by the requested change.
+
+Avoid making an already oversized file materially harder to maintain, but do not treat legacy file size as permission to broaden the scope of a focused task.
+
+Split by responsibility when there is a clear technical reason.
 
 Examples:
 
@@ -155,13 +178,16 @@ screen/
 └── models/
 ```
 
-A file must represent one clear responsibility.
+A file should represent one clear responsibility or one tightly cohesive concern.
 
 Exceptions may include:
 
 - generated files;
 - localization-generated files;
 - generated serialization code;
+- generated API clients;
+- code-generation output;
+- machine-maintained files;
 - database migration files where splitting would break migration integrity;
 - highly declarative configuration where extraction would reduce clarity.
 
