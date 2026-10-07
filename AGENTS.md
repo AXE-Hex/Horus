@@ -40,21 +40,43 @@ Do not introduce unnecessary abstractions, services, dependencies, layers, or in
 
 # 2. AGENT OPERATING RULES
 
+Use targeted context, not broad repository-wide inspection.
+
 Before modifying anything:
 
 1. Read this `AGENTS.md`.
-2. Inspect the relevant existing files.
-3. Understand the current architecture.
-4. Trace affected dependencies.
-5. Inspect relevant Supabase migrations and database contracts when data is involved.
-6. Check existing models, repositories, providers/controllers, routes, localization, and tests.
-7. Determine the blast radius of the requested change.
+2. Inspect the exact file or files requested by the task.
+3. Inspect only directly related dependencies needed to understand the current execution path.
+4. Identify the existing implementation pattern in the same feature or the nearest comparable implementation.
+5. Preserve the current feature flow, coding style, naming, folder structure, state-management pattern, repository pattern, error-handling style, localization approach, and navigation conventions unless the task explicitly requires changing them.
+6. When data is involved, inspect only the migrations, schema contracts, RLS policies, RPCs/views, storage policies, repositories, and models directly related to the affected data path.
+7. Inspect only the tests directly related to the requested behavior unless failures show a wider impact.
+8. Determine the minimum necessary blast radius before implementation.
+
+Prefer the smallest context set that is sufficient to make the change safely and consistently.
+
+Do not perform a full-project audit, broad file scan, or unrelated architecture review unless the task explicitly requires it or evidence from the affected code shows that the change has a wider dependency.
+
+Before introducing a new pattern, abstraction, file, dependency, layer, service, or architectural concept, first determine whether the existing local implementation pattern can solve the task correctly.
+
+Do not add unrelated functionality, refactors, cleanup, abstractions, files, dependencies, or architectural changes that were not required by the task.
+
+Before editing, identify the current execution path of the affected feature and preserve that path unless the requested task explicitly requires changing it.
+
+Expand the investigation scope only when necessary, such as when:
+- a direct dependency requires it;
+- a schema or contract mismatch is discovered;
+- authorization, RLS, database schema, or migration behavior is affected;
+- a relevant test failure proves a wider impact;
+- the user explicitly requests architectural refactoring or broader review.
 
 Do not blindly edit files based only on filenames.
 
 Do not assume database columns, relationships, permissions, or API contracts.
 
-Verify them from the repository.
+Verify only the contracts that are relevant to the requested change.
+
+This section may be refined later if repeated real project work shows a clearer, safer, or lower-context operating rule, but any refinement must preserve the principles of targeted context, local consistency, minimal scope, and protection against unrelated changes.
 
 ---
 
