@@ -181,6 +181,7 @@ class _TranslationsAuthAr extends TranslationsAuthEn {
 	@override late final _TranslationsAuthForgotPasswordAr forgot_password = _TranslationsAuthForgotPasswordAr._(_root);
 	@override String get back => 'خلف';
 	@override String get choose_account_recovery_method => 'اختر طريقة استرداد الحساب';
+	@override late final _TranslationsAuthPasswordPolicyAr password_policy = _TranslationsAuthPasswordPolicyAr._(_root);
 }
 
 // Path: home
@@ -280,7 +281,6 @@ class _TranslationsSettingsAr extends TranslationsSettingsEn {
 	@override String get change_password => 'تغيير كلمة المرور';
 	@override String get passwords_do_not_match => 'كلمات المرور غير متطابقة';
 	@override String get enter_your_new_password => 'أدخل كلمة المرور الجديدة أدناه';
-	@override String get password_must_be_at_least_6_ch => 'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل';
 	@override String get confirm_password => 'تأكيد كلمة المرور';
 	@override String get privacy_policy => 'سياسة الخصوصية';
 	@override String get password_changed_successfully => 'تم تغيير كلمة المرور بنجاح';
@@ -460,6 +460,9 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get exam_unknown => 'اختبار';
 	@override String get no_courses => 'لا توجد مقررات متاحة لحسابك حالياً.';
 	@override late final _TranslationsCourseWorkspaceS2GradesAr s2_grades = _TranslationsCourseWorkspaceS2GradesAr._(_root);
+	@override String get open_material => 'فتح الملف';
+	@override String get download_material => 'تنزيل الملف';
+	@override String get file_action_failed => 'تعذر فتح الملف أو تنزيله. حاول مجددًا.';
 }
 
 // Path: schedule
@@ -1425,6 +1428,10 @@ class _TranslationsSharedAr extends TranslationsSharedEn {
 	@override String get forums_section => 'المنتديات';
 	@override String get no_new_notifications => 'لا توجد إشعارات جديدة';
 	@override String get security_access => 'الوصول الأمني';
+	@override late final _TranslationsSharedTutorialGuidesAr tutorial_guides = _TranslationsSharedTutorialGuidesAr._(_root);
+	@override String get notifications_load_more => 'تحميل المزيد من الإشعارات';
+	@override String get notifications_retry => 'إعادة تحميل الإشعارات';
+	@override String get notifications_update_failed => 'تعذر تحديث الإشعار. حاول مجددًا.';
 }
 
 // Path: students
@@ -1680,6 +1687,22 @@ class _TranslationsAuthForgotPasswordAr extends TranslationsAuthForgotPasswordEn
 	@override String get id_uploaded => 'تم تحميل الهوية';
 	@override String get back_to_login => 'العودة إلى تسجيل الدخول';
 	@override String get choose_account_recovery_method => 'اختر طريقة استرداد الحساب';
+}
+
+// Path: auth.password_policy
+class _TranslationsAuthPasswordPolicyAr extends TranslationsAuthPasswordPolicyEn {
+	_TranslationsAuthPasswordPolicyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get requirements => 'استخدم 12 حرفًا على الأقل، تشمل أحرفًا إنجليزية كبيرة وصغيرة ورقمًا ورمزًا (مثل ! أو @).';
+	@override String get rejected => 'رفض الخادم كلمة المرور. اختر كلمة مرور أقوى تستوفي المتطلبات.';
+	@override String get network_error => 'تعذر تغيير كلمة المرور. تحقق من اتصالك وحاول مجددًا.';
+	@override String get rate_limited => 'طلبات كثيرة. انتظر قليلًا وحاول مجددًا.';
+	@override String get sign_in_again => 'سجّل الدخول مجددًا قبل تغيير كلمة المرور.';
+	@override String get not_allowed => 'لا يمكنك تغيير كلمة المرور الآن. تواصل مع دعم الجامعة.';
+	@override String get update_failed => 'تعذر تغيير كلمة المرور. حاول مجددًا.';
 }
 
 // Path: home.tabs
@@ -2100,6 +2123,21 @@ class _TranslationsRolesDescriptionsAr extends TranslationsRolesDescriptionsEn {
 	@override String get recruiter => 'جهة توظيف خارجية';
 }
 
+// Path: shared.tutorial_guides
+class _TranslationsSharedTutorialGuidesAr extends TranslationsSharedTutorialGuidesEn {
+	_TranslationsSharedTutorialGuidesAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'اختر مجالًا أدناه لقراءة إرشاداته وفتحه. تظهر المجالات المتاحة وفق صلاحيات حسابك.';
+	@override String get feed => 'اقرأ المنشورات في الخلاصة، وافتح المنشور لقراءة تعليقاته. تعتمد إجراءات النشر المتاحة على صلاحياتك.';
+	@override String get messages => 'افتح الرسائل لعرض محادثاتك. اختر محادثة لقراءة سجلها وإرسال رسالة نصية.';
+	@override String get courses => 'افتح المقررات واختر مقررًا للدخول إلى مساحة عمله. استخدم الأقسام المتاحة لعرض مواده وجدوله وأنشطة المقرر المسموح بها.';
+	@override String get university => 'افتح الجامعة للوصول إلى خدمات الشؤون الأكاديمية والسجلات والمالية والدليل. تعتمد الخدمات والعمليات المتاحة على صلاحياتك.';
+	@override String get more => 'افتح الملف الشخصي / المزيد للوصول إلى حسابك وتفضيلاتك والمساعدة. اختر النظام أو الفاتح أو الداكن من المظهر، وغيّر لغة التطبيق من اللغة.';
+}
+
 // Path: onboarding.style.classic
 class _TranslationsOnboardingStyleClassicAr extends TranslationsOnboardingStyleClassicEn {
 	_TranslationsOnboardingStyleClassicAr._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -2260,6 +2298,13 @@ extension on TranslationsAr {
 			'auth.forgot_password.choose_account_recovery_method' => 'اختر طريقة استرداد الحساب',
 			'auth.back' => 'خلف',
 			'auth.choose_account_recovery_method' => 'اختر طريقة استرداد الحساب',
+			'auth.password_policy.requirements' => 'استخدم 12 حرفًا على الأقل، تشمل أحرفًا إنجليزية كبيرة وصغيرة ورقمًا ورمزًا (مثل ! أو @).',
+			'auth.password_policy.rejected' => 'رفض الخادم كلمة المرور. اختر كلمة مرور أقوى تستوفي المتطلبات.',
+			'auth.password_policy.network_error' => 'تعذر تغيير كلمة المرور. تحقق من اتصالك وحاول مجددًا.',
+			'auth.password_policy.rate_limited' => 'طلبات كثيرة. انتظر قليلًا وحاول مجددًا.',
+			'auth.password_policy.sign_in_again' => 'سجّل الدخول مجددًا قبل تغيير كلمة المرور.',
+			'auth.password_policy.not_allowed' => 'لا يمكنك تغيير كلمة المرور الآن. تواصل مع دعم الجامعة.',
+			'auth.password_policy.update_failed' => 'تعذر تغيير كلمة المرور. حاول مجددًا.',
 			'home.tabs.home' => 'الرئيسية',
 			'home.tabs.colleges' => 'الكليات',
 			'home.tabs.student' => 'الطالب',
@@ -2351,7 +2396,6 @@ extension on TranslationsAr {
 			'settings.change_password' => 'تغيير كلمة المرور',
 			'settings.passwords_do_not_match' => 'كلمات المرور غير متطابقة',
 			'settings.enter_your_new_password' => 'أدخل كلمة المرور الجديدة أدناه',
-			'settings.password_must_be_at_least_6_ch' => 'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل',
 			'settings.confirm_password' => 'تأكيد كلمة المرور',
 			'settings.privacy_policy' => 'سياسة الخصوصية',
 			'settings.password_changed_successfully' => 'تم تغيير كلمة المرور بنجاح',
@@ -2612,6 +2656,9 @@ extension on TranslationsAr {
 			'course_workspace.s2_grades.manage_ta_access' => 'إدارة صلاحيات المعيدين',
 			'course_workspace.s2_grades.no_assigned_tas' => 'لا يوجد معيدون مكلفون بهذا المقرر والفصل.',
 			'course_workspace.s2_grades.ta_access_saved' => 'تم تحديث صلاحيات المعيد للمكوّن.',
+			'course_workspace.open_material' => 'فتح الملف',
+			'course_workspace.download_material' => 'تنزيل الملف',
+			'course_workspace.file_action_failed' => 'تعذر فتح الملف أو تنزيله. حاول مجددًا.',
 			'schedule.title' => 'جدول المحاضرات',
 			'schedule.daily_title' => 'الجدول اليومي',
 			'schedule.no_lectures' => 'لا توجد محاضرات اليوم',
@@ -2644,6 +2691,8 @@ extension on TranslationsAr {
 			'schedule.south' => 'جنوب',
 			'schedule.north' => 'شمال',
 			'exam_schedule.title' => 'جدول الامتحانات',
+			_ => null,
+		} ?? switch (path) {
 			'exam_schedule.date' => 'التاريخ',
 			'exam_schedule.duration' => 'المدة',
 			'exam_schedule.seat' => 'رقم الجلوس',
@@ -2653,8 +2702,6 @@ extension on TranslationsAr {
 			'attendance.late' => 'متأخر',
 			'attendance.ratio' => 'نسبة الحضور',
 			'attendance.subjects.ai' => 'الذكاء الاصطناعي',
-			_ => null,
-		} ?? switch (path) {
 			'attendance.subjects.machine_learning' => 'تعلم الآلة',
 			'attendance.subjects.ethics' => 'أخلاقيات المهنة',
 			'attendance.subjects.calculus' => 'تفاضل متقدم',
@@ -3158,6 +3205,8 @@ extension on TranslationsAr {
 			'academic.advanced_mathematics' => 'الرياضيات المتقدمة',
 			'academic.advisor_assignment' => 'تعيين مستشار',
 			'academic.action_plan' => 'خطة عمل الدرجة',
+			_ => null,
+		} ?? switch (path) {
 			'academic.algorithms' => 'الخوارزميات',
 			'academic.gpa' => 'المعدل التراكمي',
 			'academic.are_you_sure_you_want_to_remov' => 'هل أنت متأكد أنك تريد إزالة TA هذا؟',
@@ -3167,8 +3216,6 @@ extension on TranslationsAr {
 			'academic.code_review' => 'مراجعة الكود',
 			'academic.completed_1' => 'مكتمل',
 			'academic.completion_rate' => 'معدل الإنجاز',
-			_ => null,
-		} ?? switch (path) {
 			'academic.computer_programming' => 'برمجة الكمبيوتر',
 			'academic.course_management' => 'إدارة الدورة',
 			'academic.confirm_removal' => 'تأكيد الإزالة',
@@ -3476,6 +3523,15 @@ extension on TranslationsAr {
 			'shared.forums_section' => 'المنتديات',
 			'shared.no_new_notifications' => 'لا توجد إشعارات جديدة',
 			'shared.security_access' => 'الوصول الأمني',
+			'shared.tutorial_guides.intro' => 'اختر مجالًا أدناه لقراءة إرشاداته وفتحه. تظهر المجالات المتاحة وفق صلاحيات حسابك.',
+			'shared.tutorial_guides.feed' => 'اقرأ المنشورات في الخلاصة، وافتح المنشور لقراءة تعليقاته. تعتمد إجراءات النشر المتاحة على صلاحياتك.',
+			'shared.tutorial_guides.messages' => 'افتح الرسائل لعرض محادثاتك. اختر محادثة لقراءة سجلها وإرسال رسالة نصية.',
+			'shared.tutorial_guides.courses' => 'افتح المقررات واختر مقررًا للدخول إلى مساحة عمله. استخدم الأقسام المتاحة لعرض مواده وجدوله وأنشطة المقرر المسموح بها.',
+			'shared.tutorial_guides.university' => 'افتح الجامعة للوصول إلى خدمات الشؤون الأكاديمية والسجلات والمالية والدليل. تعتمد الخدمات والعمليات المتاحة على صلاحياتك.',
+			'shared.tutorial_guides.more' => 'افتح الملف الشخصي / المزيد للوصول إلى حسابك وتفضيلاتك والمساعدة. اختر النظام أو الفاتح أو الداكن من المظهر، وغيّر لغة التطبيق من اللغة.',
+			'shared.notifications_load_more' => 'تحميل المزيد من الإشعارات',
+			'shared.notifications_retry' => 'إعادة تحميل الإشعارات',
+			'shared.notifications_update_failed' => 'تعذر تحديث الإشعار. حاول مجددًا.',
 			'students.student_name' => 'اسم الطالب',
 			'students.digital_id_title' => 'بطاقة الهوية الرقمية',
 			'students.department' => 'قسم',

@@ -181,6 +181,7 @@ class _TranslationsAuthZh extends TranslationsAuthEn {
 	@override late final _TranslationsAuthForgotPasswordZh forgot_password = _TranslationsAuthForgotPasswordZh._(_root);
 	@override String get back => '后退';
 	@override String get choose_account_recovery_method => '选择帐户恢复方法';
+	@override late final _TranslationsAuthPasswordPolicyZh password_policy = _TranslationsAuthPasswordPolicyZh._(_root);
 }
 
 // Path: home
@@ -225,7 +226,6 @@ class _TranslationsSettingsZh extends TranslationsSettingsEn {
 	@override String get password_changed_successfully => '密码修改成功';
 	@override String get new_password => '新密码';
 	@override String get horus_university => '荷鲁斯大学 - 埃及';
-	@override String get password_must_be_at_least_6_ch => '密码必须至少为 6 个字符';
 	@override String get please_fill_all_fields => '请填写所有字段';
 	@override String get privacy_policy => '隐私政策';
 	@override String get confirm_password => '确认密码';
@@ -404,6 +404,9 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get exam_unknown => '考试';
 	@override String get no_courses => '目前没有可用于您账户的课程。';
 	@override late final _TranslationsCourseWorkspaceS2GradesZh s2_grades = _TranslationsCourseWorkspaceS2GradesZh._(_root);
+	@override String get open_material => '打开文件';
+	@override String get download_material => '下载文件';
+	@override String get file_action_failed => '无法打开或下载此文件。请重试。';
 }
 
 // Path: schedule
@@ -1150,6 +1153,10 @@ class _TranslationsSharedZh extends TranslationsSharedEn {
 	@override String get forums_section => '论坛';
 	@override String get security_access => '安全访问';
 	@override String get no_new_notifications => '没有新通知';
+	@override late final _TranslationsSharedTutorialGuidesZh tutorial_guides = _TranslationsSharedTutorialGuidesZh._(_root);
+	@override String get notifications_load_more => '加载更多通知';
+	@override String get notifications_retry => '重新加载通知';
+	@override String get notifications_update_failed => '无法更新通知。请重试。';
 }
 
 // Path: students
@@ -1610,6 +1617,22 @@ class _TranslationsAuthForgotPasswordZh extends TranslationsAuthForgotPasswordEn
 	@override String get back_to_login => '返回登录';
 }
 
+// Path: auth.password_policy
+class _TranslationsAuthPasswordPolicyZh extends TranslationsAuthPasswordPolicyEn {
+	_TranslationsAuthPasswordPolicyZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get requirements => '请使用至少12个字符，包含英文大写和小写字母、数字和符号（例如 ! 或 @）。';
+	@override String get rejected => '服务器拒绝了此密码。请选择符合要求的更强密码。';
+	@override String get network_error => '无法更新密码。请检查网络连接后重试。';
+	@override String get rate_limited => '请求过多。请稍候再试。';
+	@override String get sign_in_again => '更改密码前请重新登录。';
+	@override String get not_allowed => '目前无法更改密码。请联系大学支持团队。';
+	@override String get update_failed => '无法更新密码。请重试。';
+}
+
 // Path: home.tabs
 class _TranslationsHomeTabsZh extends TranslationsHomeTabsEn {
 	_TranslationsHomeTabsZh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -2028,6 +2051,21 @@ class _TranslationsRolesDescriptionsZh extends TranslationsRolesDescriptionsEn {
 	@override String get recruiter => '外部招聘机构';
 }
 
+// Path: shared.tutorial_guides
+class _TranslationsSharedTutorialGuidesZh extends TranslationsSharedTutorialGuidesEn {
+	_TranslationsSharedTutorialGuidesZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => '选择以下区域以阅读指南并打开它。可用区域取决于你的账户权限。';
+	@override String get feed => '在动态中阅读帖子。打开帖子以查看评论。可用的发布操作取决于你的权限。';
+	@override String get messages => '打开消息以查看对话。选择一个对话以阅读历史记录并发送文字消息。';
+	@override String get courses => '打开课程并选择一门课程以进入其工作区。通过可用部分查看资料、课表和获准的课程活动。';
+	@override String get university => '打开大学以查找学术、学籍、财务和目录服务。可用服务和操作取决于你的权限。';
+	@override String get more => '打开个人资料 / 更多以查找账户、偏好设置和帮助。在外观中选择系统、浅色或深色，在语言中更改应用语言。';
+}
+
 // Path: onboarding.style.classic
 class _TranslationsOnboardingStyleClassicZh extends TranslationsOnboardingStyleClassicEn {
 	_TranslationsOnboardingStyleClassicZh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -2188,6 +2226,13 @@ extension on TranslationsZh {
 			'auth.forgot_password.back_to_login' => '返回登录',
 			'auth.back' => '后退',
 			'auth.choose_account_recovery_method' => '选择帐户恢复方法',
+			'auth.password_policy.requirements' => '请使用至少12个字符，包含英文大写和小写字母、数字和符号（例如 ! 或 @）。',
+			'auth.password_policy.rejected' => '服务器拒绝了此密码。请选择符合要求的更强密码。',
+			'auth.password_policy.network_error' => '无法更新密码。请检查网络连接后重试。',
+			'auth.password_policy.rate_limited' => '请求过多。请稍候再试。',
+			'auth.password_policy.sign_in_again' => '更改密码前请重新登录。',
+			'auth.password_policy.not_allowed' => '目前无法更改密码。请联系大学支持团队。',
+			'auth.password_policy.update_failed' => '无法更新密码。请重试。',
 			'home.tabs.home' => '首页',
 			'home.tabs.search' => '搜索',
 			'home.tabs.notifications' => '通知',
@@ -2233,7 +2278,6 @@ extension on TranslationsZh {
 			'settings.password_changed_successfully' => '密码修改成功',
 			'settings.new_password' => '新密码',
 			'settings.horus_university' => '荷鲁斯大学 - 埃及',
-			'settings.password_must_be_at_least_6_ch' => '密码必须至少为 6 个字符',
 			'settings.please_fill_all_fields' => '请填写所有字段',
 			'settings.privacy_policy' => '隐私政策',
 			'settings.confirm_password' => '确认密码',
@@ -2493,6 +2537,9 @@ extension on TranslationsZh {
 			'course_workspace.s2_grades.manage_ta_access' => '管理助教权限',
 			'course_workspace.s2_grades.no_assigned_tas' => '此课程和学期没有已分配的助教。',
 			'course_workspace.s2_grades.ta_access_saved' => '助教项目权限已更新。',
+			'course_workspace.open_material' => '打开文件',
+			'course_workspace.download_material' => '下载文件',
+			'course_workspace.file_action_failed' => '无法打开或下载此文件。请重试。',
 			'schedule.title' => '课程表',
 			'schedule.time' => '时间',
 			'schedule.room' => '教室',
@@ -2572,6 +2619,8 @@ extension on TranslationsZh {
 			'payment.fawry' => '福里/电子支付',
 			'payment.bank_transfer' => '银行转账',
 			'payment.currency' => ({required Object amount}) => '${amount}EGP',
+			_ => null,
+		} ?? switch (path) {
 			'invoices.title' => '账单',
 			'invoices.history' => '支付历史',
 			'invoices.unpaid' => '未付',
@@ -2581,8 +2630,6 @@ extension on TranslationsZh {
 			'invoices.id' => '发票编号',
 			'invoices.status' => '地位',
 			'notifications.title' => '通知',
-			_ => null,
-		} ?? switch (path) {
 			'notifications.empty' => '无新通知',
 			'support.title' => '支持与帮助',
 			'support.contact_us' => '联系我们',
@@ -3086,6 +3133,8 @@ extension on TranslationsZh {
 			'shared.report_issue' => '报告问题',
 			'shared.create_post' => '创建帖子',
 			'shared.search_forums' => '搜索论坛...',
+			_ => null,
+		} ?? switch (path) {
 			'shared.no_posts' => '没有找到帖子',
 			'shared.placeholder_subtitle' => '此部分正在开发中',
 			'shared.back' => '后退',
@@ -3095,8 +3144,6 @@ extension on TranslationsZh {
 			'shared.retry' => '重试',
 			'shared.transition_title' => '加载中...',
 			'shared.error' => '错误',
-			_ => null,
-		} ?? switch (path) {
 			'shared.close' => '关闭',
 			'shared.cancel' => '取消',
 			'shared.confirm' => '确认',
@@ -3138,6 +3185,15 @@ extension on TranslationsZh {
 			'shared.forums_section' => '论坛',
 			'shared.security_access' => '安全访问',
 			'shared.no_new_notifications' => '没有新通知',
+			'shared.tutorial_guides.intro' => '选择以下区域以阅读指南并打开它。可用区域取决于你的账户权限。',
+			'shared.tutorial_guides.feed' => '在动态中阅读帖子。打开帖子以查看评论。可用的发布操作取决于你的权限。',
+			'shared.tutorial_guides.messages' => '打开消息以查看对话。选择一个对话以阅读历史记录并发送文字消息。',
+			'shared.tutorial_guides.courses' => '打开课程并选择一门课程以进入其工作区。通过可用部分查看资料、课表和获准的课程活动。',
+			'shared.tutorial_guides.university' => '打开大学以查找学术、学籍、财务和目录服务。可用服务和操作取决于你的权限。',
+			'shared.tutorial_guides.more' => '打开个人资料 / 更多以查找账户、偏好设置和帮助。在外观中选择系统、浅色或深色，在语言中更改应用语言。',
+			'shared.notifications_load_more' => '加载更多通知',
+			'shared.notifications_retry' => '重新加载通知',
+			'shared.notifications_update_failed' => '无法更新通知。请重试。',
 			'students.department' => '部门',
 			'students.student_name' => '学生姓名',
 			'students.college' => '大学',

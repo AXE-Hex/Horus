@@ -52,7 +52,13 @@ class CollegesScreen extends StatelessWidget {
               return AppCard(
                 variant: AppCardVariant.academic,
                 padding: EdgeInsets.zero,
-                onTap: () => context.push('/college-portal', extra: college),
+                onTap: () => context.push(
+                  Uri(
+                    path: '/college-portal',
+                    queryParameters: {'collegeKey': college.id},
+                  ).toString(),
+                  extra: college,
+                ),
                 child: Semantics(
                   button: true,
                   label: title,

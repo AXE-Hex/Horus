@@ -88,7 +88,10 @@ class CollegeDepartmentsScreen extends ConsumerWidget {
                       variant: AppCardVariant.academic,
                       padding: EdgeInsets.zero,
                       onTap: () => context.push(
-                        '/department-detail',
+                        Uri(
+                          path: '/department-detail',
+                          queryParameters: {'departmentId': department.id},
+                        ).toString(),
                         extra: {'department': department, 'color': color},
                       ),
                       child: Semantics(

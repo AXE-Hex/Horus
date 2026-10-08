@@ -18,34 +18,6 @@ class SecurityScreen extends ConsumerWidget {
     body: ListView(
       children: [
         Text(
-          t.shared.authentication,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        const SizedBox(height: AppSpacing.sm),
-        HorusCard(
-          padding: EdgeInsets.zero,
-          child: Column(
-            children: [
-              SwitchListTile.adaptive(
-                value: false,
-                onChanged: null,
-                secondary: const Icon(Icons.fingerprint),
-                title: Text(t.shared.biometric_login),
-                subtitle: Text(t.shared.use_fingerprint_or_face_id),
-              ),
-              const Divider(height: 1, indent: AppSpacing.huge),
-              SwitchListTile.adaptive(
-                value: false,
-                onChanged: null,
-                secondary: const Icon(Icons.verified_user_outlined),
-                title: Text(t.shared.twofactor_auth),
-                subtitle: Text(t.shared.protect_account_with_2fa),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: AppSpacing.xl),
-        Text(
           t.shared.device_management,
           style: Theme.of(context).textTheme.titleMedium,
         ),

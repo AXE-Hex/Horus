@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/password_policy.dart';
 import 'package:horus/core/error/app_error_mapper.dart';
+import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
@@ -41,8 +43,8 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
       _showMessage(t.settings.please_fill_all_fields, isError: true);
       return;
     }
-    if (newPass.length < 6) {
-      _showMessage(t.settings.password_must_be_at_least_6_ch, isError: true);
+    if (!PasswordPolicy.accepts(newPass)) {
+      _showMessage(t.auth.password_policy.requirements, isError: true);
       return;
     }
     if (newPass != confirmPass) {
@@ -57,10 +59,23 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
       _showMessage(t.settings.password_changed_successfully);
       context.backToHorus();
     } catch (error) {
-      _showMessage(AppErrorMapper.safeMessage(error), isError: true);
+      _showMessage(_passwordFailureMessage(error), isError: true);
     } finally {
       if (mounted) setState(() => _isLoading = false);
     }
+  }
+
+  String _passwordFailureMessage(Object error) {
+    final failure = AppErrorMapper.map(error);
+    final copy = t.auth.password_policy;
+    if (failure.code == 'AUTH-WEAK-PASSWORD') return copy.rejected;
+    return switch (failure.kind) {
+      AppErrorKind.network => copy.network_error,
+      AppErrorKind.rateLimited => copy.rate_limited,
+      AppErrorKind.unauthorized => copy.sign_in_again,
+      AppErrorKind.forbidden => copy.not_allowed,
+      _ => copy.update_failed,
+    };
   }
 
   void _showMessage(String message, {bool isError = false}) {
@@ -101,6 +116,11 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
             icon: Icon(_obscureNew ? Icons.visibility : Icons.visibility_off),
             onPressed: () => setState(() => _obscureNew = !_obscureNew),
           ),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Text(
+          t.auth.password_policy.requirements,
+          style: Theme.of(context).textTheme.bodySmall,
         ),
         const SizedBox(height: AppSpacing.lg),
         HorusTextField(

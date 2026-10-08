@@ -49,13 +49,6 @@ class SupportScreen extends StatelessWidget {
                 t.shared.email_support,
                 'support@hue.edu.eg',
               ),
-              const Divider(height: 1, indent: AppSpacing.huge),
-              _contactRow(
-                context,
-                Icons.phone_outlined,
-                t.shared.call_hotline,
-                '19XXX',
-              ),
             ],
           ),
         ),

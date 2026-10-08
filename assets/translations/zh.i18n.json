@@ -148,7 +148,16 @@
       "back_to_login": "返回登录"
     },
     "back": "后退",
-    "choose_account_recovery_method": "选择帐户恢复方法"
+    "choose_account_recovery_method": "选择帐户恢复方法",
+    "password_policy": {
+      "requirements": "请使用至少12个字符，包含英文大写和小写字母、数字和符号（例如 ! 或 @）。",
+      "rejected": "服务器拒绝了此密码。请选择符合要求的更强密码。",
+      "network_error": "无法更新密码。请检查网络连接后重试。",
+      "rate_limited": "请求过多。请稍候再试。",
+      "sign_in_again": "更改密码前请重新登录。",
+      "not_allowed": "目前无法更改密码。请联系大学支持团队。",
+      "update_failed": "无法更新密码。请重试。"
+    }
   },
   "home": {
     "tabs": {
@@ -206,7 +215,6 @@
     "password_changed_successfully": "密码修改成功",
     "new_password": "新密码",
     "horus_university": "荷鲁斯大学 - 埃及",
-    "password_must_be_at_least_6_ch": "密码必须至少为 6 个字符",
     "please_fill_all_fields": "请填写所有字段",
     "privacy_policy": "隐私政策",
     "confirm_password": "确认密码",
@@ -499,7 +507,10 @@
       "manage_ta_access": "管理助教权限",
       "no_assigned_tas": "此课程和学期没有已分配的助教。",
       "ta_access_saved": "助教项目权限已更新。"
-    }
+    },
+    "open_material": "打开文件",
+    "download_material": "下载文件",
+    "file_action_failed": "无法打开或下载此文件。请重试。"
   },
   "schedule": {
     "title": "课程表",
@@ -1190,7 +1201,18 @@
     "contact_us_section": "联系我们",
     "forums_section": "论坛",
     "security_access": "安全访问",
-    "no_new_notifications": "没有新通知"
+    "no_new_notifications": "没有新通知",
+    "tutorial_guides": {
+      "intro": "选择以下区域以阅读指南并打开它。可用区域取决于你的账户权限。",
+      "feed": "在动态中阅读帖子。打开帖子以查看评论。可用的发布操作取决于你的权限。",
+      "messages": "打开消息以查看对话。选择一个对话以阅读历史记录并发送文字消息。",
+      "courses": "打开课程并选择一门课程以进入其工作区。通过可用部分查看资料、课表和获准的课程活动。",
+      "university": "打开大学以查找学术、学籍、财务和目录服务。可用服务和操作取决于你的权限。",
+      "more": "打开个人资料 / 更多以查找账户、偏好设置和帮助。在外观中选择系统、浅色或深色，在语言中更改应用语言。"
+    },
+    "notifications_load_more": "加载更多通知",
+    "notifications_retry": "重新加载通知",
+    "notifications_update_failed": "无法更新通知。请重试。"
   },
   "students": {
     "department": "部门",

@@ -181,6 +181,7 @@ class _TranslationsAuthDe extends TranslationsAuthEn {
 	@override late final _TranslationsAuthForgotPasswordDe forgot_password = _TranslationsAuthForgotPasswordDe._(_root);
 	@override String get back => 'Zurück';
 	@override String get choose_account_recovery_method => 'Wählen Sie die Methode zur Kontowiederherstellung';
+	@override late final _TranslationsAuthPasswordPolicyDe password_policy = _TranslationsAuthPasswordPolicyDe._(_root);
 }
 
 // Path: home
@@ -217,7 +218,6 @@ class _TranslationsSettingsDe extends TranslationsSettingsEn {
 	@override String get university => 'Horus-Universität';
 	@override String get developer => 'Entwickler';
 	@override String get horus_university => 'Horus-Universität – Ägypten';
-	@override String get password_must_be_at_least_6_ch => 'Das Passwort muss mindestens 6 Zeichen lang sein';
 	@override String get backend => 'Backend';
 	@override String get platform => 'Plattform';
 	@override String get change_password => 'Kennwort ändern';
@@ -404,6 +404,9 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get exam_unknown => 'Prüfung';
 	@override String get no_courses => 'Für dein Konto sind derzeit keine Kurse verfügbar.';
 	@override late final _TranslationsCourseWorkspaceS2GradesDe s2_grades = _TranslationsCourseWorkspaceS2GradesDe._(_root);
+	@override String get open_material => 'Datei öffnen';
+	@override String get download_material => 'Datei herunterladen';
+	@override String get file_action_failed => 'Die Datei konnte nicht geöffnet oder heruntergeladen werden. Versuche es erneut.';
 }
 
 // Path: schedule
@@ -1150,6 +1153,10 @@ class _TranslationsSharedDe extends TranslationsSharedEn {
 	@override String get no_new_notifications => 'Keine neuen Benachrichtigungen';
 	@override String get support_section => 'Unterstützung';
 	@override String get security_access => 'Sicherheitszugriff';
+	@override late final _TranslationsSharedTutorialGuidesDe tutorial_guides = _TranslationsSharedTutorialGuidesDe._(_root);
+	@override String get notifications_load_more => 'Weitere Benachrichtigungen laden';
+	@override String get notifications_retry => 'Benachrichtigungen erneut laden';
+	@override String get notifications_update_failed => 'Die Benachrichtigung konnte nicht aktualisiert werden. Versuche es erneut.';
 }
 
 // Path: students
@@ -1610,6 +1617,22 @@ class _TranslationsAuthForgotPasswordDe extends TranslationsAuthForgotPasswordEn
 	@override String get back_to_login => 'Zurück zum Anmelden';
 }
 
+// Path: auth.password_policy
+class _TranslationsAuthPasswordPolicyDe extends TranslationsAuthPasswordPolicyEn {
+	_TranslationsAuthPasswordPolicyDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get requirements => 'Verwende mindestens 12 Zeichen mit englischen Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen (zum Beispiel ! oder @).';
+	@override String get rejected => 'Der Server hat dieses Passwort abgelehnt. Wähle ein stärkeres Passwort, das die Anforderungen erfüllt.';
+	@override String get network_error => 'Das Passwort konnte nicht geändert werden. Prüfe deine Verbindung und versuche es erneut.';
+	@override String get rate_limited => 'Zu viele Anfragen. Warte einen Moment und versuche es erneut.';
+	@override String get sign_in_again => 'Melde dich erneut an, bevor du dein Passwort änderst.';
+	@override String get not_allowed => 'Du kannst dein Passwort derzeit nicht ändern. Wende dich an den Universitätssupport.';
+	@override String get update_failed => 'Das Passwort konnte nicht geändert werden. Versuche es erneut.';
+}
+
 // Path: home.tabs
 class _TranslationsHomeTabsDe extends TranslationsHomeTabsEn {
 	_TranslationsHomeTabsDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -2028,6 +2051,21 @@ class _TranslationsRolesDescriptionsDe extends TranslationsRolesDescriptionsEn {
 	@override String get recruiter => 'Externe Rekrutierungsorganisation';
 }
 
+// Path: shared.tutorial_guides
+class _TranslationsSharedTutorialGuidesDe extends TranslationsSharedTutorialGuidesEn {
+	_TranslationsSharedTutorialGuidesDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Wähle einen Bereich, um seine Anleitung zu lesen und ihn zu öffnen. Die verfügbaren Bereiche richten sich nach deinen Kontoberechtigungen.';
+	@override String get feed => 'Lies Beiträge im Feed. Öffne einen Beitrag, um seine Kommentare zu lesen. Verfügbare Veröffentlichungsaktionen hängen von deinen Berechtigungen ab.';
+	@override String get messages => 'Öffne Nachrichten, um deine Unterhaltungen zu sehen. Wähle eine Unterhaltung, um den Verlauf zu lesen und eine Textnachricht zu senden.';
+	@override String get courses => 'Öffne Kurse und wähle einen Kurs, um seinen Arbeitsbereich zu betreten. Die verfügbaren Abschnitte zeigen Materialien, Stundenplan und erlaubte Kursaktivitäten.';
+	@override String get university => 'Öffne Universität für akademische Dienste, Unterlagen, Finanzen und Verzeichnis. Verfügbare Dienste und Vorgänge hängen von deinen Berechtigungen ab.';
+	@override String get more => 'Öffne Profil / Mehr für Konto, Einstellungen und Hilfe. Wähle unter Darstellung System, Hell oder Dunkel und unter Sprache die App-Sprache.';
+}
+
 // Path: onboarding.style.classic
 class _TranslationsOnboardingStyleClassicDe extends TranslationsOnboardingStyleClassicEn {
 	_TranslationsOnboardingStyleClassicDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -2188,6 +2226,13 @@ extension on TranslationsDe {
 			'auth.forgot_password.back_to_login' => 'Zurück zum Anmelden',
 			'auth.back' => 'Zurück',
 			'auth.choose_account_recovery_method' => 'Wählen Sie die Methode zur Kontowiederherstellung',
+			'auth.password_policy.requirements' => 'Verwende mindestens 12 Zeichen mit englischen Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen (zum Beispiel ! oder @).',
+			'auth.password_policy.rejected' => 'Der Server hat dieses Passwort abgelehnt. Wähle ein stärkeres Passwort, das die Anforderungen erfüllt.',
+			'auth.password_policy.network_error' => 'Das Passwort konnte nicht geändert werden. Prüfe deine Verbindung und versuche es erneut.',
+			'auth.password_policy.rate_limited' => 'Zu viele Anfragen. Warte einen Moment und versuche es erneut.',
+			'auth.password_policy.sign_in_again' => 'Melde dich erneut an, bevor du dein Passwort änderst.',
+			'auth.password_policy.not_allowed' => 'Du kannst dein Passwort derzeit nicht ändern. Wende dich an den Universitätssupport.',
+			'auth.password_policy.update_failed' => 'Das Passwort konnte nicht geändert werden. Versuche es erneut.',
 			'home.tabs.home' => 'Startseite',
 			'home.tabs.search' => 'Suche',
 			'home.tabs.notifications' => 'Benachrichtigungen',
@@ -2225,7 +2270,6 @@ extension on TranslationsDe {
 			'settings.university' => 'Horus-Universität',
 			'settings.developer' => 'Entwickler',
 			'settings.horus_university' => 'Horus-Universität – Ägypten',
-			'settings.password_must_be_at_least_6_ch' => 'Das Passwort muss mindestens 6 Zeichen lang sein',
 			'settings.backend' => 'Backend',
 			'settings.platform' => 'Plattform',
 			'settings.change_password' => 'Kennwort ändern',
@@ -2493,6 +2537,9 @@ extension on TranslationsDe {
 			'course_workspace.s2_grades.manage_ta_access' => 'TA-Zugriff verwalten',
 			'course_workspace.s2_grades.no_assigned_tas' => 'Diesem Kurs und Semester sind keine Lehrassistenten zugewiesen.',
 			'course_workspace.s2_grades.ta_access_saved' => 'Der Komponentenzugriff wurde aktualisiert.',
+			'course_workspace.open_material' => 'Datei öffnen',
+			'course_workspace.download_material' => 'Datei herunterladen',
+			'course_workspace.file_action_failed' => 'Die Datei konnte nicht geöffnet oder heruntergeladen werden. Versuche es erneut.',
 			'schedule.title' => 'Stundenplan',
 			'schedule.time' => 'Zeit',
 			'schedule.room' => 'Raum',
@@ -2572,6 +2619,8 @@ extension on TranslationsDe {
 			'payment.fawry' => 'Fawry / E-Payment',
 			'payment.credit_debit' => 'Kredit-/Debitkarte',
 			'payment.currency' => ({required Object amount}) => '${amount}EGP',
+			_ => null,
+		} ?? switch (path) {
 			'invoices.title' => 'Rechnungen',
 			'invoices.history' => 'Zahlungshistorie',
 			'invoices.unpaid' => 'Unbezahlt',
@@ -2581,8 +2630,6 @@ extension on TranslationsDe {
 			'invoices.id' => 'Rechnungs-ID',
 			'invoices.status' => 'Status',
 			'notifications.title' => 'Benachrichtigungen',
-			_ => null,
-		} ?? switch (path) {
 			'notifications.empty' => 'Keine neuen Benachrichtigungen',
 			'support.title' => 'Support & Hilfe',
 			'support.contact_us' => 'Kontaktieren Sie uns',
@@ -3086,6 +3133,8 @@ extension on TranslationsDe {
 			'shared.create_post' => 'Beitrag erstellen',
 			'shared.search_forums' => 'Foren durchsuchen...',
 			'shared.no_posts' => 'Keine Beiträge gefunden',
+			_ => null,
+		} ?? switch (path) {
 			'shared.forums_title' => 'Foren',
 			'shared.transition_title' => 'Laden...',
 			'shared.placeholder_title' => 'Demnächst verfügbar',
@@ -3095,8 +3144,6 @@ extension on TranslationsDe {
 			'shared.back' => 'Zurück',
 			'shared.under_development' => 'Diese Funktion befindet sich in der Entwicklung',
 			'shared.loading' => 'Laden...',
-			_ => null,
-		} ?? switch (path) {
 			'shared.close' => 'Schließen',
 			'shared.cancel' => 'Stornieren',
 			'shared.save' => 'Speichern',
@@ -3138,6 +3185,15 @@ extension on TranslationsDe {
 			'shared.no_new_notifications' => 'Keine neuen Benachrichtigungen',
 			'shared.support_section' => 'Unterstützung',
 			'shared.security_access' => 'Sicherheitszugriff',
+			'shared.tutorial_guides.intro' => 'Wähle einen Bereich, um seine Anleitung zu lesen und ihn zu öffnen. Die verfügbaren Bereiche richten sich nach deinen Kontoberechtigungen.',
+			'shared.tutorial_guides.feed' => 'Lies Beiträge im Feed. Öffne einen Beitrag, um seine Kommentare zu lesen. Verfügbare Veröffentlichungsaktionen hängen von deinen Berechtigungen ab.',
+			'shared.tutorial_guides.messages' => 'Öffne Nachrichten, um deine Unterhaltungen zu sehen. Wähle eine Unterhaltung, um den Verlauf zu lesen und eine Textnachricht zu senden.',
+			'shared.tutorial_guides.courses' => 'Öffne Kurse und wähle einen Kurs, um seinen Arbeitsbereich zu betreten. Die verfügbaren Abschnitte zeigen Materialien, Stundenplan und erlaubte Kursaktivitäten.',
+			'shared.tutorial_guides.university' => 'Öffne Universität für akademische Dienste, Unterlagen, Finanzen und Verzeichnis. Verfügbare Dienste und Vorgänge hängen von deinen Berechtigungen ab.',
+			'shared.tutorial_guides.more' => 'Öffne Profil / Mehr für Konto, Einstellungen und Hilfe. Wähle unter Darstellung System, Hell oder Dunkel und unter Sprache die App-Sprache.',
+			'shared.notifications_load_more' => 'Weitere Benachrichtigungen laden',
+			'shared.notifications_retry' => 'Benachrichtigungen erneut laden',
+			'shared.notifications_update_failed' => 'Die Benachrichtigung konnte nicht aktualisiert werden. Versuche es erneut.',
 			'students.digital_id_title' => 'Digitaler Personalausweis',
 			'students.student_id' => 'Studentenausweis',
 			'students.college' => 'Hochschule',

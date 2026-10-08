@@ -21,7 +21,10 @@ final List<RouteBase> homeRoutes = [
   GoRoute(
     path: '/college-portal',
     builder: (context, state) {
-      final college = routeExtra<StaticCollegeData>(state);
+      final key = state.uri.queryParameters['collegeKey'];
+      final college =
+          routeExtra<StaticCollegeData>(state) ??
+          allColleges.where((college) => college.id == key).firstOrNull;
 
       if (college == null) {
         return const RouteArgumentRecoveryScreen();

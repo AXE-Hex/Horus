@@ -330,7 +330,7 @@ Unauthorized copying, resale, redistribution, publication, or reuse of this proj
 
 - finalize production bundle identifiers
 - complete any placeholder screens or actions
-- add CI/CD workflows
+- validate the existing CI/CD workflows and complete the production release setup described in [docs/CI_CD.md](docs/CI_CD.md)
 - add deployment documentation
 - add release signing and environment profiles
 - expand testing coverage

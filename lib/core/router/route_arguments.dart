@@ -20,6 +20,16 @@ Map<String, dynamic>? routeExtraDynamicMap(GoRouterState state) {
   return values == null ? null : <String, dynamic>{...values};
 }
 
+String? routeUuidQueryParameter(GoRouterState state, String key) {
+  final id = state.uri.queryParameters[key];
+  return id != null &&
+          RegExp(
+            r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+          ).hasMatch(id)
+      ? id
+      : null;
+}
+
 T? routeExtraValue<T>(Map<String, Object?>? values, String key) {
   final value = values?[key];
   return value is T ? value : null;

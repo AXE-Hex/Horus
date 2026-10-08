@@ -91,16 +91,6 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
         const SizedBox(height: 12),
         ...profile.sharedFiles.map((file) {
           final block = ListTile(
-            onTap: () {
-              HapticFeedback.mediumImpact();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    '${t.professor.quick_actions.action_clicked}: ${file.title}',
-                  ),
-                ),
-              );
-            },
             leading: Icon(
               file.fileType == SharedFileType.pdf
                   ? LucideIcons.fileText
@@ -124,21 +114,9 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
                 color: isGlass ? Colors.white60 : Colors.grey,
               ),
             ),
-            trailing: IconButton(
-              icon: Icon(
-                LucideIcons.download,
-                color: isGlass ? Colors.white70 : Colors.black54,
-              ),
-              onPressed: () {
-                HapticFeedback.selectionClick();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(t.professor.downloading),
-                    duration: const Duration(seconds: 1),
-                  ),
-                );
-              },
-            ),
+            trailing: file.courseId == null
+                ? null
+                : CourseFileActions(courseId: file.courseId!, fileId: file.id),
           );
           return Padding(
             padding: const EdgeInsets.only(bottom: 8),

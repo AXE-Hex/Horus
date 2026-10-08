@@ -165,6 +165,7 @@ void main() {
         ..conversations = [group];
       final container = ProviderContainer(
         overrides: [
+          authControllerProvider.overrideWith(_FixtureAuth.new),
           conversationRepositoryProvider.overrideWithValue(repository),
         ],
       );

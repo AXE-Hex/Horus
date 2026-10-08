@@ -106,7 +106,14 @@ class StaffRatingDetailScreen extends ConsumerWidget {
             padding: EdgeInsets.zero,
             onTap: () {
               HapticFeedback.selectionClick();
-              context.push('/submit-rating', extra: staffMember);
+              final id = staffMember['id'];
+              context.push(
+                Uri(
+                  path: '/submit-rating',
+                  queryParameters: id is String ? {'staffId': id} : null,
+                ).toString(),
+                extra: staffMember,
+              );
             },
             child: ListTile(
               minTileHeight: 56,

@@ -27,6 +27,10 @@ The exact seven blockers were extracted from `docs/evidence/s2_spec/s2_contract.
 
 No unrelated later-phase decision was resolved by this pass. These are specification decisions only; implementing any S2 phase requires the user's separate explicit authorization.
 
+### S2D-06 detail — S2-3 remains blocked
+
+S2-3's single blocker is the final-result precedence question: when explicit final-exam `ABS`, below-minimum `FR`, and/or numeric/coursework `F` conditions overlap, which result code is final? The current S2-2 teaching preview returns `RESULT_PRECEDENCE_REQUIRED` for the simultaneous `FR` + total-below-50 case. Dean Publish cannot freeze a deterministic result code until this policy is approved. Decision options and worked cases are in `docs/S2_3_DECISION_PACKET.md`. This clarification does not alter S2-4, S2-5, or S2-6 blocker counts.
+
 ## S2-D1 decisions — S2-2 blockers resolved
 
 | ID | User-approved option | Canonical rule | Cleared phases | Status |

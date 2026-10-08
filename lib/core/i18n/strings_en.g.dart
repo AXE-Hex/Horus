@@ -288,6 +288,8 @@ class TranslationsAuthEn {
 
 	/// en: 'Choose Account Recovery Method'
 	String get choose_account_recovery_method => 'Choose Account Recovery Method';
+
+	late final TranslationsAuthPasswordPolicyEn password_policy = TranslationsAuthPasswordPolicyEn.internal(_root);
 }
 
 // Path: home
@@ -521,9 +523,6 @@ class TranslationsSettingsEn {
 
 	/// en: 'Please fill all fields'
 	String get please_fill_all_fields => 'Please fill all fields';
-
-	/// en: 'Password must be at least 6 characters'
-	String get password_must_be_at_least_6_ch => 'Password must be at least 6 characters';
 
 	/// en: 'Passwords do not match'
 	String get passwords_do_not_match => 'Passwords do not match';
@@ -908,6 +907,15 @@ class TranslationsCourseWorkspaceEn {
 	String get no_courses => 'No courses are available for your account yet.';
 
 	late final TranslationsCourseWorkspaceS2GradesEn s2_grades = TranslationsCourseWorkspaceS2GradesEn.internal(_root);
+
+	/// en: 'Open file'
+	String get open_material => 'Open file';
+
+	/// en: 'Download file'
+	String get download_material => 'Download file';
+
+	/// en: 'Unable to open or download this file. Please try again.'
+	String get file_action_failed => 'Unable to open or download this file. Please try again.';
 }
 
 // Path: schedule
@@ -2672,6 +2680,17 @@ class TranslationsSharedEn {
 
 	/// en: 'Security Access'
 	String get security_access => 'Security Access';
+
+	late final TranslationsSharedTutorialGuidesEn tutorial_guides = TranslationsSharedTutorialGuidesEn.internal(_root);
+
+	/// en: 'Load more notifications'
+	String get notifications_load_more => 'Load more notifications';
+
+	/// en: 'Retry loading notifications'
+	String get notifications_retry => 'Retry loading notifications';
+
+	/// en: 'Your notification could not be updated. Please try again.'
+	String get notifications_update_failed => 'Your notification could not be updated. Please try again.';
 }
 
 // Path: students
@@ -4033,6 +4052,36 @@ class TranslationsAuthForgotPasswordEn {
 	String get back_to_login => 'Back to Login';
 }
 
+// Path: auth.password_policy
+class TranslationsAuthPasswordPolicyEn {
+	TranslationsAuthPasswordPolicyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Use at least 12 characters, including uppercase and lowercase English letters, a number, and a symbol (for example ! or @).'
+	String get requirements => 'Use at least 12 characters, including uppercase and lowercase English letters, a number, and a symbol (for example ! or @).';
+
+	/// en: 'The server rejected this password. Choose a stronger password that meets the requirements.'
+	String get rejected => 'The server rejected this password. Choose a stronger password that meets the requirements.';
+
+	/// en: 'Could not update your password. Check your connection and try again.'
+	String get network_error => 'Could not update your password. Check your connection and try again.';
+
+	/// en: 'Too many requests. Wait a moment and try again.'
+	String get rate_limited => 'Too many requests. Wait a moment and try again.';
+
+	/// en: 'Please sign in again before changing your password.'
+	String get sign_in_again => 'Please sign in again before changing your password.';
+
+	/// en: 'You cannot change your password right now. Contact university support.'
+	String get not_allowed => 'You cannot change your password right now. Contact university support.';
+
+	/// en: 'Could not update your password. Please try again.'
+	String get update_failed => 'Could not update your password. Please try again.';
+}
+
 // Path: home.tabs
 class TranslationsHomeTabsEn {
 	TranslationsHomeTabsEn.internal(this._root);
@@ -4941,6 +4990,33 @@ class TranslationsRolesDescriptionsEn {
 	String get recruiter => 'External recruitment organization';
 }
 
+// Path: shared.tutorial_guides
+class TranslationsSharedTutorialGuidesEn {
+	TranslationsSharedTutorialGuidesEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Choose an area below to read its guide and open it. The available areas follow your account permissions.'
+	String get intro => 'Choose an area below to read its guide and open it. The available areas follow your account permissions.';
+
+	/// en: 'Read posts in Feed. Open a post to read its comments. Available publishing actions depend on your permissions.'
+	String get feed => 'Read posts in Feed. Open a post to read its comments. Available publishing actions depend on your permissions.';
+
+	/// en: 'Open Messages to view your conversations. Choose a conversation to read its history and send a text message.'
+	String get messages => 'Open Messages to view your conversations. Choose a conversation to read its history and send a text message.';
+
+	/// en: 'Open Courses and choose a course to enter its workspace. Use the available sections to view its materials, schedule, and permitted course activities.'
+	String get courses => 'Open Courses and choose a course to enter its workspace. Use the available sections to view its materials, schedule, and permitted course activities.';
+
+	/// en: 'Open University to find academic, records, finance, and directory services. Available services and operations depend on your permissions.'
+	String get university => 'Open University to find academic, records, finance, and directory services. Available services and operations depend on your permissions.';
+
+	/// en: 'Open Profile / More to find your account, preferences, and help. Use Appearance to select System, Light, or Dark, and Language to change the app language.'
+	String get more => 'Open Profile / More to find your account, preferences, and help. Use Appearance to select System, Light, or Dark, and Language to change the app language.';
+}
+
 // Path: onboarding.style.classic
 class TranslationsOnboardingStyleClassicEn {
 	TranslationsOnboardingStyleClassicEn.internal(this._root);
@@ -5113,6 +5189,13 @@ extension on Translations {
 			'auth.forgot_password.back_to_login' => 'Back to Login',
 			'auth.back' => 'Back',
 			'auth.choose_account_recovery_method' => 'Choose Account Recovery Method',
+			'auth.password_policy.requirements' => 'Use at least 12 characters, including uppercase and lowercase English letters, a number, and a symbol (for example ! or @).',
+			'auth.password_policy.rejected' => 'The server rejected this password. Choose a stronger password that meets the requirements.',
+			'auth.password_policy.network_error' => 'Could not update your password. Check your connection and try again.',
+			'auth.password_policy.rate_limited' => 'Too many requests. Wait a moment and try again.',
+			'auth.password_policy.sign_in_again' => 'Please sign in again before changing your password.',
+			'auth.password_policy.not_allowed' => 'You cannot change your password right now. Contact university support.',
+			'auth.password_policy.update_failed' => 'Could not update your password. Please try again.',
 			'home.tabs.home' => 'Home',
 			'home.tabs.colleges' => 'Colleges',
 			'home.tabs.student' => 'Student',
@@ -5203,7 +5286,6 @@ extension on Translations {
 			'settings.horus_app_description' => 'Horus is the official university app for academic services and campus life.',
 			'settings.change_password' => 'Change Password',
 			'settings.please_fill_all_fields' => 'Please fill all fields',
-			'settings.password_must_be_at_least_6_ch' => 'Password must be at least 6 characters',
 			'settings.passwords_do_not_match' => 'Passwords do not match',
 			'settings.password_changed_successfully' => 'Password changed successfully',
 			'settings.enter_your_new_password' => 'Enter your new password below',
@@ -5464,6 +5546,9 @@ extension on Translations {
 			'course_workspace.s2_grades.manage_ta_access' => 'Manage TA access',
 			'course_workspace.s2_grades.no_assigned_tas' => 'No teaching assistants are assigned to this course and term.',
 			'course_workspace.s2_grades.ta_access_saved' => 'TA component access updated.',
+			'course_workspace.open_material' => 'Open file',
+			'course_workspace.download_material' => 'Download file',
+			'course_workspace.file_action_failed' => 'Unable to open or download this file. Please try again.',
 			'schedule.title' => 'Weekly Schedule',
 			'schedule.daily_title' => 'Daily Schedule',
 			'schedule.no_lectures' => 'No lectures today',
@@ -5497,6 +5582,8 @@ extension on Translations {
 			'schedule.north' => 'North',
 			'exam_schedule.title' => 'Exam Schedule',
 			'exam_schedule.date' => 'Date',
+			_ => null,
+		} ?? switch (path) {
 			'exam_schedule.duration' => 'Duration',
 			'exam_schedule.seat' => 'Seat Number',
 			'attendance.title' => 'Attendance Statistics',
@@ -5506,8 +5593,6 @@ extension on Translations {
 			'attendance.ratio' => 'Attendance Ratio',
 			'attendance.subjects.ai' => 'Artificial Intelligence',
 			'attendance.subjects.machine_learning' => 'Machine Learning',
-			_ => null,
-		} ?? switch (path) {
 			'attendance.subjects.ethics' => 'Ethics in IT',
 			'attendance.subjects.calculus' => 'Advanced Calculus',
 			'attendance.excused' => 'Excused',
@@ -6011,6 +6096,8 @@ extension on Translations {
 			'shared.faq' => 'FAQ',
 			'shared.report_issue' => 'Report an Issue',
 			'shared.tutorials_title' => 'Tutorials & Guides',
+			_ => null,
+		} ?? switch (path) {
 			'shared.forums_title' => 'Forums',
 			'shared.create_post' => 'Create Post',
 			'shared.search_forums' => 'Search forums...',
@@ -6020,8 +6107,6 @@ extension on Translations {
 			'shared.placeholder_subtitle' => 'This section is under development',
 			'shared.coming_soon' => 'Coming Soon',
 			'shared.under_development' => 'This feature is under development',
-			_ => null,
-		} ?? switch (path) {
 			'shared.back' => 'Back',
 			'shared.retry' => 'Retry',
 			'shared.loading' => 'Loading...',
@@ -6066,6 +6151,15 @@ extension on Translations {
 			'shared.forums_section' => 'Forums',
 			'shared.no_new_notifications' => 'No New Notifications',
 			'shared.security_access' => 'Security Access',
+			'shared.tutorial_guides.intro' => 'Choose an area below to read its guide and open it. The available areas follow your account permissions.',
+			'shared.tutorial_guides.feed' => 'Read posts in Feed. Open a post to read its comments. Available publishing actions depend on your permissions.',
+			'shared.tutorial_guides.messages' => 'Open Messages to view your conversations. Choose a conversation to read its history and send a text message.',
+			'shared.tutorial_guides.courses' => 'Open Courses and choose a course to enter its workspace. Use the available sections to view its materials, schedule, and permitted course activities.',
+			'shared.tutorial_guides.university' => 'Open University to find academic, records, finance, and directory services. Available services and operations depend on your permissions.',
+			'shared.tutorial_guides.more' => 'Open Profile / More to find your account, preferences, and help. Use Appearance to select System, Light, or Dark, and Language to change the app language.',
+			'shared.notifications_load_more' => 'Load more notifications',
+			'shared.notifications_retry' => 'Retry loading notifications',
+			'shared.notifications_update_failed' => 'Your notification could not be updated. Please try again.',
 			'students.digital_id_title' => 'Digital ID Card',
 			'students.student_name' => 'Student Name',
 			'students.student_id' => 'Student ID',

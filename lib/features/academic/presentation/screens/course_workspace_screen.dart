@@ -12,6 +12,7 @@ import 'package:horus/features/academic/data/repositories/professor_repository.d
 import 'package:horus/features/academic/presentation/providers/student_attendance_provider.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_upload_dialog.dart';
+import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
@@ -474,6 +475,8 @@ class _MaterialRow extends StatelessWidget {
               ],
             ),
           ),
+          if (record.courseId != null)
+            CourseFileActions(courseId: record.courseId!, fileId: record.id),
         ],
       ),
     );

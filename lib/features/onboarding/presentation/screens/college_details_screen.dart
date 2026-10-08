@@ -1,5 +1,6 @@
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/auth/roles.dart';
+import 'package:horus/core/constants/colleges_data.dart';
 import 'package:horus/features/colleges/presentation/legacy_college_data.dart';
 import 'package:horus/features/profiles/data/models/directory_profile_model.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -155,7 +156,21 @@ class CollegeDetailsScreen extends ConsumerWidget {
                         TextButton(
                           onPressed: () {
                             HapticFeedback.lightImpact();
-                            context.push('/academic-staff', extra: collegeData);
+                            context.push(
+                              Uri(
+                                path: '/academic-staff',
+                                queryParameters: {
+                                  if (allColleges.any(
+                                    (college) =>
+                                        college.id == collegeData['id'],
+                                  ))
+                                    'collegeKey': collegeData['id'].toString()
+                                  else
+                                    'collegeId': collegeData['id'].toString(),
+                                },
+                              ).toString(),
+                              extra: collegeData,
+                            );
                           },
                           child: Text(
                             t.colleges.details.view_all,

@@ -148,7 +148,16 @@
       "back_to_login": "Back to Login"
     },
     "back": "Back",
-    "choose_account_recovery_method": "Choose Account Recovery Method"
+    "choose_account_recovery_method": "Choose Account Recovery Method",
+    "password_policy": {
+      "requirements": "Use at least 12 characters, including uppercase and lowercase English letters, a number, and a symbol (for example ! or @).",
+      "rejected": "The server rejected this password. Choose a stronger password that meets the requirements.",
+      "network_error": "Could not update your password. Check your connection and try again.",
+      "rate_limited": "Too many requests. Wait a moment and try again.",
+      "sign_in_again": "Please sign in again before changing your password.",
+      "not_allowed": "You cannot change your password right now. Contact university support.",
+      "update_failed": "Could not update your password. Please try again."
+    }
   },
   "home": {
     "tabs": {
@@ -253,7 +262,6 @@
     "horus_app_description": "Horus is the official university app for academic services and campus life.",
     "change_password": "Change Password",
     "please_fill_all_fields": "Please fill all fields",
-    "password_must_be_at_least_6_ch": "Password must be at least 6 characters",
     "passwords_do_not_match": "Passwords do not match",
     "password_changed_successfully": "Password changed successfully",
     "enter_your_new_password": "Enter your new password below",
@@ -547,7 +555,10 @@
       "manage_ta_access": "Manage TA access",
       "no_assigned_tas": "No teaching assistants are assigned to this course and term.",
       "ta_access_saved": "TA component access updated."
-    }
+    },
+    "open_material": "Open file",
+    "download_material": "Download file",
+    "file_action_failed": "Unable to open or download this file. Please try again."
   },
   "schedule": {
     "title": "Weekly Schedule",
@@ -1193,7 +1204,18 @@
     "tutorials_section": "Tutorials",
     "forums_section": "Forums",
     "no_new_notifications": "No New Notifications",
-    "security_access": "Security Access"
+    "security_access": "Security Access",
+    "tutorial_guides": {
+      "intro": "Choose an area below to read its guide and open it. The available areas follow your account permissions.",
+      "feed": "Read posts in Feed. Open a post to read its comments. Available publishing actions depend on your permissions.",
+      "messages": "Open Messages to view your conversations. Choose a conversation to read its history and send a text message.",
+      "courses": "Open Courses and choose a course to enter its workspace. Use the available sections to view its materials, schedule, and permitted course activities.",
+      "university": "Open University to find academic, records, finance, and directory services. Available services and operations depend on your permissions.",
+      "more": "Open Profile / More to find your account, preferences, and help. Use Appearance to select System, Light, or Dark, and Language to change the app language."
+    },
+    "notifications_load_more": "Load more notifications",
+    "notifications_retry": "Retry loading notifications",
+    "notifications_update_failed": "Your notification could not be updated. Please try again."
   },
   "students": {
     "digital_id_title": "Digital ID Card",

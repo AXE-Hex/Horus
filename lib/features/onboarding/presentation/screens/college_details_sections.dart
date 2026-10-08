@@ -137,7 +137,10 @@ extension _CollegeDetailsSections on CollegeDetailsScreen {
           );
           if (!context.mounted || result == null) return;
           context.push(
-            '/college-departments',
+            Uri(
+              path: '/college-departments',
+              queryParameters: {'collegeId': result.id},
+            ).toString(),
             extra: {'college': result, 'color': accent},
           );
         },

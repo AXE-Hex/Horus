@@ -28,6 +28,34 @@ The route-map projection assigns `/home` to Feed because it redirects to `/feed`
 
 ## Payload and deep links
 
+### P0 update — 2026-10-04
+
+The original ARCH-1 inventory and its eleven required-extra records below are
+historical phase evidence. The current routes preserve typed extras and add
+bounded recovery when those extras are absent:
+
+- `/manage-tas` and `/manage-groups` load the signed-in professor through the
+  existing provider after the unchanged route capability check. They do not
+  select a different professor from the URL.
+- `/professor-profile?professorId=<uuid>` resolves that explicit profile ID;
+  missing or malformed IDs retain recovery. There is no implicit self profile.
+- `/department-detail?departmentId=<uuid>` reads the active department by ID.
+- `/college-departments?collegeId=<uuid>` reuses the existing typed college
+  resolver and keeps department queries college scoped.
+- `/college-portal?collegeKey=<catalog-key>` restores an exact known static
+  catalog entry. Existing backend lookup still requires a matching college ID
+  or code; an absent match never becomes an unscoped directory request.
+
+Updated producers retain their existing payloads and include these query IDs
+for restoration. Legacy payloads keep precedence. Resolver states are loading,
+empty, safe error/retry, or the existing screen. Identity-dependent providers
+reload when the account ID changes. No route path, primary domain, guard,
+backend grant, RLS, or S1/S2/S3 behavior changed. OS deep-link registration and
+email recovery are outside this change. Evidence and remaining payload-only
+routes are recorded in [05_DEEP_LINK_REPORT.md](../fix/05_DEEP_LINK_REPORT.md).
+
+### Original ARCH-1 phase behavior
+
 All current required `state.extra` routes keep their path, producer, payload type, builder, and missing-payload recovery behavior. The route JSON marks the 11 required extras. The conversation thread continues to use its `conversationId` path parameter. Optional extras remain optional and keep their current fallbacks. This phase does not replace object payloads with IDs or alter route names, except `/home` redirecting to the active Feed root.
 
 All authenticated current feature paths are children of the shell route and resolve to the matching existing route builder. The global auth/permission redirect is still evaluated on route changes. External platform deep-link registration was not changed.

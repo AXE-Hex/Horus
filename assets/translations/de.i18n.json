@@ -148,7 +148,16 @@
       "back_to_login": "Zurück zum Anmelden"
     },
     "back": "Zurück",
-    "choose_account_recovery_method": "Wählen Sie die Methode zur Kontowiederherstellung"
+    "choose_account_recovery_method": "Wählen Sie die Methode zur Kontowiederherstellung",
+    "password_policy": {
+      "requirements": "Verwende mindestens 12 Zeichen mit englischen Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen (zum Beispiel ! oder @).",
+      "rejected": "Der Server hat dieses Passwort abgelehnt. Wähle ein stärkeres Passwort, das die Anforderungen erfüllt.",
+      "network_error": "Das Passwort konnte nicht geändert werden. Prüfe deine Verbindung und versuche es erneut.",
+      "rate_limited": "Zu viele Anfragen. Warte einen Moment und versuche es erneut.",
+      "sign_in_again": "Melde dich erneut an, bevor du dein Passwort änderst.",
+      "not_allowed": "Du kannst dein Passwort derzeit nicht ändern. Wende dich an den Universitätssupport.",
+      "update_failed": "Das Passwort konnte nicht geändert werden. Versuche es erneut."
+    }
   },
   "home": {
     "tabs": {
@@ -198,7 +207,6 @@
     "university": "Horus-Universität",
     "developer": "Entwickler",
     "horus_university": "Horus-Universität – Ägypten",
-    "password_must_be_at_least_6_ch": "Das Passwort muss mindestens 6 Zeichen lang sein",
     "backend": "Backend",
     "platform": "Plattform",
     "change_password": "Kennwort ändern",
@@ -499,7 +507,10 @@
       "manage_ta_access": "TA-Zugriff verwalten",
       "no_assigned_tas": "Diesem Kurs und Semester sind keine Lehrassistenten zugewiesen.",
       "ta_access_saved": "Der Komponentenzugriff wurde aktualisiert."
-    }
+    },
+    "open_material": "Datei öffnen",
+    "download_material": "Datei herunterladen",
+    "file_action_failed": "Die Datei konnte nicht geöffnet oder heruntergeladen werden. Versuche es erneut."
   },
   "schedule": {
     "title": "Stundenplan",
@@ -1190,7 +1201,18 @@
     "forums_section": "Foren",
     "no_new_notifications": "Keine neuen Benachrichtigungen",
     "support_section": "Unterstützung",
-    "security_access": "Sicherheitszugriff"
+    "security_access": "Sicherheitszugriff",
+    "tutorial_guides": {
+      "intro": "Wähle einen Bereich, um seine Anleitung zu lesen und ihn zu öffnen. Die verfügbaren Bereiche richten sich nach deinen Kontoberechtigungen.",
+      "feed": "Lies Beiträge im Feed. Öffne einen Beitrag, um seine Kommentare zu lesen. Verfügbare Veröffentlichungsaktionen hängen von deinen Berechtigungen ab.",
+      "messages": "Öffne Nachrichten, um deine Unterhaltungen zu sehen. Wähle eine Unterhaltung, um den Verlauf zu lesen und eine Textnachricht zu senden.",
+      "courses": "Öffne Kurse und wähle einen Kurs, um seinen Arbeitsbereich zu betreten. Die verfügbaren Abschnitte zeigen Materialien, Stundenplan und erlaubte Kursaktivitäten.",
+      "university": "Öffne Universität für akademische Dienste, Unterlagen, Finanzen und Verzeichnis. Verfügbare Dienste und Vorgänge hängen von deinen Berechtigungen ab.",
+      "more": "Öffne Profil / Mehr für Konto, Einstellungen und Hilfe. Wähle unter Darstellung System, Hell oder Dunkel und unter Sprache die App-Sprache."
+    },
+    "notifications_load_more": "Weitere Benachrichtigungen laden",
+    "notifications_retry": "Benachrichtigungen erneut laden",
+    "notifications_update_failed": "Die Benachrichtigung konnte nicht aktualisiert werden. Versuche es erneut."
   },
   "students": {
     "digital_id_title": "Digitaler Personalausweis",

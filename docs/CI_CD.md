@@ -8,7 +8,7 @@ This repository uses GitHub Actions for reproducible Flutter, database, build, a
 
 Runs for pull requests targeting `main`, pushes to `main`, and as a reusable verification workflow for tagged releases. Concurrency cancels obsolete runs for the same PR or branch.
 
-- **Flutter Quality** pins Flutter stable `3.44.4` and runs `flutter pub get --enforce-lockfile`, code generation, generated-output drift checks, format verification, `flutter analyze`, `dart run custom_lint`, tests, and coverage. The `lcov.info` report is retained as a 14-day Actions artifact. Coverage is for visibility; there is no percentage gate.
+- **Flutter Quality** pins Flutter stable `3.47.6` and runs `flutter pub get --enforce-lockfile`, code generation, generated-output drift checks, format verification, `flutter analyze`, `dart run custom_lint`, tests, and coverage. The `lcov.info` report is retained as a 14-day Actions artifact. Coverage is for visibility; there is no percentage gate.
 - **Database Validation** installs Supabase CLI `2.118.0`, starts only the local stack, resets from all checked-in migrations, executes all pgTAP tests, lints the local schema, and stops the stack in an always-run step.
 - **Build Validation** installs Temurin JDK 17, creates an Android debug APK, and builds Flutter Web release. The Android job uses no production keystore and is not a distributable production build. `android/gradle.properties` does not pin a machine-specific Java path; CI supplies a compatible JDK explicitly.
 
@@ -39,7 +39,7 @@ CI disables the Slang build_runner adapter because it writes duplicate files und
 
 ## Local verification
 
-Install Flutter stable `3.44.4` and Node/npm. From the repository root:
+Install Flutter stable `3.47.6` and Node/npm. From the repository root:
 
 ```sh
 bash tool/verify.sh
@@ -67,7 +67,7 @@ npx --yes supabase@2.118.0 db lint --local
 npx --yes supabase@2.118.0 stop
 ```
 
-`supabase/config.toml` disables seed execution because the schema is created entirely by migrations and the repository has no seed data file.
+`supabase/config.toml` enables `supabase/seed.sql` for local resets. Migrations create the schema; the seed file supplies local development fixtures. CI runs this local seed during `supabase db reset --local`; it does not deploy seed data to production.
 
 ## Environment and secrets
 

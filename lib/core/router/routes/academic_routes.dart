@@ -16,6 +16,7 @@ import 'package:horus/features/academic/presentation/screens/manage_tas_screen.d
 import 'package:horus/features/academic/presentation/screens/manage_groups_screen.dart';
 import 'package:horus/features/academic/presentation/screens/professor_chat_screen.dart';
 import 'package:horus/core/router/route_arguments.dart';
+import 'package:horus/features/academic/presentation/screens/professor_route_resolver.dart';
 
 final List<RouteBase> academicRoutes = [
   GoRoute(path: '/grades', builder: (context, state) => const GradesScreen()),
@@ -60,7 +61,12 @@ final List<RouteBase> academicRoutes = [
     builder: (context, state) {
       final profile = routeExtra<ProfessorProfile>(state);
       if (profile == null) {
-        return const RouteArgumentRecoveryScreen();
+        final id = routeUuidQueryParameter(state, 'professorId');
+        if (id == null) return const RouteArgumentRecoveryScreen();
+        return ProfessorRouteResolver(
+          destination: ProfessorRouteDestination.profile,
+          professorId: id,
+        );
       }
       return ProfessorProfileScreen(profile: profile);
     },
@@ -75,7 +81,11 @@ final List<RouteBase> academicRoutes = [
     builder: (context, state) {
       final profile = routeExtra<ProfessorProfile>(state);
       if (profile == null) {
-        return const RouteArgumentRecoveryScreen();
+        return state.extra != null
+            ? const RouteArgumentRecoveryScreen()
+            : const ProfessorRouteResolver(
+                destination: ProfessorRouteDestination.tas,
+              );
       }
       return ManageTasScreen(profile: profile);
     },
@@ -85,7 +95,11 @@ final List<RouteBase> academicRoutes = [
     builder: (context, state) {
       final profile = routeExtra<ProfessorProfile>(state);
       if (profile == null) {
-        return const RouteArgumentRecoveryScreen();
+        return state.extra != null
+            ? const RouteArgumentRecoveryScreen()
+            : const ProfessorRouteResolver(
+                destination: ProfessorRouteDestination.groups,
+              );
       }
       return ManageGroupsScreen(profile: profile);
     },
@@ -95,7 +109,10 @@ final List<RouteBase> academicRoutes = [
     builder: (context, state) {
       final profile = routeExtra<ProfessorProfile>(state);
       if (profile == null) {
-        return const RouteArgumentRecoveryScreen();
+        final id = routeUuidQueryParameter(state, 'professorId');
+        return id == null
+            ? const RouteArgumentRecoveryScreen()
+            : ProfessorChatScreen.byId(professorId: id);
       }
       return ProfessorChatScreen(profile: profile);
     },

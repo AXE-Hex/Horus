@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:go_router/go_router.dart';
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/features/shared/data/notification_action.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -21,31 +24,75 @@ class NotificationsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notificationsAsync = ref.watch(notificationControllerProvider);
+    final controller = ref.read(notificationControllerProvider.notifier);
     final content = notificationsAsync.when(
+      skipLoadingOnRefresh: false,
+      skipLoadingOnReload: false,
       loading: () => const HorusLoadingState(),
       error: (_, _) => HorusErrorState(
         message: t.shared.error,
         onRetry: () => ref.invalidate(notificationControllerProvider),
       ),
-      data: (notifications) => notifications.isEmpty
-          ? HorusEmptyState(
-              icon: Icons.notifications_off_outlined,
-              title: t.shared.no_notifications_yet,
-            )
-          : ListView.separated(
-              itemCount: notifications.length,
-              separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
-              itemBuilder: (context, index) => _notificationCard(
-                context,
-                notifications[index],
-                onTap: () {
-                  HapticFeedback.selectionClick();
-                  ref
-                      .read(notificationControllerProvider.notifier)
-                      .markAsRead(notifications[index].id);
-                },
-              ),
+      data: (page) => Column(
+        children: [
+          if (page.updateFailed)
+            Padding(
+              padding: const EdgeInsets.only(bottom: AppSpacing.md),
+              child: Text(t.shared.notifications_update_failed),
             ),
+          Expanded(
+            child: page.items.isEmpty
+                ? HorusEmptyState(
+                    icon: Icons.notifications_off_outlined,
+                    title: t.shared.no_notifications_yet,
+                  )
+                : ListView.separated(
+                    itemCount: page.items.length + (page.hasMore ? 1 : 0),
+                    separatorBuilder: (_, _) =>
+                        const SizedBox(height: AppSpacing.md),
+                    itemBuilder: (context, index) {
+                      if (index == page.items.length) {
+                        return page.isLoadingMore
+                            ? const Center(child: CircularProgressIndicator())
+                            : TextButton(
+                                onPressed: page.isUpdating
+                                    ? null
+                                    : controller.loadMore,
+                                child: Text(
+                                  page.loadMoreFailed
+                                      ? t.shared.notifications_retry
+                                      : t.shared.notifications_load_more,
+                                ),
+                              );
+                      }
+                      final note = page.items[index];
+                      return _notificationCard(
+                        context,
+                        note,
+                        onTap: page.isUpdating || page.isLoadingMore
+                            ? null
+                            : () async {
+                                HapticFeedback.selectionClick();
+                                final auth = ref.read(authControllerProvider);
+                                final acknowledged = await controller
+                                    .markAsRead(note.id);
+                                if (!acknowledged || !context.mounted) return;
+                                final current = ref.read(
+                                  authControllerProvider,
+                                );
+                                if (current.user?.id != auth.user?.id) return;
+                                final path = permittedNotificationAction(
+                                  note.actionUrl,
+                                  current,
+                                );
+                                if (path != null) context.push(path);
+                              },
+                      );
+                    },
+                  ),
+          ),
+        ],
+      ),
     );
 
     return HorusPageScaffold(
@@ -61,10 +108,17 @@ class NotificationsScreen extends ConsumerWidget {
           HorusIconButton(
             icon: Icons.done_all,
             label: t.extracted.mark_all_as_read,
-            onPressed: () {
-              HapticFeedback.selectionClick();
-              ref.read(notificationControllerProvider.notifier).markAllAsRead();
-            },
+            onPressed:
+                notificationsAsync.value == null ||
+                    notificationsAsync.isLoading ||
+                    notificationsAsync.value!.isUpdating ||
+                    notificationsAsync.value!.isLoadingMore ||
+                    !notificationsAsync.value!.items.any((note) => !note.isRead)
+                ? null
+                : () {
+                    HapticFeedback.selectionClick();
+                    controller.markAllAsRead();
+                  },
           ),
           const SizedBox(width: AppSpacing.xs),
         ],
@@ -76,7 +130,7 @@ class NotificationsScreen extends ConsumerWidget {
   Widget _notificationCard(
     BuildContext context,
     AppNotification note, {
-    required VoidCallback onTap,
+    required VoidCallback? onTap,
   }) {
     final icon = switch (note.category) {
       NotificationCategory.academic => Icons.menu_book_outlined,
@@ -86,10 +140,16 @@ class NotificationsScreen extends ConsumerWidget {
       NotificationCategory.general => Icons.notifications_outlined,
     };
 
+    final arabic = t.$meta.locale.languageCode == 'ar';
+    final title = arabic && note.titleAr?.trim().isNotEmpty == true
+        ? note.titleAr!
+        : note.title;
+    final message = arabic && note.messageAr?.trim().isNotEmpty == true
+        ? note.messageAr!
+        : note.message;
     return Semantics(
-      button: true,
-      label:
-          '${note.title}. ${note.isRead ? t.extracted.read : t.extracted.unread}',
+      button: onTap != null,
+      label: '$title. ${note.isRead ? t.extracted.read : t.extracted.unread}',
       child: HorusCard(
         onTap: onTap,
         child: Row(
@@ -101,15 +161,9 @@ class NotificationsScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    note.title,
-                    style: Theme.of(context).textTheme.titleSmall,
-                  ),
+                  Text(title, style: Theme.of(context).textTheme.titleSmall),
                   const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    note.message,
-                    style: Theme.of(context).textTheme.bodyMedium,
-                  ),
+                  Text(message, style: Theme.of(context).textTheme.bodyMedium),
                   const SizedBox(height: AppSpacing.sm),
                   Text(
                     MaterialLocalizations.of(

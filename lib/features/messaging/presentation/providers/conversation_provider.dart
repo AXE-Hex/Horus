@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/features/messaging/data/repositories/conversation_repository.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 
@@ -12,6 +13,10 @@ final conversationsProvider =
 /// record/thread implementation.
 final professorTeamConversationProvider = FutureProvider.autoDispose
     .family<ConversationRecord?, String>((ref, professorId) async {
+      final userId = ref.watch(
+        authControllerProvider.select((auth) => auth.user?.id),
+      );
+      if (userId == null) return null;
       final conversations = await ref
           .watch(conversationRepositoryProvider)
           .getConversations();

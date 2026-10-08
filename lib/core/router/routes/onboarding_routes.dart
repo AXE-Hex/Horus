@@ -15,6 +15,18 @@ import 'package:horus/features/onboarding/presentation/screens/colleges_screen.d
 import 'package:horus/features/shared/presentation/screens/transition_screen.dart';
 import 'package:horus/features/institutional/data/models/institutional_models.dart';
 import 'package:horus/core/router/route_arguments.dart';
+import 'package:horus/features/institutional/presentation/institutional_route_resolvers.dart';
+import 'package:horus/features/onboarding/presentation/staff_rating_route_resolver.dart';
+import 'package:horus/core/constants/colleges_data.dart';
+
+String? _collegeRouteKey(GoRouterState state) =>
+    routeUuidQueryParameter(state, 'collegeId') ??
+    allColleges
+        .where(
+          (college) => college.id == state.uri.queryParameters['collegeKey'],
+        )
+        .firstOrNull
+        ?.id;
 
 final List<RouteBase> onboardingRoutes = [
   GoRoute(
@@ -63,7 +75,13 @@ final List<RouteBase> onboardingRoutes = [
       final staffMember = routeExtraDynamicMap(state);
 
       if (staffMember == null) {
-        return const RouteArgumentRecoveryScreen();
+        final id = routeUuidQueryParameter(state, 'staffId');
+        return id == null
+            ? const RouteArgumentRecoveryScreen()
+            : StaffRatingRouteResolver(
+                staffId: id,
+                destination: StaffRatingRouteDestination.detail,
+              );
       }
       return StaffRatingDetailScreen(staffMember: staffMember);
     },
@@ -74,7 +92,13 @@ final List<RouteBase> onboardingRoutes = [
       final staffMember = routeExtraDynamicMap(state);
 
       if (staffMember == null) {
-        return const RouteArgumentRecoveryScreen();
+        final id = routeUuidQueryParameter(state, 'staffId');
+        return id == null
+            ? const RouteArgumentRecoveryScreen()
+            : StaffRatingRouteResolver(
+                staffId: id,
+                destination: StaffRatingRouteDestination.form,
+              );
       }
       return SubmitRatingScreen(staffMember: staffMember);
     },
@@ -86,7 +110,10 @@ final List<RouteBase> onboardingRoutes = [
       final department = routeExtraValue<DepartmentModel>(extra, 'department');
       final color = routeExtraValue<Color>(extra, 'color');
       if (department == null || color == null) {
-        return const RouteArgumentRecoveryScreen();
+        final id = routeUuidQueryParameter(state, 'departmentId');
+        return id == null
+            ? const RouteArgumentRecoveryScreen()
+            : DepartmentRouteResolver(departmentId: id);
       }
       return DepartmentDetailScreen(department: department, color: color);
     },
@@ -97,7 +124,13 @@ final List<RouteBase> onboardingRoutes = [
       final collegeData = routeExtraDynamicMap(state);
 
       if (collegeData == null) {
-        return const RouteArgumentRecoveryScreen();
+        final id = _collegeRouteKey(state);
+        return id == null
+            ? const RouteArgumentRecoveryScreen()
+            : CollegeDirectoryRouteResolver(
+                collegeId: id,
+                destination: CollegeDirectoryRouteDestination.staff,
+              );
       }
       return AcademicStaffScreen(collegeData: collegeData);
     },
@@ -108,7 +141,13 @@ final List<RouteBase> onboardingRoutes = [
       final collegeData = routeExtraDynamicMap(state);
 
       if (collegeData == null) {
-        return const RouteArgumentRecoveryScreen();
+        final id = _collegeRouteKey(state);
+        return id == null
+            ? const RouteArgumentRecoveryScreen()
+            : CollegeDirectoryRouteResolver(
+                collegeId: id,
+                destination: CollegeDirectoryRouteDestination.details,
+              );
       }
       return CollegeDetailsScreen(collegeData: collegeData);
     },
@@ -120,7 +159,10 @@ final List<RouteBase> onboardingRoutes = [
       final college = routeExtraValue<CollegeModel>(extra, 'college');
       final color = routeExtraValue<Color>(extra, 'color');
       if (college == null || color == null) {
-        return const RouteArgumentRecoveryScreen();
+        final id = routeUuidQueryParameter(state, 'collegeId');
+        return id == null
+            ? const RouteArgumentRecoveryScreen()
+            : CollegeDepartmentsRouteResolver(collegeId: id);
       }
       return CollegeDepartmentsScreen(college: college, color: color);
     },

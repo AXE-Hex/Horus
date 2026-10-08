@@ -126,7 +126,13 @@ class AcademicStaffScreen extends ConsumerWidget {
       if (!context.mounted) return;
       Navigator.of(context, rootNavigator: true).pop();
       if (profile != null) {
-        context.push('/professor-profile', extra: profile);
+        context.push(
+          Uri(
+            path: '/professor-profile',
+            queryParameters: {'professorId': profile.id},
+          ).toString(),
+          extra: profile,
+        );
       } else {
         ScaffoldMessenger.of(
           context,

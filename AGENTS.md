@@ -1423,3 +1423,19 @@ When several valid implementations exist, choose the one with:
 Every change must leave Horus easier to understand, safer to operate, and easier to extend than it was before.
 
 Do not trade long-term project integrity for short-term convenience.
+
+## Agent skills
+
+For this repository, follow this priority: explicit current user instruction → this `AGENTS.md` → canonical Horus specifications → installed skill guidance. The installed skills operate under this contract and must preserve its security, architecture, phase, and data rules.
+
+### Issue tracker
+
+New skill-generated issue/spec workflow artifacts use local Markdown under `.scratch/<feature-slug>/`. Existing Horus contracts, decision packets, and project documentation in `docs/` remain canonical; link to them rather than copying or replacing them. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Use `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context Horus app. Read this contract and the relevant canonical Horus docs under `docs/`; do not create parallel glossary or ADR governance. See `docs/agents/domain.md`.

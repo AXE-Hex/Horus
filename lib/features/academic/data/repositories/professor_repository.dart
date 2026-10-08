@@ -9,6 +9,8 @@ import 'package:horus/core/data/base_repository.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
+import 'package:horus/features/shared/data/repositories/shared_repository.dart';
+import 'package:horus/core/error/app_exception.dart';
 
 import 'package:horus/features/academic/data/repositories/academic_repository.dart';
 import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
@@ -39,6 +41,10 @@ final professorProfileProvider = FutureProvider<ProfessorProfile?>((ref) async {
 
 final professorProfileByIdProvider =
     FutureProvider.family<ProfessorProfile?, String>((ref, id) async {
+      final userId = ref.watch(
+        authControllerProvider.select((auth) => auth.user?.id),
+      );
+      if (userId == null) return null;
       return ref.watch(professorRepositoryProvider).getFullProfessorProfile(id);
     });
 
@@ -356,7 +362,7 @@ class ProfessorRepository extends BaseRepository {
         .eq('student_id', studentId);
   }
 
-  Future<void> uploadSharedFile({
+  Future<SharedFileRecord> uploadSharedFile({
     required String professorId,
     required String courseId,
     required String title,
@@ -412,22 +418,33 @@ class ProfessorRepository extends BaseRepository {
       fileOptions: FileOptions(contentType: mimeType),
     );
     try {
-      await client
-          .from('shared_files')
-          .insert(
-            SharedFileUpload(
-              id: id,
-              uploaderId: professorId,
-              courseId: courseId,
-              title: title.trim(),
-              path: path,
-              fileType: type,
-              fileSizeBytes: bytes.length,
-            ).toDatabase(),
-          );
-    } catch (_) {
-      // Compensate an incomplete upload rather than leave an unbound object.
-      await bucket.remove([path]);
+      return await SharedRepository(client).uploadSharedFile(
+        SharedFileUpload(
+          id: id,
+          uploaderId: professorId,
+          courseId: courseId,
+          title: title.trim(),
+          path: path,
+          fileType: type,
+          fileSizeBytes: bytes.length,
+        ),
+      );
+    } catch (metadataError) {
+      // A transport/response failure may follow a committed INSERT. Deleting
+      // the object then could break a real record; only compensate SQL rejection.
+      if (metadataError is! PostgrestException) {
+        rethrow;
+      }
+      try {
+        // The rejected INSERT did not persist metadata for this object.
+        await bucket.remove([path]);
+      } catch (cleanupError) {
+        throw SystemException(
+          code: 'COURSE-FILE-CLEANUP',
+          message: 'File upload could not be completed.',
+          cause: (metadata: metadataError, cleanup: cleanupError),
+        );
+      }
       rethrow;
     }
   }

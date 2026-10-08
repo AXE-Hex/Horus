@@ -40,15 +40,21 @@ void main() {
       ];
 
       expect(
-        notificationsAfterMarkAllRead(notes, updatedRows: 1).single.isRead,
+        notificationsAfterMarkAllRead(
+          notes,
+          confirmedIds: {'notice-1'},
+        ).single.isRead,
         isTrue,
       );
       expect(
-        notificationsAfterMarkAllRead(notes, updatedRows: 100).single.isRead,
-        isTrue,
+        notificationsAfterMarkAllRead(
+          notes,
+          confirmedIds: {'another-notice'},
+        ).single.isRead,
+        isFalse,
       );
       expect(
-        notificationsAfterMarkAllRead(notes, updatedRows: 0).single.isRead,
+        notificationsAfterMarkAllRead(notes, confirmedIds: {}).single.isRead,
         isFalse,
       );
       expect(notes.single.isRead, isFalse);
