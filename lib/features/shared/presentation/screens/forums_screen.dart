@@ -1,76 +1,69 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/features/shared/data/models/shared_records.dart';
+import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/shared/data/shared_data_providers.dart';
-import 'package:horus/features/shared/presentation/widgets/horus_empty_state.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
-import 'package:horus/shared/widgets/app_card.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 
+/// Read-only compatibility directory while forum thread semantics remain
+/// unresolved. Forum rows are not presented as direct-message conversations.
 class ForumsScreen extends ConsumerWidget {
   const ForumsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final forums = ref.watch(forumsProvider);
-    final isArabic = t.$meta.locale.languageCode == 'ar';
-    return Scaffold(
+    final forumsAsync = ref.watch(forumsProvider);
+    return HorusPageScaffold(
+      maxContentWidth: AppLayout.readingWidth,
       appBar: AppBar(
+        leading: BackButton(onPressed: () => context.backToHorus()),
         title: Text(t.shared.forums),
-        leading: IconButton(
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => context.pop(),
-          icon: const Icon(LucideIcons.arrowLeft),
-        ),
       ),
-      body: forums.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
+      body: forumsAsync.when(
+        loading: () => const HorusLoadingState(),
         error: (_, _) => HorusErrorState(
-          message: t.enrollment.error_loading,
+          message: t.shared.error,
           onRetry: () => ref.invalidate(forumsProvider),
         ),
-        data: (items) {
-          if (items.isEmpty) {
+        data: (forums) {
+          if (forums.isEmpty) {
             return HorusEmptyState(
-              icon: LucideIcons.messagesSquare,
-              title: t.academic.no_data,
+              icon: Icons.forum_outlined,
+              title: t.forums.no_forums,
             );
           }
-          return ListView.builder(
-            padding: const EdgeInsets.all(20),
-            itemCount: items.length,
+          final isArabic = t.$meta.locale.languageCode == 'ar';
+          return ListView.separated(
+            itemCount: forums.length,
             itemBuilder: (context, index) {
-              final forum = items[index];
-              final title = isArabic && forum.nameAr?.isNotEmpty == true
-                  ? forum.nameAr!
-                  : forum.name;
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: AppCard(
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(_iconFor(forum.category)),
-                    title: Text(title),
-                    subtitle: forum.description == null
-                        ? null
-                        : Text(forum.description!),
+              final forum = forums[index];
+              final name = isArabic ? (forum.nameAr ?? forum.name) : forum.name;
+              return Card(
+                child: ListTile(
+                  minVerticalPadding: AppSpacing.md,
+                  leading: CircleAvatar(
+                    child: const Icon(Icons.forum_outlined),
                   ),
+                  title: Text(name),
+                  subtitle: forum.description == null
+                      ? null
+                      : Text(forum.description!),
+                  // The current route has no forum detail destination. Avoid
+                  // advertising its old no-op row as an actionable control.
+                  onTap: null,
                 ),
               );
             },
+            separatorBuilder: (context, index) =>
+                const SizedBox(height: AppSpacing.sm),
           );
         },
       ),
     );
   }
-
-  IconData _iconFor(ForumCategory category) => switch (category) {
-    ForumCategory.general => LucideIcons.messagesSquare,
-    ForumCategory.academic => LucideIcons.graduationCap,
-    ForumCategory.social => LucideIcons.users,
-    ForumCategory.feedback => LucideIcons.messageSquareText,
-    ForumCategory.unknown => LucideIcons.messageCircle,
-  };
 }

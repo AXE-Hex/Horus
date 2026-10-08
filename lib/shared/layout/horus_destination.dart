@@ -6,10 +6,14 @@ class HorusDestination {
     required this.route,
     required this.label,
     required this.icon,
+    this.selectedIcon,
+    this.semanticLabel,
   });
   final String route;
   final String label;
   final IconData icon;
+  final IconData? selectedIcon;
+  final String? semanticLabel;
 }
 
 /// Uses the same permission contract as direct route entry.

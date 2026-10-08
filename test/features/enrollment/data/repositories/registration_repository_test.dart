@@ -1,0 +1,136 @@
+import 'dart:convert';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:horus/features/enrollment/data/repositories/registration_repository.dart';
+import 'package:horus/features/enrollment/data/models/registration_models.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
+
+http.Response _response(http.Request request, String body) => http.Response(
+  body,
+  200,
+  request: request,
+  headers: {'content-type': 'application/json'},
+);
+
+void main() {
+  test('registration lock is read by semester id', () async {
+    final requests = <Uri>[];
+    final client = SupabaseClient(
+      'http://localhost:54321',
+      'test-public-key',
+      httpClient: MockClient((request) async {
+        requests.add(request.url);
+        expect(request.url.pathSegments.last, 'student_registrations');
+        expect(request.url.queryParameters['student_id'], 'eq.student-1');
+        expect(request.url.queryParameters['semester_id'], 'eq.semester-1');
+        return _response(
+          request,
+          jsonEncode([
+            {'id': 'registration-1'},
+          ]),
+        );
+      }),
+    );
+    addTearDown(client.dispose);
+
+    final registered = await RegistrationRepository(client)
+        .hasStudentRegistration(
+          studentId: 'student-1',
+          semesterId: 'semester-1',
+          semesterCode: 'DEV-2026-FALL',
+        );
+
+    expect(registered, isTrue);
+    expect(requests, hasLength(1));
+  });
+
+  test(
+    'semester code catches legacy registration rows without a matching id',
+    () async {
+      final requests = <Uri>[];
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-public-key',
+        httpClient: MockClient((request) async {
+          requests.add(request.url);
+          if (request.url.queryParameters.containsKey('semester_id')) {
+            return _response(request, '[]');
+          }
+          expect(request.url.queryParameters['student_id'], 'eq.student-1');
+          expect(request.url.queryParameters['semester'], 'eq.DEV-2026-FALL');
+          return _response(
+            request,
+            jsonEncode([
+              {'id': 'legacy-registration'},
+            ]),
+          );
+        }),
+      );
+      addTearDown(client.dispose);
+
+      final registered = await RegistrationRepository(client)
+          .hasStudentRegistration(
+            studentId: 'student-1',
+            semesterId: 'semester-1',
+            semesterCode: 'DEV-2026-FALL',
+          );
+
+      expect(registered, isTrue);
+      expect(requests, hasLength(2));
+    },
+  );
+
+  test(
+    'full-section RPC errors become safe typed registration failures',
+    () async {
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-public-key',
+        httpClient: MockClient((request) async {
+          expect(request.url.path, '/rest/v1/rpc/confirm_student_registration');
+          return http.Response(
+            jsonEncode({
+              'code': 'P0001',
+              'details': '{"section_id":"private-row-id"}',
+              'hint': null,
+              'message': 'section_full',
+            }),
+            400,
+            request: request,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      );
+      addTearDown(client.dispose);
+
+      await expectLater(
+        RegistrationRepository(client).confirmStudentRegistration(
+          semesterId: 'semester-1',
+          groupId: 'group-1',
+          sectionId: 'section-1',
+          courseIds: ['course-1', 'course-2', 'course-3'],
+        ),
+        throwsA(
+          isA<RegistrationAppException>()
+              .having(
+                (error) => error.failure,
+                'failure',
+                RegistrationFailure.sectionFull,
+              )
+              .having(
+                (error) => error.message,
+                'safe message',
+                'This section has no remaining seats.',
+              )
+              .having(
+                (error) => error.message,
+                'does not expose the database detail',
+                isNot(contains('private-row-id')),
+              ),
+        ),
+      );
+    },
+  );
+}

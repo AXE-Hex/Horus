@@ -103,9 +103,9 @@ SELECT extensions.is((SELECT count(*)::integer FROM public.schedules),1,'eligibl
 SELECT extensions.is((SELECT count(*)::integer FROM public.shared_files),1,'same-college membership does not expose another course file');
 SELECT extensions.is((SELECT count(*)::integer FROM storage.objects WHERE bucket_id='course_files'),1,'Storage SELECT denies a different same-college course file');
 SELECT extensions.throws_ok($$INSERT INTO public.student_course_registrations(student_id,course_id,semester) VALUES ('61000000-0000-4000-8000-000000000001','61300000-0000-4000-8000-000000000004','audit')$$,'42501',NULL,'cross-department course registration is denied');
-INSERT INTO public.student_course_registrations(student_id,course_id,semester)
-VALUES ('61000000-0000-4000-8000-000000000001','61300000-0000-4000-8000-000000000002','audit');
-SELECT extensions.is((SELECT count(*)::integer FROM public.student_course_registrations WHERE course_id='61300000-0000-4000-8000-000000000002'),1,'student with a published passing prerequisite can register');
+SELECT extensions.ok(NOT has_table_privilege('authenticated','public.student_course_registrations','INSERT'), 'student cannot forge a final registration with direct table writes');
+SELECT extensions.throws_ok($$INSERT INTO public.student_course_registrations(student_id,course_id,semester) VALUES ('61000000-0000-4000-8000-000000000001','61300000-0000-4000-8000-000000000002','audit')$$,'42501',NULL,'eligible student must use the atomic registration RPC');
+SELECT extensions.is((SELECT count(*)::integer FROM public.student_course_registrations WHERE course_id='61300000-0000-4000-8000-000000000002'),0,'direct request cannot create a final registration');
 SELECT extensions.ok(NOT public.can_access_course('61300000-0000-4000-8000-000000000002'),'a self-created registration selection is not approved course participation');
 SELECT extensions.is((SELECT count(*)::integer FROM storage.objects WHERE bucket_id='course_files'),1,'registration selection does not grant access to course material');
 SELECT extensions.throws_ok($$INSERT INTO public.student_course_registrations(student_id,course_id,semester) VALUES ('61000000-0000-4000-8000-000000000001','61300000-0000-4000-8000-000000000003','audit2')$$,'42501',NULL,'insufficient prerequisite grade denies registration');

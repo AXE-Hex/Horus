@@ -1,22 +1,22 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/features/academic/presentation/screens/transcript_screen.dart';
 import 'package:horus/features/academic/presentation/screens/academic_progress_screen.dart';
 import 'package:horus/features/academic/presentation/screens/grades_screen.dart';
 import 'package:horus/features/academic/presentation/screens/subject_results_screen.dart';
 import 'package:horus/features/academic/presentation/screens/action_plan_screen.dart';
-import 'package:horus/features/academic/presentation/screens/courses_screen.dart';
 import 'package:horus/features/academic/presentation/screens/daily_schedule_screen.dart';
+import 'package:horus/features/academic/presentation/screens/schedule_builder_screen.dart';
 import 'package:horus/features/academic/presentation/screens/exam_schedule_screen.dart';
 import 'package:horus/features/academic/presentation/screens/attendance_screen.dart';
 import 'package:horus/features/academic/presentation/screens/specialization_projects_screen.dart';
 
 import 'package:horus/features/academic/presentation/screens/professor_profile_screen.dart';
-import 'package:horus/features/academic/presentation/screens/professor_dashboard_screen.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
 import 'package:horus/features/academic/presentation/screens/manage_tas_screen.dart';
 import 'package:horus/features/academic/presentation/screens/manage_groups_screen.dart';
 import 'package:horus/features/academic/presentation/screens/professor_chat_screen.dart';
+import 'package:horus/core/router/route_arguments.dart';
+import 'package:horus/features/academic/presentation/screens/professor_route_resolver.dart';
 
 final List<RouteBase> academicRoutes = [
   GoRoute(path: '/grades', builder: (context, state) => const GradesScreen()),
@@ -45,6 +45,10 @@ final List<RouteBase> academicRoutes = [
     builder: (context, state) => const DailyScheduleScreen(),
   ),
   GoRoute(
+    path: '/schedule-builder',
+    builder: (context, state) => const ScheduleBuilderScreen(),
+  ),
+  GoRoute(
     path: '/exam-schedule',
     builder: (context, state) => ExamScheduleScreen(),
   ),
@@ -52,14 +56,16 @@ final List<RouteBase> academicRoutes = [
     path: '/attendance',
     builder: (context, state) => const AttendanceScreen(),
   ),
-  GoRoute(path: '/courses', builder: (context, state) => const CoursesScreen()),
   GoRoute(
     path: '/professor-profile',
     builder: (context, state) {
-      final profile = state.extra as ProfessorProfile?;
+      final profile = routeExtra<ProfessorProfile>(state);
       if (profile == null) {
-        return const Scaffold(
-          body: Center(child: Text('Professor profile not available')),
+        final id = routeUuidQueryParameter(state, 'professorId');
+        if (id == null) return const RouteArgumentRecoveryScreen();
+        return ProfessorRouteResolver(
+          destination: ProfessorRouteDestination.profile,
+          professorId: id,
         );
       }
       return ProfessorProfileScreen(profile: profile);
@@ -67,19 +73,19 @@ final List<RouteBase> academicRoutes = [
   ),
   GoRoute(
     path: '/professor-dashboard',
-    builder: (context, state) {
-      final profile = state.extra as ProfessorProfile?;
-      return ProfessorDashboardScreen(profile: profile);
-    },
+    // Compatibility deep links now open the canonical teaching domain.
+    redirect: (context, state) => '/courses',
   ),
   GoRoute(
     path: '/manage-tas',
     builder: (context, state) {
-      final profile = state.extra as ProfessorProfile?;
+      final profile = routeExtra<ProfessorProfile>(state);
       if (profile == null) {
-        return const Scaffold(
-          body: Center(child: Text('Professor profile not available')),
-        );
+        return state.extra != null
+            ? const RouteArgumentRecoveryScreen()
+            : const ProfessorRouteResolver(
+                destination: ProfessorRouteDestination.tas,
+              );
       }
       return ManageTasScreen(profile: profile);
     },
@@ -87,11 +93,13 @@ final List<RouteBase> academicRoutes = [
   GoRoute(
     path: '/manage-groups',
     builder: (context, state) {
-      final profile = state.extra as ProfessorProfile?;
+      final profile = routeExtra<ProfessorProfile>(state);
       if (profile == null) {
-        return const Scaffold(
-          body: Center(child: Text('Professor profile not available')),
-        );
+        return state.extra != null
+            ? const RouteArgumentRecoveryScreen()
+            : const ProfessorRouteResolver(
+                destination: ProfessorRouteDestination.groups,
+              );
       }
       return ManageGroupsScreen(profile: profile);
     },
@@ -99,11 +107,12 @@ final List<RouteBase> academicRoutes = [
   GoRoute(
     path: '/professor-chat',
     builder: (context, state) {
-      final profile = state.extra as ProfessorProfile?;
+      final profile = routeExtra<ProfessorProfile>(state);
       if (profile == null) {
-        return const Scaffold(
-          body: Center(child: Text('Professor profile not available')),
-        );
+        final id = routeUuidQueryParameter(state, 'professorId');
+        return id == null
+            ? const RouteArgumentRecoveryScreen()
+            : ProfessorChatScreen.byId(professorId: id);
       }
       return ProfessorChatScreen(profile: profile);
     },

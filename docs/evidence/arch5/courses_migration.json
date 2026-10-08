@@ -1,0 +1,768 @@
+[
+  {
+    "record_type": "screen",
+    "screen_id": "ACAD-003",
+    "action_id": null,
+    "current_route": "/attendance",
+    "current_class": "AttendanceScreen",
+    "current_purpose": "Summarizes attendance by course and attendance record, including present, late, absent totals, attendance ratios, and a paged record view.",
+    "current_domain": "academic",
+    "course_workspace_destination": "Course Workspace > Attendance",
+    "migration_type": "BECOME_TAB",
+    "role_or_permission_scope": {
+      "roles": [
+        "professor",
+        "lecturer",
+        "teaching_assistant",
+        "academic_advisor",
+        "freshman",
+        "regular_student",
+        "student",
+        "class_representative"
+      ],
+      "route_permissions": [
+        "attendance.manage",
+        "attendance.read"
+      ]
+    },
+    "backend_path": "Read-only signed-in student attendance is filtered by course and retains page size 50. Staff without courses.enroll get an explicit unavailable state; the global compatibility route remains unchanged.",
+    "functional_parity": "PARTIAL",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained; existing route builder and payload contract preserved",
+    "test_evidence": [
+      "test/features/academic/course_workspace_screen_test.dart",
+      "test/core/navigation/primary_shell_test.dart"
+    ]
+  },
+  {
+    "record_type": "screen",
+    "screen_id": "ACAD-004",
+    "action_id": null,
+    "current_route": "/courses",
+    "current_class": "CoursesScreen",
+    "current_purpose": "Shows the course catalog and the signed-in student’s enrolled courses, with course and credit information.",
+    "current_domain": "academic",
+    "course_workspace_destination": "Courses list → Course Workspace",
+    "migration_type": "KEEP_AS_SCREEN",
+    "role_or_permission_scope": {
+      "roles": [
+        "rector",
+        "dean",
+        "department_head",
+        "assistant_hod",
+        "academic_coordinator",
+        "freshman",
+        "regular_student",
+        "student",
+        "class_representative"
+      ],
+      "route_permissions": [
+        "courses.enroll",
+        "courses.manage"
+      ]
+    },
+    "backend_path": "Student catalog/enrollment lists and assigned/scoped staff courses use existing records. Only server-authorized workspace course IDs open.",
+    "functional_parity": "COMPLETE",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained; existing route builder and payload contract preserved",
+    "test_evidence": [
+      "test/features/academic/course_workspace_screen_test.dart",
+      "test/core/navigation/primary_shell_test.dart"
+    ]
+  },
+  {
+    "record_type": "screen",
+    "screen_id": "ACAD-008",
+    "action_id": null,
+    "current_route": "/manage-groups",
+    "current_class": "ManageGroupsScreen",
+    "current_purpose": "Lets a professor select and deselect their student groups, including a select-all control, for group-scoped professor actions.",
+    "current_domain": "academic",
+    "course_workspace_destination": "Course Workspace > People / Groups",
+    "migration_type": "BECOME_TAB",
+    "role_or_permission_scope": {
+      "roles": [
+        "professor"
+      ],
+      "route_permissions": [
+        "groups.manage"
+      ]
+    },
+    "backend_path": "The workspace offers the existing Manage Groups route behind groups.manage. That legacy view remains profile-wide and keeps its required ProfessorProfile extra; it is not represented as course-scoped.",
+    "functional_parity": "PARTIAL",
+    "future_dependency": "BACKEND_DECISION",
+    "legacy_route_behavior": "retained; existing route builder and payload contract preserved",
+    "test_evidence": [
+      "test/features/academic/course_workspace_screen_test.dart",
+      "test/core/navigation/primary_shell_test.dart"
+    ]
+  },
+  {
+    "record_type": "screen",
+    "screen_id": "ACAD-009",
+    "action_id": null,
+    "current_route": "/manage-tas",
+    "current_class": "ManageTasScreen",
+    "current_purpose": "Lets a professor view assigned teaching assistants, add an available TA through a sheet, and confirm removal of an assigned TA.",
+    "current_domain": "academic",
+    "course_workspace_destination": "Course Workspace > People / Teaching team",
+    "migration_type": "BECOME_SECTION",
+    "role_or_permission_scope": {
+      "roles": [
+        "department_head",
+        "assistant_hod",
+        "professor"
+      ],
+      "route_permissions": [
+        "teaching_assistants.manage"
+      ]
+    },
+    "backend_path": "The workspace offers the existing Manage TAs route behind teaching_assistants.manage. Existing payload, add/remove behavior, and backend row-scope limitation remain.",
+    "functional_parity": "PARTIAL",
+    "future_dependency": "BACKEND_DECISION",
+    "legacy_route_behavior": "retained; existing route builder and payload contract preserved",
+    "test_evidence": [
+      "test/features/academic/course_workspace_screen_test.dart",
+      "test/core/navigation/primary_shell_test.dart"
+    ]
+  },
+  {
+    "record_type": "screen",
+    "screen_id": "ACAD-011",
+    "action_id": null,
+    "current_route": "/professor-dashboard",
+    "current_class": "ProfessorDashboardScreen",
+    "current_purpose": "Aggregates professor course-management statistics, student groups, announcements, quick actions, and management entry points.",
+    "current_domain": "academic",
+    "course_workspace_destination": "Course Workspace destinations; legacy route retained",
+    "migration_type": "LEGACY_REPLACED",
+    "role_or_permission_scope": {
+      "roles": [
+        "rector",
+        "dean",
+        "department_head",
+        "assistant_hod",
+        "academic_coordinator",
+        "professor",
+        "lecturer"
+      ],
+      "route_permissions": [
+        "courses.manage",
+        "grades.manage"
+      ]
+    },
+    "backend_path": "Course list, announcements, and upload are represented in Courses. Dashboard identity/statistics and University actions remain in the legacy screen pending later domain parity; no whole-dashboard removal.",
+    "functional_parity": "PARTIAL",
+    "future_dependency": "PRODUCT_DECISION",
+    "legacy_route_behavior": "retained; existing route builder and payload contract preserved",
+    "test_evidence": [
+      "test/features/academic/course_workspace_screen_test.dart",
+      "test/core/navigation/primary_shell_test.dart"
+    ]
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-003",
+    "action_id": "ACAD-003-A001",
+    "current_route": "/attendance",
+    "current_action": "Back to previous Horus destination",
+    "current_classification": "NAVIGATION_COMPLETE",
+    "course_workspace_destination": "Course Workspace > Attendance; global attendance only when scope is not course-bound",
+    "migration_type": "LEGACY_ROUTE_COMPATIBILITY",
+    "role_or_permission_scope": [
+      "attendance.manage",
+      "attendance.read"
+    ],
+    "backend_path": "NONE; handler context.backToHorus(); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-003",
+    "action_id": "ACAD-003-A002",
+    "current_route": "/attendance",
+    "current_action": "Previous attendance page",
+    "current_classification": "LOCAL_ACTION_COMPLETE",
+    "course_workspace_destination": "Course Workspace > Attendance; global attendance only when scope is not course-bound",
+    "migration_type": "MIGRATED_EXISTING_READ_ONLY",
+    "role_or_permission_scope": [
+      "attendance.manage",
+      "attendance.read"
+    ],
+    "backend_path": "NONE; provider key causes SELECT attendance page; handler when _page > 0 setState(_page--); studentAttendanceProvider(_page) / local _page; NONE; NONE; provider key causes SELECT attendance page",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-003",
+    "action_id": "ACAD-003-A003",
+    "current_route": "/attendance",
+    "current_action": "Next attendance page",
+    "current_classification": "LOCAL_ACTION_COMPLETE",
+    "course_workspace_destination": "Course Workspace > Attendance; global attendance only when scope is not course-bound",
+    "migration_type": "MIGRATED_EXISTING_READ_ONLY",
+    "role_or_permission_scope": [
+      "attendance.manage",
+      "attendance.read"
+    ],
+    "backend_path": "NONE; provider key causes SELECT attendance page; handler when records.length == 50 setState(_page++); studentAttendanceProvider(_page) / local _page; NONE; NONE; provider key causes SELECT attendance page",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-004",
+    "action_id": "ACAD-004-A001",
+    "current_route": "/courses",
+    "current_action": "Back to previous Horus destination",
+    "current_classification": "NAVIGATION_COMPLETE",
+    "course_workspace_destination": "Courses > My courses / Catalog",
+    "migration_type": "MIGRATED_COURSE_LIST",
+    "role_or_permission_scope": [
+      "courses.enroll",
+      "courses.manage"
+    ],
+    "backend_path": "NONE; handler context.backToHorus(); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "test/core/navigation/primary_shell_test.dart"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-004",
+    "action_id": "ACAD-004-A002",
+    "current_route": "/courses",
+    "current_action": "Back to previous Horus destination",
+    "current_classification": "NAVIGATION_COMPLETE",
+    "course_workspace_destination": "Courses > My courses / Catalog",
+    "migration_type": "MIGRATED_COURSE_LIST",
+    "role_or_permission_scope": [
+      "courses.enroll",
+      "courses.manage"
+    ],
+    "backend_path": "NONE; handler context.backToHorus(); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "test/core/navigation/primary_shell_test.dart"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-008",
+    "action_id": "ACAD-008-A001",
+    "current_route": "/manage-groups",
+    "current_action": "Back from Manage Groups",
+    "current_classification": "NAVIGATION_COMPLETE",
+    "course_workspace_destination": "Course Workspace > People > Groups",
+    "migration_type": "LEGACY_ROUTE_COMPATIBILITY",
+    "role_or_permission_scope": [
+      "groups.manage"
+    ],
+    "backend_path": "NONE; handler context.backToHorus(); NONE — navigation only; NONE — route/back navigation only; NONE — route/back navigation only",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-008",
+    "action_id": "ACAD-008-A002",
+    "current_route": "/manage-groups",
+    "current_action": "Select all or clear all groups",
+    "current_classification": "LOCAL_ACTION_COMPLETE",
+    "course_workspace_destination": "Course Workspace > People > Groups",
+    "migration_type": "LEGACY_ROUTE_COMPATIBILITY",
+    "role_or_permission_scope": [
+      "groups.manage"
+    ],
+    "backend_path": "NONE; handler _selectAllGroups sets/clears _selectedGroupIds; local Hook/state only; NONE — local/payload/navigation only; NONE",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-008",
+    "action_id": "ACAD-008-A003",
+    "current_route": "/manage-groups",
+    "current_action": "Toggle group selection from row",
+    "current_classification": "LOCAL_ACTION_COMPLETE",
+    "course_workspace_destination": "Course Workspace > People > Groups",
+    "migration_type": "LEGACY_ROUTE_COMPATIBILITY",
+    "role_or_permission_scope": [
+      "groups.manage"
+    ],
+    "backend_path": "NONE; handler _toggleGroupSelection(group.id); local Hook/state only; NONE — local/payload/navigation only; NONE",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-008",
+    "action_id": "ACAD-008-A004",
+    "current_route": "/manage-groups",
+    "current_action": "Toggle group selection from checkbox",
+    "current_classification": "LOCAL_ACTION_COMPLETE",
+    "course_workspace_destination": "Course Workspace > People > Groups",
+    "migration_type": "LEGACY_ROUTE_COMPATIBILITY",
+    "role_or_permission_scope": [
+      "groups.manage"
+    ],
+    "backend_path": "NONE; handler _toggleGroupSelection(group.id); local Hook/state only; NONE — local/payload/navigation only; NONE",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-008",
+    "action_id": "ACAD-008-A005",
+    "current_route": "/manage-groups",
+    "current_action": "Prepare announcement for selected groups",
+    "current_classification": "UI_PRESENT_BACKEND_MISSING",
+    "course_workspace_destination": "Course Workspace > People > Groups",
+    "migration_type": "DOCUMENTED_EXISTING_DEBT",
+    "role_or_permission_scope": [
+      "groups.manage"
+    ],
+    "backend_path": "No create-announcement service/RPC invocation in this callback; announcementRepository functions elsewhere are not called; handler HapticFeedback + snackbar `t.professor.preparing_announcement`; local Hook/state only; NONE — local/payload/navigation only; No create-announcement service/RPC invocation in this callback; announcementRepository functions elsewhere are not called",
+    "functional_parity": "DOCUMENTED_DEBT",
+    "future_dependency": "BACKEND_DECISION",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": "Visible affordance has no implemented backend path; preserve as a tracked capability and do not represent it as complete."
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-009",
+    "action_id": "ACAD-009-A001",
+    "current_route": "/manage-tas",
+    "current_action": "onPressed: () => context.backToHorus(),",
+    "current_classification": "NAVIGATION_COMPLETE",
+    "course_workspace_destination": "Course Workspace > People > Teaching team",
+    "migration_type": "LEGACY_ROUTE_COMPATIBILITY",
+    "role_or_permission_scope": [
+      "teaching_assistants.manage"
+    ],
+    "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => context.backToHorus(),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-009",
+    "action_id": "ACAD-009-A002",
+    "current_route": "/manage-tas",
+    "current_action": "onPressed: () {",
+    "current_classification": "LOCAL_ACTION_COMPLETE",
+    "course_workspace_destination": "Course Workspace > People > Teaching team",
+    "migration_type": "LEGACY_ROUTE_COMPATIBILITY",
+    "role_or_permission_scope": [
+      "teaching_assistants.manage"
+    ],
+    "backend_path": "Open 70%-height add-TA modal bottom sheet; no backend operation until a listed TA Add control is chosen.; handler onPressed: () {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; NONE",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-009",
+    "action_id": "ACAD-009-A003",
+    "current_route": "/manage-tas",
+    "current_action": "onPressed: () => Navigator.pop(context, false),",
+    "current_classification": "NAVIGATION_COMPLETE",
+    "course_workspace_destination": "Course Workspace > People > Teaching team",
+    "migration_type": "LEGACY_ROUTE_COMPATIBILITY",
+    "role_or_permission_scope": [
+      "teaching_assistants.manage"
+    ],
+    "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => Navigator.pop(context, false),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-009",
+    "action_id": "ACAD-009-A004",
+    "current_route": "/manage-tas",
+    "current_action": "onPressed: () => Navigator.pop(context, true),",
+    "current_classification": "NAVIGATION_COMPLETE",
+    "course_workspace_destination": "Course Workspace > People > Teaching team",
+    "migration_type": "LEGACY_ROUTE_COMPATIBILITY",
+    "role_or_permission_scope": [
+      "teaching_assistants.manage"
+    ],
+    "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onPressed: () => Navigator.pop(context, true),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-009",
+    "action_id": "ACAD-009-A005",
+    "current_route": "/manage-tas",
+    "current_action": "onPressed: () async {",
+    "current_classification": "BACKEND_PATH_COMPLETE",
+    "course_workspace_destination": "Course Workspace > People > Teaching team",
+    "migration_type": "LEGACY_ROUTE_COMPATIBILITY",
+    "role_or_permission_scope": [
+      "teaching_assistants.manage"
+    ],
+    "backend_path": "professorRepositoryProvider.addTA(data) → BaseRepository.insert(teaching_assistants).; handler onPressed: () async {; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; INSERT teaching_assistants(professor_id,profile_id,ta_role,is_active=true). RLS teaching_assistants_manage_scope requires teaching_assistants.manage and can_teach_course/can_manage_course scope; screen sends no course_id, so BACKEND_AUTH_PARTIAL for this row shape.",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-009",
+    "action_id": "ACAD-009-A006",
+    "current_route": "/manage-tas",
+    "current_action": "onPressed: onDelete,",
+    "current_classification": "BACKEND_PATH_COMPLETE",
+    "course_workspace_destination": "Course Workspace > People > Teaching team",
+    "migration_type": "LEGACY_ROUTE_COMPATIBILITY",
+    "role_or_permission_scope": [
+      "teaching_assistants.manage"
+    ],
+    "backend_path": "_handleDelete → confirmation AlertDialog → professorRepositoryProvider.removeTA(ta.id) → BaseRepository.update.; handler onPressed: onDelete,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/academic/data/repositories/academic_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; UPDATE teaching_assistants SET is_active=false WHERE id=ta.id. Same teaching_assistants_manage_scope policy. BACKEND_AUTH_PARTIAL for row scope.",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-011",
+    "action_id": "ACAD-011-A001",
+    "current_route": "/professor-dashboard",
+    "current_action": "onTap: () {},",
+    "current_classification": "NO_OP",
+    "course_workspace_destination": "Course Workspace and University operations entry points",
+    "migration_type": "DOCUMENTED_EXISTING_DEBT",
+    "role_or_permission_scope": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "backend_path": "NO OPERATION IN CALLBACK. Read support exists; no view-all destination/action backend identified.; handler onTap: () {},; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
+    "functional_parity": "DOCUMENTED_DEBT",
+    "future_dependency": "BACKEND_DECISION",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise."
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-011",
+    "action_id": "ACAD-011-A002",
+    "current_route": "/professor-dashboard",
+    "current_action": "onTap: () => context.push('/manage-groups', extra: profile),",
+    "current_classification": "NAVIGATION_COMPLETE",
+    "course_workspace_destination": "Course Workspace and University operations entry points",
+    "migration_type": "LEGACY_ROUTE_COMPATIBILITY",
+    "role_or_permission_scope": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/manage-groups', extra: profile),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-011",
+    "action_id": "ACAD-011-A003",
+    "current_route": "/professor-dashboard",
+    "current_action": "onTap: () {},",
+    "current_classification": "NO_OP",
+    "course_workspace_destination": "Course Workspace and University operations entry points",
+    "migration_type": "DOCUMENTED_EXISTING_DEBT",
+    "role_or_permission_scope": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "backend_path": "NO OPERATION IN CALLBACK. Professor announcement records are read by repository; no action-specific urgent-news mutation linked here.; handler onTap: () {},; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
+    "functional_parity": "DOCUMENTED_DEBT",
+    "future_dependency": "BACKEND_DECISION",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise."
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-011",
+    "action_id": "ACAD-011-A004",
+    "current_route": "/professor-dashboard",
+    "current_action": "onTap: () => _showUploadDialog(context, ref, profile),",
+    "current_classification": "BACKEND_PATH_COMPLETE",
+    "course_workspace_destination": "Course Workspace and University operations entry points",
+    "migration_type": "MIGRATED_EXISTING_UPLOAD",
+    "role_or_permission_scope": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "backend_path": "Quick Upload Files ActionTile → `_showUploadDialog` → CourseFileUploadDialog → _upload → ProfessorRepository.uploadSharedFile.; handler onTap: () => _showUploadDialog(context, ref, profile),; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; Storage INSERT course_files bucket at course/uploader/file path then INSERT shared_files metadata; compensating Storage DELETE on metadata failure. materials.upload plus auth uid and can_teach_course/can_manage_course scope.",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-011",
+    "action_id": "ACAD-011-A005",
+    "current_route": "/professor-dashboard",
+    "current_action": "onTap: () => context.push('/professor-chat', extra: profile),",
+    "current_classification": "NAVIGATION_COMPLETE",
+    "course_workspace_destination": "Course Workspace and University operations entry points",
+    "migration_type": "MIGRATED_ARCH4_WITHOUT_COURSE_CONTEXT",
+    "role_or_permission_scope": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/professor-chat', extra: profile),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-011",
+    "action_id": "ACAD-011-A006",
+    "current_route": "/professor-dashboard",
+    "current_action": "onTap: onTap,",
+    "current_classification": "LOCAL_ACTION_COMPLETE",
+    "course_workspace_destination": "Course Workspace and University operations entry points",
+    "migration_type": "RECONCILED_CALLBACK_FORWARDER",
+    "role_or_permission_scope": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "backend_path": "_ActionTile GestureDetector invokes the callback passed from its parent; for this screen the concrete user actions are Urgent News (A003), Upload Files (A004), Messages (A005).; handler onTap: onTap,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; No independent backend operation at this reusable callback-forwarding site.",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-011",
+    "action_id": "ACAD-011-A007",
+    "current_route": "/professor-dashboard",
+    "current_action": "onTap: () => context.push('/advisor-approval'),",
+    "current_classification": "NAVIGATION_COMPLETE",
+    "course_workspace_destination": "Course Workspace and University operations entry points",
+    "migration_type": "RETAINED_FOR_ARCH6_UNIVERSITY",
+    "role_or_permission_scope": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/advisor-approval'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
+    "functional_parity": "RETAINED_FOR_ARCH6",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-011",
+    "action_id": "ACAD-011-A008",
+    "current_route": "/professor-dashboard",
+    "current_action": "onTap: () => context.push('/dean-assignment'),",
+    "current_classification": "NAVIGATION_COMPLETE",
+    "course_workspace_destination": "Course Workspace and University operations entry points",
+    "migration_type": "RETAINED_FOR_ARCH6_UNIVERSITY",
+    "role_or_permission_scope": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/dean-assignment'),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
+    "functional_parity": "RETAINED_FOR_ARCH6",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-011",
+    "action_id": "ACAD-011-A009",
+    "current_route": "/professor-dashboard",
+    "current_action": "onTap: () => context.push('/manage-tas', extra: profile),",
+    "current_classification": "NAVIGATION_COMPLETE",
+    "course_workspace_destination": "Course Workspace and University operations entry points",
+    "migration_type": "LEGACY_ROUTE_COMPATIBILITY",
+    "role_or_permission_scope": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "backend_path": "NONE in this callback site; downstream destination/data behavior is separately inventoried; handler onTap: () => context.push('/manage-tas', extra: profile),; UNKNOWN_AFTER_TRACE — see source action row; NONE — route/back navigation only; NONE — route/back navigation only",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-011",
+    "action_id": "ACAD-011-A010",
+    "current_route": "/professor-dashboard",
+    "current_action": "onTap: () {},",
+    "current_classification": "NO_OP",
+    "course_workspace_destination": "Course Workspace and University operations entry points",
+    "migration_type": "DOCUMENTED_EXISTING_DEBT",
+    "role_or_permission_scope": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "backend_path": "NO OPERATION IN CALLBACK. Related read/upload support exists, but this row callback has no operation.; handler onTap: () {},; UNKNOWN_AFTER_TRACE — see source action row; NONE — callback has no data call; NONE — callback has no backend target",
+    "functional_parity": "DOCUMENTED_DEBT",
+    "future_dependency": "BACKEND_DECISION",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": "Visible control is a no-op in the audited source; retain the expected workflow as debt until product decides otherwise."
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-011",
+    "action_id": "ACAD-011-A011",
+    "current_route": "/professor-dashboard",
+    "current_action": "onTap: onTap,",
+    "current_classification": "LOCAL_ACTION_COMPLETE",
+    "course_workspace_destination": "Course Workspace and University operations entry points",
+    "migration_type": "RECONCILED_CALLBACK_FORWARDER",
+    "role_or_permission_scope": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "backend_path": "_ManagementRow GestureDetector forwards parent callback. Concrete rows are advisor approval (A007), dean assignment (A008), manage TAs (A009), Shared Files no-op (A010).; handler onTap: onTap,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; No independent backend operation at forwarding wrapper.",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  },
+  {
+    "record_type": "action",
+    "screen_id": "ACAD-011",
+    "action_id": "ACAD-011-A012",
+    "current_route": "/professor-dashboard",
+    "current_action": "onTap: onTap,",
+    "current_classification": "LOCAL_ACTION_COMPLETE",
+    "course_workspace_destination": "Course Workspace and University operations entry points",
+    "migration_type": "RECONCILED_CALLBACK_FORWARDER",
+    "role_or_permission_scope": [
+      "courses.manage",
+      "grades.manage"
+    ],
+    "backend_path": "_SectionHeader GestureDetector forwards supplied callback. Main screen passes empty callback for Announcements (A001) and `/manage-groups` navigation callback for course management (A002).; handler onTap: onTap,; UNKNOWN_AFTER_TRACE — see source action row; lib/features/enrollment/data/repositories/advisor_repository.dart; features/academic/data/repositories/professor_repository.dart; lib/features/academic/data/repositories/professor_repository.dart; No independent backend operation at forwarding wrapper.",
+    "functional_parity": "PRESERVED_OR_MIGRATED",
+    "future_dependency": "NONE",
+    "legacy_route_behavior": "retained where action uses the existing compatibility screen; no route removed",
+    "test_evidence": [
+      "existing UI-A0C evidence; not a new end-to-end test"
+    ],
+    "note": null
+  }
+]

@@ -6,21 +6,84 @@ final feedProvider = AsyncNotifierProvider<FeedNotifier, List<PostModel>>(
   FeedNotifier.new,
 );
 
+const feedPageSize = 20;
+
 class FeedNotifier extends AsyncNotifier<List<PostModel>> {
   PostRepository get _repo => ref.read(postRepositoryProvider);
+  int _nextOffset = 0;
+  bool _hasMore = true;
+  bool _loadingMore = false;
+  Object? _loadMoreError;
+
+  bool get isLoadingMore => _loadingMore;
+  bool get hasMore => _hasMore;
+  Object? get loadMoreError => _loadMoreError;
 
   @override
   Future<List<PostModel>> build() async {
-    return _repo.getFeed();
+    _nextOffset = 0;
+    _hasMore = true;
+    _loadingMore = false;
+    _loadMoreError = null;
+    final posts = await _repo.getFeed(limit: feedPageSize, offset: 0);
+    _nextOffset = posts.length;
+    _hasMore = posts.length == feedPageSize;
+    return posts;
   }
 
   Future<void> refresh() async {
+    _nextOffset = 0;
+    _hasMore = true;
+    _loadMoreError = null;
     state = const AsyncValue.loading();
-    state = await AsyncValue.guard(() => _repo.getFeed());
+    final refreshed = await AsyncValue.guard(
+      () => _repo.getFeed(limit: feedPageSize, offset: 0),
+    );
+    state = refreshed;
+    refreshed.whenData((posts) {
+      _nextOffset = posts.length;
+      _hasMore = posts.length == feedPageSize;
+    });
+  }
+
+  Future<void> loadMore() async {
+    final current = state.value;
+    if (_loadingMore || !_hasMore || current == null) return;
+
+    _loadingMore = true;
+    _loadMoreError = null;
+    state = AsyncValue.data(current);
+    try {
+      final nextPage = await _repo.getFeed(
+        limit: feedPageSize,
+        offset: _nextOffset,
+      );
+      final existingIds = current.map((post) => post.id).toSet();
+      final additions = nextPage.where(
+        (post) => !existingIds.contains(post.id),
+      );
+      state = AsyncValue.data([...current, ...additions]);
+      _nextOffset += nextPage.length;
+      _hasMore = nextPage.length == feedPageSize;
+    } catch (error) {
+      _loadMoreError = error;
+      state = AsyncValue.data(current);
+    } finally {
+      _loadingMore = false;
+      // Trigger a rebuild so the inline progress/error state is refreshed.
+      if (state.value != null) {
+        state = AsyncValue.data(state.value!);
+      }
+    }
   }
 
   Future<void> addPost(PostModel post) async {
     final current = state.value ?? [];
+    if (!current.any((existing) => existing.id == post.id)) {
+      // The new row is now at the start of the backend's ordered feed. Move
+      // the offset past it so the next page does not repeat an existing row.
+      _nextOffset++;
+    }
     state = AsyncValue.data([post, ...current]);
   }
 

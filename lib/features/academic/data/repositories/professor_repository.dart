@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'package:uuid/uuid.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show FileOptions;
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show FileOptions, PostgrestException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/config/supabase_client.dart';
@@ -8,6 +9,8 @@ import 'package:horus/core/data/base_repository.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
+import 'package:horus/features/shared/data/repositories/shared_repository.dart';
+import 'package:horus/core/error/app_exception.dart';
 
 import 'package:horus/features/academic/data/repositories/academic_repository.dart';
 import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
@@ -38,6 +41,10 @@ final professorProfileProvider = FutureProvider<ProfessorProfile?>((ref) async {
 
 final professorProfileByIdProvider =
     FutureProvider.family<ProfessorProfile?, String>((ref, id) async {
+      final userId = ref.watch(
+        authControllerProvider.select((auth) => auth.user?.id),
+      );
+      if (userId == null) return null;
       return ref.watch(professorRepositoryProvider).getFullProfessorProfile(id);
     });
 
@@ -136,23 +143,39 @@ class ProfessorRepository extends BaseRepository {
       final profileResponse = await client
           .from('profiles')
           .select(
-            'id, full_name, full_name_ar, avatar_url, college_id, department_id, created_at, updated_at, professor_details(*, departments(name_en, name_ar))',
+            'id, full_name, full_name_ar, avatar_url, college_id, department_id, created_at, updated_at',
           )
           .eq('id', professorId)
           .maybeSingle();
 
       if (profileResponse == null) return null;
 
-      final pDetailsList = profileResponse['professor_details'];
-      final pDetails = pDetailsList is Map<String, dynamic>
-          ? pDetailsList
-          : pDetailsList is List && pDetailsList.isNotEmpty
-          ? pDetailsList.first as Map<String, dynamic>
-          : null;
+      // Keep public identity independent of optional details. The current
+      // details policy may deny its nested profile read; do not broaden grants
+      // or let that denial hide all otherwise authorized campus data.
+      Map<String, dynamic>? pDetails;
+      try {
+        final detailsRows = await client
+            .from('professor_details')
+            .select(
+              'id,office_symbol,general_rating,curriculum_rating,total_ratings',
+            )
+            .eq('id', professorId)
+            .limit(1);
+        pDetails = detailsRows.firstOrNull;
+      } on PostgrestException catch (error) {
+        if (error.code != '42501') rethrow;
+      }
+      final departmentId = profileResponse['department_id'] as String?;
+      final department = departmentId == null
+          ? null
+          : await client
+                .from('departments')
+                .select('name_en,name_ar')
+                .eq('id', departmentId)
+                .maybeSingle();
+      final deptName = department?['name_en'] ?? '';
 
-      final deptName = pDetails != null
-          ? (pDetails['departments']?['name_en'] ?? '')
-          : '';
       final officeSym = pDetails != null ? pDetails['office_symbol'] : '';
       final genRating = pDetails != null
           ? (pDetails['general_rating'] as num?)?.toDouble() ?? 0.0
@@ -339,7 +362,7 @@ class ProfessorRepository extends BaseRepository {
         .eq('student_id', studentId);
   }
 
-  Future<void> uploadSharedFile({
+  Future<SharedFileRecord> uploadSharedFile({
     required String professorId,
     required String courseId,
     required String title,
@@ -395,22 +418,33 @@ class ProfessorRepository extends BaseRepository {
       fileOptions: FileOptions(contentType: mimeType),
     );
     try {
-      await client
-          .from('shared_files')
-          .insert(
-            SharedFileUpload(
-              id: id,
-              uploaderId: professorId,
-              courseId: courseId,
-              title: title.trim(),
-              path: path,
-              fileType: type,
-              fileSizeBytes: bytes.length,
-            ).toDatabase(),
-          );
-    } catch (_) {
-      // Compensate an incomplete upload rather than leave an unbound object.
-      await bucket.remove([path]);
+      return await SharedRepository(client).uploadSharedFile(
+        SharedFileUpload(
+          id: id,
+          uploaderId: professorId,
+          courseId: courseId,
+          title: title.trim(),
+          path: path,
+          fileType: type,
+          fileSizeBytes: bytes.length,
+        ),
+      );
+    } catch (metadataError) {
+      // A transport/response failure may follow a committed INSERT. Deleting
+      // the object then could break a real record; only compensate SQL rejection.
+      if (metadataError is! PostgrestException) {
+        rethrow;
+      }
+      try {
+        // The rejected INSERT did not persist metadata for this object.
+        await bucket.remove([path]);
+      } catch (cleanupError) {
+        throw SystemException(
+          code: 'COURSE-FILE-CLEANUP',
+          message: 'File upload could not be completed.',
+          cause: (metadata: metadataError, cleanup: cleanupError),
+        );
+      }
       rethrow;
     }
   }

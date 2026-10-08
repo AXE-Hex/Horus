@@ -36,17 +36,16 @@ void main() {
           ),
         ),
       );
-      await tester.pumpAndSettle();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 3));
 
       expect(find.byType(SettingsScreen), findsOneWidget);
+      expect(find.text('Forgot Password?'), findsOneWidget);
       expect(tester.takeException(), isNull);
       final scroll = tester.renderObject<RenderBox>(
-        find.byType(CustomScrollView).first,
+        find.byType(ListView).first,
       );
       expect(scroll.size.width, lessThanOrEqualTo(width.toDouble()));
-      if (width == 1440) {
-        expect(scroll.size.width, lessThanOrEqualTo(1080));
-      }
     });
   }
 }

@@ -189,6 +189,10 @@ extension RolePermissionX on RolePermission {
     RolePermission.viewNotifications => 'notifications.read',
     RolePermission.submitSupportTicket => 'support.submit',
   };
+
+  static RolePermission? tryFromCode(String code) => RolePermission.values
+      .where((permission) => permission.code == code)
+      .firstOrNull;
 }
 
 extension UserRolesX on List<UserRole> {

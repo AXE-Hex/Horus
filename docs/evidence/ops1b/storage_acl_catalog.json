@@ -1,0 +1,698 @@
+{
+  "source": "local and remote read-only pg_catalog/ACL SELECT",
+  "production_rows_exported": false,
+  "local": {
+    "effective_privileges": [
+      {
+        "delete": true,
+        "insert": true,
+        "references": true,
+        "role": "anon",
+        "select": true,
+        "table": "storage.buckets",
+        "trigger": true,
+        "truncate": true,
+        "update": true
+      },
+      {
+        "delete": true,
+        "insert": true,
+        "references": true,
+        "role": "authenticated",
+        "select": true,
+        "table": "storage.buckets",
+        "trigger": true,
+        "truncate": true,
+        "update": true
+      },
+      {
+        "delete": true,
+        "insert": true,
+        "references": true,
+        "role": "postgres",
+        "select": true,
+        "table": "storage.buckets",
+        "trigger": true,
+        "truncate": true,
+        "update": true
+      },
+      {
+        "delete": true,
+        "insert": true,
+        "references": true,
+        "role": "service_role",
+        "select": true,
+        "table": "storage.buckets",
+        "trigger": true,
+        "truncate": true,
+        "update": true
+      },
+      {
+        "delete": true,
+        "insert": true,
+        "references": true,
+        "role": "supabase_storage_admin",
+        "select": true,
+        "table": "storage.buckets",
+        "trigger": true,
+        "truncate": true,
+        "update": true
+      },
+      {
+        "delete": true,
+        "insert": true,
+        "references": true,
+        "role": "anon",
+        "select": true,
+        "table": "storage.objects",
+        "trigger": true,
+        "truncate": true,
+        "update": true
+      },
+      {
+        "delete": true,
+        "insert": true,
+        "references": true,
+        "role": "authenticated",
+        "select": true,
+        "table": "storage.objects",
+        "trigger": true,
+        "truncate": true,
+        "update": true
+      },
+      {
+        "delete": true,
+        "insert": true,
+        "references": true,
+        "role": "postgres",
+        "select": true,
+        "table": "storage.objects",
+        "trigger": true,
+        "truncate": true,
+        "update": true
+      },
+      {
+        "delete": true,
+        "insert": true,
+        "references": true,
+        "role": "service_role",
+        "select": true,
+        "table": "storage.objects",
+        "trigger": true,
+        "truncate": true,
+        "update": true
+      },
+      {
+        "delete": true,
+        "insert": true,
+        "references": true,
+        "role": "supabase_storage_admin",
+        "select": true,
+        "table": "storage.objects",
+        "trigger": true,
+        "truncate": true,
+        "update": true
+      }
+    ],
+    "policies": [
+      {
+        "check": null,
+        "command": "DELETE",
+        "name": "avatars_owner_delete",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))"
+      },
+      {
+        "check": "((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))",
+        "command": "INSERT",
+        "name": "avatars_owner_insert",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": null
+      },
+      {
+        "check": "((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))",
+        "command": "UPDATE",
+        "name": "avatars_owner_update",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))"
+      },
+      {
+        "check": null,
+        "command": "SELECT",
+        "name": "avatars_public_read",
+        "roles": [
+          "public"
+        ],
+        "table": "objects",
+        "using": "(bucket_id = 'avatars'::text)"
+      },
+      {
+        "check": "((bucket_id = 'chat_media'::text) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND can_access_storage_conversation((storage.foldername(name))[1]))",
+        "command": "INSERT",
+        "name": "chat_media_member_insert",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": null
+      },
+      {
+        "check": null,
+        "command": "SELECT",
+        "name": "chat_media_member_read",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'chat_media'::text) AND can_access_storage_conversation((storage.foldername(name))[1]))"
+      },
+      {
+        "check": null,
+        "command": "DELETE",
+        "name": "chat_media_owner_delete",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'chat_media'::text) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND can_access_storage_conversation((storage.foldername(name))[1]))"
+      },
+      {
+        "check": "((bucket_id = 'chat_media'::text) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND can_access_storage_conversation((storage.foldername(name))[1]))",
+        "command": "UPDATE",
+        "name": "chat_media_owner_update",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'chat_media'::text) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND can_access_storage_conversation((storage.foldername(name))[1]))"
+      },
+      {
+        "check": null,
+        "command": "DELETE",
+        "name": "course_files_owner_delete",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'course_files'::text) AND (array_length(string_to_array(name, '/'::text), 1) = 4) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND ((storage.foldername(name))[3] ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text) AND can_upload_storage_course_file((storage.foldername(name))[1]))"
+      },
+      {
+        "check": "((bucket_id = 'course_files'::text) AND (array_length(string_to_array(name, '/'::text), 1) = 4) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND ((storage.foldername(name))[3] ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text) AND (storage.filename(name) <> ''::text) AND can_upload_storage_course_file((storage.foldername(name))[1]) AND (EXISTS ( SELECT 1\n   FROM shared_files sf\n  WHERE ((sf.file_path = objects.name) AND (sf.uploader_id = ( SELECT auth.uid() AS uid)) AND (sf.deleted_at IS NULL) AND course_file_path_matches(sf.file_path, sf.course_id, sf.uploader_id, sf.id)))))",
+        "command": "UPDATE",
+        "name": "course_files_owner_update",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'course_files'::text) AND (array_length(string_to_array(name, '/'::text), 1) = 4) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND ((storage.foldername(name))[3] ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text) AND (storage.filename(name) <> ''::text) AND can_upload_storage_course_file((storage.foldername(name))[1]) AND (EXISTS ( SELECT 1\n   FROM shared_files sf\n  WHERE ((sf.file_path = objects.name) AND (sf.uploader_id = ( SELECT auth.uid() AS uid)) AND (sf.deleted_at IS NULL) AND course_file_path_matches(sf.file_path, sf.course_id, sf.uploader_id, sf.id)))))"
+      },
+      {
+        "check": null,
+        "command": "SELECT",
+        "name": "course_files_scoped_read",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'course_files'::text) AND (EXISTS ( SELECT 1\n   FROM shared_files sf\n  WHERE ((sf.file_path = objects.name) AND (sf.deleted_at IS NULL) AND course_file_path_matches(sf.file_path, sf.course_id, sf.uploader_id, sf.id) AND ((sf.uploader_id = ( SELECT auth.uid() AS uid)) OR (sf.is_public AND can_access_course(sf.course_id)))))))"
+      },
+      {
+        "check": "((bucket_id = 'course_files'::text) AND (array_length(string_to_array(name, '/'::text), 1) = 4) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND ((storage.foldername(name))[3] ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text) AND (storage.filename(name) <> ''::text) AND can_upload_storage_course_file((storage.foldername(name))[1]))",
+        "command": "INSERT",
+        "name": "course_files_teacher_insert",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": null
+      },
+      {
+        "check": null,
+        "command": "DELETE",
+        "name": "objects_account_delete_boundary",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((( SELECT get_my_role() AS get_my_role) IS NOT NULL) AND ((bucket_id = 'avatars'::text) OR ( SELECT is_active_university_member() AS is_active_university_member)))"
+      },
+      {
+        "check": "((( SELECT get_my_role() AS get_my_role) IS NOT NULL) AND ((bucket_id = 'avatars'::text) OR ( SELECT is_active_university_member() AS is_active_university_member)))",
+        "command": "INSERT",
+        "name": "objects_account_insert_boundary",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": null
+      },
+      {
+        "check": null,
+        "command": "SELECT",
+        "name": "objects_account_read_boundary",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'avatars'::text) OR ( SELECT is_active_university_member() AS is_active_university_member))"
+      },
+      {
+        "check": "((( SELECT get_my_role() AS get_my_role) IS NOT NULL) AND ((bucket_id = 'avatars'::text) OR ( SELECT is_active_university_member() AS is_active_university_member)))",
+        "command": "UPDATE",
+        "name": "objects_account_update_boundary",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((( SELECT get_my_role() AS get_my_role) IS NOT NULL) AND ((bucket_id = 'avatars'::text) OR ( SELECT is_active_university_member() AS is_active_university_member)))"
+      },
+      {
+        "check": null,
+        "command": "DELETE",
+        "name": "post_media_owner_delete",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'post_media'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))"
+      },
+      {
+        "check": "((bucket_id = 'post_media'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text) AND has_permission('posts.create'::text))",
+        "command": "INSERT",
+        "name": "post_media_owner_insert",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": null
+      },
+      {
+        "check": "((bucket_id = 'post_media'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text) AND has_permission('posts.create'::text))",
+        "command": "UPDATE",
+        "name": "post_media_owner_update",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'post_media'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text) AND has_permission('posts.create'::text))"
+      },
+      {
+        "check": null,
+        "command": "SELECT",
+        "name": "post_media_visible_post_read",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'post_media'::text) AND (((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text) OR (EXISTS ( SELECT 1\n   FROM posts p,\n    LATERAL unnest(p.media_urls) stored_media(stored_media)\n  WHERE (regexp_replace(stored_media.stored_media, '^.*/post_media/'::text, ''::text) = objects.name)))))"
+      }
+    ],
+    "relations": [
+      {
+        "owner": "supabase_storage_admin",
+        "owner_is_superuser": false,
+        "raw_acl": "{supabase_storage_admin=arwdDxtm/supabase_storage_admin,postgres=a*r*w*d*D*x*t*m*/supabase_storage_admin,service_role=arwdDxtm/supabase_storage_admin,authenticated=arwdDxtm/supabase_storage_admin,anon=arwdDxtm/supabase_storage_admin}",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "table": "buckets"
+      },
+      {
+        "owner": "supabase_storage_admin",
+        "owner_is_superuser": false,
+        "raw_acl": "{supabase_storage_admin=arwdDxtm/supabase_storage_admin,postgres=a*r*w*d*D*x*t*m*/supabase_storage_admin,service_role=arwdDxtm/supabase_storage_admin,authenticated=arwdDxtm/supabase_storage_admin,anon=arwdDxtm/supabase_storage_admin}",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "table": "objects"
+      }
+    ]
+  },
+  "remote": {
+    "policies": [
+      {
+        "name": "avatars_owner_delete",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))",
+        "command": "DELETE"
+      },
+      {
+        "name": "avatars_owner_insert",
+        "check": "((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": null,
+        "command": "INSERT"
+      },
+      {
+        "name": "avatars_owner_update",
+        "check": "((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'avatars'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))",
+        "command": "UPDATE"
+      },
+      {
+        "name": "avatars_public_read",
+        "check": null,
+        "roles": [
+          "public"
+        ],
+        "table": "objects",
+        "using": "(bucket_id = 'avatars'::text)",
+        "command": "SELECT"
+      },
+      {
+        "name": "chat_media_member_insert",
+        "check": "((bucket_id = 'chat_media'::text) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND can_access_storage_conversation((storage.foldername(name))[1]))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": null,
+        "command": "INSERT"
+      },
+      {
+        "name": "chat_media_member_read",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'chat_media'::text) AND can_access_storage_conversation((storage.foldername(name))[1]))",
+        "command": "SELECT"
+      },
+      {
+        "name": "chat_media_owner_delete",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'chat_media'::text) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND can_access_storage_conversation((storage.foldername(name))[1]))",
+        "command": "DELETE"
+      },
+      {
+        "name": "chat_media_owner_update",
+        "check": "((bucket_id = 'chat_media'::text) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND can_access_storage_conversation((storage.foldername(name))[1]))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'chat_media'::text) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND can_access_storage_conversation((storage.foldername(name))[1]))",
+        "command": "UPDATE"
+      },
+      {
+        "name": "course_files_owner_delete",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'course_files'::text) AND (array_length(string_to_array(name, '/'::text), 1) = 4) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND ((storage.foldername(name))[3] ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text) AND can_upload_storage_course_file((storage.foldername(name))[1]))",
+        "command": "DELETE"
+      },
+      {
+        "name": "course_files_owner_update",
+        "check": "((bucket_id = 'course_files'::text) AND (array_length(string_to_array(name, '/'::text), 1) = 4) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND ((storage.foldername(name))[3] ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text) AND (storage.filename(name) <> ''::text) AND can_upload_storage_course_file((storage.foldername(name))[1]) AND (EXISTS ( SELECT 1\n   FROM shared_files sf\n  WHERE ((sf.file_path = objects.name) AND (sf.uploader_id = ( SELECT auth.uid() AS uid)) AND (sf.deleted_at IS NULL) AND course_file_path_matches(sf.file_path, sf.course_id, sf.uploader_id, sf.id)))))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'course_files'::text) AND (array_length(string_to_array(name, '/'::text), 1) = 4) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND ((storage.foldername(name))[3] ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text) AND (storage.filename(name) <> ''::text) AND can_upload_storage_course_file((storage.foldername(name))[1]) AND (EXISTS ( SELECT 1\n   FROM shared_files sf\n  WHERE ((sf.file_path = objects.name) AND (sf.uploader_id = ( SELECT auth.uid() AS uid)) AND (sf.deleted_at IS NULL) AND course_file_path_matches(sf.file_path, sf.course_id, sf.uploader_id, sf.id)))))",
+        "command": "UPDATE"
+      },
+      {
+        "name": "course_files_scoped_read",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'course_files'::text) AND (EXISTS ( SELECT 1\n   FROM shared_files sf\n  WHERE ((sf.file_path = objects.name) AND (sf.deleted_at IS NULL) AND course_file_path_matches(sf.file_path, sf.course_id, sf.uploader_id, sf.id) AND ((sf.uploader_id = ( SELECT auth.uid() AS uid)) OR (sf.is_public AND can_access_course(sf.course_id)))))))",
+        "command": "SELECT"
+      },
+      {
+        "name": "course_files_teacher_insert",
+        "check": "((bucket_id = 'course_files'::text) AND (array_length(string_to_array(name, '/'::text), 1) = 4) AND ((storage.foldername(name))[2] = (( SELECT auth.uid() AS uid))::text) AND ((storage.foldername(name))[3] ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text) AND (storage.filename(name) <> ''::text) AND can_upload_storage_course_file((storage.foldername(name))[1]))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": null,
+        "command": "INSERT"
+      },
+      {
+        "name": "objects_account_delete_boundary",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((( SELECT get_my_role() AS get_my_role) IS NOT NULL) AND ((bucket_id = 'avatars'::text) OR ( SELECT is_active_university_member() AS is_active_university_member)))",
+        "command": "DELETE"
+      },
+      {
+        "name": "objects_account_insert_boundary",
+        "check": "((( SELECT get_my_role() AS get_my_role) IS NOT NULL) AND ((bucket_id = 'avatars'::text) OR ( SELECT is_active_university_member() AS is_active_university_member)))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": null,
+        "command": "INSERT"
+      },
+      {
+        "name": "objects_account_read_boundary",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'avatars'::text) OR ( SELECT is_active_university_member() AS is_active_university_member))",
+        "command": "SELECT"
+      },
+      {
+        "name": "objects_account_update_boundary",
+        "check": "((( SELECT get_my_role() AS get_my_role) IS NOT NULL) AND ((bucket_id = 'avatars'::text) OR ( SELECT is_active_university_member() AS is_active_university_member)))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((( SELECT get_my_role() AS get_my_role) IS NOT NULL) AND ((bucket_id = 'avatars'::text) OR ( SELECT is_active_university_member() AS is_active_university_member)))",
+        "command": "UPDATE"
+      },
+      {
+        "name": "post_media_owner_delete",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'post_media'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text))",
+        "command": "DELETE"
+      },
+      {
+        "name": "post_media_owner_insert",
+        "check": "((bucket_id = 'post_media'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text) AND has_permission('posts.create'::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": null,
+        "command": "INSERT"
+      },
+      {
+        "name": "post_media_owner_update",
+        "check": "((bucket_id = 'post_media'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text) AND has_permission('posts.create'::text))",
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'post_media'::text) AND ((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text) AND has_permission('posts.create'::text))",
+        "command": "UPDATE"
+      },
+      {
+        "name": "post_media_visible_post_read",
+        "check": null,
+        "roles": [
+          "authenticated"
+        ],
+        "table": "objects",
+        "using": "((bucket_id = 'post_media'::text) AND (((storage.foldername(name))[1] = (( SELECT auth.uid() AS uid))::text) OR (EXISTS ( SELECT 1\n   FROM posts p,\n    LATERAL unnest(p.media_urls) stored_media(stored_media)\n  WHERE (regexp_replace(stored_media.stored_media, '^.*/post_media/'::text, ''::text) = objects.name)))))",
+        "command": "SELECT"
+      }
+    ],
+    "relations": [
+      {
+        "owner": "supabase_storage_admin",
+        "table": "buckets",
+        "raw_acl": "{supabase_storage_admin=a*r*w*d*D*x*t*m*/supabase_storage_admin,service_role=arwdDxtm/supabase_storage_admin,authenticated=arwdDxtm/supabase_storage_admin,anon=arwdDxtm/supabase_storage_admin,postgres=a*r*w*d*D*x*t*m*/supabase_storage_admin}",
+        "rls_forced": false,
+        "rls_enabled": true,
+        "owner_is_superuser": false
+      },
+      {
+        "owner": "supabase_storage_admin",
+        "table": "objects",
+        "raw_acl": "{supabase_storage_admin=a*r*w*d*D*x*t*m*/supabase_storage_admin,service_role=arwdDxtm/supabase_storage_admin,authenticated=arwdDxtm/supabase_storage_admin,anon=arwdDxtm/supabase_storage_admin,postgres=a*r*w*d*D*x*t*m*/supabase_storage_admin}",
+        "rls_forced": false,
+        "rls_enabled": true,
+        "owner_is_superuser": false
+      }
+    ],
+    "effective_privileges": [
+      {
+        "role": "anon",
+        "table": "storage.buckets",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true,
+        "trigger": true,
+        "truncate": true,
+        "references": true
+      },
+      {
+        "role": "authenticated",
+        "table": "storage.buckets",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true,
+        "trigger": true,
+        "truncate": true,
+        "references": true
+      },
+      {
+        "role": "postgres",
+        "table": "storage.buckets",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true,
+        "trigger": true,
+        "truncate": true,
+        "references": true
+      },
+      {
+        "role": "service_role",
+        "table": "storage.buckets",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true,
+        "trigger": true,
+        "truncate": true,
+        "references": true
+      },
+      {
+        "role": "supabase_storage_admin",
+        "table": "storage.buckets",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true,
+        "trigger": true,
+        "truncate": true,
+        "references": true
+      },
+      {
+        "role": "anon",
+        "table": "storage.objects",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true,
+        "trigger": true,
+        "truncate": true,
+        "references": true
+      },
+      {
+        "role": "authenticated",
+        "table": "storage.objects",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true,
+        "trigger": true,
+        "truncate": true,
+        "references": true
+      },
+      {
+        "role": "postgres",
+        "table": "storage.objects",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true,
+        "trigger": true,
+        "truncate": true,
+        "references": true
+      },
+      {
+        "role": "service_role",
+        "table": "storage.objects",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true,
+        "trigger": true,
+        "truncate": true,
+        "references": true
+      },
+      {
+        "role": "supabase_storage_admin",
+        "table": "storage.objects",
+        "delete": true,
+        "insert": true,
+        "select": true,
+        "update": true,
+        "trigger": true,
+        "truncate": true,
+        "references": true
+      }
+    ]
+  },
+  "equivalence": {
+    "raw_acl_equal": false,
+    "effective_roles_equal": true,
+    "policy_sets_equal": true,
+    "owner_roles_equal": true,
+    "owner_is_relation_owner_in_both": true,
+    "effective_security_equivalent": true
+  },
+  "owner_grant_option_probe": {
+    "relations": [
+      "storage.buckets",
+      "storage.objects"
+    ],
+    "owner": "supabase_storage_admin",
+    "local": {
+      "is_owner": true,
+      "select_with_grant_option": true,
+      "update_with_grant_option": true
+    },
+    "remote": {
+      "is_owner": true,
+      "select_with_grant_option": true,
+      "update_with_grant_option": true
+    },
+    "equal": true
+  }
+}

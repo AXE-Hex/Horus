@@ -34,4 +34,19 @@ void main() {
     expect(sizes[1439], [false, false, true, false]);
     expect(sizes[1440], [false, false, false, true]);
   });
+
+  test('window classes use shared boundaries', () {
+    expect(ResponsiveHelper.windowClassForWidth(599), HorusWindowClass.compact);
+    expect(ResponsiveHelper.windowClassForWidth(600), HorusWindowClass.medium);
+    expect(ResponsiveHelper.windowClassForWidth(1023), HorusWindowClass.medium);
+    expect(
+      ResponsiveHelper.windowClassForWidth(1024),
+      HorusWindowClass.expanded,
+    );
+    expect(
+      ResponsiveHelper.windowClassForWidth(1439),
+      HorusWindowClass.expanded,
+    );
+    expect(ResponsiveHelper.windowClassForWidth(1440), HorusWindowClass.large);
+  });
 }

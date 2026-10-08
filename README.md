@@ -33,8 +33,8 @@
 
 <br>
 
-<img src="https://img.shields.io/badge/Feature%20Domains-15-0B2545?style=flat-square" alt="15 feature domains">
-<img src="https://img.shields.io/badge/DB%20Migrations-23-0B2545?style=flat-square" alt="23 database migrations">
+<img src="https://img.shields.io/badge/Primary%20Domains-5-0B2545?style=flat-square" alt="5 primary product domains">
+<img src="https://img.shields.io/badge/DB%20Migrations-27-0B2545?style=flat-square" alt="27 database migrations">
 <img src="https://img.shields.io/badge/Storage%20Buckets-4-0B2545?style=flat-square" alt="4 storage buckets">
 <img src="https://img.shields.io/badge/CI%2FCD%20Workflows-3-0B2545?style=flat-square" alt="3 CI/CD workflows">
 <img src="https://img.shields.io/badge/Engineering%20Rules-60-B58D3B?style=flat-square" alt="60 engineering rules">
@@ -53,7 +53,7 @@
 
 <br><br>
 
-<strong>Horus App</strong> · Flutter / Dart  
+<strong>Horus App</strong> · Flutter / Dart<br>
 <strong>Horus Backend</strong> · Supabase Auth / PostgreSQL / RLS / Storage / Realtime / RPCs
 
 </div>
@@ -80,7 +80,7 @@
 # Platform at a Glance
 
 > [!IMPORTANT]
-> **Horus is not a single-purpose student application.**  
+> **Horus is not a single-purpose student application.**
 > It is a university operating platform spanning academic operations, identity, authorization, institutional data, registration, communication, finance, storage, and administrative workflows.
 
 <table>
@@ -167,6 +167,15 @@ Identity, data integrity, permissions, privileged operations, academic state, an
 ---
 
 # Product Domains
+
+> **Current application:** The active Horus client uses five primary destinations:
+> **Feed · Messages · Courses · University · Profile / More**.
+> Permissions control available actions and data within those areas. Existing
+> dashboard/control URLs are compatibility paths, not separate current products.
+> This current five-domain information architecture should not be confused with
+> the separately documented, **future-only** Campus/Control application split.
+> See `docs/ARCH1_ROUTE_DOMAIN_MAP.md`, `docs/DESIGN_SYSTEM.md`, and the current
+> router for the implementation actually present on this branch.
 
 <table>
 <tr>
@@ -294,7 +303,7 @@ Identity, data integrity, permissions, privileged operations, academic state, an
 </table>
 
 > [!NOTE]
-> A backend table or migration does **not** automatically mean a complete client feature exists.  
+> A backend table or migration does **not** automatically mean a complete client feature exists.
 > Horus distinguishes between implemented flows, partial flows, backend foundations, and future work in [`docs/PROJECT_GOALS.md`](docs/PROJECT_GOALS.md).
 
 ---
@@ -376,9 +385,9 @@ The Flutter application owns:
 It does **not** own backend truth.
 
 > [!WARNING]
-> Hiding a button is not authorization.  
-> Route visibility is not database security.  
-> A client cannot grant itself a role, mark an invoice as paid, or widen its own data access.
+> - Hiding a button is not authorization.
+> - Route visibility is not database security.
+> - A client cannot grant itself a role, mark an invoice as paid, or widen its own data access.
 
 ---
 
@@ -763,7 +772,7 @@ It defines how engineering work must be performed across:
 - definition of done.
 
 > [!IMPORTANT]
-> `AGENTS.md` is **not a backlog**.  
+> `AGENTS.md` is **not a backlog**.
 > It defines engineering behavior and constraints, not which task should be started next.
 
 ---
@@ -955,6 +964,14 @@ Institutional and operational client direction for privileged administrative rol
 
 # Product Truth vs Implementation Truth
 
+> **Current phase context:** The pre-merge local branch recorded S1 registration and
+> Schedule Builder as completed (subject to the specific outstanding manual test),
+> S2-1/S2-2 as implemented, and S2-3 onward/S3 as not started. These are
+> **historical local-branch assertions**, not fresh post-merge validation results.
+> Reconcile with the S1/S2/S3 canonical specifications and the merged source
+> before reporting completion or scheduling later-phase work. The exact captured
+> notes are preserved in [`docs/CODEX_LOCAL_PHASE_REFERENCE_20261008.md`](docs/CODEX_LOCAL_PHASE_REFERENCE_20261008.md).
+
 | State | Meaning |
 | :--- | :--- |
 | ✅ **Implemented** | Backed by real application and data behavior |
@@ -1084,7 +1101,7 @@ Unauthorized redistribution, resale, publication, or reuse of protected project 
 
 ### A university platform engineered as a system — not assembled as a collection of screens.
 
-**Flutter at the edge · Supabase at the core**  
+**Flutter at the edge · Supabase at the core**<br>
 **Typed contracts between them · Security underneath them**
 
 </div>

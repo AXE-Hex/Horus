@@ -1,0 +1,1128 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/error/app_exception.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/models/profile_model.dart';
+import 'package:horus/core/router/back_navigation.dart';
+import 'package:horus/core/theme/style_provider.dart';
+import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
+import 'package:horus/features/enrollment/data/repositories/registration_repository.dart';
+import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
+import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+
+class ScheduleBuilderScreen extends ConsumerStatefulWidget {
+  const ScheduleBuilderScreen({super.key});
+
+  @override
+  ConsumerState<ScheduleBuilderScreen> createState() =>
+      _ScheduleBuilderScreenState();
+}
+
+class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
+    with SingleTickerProviderStateMixin {
+  late final TabController _tabs = TabController(length: 2, vsync: this);
+  final _room = TextEditingController();
+  final _building = TextEditingController();
+  final _groupName = TextEditingController();
+  final _groupCapacity = TextEditingController(text: '90');
+  final _groupSections = TextEditingController(text: 'B1, B2, B3');
+  final List<TextEditingController> _bandThresholds = [];
+  final List<TextEditingController> _bandOffsets = [];
+  String? _semesterId;
+  List<Map<String, dynamic>> _courses = [];
+  List<Map<String, dynamic>> _groups = [];
+  List<Map<String, dynamic>> _sections = [];
+  List<Map<String, dynamic>> _tas = [];
+  List<Map<String, dynamic>> _schedule = [];
+  String? _courseId;
+  String? _groupId;
+  String? _sectionId;
+  String? _taId;
+  String _day = 'monday';
+  String _start = '09:00';
+  int _durationMinutes = 60;
+  List<Map<String, dynamic>> _timeSlots = [];
+  String _type = 'lecture';
+  List<String>? _conflicts;
+  DateTime? _opensAt;
+  DateTime? _closesAt;
+  bool _loading = true;
+  bool _saving = false;
+  String? _error;
+
+  static const _days = [
+    'sunday',
+    'monday',
+    'tuesday',
+    'wednesday',
+    'thursday',
+    'friday',
+    'saturday',
+  ];
+  ProfileModel? get _profile => ref.read(authControllerProvider).profile;
+  UserRole get _role => ref.read(authControllerProvider).role;
+  bool get _isDean => _role == UserRole.dean;
+  bool get _isProfessor => _role == UserRole.professor;
+  String? get _collegeId => _profile?.collegeId;
+  Map<String, dynamic>? get _course =>
+      _courses.where((c) => c['id'] == _courseId).firstOrNull;
+  Map<String, dynamic>? get _group =>
+      _groups.where((g) => g['id'] == _groupId).firstOrNull;
+  String? get _professorId => _course?['professor_id'] as String?;
+  bool get _canSave =>
+      !_saving &&
+      _conflicts != null &&
+      _conflicts!.isEmpty &&
+      _semesterId != null &&
+      _courseId != null &&
+      _groupId != null &&
+      _professorId != null;
+
+  String get _endTime {
+    final parts = _start.split(':');
+    final startMinutes = int.parse(parts[0]) * 60 + int.parse(parts[1]);
+    final endMinutes = startMinutes + _durationMinutes;
+    return '${(endMinutes ~/ 60).toString().padLeft(2, '0')}:${(endMinutes % 60).toString().padLeft(2, '0')}';
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void dispose() {
+    _tabs.dispose();
+    _room.dispose();
+    _building.dispose();
+    _groupName.dispose();
+    _groupCapacity.dispose();
+    _groupSections.dispose();
+    for (final controller in [..._bandThresholds, ..._bandOffsets]) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
+    try {
+      final semester = await ref.read(currentSemesterProvider.future);
+      if (semester == null) {
+        throw const SystemException(code: 'SCHEDULE-SEMESTER');
+      }
+      final repo = ref.read(registrationRepositoryProvider);
+      final results = await Future.wait([
+        repo.fetchManagerCourses(semester.id),
+        repo.fetchManagerGroups(semester.id),
+      ]);
+      if (!mounted) return;
+      setState(() {
+        _semesterId = semester.id;
+        _courses = results[0];
+        _groups = results[1];
+        _courseId = _courses.isEmpty ? null : _courses.first['id'] as String;
+        _groupId = _groups.isEmpty ? null : _groups.first['id'] as String;
+        _loading = false;
+      });
+      await _loadGroupContext();
+      await _loadCourseContext();
+      await _loadPriorityBands();
+      await _refreshConflicts();
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _loading = false;
+        _error = error is AppException
+            ? error.message
+            : 'Schedule builder could not be loaded.';
+      });
+    }
+  }
+
+  Future<void> _loadGroupContext() async {
+    final id = _groupId;
+    if (id == null) return;
+    final repo = ref.read(registrationRepositoryProvider);
+    final values = await Future.wait([
+      repo.fetchManagerSections(id),
+      repo.fetchManagerSchedule(id),
+    ]);
+    if (!mounted) return;
+    setState(() {
+      _sections = values[0];
+      _schedule = values[1];
+      if (!_sections.any((s) => s['id'] == _sectionId)) _sectionId = null;
+    });
+  }
+
+  Future<void> _loadCourseContext() async {
+    final id = _courseId;
+    if (id == null) return;
+    try {
+      final tas = await ref
+          .read(registrationRepositoryProvider)
+          .fetchTeachingAssistants(id);
+      if (!mounted) return;
+      setState(() {
+        _tas = tas;
+        if (!_tas.any((ta) => ta['profile_id'] == _taId)) _taId = null;
+        _conflicts = null;
+      });
+      await _refreshConflicts();
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _tas = [];
+          _taId = null;
+        });
+      }
+    }
+  }
+
+  Future<void> _loadPriorityBands() async {
+    if (!_isDean || _collegeId == null) return;
+    try {
+      final bands = await ref
+          .read(registrationRepositoryProvider)
+          .fetchRegistrationPriorityBands(_collegeId!);
+      if (!mounted) return;
+      for (final controller in [..._bandThresholds, ..._bandOffsets]) {
+        controller.dispose();
+      }
+      setState(() {
+        _bandThresholds
+          ..clear()
+          ..addAll(
+            bands.map((b) => TextEditingController(text: '${b['min_gpa']}')),
+          );
+        _bandOffsets
+          ..clear()
+          ..addAll(
+            bands.map(
+              (b) => TextEditingController(
+                text: '${((b['opens_after_seconds'] as num).toInt() ~/ 60)}',
+              ),
+            ),
+          );
+      });
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () => _error = error is AppException
+              ? error.message
+              : 'Priority policy is unavailable.',
+        );
+      }
+    }
+  }
+
+  Future<void> _refreshConflicts() async {
+    final course = _course;
+    final group = _group;
+    final semesterId = _semesterId;
+    final professor = _professorId;
+    if (course == null ||
+        group == null ||
+        semesterId == null ||
+        professor == null) {
+      if (mounted) {
+        setState(() {
+          _timeSlots = [];
+          _conflicts = null;
+        });
+      }
+      return;
+    }
+    try {
+      final result = await ref
+          .read(registrationRepositoryProvider)
+          .previewScheduleTimeSlots(
+            courseId: course['id'] as String,
+            semesterId: semesterId,
+            groupId: group['id'] as String,
+            sectionId: _sectionId,
+            day: _day,
+            durationMinutes: _durationMinutes,
+            professorId: professor,
+            teachingAssistantId: _taId,
+            room: _room.text.trim().isEmpty ? null : _room.text.trim(),
+            building: _building.text.trim().isEmpty
+                ? null
+                : _building.text.trim(),
+          );
+      if (mounted) {
+        final selected = result
+            .where((row) => row['start_time'] == '$_start:00')
+            .firstOrNull;
+        setState(() {
+          _timeSlots = result;
+          _conflicts = selected == null
+              ? const ['Choose an available time slot.']
+              : _conflictList(selected['conflicts']);
+        });
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(() {
+          _conflicts = const ['Unable to verify this time slot.'];
+          _error = error is AppException
+              ? error.message
+              : 'Unable to verify this time slot.';
+        });
+      }
+    }
+  }
+
+  Future<void> _saveSlot() async {
+    if (!_canSave) return;
+    setState(() {
+      _saving = true;
+      _error = null;
+    });
+    try {
+      await ref
+          .read(registrationRepositoryProvider)
+          .saveScheduleSlot(
+            courseId: _courseId!,
+            semesterId: _semesterId!,
+            groupId: _groupId!,
+            sectionId: _sectionId,
+            day: _day,
+            startTime: '$_start:00',
+            endTime: '$_endTime:00',
+            scheduleType: _type,
+            professorId: _professorId!,
+            teachingAssistantId: _taId,
+            room: _room.text.trim(),
+            building: _building.text.trim(),
+          );
+      await _loadGroupContext();
+      if (mounted) {
+        setState(() {
+          _conflicts = null;
+          _error = null;
+        });
+      }
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () => _error = error is AppException
+              ? error.message
+              : 'The schedule item could not be saved.',
+        );
+      }
+      await _refreshConflicts();
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  Future<void> _deleteSlot(String id) async {
+    try {
+      await ref.read(registrationRepositoryProvider).deleteScheduleSlot(id);
+      await _loadGroupContext();
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () => _error = error is AppException
+              ? error.message
+              : 'The schedule item could not be removed.',
+        );
+      }
+    }
+  }
+
+  Future<void> _chooseDateTime(bool opens) async {
+    final now = DateTime.now();
+    final original = opens ? _opensAt : _closesAt;
+    final date = await showDatePicker(
+      context: context,
+      initialDate: original ?? now.add(const Duration(days: 1)),
+      firstDate: now,
+      lastDate: DateTime(now.year + 2),
+    );
+    if (date == null || !mounted) return;
+    final time = await showTimePicker(
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(
+        original ?? now.add(const Duration(hours: 1)),
+      ),
+    );
+    if (time == null || !mounted) return;
+    final selected = DateTime(
+      date.year,
+      date.month,
+      date.day,
+      time.hour,
+      time.minute,
+    );
+    setState(() {
+      if (opens) {
+        _opensAt = selected;
+      } else {
+        _closesAt = selected;
+      }
+    });
+  }
+
+  Future<void> _saveWindow() async {
+    final profile = _profile;
+    final course = _course;
+    if (_semesterId == null ||
+        profile?.collegeId == null ||
+        _opensAt == null ||
+        _closesAt == null ||
+        _opensAt!.isAfter(_closesAt!) ||
+        _opensAt!.isAtSameMomentAs(_closesAt!)) {
+      setState(() => _error = 'Choose a valid opening and closing time.');
+      return;
+    }
+    try {
+      final String? departmentScope;
+      if (_isDean) {
+        departmentScope = null;
+      } else if (_isProfessor) {
+        departmentScope = course == null
+            ? null
+            : course['department_id']?.toString();
+      } else {
+        departmentScope = profile!.departmentId;
+      }
+      await ref
+          .read(registrationRepositoryProvider)
+          .saveRegistrationWindow(
+            semesterId: _semesterId!,
+            collegeId: profile!.collegeId!,
+            departmentId: departmentScope,
+            courseId: _isProfessor ? _courseId : null,
+            opensAt: _opensAt!,
+            closesAt: _closesAt!,
+          );
+      if (!mounted) return;
+      setState(() => _error = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Registration window saved.')),
+      );
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () => _error = error is AppException
+              ? error.message
+              : 'The registration window could not be saved.',
+        );
+      }
+    }
+  }
+
+  Future<void> _saveBands() async {
+    final college = _collegeId;
+    if (college == null ||
+        _bandThresholds.length != 5 ||
+        _bandOffsets.length != 5) {
+      return;
+    }
+    try {
+      final bands = List.generate(
+        5,
+        (i) => <String, Object>{
+          'tier': i + 1,
+          'min_gpa': double.parse(_bandThresholds[i].text),
+          'opens_after_seconds': int.parse(_bandOffsets[i].text) * 60,
+        },
+      );
+      await ref
+          .read(registrationRepositoryProvider)
+          .setRegistrationPriorityBands(collegeId: college, bands: bands);
+      if (!mounted) return;
+      setState(() => _error = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('GPA priority policy saved.')),
+      );
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () => _error = error is AppException
+              ? error.message
+              : 'Priority policy was not saved. Check GPA and offsets.',
+        );
+      }
+    }
+  }
+
+  Future<void> _publishSnapshot() async {
+    if (_semesterId == null || _collegeId == null) return;
+    try {
+      await ref
+          .read(registrationRepositoryProvider)
+          .publishRegistrationPrioritySnapshot(
+            semesterId: _semesterId!,
+            collegeId: _collegeId!,
+          );
+      if (!mounted) return;
+      setState(() => _error = null);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Registration priority snapshot published.'),
+        ),
+      );
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () => _error = error is AppException
+              ? error.message
+              : 'The priority snapshot could not be published.',
+        );
+      }
+    }
+  }
+
+  Future<void> _createGroup() async {
+    if (!_isDean || _semesterId == null || _collegeId == null) return;
+    final sections = _groupSections.text
+        .split(',')
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .toList();
+    try {
+      await ref
+          .read(registrationRepositoryProvider)
+          .createRegistrationGroup(
+            semesterId: _semesterId!,
+            collegeId: _collegeId!,
+            name: _groupName.text.trim(),
+            capacity: int.parse(_groupCapacity.text),
+            sectionNames: sections,
+          );
+      _groupName.clear();
+      final groups = await ref
+          .read(registrationRepositoryProvider)
+          .fetchManagerGroups(_semesterId!);
+      if (mounted) {
+        setState(() {
+          _groups = groups;
+          _error = null;
+        });
+      }
+      await _loadGroupContext();
+    } catch (error) {
+      if (mounted) {
+        setState(
+          () => _error = error is AppException
+              ? error.message
+              : 'The main group could not be created.',
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isGlass = ref.watch(styleControllerProvider).value == AppStyle.glass;
+    final foreground = isGlass
+        ? Colors.white
+        : Theme.of(context).colorScheme.onSurface;
+    final page = _loading
+        ? const Center(child: CircularProgressIndicator())
+        : _error != null && _semesterId == null
+        ? Center(child: Text(_error!, textAlign: TextAlign.center))
+        : NestedScrollView(
+            headerSliverBuilder: (context, innerBoxIsScrolled) => [
+              SliverAppBar(
+                pinned: true,
+                forceElevated: innerBoxIsScrolled,
+                leading: IconButton(
+                  tooltip: t.shared.back,
+                  icon: const Icon(LucideIcons.arrowLeft),
+                  onPressed: () => context.backToHorus(),
+                ),
+                title: Text(t.academic.schedule_builder),
+              ),
+              SliverToBoxAdapter(
+                child: Material(
+                  color: Colors.transparent,
+                  child: TabBar(
+                    controller: _tabs,
+                    tabs: const [
+                      Tab(text: 'Timetable'),
+                      Tab(text: 'Registration access'),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+            body: SafeArea(
+              child: TabBarView(
+                controller: _tabs,
+                children: [
+                  _builderTab(isGlass, foreground),
+                  _accessTab(isGlass, foreground),
+                ],
+              ),
+            ),
+          );
+    return isGlass
+        ? GlassScaffold(body: page)
+        : HorusPageScaffold(
+            maxContentWidth: 1440,
+            applyPagePadding: false,
+            body: page,
+          );
+  }
+
+  Widget _builderTab(bool isGlass, Color fg) => ListView(
+    padding: const EdgeInsets.all(16),
+    children: [
+      if (_error != null) _errorCard(_error!),
+      if (_isDean && _collegeId != null) _groupCreationCard(isGlass, fg),
+      _field(
+        'Course',
+        isGlass,
+        child: DropdownButtonFormField<String>(
+          isExpanded: true,
+          itemHeight: null,
+          initialValue: _courseId,
+          items: _courses
+              .map(
+                (c) => DropdownMenuItem(
+                  value: c['id'] as String,
+                  child: Text(
+                    '${c['code']} · ${c['name_en']}',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              )
+              .toList(),
+          onChanged: (value) {
+            setState(() {
+              _courseId = value;
+              _taId = null;
+              _conflicts = null;
+            });
+            _loadCourseContext();
+          },
+        ),
+      ),
+      _field(
+        'Main Group',
+        isGlass,
+        child: DropdownButtonFormField<String>(
+          isExpanded: true,
+          itemHeight: null,
+          initialValue: _groupId,
+          items: _groups
+              .map(
+                (g) => DropdownMenuItem(
+                  value: g['id'] as String,
+                  child: Text(
+                    '${g['name']} (${g['capacity']})',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              )
+              .toList(),
+          onChanged: (value) async {
+            setState(() {
+              _groupId = value;
+              _sectionId = null;
+              _conflicts = null;
+            });
+            await _loadGroupContext();
+            await _refreshConflicts();
+          },
+        ),
+      ),
+      _field(
+        'Section / Sub-section',
+        isGlass,
+        child: DropdownButtonFormField<String>(
+          isExpanded: true,
+          itemHeight: null,
+          initialValue: _sectionId ?? '',
+          items: [
+            const DropdownMenuItem(
+              value: '',
+              child: Text(
+                'All sections / Main Group meeting',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            ..._sections.map(
+              (section) => DropdownMenuItem(
+                value: section['id'] as String,
+                child: Text(
+                  '${section['name']} (${section['capacity']} seats)',
+                ),
+              ),
+            ),
+          ],
+          onChanged: (value) {
+            setState(() {
+              _sectionId = value == null || value.isEmpty ? null : value;
+              _conflicts = null;
+            });
+            _refreshConflicts();
+          },
+        ),
+      ),
+      Row(
+        children: [
+          Expanded(
+            child: _field(
+              'Day',
+              isGlass,
+              child: DropdownButtonFormField<String>(
+                isExpanded: true,
+                itemHeight: null,
+                initialValue: _day,
+                items: _days
+                    .map((d) => DropdownMenuItem(value: d, child: Text(d)))
+                    .toList(),
+                onChanged: (v) {
+                  if (v != null) {
+                    setState(() {
+                      _day = v;
+                      _conflicts = null;
+                    });
+                    _refreshConflicts();
+                  }
+                },
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: _field(
+              'Activity',
+              isGlass,
+              child: DropdownButtonFormField<String>(
+                isExpanded: true,
+                itemHeight: null,
+                initialValue: _type,
+                items: const [
+                  DropdownMenuItem(value: 'lecture', child: Text('Lecture')),
+                  DropdownMenuItem(value: 'lab', child: Text('Lab')),
+                  DropdownMenuItem(value: 'tutorial', child: Text('Tutorial')),
+                  DropdownMenuItem(value: 'online', child: Text('Online')),
+                ],
+                onChanged: (v) {
+                  if (v != null) setState(() => _type = v);
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+      Row(
+        children: [
+          Expanded(
+            child: _field(
+              'Duration',
+              isGlass,
+              child: DropdownButtonFormField<String>(
+                isExpanded: true,
+                itemHeight: null,
+                initialValue: '$_durationMinutes',
+                items: const [30, 60, 90, 120, 180, 240]
+                    .map(
+                      (minutes) => DropdownMenuItem(
+                        value: '$minutes',
+                        child: Text('$minutes minutes'),
+                      ),
+                    )
+                    .toList(),
+                onChanged: (v) {
+                  if (v != null) {
+                    setState(() {
+                      _durationMinutes = int.parse(v);
+                      _conflicts = null;
+                    });
+                    _refreshConflicts();
+                  }
+                },
+              ),
+            ),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: _field(
+              'Available time slot',
+              isGlass,
+              child: DropdownButtonFormField<String>(
+                key: const ValueKey('schedule-time-slot'),
+                isExpanded: true,
+                itemHeight: null,
+                initialValue:
+                    _timeSlots.any(
+                      (slot) => _shortTime(slot['start_time']) == _start,
+                    )
+                    ? _start
+                    : null,
+                selectedItemBuilder: (context) => _timeSlots
+                    .map(
+                      (slot) => Text(
+                        '${_shortTime(slot['start_time'])}–${_shortTime(slot['end_time'])}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    )
+                    .toList(),
+                items: _timeSlots.map((slot) {
+                  final start = _shortTime(slot['start_time']);
+                  final end = _shortTime(slot['end_time']);
+                  final conflicts = _conflictList(slot['conflicts']);
+                  final available = conflicts.isEmpty;
+                  final description = available
+                      ? '$start–$end'
+                      : '$start–$end · ${conflicts.join('; ')}';
+                  return DropdownMenuItem<String>(
+                    value: start,
+                    enabled: available,
+                    child: Text(
+                      description,
+                      style: TextStyle(
+                        color: available ? null : Colors.redAccent,
+                      ),
+                    ),
+                  );
+                }).toList(),
+                onChanged: (v) {
+                  if (v != null) {
+                    setState(() {
+                      _start = v;
+                      _conflicts = null;
+                    });
+                    _refreshConflicts();
+                  }
+                },
+              ),
+            ),
+          ),
+        ],
+      ),
+      if (_timeSlots.isNotEmpty)
+        Padding(
+          padding: const EdgeInsets.only(top: 2),
+          child: Text('Selected: $_start–$_endTime'),
+        ),
+      _field(
+        'Teaching Assistant',
+        isGlass,
+        child: DropdownButtonFormField<String>(
+          isExpanded: true,
+          itemHeight: null,
+          initialValue: _taId ?? '',
+          items: [
+            const DropdownMenuItem(value: '', child: Text('None')),
+            ..._tas.map(
+              (ta) => DropdownMenuItem(
+                value: ta['profile_id'] as String,
+                child: Text(
+                  ta['full_name'] as String? ?? 'Teaching Assistant',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+            ),
+          ],
+          onChanged: (v) {
+            setState(() {
+              _taId = v == null || v.isEmpty ? null : v;
+              _conflicts = null;
+            });
+            _refreshConflicts();
+          },
+        ),
+      ),
+      TextField(
+        controller: _building,
+        decoration: const InputDecoration(labelText: 'Building / campus'),
+        onChanged: (_) => _refreshConflicts(),
+      ),
+      TextField(
+        controller: _room,
+        decoration: const InputDecoration(labelText: 'Room / hall / lab'),
+        onChanged: (_) => _refreshConflicts(),
+      ),
+      const SizedBox(height: 12),
+      if (_conflicts == null) const LinearProgressIndicator(),
+      if (_conflicts?.isNotEmpty == true) ...[
+        for (final conflict in _conflicts!) _conflictCard(conflict),
+      ] else if (_conflicts?.isEmpty == true)
+        const ListTile(
+          leading: Icon(LucideIcons.circleCheck, color: Colors.green),
+          title: Text('This time slot is available'),
+        ),
+      FilledButton.icon(
+        onPressed: _canSave ? _saveSlot : null,
+        icon: const Icon(LucideIcons.calendarPlus),
+        label: Text(_saving ? 'Saving…' : 'Add timetable activity'),
+      ),
+      const SizedBox(height: 22),
+      Text(
+        'Published timetable',
+        style: GoogleFonts.outfit(
+          fontSize: 19,
+          fontWeight: FontWeight.bold,
+          color: fg,
+        ),
+      ),
+      for (final slot in _schedule) _scheduleCard(slot, isGlass),
+    ],
+  );
+
+  Widget _accessTab(bool isGlass, Color fg) => ListView(
+    padding: const EdgeInsets.all(16),
+    children: [
+      if (_error != null) _errorCard(_error!),
+      Text(
+        'Registration window',
+        style: GoogleFonts.outfit(
+          fontSize: 18,
+          fontWeight: FontWeight.bold,
+          color: fg,
+        ),
+      ),
+      const SizedBox(height: 6),
+      Text(
+        _isDean
+            ? 'College-wide window'
+            : _isProfessor
+            ? 'Window for your assigned course'
+            : 'Department window',
+        style: TextStyle(color: fg.withValues(alpha: .7)),
+      ),
+      _field(
+        'Window scope course',
+        isGlass,
+        child: DropdownButtonFormField<String>(
+          isExpanded: true,
+          itemHeight: null,
+          initialValue: _isProfessor ? _courseId : '',
+          items: [
+            const DropdownMenuItem(value: '', child: Text('Applicable scope')),
+            ..._courses.map(
+              (course) => DropdownMenuItem(
+                value: course['id'] as String,
+                child: Text('${course['code']} · ${course['name_en']}'),
+              ),
+            ),
+          ],
+          onChanged: _isProfessor
+              ? (value) => setState(() => _courseId = value)
+              : null,
+        ),
+      ),
+      OutlinedButton.icon(
+        onPressed: () => _chooseDateTime(true),
+        icon: const Icon(LucideIcons.clock),
+        label: Text(
+          _opensAt == null
+              ? 'Choose opening time'
+              : 'Opens: ${_opensAt!.toLocal()}',
+        ),
+      ),
+      OutlinedButton.icon(
+        onPressed: () => _chooseDateTime(false),
+        icon: const Icon(LucideIcons.clock),
+        label: Text(
+          _closesAt == null
+              ? 'Choose closing time'
+              : 'Closes: ${_closesAt!.toLocal()}',
+        ),
+      ),
+      FilledButton.icon(
+        onPressed: _saveWindow,
+        icon: const Icon(LucideIcons.save),
+        label: const Text('Save registration window'),
+      ),
+      const SizedBox(height: 24),
+      if (_isDean && _collegeId != null) ...[
+        Text(
+          'College GPA priority bands',
+          style: GoogleFonts.outfit(
+            fontSize: 18,
+            fontWeight: FontWeight.bold,
+            color: fg,
+          ),
+        ),
+        const SizedBox(height: 8),
+        for (var i = 0; i < _bandThresholds.length; i++)
+          Row(
+            children: [
+              SizedBox(
+                width: 72,
+                child: Text('Tier ${i + 1}', style: TextStyle(color: fg)),
+              ),
+              Expanded(
+                child: TextField(
+                  controller: _bandThresholds[i],
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: const InputDecoration(labelText: 'Minimum GPA'),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: TextField(
+                  controller: _bandOffsets[i],
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(
+                    labelText: 'Opens after (min)',
+                  ),
+                ),
+              ),
+            ],
+          ),
+        FilledButton.icon(
+          onPressed: _saveBands,
+          icon: const Icon(LucideIcons.slidersHorizontal),
+          label: const Text('Save GPA policy'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: _publishSnapshot,
+          icon: const Icon(LucideIcons.camera),
+          label: const Text('Publish semester GPA snapshot'),
+        ),
+        const Text(
+          'Publish once at the approved cutoff before opening registration. The snapshot remains fixed for the period.',
+        ),
+      ],
+    ],
+  );
+
+  Widget _groupCreationCard(bool isGlass, Color fg) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: GlassContainer(
+      borderRadius: BorderRadius.circular(16),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Create Main Group',
+              style: GoogleFonts.outfit(color: fg, fontWeight: FontWeight.bold),
+            ),
+            TextField(
+              controller: _groupName,
+              decoration: const InputDecoration(labelText: 'Group name'),
+            ),
+            TextField(
+              controller: _groupCapacity,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(labelText: 'Group capacity'),
+            ),
+            TextField(
+              controller: _groupSections,
+              decoration: const InputDecoration(
+                labelText: 'Sections (comma-separated)',
+              ),
+            ),
+            Text(
+              'Section seats are distributed evenly. Any remainder is spread in order.',
+              style: TextStyle(color: fg.withValues(alpha: .65)),
+            ),
+            TextButton.icon(
+              onPressed: _createGroup,
+              icon: const Icon(LucideIcons.plus),
+              label: const Text('Create group'),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Widget _field(String label, bool isGlass, {required Widget child}) => Padding(
+    padding: const EdgeInsets.only(top: 10, bottom: 4),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          label,
+          style: TextStyle(
+            color: isGlass
+                ? Colors.white70
+                : Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
+        ),
+        child,
+      ],
+    ),
+  );
+
+  Widget _scheduleCard(Map<String, dynamic> slot, bool isGlass) {
+    final course = slot['course'] is Map
+        ? Map<String, dynamic>.from(slot['course'] as Map)
+        : const <String, dynamic>{};
+    final section = _sections
+        .where((s) => s['id'] == slot['registration_section_id'])
+        .firstOrNull;
+    return Card(
+      color: isGlass ? Colors.white.withValues(alpha: .08) : null,
+      child: ListTile(
+        title: Text(
+          '${course['code'] ?? ''} · ${course['name_en'] ?? ''}  ${section == null ? 'All group' : section['name']}',
+        ),
+        subtitle: Text(
+          '${slot['day']}  ${_shortTime(slot['start_time'])}–${_shortTime(slot['end_time'])}  ·  ${slot['schedule_type']}  ·  ${slot['building'] ?? ''} ${slot['room'] ?? ''}',
+        ),
+        trailing: IconButton(
+          icon: const Icon(LucideIcons.trash2, color: Colors.redAccent),
+          onPressed: () => _deleteSlot(slot['id'] as String),
+        ),
+      ),
+    );
+  }
+
+  String _shortTime(dynamic time) =>
+      time is String && time.length >= 5 ? time.substring(0, 5) : '—';
+
+  List<String> _conflictList(dynamic value) => value is List
+      ? value.map((cause) => cause.toString()).toList()
+      : const [];
+
+  Widget _conflictCard(String reason) => Container(
+    margin: const EdgeInsets.only(bottom: 6),
+    decoration: BoxDecoration(
+      color: Colors.red.withValues(alpha: .12),
+      border: Border.all(color: Colors.red),
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: ListTile(
+      leading: const Icon(LucideIcons.circleX, color: Colors.redAccent),
+      title: Text(
+        'Unavailable · $_start–$_endTime',
+        style: const TextStyle(color: Colors.redAccent),
+      ),
+      subtitle: Text(
+        reason.replaceAll(':', ' · '),
+        style: const TextStyle(color: Colors.redAccent),
+      ),
+    ),
+  );
+
+  Widget _errorCard(String message) => Container(
+    margin: const EdgeInsets.only(bottom: 10),
+    padding: const EdgeInsets.all(12),
+    decoration: BoxDecoration(
+      color: Colors.red.withValues(alpha: .12),
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Text(message, style: const TextStyle(color: Colors.redAccent)),
+  );
+}

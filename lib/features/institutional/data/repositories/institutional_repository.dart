@@ -1,9 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/features/institutional/data/models/institutional_models.dart';
 import 'package:horus/features/profiles/data/models/directory_profile_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class InstitutionalRepository {
+  static const _departmentColumns =
+      'id,college_id,name_en,name_ar,code,description,description_ar,hod_id,assistant_hod_id,building,floor,office_symbol,student_count,created_at';
   final SupabaseClient _client;
 
   InstitutionalRepository(this._client);
@@ -35,9 +38,7 @@ class InstitutionalRepository {
   Future<List<DepartmentModel>> getDepartments({String? collegeId}) async {
     var query = _client
         .from('departments')
-        .select(
-          'id,college_id,name_en,name_ar,code,description,description_ar,hod_id,assistant_hod_id,building,floor,office_symbol,student_count,created_at',
-        )
+        .select(_departmentColumns)
         .eq('is_active', true);
     if (collegeId != null) {
       query = query.eq('college_id', collegeId);
@@ -46,6 +47,16 @@ class InstitutionalRepository {
     return (response as List)
         .map((json) => DepartmentModel.fromJson(json))
         .toList();
+  }
+
+  Future<DepartmentModel?> getDepartmentById(String departmentId) async {
+    final response = await _client
+        .from('departments')
+        .select(_departmentColumns)
+        .eq('id', departmentId)
+        .eq('is_active', true)
+        .maybeSingle();
+    return response == null ? null : DepartmentModel.fromJson(response);
   }
 
   Future<List<DepartmentProjectModel>> getDepartmentProjects(
@@ -114,6 +125,17 @@ final institutionalRepositoryProvider = Provider<InstitutionalRepository>((
 ) {
   return InstitutionalRepository(Supabase.instance.client);
 });
+
+final departmentByIdProvider = FutureProvider.autoDispose
+    .family<DepartmentModel?, String>((ref, departmentId) async {
+      final userId = ref.watch(
+        authControllerProvider.select((auth) => auth.user?.id),
+      );
+      if (userId == null) return null;
+      return ref
+          .watch(institutionalRepositoryProvider)
+          .getDepartmentById(departmentId);
+    });
 
 final collegeRealTimeStatsProvider =
     FutureProvider.family<Map<String, int>, String>((ref, collegeId) async {

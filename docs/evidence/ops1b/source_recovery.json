@@ -1,0 +1,39 @@
+{
+  "status": "SOURCE_NOT_RECOVERABLE",
+  "repository": "AXE-Hex/Horus",
+  "migration": {
+    "name": "003_types_completion",
+    "remote_version": "20260930224741",
+    "exact_sql_recovered": false,
+    "git_path_history_commits": 0,
+    "exact_path_found_in_github_branch_trees": false,
+    "notes": "No exact migration source or provenance was found in local history, local refs, remote branches, remote GitHub path history, tags, stash, reflog, or unreachable tree/file paths."
+  },
+  "timestamp_helper": {
+    "name": "public.horus_set_updated_at()",
+    "remote_live_definition_recovered": true,
+    "original_source_file_recovered": false,
+    "remote_body": "BEGIN NEW.updated_at = now(); RETURN NEW; END;",
+    "provenance": "UNKNOWN"
+  },
+  "searches": {
+    "local_reachable_git_objects_and_refs": "no migration/helper source path; prior git log -S scan had only OPS1 documentation references",
+    "github": "13 remote branches checked for matching migration filenames; exact GitHub commit path history returned zero; tag refs empty; code search returned no matches",
+    "stash": "one stash inspected; only analysis_options.yaml and pubspec.lock, no target strings",
+    "reflog": "110 entries, no target references",
+    "unreachable_objects": {
+      "count": 112,
+      "blobs": 50,
+      "matching_blobs": [
+        {
+          "git_object": "52453a70d460edea3f7d73364375e6aae4d33295",
+          "sha256": "f455793aaf049e02ad9e56b10f085de33e1b32b4029064f7842cd6e15bb540b3",
+          "finding": "An earlier local schema-only dump, not a migration source. The matching NEW.updated_at = now() snippet is inside Supabase-managed storage.update_updated_at_column(), not public.horus_set_updated_at(). It contains neither target migration name nor target helper name."
+        }
+      ],
+      "matching_commit_or_tree_paths": 0
+    },
+    "repository_local_project_artifacts": "Only Supabase local CLI runtime metadata and local container environment artifacts were present; secret-bearing env contents were not read."
+  },
+  "classification_note": "The original 003_types_completion migration SQL was not recovered. The current live remote helper definition and call sites were separately captured from catalogs; that evidence is not source recovery and is not attributed to the missing migration."
+}

@@ -1,10 +1,13 @@
+import 'package:horus/core/router/back_navigation.dart';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/core/theme/app_colors.dart';
+import 'package:horus/core/theme/app_layout.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -17,16 +20,18 @@ import 'package:horus/features/institutional/data/repositories/institutional_rep
 import 'package:horus/features/feed/presentation/providers/feed_provider.dart';
 import 'package:horus/features/feed/presentation/widgets/link_preview_widget.dart';
 import 'package:horus/features/shared/presentation/widgets/premium_success_overlay.dart';
+import 'package:horus/shared/layout/horus_page_body.dart';
+import 'package:horus/shared/widgets/app_button.dart';
 
 part 'create_post_author_widgets.dart';
 part 'create_post_content_widgets.dart';
 part 'create_post_toolbar_widgets.dart';
 
 // ─── Tokens ───────────────────────────────────────────────────────────────────
-const _kPrimary = Color(0xFF6366F1);
-const _kSurface = Color(0xFF1E293B);
-const _kBg = Color(0xFF0F172A);
-const _kBorderLight = Color(0xFFE2E8F0);
+const _kPrimary = AppColors.navy600;
+const _kSurface = AppColors.neutral800;
+const _kBg = AppColors.darkBackground;
+const _kBorderLight = AppColors.neutral200;
 
 class CreatePostScreen extends ConsumerStatefulWidget {
   final PostType initialType;
@@ -36,8 +41,7 @@ class CreatePostScreen extends ConsumerStatefulWidget {
   ConsumerState<CreatePostScreen> createState() => _CreatePostScreenState();
 }
 
-class _CreatePostScreenState extends ConsumerState<CreatePostScreen>
-    with SingleTickerProviderStateMixin {
+class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
   final _contentController = TextEditingController();
   final _linkController = TextEditingController();
   final _focusNode = FocusNode();
@@ -54,43 +58,50 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen>
   final List<File> _selectedMedia = [];
   final ImagePicker _picker = ImagePicker();
 
-  late AnimationController _fabAnim;
-
   @override
   void initState() {
     super.initState();
-    _currentType = widget.initialType;
-    _fabAnim = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 200),
-    );
+    final canPostAnnouncement = ref
+        .read(authControllerProvider)
+        .hasPermission(RolePermission.createAnnouncements);
+    _currentType =
+        widget.initialType == PostType.announcement && !canPostAnnouncement
+        ? PostType.text
+        : widget.initialType;
     _contentController.addListener(() {
-      if (_contentController.text.trim().isNotEmpty) {
-        _fabAnim.forward();
-      } else {
-        _fabAnim.reverse();
-      }
       setState(() {});
     });
     _loadInitialData();
   }
 
   Future<void> _loadInitialData() async {
-    final colleges = await ref
-        .read(institutionalRepositoryProvider)
-        .getColleges();
-    if (mounted) setState(() => _colleges = colleges);
+    try {
+      final colleges = await ref
+          .read(institutionalRepositoryProvider)
+          .getColleges();
+      if (mounted) setState(() => _colleges = colleges);
+    } catch (_) {
+      // The optional college mention list can be loaded again next visit.
+    }
   }
 
   Future<void> _loadDepartments(String collegeId) async {
-    final depts = await ref
-        .read(institutionalRepositoryProvider)
-        .getDepartments(collegeId: collegeId);
-    if (mounted) {
-      setState(() {
-        _departments = depts;
-        _selectedDepartmentId = null;
-      });
+    try {
+      final depts = await ref
+          .read(institutionalRepositoryProvider)
+          .getDepartments(collegeId: collegeId);
+      if (mounted) {
+        setState(() {
+          _departments = depts;
+          _selectedDepartmentId = null;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(t.academic.error)));
+      }
     }
   }
 
@@ -99,7 +110,6 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen>
     _contentController.dispose();
     _linkController.dispose();
     _focusNode.dispose();
-    _fabAnim.dispose();
     super.dispose();
   }
 
@@ -123,7 +133,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen>
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text(t.shared.error)));
+        ).showSnackBar(SnackBar(content: Text(t.academic.error)));
       }
     }
   }
@@ -175,14 +185,14 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen>
           title: t.extracted.posted_successfully,
           message: t.extracted.your_post_is_now_live_on_the_feed,
         );
-        context.pop();
+        context.backToHorus();
       }
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(t.shared.error),
-            backgroundColor: const Color(0xFFEF4444),
+            content: Text(t.academic.error),
+            backgroundColor: AppColors.danger,
           ),
         );
       }
@@ -202,119 +212,130 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen>
     final isEmpty = _contentController.text.trim().isEmpty;
 
     return Scaffold(
-      backgroundColor: isDark ? _kBg : Colors.white,
-      appBar: _buildAppBar(isDark, isArabic, isEmpty),
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      appBar: _buildAppBar(isDark, isEmpty),
       body: Column(
         children: [
           Expanded(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  // ── Type selector banner ─────────────────────────────────
-                  if (_currentType == PostType.announcement)
-                    _AnnouncementBanner(isArabic: isArabic),
+              child: HorusPageBody(
+                maxWidth: AppLayout.readingWidth,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    // ── Type selector banner ─────────────────────────────────
+                    if (_currentType == PostType.announcement)
+                      const _AnnouncementBanner(),
 
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        // ── Author Header ──────────────────────────────────
-                        _AuthorHeader(
-                          authState: authState,
-                          canPostAsCollege: canPostAsCollege,
-                          postAsCollege: _postAsCollege,
-                          isDark: isDark,
-                          isArabic: isArabic,
-                          onToggleCollege: () =>
-                              setState(() => _postAsCollege = !_postAsCollege),
-                        ),
-
-                        const SizedBox(height: 16),
-
-                        // ── Mentions ────────────────────────────────────────
-                        if (!_postAsCollege && _colleges.isNotEmpty)
-                          _MentionsRow(
-                            colleges: _colleges,
-                            departments: _departments,
-                            selectedCollegeId: _selectedCollegeId,
-                            selectedDepartmentId: _selectedDepartmentId,
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.lg,
+                        AppSpacing.lg,
+                        AppSpacing.lg,
+                        0,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // ── Author Header ──────────────────────────────────
+                          _AuthorHeader(
+                            authState: authState,
+                            canPostAsCollege: canPostAsCollege,
+                            postAsCollege: _postAsCollege,
                             isDark: isDark,
-                            isArabic: isArabic,
-                            onCollegeChanged: (val) {
-                              if (val != null) {
-                                setState(() {
-                                  _selectedCollegeId = val;
-                                  _selectedDepartmentId = null;
-                                  _departments = [];
-                                });
-                                _loadDepartments(val);
-                              }
-                            },
-                            onDeptChanged: (val) =>
-                                setState(() => _selectedDepartmentId = val),
+                            onToggleCollege: () => setState(
+                              () => _postAsCollege = !_postAsCollege,
+                            ),
                           ),
 
-                        const SizedBox(height: 12),
+                          const SizedBox(height: 16),
 
-                        // ── Content Field ───────────────────────────────────
-                        _ContentField(
-                          controller: _contentController,
-                          focusNode: _focusNode,
-                          isDark: isDark,
-                          isArabic: isArabic,
-                          onChanged: (text) {
-                            final urlRegExp = RegExp(
-                              r'(https?:\/\/(?:www\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,}|www\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,})',
-                            );
-                            final match = urlRegExp.firstMatch(text);
-                            if (match != null) {
-                              var link = text.substring(match.start, match.end);
-                              if (!link.startsWith('http')) {
-                                link = 'https://$link';
-                              }
-                              if (_detectedLink != link) {
-                                setState(() => _detectedLink = link);
-                              }
-                            } else if (_detectedLink != null) {
-                              setState(() => _detectedLink = null);
-                            }
-                          },
-                        ),
+                          // ── Mentions ────────────────────────────────────────
+                          if (!_postAsCollege && _colleges.isNotEmpty)
+                            _MentionsRow(
+                              colleges: _colleges,
+                              departments: _departments,
+                              selectedCollegeId: _selectedCollegeId,
+                              selectedDepartmentId: _selectedDepartmentId,
+                              isDark: isDark,
+                              isArabic: isArabic,
+                              onCollegeChanged: (val) {
+                                if (val != null) {
+                                  setState(() {
+                                    _selectedCollegeId = val;
+                                    _selectedDepartmentId = null;
+                                    _departments = [];
+                                  });
+                                  _loadDepartments(val);
+                                }
+                              },
+                              onDeptChanged: (val) =>
+                                  setState(() => _selectedDepartmentId = val),
+                            ),
 
-                        const SizedBox(height: 12),
+                          const SizedBox(height: 12),
 
-                        // ── Link Preview ────────────────────────────────────
-                        if (_detectedLink != null)
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
-                            child: LinkPreviewWidget(url: _detectedLink!),
-                          ).animate().fadeIn().slideY(begin: 0.1, end: 0),
-
-                        // ── Manual Link Field ───────────────────────────────
-                        if (_currentType == PostType.link &&
-                            _detectedLink == null)
-                          _LinkField(
-                            controller: _linkController,
+                          // ── Content Field ───────────────────────────────────
+                          _ContentField(
+                            controller: _contentController,
+                            focusNode: _focusNode,
                             isDark: isDark,
-                            isArabic: isArabic,
-                          ).animate().fadeIn().slideY(begin: 0.08, end: 0),
-                      ],
+                            onChanged: (text) {
+                              final urlRegExp = RegExp(
+                                r'(https?:\/\/(?:www\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,}|www\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,})',
+                              );
+                              final match = urlRegExp.firstMatch(text);
+                              if (match != null) {
+                                var link = text.substring(
+                                  match.start,
+                                  match.end,
+                                );
+                                if (!link.startsWith('http')) {
+                                  link = 'https://$link';
+                                }
+                                if (_detectedLink != link) {
+                                  setState(() => _detectedLink = link);
+                                }
+                              } else if (_detectedLink != null) {
+                                setState(() => _detectedLink = null);
+                              }
+                            },
+                          ),
+
+                          const SizedBox(height: 12),
+
+                          // ── Link Preview ────────────────────────────────────
+                          if (_detectedLink != null)
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                bottom: AppSpacing.md,
+                              ),
+                              child: LinkPreviewWidget(url: _detectedLink!),
+                            ).animate().fadeIn().slideY(begin: 0.1, end: 0),
+
+                          // ── Manual Link Field ───────────────────────────────
+                          if (_currentType == PostType.link &&
+                              _detectedLink == null)
+                            _LinkField(
+                              controller: _linkController,
+                              isDark: isDark,
+                            ).animate().fadeIn().slideY(begin: 0.08, end: 0),
+                        ],
+                      ),
                     ),
-                  ),
 
-                  // ── Media Preview ──────────────────────────────────────────
-                  if (_selectedMedia.isNotEmpty)
-                    _MediaPreview(
-                      media: _selectedMedia,
-                      onRemove: (i) =>
-                          setState(() => _selectedMedia.removeAt(i)),
-                    ).animate().fadeIn().slideY(begin: 0.06, end: 0),
+                    // ── Media Preview ──────────────────────────────────────────
+                    if (_selectedMedia.isNotEmpty)
+                      _MediaPreview(
+                        media: _selectedMedia,
+                        onRemove: (i) =>
+                            setState(() => _selectedMedia.removeAt(i)),
+                      ).animate().fadeIn().slideY(begin: 0.06, end: 0),
 
-                  const SizedBox(height: 80),
-                ],
+                    const SizedBox(height: 80),
+                  ],
+                ),
               ),
             ),
           ),
@@ -322,9 +343,9 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen>
           // ── Bottom Toolbar ─────────────────────────────────────────────────
           _Toolbar(
             isDark: isDark,
-            isArabic: isArabic,
             currentType: _currentType,
             selectedCount: _selectedMedia.length,
+            canPostAnnouncement: canPostAsCollege,
             onPickImage: () => _pickMedia(false),
             onPickVideo: () => _pickMedia(true),
             onToggleLink: () => setState(
@@ -343,72 +364,40 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen>
     );
   }
 
-  PreferredSizeWidget _buildAppBar(bool isDark, bool isArabic, bool isEmpty) {
+  PreferredSizeWidget _buildAppBar(bool isDark, bool isEmpty) {
     return AppBar(
-      backgroundColor: isDark ? _kBg : Colors.white,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       elevation: 0,
       scrolledUnderElevation: 0.5,
-      shadowColor: Colors.black.withValues(alpha: 0.12),
+      shadowColor: AppColors.neutral900.withValues(alpha: 0.12),
       leading: IconButton(
-        onPressed: () => context.pop(),
+        onPressed: () => context.backToHorus(),
+        tooltip: t.common.close,
         icon: Icon(
           LucideIcons.x,
           size: 22,
           color: isDark
-              ? Colors.white.withValues(alpha: 0.70)
-              : Colors.black.withValues(alpha: 0.54),
+              ? AppColors.white.withValues(alpha: 0.70)
+              : AppColors.neutral900.withValues(alpha: 0.54),
         ),
       ),
       title: Text(
-        isArabic ? 'منشور جديد' : 'Create Post',
-        style: TextStyle(
+        t.feed.createPost,
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w700,
           fontSize: 18,
-          color: isDark ? Colors.white : _kBg,
+          color: Theme.of(context).colorScheme.onSurface,
         ),
       ),
       centerTitle: true,
       actions: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          child: AnimatedOpacity(
-            opacity: isEmpty ? 0.4 : 1.0,
-            duration: const Duration(milliseconds: 200),
-            child: GestureDetector(
-              onTap: (_isLoading || isEmpty) ? null : _submitPost,
-              child: Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  gradient: isEmpty || _isLoading
-                      ? null
-                      : const LinearGradient(
-                          colors: [_kPrimary, Color(0xFF8B5CF6)],
-                        ),
-                  color: isEmpty ? Colors.grey.withValues(alpha: 0.3) : null,
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                child: _isLoading
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
-                        ),
-                      )
-                    : Text(
-                        isArabic ? 'نشر' : 'Post',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 14,
-                        ),
-                      ),
-              ),
-            ),
+          padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
+          child: HorusButton(
+            text: t.extracted.post,
+            onPressed: (isEmpty || _isLoading) ? null : _submitPost,
+            isLoading: _isLoading,
+            expandToFill: false,
           ),
         ),
       ],

@@ -4,54 +4,17 @@ extension _ProfileEditingSections on _ProfileScreenState {
   Future<void> _pickImage(BuildContext context) async {
     HapticFeedback.mediumImpact();
 
-    showModalBottomSheet(
+    showHorusBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.transparent,
-      builder: (ctx) => Container(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [Color(0xFF1E1E3A), Color(0xFF12122A)],
-          ),
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-          border: Border.all(
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.1),
-          ),
-        ),
-        padding: const EdgeInsets.fromLTRB(24, 12, 24, 40),
+      builder: (ctx) => HorusBottomSheet(
+        title: Text(t.extracted.change_profile_photo),
         child: Column(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 48,
-              height: 5,
-              decoration: BoxDecoration(
-                color: Theme.of(
-                  context,
-                ).colorScheme.onSurface.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(10),
-              ),
-            ),
-            SizedBox(height: 24),
-            Text(
-              t.extracted.change_profile_photo,
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Theme.of(context).colorScheme.onSurface,
-              ),
-            ),
-            SizedBox(height: 24),
             _imagePickerOption(
               ctx,
               icon: LucideIcons.camera,
               label: t.extracted.take_photo,
-              color:
-                  (Theme.of(context).cardTheme.color ??
-                  Theme.of(context).cardColor),
+              color: Theme.of(context).colorScheme.primary,
               onTap: () async {
                 Navigator.pop(ctx);
                 await _pickFromSource(ImageSource.camera);
@@ -62,9 +25,7 @@ extension _ProfileEditingSections on _ProfileScreenState {
               ctx,
               icon: LucideIcons.image,
               label: t.extracted.choose_from_gallery,
-              color:
-                  (Theme.of(context).cardTheme.color ??
-                  Theme.of(context).cardColor),
+              color: Theme.of(context).colorScheme.primary,
               onTap: () async {
                 Navigator.pop(ctx);
                 await _pickFromSource(ImageSource.gallery);
@@ -98,41 +59,11 @@ extension _ProfileEditingSections on _ProfileScreenState {
     required Color color,
     required VoidCallback onTap,
   }) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(18),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          decoration: BoxDecoration(
-            color: color.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: color.withValues(alpha: 0.25)),
-          ),
-          child: Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: color.withValues(alpha: 0.15),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(icon, color: color, size: 22),
-              ),
-              SizedBox(width: 16),
-              Text(
-                label,
-                style: TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: Theme.of(context).colorScheme.onSurface,
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
+    return ListTile(
+      minVerticalPadding: AppSpacing.sm,
+      leading: Icon(icon, color: color),
+      title: Text(label),
+      onTap: onTap,
     );
   }
 
@@ -153,7 +84,7 @@ extension _ProfileEditingSections on _ProfileScreenState {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(SnackBar(content: Text('Error picking image: $e')));
+        ).showSnackBar(SnackBar(content: Text(AppErrorMapper.safeMessage(e))));
       }
     }
   }
@@ -188,16 +119,8 @@ extension _ProfileEditingSections on _ProfileScreenState {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(
-              t.$meta.locale.languageCode == 'ar'
-                  ? 'تم تحديث الصورة الشخصية'
-                  : 'Profile photo updated!',
-            ),
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+            content: Text(t.extracted.profile_photo_updated),
             behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-            ),
           ),
         );
       }
@@ -205,8 +128,8 @@ extension _ProfileEditingSections on _ProfileScreenState {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Upload failed: $e'),
-            backgroundColor: Colors.redAccent,
+            content: Text(AppErrorMapper.safeMessage(e)),
+            backgroundColor: Theme.of(context).colorScheme.error,
           ),
         );
       }
@@ -245,21 +168,11 @@ extension _ProfileEditingSections on _ProfileScreenState {
                   color: Theme.of(context).colorScheme.onSurface,
                   size: 20,
                 ),
-                SizedBox(width: 12),
-                Text(
-                  t.$meta.locale.languageCode == 'ar'
-                      ? 'تم حفظ الملف الشخصي بنجاح'
-                      : 'Profile saved successfully!',
-                  style: TextStyle(fontWeight: FontWeight.w600),
-                ),
+                const SizedBox(width: 12),
+                Text(t.extracted.profile_saved_successfully),
               ],
             ),
-            backgroundColor: Theme.of(context).scaffoldBackgroundColor,
             behavior: SnackBarBehavior.floating,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-            margin: const EdgeInsets.all(16),
           ),
         );
       }
@@ -267,8 +180,8 @@ extension _ProfileEditingSections on _ProfileScreenState {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(e.toString()),
-            backgroundColor: Colors.red.shade700,
+            content: Text(AppErrorMapper.safeMessage(e)),
+            backgroundColor: Theme.of(context).colorScheme.error,
             behavior: SnackBarBehavior.floating,
           ),
         );

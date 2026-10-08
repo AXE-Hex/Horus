@@ -1,5 +1,6 @@
 import 'package:chewie/chewie.dart';
 import 'package:flutter/material.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:video_player/video_player.dart';
 
 class VideoFeedItem extends StatefulWidget {
@@ -47,11 +48,11 @@ class _VideoFeedItemState extends State<VideoFeedItem> {
       materialProgressColors: ChewieProgressColors(
         playedColor: primaryColor,
         handleColor: primaryColor,
-        backgroundColor: Colors.grey.withValues(alpha: 0.2),
-        bufferedColor: Colors.white24,
+        backgroundColor: AppColors.neutral500.withValues(alpha: 0.2),
+        bufferedColor: AppColors.white.withValues(alpha: 0.24),
       ),
       placeholder: Container(
-        color: Colors.black,
+        color: AppColors.neutral900,
         child: const Center(child: CircularProgressIndicator()),
       ),
       autoInitialize: true,
@@ -76,7 +77,7 @@ class _VideoFeedItemState extends State<VideoFeedItem> {
       );
     } else {
       return Container(
-        color: Colors.black12,
+        color: AppColors.neutral900.withValues(alpha: 0.12),
         child: const Center(child: CircularProgressIndicator()),
       );
     }

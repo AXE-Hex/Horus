@@ -1,5 +1,6 @@
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/data/db_row.dart';
+import 'package:horus/core/error/app_exception.dart';
 
 class Course {
   final String id;
@@ -43,6 +44,140 @@ class Course {
       isActive: row.boolOr('is_active', true),
     );
   }
+}
+
+class RegistrationGroupChoice {
+  const RegistrationGroupChoice({
+    required this.id,
+    required this.name,
+    required this.capacity,
+    required this.semesterId,
+    required this.sections,
+  });
+
+  final String id;
+  final String name;
+  final int capacity;
+  final String semesterId;
+  final List<RegistrationSectionChoice> sections;
+
+  factory RegistrationGroupChoice.fromJson(
+    Map<String, dynamic> json,
+    List<RegistrationSectionChoice> sections,
+  ) {
+    final row = DbRow(json, context: 'registration_groups');
+    return RegistrationGroupChoice(
+      id: row.requiredString('id'),
+      name: row.requiredString('name'),
+      capacity: row.requiredInt('capacity'),
+      semesterId: row.requiredString('semester_id'),
+      sections: sections,
+    );
+  }
+}
+
+class RegistrationSectionChoice {
+  const RegistrationSectionChoice({
+    required this.id,
+    required this.groupId,
+    required this.name,
+    required this.capacity,
+    required this.registeredCount,
+    required this.availableSeats,
+  });
+
+  final String id;
+  final String groupId;
+  final String name;
+  final int capacity;
+  final int registeredCount;
+  final int availableSeats;
+
+  factory RegistrationSectionChoice.fromJson(Map<String, dynamic> json) {
+    final row = DbRow(json, context: 'registration_section_availability');
+    return RegistrationSectionChoice(
+      id: row.requiredString('section_id'),
+      groupId: row.requiredString('group_id'),
+      name: row.requiredString('section_name'),
+      capacity: row.requiredInt('capacity'),
+      registeredCount: row.requiredInt('registered_count'),
+      availableSeats: row.requiredInt('available_seats'),
+    );
+  }
+}
+
+class RegistrationWindowStatus {
+  const RegistrationWindowStatus({
+    required this.semesterId,
+    required this.serverNow,
+    required this.status,
+    this.cumulativeGpa,
+    this.priorityTier,
+    this.priorityOpensAt,
+    this.registrationClosesAt,
+  });
+
+  final String semesterId;
+  final DateTime serverNow;
+  final String status;
+  final double? cumulativeGpa;
+  final int? priorityTier;
+  final DateTime? priorityOpensAt;
+  final DateTime? registrationClosesAt;
+
+  bool get canConfirm => status == 'open';
+  int get maximumCredits => (cumulativeGpa ?? 0) < 2 ? 12 : 18;
+
+  factory RegistrationWindowStatus.fromJson(Map<String, dynamic> json) {
+    DateTime? date(String key) {
+      final value = json[key];
+      return value == null ? null : DateTime.parse(value as String).toUtc();
+    }
+
+    return RegistrationWindowStatus(
+      semesterId: json['semester_id'] as String,
+      serverNow: date('server_now')!,
+      status: json['status'] as String,
+      cumulativeGpa: (json['cumulative_gpa'] as num?)?.toDouble(),
+      priorityTier: (json['priority_tier'] as num?)?.toInt(),
+      priorityOpensAt: date('priority_opens_at'),
+      registrationClosesAt: date('registration_closes_at'),
+    );
+  }
+}
+
+enum RegistrationFailure {
+  registrationClosed,
+  priorityWindowNotOpen,
+  prerequisiteMissing,
+  belowMinimumCredits,
+  aboveMaximumCredits,
+  sectionFull,
+  groupMismatch,
+  sectionMismatch,
+  scheduleConflict,
+  scheduleDataInvalid,
+  alreadyRegistered,
+  courseUnavailable,
+  unauthorized,
+  forbidden,
+  conflict,
+  network,
+  unknown,
+}
+
+class RegistrationAppException extends AppException {
+  const RegistrationAppException({
+    required this.failure,
+    required super.kind,
+    required super.code,
+    required super.message,
+    this.opensAt,
+    super.cause,
+  });
+
+  final RegistrationFailure failure;
+  final DateTime? opensAt;
 }
 
 class CoursePrerequisite {

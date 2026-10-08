@@ -1,0 +1,3440 @@
+{
+  "phase": "ARCH-6",
+  "source_audit": "UI-A0C",
+  "screens": [
+    {
+      "screen_id": "UNIVERSITY-ROOT",
+      "action_id": null,
+      "current_class": "UniversityHomeScreen",
+      "current_route": "/university",
+      "old_surface": "ARCH-1 generic University landing sections",
+      "new_surface": "University > Academic; Academic records; Finance; Directory; Operations",
+      "university_section": "ROOT",
+      "migration_type": "MIGRATED_ARCH6",
+      "permission_scope": "service rows use current routeCapabilities; active-role shell root remains unchanged",
+      "backend_path_summary": "No direct backend calls; existing destination repositories and RPCs remain in their feature flows.",
+      "functional_parity": "Existing services linked; no business behavior created.",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "/university remains the stateful University shell root; existing service paths and state.extra contracts are preserved.",
+      "test_evidence": [
+        "test/core/navigation/primary_shell_test.dart: University root shows grouped permitted services in shell",
+        "test/core/navigation/primary_shell_test.dart: University operations follow route capability grants"
+      ],
+      "backend_path": {
+        "read": "NONE — root renders links only",
+        "write": "NONE",
+        "realtime": "NONE",
+        "authorization": "Each destination is filtered with the current route-capability contract; destination backend/RLS remains authoritative."
+      }
+    },
+    {
+      "screen_id": "ACAD-001",
+      "action_id": null,
+      "current_class": "AcademicProgressScreen",
+      "current_route": "/progress",
+      "old_surface": "Academic Progress",
+      "new_surface": "University > Academic > Progress",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_WITH_S2_BOUNDARY",
+      "permission_scope": [
+        "grades.read",
+        "students.progress.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_S2_BOUNDARY",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/progress"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "academicSummaryProvider in lib/features/academic/data/repositories/professor_repository.dart calls getStudentGrades; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`; `lib/features/academic/data/repositories/professor_repository.dart`",
+        "read_paths": "READ: AcademicProgressScreen → academicSummaryProvider → authControllerProvider current user id → AcademicRepository.getStudentGrades(uid) → SELECT grades joined courses(code,name_en,name_ar,credit_hours), filtered student_id; AcademicSummary.fromGrades ignores unpublished grades and computes weighted GPA/recorded credits. UI consumes recordedCredits only; provider computes GPA and published course count but screen does not display either. No writes/realtime. Category widgets receive literal null current/total from build method. DATA_CLASSIFICATION: REAL_BACKEND_DATA + PLACEHOLDER_RUNTIME_DATA.",
+        "write_paths": "NONE or writes explicitly described in the data trace above.",
+        "realtime_paths": "Feature-data Realtime: NONE. Global AuthController authorization refresh is separate; these providers issue request/response reads.",
+        "local_cache_static": "academicSummaryProvider in lib/features/academic/data/repositories/professor_repository.dart calls getStudentGrades; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Route permissions: `grades.read` and `students.progress.read` (route capability map). Query uses signed-in uid. Grade SELECT RLS `grades_read_owner_staff_or_reviewer` permits owner only with grades.read, or authorized staff/advisor scope. Backend auth BACKEND_AUTH_VERIFIED for grade query predicate inspected in 20260928170000_rls_database_authorization.sql lines 406–412. Route admission does not itself imply data access."
+      }
+    },
+    {
+      "screen_id": "ACAD-002",
+      "action_id": null,
+      "current_class": "ActionPlanScreen",
+      "current_route": "/action-plan",
+      "old_surface": "Degree Action Plan",
+      "new_surface": "University > Academic records > Degree plan",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_WITH_S2_BOUNDARY",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_S2_BOUNDARY",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/action-plan"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "academicRepositoryProvider in lib/features/academic/data/repositories/academic_repository.dart; actionPlanProvider in lib/features/academic/presentation/screens/action_plan_screen.dart calls getActionPlan; authControllerProvider in lib/core/auth/auth_provider.g.dart; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/auth/auth_provider.g.dart`; `lib/core/theme/style_provider.g.dart`; `lib/features/academic/data/repositories/academic_repository.dart`; `lib/features/academic/presentation/screens/action_plan_screen.dart`",
+        "read_paths": "READ: ActionPlanScreen → authControllerProvider user.id → screen-local actionPlanProvider(uid) → academicRepositoryProvider → AcademicRepository.getActionPlan(uid) → SELECT action_plan_items(id,student_id,semester,semester_id,year,course_id,status,grade_letter,notes,created_at,courses(name_en)), filter student_id, order year → ActionPlanItemRecord list → derive timeline/progress → widget. No write actions or Realtime. RLS read policy action_plans_read_owner_or_advisor scopes student owner/advising access (local route permission grades.read is separate).",
+        "write_paths": "NONE or writes explicitly described in the data trace above.",
+        "realtime_paths": "Feature-data Realtime: NONE. Global AuthController authorization refresh is separate; these providers issue request/response reads.",
+        "local_cache_static": "academicRepositoryProvider in lib/features/academic/data/repositories/academic_repository.dart; actionPlanProvider in lib/features/academic/presentation/screens/action_plan_screen.dart calls getActionPlan; authControllerProvider in lib/core/auth/auth_provider.g.dart; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Route capability `grades.read`; action-plan SELECT RLS `action_plans_read_owner_or_advisor` uses owner or advisor permission/scope. Exact policy in 20260928170000_rls_database_authorization.sql lines 398–404. Backend auth BACKEND_AUTH_VERIFIED for read predicate. No writes."
+      }
+    },
+    {
+      "screen_id": "ACAD-005",
+      "action_id": null,
+      "current_class": "DailyScheduleScreen",
+      "current_route": "/schedule",
+      "old_surface": "Daily Schedule",
+      "new_surface": "University > Academic > Timetable",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_WITH_COMPATIBILITY_SCREEN",
+      "permission_scope": [
+        "schedules.manage",
+        "schedule.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_COMPATIBILITY_SCREEN",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/schedule"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "authControllerProvider in lib/core/auth/auth_provider.g.dart; studentScheduleProvider in lib/features/academic/data/repositories/professor_repository.dart calls getAvailableTAs, getFullProfessorProfile, getProfessorDetails, getStudentSchedule; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/auth/auth_provider.g.dart`; `lib/core/theme/style_provider.g.dart`; `lib/features/academic/data/repositories/professor_repository.dart`",
+        "read_paths": "READ: DailyScheduleScreen → studentScheduleProvider (ProfessorRepository module provider) → authController uid → currentSemesterProvider → AcademicRepository.getCurrentSemester SELECT semesters where is_current & is_active → AcademicRepository.getStudentSchedule(uid, semester.code): SELECT `student_course_registrations` for student+semester (course/section/subsection IDs); then SELECT `schedules` joined courses/professor profiles/assigned professor/TA profiles filtered semester and registered course IDs, order start_time; in memory filter rows to registered subsection/section ids → StudentScheduleRecord list → selectedDay filter. Local Hook state day/currentTime; Timer.periodic one minute updates wall-clock visuals, timer cancelled on dispose. No write/Realtime.",
+        "write_paths": "NONE or writes explicitly described in the data trace above.",
+        "realtime_paths": "Feature-data Realtime: NONE; provider reads are request/response only. Global auth refresh is separate.",
+        "local_cache_static": "authControllerProvider in lib/core/auth/auth_provider.g.dart; studentScheduleProvider in lib/features/academic/data/repositories/professor_repository.dart calls getAvailableTAs, getFullProfessorProfile, getProfessorDetails, getStudentSchedule; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Route route-capability set schedule.read/schedules.manage; builder action additionally checks manageSchedules. `student_course_registrations` RLS scopes owner/reviewer; schedules SELECT policy `can_access_course(course_id)` restricts course visibility, and manage policy uses can_manage_course or schedules.manage+can_teach_course. Backend auth BACKEND_AUTH_VERIFIED for reads inspected in migration lines 328–334; no write."
+      }
+    },
+    {
+      "screen_id": "ACAD-006",
+      "action_id": null,
+      "current_class": "ExamScheduleScreen",
+      "current_route": "/exam-schedule",
+      "old_surface": "Exam Schedule",
+      "new_surface": "University > Academic > Exam schedule",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_WITH_S3_BOUNDARY_AND_DOCUMENTED_NO_OPS",
+      "permission_scope": [
+        "schedules.manage",
+        "schedule.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_S3_BOUNDARY_AND_DOCUMENTED_NO_OPS",
+      "future_dependency": "S3",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/exam-schedule"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "academicRepositoryProvider in lib/features/academic/data/repositories/academic_repository.dart; currentSemesterProvider in lib/features/academic/presentation/providers/semester_provider.dart calls getCurrentSemester; examScheduleProvider in lib/features/academic/presentation/screens/exam_schedule_screen.dart calls getExamSchedule; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`; `lib/features/academic/data/repositories/academic_repository.dart`; `lib/features/academic/presentation/providers/semester_provider.dart`; `lib/features/academic/presentation/screens/exam_schedule_screen.dart`",
+        "read_paths": "READ: ExamScheduleScreen → currentSemesterProvider → AcademicRepository.getCurrentSemester SELECT active/current semesters; if nonnull examScheduleProvider(semester.code) → AcademicRepository.getExamSchedule(semester) → SELECT `exam_schedules` joined `courses!inner(code,name_en)`, filter semester, order exam_date → ExamScheduleRecord. Screen derives date set/filter/countdown; uses first returned row as next exam without a future-date filter. No writes/Realtime. Room fallback and seat `TBD` are placeholder runtime values.",
+        "write_paths": "NONE or writes explicitly described in the data trace above.",
+        "realtime_paths": "Feature-data Realtime: NONE; provider reads are request/response only. Global auth refresh is separate.",
+        "local_cache_static": "academicRepositoryProvider in lib/features/academic/data/repositories/academic_repository.dart; currentSemesterProvider in lib/features/academic/presentation/providers/semester_provider.dart calls getCurrentSemester; examScheduleProvider in lib/features/academic/presentation/screens/exam_schedule_screen.dart calls getExamSchedule; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Route schedule.read; current semester read and exam SELECT RLS `exam_schedules_read_course` calls can_access_course(course_id), enforcing related course scope. Read policy in 20260928170000_rls_database_authorization.sql lines 335–341. Backend auth BACKEND_AUTH_VERIFIED for SELECT. No mutation."
+      }
+    },
+    {
+      "screen_id": "ACAD-007",
+      "action_id": null,
+      "current_class": "GradesScreen",
+      "current_route": "/grades",
+      "old_surface": "Academic Results",
+      "new_surface": "University > Academic records > Results, linked with Transcript",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_WITH_S2_BOUNDARY",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_S2_BOUNDARY",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/grades"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "studentGradesProvider in lib/features/academic/presentation/providers/student_grades_provider.dart calls getStudentGrades; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`; `lib/features/academic/presentation/providers/student_grades_provider.dart`",
+        "read_paths": "READ: GradesScreen → studentGradesProvider → authControllerProvider uid → AcademicRepository.getStudentGrades(uid) SELECT grades fields joined courses(code,name_en,name_ar,credit_hours), filter student_id; provider filters `isPublished`; `legacyGradeView` maps grade fields; AcademicSummary.fromGrades derives GPA/recorded credits; UI selectedSemester Hook state indexes distinct semesters. No writes/Realtime. RLS grades_read_owner_staff_or_reviewer requires owner+is_published+grades.read OR teaching/manage/reviewer scope.",
+        "write_paths": "NONE or writes explicitly described in the data trace above.",
+        "realtime_paths": "Feature-data Realtime: NONE; provider reads are request/response only. Global auth refresh is separate.",
+        "local_cache_static": "studentGradesProvider in lib/features/academic/presentation/providers/student_grades_provider.dart calls getStudentGrades; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Route capability grades.read; provider sends auth uid. `grades_read_owner_staff_or_reviewer` allows owner only published row + grades.read, teacher/manage or reviewer capability/scope. Exact policy migration lines 406–412. Backend auth BACKEND_AUTH_VERIFIED for read filtering; no mutation."
+      }
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": null,
+      "current_class": "ScheduleBuilderScreen",
+      "current_route": "/schedule-builder",
+      "old_surface": "Schedule builder (source hardcoded English)",
+      "new_surface": "University > Operations > Schedule builder",
+      "university_section": "Operations",
+      "migration_type": "ENTRY_MIGRATED_WORKFLOW_RETAINED_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "functional_parity": "ENTRY_MIGRATED_WORKFLOW_RETAINED_FOR_ARCH7",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/schedule-builder"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "authControllerProvider in lib/core/auth/auth_provider.g.dart; currentSemesterProvider in lib/features/academic/presentation/providers/semester_provider.dart calls getCurrentSemester; registrationRepositoryProvider in lib/features/enrollment/data/repositories/registration_repository.dart; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/auth/auth_provider.g.dart`; `lib/core/theme/style_provider.g.dart`; `lib/features/academic/presentation/providers/semester_provider.dart`; `lib/features/enrollment/data/repositories/registration_repository.dart`",
+        "read_paths": "ScheduleBuilderScreen._load → currentSemesterProvider (semester provider query) then registrationRepositoryProvider.fetchManagerCourses → RPC get_schedule_builder_courses; fetchManagerGroups → RPC get_schedule_builder_groups. Selected group → fetchManagerSections RPC get_schedule_builder_sections and SELECT schedules joined courses filtered registration_group_id. Selected course → RPC get_schedule_builder_teaching_assistants. Dean → RPC get_registration_priority_bands. Each course/group/section/day/duration/time/TA/room/building change invokes previewScheduleTimeSlots RPC, which returns candidate starts/ends/conflicts. SQL functions are SECURITY DEFINER and scope through s1_can_manage_academic_scope.",
+        "write_paths": "Add timetable activity → preview verified `_canSave` → saveScheduleSlot RPC save_schedule_slot (server validates course/group/section/professor/TA, serializes writes, rejects conflicts, materializes course_sections/subsections and inserts schedules). Delete → deleteScheduleSlot RPC delete_schedule_slot. Save registration window → save_registration_window RPC inserts/updates registration_windows. Save GPA policy → set_registration_priority_bands RPC deletes+inserts five bands. Publish snapshot → publish_registration_priority_snapshot RPC inserts publication and student priority snapshots. Dean Create Main Group → create_registration_group RPC inserts registration_groups/registration_sections.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE. Global auth refresh is separate application infrastructure.",
+        "local_cache_static": "authControllerProvider in lib/core/auth/auth_provider.g.dart; currentSemesterProvider in lib/features/academic/presentation/providers/semester_provider.dart calls getCurrentSemester; registrationRepositoryProvider in lib/features/enrollment/data/repositories/registration_repository.dart; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Schedule-builder SECURITY DEFINER RPCs enforce auth and `s1_can_manage_academic_scope`; save/delete schedule validate scope and existing schedule ownership by same scope helper. Group create explicitly requires get_my_role=dean and scope; set bands additionally dean + courses.manage; publish requires dean + scope; window requires scope and active semester + prior priority publication. RPC EXECUTE grants in migration are authenticated; RLS is not relied on as the sole boundary for these definer writes. BACKEND_AUTH_VERIFIED for these source predicates, including schedule conflict validator; role-specific UI controls are not security boundaries."
+      }
+    },
+    {
+      "screen_id": "ACAD-014",
+      "action_id": null,
+      "current_class": "SpecializationProjectsScreen",
+      "current_route": "/specialization-projects",
+      "old_surface": "Specialization Projects",
+      "new_surface": "University > Academic > Specialization projects",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_WITH_DOCUMENTED_NO_OP_DEBT",
+      "permission_scope": [
+        "courses.enroll",
+        "courses.manage"
+      ],
+      "functional_parity": "MIGRATED_WITH_DOCUMENTED_NO_OP_DEBT",
+      "future_dependency": "PRODUCT_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/specialization-projects"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "academicRepositoryProvider in lib/features/academic/data/repositories/academic_repository.dart; authControllerProvider in lib/core/auth/auth_provider.g.dart; departmentProjectsProvider in lib/features/academic/presentation/screens/specialization_projects_screen.dart calls getDepartmentProjects; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/auth/auth_provider.g.dart`; `lib/core/theme/style_provider.g.dart`; `lib/features/academic/data/repositories/academic_repository.dart`; `lib/features/academic/presentation/screens/specialization_projects_screen.dart`",
+        "read_paths": "Screen watches authControllerProvider profile departmentId; departmentProjectsProvider(departmentId) → AcademicRepository.getDepartmentProjects → SELECT department_projects(id,department_id,title_en,title_ar,description_en,description_ar,status,created_at) WHERE department_id ORDER BY created_at DESC → DepartmentProjectModel → cards. No writes/realtime.",
+        "write_paths": "NONE — NOT APPLICABLE. Project Details button is empty callback; no details route/dialog/backend action was located elsewhere for this control.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE. Global auth refresh is separate application infrastructure.",
+        "local_cache_static": "academicRepositoryProvider in lib/features/academic/data/repositories/academic_repository.dart; authControllerProvider in lib/core/auth/auth_provider.g.dart; departmentProjectsProvider in lib/features/academic/presentation/screens/specialization_projects_screen.dart calls getDepartmentProjects; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Route requires courses.enroll OR courses.manage. Query is filtered by profile.departmentId. `department_projects_read_scope` policy in 20260928170000 permits same-department actor or can_manage_department(department_id); backend row scope is source-verified."
+      }
+    },
+    {
+      "screen_id": "ACAD-015",
+      "action_id": null,
+      "current_class": "SubjectResultsScreen",
+      "current_route": "/subject-result",
+      "old_surface": "Results Analysis",
+      "new_surface": "University > Academic records > Results > Subject analysis",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_WITH_S2_BOUNDARY",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_S2_BOUNDARY",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/subject-result"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "studentGradesProvider in lib/features/academic/presentation/providers/student_grades_provider.dart calls getStudentGrades; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`; `lib/features/academic/presentation/providers/student_grades_provider.dart`",
+        "read_paths": "studentGradesProvider → authControllerProvider.user.id → AcademicRepository.getStudentGrades → SELECT grades joined course fields including published status and components → GradeRecord list filtered isPublished → legacyGradeView(grade,index) computes localized name, code, grade, points, credits, score/rounded score, hardcoded max=100, color by index mod palette, four component objects with score and max=null → local selectedSubject/selectedLayout state → layout widget.",
+        "write_paths": "NONE — NOT APPLICABLE. Carousel/layout changes update local Hook state only.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE. Global auth refresh is separate application infrastructure.",
+        "local_cache_static": "studentGradesProvider in lib/features/academic/presentation/providers/student_grades_provider.dart calls getStudentGrades; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Route gate grades.read. Grade RLS `grades_read_owner_staff_or_reviewer` allows self rows only with grades.read or scoped staff/reviewer; query uid is auth user. BACKEND_AUTH_VERIFIED for read policy path as recorded for ACAD-001/007."
+      }
+    },
+    {
+      "screen_id": "ACAD-016",
+      "action_id": null,
+      "current_class": "TranscriptScreen",
+      "current_route": "/transcript",
+      "old_surface": "Academic Journey",
+      "new_surface": "University > Academic records > Transcript",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_WITH_S2_BOUNDARY",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_S2_BOUNDARY",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/transcript"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "studentGradesProvider in lib/features/academic/presentation/providers/student_grades_provider.dart calls getStudentGrades; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`; `lib/features/academic/presentation/providers/student_grades_provider.dart`",
+        "read_paths": "studentGradesProvider → auth user id → AcademicRepository.getStudentGrades → SELECT grades joined course fields, filter isPublished → AcademicSummary.fromGrades; group by semester; calculate semester GPA/credits; each row transformed by legacyGradeView → transcript timeline. No screen-owned second repository query.",
+        "write_paths": "NONE — NOT APPLICABLE.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE. Global auth refresh is separate application infrastructure.",
+        "local_cache_static": "studentGradesProvider in lib/features/academic/presentation/providers/student_grades_provider.dart calls getStudentGrades; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Route gate grades.read; grade owner/staff/reviewer RLS as in ACAD-001/007; query is by authenticated uid. BACKEND_AUTH_VERIFIED for grade read."
+      }
+    },
+    {
+      "screen_id": "COLL-021",
+      "action_id": null,
+      "current_class": "CollegePortalScreen",
+      "current_route": "/college-portal",
+      "old_surface": "College portal: localized college name",
+      "new_surface": "University > Directory > College > detail",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_WITH_COMPATIBILITY_SCREEN",
+      "permission_scope": [
+        "profiles.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_COMPATIBILITY_SCREEN",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/college-portal"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "legacyCollegeStaffProvider in lib/features/colleges/presentation/legacy_college_data.dart calls getCollegeRealTimeStats, getCollegeStaffList, getDepartments; legacyCollegeStatsProvider in lib/features/colleges/presentation/legacy_college_data.dart calls getCollegeRealTimeStats, getDepartments; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`; `lib/features/colleges/presentation/legacy_college_data.dart`",
+        "read_paths": "CollegePortalScreen receives StaticCollegeData via required route extra; watches styleControllerProvider. Stats/dean/staff/departments companion parts watch legacyCollegeStatsProvider, legacyCollegeStaffProvider, legacyCollegeDepartmentsProvider → InstitutionalRepository methods. These providers resolve current college records and associated staff/departments; no screen writes.",
+        "write_paths": "NONE — NOT APPLICABLE. Read-only college directory portal.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE. GLOBAL_AUTH_REALTIME only where app auth infrastructure is active.",
+        "local_cache_static": "legacyCollegeStaffProvider in lib/features/colleges/presentation/legacy_college_data.dart calls getCollegeRealTimeStats, getCollegeStaffList, getDepartments; legacyCollegeStatsProvider in lib/features/colleges/presentation/legacy_college_data.dart calls getCollegeRealTimeStats, getDepartments; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; BACKEND_AUTH_PARTIAL — route payload is product-directory content; reads pass through InstitutionalRepository/RLS; exact read policy scope belongs to institutional migration trace."
+      }
+    },
+    {
+      "screen_id": "ENRO-022",
+      "action_id": null,
+      "current_class": "AdvisorApprovalScreen",
+      "current_route": "/advisor-approval",
+      "old_surface": "Registration Requests",
+      "new_surface": "University > Operations > Registration review",
+      "university_section": "Operations",
+      "migration_type": "ENTRY_MIGRATED_WORKFLOW_RETAINED_FOR_ARCH7",
+      "permission_scope": [
+        "students.advise",
+        "registration.review"
+      ],
+      "functional_parity": "ENTRY_MIGRATED_WORKFLOW_RETAINED_FOR_ARCH7",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/advisor-approval"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "advisorRequestsProvider in lib/features/enrollment/presentation/providers/advisor_provider.dart calls approveRequest, getAdvisorRequests, getAdvisorStudents, getCollegeAdvisors, getCollegeStudents, getMyAdvisor, getMyRegistrationRequest, getPendingRequestCount, rejectRequest; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`; `lib/features/enrollment/presentation/providers/advisor_provider.dart`",
+        "read_paths": "AdvisorApprovalScreen → advisorRequestsProvider/AdvisorRequestsNotifier → AdvisorRepository.getAdvisorRequests SELECT registration_requests joined registration_request_courses/courses and student profiles where advisor_id=current uid → RegistrationRequest → local filterStatus. Approve/reject → notifier → repository UPDATE registration_requests(status,advisor_notes,reviewed_at) by id → RLS assigned advisor + students.advise or registration.review + can_review_student → refresh.",
+        "write_paths": "No form except optional notes trimmed before approve/reject; no length validation. Approval/rejection only changes request status and notes, no registration RPC. Errors uncaught by action; list query catches repository errors and returns [] so may appear empty.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE; global authorization channel is separate.",
+        "local_cache_static": "advisorRequestsProvider in lib/features/enrollment/presentation/providers/advisor_provider.dart calls approveRequest, getAdvisorRequests, getAdvisorStudents, getCollegeAdvisors, getCollegeStudents, getMyAdvisor, getMyRegistrationRequest, getPendingRequestCount, rejectRequest; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Mobile vertical slivers, horizontal filters, no breakpoint. Generated Arabic/English enrollment strings; status label locale-aware; physical card padding/no explicit Directionality. StyleController glass/classic, glass appbar/cards, hardcoded status colors, GoogleFonts + card fade animation. Route students.advise; read policy owner/advisor/reviewer; update policy advisor/permission or scoped reviewer, BACKEND_AUTH_VERIFIED. Tests: no screen widget/action test located; no E2E."
+      }
+    },
+    {
+      "screen_id": "ENRO-023",
+      "action_id": null,
+      "current_class": "DeanAdvisorAssignmentScreen",
+      "current_route": "/dean-assignment",
+      "old_surface": "Advisor Assignment",
+      "new_surface": "University > Operations > Advising > Assignments",
+      "university_section": "Operations",
+      "migration_type": "ENTRY_MIGRATED_WORKFLOW_RETAINED_FOR_ARCH7",
+      "permission_scope": [
+        "students.assign_advisor"
+      ],
+      "functional_parity": "ENTRY_MIGRATED_WORKFLOW_RETAINED_FOR_ARCH7",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/dean-assignment"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "advisorRepositoryProvider in lib/features/enrollment/data/repositories/advisor_repository.dart; authControllerProvider in lib/core/auth/auth_provider.g.dart; collegeAdvisorsProvider in lib/features/enrollment/presentation/providers/advisor_provider.dart calls getCollegeAdvisors, getCollegeStudents; collegeStudentsProvider in lib/features/enrollment/presentation/providers/advisor_provider.dart calls getCollegeStudents; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/auth/auth_provider.g.dart`; `lib/core/theme/style_provider.g.dart`; `lib/features/enrollment/data/repositories/advisor_repository.dart`; `lib/features/enrollment/presentation/providers/advisor_provider.dart`",
+        "read_paths": "College id from auth profile → collegeStudentsProvider → AdvisorRepository.getCollegeStudents → SECURITY DEFINER get_advisor_directory(college,false,false); collegeAdvisorsProvider → getCollegeAdvisors → SELECT profile_directory filtered academic_advisor/college; local search/filter. Dropdown → assign/removeAdvisorFromStudent → RPC assign_student_advisor → profiles.advisor_id update → invalidate students provider.",
+        "write_paths": "Optional search, lowercase contains; nullable advisor selector, null removes assignment; no confirmation/catch/busy lock. RPC validates manager permission, active student/advisor roles and college scope.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE.",
+        "local_cache_static": "advisorRepositoryProvider in lib/features/enrollment/data/repositories/advisor_repository.dart; authControllerProvider in lib/core/auth/auth_provider.g.dart; collegeAdvisorsProvider in lib/features/enrollment/presentation/providers/advisor_provider.dart calls getCollegeAdvisors, getCollegeStudents; collegeStudentsProvider in lib/features/enrollment/presentation/providers/advisor_provider.dart calls getCollegeStudents; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Mobile sliver list; no breakpoint. Generated enrollment translations; physical alignment; StyleController glass/classic, glass cards, hardcoded colors, GoogleFonts/flutter_animate. Route students.assign_advisor; RPC verifies auth, students.assign_advisor and same-college role checks (20260929205234); BACKEND_AUTH_VERIFIED. No screen action test/E2E."
+      }
+    },
+    {
+      "screen_id": "ENRO-024",
+      "action_id": null,
+      "current_class": "InvoicesScreen",
+      "current_route": "/invoices",
+      "old_surface": "Financial Portal",
+      "new_surface": "University > Finance > Invoices",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_WITH_PAYMENT_AND_EXPORT_DEBT",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_PAYMENT_AND_EXPORT_DEBT",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/invoices"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "filteredInvoicesProvider in lib/features/enrollment/presentation/providers/invoice_provider.dart; invoiceFilterProvider in lib/features/enrollment/presentation/providers/invoice_provider.dart; invoiceSummaryProvider in lib/features/enrollment/presentation/providers/invoice_provider.dart; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`; `lib/features/enrollment/presentation/providers/invoice_provider.dart`",
+        "read_paths": "studentInvoicesProvider → auth user id → EnrollmentRepository.getStudentInvoices SELECT invoices fields by student_id ordered created_at desc → Invoice; invoiceSummaryProvider derives summary and filteredInvoicesProvider filters local status. Payment dialog has no backend write.",
+        "write_paths": "No form. PDF action shows preparing snackbar only. Payment confirm closes dialog and shows coming_soon; no gateway/provider/RPC/update.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE.",
+        "local_cache_static": "filteredInvoicesProvider in lib/features/enrollment/presentation/providers/invoice_provider.dart; invoiceFilterProvider in lib/features/enrollment/presentation/providers/invoice_provider.dart; invoiceSummaryProvider in lib/features/enrollment/presentation/providers/invoice_provider.dart; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Vertical sliver/cards, no breakpoint. Generated Arabic/English labels; inline Arabic/English confirmation copy; locale-aware back icon, physical paddings. StyleController glass/classic, green gradient, hardcoded status colors, GoogleFonts/intl/animate. Route finance.read; invoices RLS requires owner+finance.read or finance.read+can_review_student; BACKEND_AUTH_VERIFIED. No screen/action E2E."
+      }
+    },
+    {
+      "screen_id": "ENRO-025",
+      "action_id": null,
+      "current_class": "PaymentScreen",
+      "current_route": "/payment",
+      "old_surface": "Tuition Payment",
+      "new_surface": "University > Finance > invoice payment flow",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_AS_PRESENTATION_ONLY",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "functional_parity": "MIGRATED_AS_PRESENTATION_ONLY",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/payment"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "invoiceSummaryProvider in lib/features/enrollment/presentation/providers/invoice_provider.dart; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`; `lib/features/enrollment/presentation/providers/invoice_provider.dart`",
+        "read_paths": "invoiceSummaryProvider → studentInvoicesProvider → EnrollmentRepository.getStudentInvoices SELECT invoices by auth student id → InvoiceSummary.totalBalance. View Invoices pushes /invoices; method rows have no callbacks.",
+        "write_paths": "NONE — NOT APPLICABLE. Method rows are display-only; no payment mutation.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE.",
+        "local_cache_static": "invoiceSummaryProvider in lib/features/enrollment/presentation/providers/invoice_provider.dart; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Mobile vertical cards, no breakpoint. Payment/enrollment translations; EGP literal; fixed chevronRight. StyleController glass/classic, themed card/GlassContainer, hardcoded colors; no animation/images. Route finance.read and same invoice owner/reviewer RLS as ENRO-024. No screen action tests/E2E."
+      }
+    },
+    {
+      "screen_id": "ENRO-026",
+      "action_id": null,
+      "current_class": "RegistrationScreen",
+      "current_route": "/registration",
+      "old_surface": "Course Registration",
+      "new_surface": "University > Academic > Registration",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_S1_PRESERVED",
+      "permission_scope": [
+        "courses.enroll",
+        "registration.manage"
+      ],
+      "functional_parity": "MIGRATED_S1_PRESERVED",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/registration"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "authControllerProvider in lib/core/auth/auth_provider.g.dart; currentSemesterProvider in lib/features/academic/presentation/providers/semester_provider.dart calls getCurrentSemester; registrationRepositoryProvider in lib/features/enrollment/data/repositories/registration_repository.dart; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/auth/auth_provider.g.dart`; `lib/core/theme/style_provider.g.dart`; `lib/features/academic/presentation/providers/semester_provider.dart`; `lib/features/enrollment/data/repositories/registration_repository.dart`",
+        "read_paths": "_load → currentSemesterProvider → AcademicRepository.getCurrentSemester SELECT active semester; RegistrationRepository.hasStudentRegistration SELECT student_registrations by auth student/semester id then legacy semester code; fetchScheduledCourses SELECT course_sections course_ids, SELECT active courses/prerequisites, getTranscript SELECT published grades/courses to compute prerequisite locks; fetchRegistrationGroups SELECT registration_groups and registration_section_availability; fetchMyRegistrationStatus RPC get_my_registration_status. Selection changes call get_my_registration_status again and fetchSelectedTimetable SELECT schedules joined courses/profiles by semester/group/selected ids, local section filter.",
+        "write_paths": "Review button only changes local _reviewing. Confirm button → RegistrationRepository.confirmStudentRegistration → RPC confirm_student_registration with semester/group/section/courseIds → atomic INSERT student_registrations, student_course_registrations and approved enrollments; server checks courses.enroll, profile active/college, active semester, unique lock, group/section, published student priority snapshot/window, course ownership/active state, 9-credit minimum and GPA-based 12/18 maximum, prerequisites, section capacity, published timetable conflicts; conflict exception remapped to typed safe app error. On success locked state and snackbar.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: RegistrationScreen → RegistrationRepository.watchSectionAvailability(sectionId) → Supabase `.stream(primaryKey:[section_id])` on registration_capacity_events, filtered section_id. Initial/current rows and row changes update `_liveCapacity` via setState → registeredCount/capacity/availableSeats, dropdown and submit eligibility. `_listenToCapacity` cancels old subscription on group/section change and dispose; stream error only debug-logs, no reconnect/poll fallback; normal selection changes explicitly refetch status/timetable, but capacity fallback remains last fetched registration_section_availability. Server confirm RPC is authoritative.",
+        "local_cache_static": "authControllerProvider in lib/core/auth/auth_provider.g.dart; currentSemesterProvider in lib/features/academic/presentation/providers/semester_provider.dart calls getCurrentSemester; registrationRepositoryProvider in lib/features/enrollment/data/repositories/registration_repository.dart; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; Route any-of courses.enroll/registration.manage; confirm RPC explicitly requires courses.enroll (so route capability alone does not authorize mutation). RPC is SECURITY DEFINER with authenticated execute; checks auth.uid, permission, active non-banned profile/college, active semester, snapshot/window, group/section/college, prereqs/capacity/timetable. Direct student registration DML revoked; all mutation through RPC. Capacity-event SELECT RLS scopes active student college. BACKEND_AUTH_VERIFIED."
+      }
+    },
+    {
+      "screen_id": "ONBO-033",
+      "action_id": null,
+      "current_class": "AcademicStaffScreen",
+      "current_route": "/academic-staff",
+      "old_surface": "Academic Staff",
+      "new_surface": "University > Directory > College > staff",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_WITH_PAYLOAD_COMPATIBILITY",
+      "permission_scope": [
+        "profiles.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_PAYLOAD_COMPATIBILITY",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/academic-staff"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "legacyCollegeStaffProvider in lib/features/colleges/presentation/legacy_college_data.dart calls getCollegeRealTimeStats, getCollegeStaffList, getDepartments; professorRepositoryProvider in lib/features/academic/data/repositories/professor_repository.dart calls getAvailableTAs, getFullProfessorProfile, getProfessorDetails, getStudentSchedule; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`; `lib/features/academic/data/repositories/professor_repository.dart`; `lib/features/colleges/presentation/legacy_college_data.dart`",
+        "read_paths": "READ: `legacyCollegeStaffProvider(key)` → `legacyCollegeProvider(key)` → `InstitutionalRepository.getColleges()` SELECT `colleges`; match id or code; then `getCollegeStaffList(id)` SELECT `profile_directory` fields id/full names/avatar/college/department/created_at/role_codes, filter college_id and staff role_codes, order full_name, range 0..99. Tap with id → `ProfessorRepository.getFullProfessorProfile(id)` reads profiles, professor_details (optional; 42501 tolerated), departments, teaching_assistants and related names per repository. No screen write.",
+        "write_paths": "NONE — NOT APPLICABLE. Staff: institutional staff data (profile_directory/professor details source as provider implementation); average ratings through rating provider. No mutation.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE. GLOBAL_AUTH_REALTIME is separate app-wide auth refresh only.",
+        "local_cache_static": "legacyCollegeStaffProvider in lib/features/colleges/presentation/legacy_college_data.dart calls getCollegeRealTimeStats, getCollegeStaffList, getDepartments; professorRepositoryProvider in lib/features/academic/data/repositories/professor_repository.dart calls getAvailableTAs, getFullProfessorProfile, getProfessorDetails, getStudentSchedule; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; BACKEND_AUTH_NOT_APPLICABLE for this screen write path; route admission and any underlying data-read scope are listed separately in route/data matrices."
+      }
+    },
+    {
+      "screen_id": "ONBO-034",
+      "action_id": null,
+      "current_class": "CollegeDepartmentsScreen",
+      "current_route": "/college-departments",
+      "old_surface": "College name: college.nameEn/nameAr",
+      "new_surface": "University > Directory > College > departments",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_WITH_PAYLOAD_COMPATIBILITY",
+      "permission_scope": [
+        "profiles.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_PAYLOAD_COMPATIBILITY",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/college-departments"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "institutionalRepositoryProvider in lib/features/institutional/data/repositories/institutional_repository.dart calls getCollegeRealTimeStats, getCollegeStaffList; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`; `lib/features/institutional/data/repositories/institutional_repository.dart`",
+        "read_paths": "READ: `FutureBuilder` calls `InstitutionalRepository.getDepartments(collegeId)` directly. Supabase SELECT `departments` fields id, college_id, names, code, descriptions, hod_id, assistant_hod_id, building, floor, office_symbol, student_count, created_at; filter active and college_id, order name_en. No screen write.",
+        "write_paths": "See source trace: InstitutionalRepository.getDepartments(collegeId) reads departments where college_id; no writes/realtime.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE. GLOBAL_AUTH_REALTIME is separate app-wide auth refresh only.",
+        "local_cache_static": "institutionalRepositoryProvider in lib/features/institutional/data/repositories/institutional_repository.dart calls getCollegeRealTimeStats, getCollegeStaffList; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; BACKEND_AUTH_PARTIAL — authenticated read authorization follows the provider/repository operation noted above; exact policies are in the data/security matrix."
+      }
+    },
+    {
+      "screen_id": "ONBO-035",
+      "action_id": null,
+      "current_class": "CollegeDetailsScreen",
+      "current_route": "/college-details",
+      "old_surface": "College title: collegeData title callback",
+      "new_surface": "University > Directory > College detail (COLL-021)",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_WITH_PAYLOAD_COMPATIBILITY",
+      "permission_scope": [
+        "profiles.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_PAYLOAD_COMPATIBILITY",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/college-details"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "legacyCollegeProvider in lib/features/colleges/presentation/legacy_college_data.dart calls getCollegeRealTimeStats, getCollegeStaffList, getColleges, getDepartments; legacyCollegeStaffProvider in lib/features/colleges/presentation/legacy_college_data.dart calls getCollegeRealTimeStats, getCollegeStaffList, getDepartments; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`; `lib/features/colleges/presentation/legacy_college_data.dart`",
+        "read_paths": "READ: Dean/staff → `legacyCollegeStaffProvider(key)` → legacyCollegeProvider → InstitutionalRepository.getColleges then getCollegeStaffList → `colleges` and `profile_directory` SELECT. Stats values are supplied by `collegeData['stats']`; this screen does not watch legacyCollegeStatsProvider. Departments tile resolves `legacyCollegeProvider(id)` → colleges SELECT, then pushes model payload. No write.",
+        "write_paths": "See source trace: Payload/static college info plus InstitutionalRepository `legacyCollegeProvider` and `legacyCollegeStaffProvider`; department navigation queries InstitutionalRepository.getDepartments.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE. GLOBAL_AUTH_REALTIME is separate app-wide auth refresh only.",
+        "local_cache_static": "legacyCollegeProvider in lib/features/colleges/presentation/legacy_college_data.dart calls getCollegeRealTimeStats, getCollegeStaffList, getColleges, getDepartments; legacyCollegeStaffProvider in lib/features/colleges/presentation/legacy_college_data.dart calls getCollegeRealTimeStats, getCollegeStaffList, getDepartments; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; BACKEND_AUTH_PARTIAL — authenticated read authorization follows the provider/repository operation noted above; exact policies are in the data/security matrix."
+      }
+    },
+    {
+      "screen_id": "ONBO-036",
+      "action_id": null,
+      "current_class": "CollegesScreen",
+      "current_route": "/colleges-selection",
+      "old_surface": "Our Faculties",
+      "new_surface": "University > Directory > Colleges",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_STATIC_DIRECTORY_ENTRY",
+      "permission_scope": [
+        "profiles.read"
+      ],
+      "functional_parity": "MIGRATED_STATIC_DIRECTORY_ENTRY",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/colleges-selection"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`",
+        "read_paths": "PRODUCT_STATIC_CONTENT: allColleges from core/constants/colleges_data.dart; tap navigation passes StaticCollegeData to matching route builder.",
+        "write_paths": "NONE — NOT APPLICABLE. PRODUCT_STATIC_CONTENT: `allColleges`; no backend read/write/realtime.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE. GLOBAL_AUTH_REALTIME is separate app-wide auth refresh only.",
+        "local_cache_static": "styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; BACKEND_AUTH_NOT_APPLICABLE for this screen write path; route admission and any underlying data-read scope are listed separately in route/data matrices."
+      }
+    },
+    {
+      "screen_id": "ONBO-037",
+      "action_id": null,
+      "current_class": "DepartmentDetailScreen",
+      "current_route": "/department-detail",
+      "old_surface": "Department name from route model",
+      "new_surface": "University > Directory > Department detail",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_WITH_PAYLOAD_COMPATIBILITY",
+      "permission_scope": [
+        "profiles.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_PAYLOAD_COMPATIBILITY",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/department-detail"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "professorAverageRatingProvider in lib/features/academic/data/repositories/professor_repository.dart calls getProfessorDetails, getStudentGrades; professor_details; profileDirectoryProvider in lib/features/profiles/data/repositories/profile_directory_repository.dart calls watchProfiles; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`; `lib/features/academic/data/repositories/professor_repository.dart`; `lib/features/profiles/data/repositories/profile_directory_repository.dart`",
+        "read_paths": "Department and color arrive as route payload. HOD profile: profileDirectoryProvider → ProfileDirectoryRepository.watchProfiles → profile_directory SELECT filtered profile id. Rating: professorAverageRatingProvider → ProfessorRepository.getProfessorDetails → professor_details SELECT with nested profiles fields, filtered id, single row; map general_rating to double or 0.0.",
+        "write_paths": "NONE — NOT APPLICABLE. Department payload plus InstitutionalRepository profile-directory provider and average-rating provider/repository. Need exact repository target/RPC follows in data matrix; no mutation.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE. GLOBAL_AUTH_REALTIME is separate app-wide auth refresh only.",
+        "local_cache_static": "professorAverageRatingProvider in lib/features/academic/data/repositories/professor_repository.dart calls getProfessorDetails, getStudentGrades; professor_details; profileDirectoryProvider in lib/features/profiles/data/repositories/profile_directory_repository.dart calls watchProfiles; styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; BACKEND_AUTH_NOT_APPLICABLE for this screen write path; route admission and any underlying data-read scope are listed separately in route/data matrices."
+      }
+    },
+    {
+      "screen_id": "ONBO-039",
+      "action_id": null,
+      "current_class": "StaffRatingDetailScreen",
+      "current_route": "/staff-rating-detail",
+      "old_surface": "Rate this Professional",
+      "new_surface": "University > Directory > Staff profile > ratings",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_WITH_PRODUCT_DECISION_DEBT",
+      "permission_scope": [
+        "ratings.submit",
+        "grades.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_PRODUCT_DECISION_DEBT",
+      "future_dependency": "PRODUCT_DECISION",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/staff-rating-detail"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`",
+        "read_paths": "DATA_PATH: route payload/local display only; no provider/repository/backend read or write. Upstream AcademicStaff route may load staff directory/profile before passing its Map, but this screen itself only reads Map fields.",
+        "write_paths": "NONE — NOT APPLICABLE. PRODUCT_STATIC_CONTENT / route payload for fields; no backend read/write/realtime in this screen.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE. GLOBAL_AUTH_REALTIME is separate app-wide auth refresh only.",
+        "local_cache_static": "styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; BACKEND_AUTH_NOT_APPLICABLE for this screen write path; route admission and any underlying data-read scope are listed separately in route/data matrices."
+      }
+    },
+    {
+      "screen_id": "ONBO-041",
+      "action_id": null,
+      "current_class": "SubmitRatingScreen",
+      "current_route": "/submit-rating",
+      "old_surface": "Submit Rating",
+      "new_surface": "Staff profile > Submit rating sheet/form",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_WITH_BACKEND_DEBT",
+      "permission_scope": [
+        "ratings.submit",
+        "grades.read"
+      ],
+      "functional_parity": "MIGRATED_WITH_BACKEND_DEBT",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "a0_test_coverage": null,
+        "route": "/submit-rating"
+      },
+      "backend_path": {
+        "provider_controller_to_repository": "styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "repository_service_files": "`lib/core/theme/style_provider.g.dart`",
+        "read_paths": "LOCAL_ONLY: star taps call setState to update rating; comment input is local controller. Submit action has `onPressed:null`; no provider/repository/backend/table/RPC/storage call exists. No writes.",
+        "write_paths": "NONE — NOT APPLICABLE. LOCAL_ONLY; no backend.",
+        "realtime_paths": "FEATURE_DATA_REALTIME: NONE. GLOBAL_AUTH_REALTIME is separate app-wide auth refresh only.",
+        "local_cache_static": "styleControllerProvider in lib/core/theme/style_provider.g.dart",
+        "authorization_trace": "RESOLVED_SOURCE_PATH; BACKEND_AUTH_NOT_APPLICABLE for this screen write path; route admission and any underlying data-read scope are listed separately in route/data matrices."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "screen_id": "ACAD-001",
+      "action_id": "ACAD-001-A001",
+      "old_surface": "Back to previous Horus destination",
+      "new_surface": "Academic records / Back to previous Horus destination",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "grades.read",
+        "students.progress.read"
+      ],
+      "backend_path": {
+        "provider_controller": "NONE — navigation only",
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact widget/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-002",
+      "action_id": "ACAD-002-A001",
+      "old_surface": "Back to previous Horus destination",
+      "new_surface": "Academic records / Back to previous Horus destination",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "backend_path": {
+        "provider_controller": "NONE — navigation only",
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact widget/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-005",
+      "action_id": "ACAD-005-A001",
+      "old_surface": "Back from daily schedule",
+      "new_surface": "Academic / Back from daily schedule",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "schedules.manage",
+        "schedule.read"
+      ],
+      "backend_path": {
+        "provider_controller": "NONE — navigation only",
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact widget/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-005",
+      "action_id": "ACAD-005-A002",
+      "old_surface": "Open Schedule Builder",
+      "new_surface": "Academic / Open Schedule Builder",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "schedules.manage",
+        "schedule.read"
+      ],
+      "backend_path": {
+        "provider_controller": "NONE — navigation only",
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact widget/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-005",
+      "action_id": "ACAD-005-A003",
+      "old_surface": "Filter schedule by day",
+      "new_surface": "Academic / Filter schedule by day",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "schedules.manage",
+        "schedule.read"
+      ],
+      "backend_path": {
+        "provider_controller": "local Hook/state only",
+        "provider": null,
+        "repository": "NONE — local/payload/navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact widget/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-006",
+      "action_id": "ACAD-006-A001",
+      "old_surface": "Back from exam schedule",
+      "new_surface": "Academic / Back from exam schedule",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "schedules.manage",
+        "schedule.read"
+      ],
+      "backend_path": {
+        "provider_controller": "NONE — navigation only",
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "S3",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact widget/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-007",
+      "action_id": "ACAD-007-A001",
+      "old_surface": "Back from academic results",
+      "new_surface": "Academic records / Back from academic results",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "backend_path": {
+        "provider_controller": "NONE — navigation only",
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact widget/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-007",
+      "action_id": "ACAD-007-A002",
+      "old_surface": "Select semester",
+      "new_surface": "Academic records / Select semester",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "backend_path": {
+        "provider_controller": "local Hook/state only",
+        "provider": null,
+        "repository": "NONE — local/payload/navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact widget/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-007",
+      "action_id": "ACAD-007-A003",
+      "old_surface": "Select semester chip",
+      "new_surface": "Academic records / Select semester chip",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "backend_path": {
+        "provider_controller": "local Hook/state only",
+        "provider": null,
+        "repository": "NONE — local/payload/navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact widget/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A001",
+      "old_surface": "onPressed: () => context.backToHorus(),",
+      "new_surface": "Operations / onPressed: () => context.backToHorus(),",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "backToHorus; no backend."
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A002",
+      "old_surface": "onChanged: (value) {",
+      "new_surface": "Operations / onChanged: (value) {",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "Local courseId change clears TA/conflicts, then _loadCourseContext → RPC get_schedule_builder_teaching_assistants and preview_schedule_time_slots."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A003",
+      "old_surface": "onChanged: (value) async {",
+      "new_surface": "Operations / onChanged: (value) async {",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "Local groupId/section reset → RPC get_schedule_builder_sections, SELECT schedules, then preview_schedule_time_slots."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A004",
+      "old_surface": "onChanged: (value) {",
+      "new_surface": "Operations / onChanged: (value) {",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "Local sectionId change → preview_schedule_time_slots RPC."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A005",
+      "old_surface": "onChanged: (v) {",
+      "new_surface": "Operations / onChanged: (v) {",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "Local day change → preview_schedule_time_slots RPC."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A006",
+      "old_surface": "onChanged: (v) {",
+      "new_surface": "Operations / onChanged: (v) {",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "Updates local _type among lecture/lab/tutorial/online; used by save_schedule_slot RPC."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A007",
+      "old_surface": "onChanged: (v) {",
+      "new_surface": "Operations / onChanged: (v) {",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "Updates local duration minutes and refreshes available time/conflict preview via preview_schedule_time_slots RPC."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A008",
+      "old_surface": "onChanged: (v) {",
+      "new_surface": "Operations / onChanged: (v) {",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "Updates _start and refreshes conflict preview; eligible slot passed to save_schedule_slot RPC."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A009",
+      "old_surface": "onChanged: (v) {",
+      "new_surface": "Operations / onChanged: (v) {",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "Local TA selection refreshes preview_schedule_time_slots; selected TA id passed to save_schedule_slot."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A010",
+      "old_surface": "onChanged: (_) => _refreshConflicts(),",
+      "new_surface": "Operations / onChanged: (_) => _refreshConflicts(),",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "TextField change invokes preview_schedule_time_slots RPC with trimmed building."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart",
+          "test/features/academic/schedule_builder_layout_test.dart — widget layout only (not action E2E)",
+          "supabase/tests/s1_registration.test.sql — schedule-builder RPC authorization/conflict assertions; database test only"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A011",
+      "old_surface": "onChanged: (_) => _refreshConflicts(),",
+      "new_surface": "Operations / onChanged: (_) => _refreshConflicts(),",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "TextField change invokes preview_schedule_time_slots RPC with trimmed room."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart",
+          "test/features/academic/schedule_builder_layout_test.dart — widget layout only (not action E2E)",
+          "supabase/tests/s1_registration.test.sql — schedule-builder RPC authorization/conflict assertions; database test only"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A012",
+      "old_surface": "onPressed: _canSave ? _saveSlot : null,",
+      "new_surface": "Operations / onPressed: _canSave ? _saveSlot : null,",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "_saveSlot → RegistrationRepository.saveScheduleSlot → save_schedule_slot RPC; server verifies scope and conflict, writes course_sections/course_sub_sections/schedules; reload group context."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart",
+          "test/features/academic/schedule_builder_layout_test.dart — widget layout only (not action E2E)",
+          "supabase/tests/s1_registration.test.sql — schedule-builder RPC authorization/conflict assertions; database test only"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A013",
+      "old_surface": "onChanged: _isProfessor",
+      "new_surface": "Operations / onChanged: _isProfessor",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "Professor-only enabled; local courseId selects course scope for save window."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A014",
+      "old_surface": "onPressed: () => _chooseDateTime(true),",
+      "new_surface": "Operations / onPressed: () => _chooseDateTime(true),",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "showDatePicker then showTimePicker; local _opensAt only."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A015",
+      "old_surface": "onPressed: () => _chooseDateTime(false),",
+      "new_surface": "Operations / onPressed: () => _chooseDateTime(false),",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "showDatePicker then showTimePicker; local _closesAt only."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A016",
+      "old_surface": "onPressed: _saveWindow,",
+      "new_surface": "Operations / onPressed: _saveWindow,",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "_saveWindow → save_registration_window RPC writes registration_windows; validates open<close, active semester, published priority snapshot, s1_can_manage_academic_scope."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart",
+          "test/features/academic/schedule_builder_layout_test.dart — widget layout only (not action E2E)",
+          "supabase/tests/s1_registration.test.sql — schedule-builder RPC authorization/conflict assertions; database test only"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A017",
+      "old_surface": "onPressed: _saveBands,",
+      "new_surface": "Operations / onPressed: _saveBands,",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "_saveBands parses five tiers → set_registration_priority_bands RPC replaces registration_priority_bands; dean/courses.manage/scope checks."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart",
+          "test/features/academic/schedule_builder_layout_test.dart — widget layout only (not action E2E)",
+          "supabase/tests/s1_registration.test.sql — schedule-builder RPC authorization/conflict assertions; database test only"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A018",
+      "old_surface": "onPressed: _publishSnapshot,",
+      "new_surface": "Operations / onPressed: _publishSnapshot,",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "_publishSnapshot → publish_registration_priority_snapshot RPC writes publication and per-student priority snapshots; dean/scope check and duplicate/publication-window checks."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart",
+          "test/features/academic/schedule_builder_layout_test.dart — widget layout only (not action E2E)",
+          "supabase/tests/s1_registration.test.sql — schedule-builder RPC authorization/conflict assertions; database test only"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A019",
+      "old_surface": "onPressed: _createGroup,",
+      "new_surface": "Operations / onPressed: _createGroup,",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "_createGroup → create_registration_group RPC writes registration_groups and registration_sections; server validates dean/scope, capacity, unique section names."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart",
+          "test/features/academic/schedule_builder_layout_test.dart — widget layout only (not action E2E)",
+          "supabase/tests/s1_registration.test.sql — schedule-builder RPC authorization/conflict assertions; database test only"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-013",
+      "action_id": "ACAD-013-A020",
+      "old_surface": "onPressed: () => _deleteSlot(slot['id'] as String),",
+      "new_surface": "Operations / onPressed: () => _deleteSlot(slot['id'] as String),",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "schedules.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "_deleteSlot → delete_schedule_slot RPC deletes schedules row after scope check; reload group schedule."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "PARTIAL — test file references screen class; not assumed to exercise this action",
+        "test_matches": [
+          "test/features/academic/schedule_builder_layout_test.dart",
+          "test/features/academic/schedule_builder_layout_test.dart — widget layout only (not action E2E)",
+          "supabase/tests/s1_registration.test.sql — schedule-builder RPC authorization/conflict assertions; database test only"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-014",
+      "action_id": "ACAD-014-A001",
+      "old_surface": "onPressed: () => context.backToHorus(),",
+      "new_surface": "Academic / onPressed: () => context.backToHorus(),",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "courses.enroll",
+        "courses.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE in this callback site; downstream destination/data behavior is separately inventoried"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "PRODUCT_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-014",
+      "action_id": "ACAD-014-A002",
+      "old_surface": "onPressed: () => context.backToHorus(),",
+      "new_surface": "Academic / onPressed: () => context.backToHorus(),",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "courses.enroll",
+        "courses.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE in this callback site; downstream destination/data behavior is separately inventoried"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "PRODUCT_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-014",
+      "action_id": "ACAD-014-A003",
+      "old_surface": "onPressed: () {},",
+      "new_surface": "Academic / onPressed: () {},",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_WITH_DOCUMENTED_DEBT",
+      "permission_scope": [
+        "courses.enroll",
+        "courses.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "NONE — callback has no data call",
+        "operation": "Button callback is `() {}`; no detail route/sheet or other handler found for this control; backend contains department_projects read only. Future domain UNIVERSITY."
+      },
+      "functional_parity": "NO_OP",
+      "future_dependency": "PRODUCT_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": "Button callback is `() {}`; no detail route/sheet or other handler found for this control; backend contains department_projects read only. Future domain UNIVERSITY."
+    },
+    {
+      "screen_id": "ACAD-015",
+      "action_id": "ACAD-015-A001",
+      "old_surface": "onPressed: () => context.backToHorus(),",
+      "new_surface": "Academic records / onPressed: () => context.backToHorus(),",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE in this callback site; downstream destination/data behavior is separately inventoried"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-015",
+      "action_id": "ACAD-015-A002",
+      "old_surface": "onChanged: (val) => selectedLayout.value = val,",
+      "new_surface": "Academic records / onChanged: (val) => selectedLayout.value = val,",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart",
+        "operation": "Updates selectedLayout Hook state to immersive/analytical/minimal; no backend operation."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-015",
+      "action_id": "ACAD-015-A003",
+      "old_surface": "onChanged: (val) => selectedSubject.value = val,",
+      "new_surface": "Academic records / onChanged: (val) => selectedSubject.value = val,",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart",
+        "operation": "Updates selectedSubject Hook state; no backend operation."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-016",
+      "action_id": "ACAD-016-A001",
+      "old_surface": "onPressed: () => context.backToHorus(),",
+      "new_surface": "Academic records / onPressed: () => context.backToHorus(),",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE in this callback site; downstream destination/data behavior is separately inventoried"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-022",
+      "action_id": "ENRO-022-A001",
+      "old_surface": "onTap: () => setState(() => _filterStatus = f.$1),",
+      "new_surface": "Operations / onTap: () => setState(() => _filterStatus = f.$1),",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "students.advise",
+        "registration.review"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/enrollment/data/repositories/advisor_repository.dart",
+        "operation": "setState _filterStatus; filters request.status.name locally."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-022",
+      "action_id": "ENRO-022-A002",
+      "old_surface": "onPressed: () async {",
+      "new_surface": "Operations / onPressed: () async {",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "students.advise",
+        "registration.review"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/enrollment/data/repositories/advisor_repository.dart",
+        "operation": "Notifier.reject → AdvisorRepository.rejectRequest → UPDATE registration_requests status/review notes/reviewed_at; RLS advisor/reviewer; refresh + snackbar. No catch."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-022",
+      "action_id": "ENRO-022-A003",
+      "old_surface": "onPressed: () async {",
+      "new_surface": "Operations / onPressed: () async {",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "students.advise",
+        "registration.review"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/enrollment/data/repositories/advisor_repository.dart",
+        "operation": "Notifier.approve → AdvisorRepository.approveRequest → UPDATE registration_requests status/review notes/reviewed_at; refresh + snackbar claims courses registered, but no registration RPC."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-023",
+      "action_id": "ENRO-023-A001",
+      "old_surface": "onChanged: (v) =>",
+      "new_surface": "Operations / onChanged: (v) =>",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "students.assign_advisor"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/enrollment/data/repositories/advisor_repository.dart; features/enrollment/data/repositories/advisor_repository.dart",
+        "operation": "lowercase _searchQuery; filters name/studentNumber locally."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-023",
+      "action_id": "ENRO-023-A002",
+      "old_surface": "onTap: () =>",
+      "new_surface": "Operations / onTap: () =>",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "students.assign_advisor"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/enrollment/data/repositories/advisor_repository.dart; features/enrollment/data/repositories/advisor_repository.dart",
+        "operation": "toggle local bool filters advisorId == null."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-023",
+      "action_id": "ENRO-023-A003",
+      "old_surface": "onChanged: (newAdvisorId) async {",
+      "new_surface": "Operations / onChanged: (newAdvisorId) async {",
+      "university_section": "Operations",
+      "migration_type": "READY_FOR_ARCH7",
+      "permission_scope": [
+        "students.assign_advisor"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/enrollment/data/repositories/advisor_repository.dart; features/enrollment/data/repositories/advisor_repository.dart",
+        "operation": "AdvisorRepository assign/remove → RPC assign_student_advisor; invalidate students; snackbar; no catch."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "ARCH7",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-025",
+      "action_id": "ENRO-025-A001",
+      "old_surface": "onPressed: () => context.backToHorus(),",
+      "new_surface": "Finance / onPressed: () => context.backToHorus(),",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE in this callback site; downstream destination/data behavior is separately inventoried"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-025",
+      "action_id": "ENRO-025-A002",
+      "old_surface": "onPressed: () => context.push('/invoices'),",
+      "new_surface": "Finance / onPressed: () => context.push('/invoices'),",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE in this callback site; downstream destination/data behavior is separately inventoried"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-026",
+      "action_id": "ENRO-026-A001",
+      "old_surface": "onPressed: () => context.backToHorus(),",
+      "new_surface": "Academic / onPressed: () => context.backToHorus(),",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "courses.enroll",
+        "registration.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "context.backToHorus; no data operation."
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-026",
+      "action_id": "ENRO-026-A002",
+      "old_surface": "onChanged: _registered ? null : _selectGroup,",
+      "new_surface": "Academic / onChanged: _registered ? null : _selectGroup,",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "courses.enroll",
+        "registration.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "_selectGroup local group/section selection → cancel/rebind registration_capacity_events stream → refresh get_my_registration_status RPC and fetchSelectedTimetable SELECT."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-026",
+      "action_id": "ENRO-026-A003",
+      "old_surface": "onChanged: _registered ? null : _selectSection,",
+      "new_surface": "Academic / onChanged: _registered ? null : _selectSection,",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "courses.enroll",
+        "registration.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "_selectSection local selection → cancel/rebind registration_capacity_events stream → refresh status RPC and selected timetable SELECT."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-026",
+      "action_id": "ENRO-026-A004",
+      "old_surface": "onPressed:",
+      "new_surface": "Academic / onPressed:",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "courses.enroll",
+        "registration.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "Enabled when client credit/course/group/section/capacity/timetable checks pass; sets _reviewing=true; no backend write."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-026",
+      "action_id": "ENRO-026-A005",
+      "old_surface": "onPressed: _confirming",
+      "new_surface": "Academic / onPressed: _confirming",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "courses.enroll",
+        "registration.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "Sets _reviewing=false unless confirming."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-026",
+      "action_id": "ENRO-026-A006",
+      "old_surface": "onPressed: canSubmit ? _confirm : null,",
+      "new_surface": "Academic / onPressed: canSubmit ? _confirm : null,",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "courses.enroll",
+        "registration.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "_confirm → RegistrationRepository.confirmStudentRegistration → confirm_student_registration RPC → atomic student_registrations, student_course_registrations, enrollments writes; authenticated courses.enroll checks and all business constraints in SQL; success locked/snackbar; typed error and refresh."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [
+          "test/features/enrollment/data/repositories/registration_repository_test.dart — asserts RPC request path `/rest/v1/rpc/confirm_student_registration`",
+          "supabase/tests/s1_registration.test.sql — SQL assertions for registration lock, priority window, prerequisites and credit limits"
+        ],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-026",
+      "action_id": "ENRO-026-A007",
+      "old_surface": "onChanged: locked || _registered",
+      "new_surface": "Academic / onChanged: locked || _registered",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "courses.enroll",
+        "registration.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "_toggleCourse updates local selected id set unless locked/registered, then refreshes get_my_registration_status RPC and selected timetable query."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-026",
+      "action_id": "ENRO-026-A008",
+      "old_surface": "TextButton(onPressed: retry, child: const Text('Retry')),",
+      "new_surface": "Academic / TextButton(onPressed: retry, child: const Text('Retry')),",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "courses.enroll",
+        "registration.manage"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart; features/enrollment/data/repositories/registration_repository.dart; lib/features/enrollment/data/repositories/registration_repository.dart",
+        "operation": "calls _load repeating semester/student registration/course/prerequisite/group/status reads, rebinds capacity stream and timetable/window refresh."
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ONBO-033",
+      "action_id": "ONBO-033-A001",
+      "old_surface": "Back to college",
+      "new_surface": "Directory / Back to college",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": "profiles.read route admission",
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "coverage": "route_arguments_test.dart",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ONBO-033",
+      "action_id": "ONBO-033-A002",
+      "old_surface": "Open staff member",
+      "new_surface": "Directory / Open staff member",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": "profiles.read route capability; backend read policies independently apply",
+      "backend_path": {
+        "provider_controller": "legacyCollegeStaffProvider → InstitutionalRepository; then professorRepositoryProvider → ProfessorRepository",
+        "provider": null,
+        "repository": "ProfessorRepository.getFullProfessorProfile(id)",
+        "operation": "SELECT profiles, professor_details, departments, teaching_assistants and joined identity fields"
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "coverage": "professor_repository_compatibility_test.dart tests repository only; route_arguments_test.dart",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ONBO-034",
+      "action_id": "ONBO-034-A001",
+      "old_surface": "Back to college",
+      "new_surface": "Directory / Back to college",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": "profiles.read route admission",
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "coverage": "route_arguments_test.dart",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ONBO-034",
+      "action_id": "ONBO-034-A002",
+      "old_surface": "Open department",
+      "new_surface": "Directory / Open department",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": "profiles.read route admission",
+      "backend_path": {
+        "provider_controller": "InstitutionalRepository query occurred in parent FutureBuilder; callback only passes DepartmentModel",
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE at tap; upstream SELECT departments"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "coverage": "route_arguments_test.dart",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ONBO-035",
+      "action_id": "ONBO-035-A001",
+      "old_surface": "Back to college",
+      "new_surface": "Directory / Back to college",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": "profiles.read route admission",
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "coverage": "route_arguments_test.dart",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ONBO-035",
+      "action_id": "ONBO-035-A002",
+      "old_surface": "View all staff",
+      "new_surface": "Directory / View all staff",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": "profiles.read route admission",
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "coverage": "route_arguments_test.dart",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ONBO-036",
+      "action_id": "ONBO-036-A001",
+      "old_surface": "Open college portal",
+      "new_surface": "Directory / Open college portal",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": "profiles.read route admission",
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "route_arguments_test.dart verifies missing/invalid extra handling",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ONBO-037",
+      "action_id": "ONBO-037-A001",
+      "old_surface": "Back to departments",
+      "new_surface": "Directory / Back to departments",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": "profiles.read route admission",
+      "backend_path": {
+        "provider_controller": "profileDirectoryProvider → ProfileDirectoryRepository (screen read); back callback has no provider",
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "coverage": "route_arguments_test.dart",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ONBO-039",
+      "action_id": "ONBO-039-A001",
+      "old_surface": "Back to staff list",
+      "new_surface": "Directory / Back to staff list",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": "ratings.submit OR grades.read route admission",
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "PRODUCT_DECISION",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "coverage": "route_arguments_test.dart",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ONBO-039",
+      "action_id": "ONBO-039-A002",
+      "old_surface": "Submit a rating",
+      "new_surface": "Directory / Submit a rating",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": "ratings.submit OR grades.read route admission",
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "PRODUCT_DECISION",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "coverage": "route_arguments_test.dart",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ONBO-041",
+      "action_id": "ONBO-041-A001",
+      "old_surface": "Select 1–5 stars for rating category",
+      "new_surface": "Directory / Select 1–5 stars for rating category",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": "ratings.submit route admission; no endpoint call",
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "NONE",
+        "operation": "NONE"
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "coverage": "NO widget test",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-006",
+      "action_id": "ACAD-006-A002",
+      "old_surface": "Add exam to calendar",
+      "new_surface": "Academic / Add exam to calendar",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_WITH_DOCUMENTED_DEBT",
+      "permission_scope": [
+        "schedules.manage",
+        "schedule.read"
+      ],
+      "backend_path": {
+        "provider_controller": "local Hook/state only",
+        "provider": null,
+        "repository": "NONE — callback has no data call",
+        "operation": "No calendar API/package invocation found repository-wide"
+      },
+      "functional_parity": "NO_OP",
+      "future_dependency": "S3",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact widget/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": "No calendar API/package invocation found repository-wide"
+    },
+    {
+      "screen_id": "ACAD-006",
+      "action_id": "ACAD-006-A003",
+      "old_surface": "Open exam location map",
+      "new_surface": "Academic / Open exam location map",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_WITH_DOCUMENTED_DEBT",
+      "permission_scope": [
+        "schedules.manage",
+        "schedule.read"
+      ],
+      "backend_path": {
+        "provider_controller": "local Hook/state only",
+        "provider": null,
+        "repository": "NONE — callback has no data call",
+        "operation": "No map/deep-link handler found repository-wide"
+      },
+      "functional_parity": "NO_OP",
+      "future_dependency": "S3",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact widget/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": "No map/deep-link handler found repository-wide"
+    },
+    {
+      "screen_id": "ACAD-006",
+      "action_id": "ACAD-006-A004",
+      "old_surface": "Filter exams by date",
+      "new_surface": "Academic / Filter exams by date",
+      "university_section": "Academic",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "schedules.manage",
+        "schedule.read"
+      ],
+      "backend_path": {
+        "provider_controller": "local Hook/state only",
+        "provider": null,
+        "repository": "NONE — local/payload/navigation only",
+        "operation": "NONE"
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "S3",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact widget/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-015",
+      "action_id": "ACAD-015-A004",
+      "old_surface": "onTap: () => onChanged(index),",
+      "new_surface": "Academic records / onTap: () => onChanged(index),",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart",
+        "operation": "_SubjectScroller item invokes parent onChanged(index), updating selectedSubject."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ACAD-015",
+      "action_id": "ACAD-015-A005",
+      "old_surface": "onTap: () => onChanged(index),",
+      "new_surface": "Academic records / onTap: () => onChanged(index),",
+      "university_section": "Academic records",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "grades.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "lib/features/academic/data/repositories/academic_repository.dart",
+        "operation": "_LayoutSwitcher item invokes parent onChanged(index), updating selectedLayout."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "S2",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "COLL-021",
+      "action_id": "COLL-021-A001",
+      "old_surface": "onPressed: () => context.backToHorus(),",
+      "new_surface": "Directory / onPressed: () => context.backToHorus(),",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "profiles.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "NONE in this callback site; downstream destination/data behavior is separately inventoried"
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-024",
+      "action_id": "ENRO-024-A001",
+      "old_surface": "onTap: () => context.push('/payment'),",
+      "new_surface": "Finance / onTap: () => context.push('/payment'),",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "push /payment."
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-024",
+      "action_id": "ENRO-024-A002",
+      "old_surface": "onTap: () => _showDownloadSnack(context, isArabic),",
+      "new_surface": "Finance / onTap: () => _showDownloadSnack(context, isArabic),",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_WITH_DOCUMENTED_DEBT",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "NONE — no repository/service call in this handler",
+        "operation": "only “preparing PDF statement” snackbar; no file/export/backend implementation."
+      },
+      "functional_parity": "UI_PRESENT_BACKEND_MISSING",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": "only “preparing PDF statement” snackbar; no file/export/backend implementation."
+    },
+    {
+      "screen_id": "ENRO-024",
+      "action_id": "ENRO-024-A003",
+      "old_surface": "onTap: () {",
+      "new_surface": "Finance / onTap: () {",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "NONE — no repository/service call in this handler",
+        "operation": "sets invoice filter to paid."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-024",
+      "action_id": "ENRO-024-A004",
+      "old_surface": "onTap: () => context.push('/support'),",
+      "new_surface": "Finance / onTap: () => context.push('/support'),",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "push /support."
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-024",
+      "action_id": "ENRO-024-A005",
+      "old_surface": "onTap: a.onTap,",
+      "new_surface": "Finance / onTap: a.onTap,",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "NONE — no repository/service call in this handler",
+        "operation": "forwards parent pay/download/history/help callback."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-024",
+      "action_id": "ENRO-024-A006",
+      "old_surface": "onTap: onTap,",
+      "new_surface": "Finance / onTap: onTap,",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "NONE — no repository/service call in this handler",
+        "operation": "sets invoiceFilterProvider and filteredInvoicesProvider filters locally."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-024",
+      "action_id": "ENRO-024-A007",
+      "old_surface": "onTap: () {",
+      "new_surface": "Finance / onTap: () {",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "NONE — no repository/service call in this handler",
+        "operation": "opens local confirmation dialog."
+      },
+      "functional_parity": "LOCAL_ACTION_COMPLETE",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-024",
+      "action_id": "ENRO-024-A008",
+      "old_surface": "onTap: () => _showPayDialog(context),",
+      "new_surface": "Finance / onTap: () => _showPayDialog(context),",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_WITH_DOCUMENTED_DEBT",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "NONE — no repository/service call in this handler",
+        "operation": "dialog closes and shows coming_soon snackbar; no payment service/RPC/update."
+      },
+      "functional_parity": "UI_PRESENT_BACKEND_MISSING",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": "dialog closes and shows coming_soon snackbar; no payment service/RPC/update."
+    },
+    {
+      "screen_id": "ENRO-024",
+      "action_id": "ENRO-024-A009",
+      "old_surface": "onPressed: () => Navigator.pop(ctx),",
+      "new_surface": "Finance / onPressed: () => Navigator.pop(ctx),",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "Navigator.pop only."
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-024",
+      "action_id": "ENRO-024-A010",
+      "old_surface": "onPressed: () {",
+      "new_surface": "Finance / onPressed: () {",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_WITH_DOCUMENTED_DEBT",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": null,
+        "repository": "NONE — no repository/service call in this handler",
+        "operation": "shows coming_soon snackbar; no payment operation."
+      },
+      "functional_parity": "UI_PRESENT_BACKEND_MISSING",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": "shows coming_soon snackbar; no payment operation."
+    },
+    {
+      "screen_id": "ENRO-024",
+      "action_id": "ENRO-024-A011",
+      "old_surface": "onPressed: () => context.backToHorus(),",
+      "new_surface": "Finance / onPressed: () => context.backToHorus(),",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "context.backToHorus."
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ENRO-024",
+      "action_id": "ENRO-024-A012",
+      "old_surface": "onPressed: () => context.push('/payment'),",
+      "new_surface": "Finance / onPressed: () => context.push('/payment'),",
+      "university_section": "Finance",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": [
+        "finance.read"
+      ],
+      "backend_path": {
+        "provider_controller": null,
+        "provider": "NONE — direct go/push/back callback",
+        "repository": "NONE — route/back navigation only",
+        "operation": "push /invoices."
+      },
+      "functional_parity": "NAVIGATION_COMPLETE",
+      "future_dependency": "BACKEND_DECISION",
+      "legacy_route_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED",
+      "test_evidence": {
+        "coverage": "NO exact screen/action test match located",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ONBO-035",
+      "action_id": "ONBO-035-A003",
+      "old_surface": "Open departments (glass branch)",
+      "new_surface": "Directory / Open departments (glass branch)",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": "profiles.read route admission; backend SELECT RLS applies",
+      "backend_path": {
+        "provider_controller": "legacyCollegeProvider → InstitutionalRepository",
+        "provider": null,
+        "repository": "InstitutionalRepository.getColleges()",
+        "operation": "SELECT colleges and match by id or code"
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "coverage": "NO direct test",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    },
+    {
+      "screen_id": "ONBO-035",
+      "action_id": "ONBO-035-A004",
+      "old_surface": "Open departments (classic branch)",
+      "new_surface": "Directory / Open departments (classic branch)",
+      "university_section": "Directory",
+      "migration_type": "MIGRATED_EXISTING_FUNCTION",
+      "permission_scope": "profiles.read route admission; backend SELECT RLS applies",
+      "backend_path": {
+        "provider_controller": "legacyCollegeProvider → InstitutionalRepository",
+        "provider": null,
+        "repository": "InstitutionalRepository.getColleges()",
+        "operation": "SELECT colleges and match by id or code"
+      },
+      "functional_parity": "BACKEND_PATH_COMPLETE",
+      "future_dependency": "NONE",
+      "legacy_route_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER",
+      "test_evidence": {
+        "coverage": "NO direct test",
+        "test_matches": [],
+        "runtime_e2e_verified": false
+      },
+      "known_debt": null
+    }
+  ],
+  "counts": {
+    "audited_university_screens": 22,
+    "university_user_meaningful_actions": 83,
+    "dashboard_capabilities_assigned_to_university": 17,
+    "current_routes_reconciled": 59,
+    "routes_in_arch1_map": 59,
+    "university_owned_a0_routes": 24
+  },
+  "constraints": {
+    "database_modified": false,
+    "production_used": false,
+    "s2_started": false,
+    "s3_started": false,
+    "user_admin_reintroduced": false
+  },
+  "route_coverage": [
+    {
+      "route": "/action-plan",
+      "screen_id": "ACAD-002",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/attendance",
+      "screen_id": "ACAD-003",
+      "primary_domain": "COURSES",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/courses",
+      "screen_id": "ACAD-004",
+      "primary_domain": "COURSES",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "COURSE LIST ROOT; STATEFUL COURSES BRANCH"
+    },
+    {
+      "route": "/exam-schedule",
+      "screen_id": "ACAD-006",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/grades",
+      "screen_id": "ACAD-007",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "NOT FOUND — no required state; route builds GradesScreen directly.",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/manage-groups",
+      "screen_id": "ACAD-008",
+      "primary_domain": "COURSES",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "state.extra required",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/manage-tas",
+      "screen_id": "ACAD-009",
+      "primary_domain": "COURSES",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "state.extra required",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/professor-chat",
+      "screen_id": "ACAD-010",
+      "primary_domain": "MESSAGES",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "state.extra required",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/professor-dashboard",
+      "screen_id": "ACAD-011",
+      "primary_domain": "COURSES",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "state.extra optional/fallback",
+      "compatibility_behavior": "PATH_AND_OPTIONAL_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/professor-profile",
+      "screen_id": "ACAD-012",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "state.extra required",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/progress",
+      "screen_id": "ACAD-001",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/schedule",
+      "screen_id": "ACAD-005",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/schedule-builder",
+      "screen_id": "ACAD-013",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/specialization-projects",
+      "screen_id": "ACAD-014",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "NOT FOUND — no extra/state required.",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/subject-result",
+      "screen_id": "ACAD-015",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/transcript",
+      "screen_id": "ACAD-016",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/access-pending",
+      "screen_id": "AUTH-017",
+      "primary_domain": "AUTH",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "AuthState/identity state determines redirect; route itself has no extra.",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/forgot-password",
+      "screen_id": "AUTH-018",
+      "primary_domain": "AUTH",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/guest-registration",
+      "screen_id": "AUTH-019",
+      "primary_domain": "AUTH",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "NOT FOUND — no extra/state required.",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/login",
+      "screen_id": "AUTH-020",
+      "primary_domain": "AUTH",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/advisor-approval",
+      "screen_id": "ENRO-022",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/dean-assignment",
+      "screen_id": "ENRO-023",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/invoices",
+      "screen_id": "ENRO-024",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/payment",
+      "screen_id": "ENRO-025",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/registration",
+      "screen_id": "ENRO-026",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/create-post",
+      "screen_id": "FEED-027",
+      "primary_domain": "FEED",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "state.extra optional/fallback",
+      "compatibility_behavior": "PATH_AND_OPTIONAL_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/feed",
+      "screen_id": "FEED-028",
+      "primary_domain": "FEED",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/college-portal",
+      "screen_id": "COLL-021",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "state.extra required",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/control",
+      "screen_id": "HOME-029",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/dashboard",
+      "screen_id": "STUD-058",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/digital-id",
+      "screen_id": "STUD-057",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "state.extra optional/fallback",
+      "compatibility_behavior": "PATH_AND_OPTIONAL_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/home",
+      "screen_id": "HOME-030",
+      "primary_domain": "FEED",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED_THEN_REDIRECT_TO_FEED"
+    },
+    {
+      "route": "/",
+      "screen_id": "WELC-059",
+      "primary_domain": "AUTH",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/academic-staff",
+      "screen_id": "ONBO-033",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "state.extra required",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/college-departments",
+      "screen_id": "ONBO-034",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "state.extra required",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/college-details",
+      "screen_id": "ONBO-035",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "state.extra required",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/colleges-selection",
+      "screen_id": "ONBO-036",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/department-detail",
+      "screen_id": "ONBO-037",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "state.extra required",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/language-selection",
+      "screen_id": "ONBO-038",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/splash",
+      "screen_id": "SPLA-056",
+      "primary_domain": "AUTH",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/staff-rating-detail",
+      "screen_id": "ONBO-039",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "state.extra required",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/submit-rating",
+      "screen_id": "ONBO-041",
+      "primary_domain": "UNIVERSITY",
+      "represented_in_arch1_map": true,
+      "university_route": true,
+      "current_payload": "state.extra required",
+      "compatibility_behavior": "PATH_AND_REQUIRED_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/theme-selection",
+      "screen_id": "ONBO-042",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/transition",
+      "screen_id": "SHAR-054",
+      "primary_domain": "SYSTEM",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "state.extra optional/fallback",
+      "compatibility_behavior": "PATH_AND_OPTIONAL_STATE_EXTRA_RETAINED; SAME_PAYLOAD_BUILDER"
+    },
+    {
+      "route": "/ui-style-selection",
+      "screen_id": "ONBO-040",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/welcome",
+      "screen_id": "WELC-059",
+      "primary_domain": "AUTH",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/about",
+      "screen_id": "SETT-043",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/change-password",
+      "screen_id": "SETT-044",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "NOT FOUND — no extra/state required.",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/privacy-policy",
+      "screen_id": "SETT-045",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/profile",
+      "screen_id": "SETT-046",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/settings",
+      "screen_id": "SETT-047",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/biometrics",
+      "screen_id": "SHAR-051",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/conversations",
+      "screen_id": "MESS-031",
+      "primary_domain": "MESSAGES",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/conversations/:conversationId",
+      "screen_id": "MESS-032",
+      "primary_domain": "MESSAGES",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "Required path parameter `conversationId` comes from selected ConversationRecord.id; route builder reads state.pathParameters.",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/forums",
+      "screen_id": "SHAR-048",
+      "primary_domain": "MESSAGES",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/notifications",
+      "screen_id": "SHAR-049",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/sessions",
+      "screen_id": "SHAR-052",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/support",
+      "screen_id": "SHAR-053",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    },
+    {
+      "route": "/tutorials",
+      "screen_id": "SHAR-055",
+      "primary_domain": "PROFILE_MORE",
+      "represented_in_arch1_map": true,
+      "university_route": false,
+      "current_payload": "none",
+      "compatibility_behavior": "PATH_RETAINED; CURRENT_BUILDER_PRESERVED"
+    }
+  ]
+}

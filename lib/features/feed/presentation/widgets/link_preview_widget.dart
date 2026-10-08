@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:any_link_preview/any_link_preview.dart';
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class LinkPreviewWidget extends StatelessWidget {
@@ -20,35 +21,39 @@ class LinkPreviewWidget extends StatelessWidget {
       link: url,
       displayDirection: UIDirection.uiDirectionHorizontal,
       cache: const Duration(days: 7),
-      backgroundColor: Theme.of(context).cardColor,
+      backgroundColor: Theme.of(context).colorScheme.surface,
       errorWidget: Container(
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(AppSpacing.md),
         decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: Colors.grey.withValues(alpha: 0.2)),
+          color: Theme.of(context).colorScheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(AppRadius.md),
+          border: Border.all(
+            color: Theme.of(context).colorScheme.outlineVariant,
+          ),
         ),
         child: Row(
           children: [
-            const Icon(Icons.link, color: Colors.blue),
+            Icon(Icons.link, color: Theme.of(context).colorScheme.primary),
             const SizedBox(width: 8),
             Expanded(
               child: Text(
                 url,
-                style: const TextStyle(color: Colors.blue),
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.primary,
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
           ],
         ),
       ),
-      boxShadow: const [BoxShadow(blurRadius: 3, color: Colors.black12)],
-      borderRadius: 12,
+      boxShadow: const [],
+      borderRadius: AppRadius.md,
       removeElevation: true,
       onTap: _launchUrl,
       bodyTextOverflow: TextOverflow.ellipsis,
-      titleStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
-      bodyStyle: const TextStyle(fontSize: 12, color: Colors.grey),
+      titleStyle: Theme.of(context).textTheme.titleSmall ?? const TextStyle(),
+      bodyStyle: Theme.of(context).textTheme.bodySmall ?? const TextStyle(),
     );
   }
 }

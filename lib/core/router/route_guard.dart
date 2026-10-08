@@ -4,76 +4,143 @@ const Set<String> publicRoutes = {
   '/splash',
   '/login',
   '/forgot-password',
+  '/',
+  '/welcome',
+  '/language-selection',
+  '/ui-style-selection',
+  '/theme-selection',
+  '/transition',
   '/guest-registration',
 };
 
-/// Route entry points are a client convenience. Database RLS/RPC checks remain
-/// the authority for data access and mutations.
-const Map<String, Set<String>> routePermissions = {
-  '/home': {'profiles.read'},
-  '/colleges-selection': {'profiles.read'},
+/// Root containers expose only the app's domain organization. Feature actions
+/// and every linked destination keep their existing capability checks.
+const Set<String> shellRootRoutes = {'/university', '/more'};
+
+/// Client-side navigation capabilities. Database RLS/RPC remains authoritative.
+const Map<String, Set<RolePermission>> routeCapabilities = {
+  '/university': {},
+  '/more': {},
+  '/home': {RolePermission.viewProfile},
+  '/colleges-selection': {RolePermission.viewProfile},
   '/control': {
-    'courses.manage',
-    'registration.manage',
-    'registration.review',
-    'students.advise',
-    'students.assign_advisor',
+    RolePermission.manageSchedules,
+    RolePermission.manageCourses,
+    RolePermission.manageEnrollments,
+    RolePermission.approveEnrollments,
+    RolePermission.adviseStudents,
+    RolePermission.assignAdvisors,
   },
   '/access-pending': {},
-  '/dashboard': {'grades.read', 'grades.manage', 'students.progress.read'},
-  '/digital-id': {'courses.enroll'},
-  '/college-portal': {'profiles.read'},
-  '/college-details': {'profiles.read'},
-  '/academic-staff': {'profiles.read'},
-  '/college-departments': {'profiles.read'},
-  '/department-detail': {'profiles.read'},
-  '/staff-rating-detail': {'ratings.submit', 'grades.read'},
-  '/submit-rating': {'ratings.submit', 'grades.read'},
-  '/grades': {'grades.read'},
-  '/transcript': {'grades.read'},
-  '/progress': {'grades.read', 'students.progress.read'},
-  '/subject-result': {'grades.read'},
-  '/action-plan': {'grades.read'},
-  '/attendance': {'attendance.read', 'attendance.manage'},
-  '/schedule': {'schedule.read', 'schedules.manage'},
-  '/exam-schedule': {'schedule.read', 'schedules.manage'},
-  '/courses': {'courses.enroll', 'courses.manage'},
-  '/specialization-projects': {'courses.enroll', 'courses.manage'},
-  '/registration': {'courses.enroll', 'registration.manage'},
-  '/advisor-approval': {'registration.review', 'students.advise'},
-  '/dean-assignment': {'students.assign_advisor'},
-  '/payment': {'finance.read'},
-  '/invoices': {'finance.read'},
-  '/professor-dashboard': {'grades.manage', 'courses.manage'},
-  '/professor-profile': {'grades.manage', 'courses.manage'},
-  '/manage-tas': {'teaching_assistants.manage'},
-  '/manage-groups': {'groups.manage'},
-  '/professor-chat': {'forums.access'},
-  '/feed': {'profiles.read', 'forums.access'},
-  '/conversations': {'forums.access'},
-  '/conversations/:conversationId': {'forums.access'},
-  '/create-post': {'posts.create'},
-  '/forums': {'forums.access'},
-  '/settings': {'profiles.self_edit'},
-  '/profile': {'profiles.self_edit'},
-  '/change-password': {'profiles.self_edit'},
-  '/about': {'profiles.read'},
-  '/privacy-policy': {'profiles.read'},
-  '/biometrics': {'profiles.self_edit'},
-  '/sessions': {'profiles.self_edit'},
-  '/notifications': {'notifications.read'},
-  '/support': {'support.submit'},
-  '/tutorials': {'profiles.read'},
+  '/dashboard': {
+    RolePermission.viewGrades,
+    RolePermission.manageGrades,
+    RolePermission.viewStudentProgress,
+  },
+  '/digital-id': {RolePermission.enrollCourses},
+  '/college-portal': {RolePermission.viewProfile},
+  '/college-details': {RolePermission.viewProfile},
+  '/academic-staff': {RolePermission.viewProfile},
+  '/college-departments': {RolePermission.viewProfile},
+  '/department-detail': {RolePermission.viewProfile},
+  '/staff-rating-detail': {
+    RolePermission.submitRatings,
+    RolePermission.viewGrades,
+  },
+  '/submit-rating': {RolePermission.submitRatings, RolePermission.viewGrades},
+  '/grades': {RolePermission.viewGrades},
+  '/transcript': {RolePermission.viewGrades},
+  '/progress': {RolePermission.viewGrades, RolePermission.viewStudentProgress},
+  '/subject-result': {RolePermission.viewGrades},
+  '/action-plan': {RolePermission.viewGrades},
+  '/attendance': {
+    RolePermission.viewAttendance,
+    RolePermission.manageAttendance,
+  },
+  '/schedule': {RolePermission.viewSchedule, RolePermission.manageSchedules},
+  '/schedule-builder': {RolePermission.manageSchedules},
+  '/exam-schedule': {
+    RolePermission.viewSchedule,
+    RolePermission.manageSchedules,
+  },
+  '/courses': {
+    RolePermission.enrollCourses,
+    RolePermission.manageCourses,
+    RolePermission.manageGrades,
+    RolePermission.manageAttendance,
+  },
+  '/specialization-projects': {
+    RolePermission.enrollCourses,
+    RolePermission.manageCourses,
+  },
+  '/registration': {
+    RolePermission.enrollCourses,
+    RolePermission.manageEnrollments,
+  },
+  '/advisor-approval': {
+    RolePermission.approveEnrollments,
+    RolePermission.adviseStudents,
+  },
+  '/dean-assignment': {RolePermission.assignAdvisors},
+  '/payment': {RolePermission.viewFinance},
+  '/invoices': {RolePermission.viewFinance},
+  '/professor-dashboard': {
+    RolePermission.manageGrades,
+    RolePermission.manageCourses,
+  },
+  '/professor-profile': {
+    RolePermission.manageGrades,
+    RolePermission.manageCourses,
+  },
+  '/manage-tas': {RolePermission.manageTAs},
+  '/manage-groups': {RolePermission.manageGroups},
+  '/professor-chat': {RolePermission.accessForums},
+  '/feed': {RolePermission.viewProfile, RolePermission.accessForums},
+  '/conversations': {RolePermission.accessForums},
+  '/conversations/:conversationId': {RolePermission.accessForums},
+  '/create-post': {RolePermission.createPost},
+  '/forums': {RolePermission.accessForums},
+  '/settings': {RolePermission.editOwnProfile},
+  '/profile': {RolePermission.editOwnProfile},
+  '/change-password': {RolePermission.editOwnProfile},
+  '/about': {RolePermission.viewProfile},
+  '/privacy-policy': {RolePermission.viewProfile},
+  '/biometrics': {RolePermission.editOwnProfile},
+  '/sessions': {RolePermission.editOwnProfile},
+  '/notifications': {RolePermission.viewNotifications},
+  '/support': {RolePermission.submitSupportTicket},
+  '/tutorials': {RolePermission.viewProfile},
 };
 
+/// String projection retained for existing navigation-card callers/tests.
+final Map<String, Set<String>> routePermissions = {
+  for (final entry in routeCapabilities.entries)
+    entry.key: entry.value.map((permission) => permission.code).toSet(),
+};
+
+Set<RolePermission>? requiredCapabilitiesForRoute(String path) =>
+    routeCapabilities[path] ??
+    (RegExp(r'^/conversations/[^/]+$').hasMatch(path)
+        ? routeCapabilities['/conversations/:conversationId']
+        : RegExp(r'^/courses/[^/]+(?:/[^/]+)?$').hasMatch(path)
+        ? routeCapabilities['/courses']
+        : null);
+
 bool canAccessRoute(String path, Set<String> permissionCodes) {
-  final requiredPermissions =
-      routePermissions[path] ??
-      (RegExp(r'^/conversations/[^/]+$').hasMatch(path)
-          ? routePermissions['/conversations/:conversationId']
-          : null);
-  if (requiredPermissions == null || requiredPermissions.isEmpty) return false;
-  return requiredPermissions.any(permissionCodes.contains);
+  if (shellRootRoutes.contains(path)) return true;
+  final required = requiredCapabilitiesForRoute(path);
+  if (required == null || required.isEmpty) return false;
+  return required.any(
+    (capability) => permissionCodes.contains(capability.code),
+  );
+}
+
+bool canAccessRouteForState(String path, AuthState authState) {
+  if (!authState.hasRole) return false;
+  if (shellRootRoutes.contains(path)) return true;
+  final required = requiredCapabilitiesForRoute(path);
+  if (required == null || required.isEmpty) return false;
+  return required.any(authState.hasPermission);
 }
 
 String resolveInitialDestination(AuthState authState) {
@@ -81,43 +148,59 @@ String resolveInitialDestination(AuthState authState) {
   if (authState.isLoading) return '/splash';
   if (!authState.hasRole) return '/access-pending';
 
-  final permissions = authState.permissionCodes;
-  if (permissions.contains('profiles.read')) return '/home';
-  if (authState.profile!.roles.any(
-        (role) => role.category == RoleCategory.academicLeadership,
-      ) &&
-      canAccessRoute('/control', permissions)) {
-    return '/control';
+  if (canAccessRouteForState('/feed', authState)) return '/feed';
+  // Teaching permissions open Course Workspace, but preserve the existing
+  // University landing for staff unless they also have student/course-manager
+  // entry rights. Deep links to assigned courses remain guarded separately.
+  if (authState.hasPermission(RolePermission.enrollCourses) ||
+      authState.hasPermission(RolePermission.manageCourses)) {
+    return '/courses';
   }
-  if (permissions.contains('students.advise')) return '/advisor-approval';
-  if (permissions.contains('registration.manage')) return '/registration';
-  if (permissions.contains('grades.manage')) return '/professor-dashboard';
-  if (permissions.contains('grades.read')) return '/dashboard';
-  if (permissions.contains('forums.access')) return '/forums';
-  if (permissions.contains('courses.manage')) return '/courses';
-  if (permissions.contains('courses.enroll')) return '/courses';
+  if (canAccessRouteForState('/conversations', authState)) {
+    return '/conversations';
+  }
+  if ([
+    '/profile',
+    '/settings',
+    '/biometrics',
+    '/sessions',
+    '/notifications',
+    '/support',
+  ].any((path) => canAccessRouteForState(path, authState))) {
+    return '/more';
+  }
+  // A role without a Feed, Courses, or Messages grant still enters the same
+  // university service organization; the landing surface filters its actions.
+  if (authState.permissionCodes.isNotEmpty) return '/university';
   return '/access-pending';
 }
 
-/// Resolves auth-driven navigation transitions; database policies remain the
-/// security boundary for data access and writes.
+/// Resolves auth transitions without permitting stale/loading identity access.
+/// All data authorization continues to be enforced by Supabase RLS/RPC.
 String? redirectForAuthState(String location, AuthState authState) {
   final isPublic = publicRoutes.contains(location);
 
+  if (location == '/splash') {
+    if (authState.isLoading) return null;
+    if (!authState.isAuthenticated) return '/welcome';
+    return resolveInitialDestination(authState);
+  }
+
   if (!authState.isAuthenticated && !isPublic) return '/login';
 
+  if (authState.isAuthenticated &&
+      (location == '/login' || location == '/guest-registration')) {
+    return resolveInitialDestination(authState);
+  }
+
   if (location == '/access-pending') {
-    return authState.isAuthenticated ? null : '/login';
-  }
-
-  if (location == '/splash') return null;
-
-  if (authState.isAuthenticated && location == '/guest-registration') {
+    if (!authState.isAuthenticated) return '/login';
+    if (authState.isLoading || !authState.hasRole) return null;
     return resolveInitialDestination(authState);
   }
 
-  if (authState.isAuthenticated && location == '/login') {
-    return resolveInitialDestination(authState);
+  if (authState.isAuthenticated && authState.isLoading && !isPublic) {
+    return '/splash';
   }
 
   if (authState.isAuthenticated && !isPublic && !authState.hasRole) {
@@ -126,8 +209,9 @@ String? redirectForAuthState(String location, AuthState authState) {
 
   if (authState.isAuthenticated &&
       !isPublic &&
-      !canAccessRoute(location, authState.permissionCodes)) {
-    return resolveInitialDestination(authState);
+      !canAccessRouteForState(location, authState)) {
+    final destination = resolveInitialDestination(authState);
+    return destination == location ? '/access-pending' : destination;
   }
 
   return null;

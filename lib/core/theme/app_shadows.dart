@@ -1,31 +1,33 @@
 import 'package:flutter/material.dart';
 
+/// Concrete elevation recipes for surfaces that need separation.
 abstract final class AppShadows {
-  static const List<BoxShadow> level0 = [];
-  static const level1 = [
-    BoxShadow(color: Color(0x0A101B2A), blurRadius: 4, offset: Offset(0, 1)),
-  ];
-  static const level2 = [
-    BoxShadow(color: Color(0x10101B2A), blurRadius: 10, offset: Offset(0, 3)),
-  ];
-  static const level3 = [
-    BoxShadow(color: Color(0x14101B2A), blurRadius: 18, offset: Offset(0, 6)),
-  ];
-  static const level4 = [
-    BoxShadow(color: Color(0x1A101B2A), blurRadius: 28, offset: Offset(0, 10)),
+  static const none = <BoxShadow>[];
+
+  static const level1 = <BoxShadow>[
+    BoxShadow(color: Color(0x120A1730), blurRadius: 8, offset: Offset(0, 2)),
   ];
 
-  static List<BoxShadow> forLevel(int level, {bool dark = false}) {
-    final shadows = switch (level.clamp(0, 4)) {
-      0 => level0,
+  static const level2 = <BoxShadow>[
+    BoxShadow(color: Color(0x1A0A1730), blurRadius: 16, offset: Offset(0, 6)),
+  ];
+
+  static const level3 = <BoxShadow>[
+    BoxShadow(color: Color(0x240A1730), blurRadius: 28, offset: Offset(0, 12)),
+  ];
+
+  static const premium = <BoxShadow>[
+    BoxShadow(color: Color(0x331B3A6B), blurRadius: 36, offset: Offset(0, 16)),
+  ];
+
+  static List<BoxShadow> forBrightness(Brightness brightness, {int level = 1}) {
+    if (brightness == Brightness.dark) return none;
+    return switch (level) {
+      <= 0 => none,
       1 => level1,
       2 => level2,
       3 => level3,
-      _ => level4,
+      _ => premium,
     };
-    if (!dark) return shadows;
-    return shadows
-        .map((shadow) => shadow.copyWith(color: const Color(0x50000000)))
-        .toList(growable: false);
   }
 }

@@ -1,522 +1,229 @@
 part of 'settings_screen.dart';
 
 extension _SettingsScreenSections on _SettingsScreenState {
-  Widget _buildImmersiveHeader(BuildContext context, bool isArabic) {
-    final auth = ref.watch(authControllerProvider);
-    final themeColor = Theme.of(context).primaryColor;
-
-    return SliverAppBar(
-      expandedHeight: 280,
-      pinned: true,
-      stretch: true,
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      leading: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Container(
-          decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.25),
-            shape: BoxShape.circle,
-          ),
-          child: IconButton(
-            icon: const Icon(LucideIcons.arrowLeft),
-            color: Theme.of(context).colorScheme.onSurface,
-            onPressed: () {
-              context.go('/home');
-            },
-          ),
-        ),
-      ),
-      flexibleSpace: FlexibleSpaceBar(
-        stretchModes: const [StretchMode.zoomBackground],
-        background: Stack(
-          fit: StackFit.expand,
-          children: [
-            Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                  colors: [
-                    AppColors.navy800,
-                    AppColors.navy700,
-                    AppColors.navy950,
-                  ],
-                  stops: const [0.0, 0.5, 1.0],
-                ),
-              ),
-            ),
-            Positioned(
-              right: isArabic ? null : -60,
-              left: isArabic ? -60 : null,
-              top: -60,
-              child: IgnorePointer(
-                child: Container(
-                  width: 220,
-                  height: 220,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    gradient: RadialGradient(
-                      colors: [
-                        AppColors.gold500.withValues(alpha: 0.12),
-                        Colors.transparent,
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            Positioned(
-              right: isArabic ? null : -40,
-              left: isArabic ? -40 : null,
-              top: -40,
-              child: IgnorePointer(
-                child: Opacity(
-                  opacity: 0.07,
-                  child: Icon(
-                    LucideIcons.settings,
-                    size: 260,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-              ),
-            ),
-            SafeArea(
-              child: SingleChildScrollView(
-                physics: NeverScrollableScrollPhysics(),
-                reverse: true,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    GestureDetector(
-                      onTap: () => context.push('/profile'),
-                      child: Hero(
-                        tag: 'profile_avatar_settings',
-                        child: Stack(
-                          children: [
-                            Container(
-                              padding: const EdgeInsets.all(4),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                gradient: LinearGradient(
-                                  colors: [AppColors.gold400, themeColor],
-                                  begin: Alignment.topLeft,
-                                  end: Alignment.bottomRight,
-                                ),
-                                boxShadow: [
-                                  BoxShadow(
-                                    color: themeColor.withValues(alpha: 0.45),
-                                    blurRadius: 30,
-                                    spreadRadius: 5,
-                                  ),
-                                ],
-                              ),
-                              child: Container(
-                                padding: const EdgeInsets.all(3),
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: AppColors.navy950,
-                                ),
-                                child: CircleAvatar(
-                                  radius: 60,
-                                  backgroundColor: Colors.white.withValues(
-                                    alpha: 0.08,
-                                  ),
-                                  backgroundImage:
-                                      auth.profile?.avatarUrl != null
-                                      ? NetworkImage(auth.profile!.avatarUrl!)
-                                      : null,
-                                  child: auth.profile?.avatarUrl == null
-                                      ? Icon(
-                                          LucideIcons.userCircle2,
-                                          size: 55,
-                                          color: Theme.of(context)
-                                              .colorScheme
-                                              .onSurface
-                                              .withValues(alpha: 0.7),
-                                        )
-                                      : null,
-                                ),
-                              ),
-                            ).animate().scale(
-                              duration: 600.ms,
-                              curve: Curves.easeOutBack,
-                            ),
-
-                            Positioned(
-                              bottom: 2,
-                              right: 2,
-                              child: Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                  color: themeColor,
-                                  shape: BoxShape.circle,
-                                  border: Border.all(
-                                    color:
-                                        (Theme.of(context).cardTheme.color ??
-                                        Theme.of(context).cardColor),
-                                    width: 2.5,
-                                  ),
-                                ),
-                                child: Icon(
-                                  LucideIcons.camera,
-                                  size: 16,
-                                  color: Theme.of(
-                                    context,
-                                  ).colorScheme.onSurface,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                    SizedBox(height: 14),
-                    Text(
-                          auth.profile?.fullName ?? t.settings.user,
-                          style: TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.w900,
-                            color: Theme.of(context).colorScheme.onSurface,
-                            letterSpacing: -0.5,
-                          ),
-                        )
-                        .animate()
-                        .fadeIn(delay: 200.ms)
-                        .slideY(begin: 0.2, end: 0),
-                    SizedBox(height: 4),
-                    Text(
-                          auth.user?.email ?? '',
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.onSurface.withValues(alpha: 0.55),
-                          ),
-                        )
-                        .animate()
-                        .fadeIn(delay: 300.ms)
-                        .slideY(begin: 0.2, end: 0),
-                    SizedBox(height: 12),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 14,
-                        vertical: 6,
-                      ),
-                      decoration: BoxDecoration(
-                        color: themeColor.withValues(alpha: 0.2),
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: themeColor.withValues(alpha: 0.35),
-                        ),
-                      ),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Icon(
-                            LucideIcons.shield,
-                            size: 13,
-                            color: AppColors.gold400,
-                          ),
-                          SizedBox(width: 7),
-                          Text(
-                            auth.role.displayName(
-                              isArabic:
-                                  LocaleSettings.currentLocale == AppLocale.ar,
-                            ),
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: Theme.of(context).colorScheme.onSurface,
-                              fontWeight: FontWeight.w600,
-                              letterSpacing: 0.8,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ).animate().fadeIn(delay: 400.ms).scale(),
-                    const SizedBox(height: 24),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSectionHeader(String title, IconData icon) {
-    final primaryColor = Theme.of(context).primaryColor;
-    return Padding(
-      padding: const EdgeInsets.only(left: 4, right: 4, bottom: 12),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(7),
-            decoration: BoxDecoration(
-              color: primaryColor.withValues(alpha: 0.15),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Icon(icon, size: 16, color: primaryColor),
-          ),
-          SizedBox(width: 10),
-          Text(
-            title,
-            style: TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w800,
-              color: Theme.of(context).textTheme.bodyLarge?.color,
-              letterSpacing: 0.5,
-            ),
-          ),
-        ],
-      ).animate().fadeIn().slideX(begin: -0.1, end: 0),
-    );
-  }
+  Widget _buildSectionHeader(String title, IconData icon) => Padding(
+    padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
+    child: Row(
+      children: [
+        Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
+        const SizedBox(width: 10),
+        Text(title, style: Theme.of(context).textTheme.titleMedium),
+      ],
+    ),
+  );
 
   Widget _buildAccountSection(
     BuildContext context,
     bool isArabic,
     bool isGlass,
-  ) {
-    return GlassContainer(
-      padding: EdgeInsets.zero,
-      borderRadius: BorderRadius.circular(22),
-      border: Border.all(
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.08),
-      ),
-      child: Column(
-        children: [
-          _buildSettingItem(
-            context: context,
-            icon: LucideIcons.userCog,
-            iconColor: AppColors.navy500,
-            title: t.extracted.edit_profile,
-            subtitle: t.extracted.update_your_personal_info_and_photo,
-            isGlass: isGlass,
-            onTap: () => context.push('/profile'),
-          ),
-          _divider(context),
-          _buildSettingItem(
-            context: context,
-            icon: LucideIcons.unlock,
-            iconColor: AppColors.gold500,
-            title: t.extracted.password_recovery,
-            subtitle: t.extracted.send_password_recovery_link_to_your_emai,
-            isGlass: isGlass,
-            onTap: () => context.push('/forgot-password'),
-          ),
-        ],
-      ),
-    ).animate().fadeIn(delay: 100.ms).slideY(begin: 0.08, end: 0);
-  }
+  ) => HorusCard(
+    padding: EdgeInsets.zero,
+    child: Column(
+      children: [
+        _buildSettingItem(
+          context: context,
+          icon: LucideIcons.userCog,
+          title: t.extracted.edit_profile,
+          subtitle: t.extracted.update_your_personal_info_and_photo,
+          isGlass: false,
+          onTap: () => context.push('/profile'),
+        ),
+        _divider(context),
+        _buildSettingItem(
+          context: context,
+          icon: LucideIcons.lockKeyhole,
+          title: t.shared.change_password,
+          subtitle: t.shared.update_your_login_credentials,
+          isGlass: false,
+          onTap: () => context.push('/change-password'),
+        ),
+        _divider(context),
+        _buildSettingItem(
+          context: context,
+          icon: LucideIcons.keyRound,
+          title: t.auth.login.forgot_password,
+          subtitle: t.shared.update_your_login_credentials,
+          isGlass: false,
+          onTap: () => context.push('/forgot-password'),
+        ),
+        _divider(context),
+        _buildSettingItem(
+          context: context,
+          icon: LucideIcons.shield,
+          title: t.security.title,
+          subtitle: t.shared.device_management,
+          isGlass: false,
+          onTap: () => context.push('/biometrics'),
+        ),
+      ],
+    ),
+  );
 
   Widget _buildAppearanceSection(
     BuildContext context,
     bool isArabic,
     bool isGlass,
-  ) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Consumer(
-          builder: (context, ref, _) {
-            final themeValue = ref.watch(themeControllerProvider);
-            final mode = themeValue.value ?? ThemeMode.system;
-            return SegmentedButton<ThemeMode>(
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(
-                  value: ThemeMode.system,
-                  icon: const Icon(LucideIcons.monitor, size: 18),
-                  label: Text(t.extracted.system_appearance),
-                ),
-                ButtonSegment(
-                  value: ThemeMode.light,
-                  icon: const Icon(LucideIcons.sun, size: 18),
-                  label: Text(t.onboarding.theme.light),
-                ),
-                ButtonSegment(
-                  value: ThemeMode.dark,
-                  icon: const Icon(LucideIcons.moon, size: 18),
-                  label: Text(t.onboarding.theme.dark),
-                ),
-              ],
-              selected: {mode},
-              onSelectionChanged: (selection) async {
-                HapticFeedback.selectionClick();
-                await ref
-                    .read(themeControllerProvider.notifier)
-                    .setTheme(selection.first);
+  ) => Consumer(
+    builder: (context, ref, _) {
+      final mode = ref.watch(themeControllerProvider).value ?? ThemeMode.system;
+      return HorusCard(
+        padding: EdgeInsets.zero,
+        child: Column(
+          children: [
+            RadioGroup<ThemeMode>(
+              groupValue: mode,
+              onChanged: (value) {
+                if (value != null) {
+                  HapticFeedback.selectionClick();
+                  ref.read(themeControllerProvider.notifier).setTheme(value);
+                }
               },
-            );
-          },
+              child: Column(
+                children: [
+                  _themeModeOption(
+                    ThemeMode.system,
+                    t.extracted.system_appearance,
+                    Icons.settings_suggest_outlined,
+                  ),
+                  _divider(context),
+                  _themeModeOption(
+                    ThemeMode.light,
+                    t.onboarding.light_mode,
+                    Icons.light_mode_outlined,
+                  ),
+                  _divider(context),
+                  _themeModeOption(
+                    ThemeMode.dark,
+                    t.onboarding.dark_mode,
+                    Icons.dark_mode_outlined,
+                  ),
+                ],
+              ),
+            ),
+            _divider(context),
+            SwitchListTile.adaptive(
+              secondary: const Icon(Icons.battery_saver_outlined),
+              title: Text(t.extracted.battery_saver_mode),
+              subtitle: Text(t.extracted.disable_complex_visual_effects),
+              value: ref.watch(lowPerformanceControllerProvider),
+              onChanged: (_) {
+                HapticFeedback.selectionClick();
+                ref.read(lowPerformanceControllerProvider.notifier).toggle();
+              },
+            ),
+          ],
         ),
-      ),
-    );
-  }
+      );
+    },
+  );
+
+  Widget _themeModeOption(ThemeMode option, String label, IconData icon) =>
+      RadioListTile<ThemeMode>(
+        value: option,
+        title: Text(label),
+        secondary: Icon(icon),
+      );
 
   Widget _buildNotificationsSection(
     BuildContext context,
     bool isArabic,
     bool isGlass,
-  ) {
-    return GlassContainer(
-      padding: EdgeInsets.zero,
-      borderRadius: BorderRadius.circular(22),
-      border: Border.all(
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.08),
-      ),
-      child: Column(
-        children: [
-          _buildSettingItem(
-            context: context,
-            icon: LucideIcons.bellRing,
-            iconColor: AppColors.navy500,
-            title: t.extracted.app_notifications,
-            subtitle: _notificationsEnabled
-                ? (t.extracted.notifications_are_active)
-                : (t.extracted.notifications_are_off),
-            isGlass: isGlass,
-            trailing: _buildSwitch(
-              value: _notificationsEnabled,
-              onChanged: _toggleNotifications,
-              activeColor: Theme.of(context).colorScheme.primary,
-            ),
+  ) => HorusCard(
+    padding: EdgeInsets.zero,
+    child: Column(
+      children: [
+        _buildSettingItem(
+          context: context,
+          icon: LucideIcons.bellRing,
+          title: t.extracted.app_notifications,
+          subtitle: _notificationsEnabled
+              ? t.extracted.notifications_are_active
+              : t.extracted.notifications_are_off,
+          isGlass: false,
+          trailing: Switch.adaptive(
+            value: _notificationsEnabled,
+            onChanged: _toggleNotifications,
           ),
-          _divider(context),
-          _buildSettingItem(
-            context: context,
-            icon: LucideIcons.bell,
-            iconColor: AppColors.gold500,
-            title: t.extracted.notification_center,
-            subtitle: t.extracted.view_all_your_notifications,
-            isGlass: isGlass,
-            onTap: () => context.push('/notifications'),
-          ),
-          _divider(context),
-          _buildSettingItem(
-            context: context,
-            icon: LucideIcons.bellDot,
-            iconColor: AppColors.gold500,
-            title: t.extracted.test_notification,
-            subtitle: t.extracted.send_a_test_notification,
-            isGlass: isGlass,
-            onTap: () {
-              HapticFeedback.lightImpact();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Row(
-                    children: [
-                      Icon(
-                        LucideIcons.bellRing,
-                        color: Theme.of(context).colorScheme.onSurface,
-                        size: 18,
-                      ),
-                      SizedBox(width: 12),
-                      Text(
-                        t.extracted.test_notification_sent,
-                        style: TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                    ],
-                  ),
-                  backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-                  behavior: SnackBarBehavior.floating,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  margin: const EdgeInsets.all(16),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-    ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.08, end: 0);
+        ),
+        _divider(context),
+        _buildSettingItem(
+          context: context,
+          icon: LucideIcons.bell,
+          title: t.extracted.notification_center,
+          subtitle: t.extracted.view_all_your_notifications,
+          isGlass: false,
+          onTap: () => context.push('/notifications'),
+        ),
+        _divider(context),
+        _buildSettingItem(
+          context: context,
+          icon: LucideIcons.bellDot,
+          title: t.extracted.test_notification,
+          subtitle: t.extracted.send_a_test_notification,
+          isGlass: false,
+          onTap: () => _showTestNotificationMessage(context),
+        ),
+      ],
+    ),
+  );
+
+  void _showTestNotificationMessage(BuildContext context) {
+    HapticFeedback.lightImpact();
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(t.extracted.test_notification_sent)));
   }
 
   Widget _buildLanguageSection(
     BuildContext context,
     bool isArabic,
     bool isGlass,
-  ) {
-    return GlassContainer(
-      padding: EdgeInsets.zero,
-      borderRadius: BorderRadius.circular(22),
-      border: Border.all(
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.08),
-      ),
-      child: _buildSettingItem(
-        context: context,
-        icon: LucideIcons.languages,
-        iconColor: AppColors.navy500,
-        title: t.extracted.app_language,
-        subtitle: _getLanguageName(LocaleSettings.currentLocale.languageCode),
-        isGlass: isGlass,
-        onTap: () => _showLanguageSelector(context, ref),
-      ),
-    ).animate().fadeIn(delay: 250.ms).slideY(begin: 0.08, end: 0);
-  }
+  ) => HorusCard(
+    padding: EdgeInsets.zero,
+    child: _buildSettingItem(
+      context: context,
+      icon: LucideIcons.languages,
+      title: t.extracted.app_language,
+      subtitle: _getLanguageName(LocaleSettings.currentLocale.languageCode),
+      isGlass: false,
+      onTap: () => _showLanguageSelector(context, ref),
+    ),
+  );
 
   Widget _buildSupportSection(
     BuildContext context,
     bool isArabic,
     bool isGlass,
-  ) {
-    return GlassContainer(
-      padding: EdgeInsets.zero,
-      borderRadius: BorderRadius.circular(22),
-      border: Border.all(
-        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.08),
-      ),
-      child: Column(
-        children: [
-          _buildSettingItem(
-            context: context,
-            icon: LucideIcons.lifeBuoy,
-            iconColor: AppColors.navy500,
-            title: t.extracted.support_center,
-            subtitle: t.extracted.get_help_and_resolve_any_issues,
-            isGlass: isGlass,
-            onTap: () => _showSupportDialog(context, isArabic),
-          ),
-          _divider(context),
-
-          _buildSettingItem(
-            context: context,
-            icon: LucideIcons.messageSquare,
-            iconColor: AppColors.navy500,
-            title: t.extracted.send_feedback,
-            subtitle: t.extracted.share_your_thoughts_to_help_improve_the,
-            isGlass: isGlass,
-            onTap: () => _showFeedbackDialog(context, isArabic, isGlass),
-          ),
-          _divider(context),
-
-          _buildSettingItem(
-            context: context,
-            icon: LucideIcons.star,
-            iconColor: AppColors.gold500,
-            title: t.extracted.rate_the_app,
-            subtitle: t.extracted.your_support_matters,
-            isGlass: isGlass,
-            onTap: () {
-              HapticFeedback.lightImpact();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(t.extracted.thank_you_for_your_support),
-                  backgroundColor: Colors.amberAccent.shade700,
-                  behavior: SnackBarBehavior.floating,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  margin: const EdgeInsets.all(16),
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-    ).animate().fadeIn(delay: 300.ms).slideY(begin: 0.08, end: 0);
-  }
+  ) => HorusCard(
+    padding: EdgeInsets.zero,
+    child: Column(
+      children: [
+        _buildSettingItem(
+          context: context,
+          icon: LucideIcons.lifeBuoy,
+          title: t.support.title,
+          subtitle: t.extracted.how_can_we_help_you,
+          isGlass: false,
+          onTap: () => context.push('/support'),
+        ),
+        _divider(context),
+        _buildSettingItem(
+          context: context,
+          icon: LucideIcons.contact,
+          title: t.extracted.support_center,
+          subtitle: t.extracted.how_can_we_help_you,
+          isGlass: false,
+          onTap: () => _showSupportDialog(context, isArabic),
+        ),
+        _divider(context),
+        _buildSettingItem(
+          context: context,
+          icon: LucideIcons.messageSquare,
+          title: t.extracted.send_feedback,
+          isGlass: false,
+          onTap: () => _showFeedbackDialog(context, isArabic, false),
+        ),
+      ],
+    ),
+  );
 }

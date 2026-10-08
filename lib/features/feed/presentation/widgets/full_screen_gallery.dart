@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:photo_view/photo_view_gallery.dart';
 import 'package:horus/features/feed/presentation/widgets/video_feed_item.dart';
@@ -45,14 +46,14 @@ class _FullScreenGalleryState extends State<FullScreenGallery> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: AppColors.neutral900,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: AppColors.white),
         title: Text(
           '${currentIndex + 1} / ${widget.mediaUrls.length}',
-          style: const TextStyle(color: Colors.white, fontSize: 16),
+          style: const TextStyle(color: AppColors.white, fontSize: 16),
         ),
       ),
       extendBodyBehindAppBar: true,
@@ -81,9 +82,10 @@ class _FullScreenGalleryState extends State<FullScreenGallery> {
           }
         },
         itemCount: widget.mediaUrls.length,
-        loadingBuilder: (context, event) =>
-            const Center(child: CircularProgressIndicator(color: Colors.white)),
-        backgroundDecoration: const BoxDecoration(color: Colors.black),
+        loadingBuilder: (context, event) => const Center(
+          child: CircularProgressIndicator(color: AppColors.white),
+        ),
+        backgroundDecoration: const BoxDecoration(color: AppColors.neutral900),
         pageController: pageController,
         onPageChanged: onPageChanged,
       ),

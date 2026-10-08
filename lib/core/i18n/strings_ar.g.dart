@@ -46,7 +46,6 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsAuthAr auth = _TranslationsAuthAr._(_root);
 	@override late final _TranslationsHomeAr home = _TranslationsHomeAr._(_root);
 	@override late final _TranslationsFeedAr feed = _TranslationsFeedAr._(_root);
-	@override late final _TranslationsDashboardAr dashboard = _TranslationsDashboardAr._(_root);
 	@override late final _TranslationsSettingsAr settings = _TranslationsSettingsAr._(_root);
 	@override late final _TranslationsCollegesAr colleges = _TranslationsCollegesAr._(_root);
 	@override late final _TranslationsTranscriptAr transcript = _TranslationsTranscriptAr._(_root);
@@ -55,6 +54,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSubjectResultsAr subject_results = _TranslationsSubjectResultsAr._(_root);
 	@override late final _TranslationsActionPlanAr action_plan = _TranslationsActionPlanAr._(_root);
 	@override late final _TranslationsCoursesAr courses = _TranslationsCoursesAr._(_root);
+	@override late final _TranslationsCourseWorkspaceAr course_workspace = _TranslationsCourseWorkspaceAr._(_root);
 	@override late final _TranslationsScheduleAr schedule = _TranslationsScheduleAr._(_root);
 	@override late final _TranslationsExamScheduleAr exam_schedule = _TranslationsExamScheduleAr._(_root);
 	@override late final _TranslationsAttendanceAr attendance = _TranslationsAttendanceAr._(_root);
@@ -66,6 +66,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSecurityAr security = _TranslationsSecurityAr._(_root);
 	@override late final _TranslationsTutorialsAr tutorials = _TranslationsTutorialsAr._(_root);
 	@override late final _TranslationsForumsAr forums = _TranslationsForumsAr._(_root);
+	@override late final _TranslationsStaffRatingsAr staff_ratings = _TranslationsStaffRatingsAr._(_root);
 	@override late final _TranslationsProfessorAr professor = _TranslationsProfessorAr._(_root);
 	@override late final _TranslationsRolesAr roles = _TranslationsRolesAr._(_root);
 	@override late final _TranslationsExtractedAr extracted = _TranslationsExtractedAr._(_root);
@@ -73,7 +74,6 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsEnrollmentAr enrollment = _TranslationsEnrollmentAr._(_root);
 	@override late final _TranslationsSharedAr shared = _TranslationsSharedAr._(_root);
 	@override late final _TranslationsStudentsAr students = _TranslationsStudentsAr._(_root);
-	@override late final _TranslationsControlAr control = _TranslationsControlAr._(_root);
 	@override late final _TranslationsMessagingAr messaging = _TranslationsMessagingAr._(_root);
 }
 
@@ -100,6 +100,27 @@ class _TranslationsNavigationAr extends TranslationsNavigationEn {
 	// Translations
 	@override String get more => 'المزيد';
 	@override String get university => 'الجامعة';
+	@override String get feed => 'المنشورات';
+	@override String get messages => 'الرسائل';
+	@override String get courses => 'المقررات';
+	@override String get university_academic => 'الشؤون الأكاديمية';
+	@override String get university_services => 'الخدمات';
+	@override String get university_operations => 'العمليات المؤسسية';
+	@override String get profile_identity => 'الهوية';
+	@override String get profile_settings => 'الإعدادات';
+	@override String get profile_security => 'الأمان';
+	@override String get profile_help => 'المساعدة';
+	@override String get view_profile => 'الملف الشخصي';
+	@override String get digital_id => 'الهوية الرقمية';
+	@override String get active_sessions => 'الجلسات النشطة';
+	@override String get about => 'حول التطبيق';
+	@override String get app_navigation => 'التنقل الرئيسي';
+	@override String get destination_unavailable => 'هذا القسم غير متاح للصلاحيات الحالية.';
+	@override String get advisor_assignments => 'تكليف المرشدين';
+	@override String get university_academic_records => 'السجلات الأكاديمية';
+	@override String get university_finance => 'الشؤون المالية';
+	@override String get university_directory => 'الكليات والأقسام';
+	@override String get university_scheduling => 'الجدولة';
 }
 
 // Path: welcome
@@ -160,6 +181,7 @@ class _TranslationsAuthAr extends TranslationsAuthEn {
 	@override late final _TranslationsAuthForgotPasswordAr forgot_password = _TranslationsAuthForgotPasswordAr._(_root);
 	@override String get back => 'خلف';
 	@override String get choose_account_recovery_method => 'اختر طريقة استرداد الحساب';
+	@override late final _TranslationsAuthPasswordPolicyAr password_policy = _TranslationsAuthPasswordPolicyAr._(_root);
 }
 
 // Path: home
@@ -191,19 +213,50 @@ class _TranslationsFeedAr extends TranslationsFeedEn {
 	@override String get likes => 'إعجابات';
 	@override String get caption_sample => 'هذا مثال لشرح المنشور';
 	@override String get hours_ago => 'منذ ساعتين';
-}
-
-// Path: dashboard
-class _TranslationsDashboardAr extends TranslationsDashboardEn {
-	_TranslationsDashboardAr._(TranslationsAr root) : this._root = root, super.internal(root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override late final _TranslationsDashboardIdCardAr id_card = _TranslationsDashboardIdCardAr._(_root);
-	@override late final _TranslationsDashboardSectionsAr sections = _TranslationsDashboardSectionsAr._(_root);
-	@override late final _TranslationsDashboardItemsAr items = _TranslationsDashboardItemsAr._(_root);
-	@override late final _TranslationsDashboardLabelsAr labels = _TranslationsDashboardLabelsAr._(_root);
+	@override String get title => 'المنشورات';
+	@override String get latestUpdates => 'آخر التحديثات';
+	@override String get searchUnavailable => 'البحث في المنشورات غير متاح حالياً';
+	@override String get filterUnavailable => 'تصفية المنشورات غير متاحة حالياً';
+	@override String get createPost => 'إنشاء منشور';
+	@override String get addImage => 'إضافة صور';
+	@override String get addVideo => 'إضافة فيديو';
+	@override String get emptyTitle => 'لا توجد منشورات بعد';
+	@override String get emptyMessage => 'كن أول من يشارك شيئاً مع مجتمع الجامعة.';
+	@override String get officialAnnouncement => 'إعلان رسمي';
+	@override String get userFallback => 'مستخدم';
+	@override String get collegeFallback => 'الكلية';
+	@override String get showMore => 'عرض المزيد';
+	@override String get showLess => 'عرض أقل';
+	@override String get like => 'إعجاب';
+	@override String get comment => 'تعليق';
+	@override String get comments => 'تعليقات';
+	@override String get shareUnavailable => 'المشاركة غير متاحة حالياً';
+	@override String get nonAuthorOptionsUnavailable => 'خيارات هذا المنشور غير متاحة.';
+	@override String get share => 'مشاركة';
+	@override String get mediaUnavailable => 'الوسائط غير متاحة';
+	@override String get openMedia => 'فتح الوسائط';
+	@override String get deletePostTitle => 'حذف المنشور؟';
+	@override String get deletePostConfirmation => 'هل تريد بالتأكيد حذف هذا المنشور؟';
+	@override String get commentsTitle => 'التعليقات';
+	@override String get noComments => 'لا توجد تعليقات بعد';
+	@override String get firstComment => 'كن أول من يعلق.';
+	@override String get addComment => 'أضف تعليقاً';
+	@override String get submitComment => 'إرسال التعليق';
+	@override String get shareThoughts => 'شارك تحديثاً مع مجتمع الجامعة…';
+	@override String get roleRector => 'رئيس الجامعة';
+	@override String get roleDean => 'عميد';
+	@override String get roleProfessor => 'أستاذ';
+	@override String get roleTa => 'معيد';
+	@override String get roleStudent => 'طالب';
+	@override String get postingAsAnnouncement => 'النشر كإعلان رسمي';
+	@override String get publicAudience => 'عام';
+	@override String get asCollege => 'باسم الكلية';
+	@override String get mention => 'ذكر';
+	@override String get chooseCollege => 'اختر كلية';
+	@override String get department => 'القسم';
+	@override String get manualLinkHint => 'الصق رابطاً';
+	@override String get contentHint => 'شارك تحديثاً مع مجتمع الجامعة…';
+	@override String get addToPost => 'إضافة إلى المنشور';
 }
 
 // Path: settings
@@ -223,12 +276,11 @@ class _TranslationsSettingsAr extends TranslationsSettingsEn {
 	@override String get horus_university => 'جامعة حورس – مصر';
 	@override String get developer => 'المطور';
 	@override String get platform => 'منصة';
-	@override String get hue_portal_is_a_comprehensive_ => 'بوابة حورس هي نظام إدارة جامعي ذكي شامل.';
+	@override String get horus_app_description => 'حورس هو التطبيق الرسمي للخدمات الأكاديمية والحياة الجامعية.';
 	@override String get backend => 'الخلفية';
 	@override String get change_password => 'تغيير كلمة المرور';
 	@override String get passwords_do_not_match => 'كلمات المرور غير متطابقة';
 	@override String get enter_your_new_password => 'أدخل كلمة المرور الجديدة أدناه';
-	@override String get password_must_be_at_least_6_ch => 'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل';
 	@override String get confirm_password => 'تأكيد كلمة المرور';
 	@override String get privacy_policy => 'سياسة الخصوصية';
 	@override String get password_changed_successfully => 'تم تغيير كلمة المرور بنجاح';
@@ -368,10 +420,49 @@ class _TranslationsCoursesAr extends TranslationsCoursesEn {
 
 	// Translations
 	@override String get title => 'مقرراتي';
+	@override String get no_courses_available => 'لا توجد مقررات متاحة حالياً.';
 	@override String get enrolled => 'المسجلة';
 	@override String get available => 'المتاحة';
 	@override String get instructor => 'المحاضر';
 	@override String get schedule => 'الموعد';
+}
+
+// Path: course_workspace
+class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
+	_TranslationsCourseWorkspaceAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get overview => 'نظرة عامة';
+	@override String get posts => 'المنشورات والإعلانات';
+	@override String get materials => 'المواد والملفات';
+	@override String get assignments => 'الواجبات';
+	@override String get attendance => 'الحضور';
+	@override String get grades => 'الدرجات';
+	@override String get schedule => 'جدول المقرر';
+	@override String get exams => 'اختبارات المقرر';
+	@override String get people => 'الأشخاص';
+	@override String get groups => 'المجموعات والشعب';
+	@override String get not_available => 'هذا القسم من المقرر غير متاح في الإصدار الحالي.';
+	@override String get access_denied => 'المقرر غير متاح أو ليس لديك صلاحية الوصول إليه.';
+	@override String get no_announcements => 'لا توجد إعلانات لهذا المقرر بعد.';
+	@override String get no_materials => 'لا توجد مواد لهذا المقرر بعد.';
+	@override String get no_schedule => 'لا توجد محاضرات مجدولة لهذا المقرر في الفصل الحالي.';
+	@override String get no_exams => 'لا توجد اختبارات مجدولة لهذا المقرر في الفصل الحالي.';
+	@override String get upload_material => 'رفع مادة';
+	@override String get legacy_scope_notice => 'تستخدم شاشات الإدارة الحالية نطاق ملفك التدريسي ولا تصفي السجلات حسب هذا المقرر بعد.';
+	@override String get registered_section => 'المجموعة والشعبة المسجل بهما';
+	@override String get exam_midterm => 'اختبار منتصف الفصل';
+	@override String get exam_final => 'الاختبار النهائي';
+	@override String get exam_quiz => 'اختبار قصير';
+	@override String get exam_makeup => 'اختبار تعويضي';
+	@override String get exam_unknown => 'اختبار';
+	@override String get no_courses => 'لا توجد مقررات متاحة لحسابك حالياً.';
+	@override late final _TranslationsCourseWorkspaceS2GradesAr s2_grades = _TranslationsCourseWorkspaceS2GradesAr._(_root);
+	@override String get open_material => 'فتح الملف';
+	@override String get download_material => 'تنزيل الملف';
+	@override String get file_action_failed => 'تعذر فتح الملف أو تنزيله. حاول مجددًا.';
 }
 
 // Path: schedule
@@ -564,6 +655,24 @@ class _TranslationsForumsAr extends TranslationsForumsEn {
 
 	// Translations
 	@override String get title => 'المنتديات';
+	@override String get no_forums => 'لا توجد منتديات متاحة.';
+}
+
+// Path: staff_ratings
+class _TranslationsStaffRatingsAr extends TranslationsStaffRatingsEn {
+	_TranslationsStaffRatingsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String experience_prompt({required Object name}) => 'كيف كانت تجربتك مع ${name}؟';
+	@override String get general_performance => 'الأداء العام';
+	@override String get general_performance_help => 'أسلوب التدريس والتواصل والتوافر.';
+	@override String get curriculum_quality => 'جودة المنهج';
+	@override String get curriculum_quality_help => 'تحديث المواد ومدى ملاءمتها وتنظيمها.';
+	@override String get optional_comments => 'تعليقات اختيارية';
+	@override String get comment_hint => 'شارك تفاصيل إضافية...';
+	@override String rating_value({required Object rating}) => '${rating} من 5';
 }
 
 // Path: professor
@@ -573,7 +682,6 @@ class _TranslationsProfessorAr extends TranslationsProfessorEn {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get dashboard_title => 'لوحة تحكم الدكتور';
 	@override String welcome_back_name({required Object name}) => 'مرحباً بعودتك، ${name}';
 	@override String active_tas_count({required Object count}) => '${count} معيد حالي';
 	@override String total_students_count({required Object count}) => '${count} إجمالي الطلاب';
@@ -879,9 +987,13 @@ class _TranslationsExtractedAr extends TranslationsExtractedEn {
 	@override String get news => 'News';
 	@override String get edit_post => 'Edit Post';
 	@override String get write_something => 'Write something...';
-	@override String get dashboard => 'Dashboard';
 	@override String get share_your_thoughts_to_help_improve_the => 'Share your thoughts to help improve the system';
 	@override String get system_appearance => 'النظام';
+	@override String get mark_all_as_read => 'تحديد الكل كمقروءة';
+	@override String get read => 'مقروء';
+	@override String get unread => 'غير مقروء';
+	@override String get profile_saved_successfully => 'تم حفظ الملف الشخصي بنجاح.';
+	@override String get profile_photo_updated => 'تم تحديث الصورة الشخصية.';
 }
 
 // Path: academic
@@ -904,10 +1016,10 @@ class _TranslationsAcademicAr extends TranslationsAcademicEn {
 	@override String get transcript_title => 'النص الأكاديمي';
 	@override String get attendance_title => 'حضور';
 	@override String get schedule_title => 'جدول';
+	@override String get schedule_builder => 'منشئ الجدول';
 	@override String get courses_title => 'دوراتي';
 	@override String get action_plan_title => 'خطة عمل الدرجة';
 	@override String get all_students => 'جميع الطلاب';
-	@override String get professor_dashboard => 'لوحة الأستاذ';
 	@override String get tas => 'مساعدو التدريس';
 	@override String get groups => 'المجموعات';
 	@override String get no_groups => 'لا توجد مجموعات';
@@ -1316,6 +1428,10 @@ class _TranslationsSharedAr extends TranslationsSharedEn {
 	@override String get forums_section => 'المنتديات';
 	@override String get no_new_notifications => 'لا توجد إشعارات جديدة';
 	@override String get security_access => 'الوصول الأمني';
+	@override late final _TranslationsSharedTutorialGuidesAr tutorial_guides = _TranslationsSharedTutorialGuidesAr._(_root);
+	@override String get notifications_load_more => 'تحميل المزيد من الإشعارات';
+	@override String get notifications_retry => 'إعادة تحميل الإشعارات';
+	@override String get notifications_update_failed => 'تعذر تحديث الإشعار. حاول مجددًا.';
 }
 
 // Path: students
@@ -1345,7 +1461,6 @@ class _TranslationsStudentsAr extends TranslationsStudentsEn {
 	@override String get holographic_theme => 'التصوير المجسم';
 	@override String get dark_matter_theme => 'المادة المظلمة';
 	@override String get neon_pulse_theme => 'نبض النيون';
-	@override String get dashboard_title => 'لوحة تحكم الطالب';
 	@override String get enrollment_section => 'التسجيل';
 	@override String get utilities_section => 'المرافق';
 	@override String get aurora_theme => 'أورورا';
@@ -1406,17 +1521,6 @@ class _TranslationsStudentsAr extends TranslationsStudentsEn {
 	@override String get utilities => 'المرافق';
 }
 
-// Path: control
-class _TranslationsControlAr extends TranslationsControlEn {
-	_TranslationsControlAr._(TranslationsAr root) : this._root = root, super.internal(root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'إدارة الجامعة';
-	@override String get subtitle => 'مساحة العمل الأكاديمية والإدارية وفق صلاحياتك';
-}
-
 // Path: messaging
 class _TranslationsMessagingAr extends TranslationsMessagingEn {
 	_TranslationsMessagingAr._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -1433,6 +1537,10 @@ class _TranslationsMessagingAr extends TranslationsMessagingEn {
 	@override String get load_older => 'تحميل رسائل أقدم';
 	@override String get refresh => 'تحديث الرسائل';
 	@override String get load_more => 'تحميل محادثات أخرى';
+	@override String get unread => 'غير مقروءة';
+	@override String get you => 'أنت';
+	@override String get info_unavailable => 'معلومات المحادثة غير متاحة.';
+	@override String participant_count({required Object count}) => 'الأعضاء: ${count}';
 }
 
 // Path: onboarding.language
@@ -1581,6 +1689,22 @@ class _TranslationsAuthForgotPasswordAr extends TranslationsAuthForgotPasswordEn
 	@override String get choose_account_recovery_method => 'اختر طريقة استرداد الحساب';
 }
 
+// Path: auth.password_policy
+class _TranslationsAuthPasswordPolicyAr extends TranslationsAuthPasswordPolicyEn {
+	_TranslationsAuthPasswordPolicyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get requirements => 'استخدم 12 حرفًا على الأقل، تشمل أحرفًا إنجليزية كبيرة وصغيرة ورقمًا ورمزًا (مثل ! أو @).';
+	@override String get rejected => 'رفض الخادم كلمة المرور. اختر كلمة مرور أقوى تستوفي المتطلبات.';
+	@override String get network_error => 'تعذر تغيير كلمة المرور. تحقق من اتصالك وحاول مجددًا.';
+	@override String get rate_limited => 'طلبات كثيرة. انتظر قليلًا وحاول مجددًا.';
+	@override String get sign_in_again => 'سجّل الدخول مجددًا قبل تغيير كلمة المرور.';
+	@override String get not_allowed => 'لا يمكنك تغيير كلمة المرور الآن. تواصل مع دعم الجامعة.';
+	@override String get update_failed => 'تعذر تغيير كلمة المرور. حاول مجددًا.';
+}
+
 // Path: home.tabs
 class _TranslationsHomeTabsAr extends TranslationsHomeTabsEn {
 	_TranslationsHomeTabsAr._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -1594,71 +1718,6 @@ class _TranslationsHomeTabsAr extends TranslationsHomeTabsEn {
 	@override String get search => 'بحث';
 	@override String get notifications => 'الإشعارات';
 	@override String get profile => 'الملف الشخصي';
-}
-
-// Path: dashboard.id_card
-class _TranslationsDashboardIdCardAr extends TranslationsDashboardIdCardEn {
-	_TranslationsDashboardIdCardAr._(TranslationsAr root) : this._root = root, super.internal(root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String get student_name => 'اسم الطالب';
-	@override String get college => 'الكلية';
-	@override String get id => 'الرقم الجامعي';
-	@override String get gpa => 'المعدل التراكمي';
-	@override String get level => 'المستوى';
-	@override String get verified => 'موثق';
-}
-
-// Path: dashboard.sections
-class _TranslationsDashboardSectionsAr extends TranslationsDashboardSectionsEn {
-	_TranslationsDashboardSectionsAr._(TranslationsAr root) : this._root = root, super.internal(root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String get academic => 'الأكاديمي';
-	@override String get enrollment => 'التسجيل والمالية';
-	@override String get utilities => 'أدوات أخرى';
-}
-
-// Path: dashboard.items
-class _TranslationsDashboardItemsAr extends TranslationsDashboardItemsEn {
-	_TranslationsDashboardItemsAr._(TranslationsAr root) : this._root = root, super.internal(root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String get digital_id => 'الهوية الرقمية';
-	@override String get transcript => 'السجل الأكاديمي';
-	@override String get progress => 'التقدم الدراسي';
-	@override String get action_plan => 'الخطة الدراسية';
-	@override String get subject_result => 'نتائج المواد';
-	@override String get grades => 'الدرجات';
-	@override String get courses => 'المقررات';
-	@override String get registration => 'التسجيل';
-	@override String get invoices => 'فواتير غير مدفوعة';
-	@override String get payment => 'الدفع';
-	@override String get tutorials => 'شروحات';
-	@override String get security => 'الأمان';
-	@override String get forums => 'المنتديات';
-	@override String get support => 'الدعم الفني';
-	@override String get notifications => 'الإشعارات';
-	@override String get no_lectures => 'لا توجد محاضرات';
-}
-
-// Path: dashboard.labels
-class _TranslationsDashboardLabelsAr extends TranslationsDashboardLabelsEn {
-	_TranslationsDashboardLabelsAr._(TranslationsAr root) : this._root = root, super.internal(root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String get university_name => 'جامعة حورس';
-	@override String get id_short => 'كود';
-	@override String get gpa_short => 'معدل';
-	@override String get level_short => 'مستوى';
 }
 
 // Path: settings.sections
@@ -1865,6 +1924,78 @@ class _TranslationsAcademicProgressStatusAr extends TranslationsAcademicProgress
 	@override String get requirement_met => 'تم استيفاء المتطلب';
 }
 
+// Path: course_workspace.s2_grades
+class _TranslationsCourseWorkspaceS2GradesAr extends TranslationsCourseWorkspaceS2GradesEn {
+	_TranslationsCourseWorkspaceS2GradesAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'إدخال الدرجات لأعضاء هيئة التدريس لهذا المقرر والفصل. ستظل نتائج الطلاب غير متاحة حتى مرحلة لاحقة من S2.';
+	@override String get not_configured => 'لم يتم إعداد سياق درجات لهذا المقرر في الفصل الحالي.';
+	@override String get permission_denied => 'ليست لديك صلاحية الوصول إلى سياق الدرجات هذا.';
+	@override String get load_error => 'تعذر تحميل الدرجات. حاول مرة أخرى.';
+	@override String get draft => 'مسودة';
+	@override String get submitted => 'تم الإرسال — التعديل مقفل';
+	@override String get returned => 'معاد للمراجعة — يمكن التعديل';
+	@override String get published => 'منشور — التعديل مقفل';
+	@override String get structure => 'هيكل الدرجات';
+	@override String get component => 'المكوّن';
+	@override String get maximum => 'الدرجة القصوى';
+	@override String get kind => 'نوع المكوّن';
+	@override String get standard => 'عادي';
+	@override String get final_exam => 'اختبار نهائي';
+	@override String get add_component => 'إضافة مكوّن';
+	@override String get update_component => 'حفظ المكوّن';
+	@override String get delete_component => 'حذف المكوّن';
+	@override String get component_en => 'اسم المكوّن (بالإنجليزية)';
+	@override String get component_ar => 'اسم المكوّن (بالعربية)';
+	@override String get component_key => 'معرّف المكوّن';
+	@override String get order => 'ترتيب العرض';
+	@override String get total => 'مجموع الهيكل';
+	@override String get student_marks => 'درجات الطلاب';
+	@override String get not_entered => 'غير مدخلة';
+	@override String get absent => 'غياب عن الاختبار النهائي';
+	@override String get clear_absence => 'إلغاء الغياب';
+	@override String get save_marks => 'حفظ الدرجات';
+	@override String get submit => 'إرسال لمراجعة العميد';
+	@override String get resubmit => 'إعادة الإرسال لمراجعة العميد';
+	@override String get submit_confirm => 'إرسال درجات المقرر والفصل كاملة؟ سيُقفل التعديل حتى يعيدها العميد أو ينشرها.';
+	@override String get cancel => 'إلغاء';
+	@override String get confirm => 'تأكيد الإرسال';
+	@override String get incomplete => 'غير مكتمل — يلزم إدخال درجة لكل مكوّن أو تسجيل غياب مصرح به عن النهائي.';
+	@override String get ready => 'مكتمل';
+	@override String get invalid => 'غير صالح';
+	@override String get no_students => 'لا توجد محاولات طلاب معتمدة لهذا المقرر والفصل.';
+	@override String get student => 'الطالب';
+	@override String get marks_saved => 'تم حفظ الدرجات على الخادم.';
+	@override String get structure_saved => 'تم حفظ هيكل الدرجات.';
+	@override String get submitted_ok => 'تم إرسال الدرجات وأصبح التعديل مقفلاً.';
+	@override String get invalid_precision => 'يسمح بخانتين عشريتين كحد أقصى.';
+	@override String get invalid_number => 'أدخل درجة غير سالبة ضمن الحد الأقصى للمكوّن.';
+	@override String get server_error => 'تعذر الحفظ. تحقق من الصلاحية والقيم ثم أعد التحميل.';
+	@override String get reload => 'إعادة التحميل';
+	@override String get preview => 'معاينة الخادم';
+	@override String get status => 'حالة التحقق';
+	@override String get gpa_preview_notice => 'هذه معاينة تدريسية لمسودة وليست نتيجة منشورة للطالب.';
+	@override String get locked => 'سياق الدرجات للقراءة فقط.';
+	@override String get no_context => 'لم يتم إعداد الدرجات لهذا المقرر والفصل بعد.';
+	@override String get select_student => 'اختر طالباً';
+	@override String get student_total => 'المجموع العددي';
+	@override String get abs_status => 'تم تسجيل الغياب عن النهائي';
+	@override String get future_student => 'ستتوفر درجات الطالب المنشورة في مرحلة لاحقة من S2.';
+	@override String get manage_structure => 'تعديل الهيكل';
+	@override String get enter_marks => 'إدخال الدرجات';
+	@override String get save => 'حفظ';
+	@override String get edit => 'تعديل';
+	@override String get remove => 'إزالة';
+	@override String get not_classified => 'يتطلب تصنيف هذه الدرجة قراراً في مرحلة لاحقة من S2.';
+	@override String get batch_too_large => 'احفظ 500 درجة معدلة كحد أقصى في كل مرة.';
+	@override String get manage_ta_access => 'إدارة صلاحيات المعيدين';
+	@override String get no_assigned_tas => 'لا يوجد معيدون مكلفون بهذا المقرر والفصل.';
+	@override String get ta_access_saved => 'تم تحديث صلاحيات المعيد للمكوّن.';
+}
+
 // Path: attendance.subjects
 class _TranslationsAttendanceSubjectsAr extends TranslationsAttendanceSubjectsEn {
 	_TranslationsAttendanceSubjectsAr._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -1992,6 +2123,21 @@ class _TranslationsRolesDescriptionsAr extends TranslationsRolesDescriptionsEn {
 	@override String get recruiter => 'جهة توظيف خارجية';
 }
 
+// Path: shared.tutorial_guides
+class _TranslationsSharedTutorialGuidesAr extends TranslationsSharedTutorialGuidesEn {
+	_TranslationsSharedTutorialGuidesAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'اختر مجالًا أدناه لقراءة إرشاداته وفتحه. تظهر المجالات المتاحة وفق صلاحيات حسابك.';
+	@override String get feed => 'اقرأ المنشورات في الخلاصة، وافتح المنشور لقراءة تعليقاته. تعتمد إجراءات النشر المتاحة على صلاحياتك.';
+	@override String get messages => 'افتح الرسائل لعرض محادثاتك. اختر محادثة لقراءة سجلها وإرسال رسالة نصية.';
+	@override String get courses => 'افتح المقررات واختر مقررًا للدخول إلى مساحة عمله. استخدم الأقسام المتاحة لعرض مواده وجدوله وأنشطة المقرر المسموح بها.';
+	@override String get university => 'افتح الجامعة للوصول إلى خدمات الشؤون الأكاديمية والسجلات والمالية والدليل. تعتمد الخدمات والعمليات المتاحة على صلاحياتك.';
+	@override String get more => 'افتح الملف الشخصي / المزيد للوصول إلى حسابك وتفضيلاتك والمساعدة. اختر النظام أو الفاتح أو الداكن من المظهر، وغيّر لغة التطبيق من اللغة.';
+}
+
 // Path: onboarding.style.classic
 class _TranslationsOnboardingStyleClassicAr extends TranslationsOnboardingStyleClassicEn {
 	_TranslationsOnboardingStyleClassicAr._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -2040,6 +2186,27 @@ extension on TranslationsAr {
 			'common.back' => 'رجوع',
 			'navigation.more' => 'المزيد',
 			'navigation.university' => 'الجامعة',
+			'navigation.feed' => 'المنشورات',
+			'navigation.messages' => 'الرسائل',
+			'navigation.courses' => 'المقررات',
+			'navigation.university_academic' => 'الشؤون الأكاديمية',
+			'navigation.university_services' => 'الخدمات',
+			'navigation.university_operations' => 'العمليات المؤسسية',
+			'navigation.profile_identity' => 'الهوية',
+			'navigation.profile_settings' => 'الإعدادات',
+			'navigation.profile_security' => 'الأمان',
+			'navigation.profile_help' => 'المساعدة',
+			'navigation.view_profile' => 'الملف الشخصي',
+			'navigation.digital_id' => 'الهوية الرقمية',
+			'navigation.active_sessions' => 'الجلسات النشطة',
+			'navigation.about' => 'حول التطبيق',
+			'navigation.app_navigation' => 'التنقل الرئيسي',
+			'navigation.destination_unavailable' => 'هذا القسم غير متاح للصلاحيات الحالية.',
+			'navigation.advisor_assignments' => 'تكليف المرشدين',
+			'navigation.university_academic_records' => 'السجلات الأكاديمية',
+			'navigation.university_finance' => 'الشؤون المالية',
+			'navigation.university_directory' => 'الكليات والأقسام',
+			'navigation.university_scheduling' => 'الجدولة',
 			'welcome.title' => 'مرحبا بك في حورس',
 			'welcome.subtitle' => 'أنر عالمك باتصالات ذات مغزى.',
 			'welcome.get_started' => 'ابدأ الآن',
@@ -2131,6 +2298,13 @@ extension on TranslationsAr {
 			'auth.forgot_password.choose_account_recovery_method' => 'اختر طريقة استرداد الحساب',
 			'auth.back' => 'خلف',
 			'auth.choose_account_recovery_method' => 'اختر طريقة استرداد الحساب',
+			'auth.password_policy.requirements' => 'استخدم 12 حرفًا على الأقل، تشمل أحرفًا إنجليزية كبيرة وصغيرة ورقمًا ورمزًا (مثل ! أو @).',
+			'auth.password_policy.rejected' => 'رفض الخادم كلمة المرور. اختر كلمة مرور أقوى تستوفي المتطلبات.',
+			'auth.password_policy.network_error' => 'تعذر تغيير كلمة المرور. تحقق من اتصالك وحاول مجددًا.',
+			'auth.password_policy.rate_limited' => 'طلبات كثيرة. انتظر قليلًا وحاول مجددًا.',
+			'auth.password_policy.sign_in_again' => 'سجّل الدخول مجددًا قبل تغيير كلمة المرور.',
+			'auth.password_policy.not_allowed' => 'لا يمكنك تغيير كلمة المرور الآن. تواصل مع دعم الجامعة.',
+			'auth.password_policy.update_failed' => 'تعذر تغيير كلمة المرور. حاول مجددًا.',
 			'home.tabs.home' => 'الرئيسية',
 			'home.tabs.colleges' => 'الكليات',
 			'home.tabs.student' => 'الطالب',
@@ -2149,35 +2323,50 @@ extension on TranslationsAr {
 			'feed.likes' => 'إعجابات',
 			'feed.caption_sample' => 'هذا مثال لشرح المنشور',
 			'feed.hours_ago' => 'منذ ساعتين',
-			'dashboard.id_card.student_name' => 'اسم الطالب',
-			'dashboard.id_card.college' => 'الكلية',
-			'dashboard.id_card.id' => 'الرقم الجامعي',
-			'dashboard.id_card.gpa' => 'المعدل التراكمي',
-			'dashboard.id_card.level' => 'المستوى',
-			'dashboard.id_card.verified' => 'موثق',
-			'dashboard.sections.academic' => 'الأكاديمي',
-			'dashboard.sections.enrollment' => 'التسجيل والمالية',
-			'dashboard.sections.utilities' => 'أدوات أخرى',
-			'dashboard.items.digital_id' => 'الهوية الرقمية',
-			'dashboard.items.transcript' => 'السجل الأكاديمي',
-			'dashboard.items.progress' => 'التقدم الدراسي',
-			'dashboard.items.action_plan' => 'الخطة الدراسية',
-			'dashboard.items.subject_result' => 'نتائج المواد',
-			'dashboard.items.grades' => 'الدرجات',
-			'dashboard.items.courses' => 'المقررات',
-			'dashboard.items.registration' => 'التسجيل',
-			'dashboard.items.invoices' => 'فواتير غير مدفوعة',
-			'dashboard.items.payment' => 'الدفع',
-			'dashboard.items.tutorials' => 'شروحات',
-			'dashboard.items.security' => 'الأمان',
-			'dashboard.items.forums' => 'المنتديات',
-			'dashboard.items.support' => 'الدعم الفني',
-			'dashboard.items.notifications' => 'الإشعارات',
-			'dashboard.items.no_lectures' => 'لا توجد محاضرات',
-			'dashboard.labels.university_name' => 'جامعة حورس',
-			'dashboard.labels.id_short' => 'كود',
-			'dashboard.labels.gpa_short' => 'معدل',
-			'dashboard.labels.level_short' => 'مستوى',
+			'feed.title' => 'المنشورات',
+			'feed.latestUpdates' => 'آخر التحديثات',
+			'feed.searchUnavailable' => 'البحث في المنشورات غير متاح حالياً',
+			'feed.filterUnavailable' => 'تصفية المنشورات غير متاحة حالياً',
+			'feed.createPost' => 'إنشاء منشور',
+			'feed.addImage' => 'إضافة صور',
+			'feed.addVideo' => 'إضافة فيديو',
+			'feed.emptyTitle' => 'لا توجد منشورات بعد',
+			'feed.emptyMessage' => 'كن أول من يشارك شيئاً مع مجتمع الجامعة.',
+			'feed.officialAnnouncement' => 'إعلان رسمي',
+			'feed.userFallback' => 'مستخدم',
+			'feed.collegeFallback' => 'الكلية',
+			'feed.showMore' => 'عرض المزيد',
+			'feed.showLess' => 'عرض أقل',
+			'feed.like' => 'إعجاب',
+			'feed.comment' => 'تعليق',
+			'feed.comments' => 'تعليقات',
+			'feed.shareUnavailable' => 'المشاركة غير متاحة حالياً',
+			'feed.nonAuthorOptionsUnavailable' => 'خيارات هذا المنشور غير متاحة.',
+			'feed.share' => 'مشاركة',
+			'feed.mediaUnavailable' => 'الوسائط غير متاحة',
+			'feed.openMedia' => 'فتح الوسائط',
+			'feed.deletePostTitle' => 'حذف المنشور؟',
+			'feed.deletePostConfirmation' => 'هل تريد بالتأكيد حذف هذا المنشور؟',
+			'feed.commentsTitle' => 'التعليقات',
+			'feed.noComments' => 'لا توجد تعليقات بعد',
+			'feed.firstComment' => 'كن أول من يعلق.',
+			'feed.addComment' => 'أضف تعليقاً',
+			'feed.submitComment' => 'إرسال التعليق',
+			'feed.shareThoughts' => 'شارك تحديثاً مع مجتمع الجامعة…',
+			'feed.roleRector' => 'رئيس الجامعة',
+			'feed.roleDean' => 'عميد',
+			'feed.roleProfessor' => 'أستاذ',
+			'feed.roleTa' => 'معيد',
+			'feed.roleStudent' => 'طالب',
+			'feed.postingAsAnnouncement' => 'النشر كإعلان رسمي',
+			'feed.publicAudience' => 'عام',
+			'feed.asCollege' => 'باسم الكلية',
+			'feed.mention' => 'ذكر',
+			'feed.chooseCollege' => 'اختر كلية',
+			'feed.department' => 'القسم',
+			'feed.manualLinkHint' => 'الصق رابطاً',
+			'feed.contentHint' => 'شارك تحديثاً مع مجتمع الجامعة…',
+			'feed.addToPost' => 'إضافة إلى المنشور',
 			'settings.title' => 'الإعدادات',
 			'settings.sections.account' => 'الحساب',
 			'settings.sections.display' => 'العرض',
@@ -2202,12 +2391,11 @@ extension on TranslationsAr {
 			'settings.horus_university' => 'جامعة حورس – مصر',
 			'settings.developer' => 'المطور',
 			'settings.platform' => 'منصة',
-			'settings.hue_portal_is_a_comprehensive_' => 'بوابة حورس هي نظام إدارة جامعي ذكي شامل.',
+			'settings.horus_app_description' => 'حورس هو التطبيق الرسمي للخدمات الأكاديمية والحياة الجامعية.',
 			'settings.backend' => 'الخلفية',
 			'settings.change_password' => 'تغيير كلمة المرور',
 			'settings.passwords_do_not_match' => 'كلمات المرور غير متطابقة',
 			'settings.enter_your_new_password' => 'أدخل كلمة المرور الجديدة أدناه',
-			'settings.password_must_be_at_least_6_ch' => 'يجب أن تتكون كلمة المرور من 6 أحرف على الأقل',
 			'settings.confirm_password' => 'تأكيد كلمة المرور',
 			'settings.privacy_policy' => 'سياسة الخصوصية',
 			'settings.password_changed_successfully' => 'تم تغيير كلمة المرور بنجاح',
@@ -2375,10 +2563,102 @@ extension on TranslationsAr {
 			'action_plan.year_3' => 'السنة الثالثة',
 			'action_plan.year_4' => 'السنة الرابعة',
 			'courses.title' => 'مقرراتي',
+			'courses.no_courses_available' => 'لا توجد مقررات متاحة حالياً.',
 			'courses.enrolled' => 'المسجلة',
 			'courses.available' => 'المتاحة',
 			'courses.instructor' => 'المحاضر',
 			'courses.schedule' => 'الموعد',
+			'course_workspace.overview' => 'نظرة عامة',
+			'course_workspace.posts' => 'المنشورات والإعلانات',
+			'course_workspace.materials' => 'المواد والملفات',
+			'course_workspace.assignments' => 'الواجبات',
+			'course_workspace.attendance' => 'الحضور',
+			'course_workspace.grades' => 'الدرجات',
+			'course_workspace.schedule' => 'جدول المقرر',
+			'course_workspace.exams' => 'اختبارات المقرر',
+			'course_workspace.people' => 'الأشخاص',
+			'course_workspace.groups' => 'المجموعات والشعب',
+			'course_workspace.not_available' => 'هذا القسم من المقرر غير متاح في الإصدار الحالي.',
+			'course_workspace.access_denied' => 'المقرر غير متاح أو ليس لديك صلاحية الوصول إليه.',
+			'course_workspace.no_announcements' => 'لا توجد إعلانات لهذا المقرر بعد.',
+			'course_workspace.no_materials' => 'لا توجد مواد لهذا المقرر بعد.',
+			'course_workspace.no_schedule' => 'لا توجد محاضرات مجدولة لهذا المقرر في الفصل الحالي.',
+			'course_workspace.no_exams' => 'لا توجد اختبارات مجدولة لهذا المقرر في الفصل الحالي.',
+			'course_workspace.upload_material' => 'رفع مادة',
+			'course_workspace.legacy_scope_notice' => 'تستخدم شاشات الإدارة الحالية نطاق ملفك التدريسي ولا تصفي السجلات حسب هذا المقرر بعد.',
+			'course_workspace.registered_section' => 'المجموعة والشعبة المسجل بهما',
+			'course_workspace.exam_midterm' => 'اختبار منتصف الفصل',
+			'course_workspace.exam_final' => 'الاختبار النهائي',
+			'course_workspace.exam_quiz' => 'اختبار قصير',
+			'course_workspace.exam_makeup' => 'اختبار تعويضي',
+			'course_workspace.exam_unknown' => 'اختبار',
+			'course_workspace.no_courses' => 'لا توجد مقررات متاحة لحسابك حالياً.',
+			'course_workspace.s2_grades.intro' => 'إدخال الدرجات لأعضاء هيئة التدريس لهذا المقرر والفصل. ستظل نتائج الطلاب غير متاحة حتى مرحلة لاحقة من S2.',
+			'course_workspace.s2_grades.not_configured' => 'لم يتم إعداد سياق درجات لهذا المقرر في الفصل الحالي.',
+			'course_workspace.s2_grades.permission_denied' => 'ليست لديك صلاحية الوصول إلى سياق الدرجات هذا.',
+			'course_workspace.s2_grades.load_error' => 'تعذر تحميل الدرجات. حاول مرة أخرى.',
+			'course_workspace.s2_grades.draft' => 'مسودة',
+			'course_workspace.s2_grades.submitted' => 'تم الإرسال — التعديل مقفل',
+			'course_workspace.s2_grades.returned' => 'معاد للمراجعة — يمكن التعديل',
+			'course_workspace.s2_grades.published' => 'منشور — التعديل مقفل',
+			'course_workspace.s2_grades.structure' => 'هيكل الدرجات',
+			'course_workspace.s2_grades.component' => 'المكوّن',
+			'course_workspace.s2_grades.maximum' => 'الدرجة القصوى',
+			'course_workspace.s2_grades.kind' => 'نوع المكوّن',
+			'course_workspace.s2_grades.standard' => 'عادي',
+			'course_workspace.s2_grades.final_exam' => 'اختبار نهائي',
+			'course_workspace.s2_grades.add_component' => 'إضافة مكوّن',
+			'course_workspace.s2_grades.update_component' => 'حفظ المكوّن',
+			'course_workspace.s2_grades.delete_component' => 'حذف المكوّن',
+			'course_workspace.s2_grades.component_en' => 'اسم المكوّن (بالإنجليزية)',
+			'course_workspace.s2_grades.component_ar' => 'اسم المكوّن (بالعربية)',
+			'course_workspace.s2_grades.component_key' => 'معرّف المكوّن',
+			'course_workspace.s2_grades.order' => 'ترتيب العرض',
+			'course_workspace.s2_grades.total' => 'مجموع الهيكل',
+			'course_workspace.s2_grades.student_marks' => 'درجات الطلاب',
+			'course_workspace.s2_grades.not_entered' => 'غير مدخلة',
+			'course_workspace.s2_grades.absent' => 'غياب عن الاختبار النهائي',
+			'course_workspace.s2_grades.clear_absence' => 'إلغاء الغياب',
+			'course_workspace.s2_grades.save_marks' => 'حفظ الدرجات',
+			'course_workspace.s2_grades.submit' => 'إرسال لمراجعة العميد',
+			'course_workspace.s2_grades.resubmit' => 'إعادة الإرسال لمراجعة العميد',
+			'course_workspace.s2_grades.submit_confirm' => 'إرسال درجات المقرر والفصل كاملة؟ سيُقفل التعديل حتى يعيدها العميد أو ينشرها.',
+			'course_workspace.s2_grades.cancel' => 'إلغاء',
+			'course_workspace.s2_grades.confirm' => 'تأكيد الإرسال',
+			'course_workspace.s2_grades.incomplete' => 'غير مكتمل — يلزم إدخال درجة لكل مكوّن أو تسجيل غياب مصرح به عن النهائي.',
+			'course_workspace.s2_grades.ready' => 'مكتمل',
+			'course_workspace.s2_grades.invalid' => 'غير صالح',
+			'course_workspace.s2_grades.no_students' => 'لا توجد محاولات طلاب معتمدة لهذا المقرر والفصل.',
+			'course_workspace.s2_grades.student' => 'الطالب',
+			'course_workspace.s2_grades.marks_saved' => 'تم حفظ الدرجات على الخادم.',
+			'course_workspace.s2_grades.structure_saved' => 'تم حفظ هيكل الدرجات.',
+			'course_workspace.s2_grades.submitted_ok' => 'تم إرسال الدرجات وأصبح التعديل مقفلاً.',
+			'course_workspace.s2_grades.invalid_precision' => 'يسمح بخانتين عشريتين كحد أقصى.',
+			'course_workspace.s2_grades.invalid_number' => 'أدخل درجة غير سالبة ضمن الحد الأقصى للمكوّن.',
+			'course_workspace.s2_grades.server_error' => 'تعذر الحفظ. تحقق من الصلاحية والقيم ثم أعد التحميل.',
+			'course_workspace.s2_grades.reload' => 'إعادة التحميل',
+			'course_workspace.s2_grades.preview' => 'معاينة الخادم',
+			'course_workspace.s2_grades.status' => 'حالة التحقق',
+			'course_workspace.s2_grades.gpa_preview_notice' => 'هذه معاينة تدريسية لمسودة وليست نتيجة منشورة للطالب.',
+			'course_workspace.s2_grades.locked' => 'سياق الدرجات للقراءة فقط.',
+			'course_workspace.s2_grades.no_context' => 'لم يتم إعداد الدرجات لهذا المقرر والفصل بعد.',
+			'course_workspace.s2_grades.select_student' => 'اختر طالباً',
+			'course_workspace.s2_grades.student_total' => 'المجموع العددي',
+			'course_workspace.s2_grades.abs_status' => 'تم تسجيل الغياب عن النهائي',
+			'course_workspace.s2_grades.future_student' => 'ستتوفر درجات الطالب المنشورة في مرحلة لاحقة من S2.',
+			'course_workspace.s2_grades.manage_structure' => 'تعديل الهيكل',
+			'course_workspace.s2_grades.enter_marks' => 'إدخال الدرجات',
+			'course_workspace.s2_grades.save' => 'حفظ',
+			'course_workspace.s2_grades.edit' => 'تعديل',
+			'course_workspace.s2_grades.remove' => 'إزالة',
+			'course_workspace.s2_grades.not_classified' => 'يتطلب تصنيف هذه الدرجة قراراً في مرحلة لاحقة من S2.',
+			'course_workspace.s2_grades.batch_too_large' => 'احفظ 500 درجة معدلة كحد أقصى في كل مرة.',
+			'course_workspace.s2_grades.manage_ta_access' => 'إدارة صلاحيات المعيدين',
+			'course_workspace.s2_grades.no_assigned_tas' => 'لا يوجد معيدون مكلفون بهذا المقرر والفصل.',
+			'course_workspace.s2_grades.ta_access_saved' => 'تم تحديث صلاحيات المعيد للمكوّن.',
+			'course_workspace.open_material' => 'فتح الملف',
+			'course_workspace.download_material' => 'تنزيل الملف',
+			'course_workspace.file_action_failed' => 'تعذر فتح الملف أو تنزيله. حاول مجددًا.',
 			'schedule.title' => 'جدول المحاضرات',
 			'schedule.daily_title' => 'الجدول اليومي',
 			'schedule.no_lectures' => 'لا توجد محاضرات اليوم',
@@ -2411,6 +2691,8 @@ extension on TranslationsAr {
 			'schedule.south' => 'جنوب',
 			'schedule.north' => 'شمال',
 			'exam_schedule.title' => 'جدول الامتحانات',
+			_ => null,
+		} ?? switch (path) {
 			'exam_schedule.date' => 'التاريخ',
 			'exam_schedule.duration' => 'المدة',
 			'exam_schedule.seat' => 'رقم الجلوس',
@@ -2475,7 +2757,15 @@ extension on TranslationsAr {
 			'security.sessions' => 'الجلسات النشطة',
 			'tutorials.title' => 'التعليمات والدروس',
 			'forums.title' => 'المنتديات',
-			'professor.dashboard_title' => 'لوحة تحكم الدكتور',
+			'forums.no_forums' => 'لا توجد منتديات متاحة.',
+			'staff_ratings.experience_prompt' => ({required Object name}) => 'كيف كانت تجربتك مع ${name}؟',
+			'staff_ratings.general_performance' => 'الأداء العام',
+			'staff_ratings.general_performance_help' => 'أسلوب التدريس والتواصل والتوافر.',
+			'staff_ratings.curriculum_quality' => 'جودة المنهج',
+			'staff_ratings.curriculum_quality_help' => 'تحديث المواد ومدى ملاءمتها وتنظيمها.',
+			'staff_ratings.optional_comments' => 'تعليقات اختيارية',
+			'staff_ratings.comment_hint' => 'شارك تفاصيل إضافية...',
+			'staff_ratings.rating_value' => ({required Object rating}) => '${rating} من 5',
 			'professor.welcome_back_name' => ({required Object name}) => 'مرحباً بعودتك، ${name}',
 			'professor.active_tas_count' => ({required Object count}) => '${count} معيد حالي',
 			'professor.total_students_count' => ({required Object count}) => '${count} إجمالي الطلاب',
@@ -2545,8 +2835,6 @@ extension on TranslationsAr {
 			'roles.descriptions.rector' => 'مدير الجامعة مع إشراف أكاديمي كامل',
 			'roles.descriptions.dean' => 'رئيس كلية أو مجمع أكاديمي',
 			'roles.descriptions.department_head' => 'رئيس قسم أكاديمي',
-			_ => null,
-		} ?? switch (path) {
 			'roles.descriptions.academic_coordinator' => 'تنسيق البرامج الأكاديمية والجداول',
 			'roles.descriptions.professor' => 'عضو هيئة تدريس يقوم بالتدريس وإدارة المقررات',
 			'roles.descriptions.lecturer' => 'يقوم بالتدريس بدون صلاحيات الأستاذ الكاملة',
@@ -2819,9 +3107,13 @@ extension on TranslationsAr {
 			'extracted.news' => 'News',
 			'extracted.edit_post' => 'Edit Post',
 			'extracted.write_something' => 'Write something...',
-			'extracted.dashboard' => 'Dashboard',
 			'extracted.share_your_thoughts_to_help_improve_the' => 'Share your thoughts to help improve the system',
 			'extracted.system_appearance' => 'النظام',
+			'extracted.mark_all_as_read' => 'تحديد الكل كمقروءة',
+			'extracted.read' => 'مقروء',
+			'extracted.unread' => 'غير مقروء',
+			'extracted.profile_saved_successfully' => 'تم حفظ الملف الشخصي بنجاح.',
+			'extracted.profile_photo_updated' => 'تم تحديث الصورة الشخصية.',
 			'academic.university_requirements' => 'متطلبات الجامعة',
 			'academic.academic_progress' => 'التقدم الأكاديمي',
 			'academic.faculty_requirements' => 'متطلبات الكلية',
@@ -2835,10 +3127,10 @@ extension on TranslationsAr {
 			'academic.transcript_title' => 'النص الأكاديمي',
 			'academic.attendance_title' => 'حضور',
 			'academic.schedule_title' => 'جدول',
+			'academic.schedule_builder' => 'منشئ الجدول',
 			'academic.courses_title' => 'دوراتي',
 			'academic.action_plan_title' => 'خطة عمل الدرجة',
 			'academic.all_students' => 'جميع الطلاب',
-			'academic.professor_dashboard' => 'لوحة الأستاذ',
 			'academic.tas' => 'مساعدو التدريس',
 			'academic.groups' => 'المجموعات',
 			'academic.no_groups' => 'لا توجد مجموعات',
@@ -2913,6 +3205,8 @@ extension on TranslationsAr {
 			'academic.advanced_mathematics' => 'الرياضيات المتقدمة',
 			'academic.advisor_assignment' => 'تعيين مستشار',
 			'academic.action_plan' => 'خطة عمل الدرجة',
+			_ => null,
+		} ?? switch (path) {
 			'academic.algorithms' => 'الخوارزميات',
 			'academic.gpa' => 'المعدل التراكمي',
 			'academic.are_you_sure_you_want_to_remov' => 'هل أنت متأكد أنك تريد إزالة TA هذا؟',
@@ -3059,8 +3353,6 @@ extension on TranslationsAr {
 			'enrollment.save' => 'يحفظ',
 			'enrollment.cancel' => 'يلغي',
 			'enrollment.invoice_date' => 'تاريخ',
-			_ => null,
-		} ?? switch (path) {
 			'enrollment.invoice_id' => 'معرف الفاتورة',
 			'enrollment.invoice_amount' => 'كمية',
 			'enrollment.invoice_paid' => 'مدفوع',
@@ -3231,6 +3523,15 @@ extension on TranslationsAr {
 			'shared.forums_section' => 'المنتديات',
 			'shared.no_new_notifications' => 'لا توجد إشعارات جديدة',
 			'shared.security_access' => 'الوصول الأمني',
+			'shared.tutorial_guides.intro' => 'اختر مجالًا أدناه لقراءة إرشاداته وفتحه. تظهر المجالات المتاحة وفق صلاحيات حسابك.',
+			'shared.tutorial_guides.feed' => 'اقرأ المنشورات في الخلاصة، وافتح المنشور لقراءة تعليقاته. تعتمد إجراءات النشر المتاحة على صلاحياتك.',
+			'shared.tutorial_guides.messages' => 'افتح الرسائل لعرض محادثاتك. اختر محادثة لقراءة سجلها وإرسال رسالة نصية.',
+			'shared.tutorial_guides.courses' => 'افتح المقررات واختر مقررًا للدخول إلى مساحة عمله. استخدم الأقسام المتاحة لعرض مواده وجدوله وأنشطة المقرر المسموح بها.',
+			'shared.tutorial_guides.university' => 'افتح الجامعة للوصول إلى خدمات الشؤون الأكاديمية والسجلات والمالية والدليل. تعتمد الخدمات والعمليات المتاحة على صلاحياتك.',
+			'shared.tutorial_guides.more' => 'افتح الملف الشخصي / المزيد للوصول إلى حسابك وتفضيلاتك والمساعدة. اختر النظام أو الفاتح أو الداكن من المظهر، وغيّر لغة التطبيق من اللغة.',
+			'shared.notifications_load_more' => 'تحميل المزيد من الإشعارات',
+			'shared.notifications_retry' => 'إعادة تحميل الإشعارات',
+			'shared.notifications_update_failed' => 'تعذر تحديث الإشعار. حاول مجددًا.',
 			'students.student_name' => 'اسم الطالب',
 			'students.digital_id_title' => 'بطاقة الهوية الرقمية',
 			'students.department' => 'قسم',
@@ -3251,7 +3552,6 @@ extension on TranslationsAr {
 			'students.holographic_theme' => 'التصوير المجسم',
 			'students.dark_matter_theme' => 'المادة المظلمة',
 			'students.neon_pulse_theme' => 'نبض النيون',
-			'students.dashboard_title' => 'لوحة تحكم الطالب',
 			'students.enrollment_section' => 'التسجيل',
 			'students.utilities_section' => 'المرافق',
 			'students.aurora_theme' => 'أورورا',
@@ -3310,8 +3610,6 @@ extension on TranslationsAr {
 			'students.smart_digital_id' => 'الهوية الرقمية الذكية',
 			'students.id_unavailable' => 'بيانات الهوية الرقمية غير متاحة لهذا الحساب.',
 			'students.utilities' => 'المرافق',
-			'control.title' => 'إدارة الجامعة',
-			'control.subtitle' => 'مساحة العمل الأكاديمية والإدارية وفق صلاحياتك',
 			'messaging.title' => 'المحادثات',
 			'messaging.no_conversations' => 'ستظهر محادثاتك هنا.',
 			'messaging.unavailable' => 'هذه المحادثة غير متاحة أو لم تعد عضوًا فيها.',
@@ -3321,6 +3619,10 @@ extension on TranslationsAr {
 			'messaging.load_older' => 'تحميل رسائل أقدم',
 			'messaging.refresh' => 'تحديث الرسائل',
 			'messaging.load_more' => 'تحميل محادثات أخرى',
+			'messaging.unread' => 'غير مقروءة',
+			'messaging.you' => 'أنت',
+			'messaging.info_unavailable' => 'معلومات المحادثة غير متاحة.',
+			'messaging.participant_count' => ({required Object count}) => 'الأعضاء: ${count}',
 			_ => null,
 		};
 	}

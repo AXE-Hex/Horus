@@ -1,0 +1,635 @@
+{
+  "project_name": "Horus",
+  "specification_status": "COMPLETE_WITH_LATER_PHASE_DECISIONS",
+  "implementation_status": {
+    "s1": "COMPLETE",
+    "s2": "S2_1_FOUNDATION_AND_S2_2_MARK_ENTRY_IMPLEMENTED_S2_3_THROUGH_S2_6_NOT_STARTED",
+    "s3": "NOT_STARTED"
+  },
+  "authority": {
+    "permanent_contract": "AGENTS.md",
+    "canonical_s2_spec": "docs/S2_GRADES_TRANSCRIPT_GPA_SPEC.md"
+  },
+  "domains": {
+    "primary": [
+      "Feed",
+      "Messages",
+      "Courses",
+      "University",
+      "Profile / More"
+    ],
+    "grading": "Courses → Course Workspace → Grades",
+    "student_records": "University → Academic Records",
+    "review": "University → Operations"
+  },
+  "actors": {
+    "lead_professor": {
+      "scope": "one explicit authorized lead per shared canonical course-term grading context",
+      "actions": [
+        "create/edit grade structure while editable",
+        "enter marks",
+        "submit",
+        "resubmit after return"
+      ],
+      "requirements": [
+        "server-enforced designation",
+        "auditable assignment/reassignment history",
+        "not inferred from order or first-created assignment"
+      ]
+    },
+    "assigned_professor": {
+      "scope": "legitimate assignment to the relevant academic context",
+      "actions": [
+        "enter marks only when explicitly permitted"
+      ],
+      "forbidden": [
+        "structure ownership by assignment alone",
+        "submit/resubmit by assignment alone"
+      ]
+    },
+    "teaching_assistant": {
+      "scope": "legitimate teaching assignment plus explicit revocable grading-context + TA + component grant",
+      "actions": [
+        "enter/edit granted component marks while workflow permits"
+      ],
+      "forbidden": [
+        "create structure",
+        "change maxima or policy",
+        "add/remove components",
+        "submit",
+        "resubmit",
+        "return",
+        "publish"
+      ]
+    },
+    "dean": {
+      "scope": "authorized college",
+      "actions": [
+        "return",
+        "publish"
+      ],
+      "forbidden": [
+        "edit marks",
+        "Department Head approval"
+      ]
+    },
+    "student": {
+      "scope": "self",
+      "actions": [
+        "read own published result only"
+      ]
+    },
+    "academic_advisor": {
+      "scope": "assigned/permitted advisees",
+      "actions": [
+        "manage Action Plan"
+      ]
+    },
+    "parent": {
+      "scope": "no S2 academic access until trusted parent/student relation and server verification exist",
+      "actions": []
+    },
+    "other_roles": "No capabilities inferred by role name."
+  },
+  "workflow": {
+    "states": [
+      "DRAFT",
+      "SUBMITTED",
+      "RETURNED",
+      "PUBLISHED"
+    ],
+    "transitions": [
+      {
+        "from": "DRAFT",
+        "to": "SUBMITTED",
+        "actor": "Lead Professor"
+      },
+      {
+        "from": "RETURNED",
+        "to": "SUBMITTED",
+        "actor": "Lead Professor"
+      },
+      {
+        "from": "SUBMITTED",
+        "to": "RETURNED",
+        "actor": "Dean"
+      },
+      {
+        "from": "SUBMITTED",
+        "to": "PUBLISHED",
+        "actor": "Dean"
+      }
+    ],
+    "published_immutable": true,
+    "student_visible_states": [
+      "PUBLISHED"
+    ],
+    "return_reason": "optional UX metadata only if existing workflow mechanism supports it",
+    "department_head_approval": false
+  },
+  "grade_scale": {
+    "status": "APPROVED_BASELINE_CONFIGURABLE_BUSINESS_DATA",
+    "score_domain": {
+      "min": 0,
+      "max": 100
+    },
+    "interval_convention": "lower inclusive; upper exclusive except A+ includes 100.00",
+    "numeric_bands": [
+      {
+        "code": "A+",
+        "min": 96,
+        "max": 100,
+        "min_inclusive": true,
+        "max_inclusive": true,
+        "gpa_points": 4
+      },
+      {
+        "code": "A",
+        "min": 92,
+        "max": 96,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 3.8
+      },
+      {
+        "code": "A-",
+        "min": 88,
+        "max": 92,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 3.6
+      },
+      {
+        "code": "B+",
+        "min": 84,
+        "max": 88,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 3.3
+      },
+      {
+        "code": "B",
+        "min": 80,
+        "max": 84,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 3
+      },
+      {
+        "code": "B-",
+        "min": 76,
+        "max": 80,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 2.7
+      },
+      {
+        "code": "C+",
+        "min": 72,
+        "max": 76,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 2.4
+      },
+      {
+        "code": "C",
+        "min": 68,
+        "max": 72,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 2
+      },
+      {
+        "code": "C-",
+        "min": 64,
+        "max": 68,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 1.7
+      },
+      {
+        "code": "D+",
+        "min": 60,
+        "max": 64,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 1.4
+      },
+      {
+        "code": "D",
+        "min": 55,
+        "max": 60,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 1
+      },
+      {
+        "code": "D-",
+        "min": 50,
+        "max": 55,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 0.7
+      },
+      {
+        "code": "F",
+        "min": 0,
+        "max": 50,
+        "min_inclusive": true,
+        "max_inclusive": false,
+        "gpa_points": 0
+      }
+    ],
+    "special_codes": [
+      {
+        "code": "FR",
+        "gpa_points": 0,
+        "numeric_band": false
+      },
+      {
+        "code": "ABS",
+        "gpa_points": 0,
+        "numeric_band": false
+      }
+    ],
+    "configuration": {
+      "status": "APPROVED_GLOBAL_BASELINE_COLLEGE_OVERRIDE",
+      "scope": "University-global baseline with College-specific override",
+      "precedence": "Applicable active College policy, else University-global policy",
+      "applies_to": [
+        "numeric grade bands",
+        "GPA point mapping",
+        "final_exam_minimum_ratio"
+      ],
+      "versioning": "Versioned/history-safe; each result retains immutable applicable policy version reference",
+      "effective_context": "Policy version applicable to the course academic term",
+      "owner": "Server-authorized scoped configuration writers; preserve existing RLS writer scopes or implement explicitly equivalent scope checks",
+      "management_entry": "University → Operations",
+      "flutter_authority": false
+    }
+  },
+  "components": {
+    "maximum_per_component": {
+      "greater_than": 0,
+      "less_than_or_equal_to": 100
+    },
+    "sum_of_maxima": 100,
+    "marks": "0 through maximum inclusive",
+    "professor_owns_structure": true,
+    "ta_component_grant_required": true,
+    "structure_scope": "exactly one per canonical course + academic term, shared across every section/subsection",
+    "structure_owner": "one explicit authorized Lead Professor",
+    "other_professor_access": "mark-entry only when explicitly permitted",
+    "ta_component_grant": "Lead Professor grants/revokes an explicit component subset; grant identifies grading context, TA, component",
+    "maximum_precision_decimal_places": 2,
+    "mark_precision_decimal_places": 2,
+    "excess_precision": "REJECT",
+    "arithmetic": "EXACT_DECIMAL_NUMERIC",
+    "total_comparison": "EXACT_SUM_NO_ADDITIONAL_ROUNDING_BEFORE_GRADE_BAND_SELECTION",
+    "gpa_precision": "GOVERNED_BY_S2D-07"
+  },
+  "final_exam_minimum": {
+    "baseline_ratio": 0.4,
+    "configurable": true,
+    "server_side": true,
+    "condition": "student sat final and earned/max < ratio; equality is not below",
+    "scope": "University-global baseline with active College override and global fallback; immutable applicable policy version retained by results"
+  },
+  "retake_policy": {
+    "all_attempts_retained": true,
+    "latest_attempt_counts_in_gpa": true,
+    "latest_F_FR_ABS_still_counts": true,
+    "identity_candidate": "courses.id; confirm stable across catalog revisions",
+    "attempt_order": "DECISION_REQUIRED",
+    "historical_credit_source": "credit hours snapshot retained for each approved attempt",
+    "history_snapshot": [
+      "stable canonical course identity",
+      "historical credit hours",
+      "historical transcript interpretation values",
+      "immutable grading-policy version reference"
+    ],
+    "catalog_edit_effect": "must not alter historical GPA inputs, Transcript interpretation, credits, or result meaning"
+  },
+  "student_visibility": {
+    "own_records_only": true,
+    "unpublished_backend_denied": true,
+    "parent_academic_access": false,
+    "parent_access_condition": "Only after a trusted parent/student relationship model and server verification are approved and implemented."
+  },
+  "action_plan": {
+    "trigger": "cumulative GPA < 2.00",
+    "owner": "authorized Academic Advisor",
+    "student_creates": false,
+    "at_or_above_2": "active plan closes and remains historical",
+    "lifecycle_status": "DECISION_REQUIRED",
+    "mandatory_content": "none approved"
+  },
+  "s1_integration": {
+    "current_source": "official semester_gpa cumulative_gpa snapshot copied to registration_priority_snapshots",
+    "future_source": "S2 authoritative GPA must preserve official semester_gpa contract",
+    "limits": {
+      "below_2": 12,
+      "at_or_above_2": 18,
+      "exactly_2": 18
+    },
+    "active_snapshot_rewritten": false
+  },
+  "server_authoritative_rules": [
+    "structure validity",
+    "mark bounds",
+    "enrollment and assignment scope",
+    "TA component grants",
+    "workflow transitions and locks",
+    "publication visibility",
+    "grade derivation",
+    "final threshold",
+    "attempt selection",
+    "GPA",
+    "Action Plan trigger/lifecycle",
+    "S1 GPA integration",
+    "explicit Lead Professor assignment and reassignment history",
+    "TA component grant creation/revocation",
+    "College-over-global configuration resolution and immutable policy version selection",
+    "historical attempt snapshots"
+  ],
+  "current_data_model": {
+    "course_identity": "courses.id",
+    "term": "semesters.id where populated plus legacy semester text",
+    "course_offering": "not present; no parallel offering entity approved; shared grade structure keyed to canonical course + academic term",
+    "attempt_sequence": "not present",
+    "legacy_grade_key": [
+      "student_id",
+      "course_id",
+      "semester"
+    ],
+    "grade_scale": "legacy nullable college_id rows; approved target uses global baseline + College override and immutable versions",
+    "action_plan": "action_plan_items stores items, not lifecycle aggregate",
+    "approved_s2_target": {
+      "grade_structure": "one shared structure per canonical course + academic term across all sections/subsections",
+      "student_result": "one per approved enrollment/academic attempt; section remains enrollment context",
+      "lead_professor": "one explicit authorized Lead Professor; server enforced and auditable",
+      "ta_component_grants": "Lead-granted, revocable, context + TA + component scoped",
+      "grading_policy": "University-global baseline with active College override/fallback; immutable result reference",
+      "attempt_history": "historical course identity, credit hours and transcript values snapshotted per attempt",
+      "parent_visibility": "no Parent academic read absent verified relationship"
+    }
+  },
+  "open_decisions": [
+    {
+      "id": "S2D-06",
+      "blocks": [
+        "S2-3",
+        "S2-4"
+      ]
+    },
+    {
+      "id": "S2D-07",
+      "blocks": [
+        "S2-5"
+      ]
+    },
+    {
+      "id": "S2D-08",
+      "blocks": [
+        "S2-5"
+      ]
+    },
+    {
+      "id": "S2D-09",
+      "blocks": [
+        "S2-5"
+      ]
+    },
+    {
+      "id": "S2D-10",
+      "blocks": [
+        "S2-6"
+      ]
+    }
+  ],
+  "implementation_sequence": [
+    "S2-1 Database + authorization + configuration",
+    "S2-2 Professor/TA structure + marks",
+    "S2-3 Dean review/return/publish",
+    "S2-4 Subject Result + Transcript",
+    "S2-5 GPA/retake/Progress/S1 integration",
+    "S2-6 Advisor Action Plan",
+    "S2-7 runtime/security/concurrency/regression"
+  ],
+  "unresolved_material_contradictions": 0,
+  "gpa": {
+    "formula_status": "GPA_FORMULA_DECISION_REQUIRED",
+    "precision_rounding_status": "GPA_PRECISION_ROUNDING_DECISION_REQUIRED",
+    "credit_source_status": "RESOLVED_BY_S2D-12_HISTORICAL_ATTEMPT_SNAPSHOT",
+    "semester_and_cumulative": "not implementable until formula and sources are approved",
+    "authoritative_storage": "semester_gpa official snapshot is the current S1 integration contract",
+    "no_gpa_counted_credits": "DECISION_REQUIRED",
+    "credit_source": "Use each approved attempt's historical credit-hours snapshot; catalog changes do not alter prior attempt credit inputs."
+  },
+  "academic_progress": {
+    "approved_metrics": [
+      "completed credits",
+      "registered credits",
+      "remaining credits",
+      "semester GPA",
+      "cumulative GPA",
+      "passed courses",
+      "failed courses",
+      "completion percentage"
+    ],
+    "source_status": "program requirement denominator not found; require authoritative program/curriculum source",
+    "status": "NOT_IMPLEMENTED"
+  },
+  "result_derivation": {
+    "ABS": "Explicit audited final-exam absence event scoped to approved attempt and grading context/component; only currently authorized Lead Professor records or clears until a future trusted exam-attendance integration is separately approved.",
+    "FR": "student sat relevant final and scored below configured final minimum ratio",
+    "F": "numeric total below 50 or approved coursework-deprivation outcome",
+    "normal": "configured continuous band",
+    "overlap_precedence": "DECISION_REQUIRED",
+    "S3_boundary": "S3 owns course attendance deprivation; do not derive final-exam ABS from course attendance.",
+    "missing_mark": "NOT_ENTERED_OR_INCOMPLETE; never ABS",
+    "zero_mark": "0.00 is numeric; never ABS",
+    "ABS_authority": "CURRENT_AUTHORIZED_LEAD_PROFESSOR_ONLY",
+    "ABS_audit": "recorded_by/recorded_at and clear/replacement attribution using existing audit conventions"
+  },
+  "current_permission_evidence": {
+    "professor": [
+      "grades.manage"
+    ],
+    "lecturer": [
+      "grades.manage"
+    ],
+    "teaching_assistant": [
+      "attendance.manage",
+      "materials.upload",
+      "forums.access"
+    ],
+    "dean": [
+      "departments.manage",
+      "courses.manage",
+      "registration.review"
+    ],
+    "academic_advisor": [
+      "students.advise",
+      "grades.read"
+    ],
+    "parent": [],
+    "notes": "The initial RBAC seed granted Parent academic read permissions, but the later forward-only authorization migration removes them until a trusted parent/student relationship exists. Current grants do not define S2 workflow/component permissions.",
+    "grade_scale_configuration_scope": {
+      "global_shaped_rows": "grade_scales.college_id IS NULL requires colleges.manage",
+      "college_rows": "profile.college_id must match grade_scales.college_id and actor must have departments.manage",
+      "source": "supabase/migrations/20260928170000_rls_database_authorization.sql",
+      "does_not_resolve": [
+        "active scale precedence",
+        "effective term/version",
+        "final-exam ratio scope"
+      ]
+    }
+  },
+  "resolved_decisions": [
+    {
+      "id": "S2D-01",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "A",
+      "resolution": "Exactly one grading structure per canonical Course + Academic Term, shared across all sections/subsections; results remain attached to each approved enrollment/attempt.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D0 FINAL USER DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-1"
+      ]
+    },
+    {
+      "id": "S2D-02",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "B",
+      "resolution": "University-global policy baseline with active College override and University-global fallback, applied to numeric bands, GPA-point mapping and final_exam_minimum_ratio; immutable version reference retained by each result.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D0 FINAL USER DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-1"
+      ]
+    },
+    {
+      "id": "S2D-03",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "B",
+      "resolution": "Exactly one explicitly designated authorized Lead Professor owns structure creation/editing and Submit/Resubmit. Other assigned Professors receive only explicitly authorized mark-entry permissions. Lead assignment is server-enforced and auditable; never inferred; reassignment preserves history.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D0 FINAL USER DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-1",
+        "S2-2"
+      ]
+    },
+    {
+      "id": "S2D-11",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "A",
+      "resolution": "The Lead Professor grants/revokes TA access to explicit components. Each grant identifies grading context, TA and component. TA also needs a legitimate teaching assignment; server checks each write. TA cannot edit structure/policy or move workflow state.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D0 FINAL USER DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-1",
+        "S2-2"
+      ]
+    },
+    {
+      "id": "S2D-12",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "A",
+      "resolution": "Each approved attempt retains stable canonical course identity, historical credit hours, historical transcript interpretation values and an immutable reference to the grading-policy version used. Catalog/config edits cannot reinterpret prior results; retakes create new attempts.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D0 FINAL USER DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-1",
+        "S2-4",
+        "S2-5"
+      ]
+    },
+    {
+      "id": "S2D-13",
+      "status": "RESOLVED_BY_EXISTING_CONTRACT",
+      "resolution": "One result per approved enrollment / academic attempt; the selected section remains enrollment context.",
+      "evidence": [
+        "supabase/migrations/007_registration.sql UNIQUE(student_id, course_id, semester)",
+        "supabase/migrations/20261001221538_s1_student_registration_and_schedule_builder.sql attaches selected section/subsection to the unique registration",
+        "supabase/migrations/008_grading.sql uses the same student/course/semester result cardinality"
+      ],
+      "scope_limit": "Does not create same-term duplicate results; each retake is a new academic attempt."
+    },
+    {
+      "id": "S2D-14",
+      "status": "RESOLVED_BY_EXISTING_CONTRACT",
+      "resolution": "Parent academic reads remain disabled until a trusted parent/student relationship is modeled and verified server-side. S2 must not expand Parent academic access.",
+      "evidence": [
+        "supabase/migrations/20260928222244_close_audit_authorization_findings.sql removes Parent grades.read, students.progress.read and attendance.read and documents the relationship requirement",
+        "No later migration re-grants Parent academic permissions."
+      ],
+      "scope_limit": "No parent relationship entity was found; institutional scope is not a family relationship."
+    },
+    {
+      "id": "S2D-04",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "A",
+      "resolution": "Component maximums, component marks, and numeric totals use exact two-decimal numeric semantics; reject inputs with more than two decimal places; sum exact validated marks and compare the exact total to configured grade thresholds without additional rounding. GPA precision/display remains governed by S2D-07.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D1 FINAL DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-2",
+        "S2-3",
+        "S2-4"
+      ]
+    },
+    {
+      "id": "S2D-05",
+      "status": "RESOLVED_BY_USER",
+      "selected_option": "A",
+      "resolution": "ABS requires an explicit audited final-exam absence event scoped to the approved attempt and grading context/component. Until a trusted institutional exam-attendance source exists, only the currently authorized Lead Professor may record or clear it. NULL/missing/incomplete and 0.00 never imply ABS; TA and other assigned Professors have no automatic authority. It is distinct from FR, F, and S3 course-attendance deprivation.",
+      "evidence": [
+        "Explicit final user decision in HORUS — S2-D1 FINAL DECISIONS."
+      ],
+      "blocks_cleared": [
+        "S2-2",
+        "S2-3",
+        "S2-4"
+      ]
+    }
+  ],
+  "s2_1_decision_audit": {
+    "initial_blockers": 7,
+    "resolved_by_user": [
+      "S2D-01",
+      "S2D-02",
+      "S2D-03",
+      "S2D-11",
+      "S2D-12"
+    ],
+    "resolved_by_existing_contract": [
+      "S2D-13",
+      "S2D-14"
+    ],
+    "remaining_blockers": []
+  },
+  "phase_blocker_counts": {
+    "S2-1": 0,
+    "S2-2": 0,
+    "S2-3": 1,
+    "S2-4": 1,
+    "S2-5": 3,
+    "S2-6": 1
+  },
+  "phase_readiness": {
+    "S2-1": "FOUNDATION_IMPLEMENTED",
+    "S2-2": "IMPLEMENTED_THROUGH_SUBMITTED",
+    "S2-3": "BLOCKED_BY_LATER_DECISIONS",
+    "S2-4": "BLOCKED_BY_LATER_DECISIONS",
+    "S2-5": "BLOCKED_BY_LATER_DECISIONS",
+    "S2-6": "BLOCKED_BY_LATER_DECISIONS"
+  }
+}

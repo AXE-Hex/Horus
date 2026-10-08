@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
 import 'package:horus/core/auth/auth_provider.dart';
-import 'package:horus/core/auth/roles.dart';
 import 'package:horus/core/models/profile_model.dart';
 
 User testUser() => User(
@@ -12,14 +11,20 @@ User testUser() => User(
   createdAt: '2026-01-01T00:00:00Z',
 );
 
-ProfileModel testProfile() => ProfileModel(
-  id: 'user-1',
+ProfileModel testProfile({
+  String id = 'user-1',
+  bool active = true,
+  bool banned = false,
+  List<UserRole> roles = const [UserRole.student],
+}) => ProfileModel(
+  id: id,
   email: 'fixture@example.invalid',
   fullName: 'Test Fixture',
-  roles: [UserRole.student],
+  roles: roles,
   createdAt: DateTime.utc(2026),
   updatedAt: DateTime.utc(2026),
-  isActive: true,
+  isActive: active,
+  isBanned: banned,
 );
 
 void main() {
@@ -66,6 +71,81 @@ void main() {
     expect(auth.hasPermission(RolePermission.viewGrades), isTrue);
     expect(auth.hasPermission(RolePermission.manageGrades), isFalse);
     expect(RolePermission.adviseStudents.code, 'students.advise');
+  });
+
+  test('AuthState has one derived lifecycle phase', () {
+    expect(const AuthState().phase, AuthPhase.signedOut);
+    expect(const AuthState(isLoading: true).phase, AuthPhase.initializing);
+    expect(
+      AuthState(user: testUser(), isLoading: true).phase,
+      AuthPhase.loadingIdentity,
+    );
+
+    final activeNoRole = ProfileModel(
+      id: 'user-1',
+      email: 'user@example.test',
+      fullName: 'User',
+      roles: const [],
+      createdAt: DateTime.utc(2026),
+      updatedAt: DateTime.utc(2026),
+    );
+    expect(
+      AuthState(user: testUser(), profile: activeNoRole).phase,
+      AuthPhase.noRole,
+    );
+    expect(
+      AuthState(user: testUser(), error: 'profile_missing').phase,
+      AuthPhase.missingProfile,
+    );
+    expect(
+      AuthState(user: testUser(), error: 'profile_load_failed').phase,
+      AuthPhase.failed,
+    );
+    expect(
+      AuthState(user: testUser(), profile: testProfile()).phase,
+      AuthPhase.ready,
+    );
+    expect(
+      AuthState(user: testUser(), profile: testProfile(active: false)).phase,
+      AuthPhase.inactive,
+    );
+    expect(
+      AuthState(user: testUser(), profile: testProfile(banned: true)).phase,
+      AuthPhase.banned,
+    );
+    expect(
+      AuthState(
+        user: testUser(),
+        profile: testProfile(id: 'another-user'),
+      ).phase,
+      AuthPhase.missingProfile,
+    );
+  });
+
+  test('clearing identity clears profile and grants together', () {
+    final cleared = AuthState(
+      user: testUser(),
+      profile: testProfile(),
+      permissionCodes: const {'grades.manage'},
+    ).copyWith(clearIdentity: true, isLoading: true);
+
+    expect(cleared.user, isNull);
+    expect(cleared.profile, isNull);
+    expect(cleared.permissionCodes, isEmpty);
+    expect(cleared.phase, AuthPhase.initializing);
+  });
+
+  test('role and permission enums cover canonical database codes', () {
+    expect(UserRole.values, hasLength(21));
+    expect(RolePermission.values, hasLength(30));
+    expect(
+      UserRole.values.map((role) => role.toDbString()).toSet(),
+      hasLength(21),
+    );
+    for (final permission in RolePermission.values) {
+      expect(RolePermissionX.tryFromCode(permission.code), permission);
+    }
+    expect(RolePermissionX.tryFromCode('service_role'), isNull);
   });
 
   test(

@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_shadows.dart';
-import 'press_feedback.dart';
 
 enum AppCardVariant { standard, academic, premium }
 
@@ -28,53 +27,49 @@ class AppCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    final scheme = Theme.of(context).colorScheme;
-    final resolvedBg =
-        backgroundColor ??
-        switch (variant) {
-          AppCardVariant.standard => scheme.surface,
-          AppCardVariant.academic =>
-            isDark ? AppColors.navy800 : AppColors.navy100,
-          AppCardVariant.premium =>
-            isDark ? AppColors.navy900 : AppColors.warmWhite,
-        };
-
-    final resolvedBorder =
-        borderSide ??
-        switch (variant) {
-          AppCardVariant.standard => BorderSide(
-            color: isDark ? AppColors.navy700 : AppColors.neutral200,
-          ),
-          AppCardVariant.academic => BorderSide(
-            color: isDark ? AppColors.navy600 : AppColors.navy200,
-          ),
-          AppCardVariant.premium => AppBorders.goldSubtle,
-        };
+    final theme = Theme.of(context);
+    final semantic = switch (variant) {
+      AppCardVariant.standard => (
+        color: theme.colorScheme.surface,
+        border:
+            borderSide ?? BorderSide(color: theme.colorScheme.outlineVariant),
+        shadows: AppShadows.none,
+      ),
+      AppCardVariant.academic => (
+        color: theme.colorScheme.surfaceContainerLow,
+        border:
+            borderSide ?? BorderSide(color: theme.colorScheme.outlineVariant),
+        shadows: AppShadows.none,
+      ),
+      AppCardVariant.premium => (
+        color: theme.colorScheme.surface,
+        border: borderSide ?? BorderSide(color: AppColors.gold500, width: 1),
+        shadows: AppShadows.forBrightness(theme.brightness, level: 1),
+      ),
+    };
 
     final cardWidget = Container(
       margin: margin,
-      padding: padding ?? const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
-        color: resolvedBg,
-        borderRadius: BorderRadius.circular(AppRadius.xl),
-        border: Border.fromBorderSide(resolvedBorder),
-        boxShadow: AppShadows.forLevel(
-          variant == AppCardVariant.premium ? 2 : 1,
-          dark: isDark,
+        color: backgroundColor ?? semantic.color,
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        border: Border.fromBorderSide(semantic.border),
+        boxShadow: semantic.shadows,
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            onTap: onTap,
+            child: Padding(
+              padding: padding ?? const EdgeInsets.all(AppSpacing.lg),
+              child: child,
+            ),
+          ),
         ),
       ),
-      child: child,
     );
-
-    if (onTap != null) {
-      return PressFeedback(
-        onTap: onTap,
-        hapticType: HapticFeedbackType.light,
-        child: cardWidget,
-      );
-    }
 
     return cardWidget;
   }
@@ -96,25 +91,29 @@ class UniversityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cardWidget = Container(
+    final radius = BorderRadius.circular(AppRadius.card);
+    return Container(
       margin: margin,
-      padding: padding ?? const EdgeInsets.all(AppSpacing.lg),
       decoration: BoxDecoration(
         gradient: AppColors.universityCardGradient,
-        borderRadius: BorderRadius.circular(AppRadius.card),
+        borderRadius: radius,
         border: Border.fromBorderSide(AppBorders.goldSubtle),
       ),
-      child: child,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: radius,
+          child: Padding(
+            padding: padding ?? const EdgeInsets.all(AppSpacing.lg),
+            child: child,
+          ),
+        ),
+      ),
     );
-
-    if (onTap != null) {
-      return PressFeedback(
-        onTap: onTap,
-        hapticType: HapticFeedbackType.light,
-        child: cardWidget,
-      );
-    }
-
-    return cardWidget;
   }
 }
+
+/// Stable Horus naming for new consumers; [AppCard] remains the compatibility
+/// implementation used by current feature screens.
+typedef HorusCard = AppCard;

@@ -1,9 +1,21 @@
 import 'package:flutter/material.dart';
 
+enum HorusWindowClass { compact, medium, expanded, large }
+
 class ResponsiveHelper {
   static const compactBreakpoint = 600.0;
   static const mediumBreakpoint = 1024.0;
   static const expandedBreakpoint = 1440.0;
+
+  static HorusWindowClass windowClassForWidth(double width) {
+    if (width < compactBreakpoint) return HorusWindowClass.compact;
+    if (width < mediumBreakpoint) return HorusWindowClass.medium;
+    if (width < expandedBreakpoint) return HorusWindowClass.expanded;
+    return HorusWindowClass.large;
+  }
+
+  static HorusWindowClass windowClassOf(BuildContext context) =>
+      windowClassForWidth(MediaQuery.sizeOf(context).width);
 
   static bool isCompact(BuildContext context) =>
       MediaQuery.sizeOf(context).width < compactBreakpoint;

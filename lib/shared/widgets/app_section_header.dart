@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_text_styles.dart';
-import 'press_feedback.dart';
+import '../../core/theme/app_spacing.dart';
 
 class SectionHeader extends StatelessWidget {
   final String title;
@@ -13,44 +11,37 @@ class SectionHeader extends StatelessWidget {
     required this.title,
     this.onSeeAll,
     this.seeAllText,
-  });
+  }) : assert(onSeeAll == null || seeAllText != null);
 
   @override
   Widget build(BuildContext context) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final accentColor = isDark ? AppColors.navy400 : AppColors.navy600;
+    final theme = Theme.of(context);
+    final accentColor = theme.colorScheme.primary;
 
     return Row(
       children: [
         Container(
-          width: 3,
+          width: AppSpacing.xs,
           height: 16,
           decoration: BoxDecoration(
             color: accentColor,
-            borderRadius: BorderRadius.circular(2),
+            borderRadius: BorderRadius.circular(AppRadius.xs),
           ),
         ),
-        const SizedBox(width: 8),
-        Text(
-          title,
-          style: AppTextStyles.headlineSmall.copyWith(
-            color: isDark ? const Color(0xFFF1F5F9) : AppColors.neutral900,
-          ),
-        ),
+        const SizedBox(width: AppSpacing.sm),
+        Flexible(child: Text(title, style: theme.textTheme.titleMedium)),
         const Spacer(),
         if (onSeeAll != null)
-          PressFeedback(
-            onTap: onSeeAll,
-            hapticType: HapticFeedbackType.light,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
-              child: Text(
-                seeAllText ?? 'عرض الكل',
-                style: AppTextStyles.labelMedium.copyWith(color: accentColor),
-              ),
+          TextButton(
+            onPressed: onSeeAll,
+            child: Text(
+              seeAllText!,
+              style: theme.textTheme.labelLarge?.copyWith(color: accentColor),
             ),
           ),
       ],
     );
   }
 }
+
+typedef HorusSectionHeader = SectionHeader;

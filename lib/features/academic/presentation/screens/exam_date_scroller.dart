@@ -4,13 +4,11 @@ class _DateScroller extends StatelessWidget {
   final List<DateTime> dates;
   final DateTime? selectedDate;
   final Function(DateTime?) onDateSelected;
-  final bool isArabic;
 
   const _DateScroller({
     required this.dates,
     required this.selectedDate,
     required this.onDateSelected,
-    required this.isArabic,
   });
 
   @override
@@ -27,7 +25,10 @@ class _DateScroller extends StatelessWidget {
                 date.year == selectedDate!.year &&
                 date.month == selectedDate!.month &&
                 date.day == selectedDate!.day;
-            final dayName = DateFormat('EEE').format(date);
+            final dayName = DateFormat(
+              'EEE',
+              t.$meta.locale.languageCode,
+            ).format(date);
             final dayNum = date.day.toString();
             return _buildDateItem(date, '$dayName $dayNum', isSelected);
           }),
@@ -38,41 +39,11 @@ class _DateScroller extends StatelessWidget {
 
   Widget _buildDateItem(DateTime? date, String label, bool isSelected) {
     return Padding(
-      padding: const EdgeInsets.only(right: 12),
-      child: GestureDetector(
-        onTap: () => onDateSelected(date),
-        child: AnimatedContainer(
-          duration: 300.ms,
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
-          decoration: BoxDecoration(
-            color: isSelected
-                ? const Color(0xFF6366F1)
-                : Colors.white.withValues(alpha: 0.05),
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color: isSelected
-                  ? const Color(0xFF6366F1)
-                  : Colors.white.withValues(alpha: 0.1),
-            ),
-            boxShadow: isSelected
-                ? [
-                    BoxShadow(
-                      color: const Color(0xFF6366F1).withValues(alpha: 0.3),
-                      blurRadius: 10,
-                    ),
-                  ]
-                : null,
-          ),
-          child: Text(
-            label.toUpperCase(),
-            style: TextStyle(
-              color: isSelected ? Colors.white : Colors.white60,
-              fontWeight: isSelected ? FontWeight.w900 : FontWeight.bold,
-              fontSize: 12,
-              letterSpacing: 1,
-            ),
-          ),
-        ),
+      padding: const EdgeInsetsDirectional.only(end: 8),
+      child: ChoiceChip(
+        label: Text(label),
+        selected: isSelected,
+        onSelected: (_) => onDateSelected(date),
       ),
     );
   }

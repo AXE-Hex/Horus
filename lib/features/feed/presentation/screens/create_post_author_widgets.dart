@@ -1,33 +1,35 @@
 part of 'create_post_screen.dart';
 
 class _AnnouncementBanner extends StatelessWidget {
-  final bool isArabic;
-  const _AnnouncementBanner({required this.isArabic});
+  const _AnnouncementBanner();
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.xl,
+        vertical: AppSpacing.itemSpacing,
+      ),
       decoration: BoxDecoration(
         gradient: LinearGradient(
           colors: [
-            const Color(0xFFF59E0B).withValues(alpha: 0.15),
-            const Color(0xFFF97316).withValues(alpha: 0.05),
+            AppColors.gold500.withValues(alpha: 0.15),
+            AppColors.warning.withValues(alpha: 0.05),
           ],
         ),
         border: const Border(
-          bottom: BorderSide(color: Color(0xFFF59E0B), width: 0.5),
+          bottom: BorderSide(color: AppColors.gold500, width: 0.5),
         ),
       ),
       child: Row(
         children: [
-          const Icon(LucideIcons.megaphone, color: Color(0xFFF59E0B), size: 16),
+          const Icon(LucideIcons.megaphone, color: AppColors.gold500, size: 16),
           const SizedBox(width: 8),
           Text(
-            isArabic ? 'أنت تنشر إعلاناً رسمياً' : 'Posting as Announcement',
-            style: TextStyle(
-              color: const Color(0xFFF59E0B),
+            t.feed.postingAsAnnouncement,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: AppColors.gold500,
               fontWeight: FontWeight.w600,
               fontSize: 13,
             ),
@@ -44,7 +46,6 @@ class _AuthorHeader extends StatelessWidget {
   final bool canPostAsCollege;
   final bool postAsCollege;
   final bool isDark;
-  final bool isArabic;
   final VoidCallback onToggleCollege;
 
   const _AuthorHeader({
@@ -52,7 +53,6 @@ class _AuthorHeader extends StatelessWidget {
     required this.canPostAsCollege,
     required this.postAsCollege,
     required this.isDark,
-    required this.isArabic,
     required this.onToggleCollege,
   });
 
@@ -76,11 +76,11 @@ class _AuthorHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                authState.profile?.fullName ?? 'User',
-                style: TextStyle(
+                authState.profile?.fullName ?? t.feed.userFallback,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontWeight: FontWeight.w700,
                   fontSize: 16,
-                  color: isDark ? Colors.white : _kBg,
+                  color: isDark ? AppColors.white : _kBg,
                 ),
               ),
               const SizedBox(height: 4),
@@ -89,24 +89,17 @@ class _AuthorHeader extends StatelessWidget {
                 children: [
                   _BadgeChip(
                     icon: LucideIcons.globe,
-                    label: isArabic ? 'عام' : 'Public',
+                    label: t.feed.publicAudience,
                     isDark: isDark,
                     color: _kPrimary,
                   ),
                   if (canPostAsCollege)
-                    GestureDetector(
-                      onTap: onToggleCollege,
-                      child: _BadgeChip(
-                        icon: LucideIcons.building,
-                        label: isArabic ? 'باسم الكلية' : 'As College',
-                        isDark: isDark,
-                        color: postAsCollege
-                            ? _kPrimary
-                            : (isDark
-                                  ? Colors.white.withValues(alpha: 0.54)
-                                  : Colors.black.withValues(alpha: 0.45)),
-                        isActive: postAsCollege,
-                      ),
+                    FilterChip(
+                      avatar: const Icon(LucideIcons.building, size: 16),
+                      label: Text(t.feed.asCollege),
+                      selected: postAsCollege,
+                      onSelected: (_) => onToggleCollege(),
+                      materialTapTargetSize: MaterialTapTargetSize.padded,
                     ),
                 ],
               ),
@@ -123,30 +116,26 @@ class _BadgeChip extends StatelessWidget {
   final String label;
   final bool isDark;
   final Color color;
-  final bool isActive;
 
   const _BadgeChip({
     required this.icon,
     required this.label,
     required this.isDark,
     required this.color,
-    this.isActive = false,
   });
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
+      ),
       decoration: BoxDecoration(
-        color: isActive
-            ? _kPrimary.withValues(alpha: 0.12)
-            : (isDark
-                  ? Colors.white.withValues(alpha: 0.10)
-                  : Colors.black.withValues(alpha: 0.05)),
-        borderRadius: BorderRadius.circular(8),
-        border: isActive
-            ? Border.all(color: _kPrimary.withValues(alpha: 0.3))
-            : null,
+        color: isDark
+            ? AppColors.white.withValues(alpha: 0.10)
+            : AppColors.neutral900.withValues(alpha: 0.05),
+        borderRadius: BorderRadius.circular(AppRadius.xs),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -155,7 +144,7 @@ class _BadgeChip extends StatelessWidget {
           const SizedBox(width: 4),
           Text(
             label,
-            style: TextStyle(
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontSize: 11,
               fontWeight: FontWeight.w600,
               color: color,

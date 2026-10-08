@@ -47,7 +47,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsAuthEn auth = TranslationsAuthEn.internal(_root);
 	late final TranslationsHomeEn home = TranslationsHomeEn.internal(_root);
 	late final TranslationsFeedEn feed = TranslationsFeedEn.internal(_root);
-	late final TranslationsDashboardEn dashboard = TranslationsDashboardEn.internal(_root);
 	late final TranslationsSettingsEn settings = TranslationsSettingsEn.internal(_root);
 	late final TranslationsCollegesEn colleges = TranslationsCollegesEn.internal(_root);
 	late final TranslationsTranscriptEn transcript = TranslationsTranscriptEn.internal(_root);
@@ -56,6 +55,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsSubjectResultsEn subject_results = TranslationsSubjectResultsEn.internal(_root);
 	late final TranslationsActionPlanEn action_plan = TranslationsActionPlanEn.internal(_root);
 	late final TranslationsCoursesEn courses = TranslationsCoursesEn.internal(_root);
+	late final TranslationsCourseWorkspaceEn course_workspace = TranslationsCourseWorkspaceEn.internal(_root);
 	late final TranslationsScheduleEn schedule = TranslationsScheduleEn.internal(_root);
 	late final TranslationsExamScheduleEn exam_schedule = TranslationsExamScheduleEn.internal(_root);
 	late final TranslationsAttendanceEn attendance = TranslationsAttendanceEn.internal(_root);
@@ -67,6 +67,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsSecurityEn security = TranslationsSecurityEn.internal(_root);
 	late final TranslationsTutorialsEn tutorials = TranslationsTutorialsEn.internal(_root);
 	late final TranslationsForumsEn forums = TranslationsForumsEn.internal(_root);
+	late final TranslationsStaffRatingsEn staff_ratings = TranslationsStaffRatingsEn.internal(_root);
 	late final TranslationsProfessorEn professor = TranslationsProfessorEn.internal(_root);
 	late final TranslationsRolesEn roles = TranslationsRolesEn.internal(_root);
 	late final TranslationsAcademicEn academic = TranslationsAcademicEn.internal(_root);
@@ -74,7 +75,6 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsSharedEn shared = TranslationsSharedEn.internal(_root);
 	late final TranslationsStudentsEn students = TranslationsStudentsEn.internal(_root);
 	late final TranslationsExtractedEn extracted = TranslationsExtractedEn.internal(_root);
-	late final TranslationsControlEn control = TranslationsControlEn.internal(_root);
 	late final TranslationsMessagingEn messaging = TranslationsMessagingEn.internal(_root);
 }
 
@@ -115,6 +115,69 @@ class TranslationsNavigationEn {
 
 	/// en: 'University'
 	String get university => 'University';
+
+	/// en: 'Feed'
+	String get feed => 'Feed';
+
+	/// en: 'Messages'
+	String get messages => 'Messages';
+
+	/// en: 'Courses'
+	String get courses => 'Courses';
+
+	/// en: 'Academic'
+	String get university_academic => 'Academic';
+
+	/// en: 'Services'
+	String get university_services => 'Services';
+
+	/// en: 'Operations'
+	String get university_operations => 'Operations';
+
+	/// en: 'Identity'
+	String get profile_identity => 'Identity';
+
+	/// en: 'Settings'
+	String get profile_settings => 'Settings';
+
+	/// en: 'Security'
+	String get profile_security => 'Security';
+
+	/// en: 'Help'
+	String get profile_help => 'Help';
+
+	/// en: 'Profile'
+	String get view_profile => 'Profile';
+
+	/// en: 'Digital ID'
+	String get digital_id => 'Digital ID';
+
+	/// en: 'Active sessions'
+	String get active_sessions => 'Active sessions';
+
+	/// en: 'About'
+	String get about => 'About';
+
+	/// en: 'Primary navigation'
+	String get app_navigation => 'Primary navigation';
+
+	/// en: 'This area is not available for your current access.'
+	String get destination_unavailable => 'This area is not available for your current access.';
+
+	/// en: 'Advisor assignments'
+	String get advisor_assignments => 'Advisor assignments';
+
+	/// en: 'Academic records'
+	String get university_academic_records => 'Academic records';
+
+	/// en: 'Finance'
+	String get university_finance => 'Finance';
+
+	/// en: 'Colleges and departments'
+	String get university_directory => 'Colleges and departments';
+
+	/// en: 'Scheduling'
+	String get university_scheduling => 'Scheduling';
 }
 
 // Path: welcome
@@ -225,6 +288,8 @@ class TranslationsAuthEn {
 
 	/// en: 'Choose Account Recovery Method'
 	String get choose_account_recovery_method => 'Choose Account Recovery Method';
+
+	late final TranslationsAuthPasswordPolicyEn password_policy = TranslationsAuthPasswordPolicyEn.internal(_root);
 }
 
 // Path: home
@@ -280,19 +345,138 @@ class TranslationsFeedEn {
 
 	/// en: 'hours ago'
 	String get hours_ago => 'hours ago';
-}
 
-// Path: dashboard
-class TranslationsDashboardEn {
-	TranslationsDashboardEn.internal(this._root);
+	/// en: 'Feed'
+	String get title => 'Feed';
 
-	final Translations _root; // ignore: unused_field
+	/// en: 'Latest updates'
+	String get latestUpdates => 'Latest updates';
 
-	// Translations
-	late final TranslationsDashboardIdCardEn id_card = TranslationsDashboardIdCardEn.internal(_root);
-	late final TranslationsDashboardSectionsEn sections = TranslationsDashboardSectionsEn.internal(_root);
-	late final TranslationsDashboardItemsEn items = TranslationsDashboardItemsEn.internal(_root);
-	late final TranslationsDashboardLabelsEn labels = TranslationsDashboardLabelsEn.internal(_root);
+	/// en: 'Post search is not available yet'
+	String get searchUnavailable => 'Post search is not available yet';
+
+	/// en: 'Feed filters are not available yet'
+	String get filterUnavailable => 'Feed filters are not available yet';
+
+	/// en: 'Create post'
+	String get createPost => 'Create post';
+
+	/// en: 'Add images'
+	String get addImage => 'Add images';
+
+	/// en: 'Add video'
+	String get addVideo => 'Add video';
+
+	/// en: 'No posts yet'
+	String get emptyTitle => 'No posts yet';
+
+	/// en: 'Be the first to share something with your university community.'
+	String get emptyMessage => 'Be the first to share something with your university community.';
+
+	/// en: 'Official announcement'
+	String get officialAnnouncement => 'Official announcement';
+
+	/// en: 'User'
+	String get userFallback => 'User';
+
+	/// en: 'College'
+	String get collegeFallback => 'College';
+
+	/// en: 'See more'
+	String get showMore => 'See more';
+
+	/// en: 'Show less'
+	String get showLess => 'Show less';
+
+	/// en: 'Like'
+	String get like => 'Like';
+
+	/// en: 'Comment'
+	String get comment => 'Comment';
+
+	/// en: 'comments'
+	String get comments => 'comments';
+
+	/// en: 'Sharing is not available yet'
+	String get shareUnavailable => 'Sharing is not available yet';
+
+	/// en: 'Post options are not available for this post.'
+	String get nonAuthorOptionsUnavailable => 'Post options are not available for this post.';
+
+	/// en: 'Share'
+	String get share => 'Share';
+
+	/// en: 'Media unavailable'
+	String get mediaUnavailable => 'Media unavailable';
+
+	/// en: 'Open media'
+	String get openMedia => 'Open media';
+
+	/// en: 'Delete post?'
+	String get deletePostTitle => 'Delete post?';
+
+	/// en: 'Are you sure you want to delete this post?'
+	String get deletePostConfirmation => 'Are you sure you want to delete this post?';
+
+	/// en: 'Comments'
+	String get commentsTitle => 'Comments';
+
+	/// en: 'No comments yet'
+	String get noComments => 'No comments yet';
+
+	/// en: 'Be the first to comment.'
+	String get firstComment => 'Be the first to comment.';
+
+	/// en: 'Add a comment'
+	String get addComment => 'Add a comment';
+
+	/// en: 'Send comment'
+	String get submitComment => 'Send comment';
+
+	/// en: 'Share an update with your university community…'
+	String get shareThoughts => 'Share an update with your university community…';
+
+	/// en: 'Rector'
+	String get roleRector => 'Rector';
+
+	/// en: 'Dean'
+	String get roleDean => 'Dean';
+
+	/// en: 'Professor'
+	String get roleProfessor => 'Professor';
+
+	/// en: 'Teaching assistant'
+	String get roleTa => 'Teaching assistant';
+
+	/// en: 'Student'
+	String get roleStudent => 'Student';
+
+	/// en: 'Posting as an official announcement'
+	String get postingAsAnnouncement => 'Posting as an official announcement';
+
+	/// en: 'Public'
+	String get publicAudience => 'Public';
+
+	/// en: 'As college'
+	String get asCollege => 'As college';
+
+	/// en: 'Mention'
+	String get mention => 'Mention';
+
+	/// en: 'Choose a college'
+	String get chooseCollege => 'Choose a college';
+
+	/// en: 'Department'
+	String get department => 'Department';
+
+	/// en: 'Paste a link'
+	String get manualLinkHint => 'Paste a link';
+
+	/// en: 'Share an update with your university community…'
+	String get contentHint => 'Share an update with your university community…';
+
+	/// en: 'Add to post'
+	String get addToPost => 'Add to post';
 }
 
 // Path: settings
@@ -331,17 +515,14 @@ class TranslationsSettingsEn {
 	/// en: 'Backend'
 	String get backend => 'Backend';
 
-	/// en: 'Horus Portal is a comprehensive smart university management system.'
-	String get hue_portal_is_a_comprehensive_ => 'Horus Portal is a comprehensive smart university management system.';
+	/// en: 'Horus is the official university app for academic services and campus life.'
+	String get horus_app_description => 'Horus is the official university app for academic services and campus life.';
 
 	/// en: 'Change Password'
 	String get change_password => 'Change Password';
 
 	/// en: 'Please fill all fields'
 	String get please_fill_all_fields => 'Please fill all fields';
-
-	/// en: 'Password must be at least 6 characters'
-	String get password_must_be_at_least_6_ch => 'Password must be at least 6 characters';
 
 	/// en: 'Passwords do not match'
 	String get passwords_do_not_match => 'Passwords do not match';
@@ -626,6 +807,9 @@ class TranslationsCoursesEn {
 	/// en: 'My Courses'
 	String get title => 'My Courses';
 
+	/// en: 'No courses are available yet.'
+	String get no_courses_available => 'No courses are available yet.';
+
 	/// en: 'Enrolled'
 	String get enrolled => 'Enrolled';
 
@@ -637,6 +821,101 @@ class TranslationsCoursesEn {
 
 	/// en: 'Schedule'
 	String get schedule => 'Schedule';
+}
+
+// Path: course_workspace
+class TranslationsCourseWorkspaceEn {
+	TranslationsCourseWorkspaceEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Overview'
+	String get overview => 'Overview';
+
+	/// en: 'Posts & announcements'
+	String get posts => 'Posts & announcements';
+
+	/// en: 'Materials & files'
+	String get materials => 'Materials & files';
+
+	/// en: 'Assignments'
+	String get assignments => 'Assignments';
+
+	/// en: 'Attendance'
+	String get attendance => 'Attendance';
+
+	/// en: 'Grades'
+	String get grades => 'Grades';
+
+	/// en: 'Course schedule'
+	String get schedule => 'Course schedule';
+
+	/// en: 'Course exams'
+	String get exams => 'Course exams';
+
+	/// en: 'People'
+	String get people => 'People';
+
+	/// en: 'Groups & sections'
+	String get groups => 'Groups & sections';
+
+	/// en: 'This course area is not available in the current release.'
+	String get not_available => 'This course area is not available in the current release.';
+
+	/// en: 'This course is unavailable or you do not have access.'
+	String get access_denied => 'This course is unavailable or you do not have access.';
+
+	/// en: 'There are no course announcements yet.'
+	String get no_announcements => 'There are no course announcements yet.';
+
+	/// en: 'There are no course materials yet.'
+	String get no_materials => 'There are no course materials yet.';
+
+	/// en: 'No course meetings are scheduled for the current semester.'
+	String get no_schedule => 'No course meetings are scheduled for the current semester.';
+
+	/// en: 'No course exams are scheduled for the current semester.'
+	String get no_exams => 'No course exams are scheduled for the current semester.';
+
+	/// en: 'Upload material'
+	String get upload_material => 'Upload material';
+
+	/// en: 'These existing management views use your teaching profile scope; they do not filter records to this course yet.'
+	String get legacy_scope_notice => 'These existing management views use your teaching profile scope; they do not filter records to this course yet.';
+
+	/// en: 'My registered group and section'
+	String get registered_section => 'My registered group and section';
+
+	/// en: 'Midterm'
+	String get exam_midterm => 'Midterm';
+
+	/// en: 'Final exam'
+	String get exam_final => 'Final exam';
+
+	/// en: 'Quiz'
+	String get exam_quiz => 'Quiz';
+
+	/// en: 'Make-up exam'
+	String get exam_makeup => 'Make-up exam';
+
+	/// en: 'Exam'
+	String get exam_unknown => 'Exam';
+
+	/// en: 'No courses are available for your account yet.'
+	String get no_courses => 'No courses are available for your account yet.';
+
+	late final TranslationsCourseWorkspaceS2GradesEn s2_grades = TranslationsCourseWorkspaceS2GradesEn.internal(_root);
+
+	/// en: 'Open file'
+	String get open_material => 'Open file';
+
+	/// en: 'Download file'
+	String get download_material => 'Download file';
+
+	/// en: 'Unable to open or download this file. Please try again.'
+	String get file_action_failed => 'Unable to open or download this file. Please try again.';
 }
 
 // Path: schedule
@@ -1014,6 +1293,42 @@ class TranslationsForumsEn {
 
 	/// en: 'Forums'
 	String get title => 'Forums';
+
+	/// en: 'No forums are available.'
+	String get no_forums => 'No forums are available.';
+}
+
+// Path: staff_ratings
+class TranslationsStaffRatingsEn {
+	TranslationsStaffRatingsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'How was your experience with ${name}?'
+	String experience_prompt({required Object name}) => 'How was your experience with ${name}?';
+
+	/// en: 'General Performance'
+	String get general_performance => 'General Performance';
+
+	/// en: 'Teaching style, communication, and availability.'
+	String get general_performance_help => 'Teaching style, communication, and availability.';
+
+	/// en: 'Curriculum Quality'
+	String get curriculum_quality => 'Curriculum Quality';
+
+	/// en: 'Material updates, relevance, and structure.'
+	String get curriculum_quality_help => 'Material updates, relevance, and structure.';
+
+	/// en: 'Optional Comments'
+	String get optional_comments => 'Optional Comments';
+
+	/// en: 'Share more details...'
+	String get comment_hint => 'Share more details...';
+
+	/// en: '${rating} out of 5'
+	String rating_value({required Object rating}) => '${rating} out of 5';
 }
 
 // Path: professor
@@ -1023,9 +1338,6 @@ class TranslationsProfessorEn {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-
-	/// en: 'Professor Dashboard'
-	String get dashboard_title => 'Professor Dashboard';
 
 	/// en: 'Welcome back, ${name}'
 	String welcome_back_name({required Object name}) => 'Welcome back, ${name}';
@@ -1172,11 +1484,11 @@ class TranslationsAcademicEn {
 	/// en: 'Schedule'
 	String get schedule_title => 'Schedule';
 
+	/// en: 'Schedule Builder'
+	String get schedule_builder => 'Schedule Builder';
+
 	/// en: 'Exam Schedule'
 	String get exam_schedule_title => 'Exam Schedule';
-
-	/// en: 'Professor Dashboard'
-	String get professor_dashboard => 'Professor Dashboard';
 
 	/// en: 'All Students'
 	String get all_students => 'All Students';
@@ -2368,6 +2680,17 @@ class TranslationsSharedEn {
 
 	/// en: 'Security Access'
 	String get security_access => 'Security Access';
+
+	late final TranslationsSharedTutorialGuidesEn tutorial_guides = TranslationsSharedTutorialGuidesEn.internal(_root);
+
+	/// en: 'Load more notifications'
+	String get notifications_load_more => 'Load more notifications';
+
+	/// en: 'Retry loading notifications'
+	String get notifications_retry => 'Retry loading notifications';
+
+	/// en: 'Your notification could not be updated. Please try again.'
+	String get notifications_update_failed => 'Your notification could not be updated. Please try again.';
 }
 
 // Path: students
@@ -2440,9 +2763,6 @@ class TranslationsStudentsEn {
 
 	/// en: 'Aurora'
 	String get aurora_theme => 'Aurora';
-
-	/// en: 'Student Dashboard'
-	String get dashboard_title => 'Student Dashboard';
 
 	/// en: 'Academic'
 	String get academic_section => 'Academic';
@@ -3389,29 +3709,26 @@ class TranslationsExtractedEn {
 	/// en: 'Write something...'
 	String get write_something => 'Write something...';
 
-	/// en: 'Dashboard'
-	String get dashboard => 'Dashboard';
-
 	/// en: 'Share your thoughts to help improve the system'
 	String get share_your_thoughts_to_help_improve_the => 'Share your thoughts to help improve the system';
 
 	/// en: 'System'
 	String get system_appearance => 'System';
-}
 
-// Path: control
-class TranslationsControlEn {
-	TranslationsControlEn.internal(this._root);
+	/// en: 'Mark all as read'
+	String get mark_all_as_read => 'Mark all as read';
 
-	final Translations _root; // ignore: unused_field
+	/// en: 'Read'
+	String get read => 'Read';
 
-	// Translations
+	/// en: 'Unread'
+	String get unread => 'Unread';
 
-	/// en: 'University management'
-	String get title => 'University management';
+	/// en: 'Profile saved successfully.'
+	String get profile_saved_successfully => 'Profile saved successfully.';
 
-	/// en: 'Your authorized academic and operational workspace'
-	String get subtitle => 'Your authorized academic and operational workspace';
+	/// en: 'Profile photo updated.'
+	String get profile_photo_updated => 'Profile photo updated.';
 }
 
 // Path: messaging
@@ -3448,6 +3765,18 @@ class TranslationsMessagingEn {
 
 	/// en: 'Load more conversations'
 	String get load_more => 'Load more conversations';
+
+	/// en: 'Unread'
+	String get unread => 'Unread';
+
+	/// en: 'You'
+	String get you => 'You';
+
+	/// en: 'Conversation information is unavailable.'
+	String get info_unavailable => 'Conversation information is unavailable.';
+
+	/// en: 'Members: ${count}'
+	String participant_count({required Object count}) => 'Members: ${count}';
 }
 
 // Path: onboarding.language
@@ -3723,6 +4052,36 @@ class TranslationsAuthForgotPasswordEn {
 	String get back_to_login => 'Back to Login';
 }
 
+// Path: auth.password_policy
+class TranslationsAuthPasswordPolicyEn {
+	TranslationsAuthPasswordPolicyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Use at least 12 characters, including uppercase and lowercase English letters, a number, and a symbol (for example ! or @).'
+	String get requirements => 'Use at least 12 characters, including uppercase and lowercase English letters, a number, and a symbol (for example ! or @).';
+
+	/// en: 'The server rejected this password. Choose a stronger password that meets the requirements.'
+	String get rejected => 'The server rejected this password. Choose a stronger password that meets the requirements.';
+
+	/// en: 'Could not update your password. Check your connection and try again.'
+	String get network_error => 'Could not update your password. Check your connection and try again.';
+
+	/// en: 'Too many requests. Wait a moment and try again.'
+	String get rate_limited => 'Too many requests. Wait a moment and try again.';
+
+	/// en: 'Please sign in again before changing your password.'
+	String get sign_in_again => 'Please sign in again before changing your password.';
+
+	/// en: 'You cannot change your password right now. Contact university support.'
+	String get not_allowed => 'You cannot change your password right now. Contact university support.';
+
+	/// en: 'Could not update your password. Please try again.'
+	String get update_failed => 'Could not update your password. Please try again.';
+}
+
 // Path: home.tabs
 class TranslationsHomeTabsEn {
 	TranslationsHomeTabsEn.internal(this._root);
@@ -3748,129 +4107,6 @@ class TranslationsHomeTabsEn {
 
 	/// en: 'Profile'
 	String get profile => 'Profile';
-}
-
-// Path: dashboard.id_card
-class TranslationsDashboardIdCardEn {
-	TranslationsDashboardIdCardEn.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Student Name'
-	String get student_name => 'Student Name';
-
-	/// en: 'College'
-	String get college => 'College';
-
-	/// en: 'Student ID'
-	String get id => 'Student ID';
-
-	/// en: 'GPA'
-	String get gpa => 'GPA';
-
-	/// en: 'Level'
-	String get level => 'Level';
-
-	/// en: 'Verified'
-	String get verified => 'Verified';
-}
-
-// Path: dashboard.sections
-class TranslationsDashboardSectionsEn {
-	TranslationsDashboardSectionsEn.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Academic'
-	String get academic => 'Academic';
-
-	/// en: 'Enrollment'
-	String get enrollment => 'Enrollment';
-
-	/// en: 'Utilities'
-	String get utilities => 'Utilities';
-}
-
-// Path: dashboard.items
-class TranslationsDashboardItemsEn {
-	TranslationsDashboardItemsEn.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Digital ID'
-	String get digital_id => 'Digital ID';
-
-	/// en: 'Transcript'
-	String get transcript => 'Transcript';
-
-	/// en: 'Progress'
-	String get progress => 'Progress';
-
-	/// en: 'Action Plan'
-	String get action_plan => 'Action Plan';
-
-	/// en: 'Subject Result'
-	String get subject_result => 'Subject Result';
-
-	/// en: 'Grades'
-	String get grades => 'Grades';
-
-	/// en: 'Courses'
-	String get courses => 'Courses';
-
-	/// en: 'Registration'
-	String get registration => 'Registration';
-
-	/// en: 'Unpaid Invoices'
-	String get invoices => 'Unpaid Invoices';
-
-	/// en: 'Payment'
-	String get payment => 'Payment';
-
-	/// en: 'Tutorials'
-	String get tutorials => 'Tutorials';
-
-	/// en: 'Security'
-	String get security => 'Security';
-
-	/// en: 'Forums'
-	String get forums => 'Forums';
-
-	/// en: 'Support'
-	String get support => 'Support';
-
-	/// en: 'Notifications'
-	String get notifications => 'Notifications';
-
-	/// en: 'No lectures found'
-	String get no_lectures => 'No lectures found';
-}
-
-// Path: dashboard.labels
-class TranslationsDashboardLabelsEn {
-	TranslationsDashboardLabelsEn.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Horus University'
-	String get university_name => 'Horus University';
-
-	/// en: 'ID'
-	String get id_short => 'ID';
-
-	/// en: 'GPA'
-	String get gpa_short => 'GPA';
-
-	/// en: 'LVL'
-	String get level_short => 'LVL';
 }
 
 // Path: settings.sections
@@ -4301,6 +4537,204 @@ class TranslationsAcademicProgressStatusEn {
 	String get requirement_met => 'Requirement Met';
 }
 
+// Path: course_workspace.s2_grades
+class TranslationsCourseWorkspaceS2GradesEn {
+	TranslationsCourseWorkspaceS2GradesEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Teaching staff grade entry for this course and term. Student results remain unavailable until a later S2 phase.'
+	String get intro => 'Teaching staff grade entry for this course and term. Student results remain unavailable until a later S2 phase.';
+
+	/// en: 'A grading context has not been set up for this course in the current term.'
+	String get not_configured => 'A grading context has not been set up for this course in the current term.';
+
+	/// en: 'You do not have permission to access this grading context.'
+	String get permission_denied => 'You do not have permission to access this grading context.';
+
+	/// en: 'Grades could not be loaded. Try again.'
+	String get load_error => 'Grades could not be loaded. Try again.';
+
+	/// en: 'Draft'
+	String get draft => 'Draft';
+
+	/// en: 'Submitted — editing is locked'
+	String get submitted => 'Submitted — editing is locked';
+
+	/// en: 'Returned — editing is available'
+	String get returned => 'Returned — editing is available';
+
+	/// en: 'Published — editing is locked'
+	String get published => 'Published — editing is locked';
+
+	/// en: 'Grade structure'
+	String get structure => 'Grade structure';
+
+	/// en: 'Component'
+	String get component => 'Component';
+
+	/// en: 'Maximum mark'
+	String get maximum => 'Maximum mark';
+
+	/// en: 'Component type'
+	String get kind => 'Component type';
+
+	/// en: 'Standard'
+	String get standard => 'Standard';
+
+	/// en: 'Final exam'
+	String get final_exam => 'Final exam';
+
+	/// en: 'Add component'
+	String get add_component => 'Add component';
+
+	/// en: 'Save component'
+	String get update_component => 'Save component';
+
+	/// en: 'Delete component'
+	String get delete_component => 'Delete component';
+
+	/// en: 'Component name (English)'
+	String get component_en => 'Component name (English)';
+
+	/// en: 'Component name (Arabic)'
+	String get component_ar => 'Component name (Arabic)';
+
+	/// en: 'Component key'
+	String get component_key => 'Component key';
+
+	/// en: 'Display order'
+	String get order => 'Display order';
+
+	/// en: 'Structure total'
+	String get total => 'Structure total';
+
+	/// en: 'Student marks'
+	String get student_marks => 'Student marks';
+
+	/// en: 'Not entered'
+	String get not_entered => 'Not entered';
+
+	/// en: 'Absent from final exam'
+	String get absent => 'Absent from final exam';
+
+	/// en: 'Clear absence'
+	String get clear_absence => 'Clear absence';
+
+	/// en: 'Save marks'
+	String get save_marks => 'Save marks';
+
+	/// en: 'Submit for Dean review'
+	String get submit => 'Submit for Dean review';
+
+	/// en: 'Resubmit for Dean review'
+	String get resubmit => 'Resubmit for Dean review';
+
+	/// en: 'Submit all course and term grades? Editing will lock until the Dean returns or publishes them.'
+	String get submit_confirm => 'Submit all course and term grades? Editing will lock until the Dean returns or publishes them.';
+
+	/// en: 'Cancel'
+	String get cancel => 'Cancel';
+
+	/// en: 'Confirm submission'
+	String get confirm => 'Confirm submission';
+
+	/// en: 'Incomplete — every component mark is required, or record an authorized final exam absence.'
+	String get incomplete => 'Incomplete — every component mark is required, or record an authorized final exam absence.';
+
+	/// en: 'Complete'
+	String get ready => 'Complete';
+
+	/// en: 'Invalid'
+	String get invalid => 'Invalid';
+
+	/// en: 'No approved student attempts are available for this course and term.'
+	String get no_students => 'No approved student attempts are available for this course and term.';
+
+	/// en: 'Student'
+	String get student => 'Student';
+
+	/// en: 'Marks saved by the server.'
+	String get marks_saved => 'Marks saved by the server.';
+
+	/// en: 'Grade structure saved.'
+	String get structure_saved => 'Grade structure saved.';
+
+	/// en: 'Grades submitted. Teaching edits are now locked.'
+	String get submitted_ok => 'Grades submitted. Teaching edits are now locked.';
+
+	/// en: 'Only up to two decimal places are allowed.'
+	String get invalid_precision => 'Only up to two decimal places are allowed.';
+
+	/// en: 'Enter a valid non-negative mark within the component maximum.'
+	String get invalid_number => 'Enter a valid non-negative mark within the component maximum.';
+
+	/// en: 'The change could not be saved. Review access and values, then reload.'
+	String get server_error => 'The change could not be saved. Review access and values, then reload.';
+
+	/// en: 'Reload'
+	String get reload => 'Reload';
+
+	/// en: 'Server preview'
+	String get preview => 'Server preview';
+
+	/// en: 'Validation state'
+	String get status => 'Validation state';
+
+	/// en: 'This is a draft teaching preview, not a published student result.'
+	String get gpa_preview_notice => 'This is a draft teaching preview, not a published student result.';
+
+	/// en: 'This grading context is read-only.'
+	String get locked => 'This grading context is read-only.';
+
+	/// en: 'Grades are not configured yet for this course and term.'
+	String get no_context => 'Grades are not configured yet for this course and term.';
+
+	/// en: 'Choose a student'
+	String get select_student => 'Choose a student';
+
+	/// en: 'Numeric total'
+	String get student_total => 'Numeric total';
+
+	/// en: 'Final exam absence recorded'
+	String get abs_status => 'Final exam absence recorded';
+
+	/// en: 'Published student grades will be available in a later S2 phase.'
+	String get future_student => 'Published student grades will be available in a later S2 phase.';
+
+	/// en: 'Edit structure'
+	String get manage_structure => 'Edit structure';
+
+	/// en: 'Mark entry'
+	String get enter_marks => 'Mark entry';
+
+	/// en: 'Save'
+	String get save => 'Save';
+
+	/// en: 'Edit'
+	String get edit => 'Edit';
+
+	/// en: 'Remove'
+	String get remove => 'Remove';
+
+	/// en: 'A later S2 decision is required before this score can be classified.'
+	String get not_classified => 'A later S2 decision is required before this score can be classified.';
+
+	/// en: 'Save at most 500 changed marks at a time.'
+	String get batch_too_large => 'Save at most 500 changed marks at a time.';
+
+	/// en: 'Manage TA access'
+	String get manage_ta_access => 'Manage TA access';
+
+	/// en: 'No teaching assistants are assigned to this course and term.'
+	String get no_assigned_tas => 'No teaching assistants are assigned to this course and term.';
+
+	/// en: 'TA component access updated.'
+	String get ta_access_saved => 'TA component access updated.';
+}
+
 // Path: attendance.subjects
 class TranslationsAttendanceSubjectsEn {
 	TranslationsAttendanceSubjectsEn.internal(this._root);
@@ -4556,6 +4990,33 @@ class TranslationsRolesDescriptionsEn {
 	String get recruiter => 'External recruitment organization';
 }
 
+// Path: shared.tutorial_guides
+class TranslationsSharedTutorialGuidesEn {
+	TranslationsSharedTutorialGuidesEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Choose an area below to read its guide and open it. The available areas follow your account permissions.'
+	String get intro => 'Choose an area below to read its guide and open it. The available areas follow your account permissions.';
+
+	/// en: 'Read posts in Feed. Open a post to read its comments. Available publishing actions depend on your permissions.'
+	String get feed => 'Read posts in Feed. Open a post to read its comments. Available publishing actions depend on your permissions.';
+
+	/// en: 'Open Messages to view your conversations. Choose a conversation to read its history and send a text message.'
+	String get messages => 'Open Messages to view your conversations. Choose a conversation to read its history and send a text message.';
+
+	/// en: 'Open Courses and choose a course to enter its workspace. Use the available sections to view its materials, schedule, and permitted course activities.'
+	String get courses => 'Open Courses and choose a course to enter its workspace. Use the available sections to view its materials, schedule, and permitted course activities.';
+
+	/// en: 'Open University to find academic, records, finance, and directory services. Available services and operations depend on your permissions.'
+	String get university => 'Open University to find academic, records, finance, and directory services. Available services and operations depend on your permissions.';
+
+	/// en: 'Open Profile / More to find your account, preferences, and help. Use Appearance to select System, Light, or Dark, and Language to change the app language.'
+	String get more => 'Open Profile / More to find your account, preferences, and help. Use Appearance to select System, Light, or Dark, and Language to change the app language.';
+}
+
 // Path: onboarding.style.classic
 class TranslationsOnboardingStyleClassicEn {
 	TranslationsOnboardingStyleClassicEn.internal(this._root);
@@ -4616,6 +5077,27 @@ extension on Translations {
 			'common.back' => 'Back',
 			'navigation.more' => 'More',
 			'navigation.university' => 'University',
+			'navigation.feed' => 'Feed',
+			'navigation.messages' => 'Messages',
+			'navigation.courses' => 'Courses',
+			'navigation.university_academic' => 'Academic',
+			'navigation.university_services' => 'Services',
+			'navigation.university_operations' => 'Operations',
+			'navigation.profile_identity' => 'Identity',
+			'navigation.profile_settings' => 'Settings',
+			'navigation.profile_security' => 'Security',
+			'navigation.profile_help' => 'Help',
+			'navigation.view_profile' => 'Profile',
+			'navigation.digital_id' => 'Digital ID',
+			'navigation.active_sessions' => 'Active sessions',
+			'navigation.about' => 'About',
+			'navigation.app_navigation' => 'Primary navigation',
+			'navigation.destination_unavailable' => 'This area is not available for your current access.',
+			'navigation.advisor_assignments' => 'Advisor assignments',
+			'navigation.university_academic_records' => 'Academic records',
+			'navigation.university_finance' => 'Finance',
+			'navigation.university_directory' => 'Colleges and departments',
+			'navigation.university_scheduling' => 'Scheduling',
 			'welcome.title' => 'Welcome To Horus',
 			'welcome.subtitle' => 'Light up your world with meaningful connections.',
 			'welcome.get_started' => 'Get Started',
@@ -4707,6 +5189,13 @@ extension on Translations {
 			'auth.forgot_password.back_to_login' => 'Back to Login',
 			'auth.back' => 'Back',
 			'auth.choose_account_recovery_method' => 'Choose Account Recovery Method',
+			'auth.password_policy.requirements' => 'Use at least 12 characters, including uppercase and lowercase English letters, a number, and a symbol (for example ! or @).',
+			'auth.password_policy.rejected' => 'The server rejected this password. Choose a stronger password that meets the requirements.',
+			'auth.password_policy.network_error' => 'Could not update your password. Check your connection and try again.',
+			'auth.password_policy.rate_limited' => 'Too many requests. Wait a moment and try again.',
+			'auth.password_policy.sign_in_again' => 'Please sign in again before changing your password.',
+			'auth.password_policy.not_allowed' => 'You cannot change your password right now. Contact university support.',
+			'auth.password_policy.update_failed' => 'Could not update your password. Please try again.',
 			'home.tabs.home' => 'Home',
 			'home.tabs.colleges' => 'Colleges',
 			'home.tabs.student' => 'Student',
@@ -4725,35 +5214,50 @@ extension on Translations {
 			'feed.likes' => 'likes',
 			'feed.caption_sample' => 'This is a sample caption for post',
 			'feed.hours_ago' => 'hours ago',
-			'dashboard.id_card.student_name' => 'Student Name',
-			'dashboard.id_card.college' => 'College',
-			'dashboard.id_card.id' => 'Student ID',
-			'dashboard.id_card.gpa' => 'GPA',
-			'dashboard.id_card.level' => 'Level',
-			'dashboard.id_card.verified' => 'Verified',
-			'dashboard.sections.academic' => 'Academic',
-			'dashboard.sections.enrollment' => 'Enrollment',
-			'dashboard.sections.utilities' => 'Utilities',
-			'dashboard.items.digital_id' => 'Digital ID',
-			'dashboard.items.transcript' => 'Transcript',
-			'dashboard.items.progress' => 'Progress',
-			'dashboard.items.action_plan' => 'Action Plan',
-			'dashboard.items.subject_result' => 'Subject Result',
-			'dashboard.items.grades' => 'Grades',
-			'dashboard.items.courses' => 'Courses',
-			'dashboard.items.registration' => 'Registration',
-			'dashboard.items.invoices' => 'Unpaid Invoices',
-			'dashboard.items.payment' => 'Payment',
-			'dashboard.items.tutorials' => 'Tutorials',
-			'dashboard.items.security' => 'Security',
-			'dashboard.items.forums' => 'Forums',
-			'dashboard.items.support' => 'Support',
-			'dashboard.items.notifications' => 'Notifications',
-			'dashboard.items.no_lectures' => 'No lectures found',
-			'dashboard.labels.university_name' => 'Horus University',
-			'dashboard.labels.id_short' => 'ID',
-			'dashboard.labels.gpa_short' => 'GPA',
-			'dashboard.labels.level_short' => 'LVL',
+			'feed.title' => 'Feed',
+			'feed.latestUpdates' => 'Latest updates',
+			'feed.searchUnavailable' => 'Post search is not available yet',
+			'feed.filterUnavailable' => 'Feed filters are not available yet',
+			'feed.createPost' => 'Create post',
+			'feed.addImage' => 'Add images',
+			'feed.addVideo' => 'Add video',
+			'feed.emptyTitle' => 'No posts yet',
+			'feed.emptyMessage' => 'Be the first to share something with your university community.',
+			'feed.officialAnnouncement' => 'Official announcement',
+			'feed.userFallback' => 'User',
+			'feed.collegeFallback' => 'College',
+			'feed.showMore' => 'See more',
+			'feed.showLess' => 'Show less',
+			'feed.like' => 'Like',
+			'feed.comment' => 'Comment',
+			'feed.comments' => 'comments',
+			'feed.shareUnavailable' => 'Sharing is not available yet',
+			'feed.nonAuthorOptionsUnavailable' => 'Post options are not available for this post.',
+			'feed.share' => 'Share',
+			'feed.mediaUnavailable' => 'Media unavailable',
+			'feed.openMedia' => 'Open media',
+			'feed.deletePostTitle' => 'Delete post?',
+			'feed.deletePostConfirmation' => 'Are you sure you want to delete this post?',
+			'feed.commentsTitle' => 'Comments',
+			'feed.noComments' => 'No comments yet',
+			'feed.firstComment' => 'Be the first to comment.',
+			'feed.addComment' => 'Add a comment',
+			'feed.submitComment' => 'Send comment',
+			'feed.shareThoughts' => 'Share an update with your university community…',
+			'feed.roleRector' => 'Rector',
+			'feed.roleDean' => 'Dean',
+			'feed.roleProfessor' => 'Professor',
+			'feed.roleTa' => 'Teaching assistant',
+			'feed.roleStudent' => 'Student',
+			'feed.postingAsAnnouncement' => 'Posting as an official announcement',
+			'feed.publicAudience' => 'Public',
+			'feed.asCollege' => 'As college',
+			'feed.mention' => 'Mention',
+			'feed.chooseCollege' => 'Choose a college',
+			'feed.department' => 'Department',
+			'feed.manualLinkHint' => 'Paste a link',
+			'feed.contentHint' => 'Share an update with your university community…',
+			'feed.addToPost' => 'Add to post',
 			'settings.title' => 'Settings',
 			'settings.sections.account' => 'Account',
 			'settings.sections.display' => 'Display',
@@ -4779,10 +5283,9 @@ extension on Translations {
 			'settings.developer' => 'Developer',
 			'settings.platform' => 'Platform',
 			'settings.backend' => 'Backend',
-			'settings.hue_portal_is_a_comprehensive_' => 'Horus Portal is a comprehensive smart university management system.',
+			'settings.horus_app_description' => 'Horus is the official university app for academic services and campus life.',
 			'settings.change_password' => 'Change Password',
 			'settings.please_fill_all_fields' => 'Please fill all fields',
-			'settings.password_must_be_at_least_6_ch' => 'Password must be at least 6 characters',
 			'settings.passwords_do_not_match' => 'Passwords do not match',
 			'settings.password_changed_successfully' => 'Password changed successfully',
 			'settings.enter_your_new_password' => 'Enter your new password below',
@@ -4950,10 +5453,102 @@ extension on Translations {
 			'action_plan.year_3' => 'Junior Year',
 			'action_plan.year_4' => 'Senior Year',
 			'courses.title' => 'My Courses',
+			'courses.no_courses_available' => 'No courses are available yet.',
 			'courses.enrolled' => 'Enrolled',
 			'courses.available' => 'Available',
 			'courses.instructor' => 'Instructor',
 			'courses.schedule' => 'Schedule',
+			'course_workspace.overview' => 'Overview',
+			'course_workspace.posts' => 'Posts & announcements',
+			'course_workspace.materials' => 'Materials & files',
+			'course_workspace.assignments' => 'Assignments',
+			'course_workspace.attendance' => 'Attendance',
+			'course_workspace.grades' => 'Grades',
+			'course_workspace.schedule' => 'Course schedule',
+			'course_workspace.exams' => 'Course exams',
+			'course_workspace.people' => 'People',
+			'course_workspace.groups' => 'Groups & sections',
+			'course_workspace.not_available' => 'This course area is not available in the current release.',
+			'course_workspace.access_denied' => 'This course is unavailable or you do not have access.',
+			'course_workspace.no_announcements' => 'There are no course announcements yet.',
+			'course_workspace.no_materials' => 'There are no course materials yet.',
+			'course_workspace.no_schedule' => 'No course meetings are scheduled for the current semester.',
+			'course_workspace.no_exams' => 'No course exams are scheduled for the current semester.',
+			'course_workspace.upload_material' => 'Upload material',
+			'course_workspace.legacy_scope_notice' => 'These existing management views use your teaching profile scope; they do not filter records to this course yet.',
+			'course_workspace.registered_section' => 'My registered group and section',
+			'course_workspace.exam_midterm' => 'Midterm',
+			'course_workspace.exam_final' => 'Final exam',
+			'course_workspace.exam_quiz' => 'Quiz',
+			'course_workspace.exam_makeup' => 'Make-up exam',
+			'course_workspace.exam_unknown' => 'Exam',
+			'course_workspace.no_courses' => 'No courses are available for your account yet.',
+			'course_workspace.s2_grades.intro' => 'Teaching staff grade entry for this course and term. Student results remain unavailable until a later S2 phase.',
+			'course_workspace.s2_grades.not_configured' => 'A grading context has not been set up for this course in the current term.',
+			'course_workspace.s2_grades.permission_denied' => 'You do not have permission to access this grading context.',
+			'course_workspace.s2_grades.load_error' => 'Grades could not be loaded. Try again.',
+			'course_workspace.s2_grades.draft' => 'Draft',
+			'course_workspace.s2_grades.submitted' => 'Submitted — editing is locked',
+			'course_workspace.s2_grades.returned' => 'Returned — editing is available',
+			'course_workspace.s2_grades.published' => 'Published — editing is locked',
+			'course_workspace.s2_grades.structure' => 'Grade structure',
+			'course_workspace.s2_grades.component' => 'Component',
+			'course_workspace.s2_grades.maximum' => 'Maximum mark',
+			'course_workspace.s2_grades.kind' => 'Component type',
+			'course_workspace.s2_grades.standard' => 'Standard',
+			'course_workspace.s2_grades.final_exam' => 'Final exam',
+			'course_workspace.s2_grades.add_component' => 'Add component',
+			'course_workspace.s2_grades.update_component' => 'Save component',
+			'course_workspace.s2_grades.delete_component' => 'Delete component',
+			'course_workspace.s2_grades.component_en' => 'Component name (English)',
+			'course_workspace.s2_grades.component_ar' => 'Component name (Arabic)',
+			'course_workspace.s2_grades.component_key' => 'Component key',
+			'course_workspace.s2_grades.order' => 'Display order',
+			'course_workspace.s2_grades.total' => 'Structure total',
+			'course_workspace.s2_grades.student_marks' => 'Student marks',
+			'course_workspace.s2_grades.not_entered' => 'Not entered',
+			'course_workspace.s2_grades.absent' => 'Absent from final exam',
+			'course_workspace.s2_grades.clear_absence' => 'Clear absence',
+			'course_workspace.s2_grades.save_marks' => 'Save marks',
+			'course_workspace.s2_grades.submit' => 'Submit for Dean review',
+			'course_workspace.s2_grades.resubmit' => 'Resubmit for Dean review',
+			'course_workspace.s2_grades.submit_confirm' => 'Submit all course and term grades? Editing will lock until the Dean returns or publishes them.',
+			'course_workspace.s2_grades.cancel' => 'Cancel',
+			'course_workspace.s2_grades.confirm' => 'Confirm submission',
+			'course_workspace.s2_grades.incomplete' => 'Incomplete — every component mark is required, or record an authorized final exam absence.',
+			'course_workspace.s2_grades.ready' => 'Complete',
+			'course_workspace.s2_grades.invalid' => 'Invalid',
+			'course_workspace.s2_grades.no_students' => 'No approved student attempts are available for this course and term.',
+			'course_workspace.s2_grades.student' => 'Student',
+			'course_workspace.s2_grades.marks_saved' => 'Marks saved by the server.',
+			'course_workspace.s2_grades.structure_saved' => 'Grade structure saved.',
+			'course_workspace.s2_grades.submitted_ok' => 'Grades submitted. Teaching edits are now locked.',
+			'course_workspace.s2_grades.invalid_precision' => 'Only up to two decimal places are allowed.',
+			'course_workspace.s2_grades.invalid_number' => 'Enter a valid non-negative mark within the component maximum.',
+			'course_workspace.s2_grades.server_error' => 'The change could not be saved. Review access and values, then reload.',
+			'course_workspace.s2_grades.reload' => 'Reload',
+			'course_workspace.s2_grades.preview' => 'Server preview',
+			'course_workspace.s2_grades.status' => 'Validation state',
+			'course_workspace.s2_grades.gpa_preview_notice' => 'This is a draft teaching preview, not a published student result.',
+			'course_workspace.s2_grades.locked' => 'This grading context is read-only.',
+			'course_workspace.s2_grades.no_context' => 'Grades are not configured yet for this course and term.',
+			'course_workspace.s2_grades.select_student' => 'Choose a student',
+			'course_workspace.s2_grades.student_total' => 'Numeric total',
+			'course_workspace.s2_grades.abs_status' => 'Final exam absence recorded',
+			'course_workspace.s2_grades.future_student' => 'Published student grades will be available in a later S2 phase.',
+			'course_workspace.s2_grades.manage_structure' => 'Edit structure',
+			'course_workspace.s2_grades.enter_marks' => 'Mark entry',
+			'course_workspace.s2_grades.save' => 'Save',
+			'course_workspace.s2_grades.edit' => 'Edit',
+			'course_workspace.s2_grades.remove' => 'Remove',
+			'course_workspace.s2_grades.not_classified' => 'A later S2 decision is required before this score can be classified.',
+			'course_workspace.s2_grades.batch_too_large' => 'Save at most 500 changed marks at a time.',
+			'course_workspace.s2_grades.manage_ta_access' => 'Manage TA access',
+			'course_workspace.s2_grades.no_assigned_tas' => 'No teaching assistants are assigned to this course and term.',
+			'course_workspace.s2_grades.ta_access_saved' => 'TA component access updated.',
+			'course_workspace.open_material' => 'Open file',
+			'course_workspace.download_material' => 'Download file',
+			'course_workspace.file_action_failed' => 'Unable to open or download this file. Please try again.',
 			'schedule.title' => 'Weekly Schedule',
 			'schedule.daily_title' => 'Daily Schedule',
 			'schedule.no_lectures' => 'No lectures today',
@@ -4987,6 +5582,8 @@ extension on Translations {
 			'schedule.north' => 'North',
 			'exam_schedule.title' => 'Exam Schedule',
 			'exam_schedule.date' => 'Date',
+			_ => null,
+		} ?? switch (path) {
 			'exam_schedule.duration' => 'Duration',
 			'exam_schedule.seat' => 'Seat Number',
 			'attendance.title' => 'Attendance Statistics',
@@ -5050,7 +5647,15 @@ extension on Translations {
 			'security.sessions' => 'Active Sessions',
 			'tutorials.title' => 'Tutorials & Guides',
 			'forums.title' => 'Forums',
-			'professor.dashboard_title' => 'Professor Dashboard',
+			'forums.no_forums' => 'No forums are available.',
+			'staff_ratings.experience_prompt' => ({required Object name}) => 'How was your experience with ${name}?',
+			'staff_ratings.general_performance' => 'General Performance',
+			'staff_ratings.general_performance_help' => 'Teaching style, communication, and availability.',
+			'staff_ratings.curriculum_quality' => 'Curriculum Quality',
+			'staff_ratings.curriculum_quality_help' => 'Material updates, relevance, and structure.',
+			'staff_ratings.optional_comments' => 'Optional Comments',
+			'staff_ratings.comment_hint' => 'Share more details...',
+			'staff_ratings.rating_value' => ({required Object rating}) => '${rating} out of 5',
 			'professor.welcome_back_name' => ({required Object name}) => 'Welcome back, ${name}',
 			'professor.active_tas_count' => ({required Object count}) => '${count} Active TAs',
 			'professor.total_students_count' => ({required Object count}) => '${count} Total Students',
@@ -5121,8 +5726,6 @@ extension on Translations {
 			'roles.descriptions.dean' => 'Head of a college/faculty',
 			'roles.descriptions.department_head' => 'Head of an academic department',
 			'roles.descriptions.academic_coordinator' => 'Coordinates academic programs and scheduling',
-			_ => null,
-		} ?? switch (path) {
 			'roles.descriptions.professor' => 'Faculty member who teaches and manages courses',
 			'roles.descriptions.lecturer' => 'Teaches courses without full professor privileges',
 			'roles.descriptions.teaching_assistant' => 'Assists professors with grading, labs, and tutorials',
@@ -5153,8 +5756,8 @@ extension on Translations {
 			'academic.subject_results_title' => 'Subject Results',
 			'academic.attendance_title' => 'Attendance',
 			'academic.schedule_title' => 'Schedule',
+			'academic.schedule_builder' => 'Schedule Builder',
 			'academic.exam_schedule_title' => 'Exam Schedule',
-			'academic.professor_dashboard' => 'Professor Dashboard',
 			'academic.all_students' => 'All Students',
 			'academic.groups' => 'Groups',
 			'academic.tas' => 'Teaching Assistants',
@@ -5493,6 +6096,8 @@ extension on Translations {
 			'shared.faq' => 'FAQ',
 			'shared.report_issue' => 'Report an Issue',
 			'shared.tutorials_title' => 'Tutorials & Guides',
+			_ => null,
+		} ?? switch (path) {
 			'shared.forums_title' => 'Forums',
 			'shared.create_post' => 'Create Post',
 			'shared.search_forums' => 'Search forums...',
@@ -5546,6 +6151,15 @@ extension on Translations {
 			'shared.forums_section' => 'Forums',
 			'shared.no_new_notifications' => 'No New Notifications',
 			'shared.security_access' => 'Security Access',
+			'shared.tutorial_guides.intro' => 'Choose an area below to read its guide and open it. The available areas follow your account permissions.',
+			'shared.tutorial_guides.feed' => 'Read posts in Feed. Open a post to read its comments. Available publishing actions depend on your permissions.',
+			'shared.tutorial_guides.messages' => 'Open Messages to view your conversations. Choose a conversation to read its history and send a text message.',
+			'shared.tutorial_guides.courses' => 'Open Courses and choose a course to enter its workspace. Use the available sections to view its materials, schedule, and permitted course activities.',
+			'shared.tutorial_guides.university' => 'Open University to find academic, records, finance, and directory services. Available services and operations depend on your permissions.',
+			'shared.tutorial_guides.more' => 'Open Profile / More to find your account, preferences, and help. Use Appearance to select System, Light, or Dark, and Language to change the app language.',
+			'shared.notifications_load_more' => 'Load more notifications',
+			'shared.notifications_retry' => 'Retry loading notifications',
+			'shared.notifications_update_failed' => 'Your notification could not be updated. Please try again.',
 			'students.digital_id_title' => 'Digital ID Card',
 			'students.student_name' => 'Student Name',
 			'students.student_id' => 'Student ID',
@@ -5567,7 +6181,6 @@ extension on Translations {
 			'students.dark_matter_theme' => 'Dark Matter',
 			'students.neon_pulse_theme' => 'Neon Pulse',
 			'students.aurora_theme' => 'Aurora',
-			'students.dashboard_title' => 'Student Dashboard',
 			'students.academic_section' => 'Academic',
 			'students.enrollment_section' => 'Enrollment',
 			'students.utilities_section' => 'Utilities',
@@ -5635,8 +6248,6 @@ extension on Translations {
 			'extracted.full_name' => 'Full Name',
 			'extracted.required' => 'Required',
 			'extracted.email' => 'Email',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.phone_number' => 'Phone Number',
 			'extracted.national_id' => 'National ID',
 			'extracted.about_me' => 'About Me',
@@ -5882,11 +6493,13 @@ extension on Translations {
 			'extracted.news' => 'News',
 			'extracted.edit_post' => 'Edit Post',
 			'extracted.write_something' => 'Write something...',
-			'extracted.dashboard' => 'Dashboard',
 			'extracted.share_your_thoughts_to_help_improve_the' => 'Share your thoughts to help improve the system',
 			'extracted.system_appearance' => 'System',
-			'control.title' => 'University management',
-			'control.subtitle' => 'Your authorized academic and operational workspace',
+			'extracted.mark_all_as_read' => 'Mark all as read',
+			'extracted.read' => 'Read',
+			'extracted.unread' => 'Unread',
+			'extracted.profile_saved_successfully' => 'Profile saved successfully.',
+			'extracted.profile_photo_updated' => 'Profile photo updated.',
 			'messaging.title' => 'Chats',
 			'messaging.no_conversations' => 'Your conversations will appear here.',
 			'messaging.unavailable' => 'This conversation is unavailable or you are no longer a member.',
@@ -5896,6 +6509,10 @@ extension on Translations {
 			'messaging.load_older' => 'Load earlier messages',
 			'messaging.refresh' => 'Refresh messages',
 			'messaging.load_more' => 'Load more conversations',
+			'messaging.unread' => 'Unread',
+			'messaging.you' => 'You',
+			'messaging.info_unavailable' => 'Conversation information is unavailable.',
+			'messaging.participant_count' => ({required Object count}) => 'Members: ${count}',
 			_ => null,
 		};
 	}

@@ -1,7 +1,7 @@
-# HORUS Design System
+# HORUS DESIGN SYSTEM V2
 ## Horus University – Egypt Digital Product Design Standard
 
-**Document status:** Design System v1.1 — University Super App direction
+**Document status:** HORUS DESIGN SYSTEM V2 — canonical product design standard
 **Scope:** One Horus University application with permission-adaptive features
 **Primary platforms:** Android, iOS, Web, Windows, macOS, Linux
 **Framework target:** Flutter
@@ -12,7 +12,7 @@
 
 # 1. Purpose
 
-This document is the single visual and interaction standard for all Horus digital products.
+This document is the single visual and interaction standard for Horus. Canonical path: `docs/DESIGN_SYSTEM.md`. The former root copy was byte-identical and has been consolidated here.
 
 It exists to prevent design drift, duplicated component styles, inconsistent spacing, arbitrary colors, mismatched cards, conflicting navigation patterns, and different UX behavior between screens.
 
@@ -152,46 +152,37 @@ Do not allow:
 
 # 5. Core Design Principle
 
-## One university super app, three adaptive presentations
+## One university super app, five primary domains
 
-Horus combines the university social feed, conversations, course collaboration,
-academic services, university portal, and permissioned management workflows in
-one application shell. Roles and permissions change available data and actions;
-they do not switch users into separate visual products.
+Feed, Messages, Courses, University, and Profile / More share one Horus identity. Roles and permissions change available actions and data scope; they do not create separate products or role-specific home experiences.
 
-### Compact — phone
+### Feed
 
-- Feed-first, mobile application composition.
-- App bar, current feature, and no more than five primary bottom destinations.
-- Secondary academic and account actions live inside their product areas.
+University social posts, announcements, events, comments, reactions, sharing links and authorized post creation.
 
-### Medium — tablet
+### Messages
 
-- Navigation rail where useful.
-- Use two-pane list/detail layouts when they preserve selection and context.
-- Support portrait and landscape without stretching phone cards.
+Direct, group and course-linked conversations with a shared thread, unread, attachment and media model.
 
-### Expanded — desktop
+### Courses
 
-- Compact, collapsible application navigation.
-- Preserve a real application context bar and contained content widths.
-- Use remaining space for relevant feature context; reserve wide layouts for
-  genuine tables and communication workspaces.
+Course list and Course Workspace with course-contextual collaboration, people, groups, materials, attendance, grades and schedule.
 
-All device classes share the same Horus tokens, components, backend, and route
-authorization. Management workflows use permission-based entry points and the
-same Horus identity; management is a product domain, not a separate shell.
+### University
 
-Both products share:
+Academic records, registration, schedules/exams, finance, advising, directories, services and scoped institutional operations.
 
-- Brand colors
-- Typography
-- Components
-- Icons
-- Form patterns
-- Status colors
-- Motion rules
-- Accessibility rules
+### Profile / More
+
+Personal identity, Digital ID, settings, security, sessions, support, tutorials and about.
+
+## Adaptive presentations
+
+- **Compact phone:** app bar, current feature, and at most five primary destinations.
+- **Medium tablet:** the same domain navigation in a rail, with workspace content and a contextual pane only where width permits.
+- **Expanded desktop:** the same domains in a persistent application sidebar, main workspace and optional detail pane. It remains an application workspace, not an administrative website template.
+
+All device classes share the same design tokens, components, localization, role/permission rules and backend contracts. Management is a capability inside Courses or University, never a separate shell.
 
 ---
 
@@ -292,7 +283,7 @@ brand.primary = navy600
 Dark-mode primary:
 
 ```text
-brand.primary.dark = navy400
+brand.primary.dark = navy300
 ```
 
 ---
@@ -321,62 +312,16 @@ Gold is a brand accent, not a generic warning color.
 
 # 8. Semantic Colors
 
-Semantic colors must remain independent from brand colors.
+Status colors are independent of brand gold. Use label/icon plus color; never make color the only carrier of state.
 
-## 8.1 Success
+| Meaning | Light foreground | Light container / text | Dark foreground | Dark container / text |
+|---|---|---|---|---|
+| Success | `#16804A` on white | `#E5F4EC` / `#14532D` | `#70D69A` on `#092E1C` | `#153B2B` / `#B7F0CC` |
+| Warning | `#B45309` on white | `#FFF3D9` / `#78350F` | `#FFB95C` on `#3C2108` | `#4A3216` / `#FFD9A6` |
+| Danger | `#B42318` on white | `#FCE9E7` / `#7A271A` | `#FF9D96` on `#4A1013` | `#4A1F25` / `#FFDAD6` |
+| Info | `#175CD3` on white | `#E6F1F8` / `#1849A9` | `#88B4FF` on `#102A50` | `#162E4D` / `#D6E4FF` |
 
-Use for:
-
-- Approved
-- Completed
-- Passed
-- Paid
-- Active success
-
-Recommended family:
-
-```text
-success.surface
-success.border
-success.text
-success.strong
-```
-
-Do not use pure saturated green backgrounds for large areas.
-
----
-
-## 8.2 Warning
-
-Use amber/orange, not Horus Gold.
-
-Use for:
-
-- Pending
-- Attention
-- Deadline
-- Incomplete
-- Moderate academic risk
-
----
-
-## 8.3 Danger
-
-Use for:
-
-- Failed
-- Rejected
-- Blocked
-- Destructive action
-- Critical warning
-
-Never use brand gold as danger.
-
----
-
-## 8.4 Info
-
-Use a calm blue separate from primary navy when information status needs distinction.
+These are implemented in `HorusSemanticColors` and exposed through `ThemeData.extensions`. Warning is amber, never Horus Gold. Danger remains an independent red semantic. Gold is reserved for institutional emphasis, achievement and premium identity surfaces. Disabled uses neutral tokens and remains distinguishable through opacity, disabled semantics and control state.
 
 ---
 
@@ -385,7 +330,7 @@ Use a calm blue separate from primary navy when information status needs distinc
 ## 9.1 Light
 
 ```text
-background.primary     = warm off-white
+background.primary     = cool near-white (#F6F7F9)
 background.secondary   = cool neutral
 surface.primary        = white
 surface.secondary      = very light neutral/navy tint
@@ -409,10 +354,10 @@ Recommended structure:
 
 ```text
 background.primary   = #081421
-background.secondary = navy950
-surface.primary      = navy900
-surface.secondary    = #10213A
-surface.elevated     = #142945
+background.secondary = navy950 (#040D1A)
+surface.primary      = navy900 (#0A1730)
+surface.secondary    = #0D1D33
+surface.elevated     = navy800 (#0E2347)
 ```
 
 Dark mode should still feel like Horus.
@@ -450,10 +395,10 @@ The overall product must remain recognizably Horus.
 Recommended:
 
 ### Latin / English
-`Inter`
+`Inter` (bundled in `assets/fonts/Inter-*.ttf`)
 
 ### Arabic
-`IBM Plex Sans Arabic`
+`Cairo` (bundled in `assets/fonts/Cairo-*.ttf`)
 
 Fallback:
 
@@ -469,10 +414,12 @@ If the project does not yet bundle these fonts, implementation may begin with pl
 
 | Token | Size | Weight | Usage |
 |---|---:|---:|---|
-| displayLarge | 40 | 700 | marketing/hero only |
-| displayMedium | 32 | 700 | major page hero |
-| headlineLarge | 28 | 700 | screen title |
-| headlineMedium | 24 | 700 | section hero |
+| displayLarge | 32 | 700 | marketing/hero only |
+| displayMedium | 28 | 700 | major page hero |
+| displaySmall | 24 | 700 | supporting hero |
+| headlineLarge | 22 | 700 | screen title |
+| headlineMedium | 18 | 600 | section hero |
+| headlineSmall | 16 | 600 | compact screen/section title |
 | titleLarge | 20 | 600 | card/section title |
 | titleMedium | 18 | 600 | subsection |
 | titleSmall | 16 | 600 | compact title |
@@ -519,7 +466,6 @@ Approved spacing:
 | xxl | 24 |
 | xxxl | 32 |
 | huge | 40 |
-| hero | 48 |
 
 Existing spacing values should map to these tokens.
 
@@ -546,13 +492,13 @@ section    = 24
 ## Tablet
 
 ```text
-horizontal = 24–32
+horizontal = 28
 ```
 
 ## Desktop
 
 ```text
-horizontal = 32–48
+horizontal = 40
 ```
 
 Large desktop content should not stretch infinitely.
@@ -571,6 +517,7 @@ Large desktop content should not stretch infinitely.
 | xxl | 18 |
 | card | 20 |
 | pill | 999 |
+| progress | 3 |
 
 Use:
 
@@ -598,10 +545,10 @@ Brand border:
 1px navy
 ```
 
-Premium border:
+Premium component border:
 
 ```text
-1px gold300/gold400
+1px gold500
 ```
 
 Avoid gold borders around every card.
@@ -610,24 +557,16 @@ Avoid gold borders around every card.
 
 # 17. Shadows
 
-Horus uses restrained elevation.
+Shadows are centralized in `AppShadows` and use restrained navy-tinted elevation. Flutter definitions are exact:
 
-## Level 0
-No shadow.
+```dart
+level1: color #120A1730, blurRadius 8,  offset (0, 2), spread 0
+level2: color #1A0A1730, blurRadius 16, offset (0, 6), spread 0
+level3: color #240A1730, blurRadius 28, offset (0, 12), spread 0
+premium: color #331B3A6B, blurRadius 36, offset (0, 16), spread 0
+```
 
-## Level 1
-Subtle card separation.
-
-## Level 2
-Dropdown / menu / sticky surface.
-
-## Level 3
-Dialog / modal.
-
-## Level 4
-Special premium hero only.
-
-Dark mode uses less shadow and more border/tonal elevation.
+Dark mode uses no generic black drop shadows; use surface tone and border changes instead. Level 1 is for a surface needing subtle separation, level 2 for a floating menu/panel, level 3 for a dialog, and premium only for an approved identity/hero surface. Most cards use no shadow.
 
 ---
 
@@ -642,7 +581,7 @@ Allowed:
 - Premium profile surface
 - Special achievement
 - Splash identity accent
-- Large dashboard identity card
+- Digital ID identity card
 
 Not allowed by default:
 
@@ -729,7 +668,7 @@ Examples:
 - Digital ID
 - College hero
 - Achievement
-- Main dashboard identity
+- Digital ID identity summary
 - University announcement hero
 
 May use:
@@ -861,7 +800,7 @@ Use:
 
 ## 24.3 Expanded — Desktop
 
-Use a persistent side navigation.
+Use persistent application navigation for the same five domains, with workspace content and an optional contextual pane.
 
 Must support:
 
@@ -923,7 +862,7 @@ Semantic status chips must use semantic color families.
 
 # 28. Tables
 
-Control must use standardized tables.
+Institutional operations use standardized tables only when the workflow needs tabular comparison or bulk review.
 
 Required support:
 
@@ -1210,7 +1149,7 @@ Forgot password
 Secondary account/help link
 ```
 
-Do not overload Login with dashboards, statistics, or heavy artwork.
+Keep Login focused on identity verification and recovery; operational summaries do not belong in authentication.
 
 ---
 
@@ -1234,52 +1173,18 @@ User preferences remain changeable later.
 
 ---
 
-# 43. Academic overview (secondary to Home / Feed)
+# 43. University Service Entry
 
-Academic summary screens may answer:
+University is a structured service and workflow domain. Present services in understandable groups such as Academic, Finance, Advising, Directory, Student Services, and permission-dependent Operations. Use task names and current workflow state where real source data exists. Do not turn University into a generic KPI/action grid.
 
-1. What do I have next?
-2. Is anything urgent?
-3. How am I doing academically?
-4. What action should I take now?
+# 44. Contextual Operations
 
-Recommended hierarchy:
+Leadership and staff workflows appear inside their owning domain and scope:
 
-```text
-Greeting / identity
-Next academic event
-Urgent alerts
-Quick actions
-Academic snapshot
-Upcoming schedule
-Recent announcements
-```
-
-Do not present every module equally.
-
----
-
-# 44. Management overview (permission-driven secondary destination)
-
-Management overview screens may answer:
-
-1. What needs attention?
-2. What changed?
-3. What requires approval?
-4. What is abnormal?
-5. What is the operational state?
-
-Recommended hierarchy:
-
-```text
-Operational overview
-Attention items
-KPIs
-Trends
-Pending approvals
-Recent changes
-Shortcuts
-```
+- Course teaching, group, TA, attendance, material and course-grade work belongs in the relevant Course Workspace.
+- Registration windows, schedule building, advising assignment/review, registrar and institutional processes belong in University Operations.
+- A capability-aware action may link directly into a permitted workflow, while route checks, action permissions, data scoping and backend authorization remain independently enforced.
+- A workflow summary may show pending work where supported; it is subordinate to the service and must provide a direct route to the task.
 
 ---
 
@@ -1552,23 +1457,27 @@ Do not stretch text to the full width of ultrawide screens.
 
 # 59. Design Tokens in Flutter
 
-Core design values must live in centralized files.
-
-Recommended structure:
+Existing stable APIs remain canonical so current consumers migrate without a naming big-bang. Do not create parallel `Horus*` token files for values already owned by these classes.
 
 ```text
 lib/core/theme/
-├── app_colors.dart
-├── app_spacing.dart
-├── app_radius.dart
-├── app_borders.dart
-├── app_shadows.dart
-├── app_text_styles.dart
-├── app_theme.dart
-└── app_motion.dart
+├── app_colors.dart                 # brand, neutral, semantic aliases, interaction
+├── app_spacing.dart                # AppSpacing, AppRadius, AppBorders
+├── app_shadows.dart                # concrete BoxShadow recipes
+├── app_text_styles.dart            # Arabic/English scales and tabular numerics
+├── app_animations.dart             # AppDurations, AppCurves, AppMotion
+├── app_layout.dart                 # content and shell dimensions
+├── app_theme.dart                  # Light/Dark Material 3 ThemeData
+└── horus_theme_extensions.dart     # light/dark semantic status pairs
+
+lib/core/utils/responsive_helper.dart # canonical window breakpoints and legacy helpers
+lib/shared/layout/
+├── horus_app_shell.dart             # isolated adaptive shell primitive; not router-wired
+├── horus_responsive_layout.dart     # shared size-class selection
+└── horus_page_scaffold.dart         # readable page width and adaptive padding
 ```
 
-If current project organization differs, migrate gradually rather than duplicating tokens.
+Existing APIs (`AppColors`, `AppSpacing`, `AppRadius`, `AppBorders`, `AppTextStyles`, `AppTheme`, `AppDurations`, `AppCurves`, `ResponsiveHelper`) stay stable. `HorusSemanticColors` is the only status ThemeExtension.
 
 ---
 
@@ -1591,8 +1500,15 @@ lib/shared/widgets/
 ├── app_loading.dart
 ├── app_section_header.dart
 ├── app_stat_card.dart
-├── app_avatar.dart
-└── app_search_field.dart
+├── horus_icon_button.dart
+├── horus_status_chip.dart
+├── horus_dialog.dart
+├── horus_bottom_sheet.dart
+├── horus_empty_state.dart
+├── horus_loading_state.dart
+├── horus_offline_state.dart
+├── horus_app_bar.dart
+└── horus_page_scaffold.dart
 ```
 
 Only create a shared component when it is genuinely reusable.
@@ -1826,7 +1742,7 @@ Premium means:
 
 # 71. University Photography Rule
 
-Campus photography should feel authentic.
+University photography should feel authentic.
 
 Do not:
 
@@ -1890,7 +1806,7 @@ Preferred options:
 Clean surface with subtle HUE motif.
 
 ### Option B
-Campus photography with navy gradient overlay.
+University photography with navy gradient overlay.
 
 ### Option C
 Split layout on desktop:
@@ -1976,13 +1892,13 @@ Examples:
 - Post skeleton
 - Course card skeleton
 - Table row skeleton
-- Dashboard KPI skeleton
+- Domain-workspace loading skeleton
 
 ---
 
 # 79. Charts
 
-Control charts must:
+Charts used in a service workflow must:
 
 - Use accessible colors
 - Include labels/legends
@@ -2001,7 +1917,7 @@ Chart palettes must be separate from brand tokens.
 
 Brand Navy and Gold may highlight the primary series.
 
-Additional data series should use controlled accessible colors.
+Additional data series use semantic palette colors with text/legend labels and accessible contrast.
 
 ---
 
@@ -2055,7 +1971,7 @@ Active filters must be visible and removable.
 
 # 84. Pagination
 
-Large datasets must not load indefinitely without control.
+Large datasets must not load indefinitely without pagination or an explicit load-more control.
 
 Use:
 
@@ -2147,13 +2063,9 @@ Avoid marketing language inside operational workflows.
 
 ---
 
-# 91. Empty Dashboard
+# 91. Empty Workspace and Service States
 
-If no data exists:
-
-Do not show broken/empty KPI shells.
-
-Show a meaningful state explaining why no data exists.
+If a Feed, conversation list, course area or University service has no data, explain the domain-specific reason and the next available action. Do not render empty metric shells or fake counters. Shared empty state layout is reusable; the feature supplies localized meaning and any permitted action.
 
 ---
 
@@ -2237,7 +2149,7 @@ Use standardized semantic colors and wording.
 
 # 97. Design Audit Rule
 
-During migration of legacy screens, classify each screen:
+During migration of current screens, classify each screen:
 
 ```text
 Keep
@@ -2253,23 +2165,18 @@ Do not redesign every screen at once without tracking functional parity.
 
 # 98. Migration Strategy
 
-Recommended migration order:
+Migrate incrementally in the UI-A1 dependency order:
 
-1. Theme/tokens
-2. Shared components
-3. Authentication
-4. App shell/navigation
-5. Dashboard
-6. Courses
-7. Registration
-8. Grades
-9. Attendance
-10. Profile
-11. Settings
-12. Feed
-13. Digital ID
-14. College portal
-15. Control/admin workflows
+1. Resolve and maintain the canonical Design System and tokens.
+2. Shared components, responsive/content layout and app-shell primitives.
+3. Primary navigation and Profile / More foundations.
+4. Feed and Messages.
+5. Courses list and Course Workspace.
+6. University services and scoped operations.
+7. Prove parity for legacy role-specific summary pages, then retire them.
+8. Route and compatibility cleanup after parity.
+
+This sequence does not authorize removal of existing role-specific summary source during DS1. Preserve route, backend, RBAC/RLS, localization, deep-link and S1 registration behavior during each migration.
 
 ---
 
@@ -2489,4 +2396,63 @@ Before broad screen redesign:
 
 ---
 
-**End of HORUS Design System v1.0**
+**End of HORUS Design System v2**
+
+
+# 109. Design System v2 Foundation Contract
+
+## Canonical colors, interaction, and semantics
+
+Canonical Flutter values and light/dark role mapping are maintained in `lib/core/theme/app_colors.dart`, `AppTheme`, and `HorusSemanticColors`. Brand Navy and controlled Gold remain HUE identity. Gold is not warning/error, and text on Gold uses Navy950/Navy900.
+
+Interaction states use theme-resolved hover, pressed, selected and focus tokens; disabled is neutral. Selection and focus always have a non-color cue such as icon, shape or focus outline.
+
+## Typography and numeric hierarchy
+
+Arabic uses Cairo; English uses Inter. The active app locale selects the Material 3 `TextTheme`; Flutter's text scaler is not capped. Semantic sizes are display 32/28/24, headline 22/18/16, title 20/18/16, body 16/14/12, and label 14/12/11 px. Numeric academic values use Inter tabular figures: 32/20/14 px. Prefer `TextTheme` roles; `AppTextStyles` getters remain compatibility APIs for unmigrated screens.
+
+## Responsive contract
+
+`ResponsiveHelper.windowClassForWidth` is the canonical classifier: compact `<600`, medium `600–1023`, expanded `1024–1439`, large `>=1440` logical pixels. `ResponsiveHelper` older `isMobile/isTablet/isDesktop` helpers remain compatibility aliases. `HorusAppShell` is available in isolation; it is not connected to current route/navigation code in DS1.
+
+## Motion contract
+
+Use `AppDurations.micro` 120 ms, `standard` 220 ms, `panel` 300 ms, and `hero` 400 ms. Curves are `easeInOutCubic`, `easeOutCubic`, `easeInCubic`, and `easeInOutCubic`. `AppMotion` resolves duration/curve against system disable-animations, accessible navigation, and low-performance preference. Loading shimmer stops under reduced motion.
+
+## Accessibility and states
+
+Shared interactive controls have a 44 logical pixel minimum target; keyboard/focus semantics stay with Material controls. Status uses icon and localized text in addition to semantic color. Shared states accept localized content from feature callers. Directional padding and built-in Material directional behavior must be used for Arabic. Verify Light/Dark, Arabic RTL and English LTR at device widths before screen migrations are considered complete.
+
+## Product structure boundary
+
+The five top-level product domains and Course Workspace are defined by UI-A1. Design System v2 defines no role-specific home shell. Existing summary-page source remains only until future migrations prove parity; this document does not remove that code.
+
+# 110. DS1 Shared Implementation Surface
+
+The current shared foundation is implemented in:
+
+```text
+lib/shared/layout/horus_app_shell.dart
+lib/shared/layout/horus_responsive_layout.dart
+lib/shared/layout/horus_page_scaffold.dart
+lib/shared/widgets/horus_app_bar.dart
+lib/shared/widgets/horus_icon_button.dart
+lib/shared/widgets/horus_search_field.dart
+lib/shared/widgets/horus_status_chip.dart
+lib/shared/widgets/horus_dialog.dart
+lib/shared/widgets/horus_bottom_sheet.dart
+lib/shared/widgets/horus_empty_state.dart
+lib/shared/widgets/horus_error_state.dart
+lib/shared/widgets/horus_loading_state.dart
+lib/shared/widgets/horus_offline_state.dart
+```
+
+Existing `AppButton`, `AppCard`, `AppTextField`, `AppBadge`, `AppSkeleton`, and
+`AppProgressBar` are theme/token-backed compatibility implementations. New
+work should follow `REUSE → EXTEND → CREATE`; shared primitives receive
+localized strings and never replace domain rules. The adaptive shell remains
+isolated from the production router during DS1.
+
+The visual lab lives only under `test/design_system/`; it is not a route or
+production destination. It exercises the Material 3 light/dark themes, shared
+states and responsive shell at compact, medium, expanded and large widths.

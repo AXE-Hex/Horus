@@ -2,52 +2,42 @@ part of 'invoices_screen.dart';
 
 class _InvoicesList extends ConsumerWidget {
   final bool isArabic;
-  final bool isGlass;
 
-  const _InvoicesList({required this.isArabic, required this.isGlass});
+  const _InvoicesList({required this.isArabic});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final invoicesAsync = ref.watch(filteredInvoicesProvider);
 
     return invoicesAsync.when(
-      loading: () => const SliverToBoxAdapter(
-        child: Center(
-          child: Padding(
-            padding: EdgeInsets.all(40),
-            child: CircularProgressIndicator(),
-          ),
-        ),
-      ),
-      error: (e, _) => SliverToBoxAdapter(
-        child: _ErrorWidget(
-          isArabic: isArabic,
-          isGlass: isGlass,
-          error: e.toString(),
+      loading: () => const SliverFillRemaining(child: HorusLoadingState()),
+      error: (e, _) => SliverFillRemaining(
+        child: HorusErrorState(
+          message: AppErrorMapper.safeMessage(e),
+          onRetry: () => ref.invalidate(filteredInvoicesProvider),
         ),
       ),
       data: (invoices) {
         if (invoices.isEmpty) {
-          return SliverToBoxAdapter(
-            child: _EmptyState(isArabic: isArabic, isGlass: isGlass),
+          return SliverFillRemaining(
+            child: HorusEmptyState(
+              icon: LucideIcons.receipt,
+              title: t.enrollment.no_invoices_found,
+              subtitle: t.enrollment.your_account_is_clearnno_invoi,
+            ),
           );
         }
 
         return SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
           sliver: SliverList(
             delegate: SliverChildBuilderDelegate((context, index) {
               return Padding(
-                padding: const EdgeInsets.only(bottom: 14),
-                child:
-                    _InvoiceCard(
-                          invoice: invoices[index],
-                          isArabic: isArabic,
-                          isGlass: isGlass,
-                        )
-                        .animate(delay: (index * 80).ms)
-                        .fadeIn()
-                        .slideY(begin: 0.08, end: 0),
+                padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                child: _InvoiceCard(
+                  invoice: invoices[index],
+                  isArabic: isArabic,
+                ),
               );
             }, childCount: invoices.length),
           ),

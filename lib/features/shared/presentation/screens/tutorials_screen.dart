@@ -1,144 +1,102 @@
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
-import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/navigation/horus_primary_destination.dart';
+import 'package:horus/core/router/route_guard.dart';
+import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/horus_app_bar.dart';
 
 class TutorialsScreen extends ConsumerWidget {
   const TutorialsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isArabic = t.$meta.locale.languageCode == 'ar';
-    const isGlass = false;
-
-    final body = CustomScrollView(
-      physics: const BouncingScrollPhysics(),
-      slivers: [
-        GlassSliverAppBar(
-          expandedHeight: 120,
-          floating: true,
-          pinned: true,
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            icon: const Icon(LucideIcons.arrowLeft),
-            onPressed: () => context.pop(),
-          ),
-          title: Text(
-            t.shared.tutorials,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).primaryColor,
-            ),
-          ),
-          centerTitle: true,
-        ),
-
-        SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          sliver: SliverList(
-            delegate: SliverChildBuilderDelegate((context, index) {
-              final tutorials = isArabic
-                  ? [
-                      {
-                        'title': 'تصفح النظام',
-                        'desc':
-                            'تعلم كيفية العثور على كل شيء في البوابة الجديدة.',
-                        'icon': LucideIcons.compass,
-                      },
-                      {
-                        'title': 'تخطيط الدرجة العلمية',
-                        'desc': 'كيفية استخدام خطة العمل لتتبع درجاتك.',
-                        'icon': LucideIcons.map,
-                      },
-                      {
-                        'title': 'دليل الدفع الإلكتروني',
-                        'desc':
-                            'إرشادات خطوة بخطوة لدفع المصروفات عبر الإنترنت.',
-                        'icon': LucideIcons.dollarSign,
-                      },
-                    ]
-                  : [
-                      {
-                        'title': 'Navigating Horus',
-                        'desc':
-                            'Learn how to find everything in the new portal.',
-                        'icon': LucideIcons.compass,
-                      },
-                      {
-                        'title': 'Degree Planning',
-                        'desc':
-                            'How to use the action plan to track your degree.',
-                        'icon': LucideIcons.map,
-                      },
-                      {
-                        'title': 'E-Payment Guide',
-                        'desc':
-                            'Step-by-step instructions for paying tuition online.',
-                        'icon': LucideIcons.dollarSign,
-                      },
-                    ];
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: _buildTutorialCard(context, tutorials[index], isGlass),
-              );
-            }, childCount: 3),
-          ),
-        ),
-      ],
-    );
-
-    return Scaffold(body: body);
-  }
-
-  Widget _buildTutorialCard(
-    BuildContext context,
-    Map<String, dynamic> tutorial,
-    bool isGlass,
-  ) {
-    final content = Padding(
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(
-                tutorial['icon'] as IconData,
-                color: Theme.of(context).primaryColor,
-                size: 28,
+    final auth = ref.watch(authControllerProvider);
+    final copy = t.shared.tutorial_guides;
+    final guides =
+        [
+              _TutorialGuide(HorusPrimaryDestination.feed, copy.feed),
+              _TutorialGuide(HorusPrimaryDestination.messages, copy.messages),
+              _TutorialGuide(HorusPrimaryDestination.courses, copy.courses),
+              _TutorialGuide(
+                HorusPrimaryDestination.university,
+                copy.university,
               ),
-              const Spacer(),
-              const Icon(LucideIcons.playCircle, color: Colors.blue, size: 24),
-            ],
-          ),
-          const SizedBox(height: 20),
-          Text(
-            tutorial['title'] as String,
-            style: TextStyle(
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).colorScheme.onSurface,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            tutorial['desc'] as String,
-            style: TextStyle(fontSize: 13, color: Theme.of(context).hintColor),
-          ),
-        ],
-      ),
-    );
+              _TutorialGuide(HorusPrimaryDestination.more, copy.more),
+            ]
+            .where(
+              (guide) =>
+                  canAccessRouteForState(guide.destination.location, auth),
+            )
+            .toList();
 
-    return Container(
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.black12),
+    return HorusPageScaffold(
+      maxContentWidth: AppLayout.readingWidth,
+      appBar: HorusAppBar(title: Text(t.shared.tutorials)),
+      body: ListView.separated(
+        itemCount: guides.length + 1,
+        separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.md),
+        itemBuilder: (context, index) {
+          if (index == 0) return Text(copy.intro);
+          final guide = guides[index - 1];
+          return _TutorialCard(guide: guide);
+        },
       ),
-      child: content,
     );
   }
+}
+
+class _TutorialCard extends ConsumerWidget {
+  const _TutorialCard({required this.guide});
+
+  final _TutorialGuide guide;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => HorusCard(
+    onTap: () {
+      final currentAuth = ref.read(authControllerProvider);
+      if (canAccessRouteForState(guide.destination.location, currentAuth)) {
+        context.push(guide.destination.location);
+      }
+    },
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(
+              guide.destination.icon,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(
+              child: Text(
+                guide.destination.label(context),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+            ),
+            Icon(
+              Directionality.of(context) == TextDirection.rtl
+                  ? Icons.chevron_left
+                  : Icons.chevron_right,
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        Text(guide.instructions, style: Theme.of(context).textTheme.bodyMedium),
+      ],
+    ),
+  );
+}
+
+class _TutorialGuide {
+  const _TutorialGuide(this.destination, this.instructions);
+
+  final HorusPrimaryDestination destination;
+  final String instructions;
 }

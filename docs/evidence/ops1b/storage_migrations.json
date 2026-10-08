@@ -1,0 +1,596 @@
+{
+  "scope": "Supabase-managed Storage migration metadata only; no storage object rows selected",
+  "source_local": "local reset database storage.migrations",
+  "source_remote": "read-only remote SELECT storage.migrations",
+  "local_count": 73,
+  "remote_count": 73,
+  "identical": true,
+  "local": [
+    {
+      "id": 0,
+      "name": "create-migrations-table"
+    },
+    {
+      "id": 1,
+      "name": "initialmigration"
+    },
+    {
+      "id": 2,
+      "name": "storage-schema"
+    },
+    {
+      "id": 3,
+      "name": "pathtoken-column"
+    },
+    {
+      "id": 4,
+      "name": "add-migrations-rls"
+    },
+    {
+      "id": 5,
+      "name": "add-size-functions"
+    },
+    {
+      "id": 6,
+      "name": "change-column-name-in-get-size"
+    },
+    {
+      "id": 7,
+      "name": "add-rls-to-buckets"
+    },
+    {
+      "id": 8,
+      "name": "add-public-to-buckets"
+    },
+    {
+      "id": 9,
+      "name": "fix-search-function"
+    },
+    {
+      "id": 10,
+      "name": "search-files-search-function"
+    },
+    {
+      "id": 11,
+      "name": "add-trigger-to-auto-update-updated_at-column"
+    },
+    {
+      "id": 12,
+      "name": "add-automatic-avif-detection-flag"
+    },
+    {
+      "id": 13,
+      "name": "add-bucket-custom-limits"
+    },
+    {
+      "id": 14,
+      "name": "use-bytes-for-max-size"
+    },
+    {
+      "id": 15,
+      "name": "add-can-insert-object-function"
+    },
+    {
+      "id": 16,
+      "name": "add-version"
+    },
+    {
+      "id": 17,
+      "name": "drop-owner-foreign-key"
+    },
+    {
+      "id": 18,
+      "name": "add_owner_id_column_deprecate_owner"
+    },
+    {
+      "id": 19,
+      "name": "alter-default-value-objects-id"
+    },
+    {
+      "id": 20,
+      "name": "list-objects-with-delimiter"
+    },
+    {
+      "id": 21,
+      "name": "s3-multipart-uploads"
+    },
+    {
+      "id": 22,
+      "name": "s3-multipart-uploads-big-ints"
+    },
+    {
+      "id": 23,
+      "name": "optimize-search-function"
+    },
+    {
+      "id": 24,
+      "name": "operation-function"
+    },
+    {
+      "id": 25,
+      "name": "custom-metadata"
+    },
+    {
+      "id": 26,
+      "name": "objects-prefixes"
+    },
+    {
+      "id": 27,
+      "name": "search-v2"
+    },
+    {
+      "id": 28,
+      "name": "object-bucket-name-sorting"
+    },
+    {
+      "id": 29,
+      "name": "create-prefixes"
+    },
+    {
+      "id": 30,
+      "name": "update-object-levels"
+    },
+    {
+      "id": 31,
+      "name": "objects-level-index"
+    },
+    {
+      "id": 32,
+      "name": "backward-compatible-index-on-objects"
+    },
+    {
+      "id": 33,
+      "name": "backward-compatible-index-on-prefixes"
+    },
+    {
+      "id": 34,
+      "name": "optimize-search-function-v1"
+    },
+    {
+      "id": 35,
+      "name": "add-insert-trigger-prefixes"
+    },
+    {
+      "id": 36,
+      "name": "optimise-existing-functions"
+    },
+    {
+      "id": 37,
+      "name": "add-bucket-name-length-trigger"
+    },
+    {
+      "id": 38,
+      "name": "iceberg-catalog-flag-on-buckets"
+    },
+    {
+      "id": 39,
+      "name": "add-search-v2-sort-support"
+    },
+    {
+      "id": 40,
+      "name": "fix-prefix-race-conditions-optimized"
+    },
+    {
+      "id": 41,
+      "name": "add-object-level-update-trigger"
+    },
+    {
+      "id": 42,
+      "name": "rollback-prefix-triggers"
+    },
+    {
+      "id": 43,
+      "name": "fix-object-level"
+    },
+    {
+      "id": 44,
+      "name": "vector-bucket-type"
+    },
+    {
+      "id": 45,
+      "name": "vector-buckets"
+    },
+    {
+      "id": 46,
+      "name": "buckets-objects-grants"
+    },
+    {
+      "id": 47,
+      "name": "iceberg-table-metadata"
+    },
+    {
+      "id": 48,
+      "name": "iceberg-catalog-ids"
+    },
+    {
+      "id": 49,
+      "name": "buckets-objects-grants-postgres"
+    },
+    {
+      "id": 50,
+      "name": "search-v2-optimised"
+    },
+    {
+      "id": 51,
+      "name": "index-backward-compatible-search"
+    },
+    {
+      "id": 52,
+      "name": "drop-not-used-indexes-and-functions"
+    },
+    {
+      "id": 53,
+      "name": "drop-index-lower-name"
+    },
+    {
+      "id": 54,
+      "name": "drop-index-object-level"
+    },
+    {
+      "id": 55,
+      "name": "prevent-direct-deletes"
+    },
+    {
+      "id": 56,
+      "name": "fix-optimized-search-function"
+    },
+    {
+      "id": 57,
+      "name": "s3-multipart-uploads-metadata"
+    },
+    {
+      "id": 58,
+      "name": "operation-ergonomics"
+    },
+    {
+      "id": 59,
+      "name": "drop-unused-functions"
+    },
+    {
+      "id": 60,
+      "name": "optimize-existing-functions-again"
+    },
+    {
+      "id": 61,
+      "name": "mark-filename-immutable"
+    },
+    {
+      "id": 62,
+      "name": "object-versioning-core"
+    },
+    {
+      "id": 63,
+      "name": "fix-search-name-relative-to-prefix"
+    },
+    {
+      "id": 64,
+      "name": "fix-search-by-timestamp-sqli"
+    },
+    {
+      "id": 65,
+      "name": "objects-key-version-index"
+    },
+    {
+      "id": 66,
+      "name": "objects-current-version-index"
+    },
+    {
+      "id": 67,
+      "name": "objects-null-version-index"
+    },
+    {
+      "id": 68,
+      "name": "bucket-lifecycle-configuration"
+    },
+    {
+      "id": 69,
+      "name": "validate-bucket-lifecycle-constraints"
+    },
+    {
+      "id": 70,
+      "name": "list-objects-with-versions"
+    },
+    {
+      "id": 71,
+      "name": "objects-delete-marker-index"
+    },
+    {
+      "id": 72,
+      "name": "drop-bucketid-objname-index"
+    }
+  ],
+  "remote": [
+    {
+      "id": 0,
+      "name": "create-migrations-table"
+    },
+    {
+      "id": 1,
+      "name": "initialmigration"
+    },
+    {
+      "id": 2,
+      "name": "storage-schema"
+    },
+    {
+      "id": 3,
+      "name": "pathtoken-column"
+    },
+    {
+      "id": 4,
+      "name": "add-migrations-rls"
+    },
+    {
+      "id": 5,
+      "name": "add-size-functions"
+    },
+    {
+      "id": 6,
+      "name": "change-column-name-in-get-size"
+    },
+    {
+      "id": 7,
+      "name": "add-rls-to-buckets"
+    },
+    {
+      "id": 8,
+      "name": "add-public-to-buckets"
+    },
+    {
+      "id": 9,
+      "name": "fix-search-function"
+    },
+    {
+      "id": 10,
+      "name": "search-files-search-function"
+    },
+    {
+      "id": 11,
+      "name": "add-trigger-to-auto-update-updated_at-column"
+    },
+    {
+      "id": 12,
+      "name": "add-automatic-avif-detection-flag"
+    },
+    {
+      "id": 13,
+      "name": "add-bucket-custom-limits"
+    },
+    {
+      "id": 14,
+      "name": "use-bytes-for-max-size"
+    },
+    {
+      "id": 15,
+      "name": "add-can-insert-object-function"
+    },
+    {
+      "id": 16,
+      "name": "add-version"
+    },
+    {
+      "id": 17,
+      "name": "drop-owner-foreign-key"
+    },
+    {
+      "id": 18,
+      "name": "add_owner_id_column_deprecate_owner"
+    },
+    {
+      "id": 19,
+      "name": "alter-default-value-objects-id"
+    },
+    {
+      "id": 20,
+      "name": "list-objects-with-delimiter"
+    },
+    {
+      "id": 21,
+      "name": "s3-multipart-uploads"
+    },
+    {
+      "id": 22,
+      "name": "s3-multipart-uploads-big-ints"
+    },
+    {
+      "id": 23,
+      "name": "optimize-search-function"
+    },
+    {
+      "id": 24,
+      "name": "operation-function"
+    },
+    {
+      "id": 25,
+      "name": "custom-metadata"
+    },
+    {
+      "id": 26,
+      "name": "objects-prefixes"
+    },
+    {
+      "id": 27,
+      "name": "search-v2"
+    },
+    {
+      "id": 28,
+      "name": "object-bucket-name-sorting"
+    },
+    {
+      "id": 29,
+      "name": "create-prefixes"
+    },
+    {
+      "id": 30,
+      "name": "update-object-levels"
+    },
+    {
+      "id": 31,
+      "name": "objects-level-index"
+    },
+    {
+      "id": 32,
+      "name": "backward-compatible-index-on-objects"
+    },
+    {
+      "id": 33,
+      "name": "backward-compatible-index-on-prefixes"
+    },
+    {
+      "id": 34,
+      "name": "optimize-search-function-v1"
+    },
+    {
+      "id": 35,
+      "name": "add-insert-trigger-prefixes"
+    },
+    {
+      "id": 36,
+      "name": "optimise-existing-functions"
+    },
+    {
+      "id": 37,
+      "name": "add-bucket-name-length-trigger"
+    },
+    {
+      "id": 38,
+      "name": "iceberg-catalog-flag-on-buckets"
+    },
+    {
+      "id": 39,
+      "name": "add-search-v2-sort-support"
+    },
+    {
+      "id": 40,
+      "name": "fix-prefix-race-conditions-optimized"
+    },
+    {
+      "id": 41,
+      "name": "add-object-level-update-trigger"
+    },
+    {
+      "id": 42,
+      "name": "rollback-prefix-triggers"
+    },
+    {
+      "id": 43,
+      "name": "fix-object-level"
+    },
+    {
+      "id": 44,
+      "name": "vector-bucket-type"
+    },
+    {
+      "id": 45,
+      "name": "vector-buckets"
+    },
+    {
+      "id": 46,
+      "name": "buckets-objects-grants"
+    },
+    {
+      "id": 47,
+      "name": "iceberg-table-metadata"
+    },
+    {
+      "id": 48,
+      "name": "iceberg-catalog-ids"
+    },
+    {
+      "id": 49,
+      "name": "buckets-objects-grants-postgres"
+    },
+    {
+      "id": 50,
+      "name": "search-v2-optimised"
+    },
+    {
+      "id": 51,
+      "name": "index-backward-compatible-search"
+    },
+    {
+      "id": 52,
+      "name": "drop-not-used-indexes-and-functions"
+    },
+    {
+      "id": 53,
+      "name": "drop-index-lower-name"
+    },
+    {
+      "id": 54,
+      "name": "drop-index-object-level"
+    },
+    {
+      "id": 55,
+      "name": "prevent-direct-deletes"
+    },
+    {
+      "id": 56,
+      "name": "fix-optimized-search-function"
+    },
+    {
+      "id": 57,
+      "name": "s3-multipart-uploads-metadata"
+    },
+    {
+      "id": 58,
+      "name": "operation-ergonomics"
+    },
+    {
+      "id": 59,
+      "name": "drop-unused-functions"
+    },
+    {
+      "id": 60,
+      "name": "optimize-existing-functions-again"
+    },
+    {
+      "id": 61,
+      "name": "mark-filename-immutable"
+    },
+    {
+      "id": 62,
+      "name": "object-versioning-core"
+    },
+    {
+      "id": 63,
+      "name": "fix-search-name-relative-to-prefix"
+    },
+    {
+      "id": 64,
+      "name": "fix-search-by-timestamp-sqli"
+    },
+    {
+      "id": 65,
+      "name": "objects-key-version-index"
+    },
+    {
+      "id": 66,
+      "name": "objects-current-version-index"
+    },
+    {
+      "id": 67,
+      "name": "objects-null-version-index"
+    },
+    {
+      "id": 68,
+      "name": "bucket-lifecycle-configuration"
+    },
+    {
+      "id": 69,
+      "name": "validate-bucket-lifecycle-constraints"
+    },
+    {
+      "id": 70,
+      "name": "list-objects-with-versions"
+    },
+    {
+      "id": 71,
+      "name": "objects-delete-marker-index"
+    },
+    {
+      "id": 72,
+      "name": "drop-bucketid-objname-index"
+    }
+  ]
+}

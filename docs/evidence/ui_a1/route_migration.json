@@ -1,0 +1,2685 @@
+[
+  {
+    "current_route": "/action-plan",
+    "screen_id": "ACAD-002",
+    "screen_class": "ActionPlanScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:40",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "grades.read"
+    ],
+    "current_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/degree-action-plan",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/attendance",
+    "screen_id": "ACAD-003",
+    "screen_class": "AttendanceScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:56",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "attendance.read",
+      "attendance.manage"
+    ],
+    "current_roles": [
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "COURSES",
+    "future_route_proposal": "/attendance-statistics",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/courses",
+    "screen_id": "ACAD-004",
+    "screen_class": "CoursesScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:60",
+    "visible_entry": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "courses.enroll",
+      "courses.manage"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "COURSES",
+    "future_route_proposal": "/courses",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/exam-schedule",
+    "screen_id": "ACAD-006",
+    "screen_class": "ExamScheduleScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:52",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "schedule.read",
+      "schedules.manage"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/exam-schedule",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/grades",
+    "screen_id": "ACAD-007",
+    "screen_class": "GradesScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:23",
+    "visible_entry": [
+      "Repository-wide exact route producer search found only declaration/guard/test references. The class renders grade results but has no normal UI producer; route remains directly addressable subject to grades.read guard."
+    ],
+    "programmatic_entry": [
+      "Repository-wide exact route producer search found only declaration/guard/test references. The class renders grade results but has no normal UI producer; route remains directly addressable subject to grades.read guard."
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "grades.read"
+    ],
+    "current_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "ORPHAN_CONFIRMED",
+    "payload_current": "NOT FOUND — no required state; route builds GradesScreen directly.",
+    "payload_producer": [
+      "Repository-wide exact route producer search found only declaration/guard/test references. The class renders grade results but has no normal UI producer; route remains directly addressable subject to grades.read guard."
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/academic-results",
+    "route_decision": "MERGE_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "No screen-state payload missing; redirect/error behavior is defined in the route/target source."
+  },
+  {
+    "current_route": "/manage-groups",
+    "screen_id": "ACAD-008",
+    "screen_class": "ManageGroupsScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:88",
+    "visible_entry": [
+      "lib/features/academic/presentation/screens/professor_dashboard_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/academic/presentation/screens/professor_dashboard_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "groups.manage"
+    ],
+    "current_roles": [
+      "professor"
+    ],
+    "route_reachability": "CONTEXTUAL_UI",
+    "payload_current": "state.extra required",
+    "payload_producer": [
+      "lib/features/academic/presentation/screens/professor_dashboard_screen.dart"
+    ],
+    "payload_consumer": "ManageGroupsScreen",
+    "future_domain": "COURSES",
+    "future_route_proposal": "/courses/:courseId/people/groups",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID + FETCH_BY_ID; retain a serializable route-state fallback only for unsaved transient context",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "RouteArgumentRecoveryScreen"
+  },
+  {
+    "current_route": "/manage-tas",
+    "screen_id": "ACAD-009",
+    "screen_class": "ManageTasScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:78",
+    "visible_entry": [
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "teaching_assistants.manage"
+    ],
+    "current_roles": [
+      "department_head",
+      "assistant_hod",
+      "professor"
+    ],
+    "route_reachability": "CONTEXTUAL_UI",
+    "payload_current": "state.extra required",
+    "payload_producer": [
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart"
+    ],
+    "payload_consumer": "ManageTasScreen",
+    "future_domain": "COURSES",
+    "future_route_proposal": "/courses/:courseId/people/teaching-team",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID + FETCH_BY_ID; retain a serializable route-state fallback only for unsaved transient context",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "RouteArgumentRecoveryScreen"
+  },
+  {
+    "current_route": "/professor-chat",
+    "screen_id": "ACAD-010",
+    "screen_class": "ProfessorChatScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:98",
+    "visible_entry": [
+      "lib/features/academic/presentation/screens/professor_dashboard_actions.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/academic/presentation/screens/professor_dashboard_actions.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "forums.access"
+    ],
+    "current_roles": [
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "regular_student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "CONTEXTUAL_UI",
+    "payload_current": "state.extra required",
+    "payload_producer": [
+      "lib/features/academic/presentation/screens/professor_dashboard_actions.dart"
+    ],
+    "payload_consumer": "ProfessorChatScreen",
+    "future_domain": "MESSAGES",
+    "future_route_proposal": "/messages/:conversationId",
+    "route_decision": "MERGE_LATER",
+    "migration_status": "MIGRATED_WITH_COMPATIBILITY",
+    "future_state_strategy": "PATH_ID + FETCH_BY_ID; retain a serializable route-state fallback only for unsaved transient context",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "RouteArgumentRecoveryScreen"
+  },
+  {
+    "current_route": "/professor-dashboard",
+    "screen_id": "ACAD-011",
+    "screen_class": "ProfessorDashboardScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:71",
+    "visible_entry": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "grades.manage",
+      "courses.manage"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "state.extra optional/fallback",
+    "payload_producer": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "COURSES",
+    "future_route_proposal": "/course-management",
+    "route_decision": "REMOVE_AFTER_PARITY",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "optional/default in builder"
+  },
+  {
+    "current_route": "/professor-profile",
+    "screen_id": "ACAD-012",
+    "screen_class": "ProfessorProfileScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:61",
+    "visible_entry": [
+      "lib/features/onboarding/presentation/screens/academic_staff_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/onboarding/presentation/screens/academic_staff_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "grades.manage",
+      "courses.manage"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer"
+    ],
+    "route_reachability": "CONTEXTUAL_UI",
+    "payload_current": "state.extra required",
+    "payload_producer": [
+      "lib/features/onboarding/presentation/screens/academic_staff_screen.dart"
+    ],
+    "payload_consumer": "ProfessorProfileScreen",
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/professor-profile-profile-name",
+    "route_decision": "NEST_LATER",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID + FETCH_BY_ID; retain a serializable route-state fallback only for unsaved transient context",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "RouteArgumentRecoveryScreen",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
+  },
+  {
+    "current_route": "/progress",
+    "screen_id": "ACAD-001",
+    "screen_class": "AcademicProgressScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:28",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "grades.read",
+      "students.progress.read"
+    ],
+    "current_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/academic-progress",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/schedule",
+    "screen_id": "ACAD-005",
+    "screen_class": "DailyScheduleScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:44",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/daily_schedule_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/daily_schedule_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "schedule.read",
+      "schedules.manage"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/daily_schedule_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/daily-schedule",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/schedule-builder",
+    "screen_id": "ACAD-013",
+    "screen_class": "ScheduleBuilderScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:48",
+    "visible_entry": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/daily_schedule_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/daily_schedule_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "schedules.manage"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/daily_schedule_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/schedule-builder-source-hardcoded-english",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/specialization-projects",
+    "screen_id": "ACAD-014",
+    "screen_class": "SpecializationProjectsScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:36",
+    "visible_entry": [
+      "Repository-wide route producer search found no UI/programmable producer. Route declaration is the only app callsite; the class remains available by direct address subject to course capability."
+    ],
+    "programmatic_entry": [
+      "Repository-wide route producer search found no UI/programmable producer. Route declaration is the only app callsite; the class remains available by direct address subject to course capability."
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "courses.enroll",
+      "courses.manage"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "route_reachability": "ORPHAN_CONFIRMED",
+    "payload_current": "NOT FOUND — no extra/state required.",
+    "payload_producer": [
+      "Repository-wide route producer search found no UI/programmable producer. Route declaration is the only app callsite; the class remains available by direct address subject to course capability."
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/specialization-projects",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "No screen-state payload missing; redirect/error behavior is defined in the route/target source."
+  },
+  {
+    "current_route": "/subject-result",
+    "screen_id": "ACAD-015",
+    "screen_class": "SubjectResultsScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:32",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "grades.read"
+    ],
+    "current_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/results-analysis",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/transcript",
+    "screen_id": "ACAD-016",
+    "screen_class": "TranscriptScreen",
+    "declaration": "lib/core/router/routes/academic_routes.dart:24",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "grades.read"
+    ],
+    "current_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/academic-journey",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/access-pending",
+    "screen_id": "AUTH-017",
+    "screen_class": "AccessPendingScreen",
+    "declaration": "lib/core/router/routes/auth_routes.dart:17",
+    "visible_entry": [
+      "lib/core/router/route_guard.dart:redirectForAuthState → /access-pending for identity with no active role/profile or failed/inactive/banned state"
+    ],
+    "programmatic_entry": [
+      "lib/core/router/route_guard.dart:redirectForAuthState → /access-pending for identity with no active role/profile or failed/inactive/banned state"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [],
+    "current_roles": [],
+    "route_reachability": "PROGRAMMATIC_ONLY",
+    "payload_current": "AuthState/identity state determines redirect; route itself has no extra.",
+    "payload_producer": [
+      "lib/core/router/route_guard.dart:redirectForAuthState → /access-pending for identity with no active role/profile or failed/inactive/banned state"
+    ],
+    "payload_consumer": null,
+    "future_domain": "AUTH",
+    "future_route_proposal": "/auth/access-is-pending",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "No screen-state payload missing; redirect/error behavior is defined in the route/target source."
+  },
+  {
+    "current_route": "/forgot-password",
+    "screen_id": "AUTH-018",
+    "screen_class": "ForgotPasswordScreen",
+    "declaration": "lib/core/router/routes/auth_routes.dart:9",
+    "visible_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/auth/presentation/screens/login_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/auth/presentation/screens/login_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [],
+    "current_roles": [
+      "public"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/auth/presentation/screens/login_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "AUTH",
+    "future_route_proposal": "/auth/forgot-password",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/guest-registration",
+    "screen_id": "AUTH-019",
+    "screen_class": "GuestRegistrationScreen",
+    "declaration": "lib/core/router/routes/auth_routes.dart:13",
+    "visible_entry": [
+      "Repository-wide app source search found no button/link/redirect producer. It is a public registered route with full account-creation form, but normal UI has no entry control."
+    ],
+    "programmatic_entry": [
+      "Repository-wide app source search found no button/link/redirect producer. It is a public registered route with full account-creation form, but normal UI has no entry control."
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [],
+    "current_roles": [
+      "public"
+    ],
+    "route_reachability": "ORPHAN_CONFIRMED",
+    "payload_current": "NOT FOUND — no extra/state required.",
+    "payload_producer": [
+      "Repository-wide app source search found no button/link/redirect producer. It is a public registered route with full account-creation form, but normal UI has no entry control."
+    ],
+    "payload_consumer": null,
+    "future_domain": "AUTH",
+    "future_route_proposal": "/auth/create-a-guest-account",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "No screen-state payload missing; redirect/error behavior is defined in the route/target source."
+  },
+  {
+    "current_route": "/login",
+    "screen_id": "AUTH-020",
+    "screen_class": "LoginScreen",
+    "declaration": "lib/core/router/routes/auth_routes.dart:8",
+    "visible_entry": [
+      "lib/features/welcome/presentation/screens/welcome_screen.dart",
+      "lib/features/settings/presentation/screens/settings_screen_items.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart",
+      "lib/features/auth/presentation/screens/access_pending_screen.dart",
+      "lib/features/auth/presentation/screens/guest_registration_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/welcome/presentation/screens/welcome_screen.dart",
+      "lib/features/settings/presentation/screens/settings_screen_items.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart",
+      "lib/features/auth/presentation/screens/access_pending_screen.dart",
+      "lib/features/auth/presentation/screens/guest_registration_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [],
+    "current_roles": [
+      "public"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/welcome/presentation/screens/welcome_screen.dart",
+      "lib/features/settings/presentation/screens/settings_screen_items.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart",
+      "lib/features/auth/presentation/screens/access_pending_screen.dart",
+      "lib/features/auth/presentation/screens/guest_registration_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "AUTH",
+    "future_route_proposal": "/auth/welcome-back",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/advisor-approval",
+    "screen_id": "ENRO-022",
+    "screen_class": "AdvisorApprovalScreen",
+    "declaration": "lib/core/router/routes/enrollment_routes.dart:19",
+    "visible_entry": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "registration.review",
+      "students.advise"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "registrar_officer",
+      "academic_advisor"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/registration-requests",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/dean-assignment",
+    "screen_id": "ENRO-023",
+    "screen_class": "DeanAdvisorAssignmentScreen",
+    "declaration": "lib/core/router/routes/enrollment_routes.dart:23",
+    "visible_entry": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "students.assign_advisor"
+    ],
+    "current_roles": [
+      "rector",
+      "dean"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/advisor-assignment",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/invoices",
+    "screen_id": "ENRO-024",
+    "screen_class": "InvoicesScreen",
+    "declaration": "lib/core/router/routes/enrollment_routes.dart:15",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/enrollment/presentation/screens/payment_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/enrollment/presentation/screens/payment_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "finance.read"
+    ],
+    "current_roles": [
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/enrollment/presentation/screens/payment_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/financial-portal",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/payment",
+    "screen_id": "ENRO-025",
+    "screen_class": "PaymentScreen",
+    "declaration": "lib/core/router/routes/enrollment_routes.dart:14",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart",
+      "lib/features/enrollment/presentation/screens/invoice_summary_widgets.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart",
+      "lib/features/enrollment/presentation/screens/invoice_summary_widgets.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "finance.read"
+    ],
+    "current_roles": [
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart",
+      "lib/features/enrollment/presentation/screens/invoice_summary_widgets.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/tuition-payment",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/registration",
+    "screen_id": "ENRO-026",
+    "screen_class": "RegistrationScreen",
+    "declaration": "lib/core/router/routes/enrollment_routes.dart:10",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/enrollment/presentation/screens/advisor_approval_screen.dart",
+      "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+      "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "lib/features/academic/presentation/screens/schedule_builder_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/enrollment/presentation/screens/advisor_approval_screen.dart",
+      "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+      "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "lib/features/academic/presentation/screens/schedule_builder_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "courses.enroll",
+      "registration.manage"
+    ],
+    "current_roles": [
+      "registrar_officer",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/enrollment/presentation/screens/advisor_approval_screen.dart",
+      "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+      "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "lib/features/academic/presentation/screens/schedule_builder_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/course-registration",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/create-post",
+    "screen_id": "FEED-027",
+    "screen_class": "CreatePostScreen",
+    "declaration": "lib/core/router/routes/feed_routes.dart:9",
+    "visible_entry": [
+      "lib/features/home/presentation/screens/home_screen.dart",
+      "lib/features/feed/presentation/screens/feed_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/home/presentation/screens/home_screen.dart",
+      "lib/features/feed/presentation/screens/feed_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "posts.create"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "class_representative"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "state.extra optional/fallback",
+    "payload_producer": [
+      "lib/features/home/presentation/screens/home_screen.dart",
+      "lib/features/feed/presentation/screens/feed_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "FEED",
+    "future_route_proposal": "/feed/compose",
+    "route_decision": "NEST_LATER",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "optional/default in builder"
+  },
+  {
+    "current_route": "/feed",
+    "screen_id": "FEED-028",
+    "screen_class": "FeedScreen",
+    "declaration": "lib/core/router/routes/feed_routes.dart:18",
+    "visible_entry": [
+      "lib/features/home/presentation/screens/home_screen.dart",
+      "lib/features/feed/presentation/screens/create_post_screen.dart",
+      "lib/features/feed/presentation/screens/feed_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/home/presentation/screens/home_screen.dart",
+      "lib/features/feed/presentation/screens/create_post_screen.dart",
+      "lib/features/feed/presentation/screens/feed_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.read",
+      "forums.access"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/home/presentation/screens/home_screen.dart",
+      "lib/features/feed/presentation/screens/create_post_screen.dart",
+      "lib/features/feed/presentation/screens/feed_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "FEED",
+    "future_route_proposal": "/feed",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/college-portal",
+    "screen_id": "COLL-021",
+    "screen_class": "CollegePortalScreen",
+    "declaration": "lib/core/router/routes/home_routes.dart:28",
+    "visible_entry": [
+      "lib/features/onboarding/presentation/screens/colleges_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/onboarding/presentation/screens/colleges_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.read"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "CONTEXTUAL_UI",
+    "payload_current": "state.extra required",
+    "payload_producer": [
+      "lib/features/onboarding/presentation/screens/colleges_screen.dart"
+    ],
+    "payload_consumer": "CollegePortalScreen",
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/college-portal-localized-college-name",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID + FETCH_BY_ID; retain a serializable route-state fallback only for unsaved transient context",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "RouteArgumentRecoveryScreen"
+  },
+  {
+    "current_route": "/control",
+    "screen_id": "HOME-029",
+    "screen_class": "ControlDashboardScreen",
+    "declaration": "lib/core/router/routes/home_routes.dart:12",
+    "visible_entry": [
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "schedules.manage",
+      "courses.manage",
+      "registration.manage",
+      "registration.review",
+      "students.advise",
+      "students.assign_advisor"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "registrar_officer",
+      "academic_advisor"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "SHARED",
+    "future_route_proposal": "/university-management",
+    "route_decision": "REMOVE_AFTER_PARITY",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/dashboard",
+    "screen_id": "STUD-058",
+    "screen_class": "DashboardScreen",
+    "declaration": "lib/core/router/routes/home_routes.dart:16",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "grades.read",
+      "grades.manage",
+      "students.progress.read"
+    ],
+    "current_roles": [
+      "professor",
+      "lecturer",
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "SHARED",
+    "future_route_proposal": "/student-dashboard",
+    "route_decision": "REMOVE_AFTER_PARITY",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/digital-id",
+    "screen_id": "STUD-057",
+    "screen_class": "DigitalIDScreen",
+    "declaration": "lib/core/router/routes/home_routes.dart:21",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/students/presentation/screens/student_dashboard_id_section.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/students/presentation/screens/student_dashboard_id_section.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "courses.enroll"
+    ],
+    "current_roles": [
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "state.extra optional/fallback",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/students/presentation/screens/student_dashboard_id_section.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/smart-digital-id",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "optional/default in builder",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
+  },
+  {
+    "current_route": "/home",
+    "screen_id": "HOME-030",
+    "screen_class": "HomeScreen",
+    "declaration": "lib/core/router/routes/home_routes.dart:20",
+    "visible_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.read"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "SHARED",
+    "future_route_proposal": "/home",
+    "route_decision": "REMOVE_AFTER_PARITY",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/",
+    "screen_id": "WELC-059",
+    "screen_class": "WelcomeScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:38",
+    "visible_entry": [
+      "lib/features/messaging/presentation/screens/conversation_list_screen.dart",
+      "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "lib/features/welcome/presentation/screens/welcome_screen.dart",
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/students/presentation/screens/digital_id_screen.dart",
+      "lib/features/students/presentation/screens/student_dashboard_id_section.dart",
+      "lib/features/students/presentation/screens/student_dashboard_screen.dart",
+      "lib/features/students/presentation/screens/digital_id_card_interaction.dart",
+      "lib/features/splash/presentation/screens/splash_screen.dart",
+      "lib/features/shared/presentation/screens/forums_screen.dart",
+      "lib/features/shared/presentation/screens/notifications_screen.dart",
+      "lib/features/shared/presentation/screens/security_screen.dart",
+      "lib/features/shared/presentation/screens/sessions_screen.dart",
+      "lib/features/shared/presentation/screens/support_screen.dart",
+      "lib/features/shared/presentation/screens/transition_screen.dart",
+      "lib/features/shared/presentation/screens/tutorials_screen.dart",
+      "lib/features/shared/presentation/screens/placeholder_screen.dart",
+      "lib/features/settings/presentation/screens/about_screen.dart",
+      "lib/features/settings/presentation/screens/change_password_screen.dart",
+      "lib/features/settings/presentation/screens/privacy_policy_screen.dart",
+      "lib/features/settings/presentation/screens/profile_editing_sections.dart",
+      "lib/features/settings/presentation/screens/profile_screen.dart",
+      "lib/features/settings/presentation/screens/settings_screen.dart",
+      "lib/features/settings/presentation/screens/settings_screen_items.dart",
+      "lib/features/settings/presentation/screens/settings_screen_preferences.dart",
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/onboarding/presentation/screens/academic_staff_screen.dart",
+      "lib/features/onboarding/presentation/screens/college_departments_screen.dart",
+      "lib/features/onboarding/presentation/screens/college_details_screen.dart",
+      "lib/features/onboarding/presentation/screens/college_details_sections.dart",
+      "lib/features/onboarding/presentation/screens/colleges_screen.dart",
+      "lib/features/onboarding/presentation/screens/department_detail_screen.dart",
+      "lib/features/onboarding/presentation/screens/staff_rating_detail_screen.dart",
+      "lib/features/onboarding/presentation/screens/submit_rating_screen.dart",
+      "lib/features/onboarding/presentation/screens/language_screen.dart",
+      "lib/features/onboarding/presentation/screens/style_screen.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart",
+      "lib/features/feed/presentation/screens/create_post_author_widgets.dart",
+      "lib/features/feed/presentation/screens/create_post_content_widgets.dart",
+      "lib/features/feed/presentation/screens/create_post_screen.dart",
+      "lib/features/feed/presentation/screens/feed_comment_widgets.dart",
+      "lib/features/feed/presentation/screens/feed_comments.dart",
+      "lib/features/feed/presentation/screens/feed_post_card.dart",
+      "lib/features/feed/presentation/screens/feed_post_options.dart",
+      "lib/features/feed/presentation/screens/feed_screen.dart",
+      "lib/features/enrollment/presentation/screens/advisor_approval_screen.dart",
+      "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+      "lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart",
+      "lib/features/enrollment/presentation/screens/invoice_summary_widgets.dart",
+      "lib/features/enrollment/presentation/screens/invoices_screen.dart",
+      "lib/features/enrollment/presentation/screens/payment_screen.dart",
+      "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "lib/features/colleges/presentation/screens/college_portal_overview.dart",
+      "lib/features/colleges/presentation/screens/college_portal_screen.dart",
+      "lib/features/auth/presentation/screens/access_pending_screen.dart",
+      "lib/features/auth/presentation/screens/forgot_password_screen.dart",
+      "lib/features/auth/presentation/screens/guest_registration_screen.dart",
+      "lib/features/auth/presentation/screens/login_screen.dart",
+      "lib/features/academic/presentation/screens/academic_progress_screen.dart",
+      "lib/features/academic/presentation/screens/action_plan_screen.dart",
+      "lib/features/academic/presentation/screens/attendance_screen.dart",
+      "lib/features/academic/presentation/screens/courses_screen.dart",
+      "lib/features/academic/presentation/screens/daily_schedule_screen.dart",
+      "lib/features/academic/presentation/screens/exam_schedule_screen.dart",
+      "lib/features/academic/presentation/screens/grades_screen.dart",
+      "lib/features/academic/presentation/screens/manage_groups_screen.dart",
+      "lib/features/academic/presentation/screens/manage_tas_screen.dart",
+      "lib/features/academic/presentation/screens/professor_chat_screen.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_actions.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/professor_profile_screen.dart",
+      "lib/features/academic/presentation/screens/specialization_projects_screen.dart",
+      "lib/features/academic/presentation/screens/subject_results_screen.dart",
+      "lib/features/academic/presentation/screens/transcript_screen.dart",
+      "lib/features/academic/presentation/screens/subject_analytical_layout.dart",
+      "lib/features/academic/presentation/screens/subject_immersive_layout.dart",
+      "lib/features/academic/presentation/screens/subject_minimal_layout.dart",
+      "lib/features/academic/presentation/screens/subject_result_components.dart",
+      "lib/features/academic/presentation/screens/schedule_builder_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/messaging/presentation/screens/conversation_list_screen.dart",
+      "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "lib/features/welcome/presentation/screens/welcome_screen.dart",
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/students/presentation/screens/digital_id_screen.dart",
+      "lib/features/students/presentation/screens/student_dashboard_id_section.dart",
+      "lib/features/students/presentation/screens/student_dashboard_screen.dart",
+      "lib/features/students/presentation/screens/digital_id_card_interaction.dart",
+      "lib/features/splash/presentation/screens/splash_screen.dart",
+      "lib/features/shared/presentation/screens/forums_screen.dart",
+      "lib/features/shared/presentation/screens/notifications_screen.dart",
+      "lib/features/shared/presentation/screens/security_screen.dart",
+      "lib/features/shared/presentation/screens/sessions_screen.dart",
+      "lib/features/shared/presentation/screens/support_screen.dart",
+      "lib/features/shared/presentation/screens/transition_screen.dart",
+      "lib/features/shared/presentation/screens/tutorials_screen.dart",
+      "lib/features/shared/presentation/screens/placeholder_screen.dart",
+      "lib/features/settings/presentation/screens/about_screen.dart",
+      "lib/features/settings/presentation/screens/change_password_screen.dart",
+      "lib/features/settings/presentation/screens/privacy_policy_screen.dart",
+      "lib/features/settings/presentation/screens/profile_editing_sections.dart",
+      "lib/features/settings/presentation/screens/profile_screen.dart",
+      "lib/features/settings/presentation/screens/settings_screen.dart",
+      "lib/features/settings/presentation/screens/settings_screen_items.dart",
+      "lib/features/settings/presentation/screens/settings_screen_preferences.dart",
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/onboarding/presentation/screens/academic_staff_screen.dart",
+      "lib/features/onboarding/presentation/screens/college_departments_screen.dart",
+      "lib/features/onboarding/presentation/screens/college_details_screen.dart",
+      "lib/features/onboarding/presentation/screens/college_details_sections.dart",
+      "lib/features/onboarding/presentation/screens/colleges_screen.dart",
+      "lib/features/onboarding/presentation/screens/department_detail_screen.dart",
+      "lib/features/onboarding/presentation/screens/staff_rating_detail_screen.dart",
+      "lib/features/onboarding/presentation/screens/submit_rating_screen.dart",
+      "lib/features/onboarding/presentation/screens/language_screen.dart",
+      "lib/features/onboarding/presentation/screens/style_screen.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart",
+      "lib/features/feed/presentation/screens/create_post_author_widgets.dart",
+      "lib/features/feed/presentation/screens/create_post_content_widgets.dart",
+      "lib/features/feed/presentation/screens/create_post_screen.dart",
+      "lib/features/feed/presentation/screens/feed_comment_widgets.dart",
+      "lib/features/feed/presentation/screens/feed_comments.dart",
+      "lib/features/feed/presentation/screens/feed_post_card.dart",
+      "lib/features/feed/presentation/screens/feed_post_options.dart",
+      "lib/features/feed/presentation/screens/feed_screen.dart",
+      "lib/features/enrollment/presentation/screens/advisor_approval_screen.dart",
+      "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+      "lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart",
+      "lib/features/enrollment/presentation/screens/invoice_summary_widgets.dart",
+      "lib/features/enrollment/presentation/screens/invoices_screen.dart",
+      "lib/features/enrollment/presentation/screens/payment_screen.dart",
+      "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "lib/features/colleges/presentation/screens/college_portal_overview.dart",
+      "lib/features/colleges/presentation/screens/college_portal_screen.dart",
+      "lib/features/auth/presentation/screens/access_pending_screen.dart",
+      "lib/features/auth/presentation/screens/forgot_password_screen.dart",
+      "lib/features/auth/presentation/screens/guest_registration_screen.dart",
+      "lib/features/auth/presentation/screens/login_screen.dart",
+      "lib/features/academic/presentation/screens/academic_progress_screen.dart",
+      "lib/features/academic/presentation/screens/action_plan_screen.dart",
+      "lib/features/academic/presentation/screens/attendance_screen.dart",
+      "lib/features/academic/presentation/screens/courses_screen.dart",
+      "lib/features/academic/presentation/screens/daily_schedule_screen.dart",
+      "lib/features/academic/presentation/screens/exam_schedule_screen.dart",
+      "lib/features/academic/presentation/screens/grades_screen.dart",
+      "lib/features/academic/presentation/screens/manage_groups_screen.dart",
+      "lib/features/academic/presentation/screens/manage_tas_screen.dart",
+      "lib/features/academic/presentation/screens/professor_chat_screen.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_actions.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/professor_profile_screen.dart",
+      "lib/features/academic/presentation/screens/specialization_projects_screen.dart",
+      "lib/features/academic/presentation/screens/subject_results_screen.dart",
+      "lib/features/academic/presentation/screens/transcript_screen.dart",
+      "lib/features/academic/presentation/screens/subject_analytical_layout.dart",
+      "lib/features/academic/presentation/screens/subject_immersive_layout.dart",
+      "lib/features/academic/presentation/screens/subject_minimal_layout.dart",
+      "lib/features/academic/presentation/screens/subject_result_components.dart",
+      "lib/features/academic/presentation/screens/schedule_builder_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [],
+    "current_roles": [],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/messaging/presentation/screens/conversation_list_screen.dart",
+      "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "lib/features/welcome/presentation/screens/welcome_screen.dart",
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/students/presentation/screens/digital_id_screen.dart",
+      "lib/features/students/presentation/screens/student_dashboard_id_section.dart",
+      "lib/features/students/presentation/screens/student_dashboard_screen.dart",
+      "lib/features/students/presentation/screens/digital_id_card_interaction.dart",
+      "lib/features/splash/presentation/screens/splash_screen.dart",
+      "lib/features/shared/presentation/screens/forums_screen.dart",
+      "lib/features/shared/presentation/screens/notifications_screen.dart",
+      "lib/features/shared/presentation/screens/security_screen.dart",
+      "lib/features/shared/presentation/screens/sessions_screen.dart",
+      "lib/features/shared/presentation/screens/support_screen.dart",
+      "lib/features/shared/presentation/screens/transition_screen.dart",
+      "lib/features/shared/presentation/screens/tutorials_screen.dart",
+      "lib/features/shared/presentation/screens/placeholder_screen.dart",
+      "lib/features/settings/presentation/screens/about_screen.dart",
+      "lib/features/settings/presentation/screens/change_password_screen.dart",
+      "lib/features/settings/presentation/screens/privacy_policy_screen.dart",
+      "lib/features/settings/presentation/screens/profile_editing_sections.dart",
+      "lib/features/settings/presentation/screens/profile_screen.dart",
+      "lib/features/settings/presentation/screens/settings_screen.dart",
+      "lib/features/settings/presentation/screens/settings_screen_items.dart",
+      "lib/features/settings/presentation/screens/settings_screen_preferences.dart",
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/onboarding/presentation/screens/academic_staff_screen.dart",
+      "lib/features/onboarding/presentation/screens/college_departments_screen.dart",
+      "lib/features/onboarding/presentation/screens/college_details_screen.dart",
+      "lib/features/onboarding/presentation/screens/college_details_sections.dart",
+      "lib/features/onboarding/presentation/screens/colleges_screen.dart",
+      "lib/features/onboarding/presentation/screens/department_detail_screen.dart",
+      "lib/features/onboarding/presentation/screens/staff_rating_detail_screen.dart",
+      "lib/features/onboarding/presentation/screens/submit_rating_screen.dart",
+      "lib/features/onboarding/presentation/screens/language_screen.dart",
+      "lib/features/onboarding/presentation/screens/style_screen.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart",
+      "lib/features/feed/presentation/screens/create_post_author_widgets.dart",
+      "lib/features/feed/presentation/screens/create_post_content_widgets.dart",
+      "lib/features/feed/presentation/screens/create_post_screen.dart",
+      "lib/features/feed/presentation/screens/feed_comment_widgets.dart",
+      "lib/features/feed/presentation/screens/feed_comments.dart",
+      "lib/features/feed/presentation/screens/feed_post_card.dart",
+      "lib/features/feed/presentation/screens/feed_post_options.dart",
+      "lib/features/feed/presentation/screens/feed_screen.dart",
+      "lib/features/enrollment/presentation/screens/advisor_approval_screen.dart",
+      "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+      "lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart",
+      "lib/features/enrollment/presentation/screens/invoice_summary_widgets.dart",
+      "lib/features/enrollment/presentation/screens/invoices_screen.dart",
+      "lib/features/enrollment/presentation/screens/payment_screen.dart",
+      "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "lib/features/colleges/presentation/screens/college_portal_overview.dart",
+      "lib/features/colleges/presentation/screens/college_portal_screen.dart",
+      "lib/features/auth/presentation/screens/access_pending_screen.dart",
+      "lib/features/auth/presentation/screens/forgot_password_screen.dart",
+      "lib/features/auth/presentation/screens/guest_registration_screen.dart",
+      "lib/features/auth/presentation/screens/login_screen.dart",
+      "lib/features/academic/presentation/screens/academic_progress_screen.dart",
+      "lib/features/academic/presentation/screens/action_plan_screen.dart",
+      "lib/features/academic/presentation/screens/attendance_screen.dart",
+      "lib/features/academic/presentation/screens/courses_screen.dart",
+      "lib/features/academic/presentation/screens/daily_schedule_screen.dart",
+      "lib/features/academic/presentation/screens/exam_schedule_screen.dart",
+      "lib/features/academic/presentation/screens/grades_screen.dart",
+      "lib/features/academic/presentation/screens/manage_groups_screen.dart",
+      "lib/features/academic/presentation/screens/manage_tas_screen.dart",
+      "lib/features/academic/presentation/screens/professor_chat_screen.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_actions.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_management.dart",
+      "lib/features/academic/presentation/screens/professor_dashboard_screen.dart",
+      "lib/features/academic/presentation/screens/professor_profile_screen.dart",
+      "lib/features/academic/presentation/screens/specialization_projects_screen.dart",
+      "lib/features/academic/presentation/screens/subject_results_screen.dart",
+      "lib/features/academic/presentation/screens/transcript_screen.dart",
+      "lib/features/academic/presentation/screens/subject_analytical_layout.dart",
+      "lib/features/academic/presentation/screens/subject_immersive_layout.dart",
+      "lib/features/academic/presentation/screens/subject_minimal_layout.dart",
+      "lib/features/academic/presentation/screens/subject_result_components.dart",
+      "lib/features/academic/presentation/screens/schedule_builder_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "AUTH",
+    "future_route_proposal": "/auth/welcome-to-the-smart-university",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/academic-staff",
+    "screen_id": "ONBO-033",
+    "screen_class": "AcademicStaffScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:93",
+    "visible_entry": [
+      "lib/features/onboarding/presentation/screens/college_details_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/onboarding/presentation/screens/college_details_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.read"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "CONTEXTUAL_UI",
+    "payload_current": "state.extra required",
+    "payload_producer": [
+      "lib/features/onboarding/presentation/screens/college_details_screen.dart"
+    ],
+    "payload_consumer": "AcademicStaffScreen",
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/academic-staff",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID + FETCH_BY_ID; retain a serializable route-state fallback only for unsaved transient context",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "RouteArgumentRecoveryScreen"
+  },
+  {
+    "current_route": "/college-departments",
+    "screen_id": "ONBO-034",
+    "screen_class": "CollegeDepartmentsScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:115",
+    "visible_entry": [
+      "lib/features/onboarding/presentation/screens/college_details_sections.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/onboarding/presentation/screens/college_details_sections.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.read"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "CONTEXTUAL_UI",
+    "payload_current": "state.extra required",
+    "payload_producer": [
+      "lib/features/onboarding/presentation/screens/college_details_sections.dart"
+    ],
+    "payload_consumer": "CollegeDepartmentsScreen",
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/college-name-college-nameen-namear",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID + FETCH_BY_ID; retain a serializable route-state fallback only for unsaved transient context",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "RouteArgumentRecoveryScreen"
+  },
+  {
+    "current_route": "/college-details",
+    "screen_id": "ONBO-035",
+    "screen_class": "CollegeDetailsScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:104",
+    "visible_entry": [],
+    "programmatic_entry": [],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.read"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "ORPHAN_CONFIRMED",
+    "payload_current": "state.extra required",
+    "payload_producer": [],
+    "payload_consumer": "CollegeDetailsScreen",
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/college-title-collegedata-title-callback",
+    "route_decision": "MERGE_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID + FETCH_BY_ID; retain a serializable route-state fallback only for unsaved transient context",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "RouteArgumentRecoveryScreen"
+  },
+  {
+    "current_route": "/colleges-selection",
+    "screen_id": "ONBO-036",
+    "screen_class": "CollegesScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:34",
+    "visible_entry": [
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.read"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/our-faculties",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/department-detail",
+    "screen_id": "ONBO-037",
+    "screen_class": "DepartmentDetailScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:81",
+    "visible_entry": [
+      "lib/features/onboarding/presentation/screens/college_departments_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/onboarding/presentation/screens/college_departments_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.read"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "CONTEXTUAL_UI",
+    "payload_current": "state.extra required",
+    "payload_producer": [
+      "lib/features/onboarding/presentation/screens/college_departments_screen.dart"
+    ],
+    "payload_consumer": "DepartmentDetailScreen",
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/department-name-from-route-model",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID + FETCH_BY_ID; retain a serializable route-state fallback only for unsaved transient context",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "RouteArgumentRecoveryScreen"
+  },
+  {
+    "current_route": "/language-selection",
+    "screen_id": "ONBO-038",
+    "screen_class": "LanguageScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:21",
+    "visible_entry": [
+      "lib/features/welcome/presentation/screens/welcome_screen.dart",
+      "lib/features/onboarding/presentation/screens/style_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/welcome/presentation/screens/welcome_screen.dart",
+      "lib/features/onboarding/presentation/screens/style_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [],
+    "current_roles": [
+      "public"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/welcome/presentation/screens/welcome_screen.dart",
+      "lib/features/onboarding/presentation/screens/style_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/choose-your-language",
+    "route_decision": "NEST_LATER",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "ONBOARDING_OUTSIDE_SHELL_WHEN_SIGNED_OUT_AND_MORE_SHELL_WHEN_READY"
+  },
+  {
+    "current_route": "/splash",
+    "screen_id": "SPLA-056",
+    "screen_class": "SplashScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:33",
+    "visible_entry": [
+      "lib/core/router/app_router.dart:37 (initialLocation)"
+    ],
+    "programmatic_entry": [
+      "lib/core/router/app_router.dart:37 (initialLocation)"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [],
+    "current_roles": [
+      "public"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/core/router/app_router.dart:37 (initialLocation)"
+    ],
+    "payload_consumer": null,
+    "future_domain": "AUTH",
+    "future_route_proposal": "/auth/horus",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/staff-rating-detail",
+    "screen_id": "ONBO-039",
+    "screen_class": "StaffRatingDetailScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:59",
+    "visible_entry": [
+      "lib/features/onboarding/presentation/screens/academic_staff_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/onboarding/presentation/screens/academic_staff_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "ratings.submit",
+      "grades.read"
+    ],
+    "current_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "CONTEXTUAL_UI",
+    "payload_current": "state.extra required",
+    "payload_producer": [
+      "lib/features/onboarding/presentation/screens/academic_staff_screen.dart"
+    ],
+    "payload_consumer": "StaffRatingDetailScreen",
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/rate-this-professional",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID + FETCH_BY_ID; retain a serializable route-state fallback only for unsaved transient context",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "RouteArgumentRecoveryScreen"
+  },
+  {
+    "current_route": "/submit-rating",
+    "screen_id": "ONBO-041",
+    "screen_class": "SubmitRatingScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:70",
+    "visible_entry": [
+      "lib/features/onboarding/presentation/screens/staff_rating_detail_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/onboarding/presentation/screens/staff_rating_detail_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "ratings.submit",
+      "grades.read"
+    ],
+    "current_roles": [
+      "academic_advisor",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "CONTEXTUAL_UI",
+    "payload_current": "state.extra required",
+    "payload_producer": [
+      "lib/features/onboarding/presentation/screens/staff_rating_detail_screen.dart"
+    ],
+    "payload_consumer": "SubmitRatingScreen",
+    "future_domain": "UNIVERSITY",
+    "future_route_proposal": "/university/submit-rating",
+    "route_decision": "NEST_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID + FETCH_BY_ID; retain a serializable route-state fallback only for unsaved transient context",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "RouteArgumentRecoveryScreen"
+  },
+  {
+    "current_route": "/theme-selection",
+    "screen_id": "ONBO-042",
+    "screen_class": "ThemeScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:29",
+    "visible_entry": [
+      "lib/features/onboarding/presentation/screens/style_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/onboarding/presentation/screens/style_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [],
+    "current_roles": [
+      "public"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/onboarding/presentation/screens/style_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/choose-your-theme",
+    "route_decision": "NEST_LATER",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "ONBOARDING_OUTSIDE_SHELL_WHEN_SIGNED_OUT_AND_MORE_SHELL_WHEN_READY"
+  },
+  {
+    "current_route": "/transition",
+    "screen_id": "SHAR-054",
+    "screen_class": "TransitionScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:40",
+    "visible_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_preferences.dart",
+      "lib/features/onboarding/presentation/screens/language_screen.dart",
+      "lib/features/onboarding/presentation/screens/style_screen.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_preferences.dart",
+      "lib/features/onboarding/presentation/screens/language_screen.dart",
+      "lib/features/onboarding/presentation/screens/style_screen.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [],
+    "current_roles": [
+      "public"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "state.extra optional/fallback",
+    "payload_producer": [
+      "lib/features/settings/presentation/screens/settings_screen_preferences.dart",
+      "lib/features/onboarding/presentation/screens/language_screen.dart",
+      "lib/features/onboarding/presentation/screens/style_screen.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "SYSTEM",
+    "future_route_proposal": "/system/please-wait",
+    "route_decision": "MERGE_LATER",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "optional/default in builder"
+  },
+  {
+    "current_route": "/ui-style-selection",
+    "screen_id": "ONBO-040",
+    "screen_class": "StyleScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:25",
+    "visible_entry": [
+      "lib/features/onboarding/presentation/screens/language_screen.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/onboarding/presentation/screens/language_screen.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [],
+    "current_roles": [
+      "public"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/onboarding/presentation/screens/language_screen.dart",
+      "lib/features/onboarding/presentation/screens/theme_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/choose-your-app-style",
+    "route_decision": "NEST_LATER",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "LEGACY_REDIRECT_TO_THEME"
+  },
+  {
+    "current_route": "/welcome",
+    "screen_id": "WELC-059",
+    "screen_class": "WelcomeScreen",
+    "declaration": "lib/core/router/routes/onboarding_routes.dart:39",
+    "visible_entry": [
+      "lib/features/splash/presentation/screens/splash_screen.dart",
+      "lib/features/onboarding/presentation/screens/language_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/splash/presentation/screens/splash_screen.dart",
+      "lib/features/onboarding/presentation/screens/language_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [],
+    "current_roles": [],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/splash/presentation/screens/splash_screen.dart",
+      "lib/features/onboarding/presentation/screens/language_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "AUTH",
+    "future_route_proposal": "/auth/welcome-to-the-smart-university",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "PLANNED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/about",
+    "screen_id": "SETT-043",
+    "screen_class": "AboutScreen",
+    "declaration": "lib/core/router/routes/settings_routes.dart:19",
+    "visible_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_items.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_items.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.read"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/settings/presentation/screens/settings_screen_items.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/about-app",
+    "route_decision": "NEST_LATER",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
+  },
+  {
+    "current_route": "/change-password",
+    "screen_id": "SETT-044",
+    "screen_class": "ChangePasswordScreen",
+    "declaration": "lib/core/router/routes/settings_routes.dart:15",
+    "visible_entry": [
+      "Repository-wide literal route search found no UI producer. Settings instead pushes `/forgot-password`; the route is declared and protected but ChangePasswordScreen has no normal entry."
+    ],
+    "programmatic_entry": [
+      "Repository-wide literal route search found no UI producer. Settings instead pushes `/forgot-password`; the route is declared and protected but ChangePasswordScreen has no normal entry."
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.self_edit"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni",
+      "dorm_supervisor"
+    ],
+    "route_reachability": "ORPHAN_CONFIRMED",
+    "payload_current": "NOT FOUND — no extra/state required.",
+    "payload_producer": [
+      "Repository-wide literal route search found no UI producer. Settings instead pushes `/forgot-password`; the route is declared and protected but ChangePasswordScreen has no normal entry."
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/change-password",
+    "route_decision": "NEST_LATER",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "No screen-state payload missing; redirect/error behavior is defined in the route/target source.",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
+  },
+  {
+    "current_route": "/privacy-policy",
+    "screen_id": "SETT-045",
+    "screen_class": "PrivacyPolicyScreen",
+    "declaration": "lib/core/router/routes/settings_routes.dart:20",
+    "visible_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_items.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_items.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.read"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/settings/presentation/screens/settings_screen_items.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/privacy-policy",
+    "route_decision": "NEST_LATER",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
+  },
+  {
+    "current_route": "/profile",
+    "screen_id": "SETT-046",
+    "screen_class": "ProfileScreen",
+    "declaration": "lib/core/router/routes/settings_routes.dart:14",
+    "visible_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/onboarding/presentation/screens/college_details_screen.dart",
+      "lib/features/onboarding/presentation/screens/department_detail_screen.dart",
+      "lib/features/academic/presentation/screens/schedule_builder_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/onboarding/presentation/screens/college_details_screen.dart",
+      "lib/features/onboarding/presentation/screens/department_detail_screen.dart",
+      "lib/features/academic/presentation/screens/schedule_builder_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.self_edit"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni",
+      "dorm_supervisor"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart",
+      "lib/features/onboarding/presentation/screens/college_details_screen.dart",
+      "lib/features/onboarding/presentation/screens/department_detail_screen.dart",
+      "lib/features/academic/presentation/screens/schedule_builder_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/profile",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
+  },
+  {
+    "current_route": "/settings",
+    "screen_id": "SETT-047",
+    "screen_class": "SettingsScreen",
+    "declaration": "lib/core/router/routes/settings_routes.dart:10",
+    "visible_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_preferences.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/settings/presentation/screens/settings_screen_preferences.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.self_edit"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni",
+      "dorm_supervisor"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/settings/presentation/screens/settings_screen_preferences.dart",
+      "lib/features/home/presentation/screens/control_dashboard_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/settings",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
+  },
+  {
+    "current_route": "/biometrics",
+    "screen_id": "SHAR-051",
+    "screen_class": "SecurityScreen",
+    "declaration": "lib/core/router/routes/shared_routes.dart:12",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.self_edit"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni",
+      "dorm_supervisor"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/security",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
+  },
+  {
+    "current_route": "/conversations",
+    "screen_id": "MESS-031",
+    "screen_class": "ConversationListScreen",
+    "declaration": "lib/core/router/routes/shared_routes.dart:25",
+    "visible_entry": [
+      "lib/features/messaging/presentation/screens/conversation_list_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/messaging/presentation/screens/conversation_list_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "forums.access"
+    ],
+    "current_roles": [
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "regular_student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/messaging/presentation/screens/conversation_list_screen.dart",
+      "lib/features/home/presentation/screens/home_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "MESSAGES",
+    "future_route_proposal": "/messages",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/conversations/:conversationId",
+    "screen_id": "MESS-032",
+    "screen_class": "ConversationThreadScreen",
+    "declaration": "lib/core/router/routes/shared_routes.dart:29",
+    "visible_entry": [
+      "lib/features/messaging/presentation/screens/conversation_list_screen.dart:96,112 → context.push(`/conversations/${conversation.id}`)"
+    ],
+    "programmatic_entry": [
+      "lib/features/messaging/presentation/screens/conversation_list_screen.dart:96,112 → context.push(`/conversations/${conversation.id}`)"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "forums.access"
+    ],
+    "current_roles": [
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "regular_student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "CONTEXTUAL_UI",
+    "payload_current": "Required path parameter `conversationId` comes from selected ConversationRecord.id; route builder reads state.pathParameters.",
+    "payload_producer": [
+      "lib/features/messaging/presentation/screens/conversation_list_screen.dart:96,112 → context.push(`/conversations/${conversation.id}`)"
+    ],
+    "payload_consumer": null,
+    "future_domain": "MESSAGES",
+    "future_route_proposal": "/messages/:conversationId",
+    "route_decision": "KEEP_PATH",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "No screen-state payload missing; redirect/error behavior is defined in the route/target source."
+  },
+  {
+    "current_route": "/forums",
+    "screen_id": "SHAR-048",
+    "screen_class": "ForumsScreen",
+    "declaration": "lib/core/router/routes/shared_routes.dart:24",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "forums.access"
+    ],
+    "current_roles": [
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "regular_student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "MESSAGES",
+    "future_route_proposal": "/forums",
+    "route_decision": "MERGE_LATER",
+    "migration_status": "MIGRATED_WITH_DOCUMENTED_DEBT",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A"
+  },
+  {
+    "current_route": "/notifications",
+    "screen_id": "SHAR-049",
+    "screen_class": "NotificationsScreen",
+    "declaration": "lib/core/router/routes/shared_routes.dart:20",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "notifications.read"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni",
+      "dorm_supervisor",
+      "security_officer",
+      "parent"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/settings/presentation/screens/settings_screen_sections.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/notifications",
+    "route_decision": "NEST_LATER",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
+  },
+  {
+    "current_route": "/sessions",
+    "screen_id": "SHAR-052",
+    "screen_class": "SessionsScreen",
+    "declaration": "lib/core/router/routes/shared_routes.dart:16",
+    "visible_entry": [
+      "lib/features/shared/presentation/screens/security_screen.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/shared/presentation/screens/security_screen.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.self_edit"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni",
+      "dorm_supervisor"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/shared/presentation/screens/security_screen.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/active-sessions",
+    "route_decision": "NEST_LATER",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
+  },
+  {
+    "current_route": "/support",
+    "screen_id": "SHAR-053",
+    "screen_class": "SupportScreen",
+    "declaration": "lib/core/router/routes/shared_routes.dart:35",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "support.submit"
+    ],
+    "current_roles": [
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "dorm_supervisor",
+      "security_officer"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart",
+      "lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/support",
+    "route_decision": "NEST_LATER",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
+  },
+  {
+    "current_route": "/tutorials",
+    "screen_id": "SHAR-055",
+    "screen_class": "TutorialsScreen",
+    "declaration": "lib/core/router/routes/shared_routes.dart:36",
+    "visible_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "programmatic_entry": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "deep_link_current": "NO mobile URL/host intent filter or Dart app_links handler found; runtime/external web viability unverified",
+    "current_route_permission": [
+      "profiles.read"
+    ],
+    "current_roles": [
+      "rector",
+      "dean",
+      "department_head",
+      "assistant_hod",
+      "academic_coordinator",
+      "professor",
+      "lecturer",
+      "teaching_assistant",
+      "registrar_officer",
+      "academic_advisor",
+      "librarian",
+      "freshman",
+      "regular_student",
+      "student",
+      "class_representative",
+      "alumni"
+    ],
+    "route_reachability": "NORMAL_UI",
+    "payload_current": "none",
+    "payload_producer": [
+      "lib/features/students/presentation/screens/student_dashboard_academic_sections.dart"
+    ],
+    "payload_consumer": null,
+    "future_domain": "PROFILE_MORE",
+    "future_route_proposal": "/profile/tutorials",
+    "route_decision": "NEST_LATER",
+    "migration_status": "MIGRATED",
+    "future_state_strategy": "PATH_ID for entity detail; provider state for tab/filter/scroll; no required object payload",
+    "permission_preservation": "Keep route capability admission; independently gate each action and enforce backend scope",
+    "missing_state_behavior_current": "N/A",
+    "implementation_behavior": "PROFILE_MORE_CONTEXT_SHELL_AND_MORE_SELECTED"
+  }
+]

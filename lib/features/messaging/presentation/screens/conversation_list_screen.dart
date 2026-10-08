@@ -3,16 +3,27 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/core/utils/responsive_helper.dart';
 import 'package:horus/features/messaging/data/repositories/conversation_repository.dart';
 import 'package:horus/features/messaging/presentation/providers/conversation_provider.dart';
 import 'package:horus/features/messaging/presentation/screens/conversation_thread_screen.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 import 'package:intl/intl.dart';
 
 class ConversationListScreen extends ConsumerStatefulWidget {
-  const ConversationListScreen({super.key});
+  const ConversationListScreen({
+    super.key,
+    this.embedded = false,
+    this.selectedConversationId,
+  });
+
+  final bool embedded;
+  final String? selectedConversationId;
 
   @override
   ConsumerState<ConversationListScreen> createState() =>
@@ -21,7 +32,6 @@ class ConversationListScreen extends ConsumerStatefulWidget {
 
 class _ConversationListScreenState
     extends ConsumerState<ConversationListScreen> {
-  ConversationRecord? _selected;
   final List<ConversationRecord> _additional = [];
   bool _hasMore = true;
   bool _loadingMore = false;
@@ -35,7 +45,16 @@ class _ConversationListScreenState
           .getConversations(offset: currentPageLength + _additional.length);
       if (!mounted) return;
       setState(() {
-        _additional.addAll(page);
+        final existingIds = {
+          ...ref
+                  .read(conversationsProvider)
+                  .asData
+                  ?.value
+                  .map((item) => item.id) ??
+              [],
+          ..._additional.map((item) => item.id),
+        };
+        _additional.addAll(page.where((item) => existingIds.add(item.id)));
         _hasMore = page.length == 30;
       });
     } catch (_) {
@@ -57,7 +76,9 @@ class _ConversationListScreenState
     final currentUserId = ref.watch(authControllerProvider).user?.id;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final wide = constraints.maxWidth >= 760;
+        final wide =
+            constraints.maxWidth >=
+            ResponsiveHelper.compactBreakpoint + AppSpacing.xxl;
         return Scaffold(
           appBar: AppBar(
             title: Text(t.messaging.title),
@@ -66,7 +87,6 @@ class _ConversationListScreenState
                 tooltip: t.messaging.refresh,
                 onPressed: () {
                   _additional.clear();
-                  _selected = null;
                   _hasMore = true;
                   ref.invalidate(conversationsProvider);
                 },
@@ -76,14 +96,12 @@ class _ConversationListScreenState
             ],
           ),
           body: conversations.when(
-            loading: () => const Center(child: CircularProgressIndicator()),
-            error: (_, _) => _ConversationError(onRetry: _refresh),
+            loading: () => const HorusLoadingState(),
+            error: (_, _) =>
+                HorusErrorState(message: t.shared.error, onRetry: _refresh),
             data: (firstPage) {
               final all = [...firstPage, ..._additional];
-              final selected = all.where((item) => item.id == _selected?.id);
-              final active = selected.isNotEmpty
-                  ? selected.first
-                  : (wide && all.isNotEmpty ? all.first : null);
+              final active = wide && all.isNotEmpty ? all.first : null;
 
               if (!wide) {
                 return _ConversationListPanel(
@@ -92,24 +110,29 @@ class _ConversationListScreenState
                   hasMore: _hasMore && firstPage.length == 30,
                   isLoadingMore: _loadingMore,
                   onLoadMore: () => _loadMore(firstPage.length),
+                  selectedId: widget.selectedConversationId,
                   onSelect: (conversation) =>
-                      context.push('/conversations/${conversation.id}'),
+                      _openConversation(context, conversation.id),
                 );
               }
 
               return Row(
                 children: [
                   SizedBox(
-                    width: 352,
+                    width:
+                        constraints.maxWidth >=
+                            ResponsiveHelper.mediumBreakpoint
+                        ? AppLayout.detailPanelWidth
+                        : AppLayout.minimumCardWidth,
                     child: _ConversationListPanel(
                       conversations: all,
                       currentUserId: currentUserId,
-                      selectedId: active?.id,
+                      selectedId: null,
                       hasMore: _hasMore && firstPage.length == 30,
                       isLoadingMore: _loadingMore,
                       onLoadMore: () => _loadMore(firstPage.length),
                       onSelect: (conversation) =>
-                          setState(() => _selected = conversation),
+                          _openConversation(context, conversation.id),
                     ),
                   ),
                   const VerticalDivider(width: 1),
@@ -131,9 +154,17 @@ class _ConversationListScreenState
     );
   }
 
+  void _openConversation(BuildContext context, String conversationId) {
+    final location = '/conversations/$conversationId';
+    if (widget.embedded) {
+      context.go(location);
+    } else {
+      context.push(location);
+    }
+  }
+
   void _refresh() {
     _additional.clear();
-    _selected = null;
     _hasMore = true;
     ref.invalidate(conversationsProvider);
   }
@@ -171,7 +202,7 @@ class _ConversationListPanel extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(AppSpacing.lg),
               child: isLoadingMore
-                  ? const CircularProgressIndicator()
+                  ? const HorusLoadingState(inline: true)
                   : TextButton(
                       onPressed: onLoadMore,
                       child: Text(t.messaging.load_more),
@@ -233,14 +264,14 @@ class _ConversationTile extends StatelessWidget {
       minVerticalPadding: 12,
       leading: CircleAvatar(
         radius: 24,
-        backgroundColor: AppColors.navy600,
+        backgroundColor: Theme.of(context).colorScheme.primary,
         backgroundImage: avatarUrl == null || avatarUrl.isEmpty
             ? null
             : NetworkImage(avatarUrl),
         child: avatarUrl == null || avatarUrl.isEmpty
             ? Icon(
                 conversation.isGroup ? Icons.groups_rounded : Icons.person,
-                color: AppColors.white,
+                color: Theme.of(context).colorScheme.onPrimary,
                 size: conversation.isGroup ? 22 : 18,
                 semanticLabel: title,
               )
@@ -280,12 +311,15 @@ class _ConversationTile extends StatelessWidget {
               ),
             ),
             if (unread)
-              Container(
-                width: 9,
-                height: 9,
-                decoration: const BoxDecoration(
-                  color: AppColors.gold500,
-                  shape: BoxShape.circle,
+              Semantics(
+                label: t.messaging.unread,
+                child: Container(
+                  width: 9,
+                  height: 9,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).colorScheme.tertiary,
+                    shape: BoxShape.circle,
+                  ),
                 ),
               ),
           ],
@@ -299,39 +333,8 @@ class _ConversationPlaceholder extends StatelessWidget {
   const _ConversationPlaceholder();
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: Padding(
-      padding: const EdgeInsets.all(AppSpacing.xxxl),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(
-            Icons.forum_outlined,
-            size: 42,
-            color: Theme.of(context).colorScheme.primary,
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          Text(t.messaging.no_conversations, textAlign: TextAlign.center),
-        ],
-      ),
-    ),
-  );
-}
-
-class _ConversationError extends StatelessWidget {
-  const _ConversationError({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Text(t.shared.error),
-        const SizedBox(height: AppSpacing.md),
-        OutlinedButton(onPressed: onRetry, child: Text(t.shared.retry)),
-      ],
-    ),
+  Widget build(BuildContext context) => HorusEmptyState(
+    icon: Icons.forum_outlined,
+    title: t.messaging.no_conversations,
   );
 }

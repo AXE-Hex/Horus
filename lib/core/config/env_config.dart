@@ -17,17 +17,6 @@ class EnvConfig {
   /// Compatibility alias for the older Supabase Dart client parameter name.
   static const String supabaseAnonKey = supabasePublishableKey;
 
-  // ── External API Configuration ──────────────────────────────────────────
-  static const String apiUrl = String.fromEnvironment(
-    'API_URL',
-    defaultValue: 'https://api.example.com',
-  );
-
-  static const String apiKey = String.fromEnvironment(
-    'API_KEY',
-    defaultValue: 'your_api_key_here',
-  );
-
   // ── Security Configuration ──────────────────────────────────────────────
   static const String axeSignature = String.fromEnvironment(
     'AXE_SIG',
@@ -113,7 +102,6 @@ class EnvConfig {
 ╠═══════════════════════════════════════════════════════════╣
 ║ Environment: ${isDevelopment ? 'LOCAL' : 'REMOTE'}
 ║ Supabase URL: ${supabaseUrl.substring(0, (supabaseUrl.length ~/ 2).clamp(0, supabaseUrl.length))}***
-║ API URL: $apiUrl
 ║ Build: $buildFingerprint
 ║ Commit: $commitHash
 ║ Version: $appVersion

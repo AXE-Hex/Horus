@@ -37,6 +37,38 @@ void main() {
     );
     expect(canAccessRoute('/manage-tas', {'profiles.read'}), isFalse);
     expect(canAccessRoute('/invoices', {'finance.read'}), isTrue);
+    expect(
+      canAccessRoute('/courses/course-1/grades', {'grades.manage'}),
+      isTrue,
+    );
+    expect(
+      canAccessRoute('/courses/course-1/grades', {'attendance.manage'}),
+      isTrue,
+    );
+    expect(
+      canAccessRoute('/courses/course-1/grades', {'profiles.read'}),
+      isFalse,
+    );
+  });
+
+  test('schedule builder is limited to the shared schedule capability', () {
+    for (final role in [
+      UserRole.dean,
+      UserRole.departmentHead,
+      UserRole.professor,
+    ]) {
+      final manager = _authenticatedState(
+        roles: [role],
+        permissions: {'schedules.manage'},
+      );
+      expect(canAccessRouteForState('/schedule-builder', manager), isTrue);
+    }
+    final student = _authenticatedState(
+      roles: const [UserRole.regularStudent],
+      permissions: {'courses.enroll'},
+    );
+    expect(canAccessRouteForState('/schedule-builder', student), isFalse);
+    expect(canAccessRoute('/schedule-builder', const {}), isFalse);
   });
 
   test('denies routes with no explicit mapping', () {
@@ -64,17 +96,57 @@ void main() {
 
   test('keeps public route declarations explicit', () {
     expect(publicRoutes.contains('/forgot-password'), isTrue);
-    expect(publicRoutes.contains('/welcome'), isFalse);
+    expect(publicRoutes.contains('/welcome'), isTrue);
     expect(publicRoutes.contains('/guest-registration'), isTrue);
     expect(publicRoutes.contains('/manage-tas'), isFalse);
-    expect(publicRoutes.contains('/ui-style-selection'), isFalse);
-    expect(publicRoutes.contains('/language-selection'), isFalse);
-    expect(publicRoutes.contains('/theme-selection'), isFalse);
+    expect(publicRoutes.contains('/ui-style-selection'), isTrue);
+    expect(publicRoutes.contains('/language-selection'), isTrue);
+    expect(publicRoutes.contains('/theme-selection'), isTrue);
   });
 
   test('redirects unauthenticated protected navigation to sign-in', () {
     expect(redirectForAuthState('/registration', const AuthState()), '/login');
     expect(redirectForAuthState('/forgot-password', const AuthState()), isNull);
+  });
+
+  test(
+    'waits during bootstrap and sends unavailable identities to pending',
+    () {
+      expect(
+        redirectForAuthState('/registration', const AuthState(isLoading: true)),
+        '/login',
+      );
+      expect(
+        redirectForAuthState(
+          '/registration',
+          _authenticatedState(permissions: const {}, active: true),
+        ),
+        '/access-pending',
+      );
+      expect(
+        redirectForAuthState(
+          '/registration',
+          _authenticatedState(
+            roles: const [UserRole.professor],
+            permissions: {'grades.manage'},
+            active: false,
+          ),
+        ),
+        '/access-pending',
+      );
+    },
+  );
+
+  test('public routes do not form redirects for signed-out users', () {
+    for (final route in publicRoutes) {
+      if (route == '/splash') continue;
+      expect(
+        redirectForAuthState(route, const AuthState()),
+        isNull,
+        reason: route,
+      );
+    }
+    expect(redirectForAuthState('/splash', const AuthState()), '/welcome');
   });
 
   test(
@@ -124,7 +196,7 @@ void main() {
             permissions: {'grades.manage', 'profiles.read'},
           ),
         ),
-        '/home',
+        '/feed',
       );
       expect(
         resolveInitialDestination(
@@ -133,7 +205,7 @@ void main() {
             permissions: {'profiles.read', 'colleges.manage'},
           ),
         ),
-        '/home',
+        '/feed',
       );
       expect(
         resolveInitialDestination(
@@ -142,7 +214,7 @@ void main() {
             permissions: {'registration.manage', 'profiles.read'},
           ),
         ),
-        '/home',
+        '/feed',
       );
       expect(
         resolveInitialDestination(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/password_policy.dart';
 import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_spacing.dart';
@@ -36,10 +37,12 @@ class _GuestRegistrationScreenState
 
   Future<void> _register() async {
     final localized = t.auth.guest_registration;
-    if (_name.text.trim().isEmpty ||
-        !isUniversityEmail(_email.text) ||
-        _password.text.length < 12) {
+    if (_name.text.trim().isEmpty || !isUniversityEmail(_email.text)) {
       _show(localized.validation);
+      return;
+    }
+    if (!PasswordPolicy.accepts(_password.text)) {
+      _show(t.auth.password_policy.requirements);
       return;
     }
     if (_password.text != _confirmation.text) {
@@ -130,6 +133,11 @@ class _GuestRegistrationScreenState
                       controller: _password,
                       obscureText: true,
                       textInputAction: TextInputAction.next,
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    Text(
+                      t.auth.password_policy.requirements,
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
                     const SizedBox(height: AppSpacing.lg),
                     AppTextField(

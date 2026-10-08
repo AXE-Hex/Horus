@@ -26,14 +26,14 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
             ),
             title: Text(
               group.name,
-              style: TextStyle(
+              style: GoogleFonts.outfit(
                 fontWeight: FontWeight.bold,
                 color: isGlass ? Colors.white : null,
               ),
             ),
             subtitle: Text(
               '${group.studentCount} students',
-              style: TextStyle(
+              style: GoogleFonts.inter(
                 fontSize: 12,
                 color: isGlass ? Colors.white60 : Colors.grey,
               ),
@@ -91,16 +91,6 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
         const SizedBox(height: 12),
         ...profile.sharedFiles.map((file) {
           final block = ListTile(
-            onTap: () {
-              HapticFeedback.mediumImpact();
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  content: Text(
-                    '${t.professor.quick_actions.action_clicked}: ${file.title}',
-                  ),
-                ),
-              );
-            },
             leading: Icon(
               file.fileType == SharedFileType.pdf
                   ? LucideIcons.fileText
@@ -111,7 +101,7 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
             ),
             title: Text(
               file.title,
-              style: TextStyle(
+              style: GoogleFonts.outfit(
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
                 color: isGlass ? Colors.white : null,
@@ -119,26 +109,14 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
             ),
             subtitle: Text(
               '${file.fileType.name.toUpperCase()} • ${file.sizeLabel}',
-              style: TextStyle(
+              style: GoogleFonts.inter(
                 fontSize: 11,
                 color: isGlass ? Colors.white60 : Colors.grey,
               ),
             ),
-            trailing: IconButton(
-              icon: Icon(
-                LucideIcons.download,
-                color: isGlass ? Colors.white70 : Colors.black54,
-              ),
-              onPressed: () {
-                HapticFeedback.selectionClick();
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(t.professor.downloading),
-                    duration: const Duration(seconds: 1),
-                  ),
-                );
-              },
-            ),
+            trailing: file.courseId == null
+                ? null
+                : CourseFileActions(courseId: file.courseId!, fileId: file.id),
           );
           return Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -175,7 +153,7 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
                     children: [
                       Text(
                         oh.dayOfWeek,
-                        style: TextStyle(
+                        style: GoogleFonts.outfit(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
                           color: isGlass ? Colors.white : null,
@@ -184,7 +162,7 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
                       const SizedBox(height: 4),
                       Text(
                         oh.timeRange,
-                        style: TextStyle(
+                        style: GoogleFonts.inter(
                           fontSize: 13,
                           color: color,
                           fontWeight: FontWeight.w600,
@@ -201,7 +179,7 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
                           const SizedBox(width: 4),
                           Text(
                             oh.location,
-                            style: TextStyle(
+                            style: GoogleFonts.inter(
                               fontSize: 12,
                               color: isGlass ? Colors.white60 : Colors.grey,
                             ),
@@ -223,7 +201,7 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
                     ),
                     child: Text(
                       t.professor.walk_in,
-                      style: TextStyle(
+                      style: GoogleFonts.inter(
                         fontSize: 11,
                         color: Colors.green,
                         fontWeight: FontWeight.bold,
@@ -248,7 +226,7 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
   Widget _buildSectionTitle(String title, bool isGlass, BuildContext context) {
     return Text(
       title,
-      style: TextStyle(
+      style: GoogleFonts.outfit(
         fontSize: 18,
         fontWeight: FontWeight.bold,
         color: isGlass ? Colors.white : Theme.of(context).primaryColor,

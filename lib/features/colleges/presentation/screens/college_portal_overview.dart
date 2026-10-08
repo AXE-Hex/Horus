@@ -6,33 +6,18 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
     StaticCollegeData college,
     String title,
     Color color,
-    bool isGlass,
   ) {
     return SliverAppBar(
       expandedHeight: 280,
       pinned: true,
-      stretch: true,
-      backgroundColor: isGlass ? Colors.transparent : color,
+      backgroundColor: color,
       leading: IconButton(
-        icon: Container(
-          padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.3),
-            shape: BoxShape.circle,
-          ),
-          child: const Icon(
-            LucideIcons.chevronLeft,
-            color: Colors.white,
-            size: 20,
-          ),
-        ),
-        onPressed: () => context.pop(),
+        tooltip: t.shared.back,
+        icon: const BackButtonIcon(),
+        onPressed: () => context.backToHorus(),
       ),
       flexibleSpace: FlexibleSpaceBar(
-        stretchModes: const [
-          StretchMode.zoomBackground,
-          StretchMode.blurBackground,
-        ],
+        stretchModes: const [StretchMode.zoomBackground],
         background: Stack(
           fit: StackFit.expand,
           children: [
@@ -82,23 +67,18 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
-                      'EST. ${college.established}',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      '${t.extracted.est} ${college.established}',
+                      style: Theme.of(
+                        context,
+                      ).textTheme.labelLarge?.copyWith(color: Colors.white),
                     ),
                   ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.5),
                   const SizedBox(height: 8),
                   Text(
                     title,
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontSize: 32,
-                      fontWeight: FontWeight.bold,
-                      height: 1.1,
-                    ),
+                    style: Theme.of(
+                      context,
+                    ).textTheme.headlineMedium?.copyWith(color: Colors.white),
                   ).animate().fadeIn(delay: 400.ms).slideY(begin: 0.3),
                 ],
               ),
@@ -112,10 +92,9 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
   Widget _buildStatsGrid(
     StaticCollegeData college,
     Color color,
-    bool isGlass,
     bool isArabic,
   ) {
-    final statsAsync = ref.watch(collegeRealTimeStatsProvider(college.id));
+    final statsAsync = ref.watch(legacyCollegeStatsProvider(college.id));
 
     return statsAsync.when(
       data: (stats) => LayoutBuilder(
@@ -127,42 +106,41 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
             children: [
               _buildStatItem(
                 'students',
-                stats['students']?.toString() ?? '0',
+                stats['students']?.toString() ?? '—',
                 LucideIcons.users,
                 color,
-                isGlass,
                 itemWidth,
-                0,
               ),
               _buildStatItem(
                 'academic_staff',
-                stats['faculty']?.toString() ?? '0',
+                stats['faculty']?.toString() ?? '—',
                 LucideIcons.userCheck,
                 color,
-                isGlass,
                 itemWidth,
-                1,
               ),
               _buildStatItem(
                 'teaching_assistants',
-                stats['assistants']?.toString() ?? '0',
+                stats['assistants']?.toString() ?? '—',
                 LucideIcons.graduationCap,
                 color,
-                isGlass,
                 itemWidth,
-                2,
+              ),
+              _buildStatItem(
+                'published_articles',
+                stats['research']?.toString() ?? '—',
+                LucideIcons.fileText,
+                color,
+                itemWidth,
               ),
             ],
           );
         },
       ),
-      loading: () => const Center(
-        child: Padding(
-          padding: EdgeInsets.all(20),
-          child: CircularProgressIndicator(),
-        ),
+      loading: () => const HorusLoadingState(),
+      error: (error, stackTrace) => HorusErrorState(
+        message: t.academic.error,
+        onRetry: () => ref.invalidate(legacyCollegeStatsProvider(college.id)),
       ),
-      error: (_, _) => Center(child: Text(t.academic.error)),
     );
   }
 
@@ -171,80 +149,45 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
     String value,
     IconData icon,
     Color color,
-    bool isGlass,
     double width,
-    int index,
   ) {
     final label = t['colleges.details.$key'];
 
-    final cardContent = Container(
-      width: width,
+    final cardContent = AppCard(
+      variant: AppCardVariant.academic,
       padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: isGlass ? null : Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(24),
-        border: isGlass
-            ? null
-            : Border.all(color: color.withValues(alpha: 0.1)),
-        boxShadow: isGlass
-            ? []
-            : [
-                BoxShadow(
-                  color: color.withValues(alpha: 0.05),
-                  blurRadius: 20,
-                  offset: const Offset(0, 8),
-                ),
-              ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(12),
+      child: SizedBox(
+        width: width,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              padding: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.1),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Icon(icon, color: color, size: 20),
             ),
-            child: Icon(icon, color: color, size: 20),
-          ),
-          const SizedBox(height: 16),
-          Text(
-            value,
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: isGlass
-                  ? Colors.white
-                  : Theme.of(context).colorScheme.onSurface,
+            const SizedBox(height: 16),
+            Text(value, style: Theme.of(context).textTheme.headlineSmall),
+            Text(
+              label,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
-          ),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              color: isGlass ? Colors.white70 : Colors.grey[600],
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
 
-    return (isGlass
-            ? GlassContainer(
-                borderRadius: BorderRadius.circular(24),
-                padding: EdgeInsets.zero,
-                child: cardContent,
-              )
-            : cardContent)
-        .animate()
-        .fadeIn(delay: (index * 100).ms)
-        .slideY(begin: 0.2);
+    return cardContent;
   }
 
   Widget _buildAboutSection(
     StaticCollegeData college,
     Color color,
-    bool isGlass,
     bool isArabic,
   ) {
     return Column(
@@ -256,11 +199,7 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
             const SizedBox(width: 12),
             Text(
               t.extracted.about_college,
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                color: isGlass ? Colors.white : null,
-              ),
+              style: Theme.of(context).textTheme.titleLarge,
             ),
           ],
         ),
@@ -269,7 +208,6 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
           t.extracted.origins_roots,
           isArabic ? college.about.originsAr : college.about.originsEn,
           color,
-          isGlass,
           0,
         ),
         const SizedBox(height: 12),
@@ -277,7 +215,6 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
           t.extracted.vision_mission,
           '${isArabic ? college.about.visionAr : college.about.visionEn}\n\n${isArabic ? college.about.missionAr : college.about.missionEn}',
           color,
-          isGlass,
           1,
         ),
         const SizedBox(height: 12),
@@ -287,7 +224,6 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
             '\n• ',
           ),
           color,
-          isGlass,
           2,
         ),
       ],
@@ -298,49 +234,18 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
     String title,
     String content,
     Color color,
-    bool isGlass,
     int index,
   ) {
-    return Container(
-      decoration: BoxDecoration(
-        color: isGlass ? null : Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(20),
-        border: isGlass
-            ? null
-            : Border.all(color: Colors.grey.withValues(alpha: 0.1)),
+    return AppCard(
+      variant: AppCardVariant.standard,
+      padding: EdgeInsets.zero,
+      child: ExpansionTile(
+        title: Text(title),
+        textColor: color,
+        iconColor: color,
+        childrenPadding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 16),
+        children: [Text(content)],
       ),
-      child: isGlass
-          ? GlassContainer(
-              borderRadius: BorderRadius.circular(20),
-              padding: EdgeInsets.zero,
-              child: ExpansionTile(
-                title: Text(
-                  title,
-                  style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    color: Colors.white,
-                  ),
-                ),
-                textColor: color,
-                iconColor: color,
-                collapsedTextColor: Colors.white,
-                collapsedIconColor: Colors.white70,
-                childrenPadding: const EdgeInsets.all(16),
-                children: [
-                  Text(
-                    content,
-                    style: TextStyle(color: Colors.white70, height: 1.5),
-                  ),
-                ],
-              ),
-            )
-          : ExpansionTile(
-              title: Text(title, style: TextStyle(fontWeight: FontWeight.bold)),
-              textColor: color,
-              iconColor: color,
-              childrenPadding: const EdgeInsets.all(16),
-              children: [Text(content, style: TextStyle(height: 1.5))],
-            ),
     ).animate().fadeIn(delay: (index * 150).ms).slideX(begin: 0.1);
   }
 }

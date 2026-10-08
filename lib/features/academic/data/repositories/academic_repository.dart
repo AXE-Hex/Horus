@@ -16,7 +16,7 @@ class AcademicRepository extends BaseRepository {
   Future<AcademicSemester?> getCurrentSemester() async {
     final row = await client
         .from('semesters')
-        .select('code,name_en,name_ar')
+        .select('id,code,name_en,name_ar')
         .eq('is_current', true)
         .eq('is_active', true)
         .maybeSingle();
@@ -53,6 +53,18 @@ class AcademicRepository extends BaseRepository {
     return Course.fromJson(row);
   }
 
+  /// Uses the database's canonical course-scope helper before loading a
+  /// contextual workspace. This is a UX gate; RLS remains authoritative for
+  /// every subsequent course-scoped query.
+  Future<Course?> getCourseForWorkspace(String courseId) async {
+    final allowed = await client.rpc(
+      'can_access_course',
+      params: {'p_course_id': courseId},
+    );
+    if (allowed != true) return null;
+    return getCourse(courseId);
+  }
+
   Future<List<Course>> getCoursesByProfessor(String professorId) async {
     final rows = await client
         .from('courses')
@@ -60,6 +72,67 @@ class AcademicRepository extends BaseRepository {
           'id,department_id,code,name_en,name_ar,description,credit_hours,is_active',
         )
         .eq('professor_id', professorId)
+        .order('code');
+    return rows.map((row) => Course.fromJson(row)).toList();
+  }
+
+  /// Courses with a current-term schedule assignment for this authorized
+  /// Professor. This is the Course Workspace entry path for non-owner staff.
+  Future<List<Course>> getCoursesForAssignedProfessor(
+    String profileId,
+    String semesterId,
+  ) async {
+    final rows = await client
+        .from('schedules')
+        .select(
+          'courses(id,department_id,code,name_en,name_ar,description,credit_hours,is_active)',
+        )
+        .eq('professor_id', profileId)
+        .eq('semester_id', semesterId);
+    final courses = <String, Course>{};
+    for (final row in rows) {
+      final nested = row['courses'];
+      if (nested is Map) {
+        final course = Course.fromJson(Map<String, dynamic>.from(nested));
+        courses[course.id] = course;
+      }
+    }
+    return courses.values.toList(growable: false)
+      ..sort((a, b) => a.code.compareTo(b.code));
+  }
+
+  /// Courses explicitly assigned to this teaching assistant. Row-level
+  /// security remains authoritative for the assignment read and course read.
+  Future<List<Course>> getCoursesForTeachingAssistant(String profileId) async {
+    final assignments = await client
+        .from('teaching_assistants')
+        .select('course_id')
+        .eq('profile_id', profileId)
+        .eq('is_active', true);
+    final courseIds = (assignments as List)
+        .map((row) => row['course_id'] as String?)
+        .whereType<String>()
+        .toSet();
+    if (courseIds.isEmpty) return const [];
+    final rows = await client
+        .from('courses')
+        .select(
+          'id,department_id,code,name_en,name_ar,description,credit_hours,is_active',
+        )
+        .inFilter('id', courseIds.toList())
+        .eq('is_active', true)
+        .order('code');
+    return rows.map((row) => Course.fromJson(row)).toList();
+  }
+
+  Future<List<Course>> getCoursesByDepartment(String departmentId) async {
+    final rows = await client
+        .from('courses')
+        .select(
+          'id,department_id,code,name_en,name_ar,description,credit_hours,is_active',
+        )
+        .eq('department_id', departmentId)
+        .eq('is_active', true)
         .order('code');
     return rows.map((row) => Course.fromJson(row)).toList();
   }
@@ -111,14 +184,16 @@ class AcademicRepository extends BaseRepository {
 
   Future<List<ExamScheduleRecord>> getExamSchedule({
     required String semester,
+    String? courseId,
   }) async {
-    final rows = await client
+    var query = client
         .from('exam_schedules')
         .select(
           'id,course_id,exam_type,exam_date,start_time,end_time,semester,created_at,room,building,notes,courses!inner(code,name_en)',
         )
-        .eq('semester', semester)
-        .order('exam_date');
+        .eq('semester', semester);
+    if (courseId != null) query = query.eq('course_id', courseId);
+    final rows = await query.order('exam_date');
     return rows.map((row) => ExamScheduleRecord.fromJson(row)).toList();
   }
 
@@ -139,18 +214,21 @@ class AcademicRepository extends BaseRepository {
 
   Future<List<AttendanceRecord>> getStudentAttendanceRecords(
     String studentId, {
+    String? courseId,
     int offset = 0,
     int limit = 100,
   }) async {
     if (offset < 0 || limit < 1 || limit > 100) {
       throw ArgumentError('Attendance pagination is out of range.');
     }
-    final rows = await client
+    var query = client
         .from('attendance')
         .select(
           'id,student_id,course_id,date,status,notes,recorded_by,created_at,courses(code,name_en,name_ar,credit_hours)',
         )
-        .eq('student_id', studentId)
+        .eq('student_id', studentId);
+    if (courseId != null) query = query.eq('course_id', courseId);
+    final rows = await query
         .order('date', ascending: false)
         .range(offset, offset + limit - 1);
     return rows.map((row) => AttendanceRecord.fromJson(row)).toList();
@@ -203,26 +281,30 @@ class AcademicRepository extends BaseRepository {
   }) async {
     final regResponse = await client
         .from('student_course_registrations')
-        .select('course_id, section_name, sub_section_name')
+        .select(
+          'course_id,section_name,sub_section_name,course_section_id,course_sub_section_id',
+        )
         .eq('student_id', studentId)
         .eq('semester', semester);
 
     if ((regResponse as List).isEmpty) return [];
 
-    final registrations = <String, (String?, String?)>{};
+    final registrations = <String, (String?, String?, String?, String?)>{};
     for (final reg in regResponse) {
       final registration = DbRow(reg, context: 'student_course_registrations');
       final courseId = registration.requiredString('course_id');
       registrations[courseId] = (
         registration.optionalString('section_name'),
         registration.optionalString('sub_section_name'),
+        registration.optionalString('course_section_id'),
+        registration.optionalString('course_sub_section_id'),
       );
     }
 
     final scheduleRows = await client
         .from('schedules')
         .select(
-          'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name))',
+          'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,course_section_id,course_sub_section_id,professor_id,teaching_assistant_id,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name)),assigned_professor:profiles!schedules_professor_id_fkey(full_name),teaching_assistant:profiles!schedules_teaching_assistant_id_fkey(full_name)',
         )
         .eq('semester', semester)
         .inFilter('course_id', registrations.keys.toList())
@@ -232,8 +314,11 @@ class AcademicRepository extends BaseRepository {
         .where((row) {
           final selected = registrations[row['course_id'] as String];
           return selected != null &&
-              (selected.$1 == null || row['section_name'] == selected.$1) &&
-              (selected.$2 == null || row['sub_section_name'] == selected.$2);
+              (selected.$4 != null
+                  ? row['course_sub_section_id'] == selected.$4
+                  : selected.$1 == null ||
+                        row['section_name'] == selected.$1) &&
+              (selected.$3 == null || row['course_section_id'] == selected.$3);
         })
         .map((row) => StudentScheduleRecord.fromJson(row))
         .toList();

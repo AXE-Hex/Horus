@@ -2,7 +2,7 @@
 set -euo pipefail
 
 readonly SUPABASE_CLI_VERSION="2.118.0"
-readonly FLUTTER_VERSION="3.44.4"
+readonly FLUTTER_VERSION="3.47.6"
 
 command -v flutter >/dev/null || { echo "Flutter is required." >&2; exit 1; }
 command -v dart >/dev/null || { echo "Dart is required." >&2; exit 1; }

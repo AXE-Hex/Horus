@@ -1,88 +1,97 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/features/shared/data/models/shared_records.dart';
+import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/shared/data/shared_data_providers.dart';
-import 'package:horus/features/shared/presentation/widgets/horus_empty_state.dart';
-import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
-import 'package:intl/intl.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:horus/shared/widgets/horus_app_bar.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
+import 'package:horus/shared/widgets/horus_status_chip.dart';
 
 class SessionsScreen extends ConsumerWidget {
   const SessionsScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final sessions = ref.watch(userSessionsProvider);
-    final isArabic = t.$meta.locale.languageCode == 'ar';
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(t.shared.active_sessions),
-        leading: IconButton(
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          onPressed: () => context.pop(),
-          icon: const Icon(LucideIcons.arrowLeft),
-        ),
+    final sessionsAsync = ref.watch(userSessionsProvider);
+    final content = sessionsAsync.when(
+      loading: () => const HorusLoadingState(),
+      error: (_, _) => HorusErrorState(
+        message: t.shared.error,
+        onRetry: () => ref.invalidate(userSessionsProvider),
       ),
-      body: sessions.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => HorusErrorState(
-          message: t.enrollment.error_loading,
-          onRetry: () => ref.invalidate(userSessionsProvider),
-        ),
-        data: (items) {
-          if (items.isEmpty) {
-            return HorusEmptyState(
-              icon: LucideIcons.monitorSmartphone,
-              title: t.academic.no_data,
-            );
-          }
-          return ListView.builder(
-            padding: const EdgeInsets.all(20),
-            itemCount: items.length,
-            itemBuilder: (context, index) {
-              final session = items[index];
-              final date = DateFormat.yMMMd(
-                isArabic ? 'ar' : 'en',
-              ).add_jm().format(session.lastActive.toLocal());
-              final device = session.deviceName?.trim().isNotEmpty == true
-                  ? session.deviceName!.trim()
-                  : t.shared.device;
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: AppCard(
-                  child: ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    leading: Icon(_deviceIcon(session.deviceType)),
-                    title: Text(device),
-                    subtitle: Text(
-                      session.location == null || session.location!.isEmpty
-                          ? date
-                          : '${session.location} · $date',
-                    ),
-                    trailing: session.isActive
-                        ? Icon(
-                            LucideIcons.circleCheck,
-                            color: Theme.of(context).colorScheme.primary,
-                            semanticLabel: t.shared.active_sessions,
-                          )
-                        : null,
+      data: (sessions) => sessions.isEmpty
+          ? HorusEmptyState(
+              icon: Icons.devices_outlined,
+              title: t.shared.active_sessions,
+              subtitle: t.academic.no_data,
+            )
+          : ListView.separated(
+              itemCount: sessions.length,
+              separatorBuilder: (context, index) =>
+                  const SizedBox(height: AppSpacing.md),
+              itemBuilder: (context, index) {
+                final session = sessions[index];
+                final active = session.isActive;
+                final device = session.deviceName ?? t.shared.device;
+                final location = session.location ?? '—';
+                final activeLabel = active
+                    ? t.academic.active
+                    : t.academic.inactive;
+                return HorusCard(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        active
+                            ? Icons.smartphone
+                            : Icons.desktop_windows_outlined,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                      const SizedBox(width: AppSpacing.md),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              device,
+                              style: Theme.of(context).textTheme.titleSmall,
+                            ),
+                            const SizedBox(height: AppSpacing.xs),
+                            Text(
+                              '$location • ${MaterialLocalizations.of(context).formatMediumDate(session.lastActive)}',
+                              style: Theme.of(context).textTheme.bodySmall,
+                            ),
+                            const SizedBox(height: AppSpacing.sm),
+                            HorusStatusChip(
+                              label: activeLabel,
+                              kind: active
+                                  ? HorusStatusKind.success
+                                  : HorusStatusKind.disabled,
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (!active)
+                        TextButton(
+                          onPressed: null,
+                          child: Text(t.shared.logout),
+                        ),
+                    ],
                   ),
-                ),
-              );
-            },
-          );
-        },
-      ),
+                );
+              },
+            ),
+    );
+
+    return HorusPageScaffold(
+      maxContentWidth: AppLayout.readingWidth,
+      appBar: HorusAppBar(title: Text(t.shared.active_sessions)),
+      body: content,
     );
   }
-
-  IconData _deviceIcon(SessionDevice type) => switch (type) {
-    SessionDevice.mobile => LucideIcons.smartphone,
-    SessionDevice.desktop => LucideIcons.monitor,
-    SessionDevice.tablet => LucideIcons.tablet,
-    SessionDevice.unknown => LucideIcons.monitorSmartphone,
-  };
 }

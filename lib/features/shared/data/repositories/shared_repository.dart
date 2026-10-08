@@ -37,20 +37,30 @@ class SharedRepository extends BaseRepository {
     return result;
   }
 
-  Future<void> markAsRead(String notificationId) => update(
-    'notifications',
-    notificationId,
-    {'is_read': true, 'read_at': DateTime.now().toIso8601String()},
-  );
-
-  Future<int> markAllAsRead(String userId) async {
+  Future<Set<String>> markAsRead(String notificationId, String userId) async {
     final rows = await client
         .from('notifications')
-        .update({'is_read': true, 'read_at': DateTime.now().toIso8601String()})
+        .update({
+          'is_read': true,
+          'read_at': DateTime.now().toUtc().toIso8601String(),
+        })
+        .eq('id', notificationId)
+        .eq('user_id', userId)
+        .select('id');
+    return rows.map((row) => row['id'] as String).toSet();
+  }
+
+  Future<Set<String>> markAllAsRead(String userId) async {
+    final rows = await client
+        .from('notifications')
+        .update({
+          'is_read': true,
+          'read_at': DateTime.now().toUtc().toIso8601String(),
+        })
         .eq('user_id', userId)
         .eq('is_read', false)
         .select('id');
-    return rows.length;
+    return rows.map((row) => row['id'] as String).toSet();
   }
 
   Future<List<AnnouncementRecord>> getAnnouncements({

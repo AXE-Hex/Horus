@@ -13,13 +13,12 @@ part of 'notification_provider.dart';
 final notificationControllerProvider = NotificationControllerProvider._();
 
 final class NotificationControllerProvider
-    extends
-        $AsyncNotifierProvider<NotificationController, List<AppNotification>> {
+    extends $AsyncNotifierProvider<NotificationController, NotificationPage> {
   NotificationControllerProvider._()
     : super(
         from: null,
         argument: null,
-        retry: null,
+        retry: notificationRetry,
         name: r'notificationControllerProvider',
         isAutoDispose: false,
         dependencies: null,
@@ -35,25 +34,21 @@ final class NotificationControllerProvider
 }
 
 String _$notificationControllerHash() =>
-    r'8751f62750e85b89d6a113253924151ea5fe536f';
+    r'd09ce7edf976cb71529ce762fea6c5477194637c';
 
 abstract class _$NotificationController
-    extends $AsyncNotifier<List<AppNotification>> {
-  FutureOr<List<AppNotification>> build();
+    extends $AsyncNotifier<NotificationPage> {
+  FutureOr<NotificationPage> build();
   @$mustCallSuper
   @override
   void runBuild() {
     final ref =
-        this.ref
-            as $Ref<AsyncValue<List<AppNotification>>, List<AppNotification>>;
+        this.ref as $Ref<AsyncValue<NotificationPage>, NotificationPage>;
     final element =
         ref.element
             as $ClassProviderElement<
-              AnyNotifier<
-                AsyncValue<List<AppNotification>>,
-                List<AppNotification>
-              >,
-              AsyncValue<List<AppNotification>>,
+              AnyNotifier<AsyncValue<NotificationPage>, NotificationPage>,
+              AsyncValue<NotificationPage>,
               Object?,
               Object?
             >;

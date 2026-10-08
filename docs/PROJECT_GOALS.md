@@ -3,6 +3,11 @@
 This file is the source of truth for product goals agreed during the implementation audit.
 It should be updated after each screen/module review.
 
+> **Merge review note (2026-10-08):** The "Current implementation observed" and status
+> entries below record the earlier implementation audit. They are historical observations,
+> not post-merge verification results. Check the merged source and phase-specific contracts
+> before reporting current completion or treating a proposed capability as implemented.
+
 ## Status legend
 - ✅ Achieved
 - 🟡 Partially achieved / needs improvement
@@ -2780,4 +2785,3 @@ This is a quality/architecture backlog and should be implemented feature-by-feat
 ✅ Repository structure/repository/provider cross-check completed.
 ✅ Localization/platform/CI/documentation cross-check completed.
 🟡 Implementation, cleanup, and future-feature execution remain.
-

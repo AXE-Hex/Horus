@@ -45,7 +45,6 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsOnboardingZh onboarding = _TranslationsOnboardingZh._(_root);
 	@override late final _TranslationsAuthZh auth = _TranslationsAuthZh._(_root);
 	@override late final _TranslationsHomeZh home = _TranslationsHomeZh._(_root);
-	@override late final _TranslationsDashboardZh dashboard = _TranslationsDashboardZh._(_root);
 	@override late final _TranslationsSettingsZh settings = _TranslationsSettingsZh._(_root);
 	@override late final _TranslationsCollegesZh colleges = _TranslationsCollegesZh._(_root);
 	@override late final _TranslationsTranscriptZh transcript = _TranslationsTranscriptZh._(_root);
@@ -54,6 +53,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSubjectResultsZh subject_results = _TranslationsSubjectResultsZh._(_root);
 	@override late final _TranslationsActionPlanZh action_plan = _TranslationsActionPlanZh._(_root);
 	@override late final _TranslationsCoursesZh courses = _TranslationsCoursesZh._(_root);
+	@override late final _TranslationsCourseWorkspaceZh course_workspace = _TranslationsCourseWorkspaceZh._(_root);
 	@override late final _TranslationsScheduleZh schedule = _TranslationsScheduleZh._(_root);
 	@override late final _TranslationsExamScheduleZh exam_schedule = _TranslationsExamScheduleZh._(_root);
 	@override late final _TranslationsAttendanceZh attendance = _TranslationsAttendanceZh._(_root);
@@ -66,6 +66,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsTutorialsZh tutorials = _TranslationsTutorialsZh._(_root);
 	@override late final _TranslationsForumsZh forums = _TranslationsForumsZh._(_root);
 	@override late final _TranslationsFeedZh feed = _TranslationsFeedZh._(_root);
+	@override late final _TranslationsStaffRatingsZh staff_ratings = _TranslationsStaffRatingsZh._(_root);
 	@override late final _TranslationsProfessorZh professor = _TranslationsProfessorZh._(_root);
 	@override late final _TranslationsRolesZh roles = _TranslationsRolesZh._(_root);
 	@override late final _TranslationsAcademicZh academic = _TranslationsAcademicZh._(_root);
@@ -73,7 +74,6 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSharedZh shared = _TranslationsSharedZh._(_root);
 	@override late final _TranslationsStudentsZh students = _TranslationsStudentsZh._(_root);
 	@override late final _TranslationsExtractedZh extracted = _TranslationsExtractedZh._(_root);
-	@override late final _TranslationsControlZh control = _TranslationsControlZh._(_root);
 	@override late final _TranslationsMessagingZh messaging = _TranslationsMessagingZh._(_root);
 }
 
@@ -100,6 +100,27 @@ class _TranslationsNavigationZh extends TranslationsNavigationEn {
 	// Translations
 	@override String get more => '更多';
 	@override String get university => '大学';
+	@override String get feed => '动态';
+	@override String get messages => '消息';
+	@override String get courses => '课程';
+	@override String get university_academic => '学术事务';
+	@override String get university_services => '服务';
+	@override String get university_operations => '机构运营';
+	@override String get profile_identity => '身份';
+	@override String get profile_settings => '设置';
+	@override String get profile_security => '安全';
+	@override String get profile_help => '帮助';
+	@override String get view_profile => '个人资料';
+	@override String get digital_id => '数字证件';
+	@override String get active_sessions => '活动会话';
+	@override String get about => '关于';
+	@override String get app_navigation => '主导航';
+	@override String get destination_unavailable => '当前权限无法访问此区域。';
+	@override String get advisor_assignments => '导师分配';
+	@override String get university_academic_records => '学业记录';
+	@override String get university_finance => '财务';
+	@override String get university_directory => '学院与院系';
+	@override String get university_scheduling => '排课';
 }
 
 // Path: welcome
@@ -160,6 +181,7 @@ class _TranslationsAuthZh extends TranslationsAuthEn {
 	@override late final _TranslationsAuthForgotPasswordZh forgot_password = _TranslationsAuthForgotPasswordZh._(_root);
 	@override String get back => '后退';
 	@override String get choose_account_recovery_method => '选择帐户恢复方法';
+	@override late final _TranslationsAuthPasswordPolicyZh password_policy = _TranslationsAuthPasswordPolicyZh._(_root);
 }
 
 // Path: home
@@ -181,19 +203,6 @@ class _TranslationsHomeZh extends TranslationsHomeEn {
 	@override String get post_announcement => '公告';
 }
 
-// Path: dashboard
-class _TranslationsDashboardZh extends TranslationsDashboardEn {
-	_TranslationsDashboardZh._(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override late final _TranslationsDashboardIdCardZh id_card = _TranslationsDashboardIdCardZh._(_root);
-	@override late final _TranslationsDashboardSectionsZh sections = _TranslationsDashboardSectionsZh._(_root);
-	@override late final _TranslationsDashboardItemsZh items = _TranslationsDashboardItemsZh._(_root);
-	@override late final _TranslationsDashboardLabelsZh labels = _TranslationsDashboardLabelsZh._(_root);
-}
-
 // Path: settings
 class _TranslationsSettingsZh extends TranslationsSettingsEn {
 	_TranslationsSettingsZh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -212,12 +221,11 @@ class _TranslationsSettingsZh extends TranslationsSettingsEn {
 	@override String get backend => '后端';
 	@override String get passwords_do_not_match => '密码不匹配';
 	@override String get platform => '平台';
-	@override String get hue_portal_is_a_comprehensive_ => 'Horus Portal是一个综合性的智慧大学管理系统。';
+	@override String get horus_app_description => 'Horus 是提供学术服务与校园生活信息的官方大学应用。';
 	@override String get enter_your_new_password => '在下面输入您的新密码';
 	@override String get password_changed_successfully => '密码修改成功';
 	@override String get new_password => '新密码';
 	@override String get horus_university => '荷鲁斯大学 - 埃及';
-	@override String get password_must_be_at_least_6_ch => '密码必须至少为 6 个字符';
 	@override String get please_fill_all_fields => '请填写所有字段';
 	@override String get privacy_policy => '隐私政策';
 	@override String get confirm_password => '确认密码';
@@ -356,10 +364,49 @@ class _TranslationsCoursesZh extends TranslationsCoursesEn {
 
 	// Translations
 	@override String get title => '我的课程';
+	@override String get no_courses_available => '暂无可用课程。';
 	@override String get enrolled => '已修';
 	@override String get available => '可选';
 	@override String get instructor => '讲师';
 	@override String get schedule => '安排';
+}
+
+// Path: course_workspace
+class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
+	_TranslationsCourseWorkspaceZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get overview => '概览';
+	@override String get posts => '帖子与公告';
+	@override String get materials => '资料与文件';
+	@override String get assignments => '作业';
+	@override String get attendance => '出勤';
+	@override String get grades => '成绩';
+	@override String get schedule => '课程安排';
+	@override String get exams => '课程考试';
+	@override String get people => '人员';
+	@override String get groups => '小组与班级';
+	@override String get not_available => '此课程区域在当前版本中不可用。';
+	@override String get access_denied => '课程不可用，或您没有访问权限。';
+	@override String get no_announcements => '此课程暂无公告。';
+	@override String get no_materials => '此课程暂无资料。';
+	@override String get no_schedule => '本学期没有安排课程会议。';
+	@override String get no_exams => '本学期没有安排课程考试。';
+	@override String get upload_material => '上传资料';
+	@override String get legacy_scope_notice => '这些现有管理页面使用您的教学档案范围，尚未按此课程筛选记录。';
+	@override String get registered_section => '我已注册的小组和班级';
+	@override String get exam_midterm => '期中考试';
+	@override String get exam_final => '期末考试';
+	@override String get exam_quiz => '测验';
+	@override String get exam_makeup => '补考';
+	@override String get exam_unknown => '考试';
+	@override String get no_courses => '目前没有可用于您账户的课程。';
+	@override late final _TranslationsCourseWorkspaceS2GradesZh s2_grades = _TranslationsCourseWorkspaceS2GradesZh._(_root);
+	@override String get open_material => '打开文件';
+	@override String get download_material => '下载文件';
+	@override String get file_action_failed => '无法打开或下载此文件。请重试。';
 }
 
 // Path: schedule
@@ -552,6 +599,7 @@ class _TranslationsForumsZh extends TranslationsForumsEn {
 
 	// Translations
 	@override String get title => '论坛';
+	@override String get no_forums => '暂无可用论坛。';
 }
 
 // Path: feed
@@ -564,6 +612,67 @@ class _TranslationsFeedZh extends TranslationsFeedEn {
 	@override String get likes => '喜欢';
 	@override String get hours_ago => '几小时前';
 	@override String get caption_sample => '这是帖子的示例标题';
+	@override String get title => '动态';
+	@override String get latestUpdates => '最新动态';
+	@override String get searchUnavailable => '暂不支持搜索动态';
+	@override String get filterUnavailable => '暂不支持筛选动态';
+	@override String get createPost => '发布动态';
+	@override String get addImage => '添加图片';
+	@override String get addVideo => '添加视频';
+	@override String get emptyTitle => '暂无动态';
+	@override String get emptyMessage => '与大学社区分享第一条动态。';
+	@override String get officialAnnouncement => '官方公告';
+	@override String get userFallback => '用户';
+	@override String get collegeFallback => '学院';
+	@override String get showMore => '展开';
+	@override String get showLess => '收起';
+	@override String get like => '点赞';
+	@override String get comment => '评论';
+	@override String get comments => '条评论';
+	@override String get shareUnavailable => '暂不支持分享';
+	@override String get nonAuthorOptionsUnavailable => '此动态的更多选项暂不可用。';
+	@override String get share => '分享';
+	@override String get mediaUnavailable => '媒体不可用';
+	@override String get openMedia => '打开媒体';
+	@override String get deletePostTitle => '删除动态？';
+	@override String get deletePostConfirmation => '确定要删除这条动态吗？';
+	@override String get commentsTitle => '评论';
+	@override String get noComments => '暂无评论';
+	@override String get firstComment => '来发表第一条评论吧。';
+	@override String get addComment => '添加评论';
+	@override String get submitComment => '发送评论';
+	@override String get shareThoughts => '与大学社区分享动态…';
+	@override String get roleRector => '校长';
+	@override String get roleDean => '院长';
+	@override String get roleProfessor => '教授';
+	@override String get roleTa => '助教';
+	@override String get roleStudent => '学生';
+	@override String get postingAsAnnouncement => '作为官方公告发布';
+	@override String get publicAudience => '公开';
+	@override String get asCollege => '以学院身份发布';
+	@override String get mention => '提及';
+	@override String get chooseCollege => '选择学院';
+	@override String get department => '院系';
+	@override String get manualLinkHint => '粘贴链接';
+	@override String get contentHint => '与大学社区分享动态…';
+	@override String get addToPost => '添加到动态';
+}
+
+// Path: staff_ratings
+class _TranslationsStaffRatingsZh extends TranslationsStaffRatingsEn {
+	_TranslationsStaffRatingsZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String experience_prompt({required Object name}) => '您对 ${name} 的体验如何？';
+	@override String get general_performance => '综合表现';
+	@override String get general_performance_help => '教学风格、沟通和可联系性。';
+	@override String get curriculum_quality => '课程质量';
+	@override String get curriculum_quality_help => '材料更新、相关性和结构。';
+	@override String get optional_comments => '可选评论';
+	@override String get comment_hint => '分享更多详情……';
+	@override String rating_value({required Object rating}) => '${rating} / 5';
 }
 
 // Path: professor
@@ -573,7 +682,6 @@ class _TranslationsProfessorZh extends TranslationsProfessorEn {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get dashboard_title => '教授仪表板';
 	@override String active_tas_count({required Object count}) => '${count}主动 TA';
 	@override String uploaded_files_count({required Object count}) => '${count}上传的文件';
 	@override String total_students_count({required Object count}) => '${count}学生总数';
@@ -637,7 +745,7 @@ class _TranslationsAcademicZh extends TranslationsAcademicEn {
 	@override String get action_plan_title => '学位行动计划';
 	@override String get attendance_title => '出席率';
 	@override String get schedule_title => '日程';
-	@override String get professor_dashboard => '教授仪表板';
+	@override String get schedule_builder => '课表构建器';
 	@override String get all_students => '所有学生';
 	@override String get exam_schedule_title => '考试时间表';
 	@override String get tas => '助教';
@@ -1045,6 +1153,10 @@ class _TranslationsSharedZh extends TranslationsSharedEn {
 	@override String get forums_section => '论坛';
 	@override String get security_access => '安全访问';
 	@override String get no_new_notifications => '没有新通知';
+	@override late final _TranslationsSharedTutorialGuidesZh tutorial_guides = _TranslationsSharedTutorialGuidesZh._(_root);
+	@override String get notifications_load_more => '加载更多通知';
+	@override String get notifications_retry => '重新加载通知';
+	@override String get notifications_update_failed => '无法更新通知。请重试。';
 }
 
 // Path: students
@@ -1075,7 +1187,6 @@ class _TranslationsStudentsZh extends TranslationsStudentsEn {
 	@override String get dark_matter_theme => '暗物质';
 	@override String get aurora_theme => '极光';
 	@override String get neon_pulse_theme => '霓虹灯脉冲';
-	@override String get dashboard_title => '学生仪表板';
 	@override String get academic_section => '学术的';
 	@override String get enrollment_section => '注册';
 	@override String get utilities_section => '公用事业';
@@ -1331,17 +1442,11 @@ class _TranslationsExtractedZh extends TranslationsExtractedEn {
 	@override String get soft_delete => '软删除';
 	@override String get permanent_delete => '永久删除';
 	@override String get system_appearance => '跟随系统';
-}
-
-// Path: control
-class _TranslationsControlZh extends TranslationsControlEn {
-	_TranslationsControlZh._(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => '大学管理';
-	@override String get subtitle => '您获授权的教学与行政工作区';
+	@override String get mark_all_as_read => '全部标为已读';
+	@override String get read => '已读';
+	@override String get unread => '未读';
+	@override String get profile_saved_successfully => '个人资料已保存。';
+	@override String get profile_photo_updated => '头像已更新。';
 }
 
 // Path: messaging
@@ -1360,6 +1465,10 @@ class _TranslationsMessagingZh extends TranslationsMessagingEn {
 	@override String get load_older => '加载更早的消息';
 	@override String get refresh => '刷新消息';
 	@override String get load_more => '加载更多对话';
+	@override String get unread => '未读';
+	@override String get you => '你';
+	@override String get info_unavailable => '会话信息不可用。';
+	@override String participant_count({required Object count}) => '成员：${count}';
 }
 
 // Path: onboarding.language
@@ -1508,6 +1617,22 @@ class _TranslationsAuthForgotPasswordZh extends TranslationsAuthForgotPasswordEn
 	@override String get back_to_login => '返回登录';
 }
 
+// Path: auth.password_policy
+class _TranslationsAuthPasswordPolicyZh extends TranslationsAuthPasswordPolicyEn {
+	_TranslationsAuthPasswordPolicyZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get requirements => '请使用至少12个字符，包含英文大写和小写字母、数字和符号（例如 ! 或 @）。';
+	@override String get rejected => '服务器拒绝了此密码。请选择符合要求的更强密码。';
+	@override String get network_error => '无法更新密码。请检查网络连接后重试。';
+	@override String get rate_limited => '请求过多。请稍候再试。';
+	@override String get sign_in_again => '更改密码前请重新登录。';
+	@override String get not_allowed => '目前无法更改密码。请联系大学支持团队。';
+	@override String get update_failed => '无法更新密码。请重试。';
+}
+
 // Path: home.tabs
 class _TranslationsHomeTabsZh extends TranslationsHomeTabsEn {
 	_TranslationsHomeTabsZh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -1521,71 +1646,6 @@ class _TranslationsHomeTabsZh extends TranslationsHomeTabsEn {
 	@override String get profile => '个人资料';
 	@override String get colleges => '学院';
 	@override String get student => '学生';
-}
-
-// Path: dashboard.id_card
-class _TranslationsDashboardIdCardZh extends TranslationsDashboardIdCardEn {
-	_TranslationsDashboardIdCardZh._(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get student_name => '学生姓名';
-	@override String get college => '学院';
-	@override String get id => '学号';
-	@override String get gpa => '平均绩点';
-	@override String get level => '级别';
-	@override String get verified => '已认证';
-}
-
-// Path: dashboard.sections
-class _TranslationsDashboardSectionsZh extends TranslationsDashboardSectionsEn {
-	_TranslationsDashboardSectionsZh._(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get academic => '学术';
-	@override String get enrollment => '注册';
-	@override String get utilities => '工具';
-}
-
-// Path: dashboard.items
-class _TranslationsDashboardItemsZh extends TranslationsDashboardItemsEn {
-	_TranslationsDashboardItemsZh._(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get transcript => '成绩单';
-	@override String get progress => '学习进度';
-	@override String get action_plan => '行动计划';
-	@override String get subject_result => '科目成绩';
-	@override String get grades => '评分';
-	@override String get courses => '课程';
-	@override String get registration => '选课注册';
-	@override String get invoices => '未付账单';
-	@override String get payment => '支付';
-	@override String get tutorials => '教程';
-	@override String get security => '安全';
-	@override String get forums => '论坛';
-	@override String get support => '支持';
-	@override String get notifications => '通知';
-	@override String get no_lectures => '未找到课程';
-	@override String get digital_id => '数字身份证';
-}
-
-// Path: dashboard.labels
-class _TranslationsDashboardLabelsZh extends TranslationsDashboardLabelsEn {
-	_TranslationsDashboardLabelsZh._(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get university_name => '荷鲁斯大学 (HORUS UNIVERSITY)';
-	@override String get id_short => '学号';
-	@override String get gpa_short => '平均绩点';
-	@override String get level_short => '级别';
 }
 
 // Path: settings.sections
@@ -1792,6 +1852,78 @@ class _TranslationsAcademicProgressStatusZh extends TranslationsAcademicProgress
 	@override String get requirement_met => '要求已满足';
 }
 
+// Path: course_workspace.s2_grades
+class _TranslationsCourseWorkspaceS2GradesZh extends TranslationsCourseWorkspaceS2GradesEn {
+	_TranslationsCourseWorkspaceS2GradesZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => '教师在本课程和学期内录入成绩。学生成绩将在后续 S2 阶段开放前保持不可用。';
+	@override String get not_configured => '当前学期尚未为此课程设置评分上下文。';
+	@override String get permission_denied => '您无权访问此评分上下文。';
+	@override String get load_error => '无法加载成绩，请重试。';
+	@override String get draft => '草稿';
+	@override String get submitted => '已提交 — 编辑已锁定';
+	@override String get returned => '已退回 — 可编辑';
+	@override String get published => '已发布 — 编辑已锁定';
+	@override String get structure => '评分结构';
+	@override String get component => '项目';
+	@override String get maximum => '最高分';
+	@override String get kind => '项目类型';
+	@override String get standard => '普通';
+	@override String get final_exam => '期末考试';
+	@override String get add_component => '添加项目';
+	@override String get update_component => '保存项目';
+	@override String get delete_component => '删除项目';
+	@override String get component_en => '项目名称（英文）';
+	@override String get component_ar => '项目名称（阿拉伯文）';
+	@override String get component_key => '项目键';
+	@override String get order => '显示顺序';
+	@override String get total => '结构总分';
+	@override String get student_marks => '学生成绩';
+	@override String get not_entered => '未录入';
+	@override String get absent => '期末考试缺席';
+	@override String get clear_absence => '清除缺席记录';
+	@override String get save_marks => '保存成绩';
+	@override String get submit => '提交院长审核';
+	@override String get resubmit => '重新提交院长审核';
+	@override String get submit_confirm => '提交此课程和学期的全部成绩？提交后将锁定编辑，直到院长退回或发布。';
+	@override String get cancel => '取消';
+	@override String get confirm => '确认提交';
+	@override String get incomplete => '未完成 — 必须录入每项成绩，或记录经授权的期末考试缺席。';
+	@override String get ready => '完整';
+	@override String get invalid => '无效';
+	@override String get no_students => '此课程和学期没有已批准的学生修读记录。';
+	@override String get student => '学生';
+	@override String get marks_saved => '成绩已由服务器保存。';
+	@override String get structure_saved => '评分结构已保存。';
+	@override String get submitted_ok => '成绩已提交，教学编辑已锁定。';
+	@override String get invalid_precision => '最多允许两位小数。';
+	@override String get invalid_number => '请输入不小于零且不超过项目最高分的有效成绩。';
+	@override String get server_error => '无法保存。请检查权限和值，然后重新加载。';
+	@override String get reload => '重新加载';
+	@override String get preview => '服务器预览';
+	@override String get status => '验证状态';
+	@override String get gpa_preview_notice => '这是教师草稿预览，不是已发布的学生成绩。';
+	@override String get locked => '此评分上下文为只读。';
+	@override String get no_context => '此课程和学期尚未配置成绩。';
+	@override String get select_student => '选择学生';
+	@override String get student_total => '数值总分';
+	@override String get abs_status => '已记录期末考试缺席';
+	@override String get future_student => '已发布的学生成绩将在后续 S2 阶段开放。';
+	@override String get manage_structure => '编辑结构';
+	@override String get enter_marks => '录入成绩';
+	@override String get save => '保存';
+	@override String get edit => '编辑';
+	@override String get remove => '移除';
+	@override String get not_classified => '此分数的等级判定需要后续 S2 决策。';
+	@override String get batch_too_large => '每次最多保存 500 条已更改成绩。';
+	@override String get manage_ta_access => '管理助教权限';
+	@override String get no_assigned_tas => '此课程和学期没有已分配的助教。';
+	@override String get ta_access_saved => '助教项目权限已更新。';
+}
+
 // Path: attendance.subjects
 class _TranslationsAttendanceSubjectsZh extends TranslationsAttendanceSubjectsEn {
 	_TranslationsAttendanceSubjectsZh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -1919,6 +2051,21 @@ class _TranslationsRolesDescriptionsZh extends TranslationsRolesDescriptionsEn {
 	@override String get recruiter => '外部招聘机构';
 }
 
+// Path: shared.tutorial_guides
+class _TranslationsSharedTutorialGuidesZh extends TranslationsSharedTutorialGuidesEn {
+	_TranslationsSharedTutorialGuidesZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => '选择以下区域以阅读指南并打开它。可用区域取决于你的账户权限。';
+	@override String get feed => '在动态中阅读帖子。打开帖子以查看评论。可用的发布操作取决于你的权限。';
+	@override String get messages => '打开消息以查看对话。选择一个对话以阅读历史记录并发送文字消息。';
+	@override String get courses => '打开课程并选择一门课程以进入其工作区。通过可用部分查看资料、课表和获准的课程活动。';
+	@override String get university => '打开大学以查找学术、学籍、财务和目录服务。可用服务和操作取决于你的权限。';
+	@override String get more => '打开个人资料 / 更多以查找账户、偏好设置和帮助。在外观中选择系统、浅色或深色，在语言中更改应用语言。';
+}
+
 // Path: onboarding.style.classic
 class _TranslationsOnboardingStyleClassicZh extends TranslationsOnboardingStyleClassicEn {
 	_TranslationsOnboardingStyleClassicZh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -1967,6 +2114,27 @@ extension on TranslationsZh {
 			'common.back' => '返回',
 			'navigation.more' => '更多',
 			'navigation.university' => '大学',
+			'navigation.feed' => '动态',
+			'navigation.messages' => '消息',
+			'navigation.courses' => '课程',
+			'navigation.university_academic' => '学术事务',
+			'navigation.university_services' => '服务',
+			'navigation.university_operations' => '机构运营',
+			'navigation.profile_identity' => '身份',
+			'navigation.profile_settings' => '设置',
+			'navigation.profile_security' => '安全',
+			'navigation.profile_help' => '帮助',
+			'navigation.view_profile' => '个人资料',
+			'navigation.digital_id' => '数字证件',
+			'navigation.active_sessions' => '活动会话',
+			'navigation.about' => '关于',
+			'navigation.app_navigation' => '主导航',
+			'navigation.destination_unavailable' => '当前权限无法访问此区域。',
+			'navigation.advisor_assignments' => '导师分配',
+			'navigation.university_academic_records' => '学业记录',
+			'navigation.university_finance' => '财务',
+			'navigation.university_directory' => '学院与院系',
+			'navigation.university_scheduling' => '排课',
 			'welcome.title' => '欢迎来到 Horus',
 			'welcome.subtitle' => '用有意义的联系点亮你的世界。',
 			'welcome.get_started' => '开始使用',
@@ -2058,6 +2226,13 @@ extension on TranslationsZh {
 			'auth.forgot_password.back_to_login' => '返回登录',
 			'auth.back' => '后退',
 			'auth.choose_account_recovery_method' => '选择帐户恢复方法',
+			'auth.password_policy.requirements' => '请使用至少12个字符，包含英文大写和小写字母、数字和符号（例如 ! 或 @）。',
+			'auth.password_policy.rejected' => '服务器拒绝了此密码。请选择符合要求的更强密码。',
+			'auth.password_policy.network_error' => '无法更新密码。请检查网络连接后重试。',
+			'auth.password_policy.rate_limited' => '请求过多。请稍候再试。',
+			'auth.password_policy.sign_in_again' => '更改密码前请重新登录。',
+			'auth.password_policy.not_allowed' => '目前无法更改密码。请联系大学支持团队。',
+			'auth.password_policy.update_failed' => '无法更新密码。请重试。',
 			'home.tabs.home' => '首页',
 			'home.tabs.search' => '搜索',
 			'home.tabs.notifications' => '通知',
@@ -2073,35 +2248,6 @@ extension on TranslationsZh {
 			'home.post_text' => '文字',
 			'home.post_image' => '图片',
 			'home.post_announcement' => '公告',
-			'dashboard.id_card.student_name' => '学生姓名',
-			'dashboard.id_card.college' => '学院',
-			'dashboard.id_card.id' => '学号',
-			'dashboard.id_card.gpa' => '平均绩点',
-			'dashboard.id_card.level' => '级别',
-			'dashboard.id_card.verified' => '已认证',
-			'dashboard.sections.academic' => '学术',
-			'dashboard.sections.enrollment' => '注册',
-			'dashboard.sections.utilities' => '工具',
-			'dashboard.items.transcript' => '成绩单',
-			'dashboard.items.progress' => '学习进度',
-			'dashboard.items.action_plan' => '行动计划',
-			'dashboard.items.subject_result' => '科目成绩',
-			'dashboard.items.grades' => '评分',
-			'dashboard.items.courses' => '课程',
-			'dashboard.items.registration' => '选课注册',
-			'dashboard.items.invoices' => '未付账单',
-			'dashboard.items.payment' => '支付',
-			'dashboard.items.tutorials' => '教程',
-			'dashboard.items.security' => '安全',
-			'dashboard.items.forums' => '论坛',
-			'dashboard.items.support' => '支持',
-			'dashboard.items.notifications' => '通知',
-			'dashboard.items.no_lectures' => '未找到课程',
-			'dashboard.items.digital_id' => '数字身份证',
-			'dashboard.labels.university_name' => '荷鲁斯大学 (HORUS UNIVERSITY)',
-			'dashboard.labels.id_short' => '学号',
-			'dashboard.labels.gpa_short' => '平均绩点',
-			'dashboard.labels.level_short' => '级别',
 			'settings.title' => '设置',
 			'settings.sections.account' => '账户',
 			'settings.sections.display' => '显示',
@@ -2127,12 +2273,11 @@ extension on TranslationsZh {
 			'settings.backend' => '后端',
 			'settings.passwords_do_not_match' => '密码不匹配',
 			'settings.platform' => '平台',
-			'settings.hue_portal_is_a_comprehensive_' => 'Horus Portal是一个综合性的智慧大学管理系统。',
+			'settings.horus_app_description' => 'Horus 是提供学术服务与校园生活信息的官方大学应用。',
 			'settings.enter_your_new_password' => '在下面输入您的新密码',
 			'settings.password_changed_successfully' => '密码修改成功',
 			'settings.new_password' => '新密码',
 			'settings.horus_university' => '荷鲁斯大学 - 埃及',
-			'settings.password_must_be_at_least_6_ch' => '密码必须至少为 6 个字符',
 			'settings.please_fill_all_fields' => '请填写所有字段',
 			'settings.privacy_policy' => '隐私政策',
 			'settings.confirm_password' => '确认密码',
@@ -2299,10 +2444,102 @@ extension on TranslationsZh {
 			'action_plan.year_3' => '大三',
 			'action_plan.year_4' => '大四',
 			'courses.title' => '我的课程',
+			'courses.no_courses_available' => '暂无可用课程。',
 			'courses.enrolled' => '已修',
 			'courses.available' => '可选',
 			'courses.instructor' => '讲师',
 			'courses.schedule' => '安排',
+			'course_workspace.overview' => '概览',
+			'course_workspace.posts' => '帖子与公告',
+			'course_workspace.materials' => '资料与文件',
+			'course_workspace.assignments' => '作业',
+			'course_workspace.attendance' => '出勤',
+			'course_workspace.grades' => '成绩',
+			'course_workspace.schedule' => '课程安排',
+			'course_workspace.exams' => '课程考试',
+			'course_workspace.people' => '人员',
+			'course_workspace.groups' => '小组与班级',
+			'course_workspace.not_available' => '此课程区域在当前版本中不可用。',
+			'course_workspace.access_denied' => '课程不可用，或您没有访问权限。',
+			'course_workspace.no_announcements' => '此课程暂无公告。',
+			'course_workspace.no_materials' => '此课程暂无资料。',
+			'course_workspace.no_schedule' => '本学期没有安排课程会议。',
+			'course_workspace.no_exams' => '本学期没有安排课程考试。',
+			'course_workspace.upload_material' => '上传资料',
+			'course_workspace.legacy_scope_notice' => '这些现有管理页面使用您的教学档案范围，尚未按此课程筛选记录。',
+			'course_workspace.registered_section' => '我已注册的小组和班级',
+			'course_workspace.exam_midterm' => '期中考试',
+			'course_workspace.exam_final' => '期末考试',
+			'course_workspace.exam_quiz' => '测验',
+			'course_workspace.exam_makeup' => '补考',
+			'course_workspace.exam_unknown' => '考试',
+			'course_workspace.no_courses' => '目前没有可用于您账户的课程。',
+			'course_workspace.s2_grades.intro' => '教师在本课程和学期内录入成绩。学生成绩将在后续 S2 阶段开放前保持不可用。',
+			'course_workspace.s2_grades.not_configured' => '当前学期尚未为此课程设置评分上下文。',
+			'course_workspace.s2_grades.permission_denied' => '您无权访问此评分上下文。',
+			'course_workspace.s2_grades.load_error' => '无法加载成绩，请重试。',
+			'course_workspace.s2_grades.draft' => '草稿',
+			'course_workspace.s2_grades.submitted' => '已提交 — 编辑已锁定',
+			'course_workspace.s2_grades.returned' => '已退回 — 可编辑',
+			'course_workspace.s2_grades.published' => '已发布 — 编辑已锁定',
+			'course_workspace.s2_grades.structure' => '评分结构',
+			'course_workspace.s2_grades.component' => '项目',
+			'course_workspace.s2_grades.maximum' => '最高分',
+			'course_workspace.s2_grades.kind' => '项目类型',
+			'course_workspace.s2_grades.standard' => '普通',
+			'course_workspace.s2_grades.final_exam' => '期末考试',
+			'course_workspace.s2_grades.add_component' => '添加项目',
+			'course_workspace.s2_grades.update_component' => '保存项目',
+			'course_workspace.s2_grades.delete_component' => '删除项目',
+			'course_workspace.s2_grades.component_en' => '项目名称（英文）',
+			'course_workspace.s2_grades.component_ar' => '项目名称（阿拉伯文）',
+			'course_workspace.s2_grades.component_key' => '项目键',
+			'course_workspace.s2_grades.order' => '显示顺序',
+			'course_workspace.s2_grades.total' => '结构总分',
+			'course_workspace.s2_grades.student_marks' => '学生成绩',
+			'course_workspace.s2_grades.not_entered' => '未录入',
+			'course_workspace.s2_grades.absent' => '期末考试缺席',
+			'course_workspace.s2_grades.clear_absence' => '清除缺席记录',
+			'course_workspace.s2_grades.save_marks' => '保存成绩',
+			'course_workspace.s2_grades.submit' => '提交院长审核',
+			'course_workspace.s2_grades.resubmit' => '重新提交院长审核',
+			'course_workspace.s2_grades.submit_confirm' => '提交此课程和学期的全部成绩？提交后将锁定编辑，直到院长退回或发布。',
+			'course_workspace.s2_grades.cancel' => '取消',
+			'course_workspace.s2_grades.confirm' => '确认提交',
+			'course_workspace.s2_grades.incomplete' => '未完成 — 必须录入每项成绩，或记录经授权的期末考试缺席。',
+			'course_workspace.s2_grades.ready' => '完整',
+			'course_workspace.s2_grades.invalid' => '无效',
+			'course_workspace.s2_grades.no_students' => '此课程和学期没有已批准的学生修读记录。',
+			'course_workspace.s2_grades.student' => '学生',
+			'course_workspace.s2_grades.marks_saved' => '成绩已由服务器保存。',
+			'course_workspace.s2_grades.structure_saved' => '评分结构已保存。',
+			'course_workspace.s2_grades.submitted_ok' => '成绩已提交，教学编辑已锁定。',
+			'course_workspace.s2_grades.invalid_precision' => '最多允许两位小数。',
+			'course_workspace.s2_grades.invalid_number' => '请输入不小于零且不超过项目最高分的有效成绩。',
+			'course_workspace.s2_grades.server_error' => '无法保存。请检查权限和值，然后重新加载。',
+			'course_workspace.s2_grades.reload' => '重新加载',
+			'course_workspace.s2_grades.preview' => '服务器预览',
+			'course_workspace.s2_grades.status' => '验证状态',
+			'course_workspace.s2_grades.gpa_preview_notice' => '这是教师草稿预览，不是已发布的学生成绩。',
+			'course_workspace.s2_grades.locked' => '此评分上下文为只读。',
+			'course_workspace.s2_grades.no_context' => '此课程和学期尚未配置成绩。',
+			'course_workspace.s2_grades.select_student' => '选择学生',
+			'course_workspace.s2_grades.student_total' => '数值总分',
+			'course_workspace.s2_grades.abs_status' => '已记录期末考试缺席',
+			'course_workspace.s2_grades.future_student' => '已发布的学生成绩将在后续 S2 阶段开放。',
+			'course_workspace.s2_grades.manage_structure' => '编辑结构',
+			'course_workspace.s2_grades.enter_marks' => '录入成绩',
+			'course_workspace.s2_grades.save' => '保存',
+			'course_workspace.s2_grades.edit' => '编辑',
+			'course_workspace.s2_grades.remove' => '移除',
+			'course_workspace.s2_grades.not_classified' => '此分数的等级判定需要后续 S2 决策。',
+			'course_workspace.s2_grades.batch_too_large' => '每次最多保存 500 条已更改成绩。',
+			'course_workspace.s2_grades.manage_ta_access' => '管理助教权限',
+			'course_workspace.s2_grades.no_assigned_tas' => '此课程和学期没有已分配的助教。',
+			'course_workspace.s2_grades.ta_access_saved' => '助教项目权限已更新。',
+			'course_workspace.open_material' => '打开文件',
+			'course_workspace.download_material' => '下载文件',
+			'course_workspace.file_action_failed' => '无法打开或下载此文件。请重试。',
 			'schedule.title' => '课程表',
 			'schedule.time' => '时间',
 			'schedule.room' => '教室',
@@ -2382,6 +2619,8 @@ extension on TranslationsZh {
 			'payment.fawry' => '福里/电子支付',
 			'payment.bank_transfer' => '银行转账',
 			'payment.currency' => ({required Object amount}) => '${amount}EGP',
+			_ => null,
+		} ?? switch (path) {
 			'invoices.title' => '账单',
 			'invoices.history' => '支付历史',
 			'invoices.unpaid' => '未付',
@@ -2399,10 +2638,62 @@ extension on TranslationsZh {
 			'security.sessions' => '活动会话',
 			'tutorials.title' => '教程与指南',
 			'forums.title' => '论坛',
+			'forums.no_forums' => '暂无可用论坛。',
 			'feed.likes' => '喜欢',
 			'feed.hours_ago' => '几小时前',
 			'feed.caption_sample' => '这是帖子的示例标题',
-			'professor.dashboard_title' => '教授仪表板',
+			'feed.title' => '动态',
+			'feed.latestUpdates' => '最新动态',
+			'feed.searchUnavailable' => '暂不支持搜索动态',
+			'feed.filterUnavailable' => '暂不支持筛选动态',
+			'feed.createPost' => '发布动态',
+			'feed.addImage' => '添加图片',
+			'feed.addVideo' => '添加视频',
+			'feed.emptyTitle' => '暂无动态',
+			'feed.emptyMessage' => '与大学社区分享第一条动态。',
+			'feed.officialAnnouncement' => '官方公告',
+			'feed.userFallback' => '用户',
+			'feed.collegeFallback' => '学院',
+			'feed.showMore' => '展开',
+			'feed.showLess' => '收起',
+			'feed.like' => '点赞',
+			'feed.comment' => '评论',
+			'feed.comments' => '条评论',
+			'feed.shareUnavailable' => '暂不支持分享',
+			'feed.nonAuthorOptionsUnavailable' => '此动态的更多选项暂不可用。',
+			'feed.share' => '分享',
+			'feed.mediaUnavailable' => '媒体不可用',
+			'feed.openMedia' => '打开媒体',
+			'feed.deletePostTitle' => '删除动态？',
+			'feed.deletePostConfirmation' => '确定要删除这条动态吗？',
+			'feed.commentsTitle' => '评论',
+			'feed.noComments' => '暂无评论',
+			'feed.firstComment' => '来发表第一条评论吧。',
+			'feed.addComment' => '添加评论',
+			'feed.submitComment' => '发送评论',
+			'feed.shareThoughts' => '与大学社区分享动态…',
+			'feed.roleRector' => '校长',
+			'feed.roleDean' => '院长',
+			'feed.roleProfessor' => '教授',
+			'feed.roleTa' => '助教',
+			'feed.roleStudent' => '学生',
+			'feed.postingAsAnnouncement' => '作为官方公告发布',
+			'feed.publicAudience' => '公开',
+			'feed.asCollege' => '以学院身份发布',
+			'feed.mention' => '提及',
+			'feed.chooseCollege' => '选择学院',
+			'feed.department' => '院系',
+			'feed.manualLinkHint' => '粘贴链接',
+			'feed.contentHint' => '与大学社区分享动态…',
+			'feed.addToPost' => '添加到动态',
+			'staff_ratings.experience_prompt' => ({required Object name}) => '您对 ${name} 的体验如何？',
+			'staff_ratings.general_performance' => '综合表现',
+			'staff_ratings.general_performance_help' => '教学风格、沟通和可联系性。',
+			'staff_ratings.curriculum_quality' => '课程质量',
+			'staff_ratings.curriculum_quality_help' => '材料更新、相关性和结构。',
+			'staff_ratings.optional_comments' => '可选评论',
+			'staff_ratings.comment_hint' => '分享更多详情……',
+			'staff_ratings.rating_value' => ({required Object rating}) => '${rating} / 5',
 			'professor.active_tas_count' => ({required Object count}) => '${count}主动 TA',
 			'professor.uploaded_files_count' => ({required Object count}) => '${count}上传的文件',
 			'professor.total_students_count' => ({required Object count}) => '${count}学生总数',
@@ -2472,8 +2763,6 @@ extension on TranslationsZh {
 			'roles.descriptions.rector' => '大学校长拥有全面的学术监督权',
 			'roles.descriptions.dean' => '学院/学院院长',
 			'roles.descriptions.department_head' => '学术部门负责人',
-			_ => null,
-		} ?? switch (path) {
 			'roles.descriptions.academic_coordinator' => '协调学术课程和日程安排',
 			'roles.descriptions.professor' => '教授和管理课程的教员',
 			'roles.descriptions.lecturer' => '在没有完全教授特权的情况下教授课程',
@@ -2504,7 +2793,7 @@ extension on TranslationsZh {
 			'academic.action_plan_title' => '学位行动计划',
 			'academic.attendance_title' => '出席率',
 			'academic.schedule_title' => '日程',
-			'academic.professor_dashboard' => '教授仪表板',
+			'academic.schedule_builder' => '课表构建器',
 			'academic.all_students' => '所有学生',
 			'academic.exam_schedule_title' => '考试时间表',
 			'academic.tas' => '助教',
@@ -2844,6 +3133,8 @@ extension on TranslationsZh {
 			'shared.report_issue' => '报告问题',
 			'shared.create_post' => '创建帖子',
 			'shared.search_forums' => '搜索论坛...',
+			_ => null,
+		} ?? switch (path) {
 			'shared.no_posts' => '没有找到帖子',
 			'shared.placeholder_subtitle' => '此部分正在开发中',
 			'shared.back' => '后退',
@@ -2894,6 +3185,15 @@ extension on TranslationsZh {
 			'shared.forums_section' => '论坛',
 			'shared.security_access' => '安全访问',
 			'shared.no_new_notifications' => '没有新通知',
+			'shared.tutorial_guides.intro' => '选择以下区域以阅读指南并打开它。可用区域取决于你的账户权限。',
+			'shared.tutorial_guides.feed' => '在动态中阅读帖子。打开帖子以查看评论。可用的发布操作取决于你的权限。',
+			'shared.tutorial_guides.messages' => '打开消息以查看对话。选择一个对话以阅读历史记录并发送文字消息。',
+			'shared.tutorial_guides.courses' => '打开课程并选择一门课程以进入其工作区。通过可用部分查看资料、课表和获准的课程活动。',
+			'shared.tutorial_guides.university' => '打开大学以查找学术、学籍、财务和目录服务。可用服务和操作取决于你的权限。',
+			'shared.tutorial_guides.more' => '打开个人资料 / 更多以查找账户、偏好设置和帮助。在外观中选择系统、浅色或深色，在语言中更改应用语言。',
+			'shared.notifications_load_more' => '加载更多通知',
+			'shared.notifications_retry' => '重新加载通知',
+			'shared.notifications_update_failed' => '无法更新通知。请重试。',
 			'students.department' => '部门',
 			'students.student_name' => '学生姓名',
 			'students.college' => '大学',
@@ -2915,7 +3215,6 @@ extension on TranslationsZh {
 			'students.dark_matter_theme' => '暗物质',
 			'students.aurora_theme' => '极光',
 			'students.neon_pulse_theme' => '霓虹灯脉冲',
-			'students.dashboard_title' => '学生仪表板',
 			'students.academic_section' => '学术的',
 			'students.enrollment_section' => '注册',
 			'students.utilities_section' => '公用事业',
@@ -2986,8 +3285,6 @@ extension on TranslationsZh {
 			'extracted.role' => '角色',
 			'extracted.choose_from_gallery' => '从图库中选择',
 			'extracted.phone_number' => '电话号码',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.user' => '用户',
 			'extracted.account' => '帐户',
 			'extracted.appearance' => '外貌',
@@ -3164,8 +3461,11 @@ extension on TranslationsZh {
 			'extracted.soft_delete' => '软删除',
 			'extracted.permanent_delete' => '永久删除',
 			'extracted.system_appearance' => '跟随系统',
-			'control.title' => '大学管理',
-			'control.subtitle' => '您获授权的教学与行政工作区',
+			'extracted.mark_all_as_read' => '全部标为已读',
+			'extracted.read' => '已读',
+			'extracted.unread' => '未读',
+			'extracted.profile_saved_successfully' => '个人资料已保存。',
+			'extracted.profile_photo_updated' => '头像已更新。',
 			'messaging.title' => '聊天',
 			'messaging.no_conversations' => '你的对话会显示在这里。',
 			'messaging.unavailable' => '此对话不可用，或你已不再是成员。',
@@ -3175,6 +3475,10 @@ extension on TranslationsZh {
 			'messaging.load_older' => '加载更早的消息',
 			'messaging.refresh' => '刷新消息',
 			'messaging.load_more' => '加载更多对话',
+			'messaging.unread' => '未读',
+			'messaging.you' => '你',
+			'messaging.info_unavailable' => '会话信息不可用。',
+			'messaging.participant_count' => ({required Object count}) => '成员：${count}',
 			_ => null,
 		};
 	}

@@ -1,39 +1,33 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:horus/features/home/presentation/screens/home_screen.dart';
-import 'package:horus/features/home/presentation/screens/control_dashboard_screen.dart';
 import 'package:horus/features/students/presentation/screens/digital_id_screen.dart';
-import 'package:horus/features/students/presentation/screens/student_dashboard_screen.dart';
 
 import 'package:horus/features/colleges/presentation/screens/college_portal_screen.dart';
 import 'package:horus/core/constants/colleges_data.dart';
+import 'package:horus/core/router/route_arguments.dart';
 
 final List<RouteBase> homeRoutes = [
-  GoRoute(
-    path: '/control',
-    builder: (context, state) => const ControlDashboardScreen(),
-  ),
-  GoRoute(
-    path: '/dashboard',
-    builder: (context, state) => const DashboardScreen(),
-  ),
-  GoRoute(path: '/home', builder: (context, state) => const HomeScreen()),
+  // Retain deep-link paths as thin, capability-guarded compatibility aliases.
+  // The global route guard checks the old route contract before these redirects.
+  GoRoute(path: '/control', redirect: (context, state) => '/university'),
+  GoRoute(path: '/dashboard', redirect: (context, state) => '/university'),
+  GoRoute(path: '/home', redirect: (context, state) => '/feed'),
   GoRoute(
     path: '/digital-id',
     builder: (context, state) {
-      final extras = state.extra as Map<String, dynamic>? ?? {};
-      return DigitalIDScreen(studentData: extras);
+      final extras = routeExtraMap(state) ?? const <String, Object?>{};
+      return DigitalIDScreen(studentData: <String, dynamic>{...extras});
     },
   ),
   GoRoute(
     path: '/college-portal',
     builder: (context, state) {
-      final college = state.extra as StaticCollegeData?;
+      final key = state.uri.queryParameters['collegeKey'];
+      final college =
+          routeExtra<StaticCollegeData>(state) ??
+          allColleges.where((college) => college.id == key).firstOrNull;
 
       if (college == null) {
-        return const Scaffold(
-          body: Center(child: Text('Navigation error: missing data')),
-        );
+        return const RouteArgumentRecoveryScreen();
       }
       return CollegePortalScreen(college: college);
     },

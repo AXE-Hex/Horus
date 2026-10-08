@@ -7,6 +7,9 @@ import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/data/repositories/academic_repository.dart';
 import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
+import 'package:horus/shared/widgets/app_button.dart';
+import 'package:horus/shared/widgets/app_text_field.dart';
+import 'package:horus/shared/widgets/horus_dialog.dart';
 
 final _uploadCoursesProvider = FutureProvider.autoDispose<List<Course>>((ref) {
   final user = ref.watch(authControllerProvider).user;
@@ -15,7 +18,10 @@ final _uploadCoursesProvider = FutureProvider.autoDispose<List<Course>>((ref) {
 });
 
 class CourseFileUploadDialog extends ConsumerStatefulWidget {
-  const CourseFileUploadDialog({super.key});
+  const CourseFileUploadDialog({super.key, this.courseId, this.courseCode});
+
+  final String? courseId;
+  final String? courseCode;
   @override
   ConsumerState<CourseFileUploadDialog> createState() =>
       _CourseFileUploadDialogState();
@@ -28,6 +34,12 @@ class _CourseFileUploadDialogState
   String? _courseId;
   String? _error;
   bool _busy = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _courseId = widget.courseId;
+  }
 
   @override
   void dispose() {
@@ -90,62 +102,74 @@ class _CourseFileUploadDialogState
 
   @override
   Widget build(BuildContext context) {
-    final courses = ref.watch(_uploadCoursesProvider);
+    final coursePicker = widget.courseId == null;
+    final courses = coursePicker ? ref.watch(_uploadCoursesProvider) : null;
+    final theme = Theme.of(context);
     return PopScope(
       canPop: !_busy,
-      child: AlertDialog(
+      child: HorusDialog(
         title: Text(t.academic.upload_new_file),
         content: SizedBox(
-          width: 420,
+          width: 320,
           child: SingleChildScrollView(
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                courses.when(
-                  loading: () => const LinearProgressIndicator(),
-                  error: (_, _) => Text(t.academic.error),
-                  data: (items) => items.isEmpty
-                      ? Text(t.academic.no_data)
-                      : DropdownButtonFormField<String>(
-                          isExpanded: true,
-                          decoration: InputDecoration(
-                            labelText: t.academic.courses,
-                          ),
-                          items: [
-                            for (final course in items)
-                              DropdownMenuItem(
-                                value: course.id,
-                                child: Text(
-                                  course.code,
-                                  overflow: TextOverflow.ellipsis,
+                if (coursePicker)
+                  courses!.when(
+                    loading: () => const LinearProgressIndicator(),
+                    error: (_, _) => Text(t.academic.error),
+                    data: (items) => items.isEmpty
+                        ? Text(t.academic.no_data)
+                        : DropdownButtonFormField<String>(
+                            isExpanded: true,
+                            decoration: InputDecoration(
+                              labelText: t.academic.courses,
+                            ),
+                            items: [
+                              for (final course in items)
+                                DropdownMenuItem(
+                                  value: course.id,
+                                  child: Text(
+                                    course.code,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
-                              ),
-                          ],
-                          onChanged: _busy
-                              ? null
-                              : (value) => setState(() => _courseId = value),
-                        ),
-                ),
+                            ],
+                            onChanged: _busy
+                                ? null
+                                : (value) => setState(() => _courseId = value),
+                          ),
+                  )
+                else
+                  InputDecorator(
+                    decoration: InputDecoration(labelText: t.academic.courses),
+                    child: Text(widget.courseCode ?? t.academic.courses),
+                  ),
                 const SizedBox(height: AppSpacing.lg),
-                TextField(
+                HorusTextField(
+                  label: t.academic.file_title,
                   controller: _title,
                   enabled: !_busy,
-                  decoration: InputDecoration(labelText: t.academic.file_title),
+                  onChanged: (_) => setState(() {}),
                 ),
                 const SizedBox(height: AppSpacing.lg),
                 OutlinedButton.icon(
                   onPressed: _busy ? null : _pickFile,
                   icon: const Icon(Icons.attach_file),
-                  label: Text(_file?.name ?? t.academic.select_file),
+                  label: Text(
+                    _file?.name ?? t.academic.file_will_be_uploaded_to_cloud,
+                    overflow: TextOverflow.ellipsis,
+                  ),
                 ),
                 if (_error != null)
                   Padding(
                     padding: const EdgeInsets.only(top: AppSpacing.md),
                     child: Text(
                       _error!,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.error,
                       ),
                     ),
                   ),
@@ -159,11 +183,17 @@ class _CourseFileUploadDialogState
             onPressed: _busy ? null : () => Navigator.pop(context),
             child: Text(t.academic.cancel),
           ),
-          FilledButton(
-            onPressed: _busy || _file == null || _courseId == null
+          HorusButton(
+            expandToFill: false,
+            isLoading: _busy,
+            onPressed:
+                _busy ||
+                    _file == null ||
+                    _courseId == null ||
+                    _title.text.trim().isEmpty
                 ? null
                 : _upload,
-            child: Text(t.academic.upload),
+            text: t.academic.upload,
           ),
         ],
       ),

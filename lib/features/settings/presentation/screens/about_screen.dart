@@ -1,174 +1,109 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/horus_app_bar.dart';
 
-class AboutScreen extends ConsumerWidget {
+class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final body = CustomScrollView(
-      physics: const BouncingScrollPhysics(),
-      slivers: [
-        GlassSliverAppBar(
-          expandedHeight: 120,
-          pinned: true,
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            icon: const Icon(LucideIcons.arrowLeft),
-            onPressed: () => context.pop(),
+  Widget build(BuildContext context) => HorusPageScaffold(
+    maxContentWidth: AppLayout.readingWidth,
+    appBar: HorusAppBar(title: Text(t.settings.about_app)),
+    body: ListView(
+      children: [
+        Center(
+          child: Image.asset(
+            Theme.of(context).brightness == Brightness.dark
+                ? 'assets/images/Logo_dark.png'
+                : 'assets/images/Logo_light.png',
+            width: 96,
+            height: 96,
+            fit: BoxFit.contain,
           ),
-          title: Text(
-            t.settings.about_app,
-            style: TextStyle(
-              fontWeight: FontWeight.bold,
-              color: Theme.of(context).primaryColor,
-            ),
-          ),
-          centerTitle: true,
         ),
-        SliverPadding(
-          padding: const EdgeInsets.all(24),
-          sliver: SliverList(
-            delegate: SliverChildListDelegate([
-              Center(
-                child: Image.asset(
-                  Theme.of(context).brightness == Brightness.dark
-                      ? 'assets/images/Logo_dark.png'
-                      : 'assets/images/Logo_light.png',
-                  width: 120,
-                  height: 120,
-                  fit: BoxFit.contain,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Center(
-                child: Text(
-                  'Horus Portal',
-                  style: TextStyle(
-                    fontSize: 28,
-                    fontWeight: FontWeight.bold,
-                    color: Theme.of(context).primaryColor,
-                  ),
-                ),
-              ),
-              Center(
-                child: Text(
-                  'v1.0.0',
-                  style: TextStyle(
-                    fontSize: 14,
-                    color: Theme.of(context).hintColor,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 32),
-
-              GlassContainer(
-                borderRadius: BorderRadius.circular(20),
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _buildInfoRow(
-                      context,
-                      LucideIcons.building2,
-                      t.settings.university,
-                      t.settings.horus_university,
-                    ),
-                    const Divider(height: 24),
-                    _buildInfoRow(
-                      context,
-                      LucideIcons.users,
-                      t.settings.developer,
-                      'Developed and led by Axe under GT',
-                    ),
-                    const Divider(height: 24),
-                    _buildInfoRow(
-                      context,
-                      LucideIcons.smartphone,
-                      t.settings.platform,
-                      'Flutter / Dart',
-                    ),
-                    const Divider(height: 24),
-                    _buildInfoRow(
-                      context,
-                      LucideIcons.database,
-                      t.settings.backend,
-                      'Supabase',
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 24),
-
-              GlassContainer(
-                borderRadius: BorderRadius.circular(20),
-                padding: const EdgeInsets.all(20),
-                child: Text(
-                  t.settings.hue_portal_is_a_comprehensive_,
-                  style: TextStyle(
-                    fontSize: 14,
-                    height: 1.6,
-                    color: Theme.of(
-                      context,
-                    ).textTheme.bodyMedium?.color?.withValues(alpha: 0.8),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 24),
-
-              Center(
-                child: Text(
-                  '© 2026 Horus University. All rights reserved.',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Theme.of(context).hintColor,
-                  ),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-              const SizedBox(height: 40),
-            ]),
+        const SizedBox(height: AppSpacing.md),
+        Center(
+          child: Text(
+            t.settings.horus_university,
+            style: Theme.of(context).textTheme.headlineSmall,
           ),
+        ),
+        Center(
+          child: Text('v1.0.0', style: Theme.of(context).textTheme.bodySmall),
+        ),
+        const SizedBox(height: AppSpacing.xl),
+        HorusCard(
+          child: Column(
+            children: [
+              _infoRow(
+                context,
+                Icons.account_balance_outlined,
+                t.settings.university,
+                t.settings.horus_university,
+              ),
+              const Divider(height: AppSpacing.xxl),
+              _infoRow(
+                context,
+                Icons.groups_outlined,
+                t.settings.developer,
+                'Developed and led by Axe under GT',
+              ),
+              const Divider(height: AppSpacing.xxl),
+              _infoRow(
+                context,
+                Icons.smartphone_outlined,
+                t.settings.platform,
+                'Flutter / Dart',
+              ),
+              const Divider(height: AppSpacing.xxl),
+              _infoRow(
+                context,
+                Icons.storage_outlined,
+                t.settings.backend,
+                'Supabase',
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        HorusCard(
+          child: Text(
+            t.settings.horus_app_description,
+            style: Theme.of(context).textTheme.bodyMedium,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.lg),
+        Text(
+          '© 2026 GT. All rights reserved.',
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.bodySmall,
         ),
       ],
-    );
+    ),
+  );
 
-    return Scaffold(body: body);
-  }
-
-  Widget _buildInfoRow(
+  Widget _infoRow(
     BuildContext context,
     IconData icon,
     String label,
     String value,
-  ) {
-    return Row(
-      children: [
-        Icon(icon, size: 20, color: Theme.of(context).primaryColor),
-        const SizedBox(width: 12),
-        Column(
+  ) => Row(
+    children: [
+      Icon(icon, color: Theme.of(context).colorScheme.primary),
+      const SizedBox(width: AppSpacing.md),
+      Expanded(
+        child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 12,
-                color: Theme.of(context).hintColor,
-              ),
-            ),
-            Text(
-              value,
-              style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-            ),
+            Text(label, style: Theme.of(context).textTheme.bodySmall),
+            Text(value, style: Theme.of(context).textTheme.titleSmall),
           ],
         ),
-      ],
-    );
-  }
+      ),
+    ],
+  );
 }

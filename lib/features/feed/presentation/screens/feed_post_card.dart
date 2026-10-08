@@ -8,9 +8,26 @@ class _PostCard extends ConsumerStatefulWidget {
   ConsumerState<_PostCard> createState() => _PostCardState();
 }
 
-class _PostCardState extends ConsumerState<_PostCard> {
+class _PostCardState extends ConsumerState<_PostCard>
+    with SingleTickerProviderStateMixin {
   bool _isLiking = false;
+  late AnimationController _likeAnim;
   bool _expanded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _likeAnim = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 300),
+    );
+  }
+
+  @override
+  void dispose() {
+    _likeAnim.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -23,8 +40,8 @@ class _PostCardState extends ConsumerState<_PostCard> {
 
     final senderName = isCollegePost
         ? (isArabic ? widget.post.collegeNameAr : widget.post.collegeNameEn) ??
-              'College'
-        : widget.post.authorName ?? 'Unknown';
+              t.feed.collegeFallback
+        : widget.post.authorName ?? t.feed.userFallback;
 
     final subLabel = widget.post.departmentId != null
         ? (isArabic
@@ -52,22 +69,9 @@ class _PostCardState extends ConsumerState<_PostCard> {
       }
     }
 
-    return Container(
-      margin: const EdgeInsets.fromLTRB(12, 4, 12, 12),
-      decoration: BoxDecoration(
-        color: isDark ? _kSurface : AppColors.warmWhite,
-        border: Border.all(
-          color: isDark ? Colors.white.withValues(alpha: 0.08) : _kBorderLight,
-        ),
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: isDark ? 0.10 : 0.035),
-            blurRadius: 12,
-            offset: const Offset(0, 3),
-          ),
-        ],
-      ),
+    return HorusCard(
+      margin: const EdgeInsetsDirectional.only(bottom: AppSpacing.sm),
+      padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -75,7 +79,10 @@ class _PostCardState extends ConsumerState<_PostCard> {
           if (isAnnouncement)
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: 6,
+              ),
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
@@ -92,8 +99,8 @@ class _PostCardState extends ConsumerState<_PostCard> {
                   Icon(LucideIcons.megaphone, color: _kGold, size: 14),
                   const SizedBox(width: 6),
                   Text(
-                    t.home.post_announcement,
-                    style: TextStyle(
+                    t.feed.officialAnnouncement,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: _kGold,
                       fontSize: 12,
                       fontWeight: FontWeight.w700,
@@ -106,7 +113,12 @@ class _PostCardState extends ConsumerState<_PostCard> {
 
           // ── Author Header ────────────────────────────────────────────────
           Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 12, 10),
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.lg,
+              14,
+              AppSpacing.md,
+              AppSpacing.itemSpacing,
+            ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -114,7 +126,6 @@ class _PostCardState extends ConsumerState<_PostCard> {
                   avatarUrl: widget.post.authorAvatarUrl,
                   name: senderName,
                   radius: 22,
-                  isDark: isDark,
                   isOrg: isCollegePost,
                 ),
                 const SizedBox(width: 12),
@@ -127,13 +138,14 @@ class _PostCardState extends ConsumerState<_PostCard> {
                           Flexible(
                             child: Text(
                               senderName,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                fontSize: 15,
-                                color: isDark
-                                    ? Colors.white
-                                    : const Color(0xFF0F172A),
-                              ),
+                              style: Theme.of(context).textTheme.titleMedium
+                                  ?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 15,
+                                    color: isDark
+                                        ? AppColors.white
+                                        : AppColors.darkBackground,
+                                  ),
                               overflow: TextOverflow.ellipsis,
                             ),
                           ),
@@ -149,7 +161,7 @@ class _PostCardState extends ConsumerState<_PostCard> {
                               ),
                               child: const Icon(
                                 Icons.check,
-                                color: Colors.white,
+                                color: AppColors.white,
                                 size: 10,
                               ),
                             ),
@@ -167,10 +179,7 @@ class _PostCardState extends ConsumerState<_PostCard> {
                             const SizedBox(width: 6),
                           ] else if (widget.post.authorRole != null) ...[
                             _RoleChip(
-                              label: _roleLabel(
-                                widget.post.authorRole!,
-                                isArabic,
-                              ),
+                              label: _roleLabel(widget.post.authorRole!),
                               color: _roleColor(widget.post.authorRole!),
                               isDark: isDark,
                             ),
@@ -178,12 +187,15 @@ class _PostCardState extends ConsumerState<_PostCard> {
                           ],
                           Text(
                             timeago.format(widget.post.createdAt),
-                            style: TextStyle(
-                              color: isDark
-                                  ? Colors.white.withValues(alpha: 0.38)
-                                  : Colors.black.withValues(alpha: 0.38),
-                              fontSize: 11,
-                            ),
+                            style: Theme.of(context).textTheme.bodyMedium
+                                ?.copyWith(
+                                  color: isDark
+                                      ? AppColors.white.withValues(alpha: 0.38)
+                                      : AppColors.neutral900.withValues(
+                                          alpha: 0.38,
+                                        ),
+                                  fontSize: 11,
+                                ),
                           ),
                         ],
                       ),
@@ -191,10 +203,22 @@ class _PostCardState extends ConsumerState<_PostCard> {
                   ),
                 ),
                 if (isAuthor)
-                  _OptionsMenu(
-                    post: widget.post,
-                    isDark: isDark,
-                    isArabic: isArabic,
+                  _OptionsMenu(post: widget.post, isDark: isDark)
+                else
+                  IconButton(
+                    onPressed: null,
+                    tooltip: t.feed.nonAuthorOptionsUnavailable,
+                    constraints: const BoxConstraints(
+                      minWidth: AppLayout.minimumTouchTarget,
+                      minHeight: AppLayout.minimumTouchTarget,
+                    ),
+                    icon: Icon(
+                      LucideIcons.moreHorizontal,
+                      size: 18,
+                      color: isDark
+                          ? AppColors.white.withValues(alpha: 0.38)
+                          : AppColors.neutral900.withValues(alpha: 0.38),
+                    ),
                   ),
               ],
             ),
@@ -203,18 +227,23 @@ class _PostCardState extends ConsumerState<_PostCard> {
           // ── Content ──────────────────────────────────────────────────────
           if (content.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                0,
+                AppSpacing.lg,
+                AppSpacing.md,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     displayContent,
-                    style: TextStyle(
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontSize: 15,
                       height: 1.55,
                       color: isDark
-                          ? Colors.white.withValues(alpha: 0.87)
-                          : const Color(0xFF1E293B),
+                          ? AppColors.white.withValues(alpha: 0.87)
+                          : AppColors.neutral800,
                     ),
                   ),
                   if (isLong) ...[
@@ -222,10 +251,8 @@ class _PostCardState extends ConsumerState<_PostCard> {
                     GestureDetector(
                       onTap: () => setState(() => _expanded = !_expanded),
                       child: Text(
-                        _expanded
-                            ? (isArabic ? 'عرض أقل' : 'Show less')
-                            : (isArabic ? 'عرض المزيد' : 'See more'),
-                        style: TextStyle(
+                        _expanded ? t.feed.showLess : t.feed.showMore,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: _kPrimary,
@@ -240,7 +267,12 @@ class _PostCardState extends ConsumerState<_PostCard> {
           // ── Link Preview ─────────────────────────────────────────────────
           if (extractedLink != null && widget.post.mediaUrls.isEmpty)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.lg,
+                0,
+                AppSpacing.lg,
+                AppSpacing.md,
+              ),
               child: LinkPreviewWidget(url: extractedLink),
             ),
 
@@ -256,7 +288,10 @@ class _PostCardState extends ConsumerState<_PostCard> {
           // ── Stats Bar ────────────────────────────────────────────────────
           if (widget.post.likesCount > 0 || widget.post.commentsCount > 0)
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.sm,
+              ),
               child: Row(
                 children: [
                   if (widget.post.likesCount > 0)
@@ -271,31 +306,34 @@ class _PostCardState extends ConsumerState<_PostCard> {
                           ),
                           child: const Icon(
                             Icons.favorite,
-                            color: Colors.white,
+                            color: AppColors.white,
                             size: 10,
                           ),
                         ),
                         const SizedBox(width: 4),
                         Text(
                           '${widget.post.likesCount}',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: isDark
-                                ? Colors.white.withValues(alpha: 0.38)
-                                : Colors.black.withValues(alpha: 0.38),
-                          ),
+                          style: Theme.of(context).textTheme.bodyMedium
+                              ?.copyWith(
+                                fontSize: 12,
+                                color: isDark
+                                    ? AppColors.white.withValues(alpha: 0.38)
+                                    : AppColors.neutral900.withValues(
+                                        alpha: 0.38,
+                                      ),
+                              ),
                         ),
                       ],
                     ),
                   const Spacer(),
                   if (widget.post.commentsCount > 0)
                     Text(
-                      '${widget.post.commentsCount} ${isArabic ? 'تعليق' : 'comments'}',
-                      style: TextStyle(
+                      '${widget.post.commentsCount} ${t.feed.comments}',
+                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         fontSize: 12,
                         color: isDark
-                            ? Colors.white.withValues(alpha: 0.38)
-                            : Colors.black.withValues(alpha: 0.38),
+                            ? AppColors.white.withValues(alpha: 0.38)
+                            : AppColors.neutral900.withValues(alpha: 0.38),
                       ),
                     ),
                 ],
@@ -306,13 +344,16 @@ class _PostCardState extends ConsumerState<_PostCard> {
           Divider(
             height: 1,
             color: isDark
-                ? Colors.white.withValues(alpha: 0.06)
+                ? AppColors.white.withValues(alpha: 0.06)
                 : _kBorderLight,
           ),
 
           // ── Action Buttons ───────────────────────────────────────────────
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 2),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.xs,
+              vertical: 2,
+            ),
             child: Row(
               children: [
                 Expanded(
@@ -320,7 +361,7 @@ class _PostCardState extends ConsumerState<_PostCard> {
                     icon: widget.post.isLiked
                         ? Icons.favorite_rounded
                         : Icons.favorite_border_rounded,
-                    label: isArabic ? 'إعجاب' : 'Like',
+                    label: t.feed.like,
                     color: widget.post.isLiked ? _kDanger : null,
                     isDark: isDark,
                     onTap: _handleLike,
@@ -330,9 +371,18 @@ class _PostCardState extends ConsumerState<_PostCard> {
                 Expanded(
                   child: _ActionButton(
                     icon: LucideIcons.messageSquare,
-                    label: isArabic ? 'تعليق' : 'Comment',
+                    label: t.feed.comment,
                     isDark: isDark,
                     onTap: _showComments,
+                  ),
+                ),
+                Expanded(
+                  child: _ActionButton(
+                    icon: LucideIcons.share2,
+                    label: t.feed.share,
+                    tooltip: t.feed.shareUnavailable,
+                    isDark: isDark,
+                    onTap: null,
                   ),
                 ),
               ],
@@ -352,27 +402,26 @@ class _PostCardState extends ConsumerState<_PostCard> {
   }
 
   void _showComments() {
-    showModalBottomSheet(
+    showHorusBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
       useSafeArea: true,
       builder: (_) => _CommentSheet(post: widget.post),
     );
   }
 
-  String _roleLabel(UserRole role, bool isArabic) {
+  String _roleLabel(UserRole role) {
     switch (role) {
       case UserRole.rector:
-        return isArabic ? 'رئيس الجامعة' : 'Rector';
+        return t.feed.roleRector;
       case UserRole.dean:
-        return isArabic ? 'العميد' : 'Dean';
+        return t.feed.roleDean;
       case UserRole.professor:
-        return isArabic ? 'أستاذ' : 'Professor';
+        return t.feed.roleProfessor;
       case UserRole.teachingAssistant:
-        return isArabic ? 'معيد' : 'TA';
+        return t.feed.roleTa;
       default:
-        return isArabic ? 'طالب' : 'Student';
+        return t.feed.roleStudent;
     }
   }
 
@@ -381,13 +430,13 @@ class _PostCardState extends ConsumerState<_PostCard> {
       case UserRole.rector:
         return _kGold;
       case UserRole.dean:
-        return const Color(0xFFF97316);
+        return AppColors.warning;
       case UserRole.professor:
         return _kPrimary;
       case UserRole.teachingAssistant:
-        return const Color(0xFF10B981);
+        return AppColors.success;
       default:
-        return Colors.grey;
+        return AppColors.neutral500;
     }
   }
 }
@@ -398,8 +447,9 @@ class _ActionButton extends StatelessWidget {
   final String label;
   final Color? color;
   final bool isDark;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final bool isLoading;
+  final String? tooltip;
 
   const _ActionButton({
     required this.icon,
@@ -408,6 +458,7 @@ class _ActionButton extends StatelessWidget {
     required this.onTap,
     this.color,
     this.isLoading = false,
+    this.tooltip,
   });
 
   @override
@@ -415,34 +466,50 @@ class _ActionButton extends StatelessWidget {
     final c =
         color ??
         (isDark
-            ? Colors.white.withValues(alpha: 0.54)
-            : Colors.black.withValues(alpha: 0.45));
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(8),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            if (isLoading)
-              SizedBox(
-                width: 16,
-                height: 16,
-                child: CircularProgressIndicator(strokeWidth: 1.5, color: c),
-              )
-            else
-              Icon(icon, size: 18, color: c),
-            const SizedBox(width: 6),
-            Text(
-              label,
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: c,
+            ? AppColors.white.withValues(alpha: 0.54)
+            : AppColors.neutral900.withValues(alpha: 0.45));
+    return Tooltip(
+      message: tooltip ?? label,
+      child: Semantics(
+        button: true,
+        enabled: onTap != null,
+        label: label,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(AppRadius.xs),
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(
+              minHeight: AppLayout.minimumTouchTarget,
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (isLoading)
+                    SizedBox(
+                      width: 16,
+                      height: 16,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 1.5,
+                        color: c,
+                      ),
+                    )
+                  else
+                    Icon(icon, size: 18, color: c),
+                  const SizedBox(width: 6),
+                  Text(
+                    label,
+                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: c,
+                    ),
+                  ),
+                ],
               ),
             ),
-          ],
+          ),
         ),
       ),
     );
@@ -470,7 +537,7 @@ class _RoleChip extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: TextStyle(
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
           color: color,
           fontSize: 10,
           fontWeight: FontWeight.w700,

@@ -28,7 +28,7 @@ jobs:
       - name: Install Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
-          flutter-version: 3.44.4
+          flutter-version: 3.47.6
           channel: stable
           cache: true
 
@@ -110,6 +110,9 @@ jobs:
       - name: Run pgTAP authorization and contract tests
         run: supabase test db --local
 
+      - name: Verify role and route capability matrix
+        run: python3 scripts/database/verify_role_route_matrix.py
+
       - name: Lint local schema
         run: supabase db lint --local
 
@@ -136,7 +139,7 @@ jobs:
       - name: Install Flutter
         uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
-          flutter-version: 3.44.4
+          flutter-version: 3.47.6
           channel: stable
           cache: true
 

@@ -45,7 +45,6 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsOnboardingDe onboarding = _TranslationsOnboardingDe._(_root);
 	@override late final _TranslationsAuthDe auth = _TranslationsAuthDe._(_root);
 	@override late final _TranslationsHomeDe home = _TranslationsHomeDe._(_root);
-	@override late final _TranslationsDashboardDe dashboard = _TranslationsDashboardDe._(_root);
 	@override late final _TranslationsSettingsDe settings = _TranslationsSettingsDe._(_root);
 	@override late final _TranslationsCollegesDe colleges = _TranslationsCollegesDe._(_root);
 	@override late final _TranslationsTranscriptDe transcript = _TranslationsTranscriptDe._(_root);
@@ -54,6 +53,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSubjectResultsDe subject_results = _TranslationsSubjectResultsDe._(_root);
 	@override late final _TranslationsActionPlanDe action_plan = _TranslationsActionPlanDe._(_root);
 	@override late final _TranslationsCoursesDe courses = _TranslationsCoursesDe._(_root);
+	@override late final _TranslationsCourseWorkspaceDe course_workspace = _TranslationsCourseWorkspaceDe._(_root);
 	@override late final _TranslationsScheduleDe schedule = _TranslationsScheduleDe._(_root);
 	@override late final _TranslationsExamScheduleDe exam_schedule = _TranslationsExamScheduleDe._(_root);
 	@override late final _TranslationsAttendanceDe attendance = _TranslationsAttendanceDe._(_root);
@@ -66,6 +66,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsTutorialsDe tutorials = _TranslationsTutorialsDe._(_root);
 	@override late final _TranslationsForumsDe forums = _TranslationsForumsDe._(_root);
 	@override late final _TranslationsFeedDe feed = _TranslationsFeedDe._(_root);
+	@override late final _TranslationsStaffRatingsDe staff_ratings = _TranslationsStaffRatingsDe._(_root);
 	@override late final _TranslationsProfessorDe professor = _TranslationsProfessorDe._(_root);
 	@override late final _TranslationsRolesDe roles = _TranslationsRolesDe._(_root);
 	@override late final _TranslationsAcademicDe academic = _TranslationsAcademicDe._(_root);
@@ -73,7 +74,6 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSharedDe shared = _TranslationsSharedDe._(_root);
 	@override late final _TranslationsStudentsDe students = _TranslationsStudentsDe._(_root);
 	@override late final _TranslationsExtractedDe extracted = _TranslationsExtractedDe._(_root);
-	@override late final _TranslationsControlDe control = _TranslationsControlDe._(_root);
 	@override late final _TranslationsMessagingDe messaging = _TranslationsMessagingDe._(_root);
 }
 
@@ -100,6 +100,27 @@ class _TranslationsNavigationDe extends TranslationsNavigationEn {
 	// Translations
 	@override String get more => 'Mehr';
 	@override String get university => 'Universität';
+	@override String get feed => 'Feed';
+	@override String get messages => 'Nachrichten';
+	@override String get courses => 'Kurse';
+	@override String get university_academic => 'Akademisches';
+	@override String get university_services => 'Dienste';
+	@override String get university_operations => 'Betrieb';
+	@override String get profile_identity => 'Identität';
+	@override String get profile_settings => 'Einstellungen';
+	@override String get profile_security => 'Sicherheit';
+	@override String get profile_help => 'Hilfe';
+	@override String get view_profile => 'Profil';
+	@override String get digital_id => 'Digitaler Ausweis';
+	@override String get active_sessions => 'Aktive Sitzungen';
+	@override String get about => 'Über';
+	@override String get app_navigation => 'Hauptnavigation';
+	@override String get destination_unavailable => 'Dieser Bereich ist mit Ihrem aktuellen Zugriff nicht verfügbar.';
+	@override String get advisor_assignments => 'Beraterzuweisungen';
+	@override String get university_academic_records => 'Akademische Unterlagen';
+	@override String get university_finance => 'Finanzen';
+	@override String get university_directory => 'Fakultäten und Fachbereiche';
+	@override String get university_scheduling => 'Planung';
 }
 
 // Path: welcome
@@ -160,6 +181,7 @@ class _TranslationsAuthDe extends TranslationsAuthEn {
 	@override late final _TranslationsAuthForgotPasswordDe forgot_password = _TranslationsAuthForgotPasswordDe._(_root);
 	@override String get back => 'Zurück';
 	@override String get choose_account_recovery_method => 'Wählen Sie die Methode zur Kontowiederherstellung';
+	@override late final _TranslationsAuthPasswordPolicyDe password_policy = _TranslationsAuthPasswordPolicyDe._(_root);
 }
 
 // Path: home
@@ -181,19 +203,6 @@ class _TranslationsHomeDe extends TranslationsHomeEn {
 	@override String get post_announcement => 'Ankündigung';
 }
 
-// Path: dashboard
-class _TranslationsDashboardDe extends TranslationsDashboardEn {
-	_TranslationsDashboardDe._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override late final _TranslationsDashboardIdCardDe id_card = _TranslationsDashboardIdCardDe._(_root);
-	@override late final _TranslationsDashboardSectionsDe sections = _TranslationsDashboardSectionsDe._(_root);
-	@override late final _TranslationsDashboardItemsDe items = _TranslationsDashboardItemsDe._(_root);
-	@override late final _TranslationsDashboardLabelsDe labels = _TranslationsDashboardLabelsDe._(_root);
-}
-
 // Path: settings
 class _TranslationsSettingsDe extends TranslationsSettingsEn {
 	_TranslationsSettingsDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -209,12 +218,11 @@ class _TranslationsSettingsDe extends TranslationsSettingsEn {
 	@override String get university => 'Horus-Universität';
 	@override String get developer => 'Entwickler';
 	@override String get horus_university => 'Horus-Universität – Ägypten';
-	@override String get password_must_be_at_least_6_ch => 'Das Passwort muss mindestens 6 Zeichen lang sein';
 	@override String get backend => 'Backend';
 	@override String get platform => 'Plattform';
 	@override String get change_password => 'Kennwort ändern';
 	@override String get user => 'Benutzer';
-	@override String get hue_portal_is_a_comprehensive_ => 'Horus Portal ist ein umfassendes intelligentes Universitätsverwaltungssystem.';
+	@override String get horus_app_description => 'Horus ist die offizielle Hochschul-App für akademische Dienste und das Campusleben.';
 	@override String get password_changed_successfully => 'Passwort erfolgreich geändert';
 	@override String get passwords_do_not_match => 'Passwörter stimmen nicht überein';
 	@override String get please_fill_all_fields => 'Bitte füllen Sie alle Felder aus';
@@ -356,10 +364,49 @@ class _TranslationsCoursesDe extends TranslationsCoursesEn {
 
 	// Translations
 	@override String get title => 'Meine Kurse';
+	@override String get no_courses_available => 'Derzeit sind keine Kurse verfügbar.';
 	@override String get enrolled => 'Eingeschrieben';
 	@override String get available => 'Verfügbar';
 	@override String get instructor => 'Dozent';
 	@override String get schedule => 'Zeitplan';
+}
+
+// Path: course_workspace
+class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
+	_TranslationsCourseWorkspaceDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get overview => 'Übersicht';
+	@override String get posts => 'Beiträge und Ankündigungen';
+	@override String get materials => 'Materialien und Dateien';
+	@override String get assignments => 'Aufgaben';
+	@override String get attendance => 'Anwesenheit';
+	@override String get grades => 'Noten';
+	@override String get schedule => 'Kurszeitplan';
+	@override String get exams => 'Kursprüfungen';
+	@override String get people => 'Personen';
+	@override String get groups => 'Gruppen und Abschnitte';
+	@override String get not_available => 'Dieser Kursbereich ist in der aktuellen Version nicht verfügbar.';
+	@override String get access_denied => 'Der Kurs ist nicht verfügbar oder du hast keinen Zugriff.';
+	@override String get no_announcements => 'Es gibt noch keine Kursankündigungen.';
+	@override String get no_materials => 'Es gibt noch keine Kursmaterialien.';
+	@override String get no_schedule => 'Für dieses Semester sind keine Kurstermine geplant.';
+	@override String get no_exams => 'Für dieses Semester sind keine Kursprüfungen geplant.';
+	@override String get upload_material => 'Material hochladen';
+	@override String get legacy_scope_notice => 'Diese Verwaltungsansichten verwenden dein Lehrprofil und filtern Datensätze noch nicht nach diesem Kurs.';
+	@override String get registered_section => 'Meine registrierte Gruppe und mein Abschnitt';
+	@override String get exam_midterm => 'Zwischenprüfung';
+	@override String get exam_final => 'Abschlussprüfung';
+	@override String get exam_quiz => 'Kurztest';
+	@override String get exam_makeup => 'Nachprüfung';
+	@override String get exam_unknown => 'Prüfung';
+	@override String get no_courses => 'Für dein Konto sind derzeit keine Kurse verfügbar.';
+	@override late final _TranslationsCourseWorkspaceS2GradesDe s2_grades = _TranslationsCourseWorkspaceS2GradesDe._(_root);
+	@override String get open_material => 'Datei öffnen';
+	@override String get download_material => 'Datei herunterladen';
+	@override String get file_action_failed => 'Die Datei konnte nicht geöffnet oder heruntergeladen werden. Versuche es erneut.';
 }
 
 // Path: schedule
@@ -552,6 +599,7 @@ class _TranslationsForumsDe extends TranslationsForumsEn {
 
 	// Translations
 	@override String get title => 'Foren';
+	@override String get no_forums => 'Es sind keine Foren verfügbar.';
 }
 
 // Path: feed
@@ -564,6 +612,67 @@ class _TranslationsFeedDe extends TranslationsFeedEn {
 	@override String get hours_ago => 'Vor Stunden';
 	@override String get likes => 'mag';
 	@override String get caption_sample => 'Dies ist eine Beispielbeschriftung für einen Beitrag';
+	@override String get title => 'Feed';
+	@override String get latestUpdates => 'Neueste Beiträge';
+	@override String get searchUnavailable => 'Die Beitragssuche ist noch nicht verfügbar';
+	@override String get filterUnavailable => 'Feed-Filter sind noch nicht verfügbar';
+	@override String get createPost => 'Beitrag erstellen';
+	@override String get addImage => 'Bilder hinzufügen';
+	@override String get addVideo => 'Video hinzufügen';
+	@override String get emptyTitle => 'Noch keine Beiträge';
+	@override String get emptyMessage => 'Teile als Erste:r etwas mit der Hochschulgemeinschaft.';
+	@override String get officialAnnouncement => 'Offizielle Mitteilung';
+	@override String get userFallback => 'Nutzer';
+	@override String get collegeFallback => 'Fakultät';
+	@override String get showMore => 'Mehr anzeigen';
+	@override String get showLess => 'Weniger anzeigen';
+	@override String get like => 'Gefällt mir';
+	@override String get comment => 'Kommentieren';
+	@override String get comments => 'Kommentare';
+	@override String get shareUnavailable => 'Teilen ist noch nicht verfügbar';
+	@override String get nonAuthorOptionsUnavailable => 'Optionen für diesen Beitrag sind nicht verfügbar.';
+	@override String get share => 'Teilen';
+	@override String get mediaUnavailable => 'Medien nicht verfügbar';
+	@override String get openMedia => 'Medien öffnen';
+	@override String get deletePostTitle => 'Beitrag löschen?';
+	@override String get deletePostConfirmation => 'Möchtest du diesen Beitrag wirklich löschen?';
+	@override String get commentsTitle => 'Kommentare';
+	@override String get noComments => 'Noch keine Kommentare';
+	@override String get firstComment => 'Schreibe den ersten Kommentar.';
+	@override String get addComment => 'Kommentar hinzufügen';
+	@override String get submitComment => 'Kommentar senden';
+	@override String get shareThoughts => 'Teile Neuigkeiten mit der Hochschulgemeinschaft …';
+	@override String get roleRector => 'Rektor:in';
+	@override String get roleDean => 'Dekan:in';
+	@override String get roleProfessor => 'Professor:in';
+	@override String get roleTa => 'Tutor:in';
+	@override String get roleStudent => 'Student:in';
+	@override String get postingAsAnnouncement => 'Als offizielle Mitteilung veröffentlichen';
+	@override String get publicAudience => 'Öffentlich';
+	@override String get asCollege => 'Als Fakultät';
+	@override String get mention => 'Erwähnen';
+	@override String get chooseCollege => 'Fakultät auswählen';
+	@override String get department => 'Fachbereich';
+	@override String get manualLinkHint => 'Link einfügen';
+	@override String get contentHint => 'Teile Neuigkeiten mit der Hochschulgemeinschaft …';
+	@override String get addToPost => 'Zum Beitrag hinzufügen';
+}
+
+// Path: staff_ratings
+class _TranslationsStaffRatingsDe extends TranslationsStaffRatingsEn {
+	_TranslationsStaffRatingsDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String experience_prompt({required Object name}) => 'Wie war Ihre Erfahrung mit ${name}?';
+	@override String get general_performance => 'Allgemeine Leistung';
+	@override String get general_performance_help => 'Lehrstil, Kommunikation und Verfügbarkeit.';
+	@override String get curriculum_quality => 'Qualität des Lehrplans';
+	@override String get curriculum_quality_help => 'Aktualität, Relevanz und Struktur der Materialien.';
+	@override String get optional_comments => 'Optionale Kommentare';
+	@override String get comment_hint => 'Weitere Details teilen...';
+	@override String rating_value({required Object rating}) => '${rating} von 5';
 }
 
 // Path: professor
@@ -573,7 +682,6 @@ class _TranslationsProfessorDe extends TranslationsProfessorEn {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
-	@override String get dashboard_title => 'Professor-Dashboard';
 	@override String welcome_back_name({required Object name}) => 'Willkommen zurück,${name}';
 	@override String uploaded_files_count({required Object count}) => 'Von${count}hochgeladene Dateien';
 	@override String announcement_to({required Object count}) => 'An${count}melden';
@@ -638,8 +746,8 @@ class _TranslationsAcademicDe extends TranslationsAcademicEn {
 	@override String get attendance_title => 'Teilnahme';
 	@override String get subject_results_title => 'Betreffergebnisse';
 	@override String get schedule_title => 'Zeitplan';
+	@override String get schedule_builder => 'Stundenplan-Generator';
 	@override String get exam_schedule_title => 'Prüfungsplan';
-	@override String get professor_dashboard => 'Professor-Dashboard';
 	@override String get tas => 'Lehrassistenten';
 	@override String get groups => 'Gruppen';
 	@override String get all_students => 'Alle Studenten';
@@ -1045,6 +1153,10 @@ class _TranslationsSharedDe extends TranslationsSharedEn {
 	@override String get no_new_notifications => 'Keine neuen Benachrichtigungen';
 	@override String get support_section => 'Unterstützung';
 	@override String get security_access => 'Sicherheitszugriff';
+	@override late final _TranslationsSharedTutorialGuidesDe tutorial_guides = _TranslationsSharedTutorialGuidesDe._(_root);
+	@override String get notifications_load_more => 'Weitere Benachrichtigungen laden';
+	@override String get notifications_retry => 'Benachrichtigungen erneut laden';
+	@override String get notifications_update_failed => 'Die Benachrichtigung konnte nicht aktualisiert werden. Versuche es erneut.';
 }
 
 // Path: students
@@ -1075,7 +1187,6 @@ class _TranslationsStudentsDe extends TranslationsStudentsEn {
 	@override String get neon_pulse_theme => 'Neonpuls';
 	@override String get aurora_theme => 'Aurora';
 	@override String get academic_section => 'Akademisch';
-	@override String get dashboard_title => 'Studenten-Dashboard';
 	@override String get enrollment_section => 'Einschreibung';
 	@override String get utilities_section => 'Dienstprogramme';
 	@override String get transcript => 'Transkript';
@@ -1331,17 +1442,11 @@ class _TranslationsExtractedDe extends TranslationsExtractedEn {
 	@override String permanently_delete_user_fullname_this_ca({required Object userFullName}) => '${userFullName}endgültig löschen? Dies kann nicht rückgängig gemacht werden!';
 	@override String get top_5 => 'Top 5 %';
 	@override String get system_appearance => 'System';
-}
-
-// Path: control
-class _TranslationsControlDe extends TranslationsControlEn {
-	_TranslationsControlDe._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override String get title => 'Universitätsverwaltung';
-	@override String get subtitle => 'Ihr autorisierter akademischer und administrativer Arbeitsbereich';
+	@override String get mark_all_as_read => 'Alle als gelesen markieren';
+	@override String get read => 'Gelesen';
+	@override String get unread => 'Ungelesen';
+	@override String get profile_saved_successfully => 'Profil erfolgreich gespeichert.';
+	@override String get profile_photo_updated => 'Profilbild aktualisiert.';
 }
 
 // Path: messaging
@@ -1360,6 +1465,10 @@ class _TranslationsMessagingDe extends TranslationsMessagingEn {
 	@override String get load_older => 'Ältere Nachrichten laden';
 	@override String get refresh => 'Nachrichten aktualisieren';
 	@override String get load_more => 'Weitere Chats laden';
+	@override String get unread => 'Ungelesen';
+	@override String get you => 'Du';
+	@override String get info_unavailable => 'Informationen zu dieser Unterhaltung sind nicht verfügbar.';
+	@override String participant_count({required Object count}) => 'Mitglieder: ${count}';
 }
 
 // Path: onboarding.language
@@ -1508,6 +1617,22 @@ class _TranslationsAuthForgotPasswordDe extends TranslationsAuthForgotPasswordEn
 	@override String get back_to_login => 'Zurück zum Anmelden';
 }
 
+// Path: auth.password_policy
+class _TranslationsAuthPasswordPolicyDe extends TranslationsAuthPasswordPolicyEn {
+	_TranslationsAuthPasswordPolicyDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get requirements => 'Verwende mindestens 12 Zeichen mit englischen Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen (zum Beispiel ! oder @).';
+	@override String get rejected => 'Der Server hat dieses Passwort abgelehnt. Wähle ein stärkeres Passwort, das die Anforderungen erfüllt.';
+	@override String get network_error => 'Das Passwort konnte nicht geändert werden. Prüfe deine Verbindung und versuche es erneut.';
+	@override String get rate_limited => 'Zu viele Anfragen. Warte einen Moment und versuche es erneut.';
+	@override String get sign_in_again => 'Melde dich erneut an, bevor du dein Passwort änderst.';
+	@override String get not_allowed => 'Du kannst dein Passwort derzeit nicht ändern. Wende dich an den Universitätssupport.';
+	@override String get update_failed => 'Das Passwort konnte nicht geändert werden. Versuche es erneut.';
+}
+
 // Path: home.tabs
 class _TranslationsHomeTabsDe extends TranslationsHomeTabsEn {
 	_TranslationsHomeTabsDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -1521,71 +1646,6 @@ class _TranslationsHomeTabsDe extends TranslationsHomeTabsEn {
 	@override String get profile => 'Profil';
 	@override String get student => 'Student';
 	@override String get colleges => 'Hochschulen';
-}
-
-// Path: dashboard.id_card
-class _TranslationsDashboardIdCardDe extends TranslationsDashboardIdCardEn {
-	_TranslationsDashboardIdCardDe._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override String get student_name => 'Studentenname';
-	@override String get college => 'Fakultät';
-	@override String get id => 'Studenten-ID';
-	@override String get gpa => 'Notendurchschnitt';
-	@override String get level => 'Stufe';
-	@override String get verified => 'Verifiziert';
-}
-
-// Path: dashboard.sections
-class _TranslationsDashboardSectionsDe extends TranslationsDashboardSectionsEn {
-	_TranslationsDashboardSectionsDe._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override String get academic => 'Akademisch';
-	@override String get enrollment => 'Einschreibung';
-	@override String get utilities => 'Dienstprogramme';
-}
-
-// Path: dashboard.items
-class _TranslationsDashboardItemsDe extends TranslationsDashboardItemsEn {
-	_TranslationsDashboardItemsDe._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override String get transcript => 'Transkript';
-	@override String get progress => 'Fortschritt';
-	@override String get action_plan => 'Aktionsplan';
-	@override String get subject_result => 'Ergebnis';
-	@override String get grades => 'Noten';
-	@override String get courses => 'Kurse';
-	@override String get registration => 'Registrierung';
-	@override String get invoices => 'Rechnungen';
-	@override String get payment => 'Zahlung';
-	@override String get tutorials => 'Tutorials';
-	@override String get security => 'Sicherheit';
-	@override String get forums => 'Foren';
-	@override String get support => 'Unterstützung';
-	@override String get notifications => 'Benachrichtigungen';
-	@override String get no_lectures => 'Keine Vorlesungen gefunden';
-	@override String get digital_id => 'Digitale ID';
-}
-
-// Path: dashboard.labels
-class _TranslationsDashboardLabelsDe extends TranslationsDashboardLabelsEn {
-	_TranslationsDashboardLabelsDe._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override String get university_name => 'UNIVERSITÄT VON HORUS';
-	@override String get id_short => 'AUSWEIS';
-	@override String get gpa_short => 'Notendurchschnitt';
-	@override String get level_short => 'LVL';
 }
 
 // Path: settings.sections
@@ -1792,6 +1852,78 @@ class _TranslationsAcademicProgressStatusDe extends TranslationsAcademicProgress
 	@override String get requirement_met => 'Anforderung erfüllt';
 }
 
+// Path: course_workspace.s2_grades
+class _TranslationsCourseWorkspaceS2GradesDe extends TranslationsCourseWorkspaceS2GradesEn {
+	_TranslationsCourseWorkspaceS2GradesDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Noteneingabe für Lehrkräfte in diesem Kurs und Semester. Studierendenergebnisse bleiben bis zu einer späteren S2-Phase nicht verfügbar.';
+	@override String get not_configured => 'Für diesen Kurs ist im aktuellen Semester kein Bewertungskontext eingerichtet.';
+	@override String get permission_denied => 'Sie haben keinen Zugriff auf diesen Bewertungskontext.';
+	@override String get load_error => 'Noten konnten nicht geladen werden. Bitte erneut versuchen.';
+	@override String get draft => 'Entwurf';
+	@override String get submitted => 'Eingereicht — Bearbeitung gesperrt';
+	@override String get returned => 'Zurückgegeben — Bearbeitung möglich';
+	@override String get published => 'Veröffentlicht — Bearbeitung gesperrt';
+	@override String get structure => 'Notenstruktur';
+	@override String get component => 'Komponente';
+	@override String get maximum => 'Maximalpunktzahl';
+	@override String get kind => 'Komponententyp';
+	@override String get standard => 'Standard';
+	@override String get final_exam => 'Abschlussprüfung';
+	@override String get add_component => 'Komponente hinzufügen';
+	@override String get update_component => 'Komponente speichern';
+	@override String get delete_component => 'Komponente löschen';
+	@override String get component_en => 'Komponentenname (Englisch)';
+	@override String get component_ar => 'Komponentenname (Arabisch)';
+	@override String get component_key => 'Komponentenschlüssel';
+	@override String get order => 'Anzeigereihenfolge';
+	@override String get total => 'Strukturgesamtwert';
+	@override String get student_marks => 'Studierendennoten';
+	@override String get not_entered => 'Nicht eingetragen';
+	@override String get absent => 'Abwesenheit bei Abschlussprüfung';
+	@override String get clear_absence => 'Abwesenheit aufheben';
+	@override String get save_marks => 'Noten speichern';
+	@override String get submit => 'Zur Dekansprüfung einreichen';
+	@override String get resubmit => 'Erneut zur Dekansprüfung einreichen';
+	@override String get submit_confirm => 'Alle Kurs- und Semesternoten einreichen? Die Bearbeitung wird gesperrt, bis der Dekan sie zurückgibt oder veröffentlicht.';
+	@override String get cancel => 'Abbrechen';
+	@override String get confirm => 'Einreichung bestätigen';
+	@override String get incomplete => 'Unvollständig — jede Komponentennote ist erforderlich oder eine autorisierte Prüfungsabwesenheit muss erfasst werden.';
+	@override String get ready => 'Vollständig';
+	@override String get invalid => 'Ungültig';
+	@override String get no_students => 'Keine genehmigten Studienversuche für diesen Kurs und dieses Semester.';
+	@override String get student => 'Studierende';
+	@override String get marks_saved => 'Noten wurden serverseitig gespeichert.';
+	@override String get structure_saved => 'Notenstruktur gespeichert.';
+	@override String get submitted_ok => 'Noten eingereicht. Bearbeitung ist gesperrt.';
+	@override String get invalid_precision => 'Es sind höchstens zwei Dezimalstellen zulässig.';
+	@override String get invalid_number => 'Geben Sie eine nicht negative Note innerhalb des Komponentenmaximums ein.';
+	@override String get server_error => 'Änderung konnte nicht gespeichert werden. Berechtigung und Werte prüfen und neu laden.';
+	@override String get reload => 'Neu laden';
+	@override String get preview => 'Servervorschau';
+	@override String get status => 'Prüfstatus';
+	@override String get gpa_preview_notice => 'Dies ist eine Entwurfsvorschau für Lehrkräfte, kein veröffentlichtes Ergebnis.';
+	@override String get locked => 'Dieser Bewertungskontext ist schreibgeschützt.';
+	@override String get no_context => 'Für diesen Kurs und dieses Semester sind noch keine Noten eingerichtet.';
+	@override String get select_student => 'Studierende auswählen';
+	@override String get student_total => 'Numerische Gesamtpunktzahl';
+	@override String get abs_status => 'Abwesenheit bei Abschlussprüfung erfasst';
+	@override String get future_student => 'Veröffentlichte Studierendennoten sind in einer späteren S2-Phase verfügbar.';
+	@override String get manage_structure => 'Struktur bearbeiten';
+	@override String get enter_marks => 'Noteneingabe';
+	@override String get save => 'Speichern';
+	@override String get edit => 'Bearbeiten';
+	@override String get remove => 'Entfernen';
+	@override String get not_classified => 'Für die Klassifizierung dieser Punktzahl ist eine spätere S2-Entscheidung erforderlich.';
+	@override String get batch_too_large => 'Speichern Sie höchstens 500 geänderte Noten gleichzeitig.';
+	@override String get manage_ta_access => 'TA-Zugriff verwalten';
+	@override String get no_assigned_tas => 'Diesem Kurs und Semester sind keine Lehrassistenten zugewiesen.';
+	@override String get ta_access_saved => 'Der Komponentenzugriff wurde aktualisiert.';
+}
+
 // Path: attendance.subjects
 class _TranslationsAttendanceSubjectsDe extends TranslationsAttendanceSubjectsEn {
 	_TranslationsAttendanceSubjectsDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -1919,6 +2051,21 @@ class _TranslationsRolesDescriptionsDe extends TranslationsRolesDescriptionsEn {
 	@override String get recruiter => 'Externe Rekrutierungsorganisation';
 }
 
+// Path: shared.tutorial_guides
+class _TranslationsSharedTutorialGuidesDe extends TranslationsSharedTutorialGuidesEn {
+	_TranslationsSharedTutorialGuidesDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Wähle einen Bereich, um seine Anleitung zu lesen und ihn zu öffnen. Die verfügbaren Bereiche richten sich nach deinen Kontoberechtigungen.';
+	@override String get feed => 'Lies Beiträge im Feed. Öffne einen Beitrag, um seine Kommentare zu lesen. Verfügbare Veröffentlichungsaktionen hängen von deinen Berechtigungen ab.';
+	@override String get messages => 'Öffne Nachrichten, um deine Unterhaltungen zu sehen. Wähle eine Unterhaltung, um den Verlauf zu lesen und eine Textnachricht zu senden.';
+	@override String get courses => 'Öffne Kurse und wähle einen Kurs, um seinen Arbeitsbereich zu betreten. Die verfügbaren Abschnitte zeigen Materialien, Stundenplan und erlaubte Kursaktivitäten.';
+	@override String get university => 'Öffne Universität für akademische Dienste, Unterlagen, Finanzen und Verzeichnis. Verfügbare Dienste und Vorgänge hängen von deinen Berechtigungen ab.';
+	@override String get more => 'Öffne Profil / Mehr für Konto, Einstellungen und Hilfe. Wähle unter Darstellung System, Hell oder Dunkel und unter Sprache die App-Sprache.';
+}
+
 // Path: onboarding.style.classic
 class _TranslationsOnboardingStyleClassicDe extends TranslationsOnboardingStyleClassicEn {
 	_TranslationsOnboardingStyleClassicDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -1967,6 +2114,27 @@ extension on TranslationsDe {
 			'common.back' => 'Zurück',
 			'navigation.more' => 'Mehr',
 			'navigation.university' => 'Universität',
+			'navigation.feed' => 'Feed',
+			'navigation.messages' => 'Nachrichten',
+			'navigation.courses' => 'Kurse',
+			'navigation.university_academic' => 'Akademisches',
+			'navigation.university_services' => 'Dienste',
+			'navigation.university_operations' => 'Betrieb',
+			'navigation.profile_identity' => 'Identität',
+			'navigation.profile_settings' => 'Einstellungen',
+			'navigation.profile_security' => 'Sicherheit',
+			'navigation.profile_help' => 'Hilfe',
+			'navigation.view_profile' => 'Profil',
+			'navigation.digital_id' => 'Digitaler Ausweis',
+			'navigation.active_sessions' => 'Aktive Sitzungen',
+			'navigation.about' => 'Über',
+			'navigation.app_navigation' => 'Hauptnavigation',
+			'navigation.destination_unavailable' => 'Dieser Bereich ist mit Ihrem aktuellen Zugriff nicht verfügbar.',
+			'navigation.advisor_assignments' => 'Beraterzuweisungen',
+			'navigation.university_academic_records' => 'Akademische Unterlagen',
+			'navigation.university_finance' => 'Finanzen',
+			'navigation.university_directory' => 'Fakultäten und Fachbereiche',
+			'navigation.university_scheduling' => 'Planung',
 			'welcome.title' => 'Willkommen bei Horus',
 			'welcome.subtitle' => 'Erleuchten Sie Ihre Welt mit bedeutungsvollen Verbindungen.',
 			'welcome.get_started' => 'Loslegen',
@@ -2058,6 +2226,13 @@ extension on TranslationsDe {
 			'auth.forgot_password.back_to_login' => 'Zurück zum Anmelden',
 			'auth.back' => 'Zurück',
 			'auth.choose_account_recovery_method' => 'Wählen Sie die Methode zur Kontowiederherstellung',
+			'auth.password_policy.requirements' => 'Verwende mindestens 12 Zeichen mit englischen Groß- und Kleinbuchstaben, einer Zahl und einem Sonderzeichen (zum Beispiel ! oder @).',
+			'auth.password_policy.rejected' => 'Der Server hat dieses Passwort abgelehnt. Wähle ein stärkeres Passwort, das die Anforderungen erfüllt.',
+			'auth.password_policy.network_error' => 'Das Passwort konnte nicht geändert werden. Prüfe deine Verbindung und versuche es erneut.',
+			'auth.password_policy.rate_limited' => 'Zu viele Anfragen. Warte einen Moment und versuche es erneut.',
+			'auth.password_policy.sign_in_again' => 'Melde dich erneut an, bevor du dein Passwort änderst.',
+			'auth.password_policy.not_allowed' => 'Du kannst dein Passwort derzeit nicht ändern. Wende dich an den Universitätssupport.',
+			'auth.password_policy.update_failed' => 'Das Passwort konnte nicht geändert werden. Versuche es erneut.',
 			'home.tabs.home' => 'Startseite',
 			'home.tabs.search' => 'Suche',
 			'home.tabs.notifications' => 'Benachrichtigungen',
@@ -2073,35 +2248,6 @@ extension on TranslationsDe {
 			'home.post_text' => 'Text',
 			'home.post_image' => 'Bild',
 			'home.post_announcement' => 'Ankündigung',
-			'dashboard.id_card.student_name' => 'Studentenname',
-			'dashboard.id_card.college' => 'Fakultät',
-			'dashboard.id_card.id' => 'Studenten-ID',
-			'dashboard.id_card.gpa' => 'Notendurchschnitt',
-			'dashboard.id_card.level' => 'Stufe',
-			'dashboard.id_card.verified' => 'Verifiziert',
-			'dashboard.sections.academic' => 'Akademisch',
-			'dashboard.sections.enrollment' => 'Einschreibung',
-			'dashboard.sections.utilities' => 'Dienstprogramme',
-			'dashboard.items.transcript' => 'Transkript',
-			'dashboard.items.progress' => 'Fortschritt',
-			'dashboard.items.action_plan' => 'Aktionsplan',
-			'dashboard.items.subject_result' => 'Ergebnis',
-			'dashboard.items.grades' => 'Noten',
-			'dashboard.items.courses' => 'Kurse',
-			'dashboard.items.registration' => 'Registrierung',
-			'dashboard.items.invoices' => 'Rechnungen',
-			'dashboard.items.payment' => 'Zahlung',
-			'dashboard.items.tutorials' => 'Tutorials',
-			'dashboard.items.security' => 'Sicherheit',
-			'dashboard.items.forums' => 'Foren',
-			'dashboard.items.support' => 'Unterstützung',
-			'dashboard.items.notifications' => 'Benachrichtigungen',
-			'dashboard.items.no_lectures' => 'Keine Vorlesungen gefunden',
-			'dashboard.items.digital_id' => 'Digitale ID',
-			'dashboard.labels.university_name' => 'UNIVERSITÄT VON HORUS',
-			'dashboard.labels.id_short' => 'AUSWEIS',
-			'dashboard.labels.gpa_short' => 'Notendurchschnitt',
-			'dashboard.labels.level_short' => 'LVL',
 			'settings.title' => 'Einstellungen',
 			'settings.sections.account' => 'Konto',
 			'settings.sections.display' => 'Anzeige',
@@ -2124,12 +2270,11 @@ extension on TranslationsDe {
 			'settings.university' => 'Horus-Universität',
 			'settings.developer' => 'Entwickler',
 			'settings.horus_university' => 'Horus-Universität – Ägypten',
-			'settings.password_must_be_at_least_6_ch' => 'Das Passwort muss mindestens 6 Zeichen lang sein',
 			'settings.backend' => 'Backend',
 			'settings.platform' => 'Plattform',
 			'settings.change_password' => 'Kennwort ändern',
 			'settings.user' => 'Benutzer',
-			'settings.hue_portal_is_a_comprehensive_' => 'Horus Portal ist ein umfassendes intelligentes Universitätsverwaltungssystem.',
+			'settings.horus_app_description' => 'Horus ist die offizielle Hochschul-App für akademische Dienste und das Campusleben.',
 			'settings.password_changed_successfully' => 'Passwort erfolgreich geändert',
 			'settings.passwords_do_not_match' => 'Passwörter stimmen nicht überein',
 			'settings.please_fill_all_fields' => 'Bitte füllen Sie alle Felder aus',
@@ -2299,10 +2444,102 @@ extension on TranslationsDe {
 			'action_plan.year_3' => 'Drittes Jahr',
 			'action_plan.year_4' => 'Viertes Jahr',
 			'courses.title' => 'Meine Kurse',
+			'courses.no_courses_available' => 'Derzeit sind keine Kurse verfügbar.',
 			'courses.enrolled' => 'Eingeschrieben',
 			'courses.available' => 'Verfügbar',
 			'courses.instructor' => 'Dozent',
 			'courses.schedule' => 'Zeitplan',
+			'course_workspace.overview' => 'Übersicht',
+			'course_workspace.posts' => 'Beiträge und Ankündigungen',
+			'course_workspace.materials' => 'Materialien und Dateien',
+			'course_workspace.assignments' => 'Aufgaben',
+			'course_workspace.attendance' => 'Anwesenheit',
+			'course_workspace.grades' => 'Noten',
+			'course_workspace.schedule' => 'Kurszeitplan',
+			'course_workspace.exams' => 'Kursprüfungen',
+			'course_workspace.people' => 'Personen',
+			'course_workspace.groups' => 'Gruppen und Abschnitte',
+			'course_workspace.not_available' => 'Dieser Kursbereich ist in der aktuellen Version nicht verfügbar.',
+			'course_workspace.access_denied' => 'Der Kurs ist nicht verfügbar oder du hast keinen Zugriff.',
+			'course_workspace.no_announcements' => 'Es gibt noch keine Kursankündigungen.',
+			'course_workspace.no_materials' => 'Es gibt noch keine Kursmaterialien.',
+			'course_workspace.no_schedule' => 'Für dieses Semester sind keine Kurstermine geplant.',
+			'course_workspace.no_exams' => 'Für dieses Semester sind keine Kursprüfungen geplant.',
+			'course_workspace.upload_material' => 'Material hochladen',
+			'course_workspace.legacy_scope_notice' => 'Diese Verwaltungsansichten verwenden dein Lehrprofil und filtern Datensätze noch nicht nach diesem Kurs.',
+			'course_workspace.registered_section' => 'Meine registrierte Gruppe und mein Abschnitt',
+			'course_workspace.exam_midterm' => 'Zwischenprüfung',
+			'course_workspace.exam_final' => 'Abschlussprüfung',
+			'course_workspace.exam_quiz' => 'Kurztest',
+			'course_workspace.exam_makeup' => 'Nachprüfung',
+			'course_workspace.exam_unknown' => 'Prüfung',
+			'course_workspace.no_courses' => 'Für dein Konto sind derzeit keine Kurse verfügbar.',
+			'course_workspace.s2_grades.intro' => 'Noteneingabe für Lehrkräfte in diesem Kurs und Semester. Studierendenergebnisse bleiben bis zu einer späteren S2-Phase nicht verfügbar.',
+			'course_workspace.s2_grades.not_configured' => 'Für diesen Kurs ist im aktuellen Semester kein Bewertungskontext eingerichtet.',
+			'course_workspace.s2_grades.permission_denied' => 'Sie haben keinen Zugriff auf diesen Bewertungskontext.',
+			'course_workspace.s2_grades.load_error' => 'Noten konnten nicht geladen werden. Bitte erneut versuchen.',
+			'course_workspace.s2_grades.draft' => 'Entwurf',
+			'course_workspace.s2_grades.submitted' => 'Eingereicht — Bearbeitung gesperrt',
+			'course_workspace.s2_grades.returned' => 'Zurückgegeben — Bearbeitung möglich',
+			'course_workspace.s2_grades.published' => 'Veröffentlicht — Bearbeitung gesperrt',
+			'course_workspace.s2_grades.structure' => 'Notenstruktur',
+			'course_workspace.s2_grades.component' => 'Komponente',
+			'course_workspace.s2_grades.maximum' => 'Maximalpunktzahl',
+			'course_workspace.s2_grades.kind' => 'Komponententyp',
+			'course_workspace.s2_grades.standard' => 'Standard',
+			'course_workspace.s2_grades.final_exam' => 'Abschlussprüfung',
+			'course_workspace.s2_grades.add_component' => 'Komponente hinzufügen',
+			'course_workspace.s2_grades.update_component' => 'Komponente speichern',
+			'course_workspace.s2_grades.delete_component' => 'Komponente löschen',
+			'course_workspace.s2_grades.component_en' => 'Komponentenname (Englisch)',
+			'course_workspace.s2_grades.component_ar' => 'Komponentenname (Arabisch)',
+			'course_workspace.s2_grades.component_key' => 'Komponentenschlüssel',
+			'course_workspace.s2_grades.order' => 'Anzeigereihenfolge',
+			'course_workspace.s2_grades.total' => 'Strukturgesamtwert',
+			'course_workspace.s2_grades.student_marks' => 'Studierendennoten',
+			'course_workspace.s2_grades.not_entered' => 'Nicht eingetragen',
+			'course_workspace.s2_grades.absent' => 'Abwesenheit bei Abschlussprüfung',
+			'course_workspace.s2_grades.clear_absence' => 'Abwesenheit aufheben',
+			'course_workspace.s2_grades.save_marks' => 'Noten speichern',
+			'course_workspace.s2_grades.submit' => 'Zur Dekansprüfung einreichen',
+			'course_workspace.s2_grades.resubmit' => 'Erneut zur Dekansprüfung einreichen',
+			'course_workspace.s2_grades.submit_confirm' => 'Alle Kurs- und Semesternoten einreichen? Die Bearbeitung wird gesperrt, bis der Dekan sie zurückgibt oder veröffentlicht.',
+			'course_workspace.s2_grades.cancel' => 'Abbrechen',
+			'course_workspace.s2_grades.confirm' => 'Einreichung bestätigen',
+			'course_workspace.s2_grades.incomplete' => 'Unvollständig — jede Komponentennote ist erforderlich oder eine autorisierte Prüfungsabwesenheit muss erfasst werden.',
+			'course_workspace.s2_grades.ready' => 'Vollständig',
+			'course_workspace.s2_grades.invalid' => 'Ungültig',
+			'course_workspace.s2_grades.no_students' => 'Keine genehmigten Studienversuche für diesen Kurs und dieses Semester.',
+			'course_workspace.s2_grades.student' => 'Studierende',
+			'course_workspace.s2_grades.marks_saved' => 'Noten wurden serverseitig gespeichert.',
+			'course_workspace.s2_grades.structure_saved' => 'Notenstruktur gespeichert.',
+			'course_workspace.s2_grades.submitted_ok' => 'Noten eingereicht. Bearbeitung ist gesperrt.',
+			'course_workspace.s2_grades.invalid_precision' => 'Es sind höchstens zwei Dezimalstellen zulässig.',
+			'course_workspace.s2_grades.invalid_number' => 'Geben Sie eine nicht negative Note innerhalb des Komponentenmaximums ein.',
+			'course_workspace.s2_grades.server_error' => 'Änderung konnte nicht gespeichert werden. Berechtigung und Werte prüfen und neu laden.',
+			'course_workspace.s2_grades.reload' => 'Neu laden',
+			'course_workspace.s2_grades.preview' => 'Servervorschau',
+			'course_workspace.s2_grades.status' => 'Prüfstatus',
+			'course_workspace.s2_grades.gpa_preview_notice' => 'Dies ist eine Entwurfsvorschau für Lehrkräfte, kein veröffentlichtes Ergebnis.',
+			'course_workspace.s2_grades.locked' => 'Dieser Bewertungskontext ist schreibgeschützt.',
+			'course_workspace.s2_grades.no_context' => 'Für diesen Kurs und dieses Semester sind noch keine Noten eingerichtet.',
+			'course_workspace.s2_grades.select_student' => 'Studierende auswählen',
+			'course_workspace.s2_grades.student_total' => 'Numerische Gesamtpunktzahl',
+			'course_workspace.s2_grades.abs_status' => 'Abwesenheit bei Abschlussprüfung erfasst',
+			'course_workspace.s2_grades.future_student' => 'Veröffentlichte Studierendennoten sind in einer späteren S2-Phase verfügbar.',
+			'course_workspace.s2_grades.manage_structure' => 'Struktur bearbeiten',
+			'course_workspace.s2_grades.enter_marks' => 'Noteneingabe',
+			'course_workspace.s2_grades.save' => 'Speichern',
+			'course_workspace.s2_grades.edit' => 'Bearbeiten',
+			'course_workspace.s2_grades.remove' => 'Entfernen',
+			'course_workspace.s2_grades.not_classified' => 'Für die Klassifizierung dieser Punktzahl ist eine spätere S2-Entscheidung erforderlich.',
+			'course_workspace.s2_grades.batch_too_large' => 'Speichern Sie höchstens 500 geänderte Noten gleichzeitig.',
+			'course_workspace.s2_grades.manage_ta_access' => 'TA-Zugriff verwalten',
+			'course_workspace.s2_grades.no_assigned_tas' => 'Diesem Kurs und Semester sind keine Lehrassistenten zugewiesen.',
+			'course_workspace.s2_grades.ta_access_saved' => 'Der Komponentenzugriff wurde aktualisiert.',
+			'course_workspace.open_material' => 'Datei öffnen',
+			'course_workspace.download_material' => 'Datei herunterladen',
+			'course_workspace.file_action_failed' => 'Die Datei konnte nicht geöffnet oder heruntergeladen werden. Versuche es erneut.',
 			'schedule.title' => 'Stundenplan',
 			'schedule.time' => 'Zeit',
 			'schedule.room' => 'Raum',
@@ -2382,6 +2619,8 @@ extension on TranslationsDe {
 			'payment.fawry' => 'Fawry / E-Payment',
 			'payment.credit_debit' => 'Kredit-/Debitkarte',
 			'payment.currency' => ({required Object amount}) => '${amount}EGP',
+			_ => null,
+		} ?? switch (path) {
 			'invoices.title' => 'Rechnungen',
 			'invoices.history' => 'Zahlungshistorie',
 			'invoices.unpaid' => 'Unbezahlt',
@@ -2399,10 +2638,62 @@ extension on TranslationsDe {
 			'security.sessions' => 'Aktive Sitzungen',
 			'tutorials.title' => 'Tutorials & Leitfäden',
 			'forums.title' => 'Foren',
+			'forums.no_forums' => 'Es sind keine Foren verfügbar.',
 			'feed.hours_ago' => 'Vor Stunden',
 			'feed.likes' => 'mag',
 			'feed.caption_sample' => 'Dies ist eine Beispielbeschriftung für einen Beitrag',
-			'professor.dashboard_title' => 'Professor-Dashboard',
+			'feed.title' => 'Feed',
+			'feed.latestUpdates' => 'Neueste Beiträge',
+			'feed.searchUnavailable' => 'Die Beitragssuche ist noch nicht verfügbar',
+			'feed.filterUnavailable' => 'Feed-Filter sind noch nicht verfügbar',
+			'feed.createPost' => 'Beitrag erstellen',
+			'feed.addImage' => 'Bilder hinzufügen',
+			'feed.addVideo' => 'Video hinzufügen',
+			'feed.emptyTitle' => 'Noch keine Beiträge',
+			'feed.emptyMessage' => 'Teile als Erste:r etwas mit der Hochschulgemeinschaft.',
+			'feed.officialAnnouncement' => 'Offizielle Mitteilung',
+			'feed.userFallback' => 'Nutzer',
+			'feed.collegeFallback' => 'Fakultät',
+			'feed.showMore' => 'Mehr anzeigen',
+			'feed.showLess' => 'Weniger anzeigen',
+			'feed.like' => 'Gefällt mir',
+			'feed.comment' => 'Kommentieren',
+			'feed.comments' => 'Kommentare',
+			'feed.shareUnavailable' => 'Teilen ist noch nicht verfügbar',
+			'feed.nonAuthorOptionsUnavailable' => 'Optionen für diesen Beitrag sind nicht verfügbar.',
+			'feed.share' => 'Teilen',
+			'feed.mediaUnavailable' => 'Medien nicht verfügbar',
+			'feed.openMedia' => 'Medien öffnen',
+			'feed.deletePostTitle' => 'Beitrag löschen?',
+			'feed.deletePostConfirmation' => 'Möchtest du diesen Beitrag wirklich löschen?',
+			'feed.commentsTitle' => 'Kommentare',
+			'feed.noComments' => 'Noch keine Kommentare',
+			'feed.firstComment' => 'Schreibe den ersten Kommentar.',
+			'feed.addComment' => 'Kommentar hinzufügen',
+			'feed.submitComment' => 'Kommentar senden',
+			'feed.shareThoughts' => 'Teile Neuigkeiten mit der Hochschulgemeinschaft …',
+			'feed.roleRector' => 'Rektor:in',
+			'feed.roleDean' => 'Dekan:in',
+			'feed.roleProfessor' => 'Professor:in',
+			'feed.roleTa' => 'Tutor:in',
+			'feed.roleStudent' => 'Student:in',
+			'feed.postingAsAnnouncement' => 'Als offizielle Mitteilung veröffentlichen',
+			'feed.publicAudience' => 'Öffentlich',
+			'feed.asCollege' => 'Als Fakultät',
+			'feed.mention' => 'Erwähnen',
+			'feed.chooseCollege' => 'Fakultät auswählen',
+			'feed.department' => 'Fachbereich',
+			'feed.manualLinkHint' => 'Link einfügen',
+			'feed.contentHint' => 'Teile Neuigkeiten mit der Hochschulgemeinschaft …',
+			'feed.addToPost' => 'Zum Beitrag hinzufügen',
+			'staff_ratings.experience_prompt' => ({required Object name}) => 'Wie war Ihre Erfahrung mit ${name}?',
+			'staff_ratings.general_performance' => 'Allgemeine Leistung',
+			'staff_ratings.general_performance_help' => 'Lehrstil, Kommunikation und Verfügbarkeit.',
+			'staff_ratings.curriculum_quality' => 'Qualität des Lehrplans',
+			'staff_ratings.curriculum_quality_help' => 'Aktualität, Relevanz und Struktur der Materialien.',
+			'staff_ratings.optional_comments' => 'Optionale Kommentare',
+			'staff_ratings.comment_hint' => 'Weitere Details teilen...',
+			'staff_ratings.rating_value' => ({required Object rating}) => '${rating} von 5',
 			'professor.welcome_back_name' => ({required Object name}) => 'Willkommen zurück,${name}',
 			'professor.uploaded_files_count' => ({required Object count}) => 'Von${count}hochgeladene Dateien',
 			'professor.announcement_to' => ({required Object count}) => 'An${count}melden',
@@ -2472,8 +2763,6 @@ extension on TranslationsDe {
 			'roles.descriptions.department_head' => 'Leiter einer wissenschaftlichen Abteilung',
 			'roles.descriptions.rector' => 'Universitätspräsident mit voller akademischer Aufsicht',
 			'roles.descriptions.dean' => 'Leiter einer Hochschule/Fakultät',
-			_ => null,
-		} ?? switch (path) {
 			'roles.descriptions.teaching_assistant' => 'Unterstützt Professoren bei der Benotung, Laboren und Tutorials',
 			'roles.descriptions.academic_coordinator' => 'Koordiniert akademische Programme und Terminplanung',
 			'roles.descriptions.professor' => 'Fakultätsmitglied, das Kurse unterrichtet und verwaltet',
@@ -2505,8 +2794,8 @@ extension on TranslationsDe {
 			'academic.attendance_title' => 'Teilnahme',
 			'academic.subject_results_title' => 'Betreffergebnisse',
 			'academic.schedule_title' => 'Zeitplan',
+			'academic.schedule_builder' => 'Stundenplan-Generator',
 			'academic.exam_schedule_title' => 'Prüfungsplan',
-			'academic.professor_dashboard' => 'Professor-Dashboard',
 			'academic.tas' => 'Lehrassistenten',
 			'academic.groups' => 'Gruppen',
 			'academic.all_students' => 'Alle Studenten',
@@ -2844,6 +3133,8 @@ extension on TranslationsDe {
 			'shared.create_post' => 'Beitrag erstellen',
 			'shared.search_forums' => 'Foren durchsuchen...',
 			'shared.no_posts' => 'Keine Beiträge gefunden',
+			_ => null,
+		} ?? switch (path) {
 			'shared.forums_title' => 'Foren',
 			'shared.transition_title' => 'Laden...',
 			'shared.placeholder_title' => 'Demnächst verfügbar',
@@ -2894,6 +3185,15 @@ extension on TranslationsDe {
 			'shared.no_new_notifications' => 'Keine neuen Benachrichtigungen',
 			'shared.support_section' => 'Unterstützung',
 			'shared.security_access' => 'Sicherheitszugriff',
+			'shared.tutorial_guides.intro' => 'Wähle einen Bereich, um seine Anleitung zu lesen und ihn zu öffnen. Die verfügbaren Bereiche richten sich nach deinen Kontoberechtigungen.',
+			'shared.tutorial_guides.feed' => 'Lies Beiträge im Feed. Öffne einen Beitrag, um seine Kommentare zu lesen. Verfügbare Veröffentlichungsaktionen hängen von deinen Berechtigungen ab.',
+			'shared.tutorial_guides.messages' => 'Öffne Nachrichten, um deine Unterhaltungen zu sehen. Wähle eine Unterhaltung, um den Verlauf zu lesen und eine Textnachricht zu senden.',
+			'shared.tutorial_guides.courses' => 'Öffne Kurse und wähle einen Kurs, um seinen Arbeitsbereich zu betreten. Die verfügbaren Abschnitte zeigen Materialien, Stundenplan und erlaubte Kursaktivitäten.',
+			'shared.tutorial_guides.university' => 'Öffne Universität für akademische Dienste, Unterlagen, Finanzen und Verzeichnis. Verfügbare Dienste und Vorgänge hängen von deinen Berechtigungen ab.',
+			'shared.tutorial_guides.more' => 'Öffne Profil / Mehr für Konto, Einstellungen und Hilfe. Wähle unter Darstellung System, Hell oder Dunkel und unter Sprache die App-Sprache.',
+			'shared.notifications_load_more' => 'Weitere Benachrichtigungen laden',
+			'shared.notifications_retry' => 'Benachrichtigungen erneut laden',
+			'shared.notifications_update_failed' => 'Die Benachrichtigung konnte nicht aktualisiert werden. Versuche es erneut.',
 			'students.digital_id_title' => 'Digitaler Personalausweis',
 			'students.student_id' => 'Studentenausweis',
 			'students.college' => 'Hochschule',
@@ -2915,7 +3215,6 @@ extension on TranslationsDe {
 			'students.neon_pulse_theme' => 'Neonpuls',
 			'students.aurora_theme' => 'Aurora',
 			'students.academic_section' => 'Akademisch',
-			'students.dashboard_title' => 'Studenten-Dashboard',
 			'students.enrollment_section' => 'Einschreibung',
 			'students.utilities_section' => 'Dienstprogramme',
 			'students.transcript' => 'Transkript',
@@ -2986,8 +3285,6 @@ extension on TranslationsDe {
 			'extracted.phone_number' => 'Telefonnummer',
 			'extracted.role' => 'Rolle',
 			'extracted.about_me' => 'Über mich',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.save_changes' => 'Änderungen speichern',
 			'extracted.active' => 'Aktiv',
 			'extracted.account' => 'Konto',
@@ -3164,8 +3461,11 @@ extension on TranslationsDe {
 			'extracted.permanently_delete_user_fullname_this_ca' => ({required Object userFullName}) => '${userFullName}endgültig löschen? Dies kann nicht rückgängig gemacht werden!',
 			'extracted.top_5' => 'Top 5 %',
 			'extracted.system_appearance' => 'System',
-			'control.title' => 'Universitätsverwaltung',
-			'control.subtitle' => 'Ihr autorisierter akademischer und administrativer Arbeitsbereich',
+			'extracted.mark_all_as_read' => 'Alle als gelesen markieren',
+			'extracted.read' => 'Gelesen',
+			'extracted.unread' => 'Ungelesen',
+			'extracted.profile_saved_successfully' => 'Profil erfolgreich gespeichert.',
+			'extracted.profile_photo_updated' => 'Profilbild aktualisiert.',
 			'messaging.title' => 'Chats',
 			'messaging.no_conversations' => 'Deine Unterhaltungen werden hier angezeigt.',
 			'messaging.unavailable' => 'Diese Unterhaltung ist nicht verfügbar oder du bist kein Mitglied mehr.',
@@ -3175,6 +3475,10 @@ extension on TranslationsDe {
 			'messaging.load_older' => 'Ältere Nachrichten laden',
 			'messaging.refresh' => 'Nachrichten aktualisieren',
 			'messaging.load_more' => 'Weitere Chats laden',
+			'messaging.unread' => 'Ungelesen',
+			'messaging.you' => 'Du',
+			'messaging.info_unavailable' => 'Informationen zu dieser Unterhaltung sind nicht verfügbar.',
+			'messaging.participant_count' => ({required Object count}) => 'Mitglieder: ${count}',
 			_ => null,
 		};
 	}
