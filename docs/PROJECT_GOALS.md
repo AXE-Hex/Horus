@@ -3,15 +3,44 @@
 This file is the source of truth for product goals agreed during the implementation audit.
 It should be updated after each screen/module review.
 
-> **Merge review note (2026-10-08):** The "Current implementation observed" and status
-> entries below record the earlier implementation audit. They are historical observations,
-> not post-merge verification results. Check the merged source and phase-specific contracts
-> before reporting current completion or treating a proposed capability as implemented.
+> **Reconciliation note (2026-10-08):** Goal-specific current status is recorded in the
+> [GOALS-RECONCILIATION report](GOALS_RECONCILIATION_REPORT_20261008.md), which was checked
+> against the merged source, ARCH-1 through ARCH-7, S1/S2/S3 contracts and phase tests.
+> Detailed "Current implementation observed" sections below retain original product-audit
+> context. Where they conflict with the current status/report, the current source and
+> canonical phase contract take precedence. Product goals and decisions remain preserved.
+
+## Reconciled status snapshot — 2026-10-08
+
+| # | Goal | Current status | Current evidence / scope |
+|---:|---|---|---|
+| 1 | Home + Social Feed | 🟡 Partial | `/feed` is the active Feed root; core feed/composer works. Search, filtering, sharing and Realtime remain unavailable/debt. |
+| 2 | College Portal / University Portfolio | 🟡 Partial | University directory routes and live directory reads exist; portfolio still mixes static catalog content and has missing portfolio sections. |
+| 3 | Student Dashboard / Academic Hub | 🟡 Partial, domain capabilities retained | Dashboard screen was intentionally retired in ARCH-7; its working capabilities were mapped into the five primary domains. Cross-domain student hub priorities remain incomplete. |
+| 4 | Professor Dashboard / Course Workspace | 🟡 Partial, dashboard retired | Dashboard is a compatibility redirect to Courses; course workspace and S2-2 grade entry exist, while roster, attendance operations, assessments, and course-linked messaging remain incomplete/future. |
+| 5 | Registration / Advisor / Dean / Control Workflow | 🟡 Partial overall; S1 registration complete | S1 student registration and Schedule Builder are COMPLETE. The separate advisor-request approval/materialization path and remaining leadership workflow gaps are not certified by S1. |
+| 6 | Authentication / Profile / Settings / Security | 🟡 Partial | Auth/profile/settings foundations exist; recovery, preference synchronization, session revocation, and inert security controls remain gaps. |
+| 7 | Student Course Workspace | 🟡 Partial | ARCH-5 establishes a course-contextual workspace with overview, posts, materials, read-only attendance, schedule, and exams; assignments, grades (S2), and other integrations remain unavailable/debt. |
+| 8 | Messaging | 🟡 Partial | Direct/group text conversations and read state work; creation, attachments, replies, presence, delivery states, course/community association, and client Realtime remain incomplete. |
+| 9 | Communities / Student Life | 🔴 Not implemented as a product workflow | Forums remains a read-only compatibility list; a complete Communities experience has not been implemented. |
+| 10 | Product Architecture — Two-App Split | 🟦 Future, not started | The current integrated five-domain app remains canonical. A client split requires a separately authorized migration. |
+| 11 | Visitor Experience / Onboarding / Public University Browsing | 🟡 Partial | Auth/onboarding and authenticated directory exist; a public-safe visitor backend contract and coherent public journey remain future work. |
+| 12 | Support / Help / Shared Service Flows | 🟡 Partial | Support is informational/contact content; a persisted ticket workflow is not implemented. |
+| 13 | Notifications / About / Privacy / Tutorials | 🟡 Partial | Notification records and read actions exist; action routing/preferences/delivery are incomplete. About/privacy exist; tutorials remain presentation-only. |
+| 14 | Specialization / Department Projects | 🟡 Partial | Backend-backed project catalog exists; complete project detail/collaboration workflow is absent. |
+| 15 | Academic Records / Progress / Schedule / Attendance | 🟡 Partial across phases | S1 registration/scheduling is complete; current records are read surfaces. Authoritative grades/progress are S2 (only S2-1/2 implemented); attendance enforcement/exam operations are S3 and not started. |
+| 16 | Legacy Routes / Navigation Consolidation | ✅ Consolidated with compatibility debt | ARCH-7 removed active dashboard screens and mapped routes to five domains; guarded legacy redirects and feature compatibility routes remain intentionally. `/feed` is canonical; `/home` redirects to it. |
+| 17 | Student Digital ID / Identity Card | 🟡 Partial | Authenticated profile-backed identity display exists; it is not a verified/scannable credential and must not be described as one. |
+| 18 | Final Project-Wide Audit / Execution Backlog | 🟡 Audit complete; backlog open | The audit is evidence-complete; implementation, security/data, quality, and release backlog items remain. |
+| 19 | Repository-Wide Coverage Audit — Missing Domains and Non-UI Contracts | 🟡 Audit complete; backlog open | Domain/contracts were inventoried; backend-only, blocked, platform, localization, documentation, and typed-data work remains. |
+
+The detailed evidence, confidence limits, priorities and dependencies are in the linked reconciliation report.
 
 ## Status legend
 - ✅ Achieved
 - 🟡 Partially achieved / needs improvement
 - 🔴 Not achieved yet
+- 🟦 Future / not started
 
 ---
 
@@ -19,6 +48,8 @@ It should be updated after each screen/module review.
 
 ### Product goal
 Make the Home experience the university social hub, with a Facebook-like feed adapted to Horus University.
+
+**Current route contract:** “Home” is the original product name for the social hub. In the current app, Feed is the primary destination at `/feed`; `/home` is a guarded compatibility redirect. Do not interpret the product label as a request to restore a Home route or dashboard.
 
 ### Agreed capabilities
 - Display a live university feed on Home.
@@ -38,7 +69,7 @@ Make the Home experience the university social hub, with a Facebook-like feed ad
 - Responsive experience across mobile, tablet, and desktop.
 
 ### Current implementation observed
-- `HomeScreen` currently renders `FeedScreen`.
+- `FeedScreen` is the current primary Feed root at `/feed`; `/home` is a guarded compatibility redirect and the old `HomeScreen` widget has been removed.
 - Feed loading, refresh, empty state, error state, and skeleton loading are implemented.
 - Posts are loaded through `feedProvider` -> `PostRepository`.
 - Quick post entry exists for users with post permission.
@@ -50,8 +81,8 @@ Make the Home experience the university social hub, with a Facebook-like feed ad
 - Edit post is implemented.
 - Delete post is implemented.
 - Author role presentation exists.
-- Responsive right-side context panel exists on wider screens.
-- Permission-aware shortcuts exist for schedule, grades, registration, notifications, profile, settings, attendance, exams, support, forums, dashboards, and other routes.
+- Feed uses a bounded post reading width, lazy sliver rendering, and responsive layout coverage; device/runtime visual certification remains separate.
+- ARCH-7 retired dashboard-only shortcut layouts after mapping retained capabilities to their owning primary domains. Feed no longer claims an active dashboard shortcut grid.
 
 ### Still missing / incomplete
 - Multiple reactions beyond Like are not part of the current implemented interaction flow.
@@ -140,6 +171,8 @@ Make the student area the operational center of university life: what the studen
 ### Expected primary experience
 The dashboard should prioritize **current and actionable information**, not behave as a grid of unrelated shortcuts.
 
+**Architecture reconciliation:** this remains the student-facing product intent, but a Dashboard screen or primary destination is not part of the current approved architecture. ARCH-7 distributed working capabilities across Feed, Messages, Courses, University, and Profile / More. Any future cross-domain prioritization must fit that architecture and must not recreate a Dashboard destination without explicit product/architecture authorization.
+
 Primary priorities:
 - Today's next lecture/section/lab and current lecture state.
 - Upcoming exam/quiz/deadline.
@@ -151,7 +184,7 @@ Primary priorities:
 - Financial alert only when an invoice/action actually needs attention.
 - Student Digital ID as a fast-access identity function.
 
-### Current implementation observed
+### Historical implementation observed (pre-ARCH-7)
 - `DashboardScreen` is permission-aware and shows Digital ID, academic, enrollment/finance, and utility sections.
 - Digital ID is backed by the authenticated profile and has a dedicated full screen.
 - Published grades, transcript, subject score breakdown, GPA/progress, attendance, schedule, exam schedule, courses, registration, invoices, notifications, forums, support, and security all have routes.
@@ -418,6 +451,8 @@ Digital ID is a real student-specific function and should remain.
 ### Product goal
 Give professors one operational workspace for every course they teach, with controlled access to course delivery, teaching assistants, student groups, announcements, files, assessments, grades, attendance-related actions, schedule changes, and course communication.
 
+**Architecture reconciliation:** the professor dashboard screen has been retired; `/professor-dashboard` is a guarded compatibility redirect to Courses. The operational goal remains represented by the shared Course Workspace and University Operations capabilities, not a role-specific application or primary destination.
+
 ### Expected primary experience
 The professor should not need to jump between multiple disconnected profile/dashboard/chat/group screens to run a course.
 
@@ -434,8 +469,8 @@ Primary priorities:
 - Lecture cancellation/rescheduling.
 - Registration/advisor tasks only when the professor also has those roles.
 
-### Current implementation observed
-- `ProfessorDashboardScreen` exists and loads a database-backed professor profile.
+### Historical implementation observed (pre-ARCH-7)
+- `ProfessorDashboardScreen` was a database-backed professor dashboard; ARCH-7 has retired the screen and redirects `/professor-dashboard` to Courses.
 - The dashboard displays student-group totals, professor rating, TA count, office-hour count, recent announcements, groups, file upload, advisor/dean management shortcuts, and TA management.
 - Professor profile data is assembled from `profiles`, `professor_details`, `teaching_assistants`, `student_groups`, `announcements`, `shared_files`, and `office_hours`.
 - Course file upload is functional and requires selecting one of the professor's courses.
@@ -513,9 +548,7 @@ Current gaps:
 **Decision:** keep and integrate into Course Workspace.
 
 #### Professor Chat
-`ProfessorChatScreen` is currently a placeholder that displays no data.
-
-The application already has a more real messaging system under `/conversations`.
+The earlier audit described `ProfessorChatScreen` as a placeholder. ARCH-4/7 now route the compatibility surface into the shared Messages conversation flow; this is not a separate professor messaging product.
 
 **Decision:** remove/retire the standalone Professor Chat experience and use the unified Messaging system, with course/group conversations surfaced from Course Workspace.
 
@@ -558,7 +591,7 @@ Professor workspace does not currently provide a complete course/section attenda
 **Decision:** add only according to university authority rules. Professor/TA permissions must determine who can record or edit attendance.
 
 ### Keep / merge / remove decisions
-- **Keep:** Professor Dashboard concept, but refocus it on operational teaching.
+- **Keep:** the professor operational teaching capability, implemented within Courses and University Operations; the dashboard screen itself is retired under the approved five-domain architecture.
 - **Keep:** TA management, file upload, announcements, groups, office hours, grades as capabilities.
 - **Merge:** course-related management into Professor Course Workspace.
 - **Separate:** public Professor Profile from management/dashboard functionality.
@@ -590,6 +623,9 @@ Professor workspace does not currently provide a complete course/section attenda
 ### Product goal
 Provide a reliable end-to-end course-registration workflow from student course selection through academic-advisor review and final enrollment, with dean/leadership assignment of advisors where needed.
 
+### Current phase reconciliation (2026-10-08)
+The student registration and Schedule Builder contract is S1 and is **COMPLETE**. The current S1 path selects courses and one semester-wide cohort, reviews server-backed eligibility/priority/capacity/schedule, then confirms once through the atomic `confirm_student_registration` RPC. Success locks that semester registration; S1 has no post-confirmation student add/drop or cohort-change operation. S1 does not require an advisor approval step before this confirmation. The older advisor-request workflow described below is a separate retained path and its approval-to-final-enrollment behavior is not certified as the S1 source of truth. Keep that workflow gap explicit; do not weaken or reinterpret the completed S1 contract.
+
 ### Expected workflow
 1. Student opens registration for the active semester.
 2. System shows only eligible courses for that student/semester.
@@ -601,7 +637,7 @@ Provide a reliable end-to-end course-registration workflow from student course s
 8. Student sees the final approved state and the schedule/course workspace updates from the same authoritative registration data.
 9. Dean/authorized leadership can assign or remove academic advisors within the correct college scope.
 
-### Current implementation observed
+### Advisor-request implementation observed (separate from S1)
 - Registration has a real multi-step student flow for course choice, schedule selection, review, submission, and request-status display.
 - Prerequisite evaluation exists.
 - Requests are stored in `registration_requests` with line items in `registration_request_courses`.
@@ -612,15 +648,15 @@ Provide a reliable end-to-end course-registration workflow from student course s
 - Search and "unassigned only" filtering exist for dean assignment.
 - Route permissions distinguish student registration, advisor review, and dean assignment.
 
-### Critical approval gap
-The current advisor approval path only updates:
+### Separate advisor-request path — unresolved
+The retained advisor-request approval path only updates:
 - request `status = approved`
 - advisor notes
 - reviewed timestamp
 
 The reviewed current migrations do **not** contain an active `on_registration_request_approved()` function/trigger that materializes the approved request into final registrations. The function name appears only in reset cleanup, not as an active definition.
 
-Therefore the current UI text indicating that courses were registered after approval is stronger than the actual implemented behavior.
+This does not invalidate or replace the separate S1 atomic student-confirmation flow. UI text that implies this advisor-request path materialized final registration is stronger than the verified implementation and remains a debt item.
 
 **Decision:** approval must be replaced by one authoritative backend transaction/RPC that:
 - verifies reviewer authorization,
@@ -636,8 +672,8 @@ Therefore the current UI text indicating that courses were registered after appr
 
 The client should never simulate final registration by status text alone.
 
-### Semester/course catalog issue
-`fetchCoursesBySemester(String semester)` currently accepts a semester argument but does not apply that value to the course query.
+### Catalog contract review
+The repository still contains an unused `fetchCoursesBySemester(String semester)` method whose query does not apply the semester argument. A current source search found no callers, so this is a legacy repository defect and not evidence that the verified S1 confirmation path uses an unfiltered catalog. Keep the issue recorded for any future caller/reuse review; do not treat the method as the active S1 data contract.
 
 **Decision:** registration eligibility must be driven by an explicit authoritative semester/course offering model. Do not infer semester availability from an unfiltered global course catalog.
 
@@ -704,7 +740,7 @@ Improvements:
 - Capacity/waitlist support only if the university actually uses those rules.
 
 ### Current status
-🟡 Partially achieved / strong request workflow, but final approval-to-enrollment path is incomplete
+🟡 Partial overall; S1 student registration and Schedule Builder are COMPLETE. The separate advisor-request approval/materialization path and remaining leadership workflow improvements are incomplete or not certified.
 
 ---
 
@@ -2117,19 +2153,17 @@ Keep navigation aligned with the product decisions already recorded in this docu
 
 ### Current implementation observed
 
-#### Home / Feed duplication
-- `HomeScreen` currently renders `FeedScreen` directly.
-- `/home` therefore opens the live social feed.
-- `/feed` separately opens the same `FeedScreen`.
-- Both routes represent the same product destination and should not remain equal first-class navigation entries.
+#### Home / Feed compatibility
+- `/feed` is the current Feed root and primary destination.
+- `/home` is an admission-guarded compatibility redirect to `/feed`; the `HomeScreen` widget is retired.
+- The two paths do not represent equal first-class navigation entries.
 
 #### Welcome duplication
 - `/` and `/welcome` both render the same `WelcomeScreen`.
 - This is a route alias rather than two different product screens.
 
 #### Professor Chat
-- `/professor-chat` opens `ProfessorChatScreen`.
-- The current screen is only an empty/no-data placeholder and does not implement a separate professor messaging workflow.
+- `/professor-chat` remains a compatibility surface into the shared Messages conversation flow; it is not a separate professor messaging workflow.
 - The canonical Messaging product already exists at `/conversations` and `/conversations/:conversationId`.
 
 #### Forums
@@ -2160,8 +2194,8 @@ Keep navigation aligned with the product decisions already recorded in this docu
 ### Decisions
 
 #### Canonical routes
-- **Canonical social destination:** `/home`.
-- Treat `/feed` as a legacy alias and retire it from normal navigation after internal links are migrated.
+- **Canonical social destination:** `/feed`, as declared by the current primary-destination and route-domain contracts.
+- Keep `/home` as a guarded compatibility redirect to `/feed` while preserving its legacy admission check.
 - Keep only one canonical Welcome destination; `/welcome` may remain temporarily as a compatibility alias but should not appear as a separate product destination.
 
 #### Messaging consolidation
@@ -2197,10 +2231,10 @@ Keep navigation aligned with the product decisions already recorded in this docu
 - Fix the specialization-projects route metadata so it no longer implies course permissions control department-project access.
 
 ### Keep / merge / remove decisions
-- **Keep:** `/home`, canonical Messaging routes, account/security, real academic data routes during migration.
+- **Keep:** `/feed`, canonical Messaging routes, account/security, real academic data routes during migration.
 - **Merge:** grade/progress/transcript destinations into Academic Records navigation.
 - **Merge:** class + exam schedule into one Schedule navigation area.
-- **Retire alias:** `/feed` after internal navigation migration.
+- **Compatibility redirect:** `/home` to `/feed`.
 - **Retire separate feature:** `/professor-chat`.
 - **Remove from primary navigation:** `/forums`, `/tutorials`.
 - **Rename/reframe:** `/biometrics` to neutral security until actual biometrics exists.
@@ -2217,7 +2251,7 @@ This section is a product/navigation decision record, not authorization to perfo
 - Do not implement the future separate Admin App unless explicitly requested.
 
 ### Current status
-🟡 The router still contains duplicate and legacy entry points. Product direction is now defined; implementation cleanup remains a future controlled migration.
+✅ Primary navigation consolidation is implemented: ARCH-7 removed active dashboard screens and preserved guarded compatibility redirects. Remaining compatibility/detail routes and future academic/community consolidation remain documented debt; `/feed` is canonical and `/home` redirects to it.
 
 ---
 
@@ -2231,7 +2265,7 @@ Keep the Digital ID as a fast student identity surface backed only by trusted au
 - The current card displays the student's name, roles, and `studentId`.
 - When the authenticated profile or `studentId` is missing, the full Digital ID screen shows an unavailable state instead of fabricating an identifier.
 - Existing widget tests explicitly verify that a missing identifier does not fall back to a fake value and that the identity surface remains usable at 320 px with large text in English and Arabic.
-- The dashboard embeds the same `HorusIdentityCard`, but currently renders it for any non-null profile; if `studentId` is missing, the embedded card can show `—` and still navigate to a full screen that reports the ID as unavailable.
+- Historical dashboard-card finding: the active dashboard screens have since been removed by ARCH-7. Digital ID now lives under Profile / More; the old dashboard-card parity item is no longer a current screen requirement.
 - `DigitalIDScreen.studentData` and the `state.extra` map passed by `/digital-id` are currently unused by the identity rendering path.
 - Translation resources contain labels for QR, share, download, verification, and themes, but the current implementation does not provide a real QR verification flow, signed credential, expiry, revocation, or verification endpoint.
 - Route permission metadata currently protects `/digital-id` with `courses.enroll`, which is a course-enrollment capability rather than the actual identity/profile authorization boundary.
@@ -2246,7 +2280,7 @@ Keep the Digital ID as a fast student identity surface backed only by trusted au
 #### Eligibility and UI consistency
 - The Digital ID is a student identity function, not a generic profile card.
 - Only expose an active Digital ID entry point when the authenticated account has the required student identity record/identifier.
-- The dashboard card and the full Digital ID screen must use the same eligibility rule so a user cannot see an incomplete `—` card that opens an unavailable screen.
+- Profile / More entry points and the full Digital ID screen must use a consistent eligibility rule so a user cannot see an incomplete `—` card that opens an unavailable screen.
 - Non-student or incomplete profiles should receive a neutral unavailable/not-issued state rather than a fabricated card.
 
 #### Verification / QR
@@ -2266,9 +2300,9 @@ Keep the Digital ID as a fast student identity surface backed only by trusted au
 - Client route guards remain navigation convenience only; Supabase RLS/RPC or the future verification endpoint remains the security authority.
 
 ### Keep / improve / remove decisions
-- **Keep:** Digital ID as a primary student utility.
+- **Keep:** Digital ID as a student utility under Profile / More.
 - **Keep:** the current canonical `auth.profile` data source and no-fabrication behavior.
-- **Improve:** dashboard/full-screen eligibility parity and route permission metadata.
+- **Improve:** Profile / More entry/full-screen eligibility parity and route permission metadata.
 - **Remove later:** unused `studentData` / `state.extra` identity plumbing.
 - **Do not expose yet:** QR verification, Share ID, Download ID, or verification status controls until backed by a real secure verification system.
 
@@ -2280,7 +2314,7 @@ This section records the intended identity/security contract; it does not author
 - Implement a verification feature only after its backend credential lifecycle and privacy contract are explicitly designed.
 
 ### Current status
-🟡 The Digital ID is a real authenticated profile-backed identity display with useful tests, but it is not yet a cryptographically/verifiably scannable university credential. The main current issues are permission metadata, dashboard/full-screen eligibility consistency, and unused route-extra plumbing.
+🟡 The Digital ID is an authenticated profile-backed display, not a cryptographically/verifiably scannable university credential. Current gaps include the `courses.enroll` route gate, eligibility consistency, and unused route-extra plumbing; there is no active dashboard card after ARCH-7.
 
 ---
 
@@ -2291,14 +2325,16 @@ Close the product audit with one canonical execution backlog. This section conso
 
 ### Final findings
 
-#### P0 — Guest/public browsing is currently blocked by the route guard
+#### P0 — Public institutional browsing lacks a public-safe route/data contract
+**ARCH-7 reconciliation:** This execution backlog predates the completed five-domain migration. Dashboard and legacy-route recommendations below are historical where they conflict with current ARCH-1/ARCH-7 contracts. Preserve the underlying product capabilities and decisions, but do not restore active Dashboard destinations. The current canonical social path is `/feed`; `/home` is a guarded compatibility redirect.
+
 - The product decision requires a real visitor flow for public university information.
-- Current `publicRoutes` only includes `/splash`, `/login`, `/forgot-password`, and `/guest-registration`.
-- `/`, `/welcome`, `/colleges-selection`, and the public college/staff discovery routes are not public in the current guard.
-- Because `redirectForAuthState` sends unauthenticated users away from every non-public route, the intended guest exploration experience cannot currently function end-to-end.
+- Current `publicRoutes` includes splash, login/recovery/guest registration, Welcome, and public appearance/transition routes.
+- `/colleges-selection` and college/department/staff discovery routes are not public in the current guard.
+- Anonymous users have no direct access to private institutional/member records. The intended guest exploration journey therefore cannot function end-to-end without a curated public-safe data contract.
 
 **Decision**
-- Define an explicit public-safe route set for Welcome + university/college/department/staff exploration.
+- Define public-safe routes and data contracts for university/college/department/staff exploration.
 - Public browsing must expose only approved institutional/public profile data.
 - Grades, attendance, finance, registration, private course content, messaging, sessions, security settings, and private profile data remain authenticated.
 - Do not solve this by broadly disabling the route guard.
@@ -2310,7 +2346,7 @@ Close the product audit with one canonical execution backlog. This section conso
 
 **Decision**
 - Replace the route capability with a student/profile identity capability aligned with backend rules.
-- Apply the same eligibility condition to the dashboard card and full Digital ID screen.
+- Apply the same eligibility condition to Profile / More entry points and the full Digital ID screen.
 
 #### P0 — Placeholder/security-claim cleanup
 The following UI currently overstates implemented functionality:
@@ -2327,15 +2363,15 @@ The following UI currently overstates implemented functionality:
 
 #### P1 — Retire duplicate/legacy product routes
 The following are compatibility/legacy routes, not separate products:
-- `/feed` duplicates the canonical Home/feed destination.
+- `/home` redirects to the canonical Feed destination at `/feed`.
 - `/professor-chat` duplicates the unified Messaging direction.
 - `/forums` conflicts with the future unified Communities direction.
 - `/tutorials` is static placeholder content.
 - `/welcome` duplicates the root Welcome destination.
 
 **Decision**
-- Canonical social route: `/home`.
-- Retire `/feed` after callers are migrated.
+- Canonical social route: `/feed`.
+- Preserve `/home` as a guarded compatibility redirect to `/feed`.
 - Retire `ProfessorChatScreen`; use unified Messaging.
 - Remove Forums from primary navigation; future Communities is a separate explicit implementation phase.
 - Remove Tutorials from primary navigation; future help content belongs under Help/Support.
@@ -2407,9 +2443,9 @@ This makes deep links/restart restoration fragile and duplicates institutional s
 ### Final Keep / Merge / Retire matrix
 
 #### Keep
-- Home / Social Feed as one canonical experience.
-- Student Dashboard / Academic Hub.
-- Student and Professor Course Workspaces.
+- Feed as one canonical social experience at `/feed` (`/home` remains compatibility-only).
+- Student academic hub capabilities distributed across the five primary domains; no Dashboard primary destination or active dashboard screen.
+- Student and professor course-context capabilities within the shared Course Workspace and approved domain routes.
 - Registration/Advisor/Dean workflow.
 - Authentication/Profile/Settings/Sessions.
 - Digital ID with real profile-backed data only.
@@ -2435,7 +2471,7 @@ This makes deep links/restart restoration fragile and duplicates institutional s
 - Tutorials placeholder from primary navigation.
 - Decorative biometric/2FA controls.
 - Staff rating submission/detail until fully implemented.
-- `/feed` after migration to `/home`.
+- The retired `/home` screen/widget; keep the `/home` compatibility redirect to `/feed`.
 - Duplicate Welcome route after compatibility migration.
 - Unused Digital ID navigation extras.
 - Any route that exists only for a placeholder screen with no product contract.
@@ -2449,7 +2485,7 @@ This makes deep links/restart restoration fragile and duplicates institutional s
 4. Hide broken staff-rating actions.
 
 #### Phase 2 — Route consolidation
-1. Migrate `/feed` callers to `/home`.
+1. Keep `/feed` as the canonical Feed root and preserve `/home` as a guarded compatibility redirect.
 2. Retire standalone Professor Chat.
 3. Remove Forums/Tutorials from primary navigation.
 4. Normalize Security route naming.
