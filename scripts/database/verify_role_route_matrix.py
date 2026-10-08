@@ -33,6 +33,36 @@ def dart_to_snake(value: str) -> str:
     return re.sub(r"(?<=[a-z0-9])[A-Z]", lambda match: "_" + match[0].lower(), value).lower()
 
 
+def local_query_rows(query: str, label: str) -> list[dict[str, str | None]]:
+    cli = ["supabase"] if shutil.which("supabase") else ["npx", "--no-install", "supabase"]
+    result = subprocess.run(
+        [*cli, "db", "query", "--local", "--output-format", "json", "--agent", "no", query],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=True,
+        timeout=60,
+    )
+    try:
+        rows = json.loads(result.stdout)
+    except json.JSONDecodeError as exc:
+        raise AssertionError(
+            f"Local Supabase {label} query returned invalid JSON "
+            f"(stdout_bytes={len(result.stdout.encode('utf-8'))})"
+        ) from exc
+    require(
+        isinstance(rows, list),
+        f"Local Supabase {label} query returned {type(rows).__name__}, expected a row array",
+    )
+    require(bool(rows), f"Local Supabase {label} query returned an empty row array")
+    require(
+        all(isinstance(row, dict) for row in rows),
+        f"Local Supabase {label} query returned non-object rows",
+    )
+    print(f"Local Supabase {label}: {len(rows)} rows (JSON array)")
+    return rows
+
+
 def local_database_rows() -> list[dict[str, str | None]]:
     query = """
       select rd.code as role, p.code as permission
@@ -42,39 +72,25 @@ def local_database_rows() -> list[dict[str, str | None]]:
       where rd.is_active
       order by rd.code, p.code
     """
-    cli = ["supabase"] if shutil.which("supabase") else ["npx", "--no-install", "supabase"]
-    result = subprocess.run(
-        [*cli, "db", "query", "--local", "--output", "json", query],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=60,
+    rows = local_query_rows(query, "role matrix")
+    require(
+        all(
+            isinstance(row.get("role"), str)
+            and (row.get("permission") is None or isinstance(row["permission"], str))
+            for row in rows
+        ),
+        "Local Supabase role matrix has invalid columns",
     )
-    start = result.stdout.find("{\n")
-    require(start >= 0, "Local Supabase query did not return JSON")
-    payload, _ = json.JSONDecoder().raw_decode(result.stdout[start:])
-    rows = payload.get("rows")
-    require(isinstance(rows, list), "Local Supabase role query returned no rows")
     return rows
 
 
 def local_permission_catalog() -> set[str]:
     query = "select code from public.permissions order by code"
-    cli = ["supabase"] if shutil.which("supabase") else ["npx", "--no-install", "supabase"]
-    result = subprocess.run(
-        [*cli, "db", "query", "--local", "--output", "json", query],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        check=True,
-        timeout=60,
+    rows = local_query_rows(query, "permission catalog")
+    require(
+        all(isinstance(row.get("code"), str) for row in rows),
+        "Local Supabase permission catalog has invalid columns",
     )
-    start = result.stdout.find("{\n")
-    require(start >= 0, "Local Supabase permission query did not return JSON")
-    payload, _ = json.JSONDecoder().raw_decode(result.stdout[start:])
-    rows = payload.get("rows")
-    require(isinstance(rows, list), "Local Supabase permission catalog returned no rows")
     return {row["code"] for row in rows}
 
 
@@ -104,7 +120,31 @@ def route_contract() -> tuple[set[str], dict[str, set[str]]]:
     for route_file in sorted((ROOT / "lib/core/router/routes").glob("*.dart")):
         declared.extend(re.findall(r"path:\s*'([^']+)'", route_file.read_text()))
     require(len(declared) == len(set(declared)), "Duplicate GoRouter path declaration")
-    require(set(declared) == public_routes | capabilities.keys(), "A route is missing public/protected classification")
+    # GoRouter child paths are relative to their parent. Course child routes
+    # inherit the /courses capability in requiredCapabilitiesForRoute().
+    nested = {
+        ":conversationId": "/conversations/:conversationId",
+        ":courseId": "/courses/:courseId",
+        ":section": "/courses/:courseId/:section",
+    }
+    require(
+        {path for path in declared if not path.startswith("/")} == set(nested),
+        "The nested GoRouter route inventory changed",
+    )
+    require(
+        "/courses" in capabilities
+        and bool(capabilities["/courses"])
+        and "routeCapabilities['/courses']" in guard,
+        "Nested course routes lost their parent capability",
+    )
+    full_paths = {nested.get(path, path) for path in declared}
+    inherited_course_paths = {nested[":courseId"], nested[":section"]}
+    for path in inherited_course_paths:
+        capabilities[path] = set(capabilities["/courses"])
+    require(
+        full_paths == public_routes | capabilities.keys(),
+        "A route is missing public/protected classification",
+    )
     return public_routes, capabilities
 
 

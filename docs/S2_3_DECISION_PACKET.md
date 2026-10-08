@@ -1,8 +1,11 @@
 # S2-D2 — Dean Review / Publish Result Precedence Decision
 
-**Status:** READY_FOR_USER_DECISION  
-**S2-3:** NOT_STARTED  
-**Decision:** S2D-06 — BLOCKING_S2_3  
+**Status:** READY_FOR_USER_DECISION
+
+**S2-3:** NOT_STARTED
+
+**Decision:** S2D-06 — BLOCKING_S2_3
+
 **S2-4:** also blocked by S2D-06; this packet does not resolve that phase.
 
 ## Exact question
@@ -28,10 +31,14 @@ Order: **`ABS` → `FR` → `F` → normal letter grade**.
 - Otherwise, numeric total below 50 or an approved deprivation outcome produces `F`.
 - Otherwise, the exact numeric total maps to the pinned configured grade band.
 
-**Advantages:** gives the specific final-exam conditions distinct transcript meaning; preserves the distinction between `FR` and generic numeric/coursework `F`; is deterministic and straightforward to explain.  
-**Disadvantages:** a low total does not take precedence over the specific `FR` condition; a future deprivation `F` also yields to `FR`.  
-**Security impact:** no access changes. The derivation and Publish validation must be server-authoritative and scoped to the submitted grading context.  
-**Data/API impact:** store the resulting code from the pinned policy/context inputs in the immutable published result; no new input is authorized by this choice.  
+**Advantages:** gives the specific final-exam conditions distinct transcript meaning; preserves the distinction between `FR` and generic numeric/coursework `F`; is deterministic and straightforward to explain.
+
+**Disadvantages:** a low total does not take precedence over the specific `FR` condition; a future deprivation `F` also yields to `FR`.
+
+**Security impact:** no access changes. The derivation and Publish validation must be server-authoritative and scoped to the submitted grading context.
+
+**Data/API impact:** store the resulting code from the pinned policy/context inputs in the immutable published result; no new input is authorized by this choice.
+
 **UX/transcript impact:** present the specific reason (`Absent` or `Final Exam Minimum Not Met`) alongside the code where the approved data supports it; do not imply `FR` is a numeric-total band.
 
 ### Option B — numeric failure before FR
@@ -43,10 +50,14 @@ Order: **`ABS` → `F` → `FR` → normal letter grade**.
 - Otherwise, a sat final below its configured minimum produces `FR`.
 - Otherwise, the exact numeric total maps to the pinned configured grade band.
 
-**Advantages:** prioritizes overall course failure or deprivation when the overall result is failing.  
-**Disadvantages:** hides the distinct `FR` final-threshold condition whenever total is below 50; students with different final-exam outcomes may receive the same `F` code.  
-**Security impact:** same server-side scope and publication controls as Option A; no access changes.  
-**Data/API impact:** same persisted inputs, but different deterministic result code for overlapping cases.  
+**Advantages:** prioritizes overall course failure or deprivation when the overall result is failing.
+
+**Disadvantages:** hides the distinct `FR` final-threshold condition whenever total is below 50; students with different final-exam outcomes may receive the same `F` code.
+
+**Security impact:** same server-side scope and publication controls as Option A; no access changes.
+
+**Data/API impact:** same persisted inputs, but different deterministic result code for overlapping cases.
+
 **UX/transcript impact:** `F` needs a supported explanation to distinguish total failure from final-exam threshold failure; do not invent reason data.
 
 No third materially distinct policy is established by current canonical evidence. `ABS` cannot be inferred from NULL, missing marks, zero, low total, course attendance, or S3 deprivation under either option.
@@ -74,6 +85,8 @@ Case A assumes the absence event is the authorized, attempt-scoped event defined
 
 ## Answer and status
 
-**User answer:** PENDING  
-**Status:** OPEN — BLOCKING_S2_3  
+**User answer:** PENDING
+
+**Status:** OPEN — BLOCKING_S2_3
+
 **Selected option:** NONE
