@@ -51,6 +51,14 @@ void main() {
         } else {
           expect(find.byType(SubmitRatingScreen), findsOneWidget);
           expect(find.textContaining('Linked Staff'), findsOneWidget);
+          await tester.drag(
+            find.descendant(
+              of: find.byType(SubmitRatingScreen),
+              matching: find.byType(ListView),
+            ),
+            const Offset(0, -500),
+          );
+          await tester.pumpAndSettle();
           expect(
             tester.widget<FilledButton>(find.byType(FilledButton)).onPressed,
             isNull,

@@ -1,0 +1,83 @@
+name: Feature request
+description: Propose a product or engineering improvement for Horus
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Proposals must align with Horus product truth in docs/PROJECT_GOALS.md and engineering constraints in AGENTS.md.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What concrete problem or limitation does this address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the desired behavior, not only a UI idea.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Academic
+        - Enrollment / registration
+        - Identity / authentication
+        - Messaging / community
+        - Institutional
+        - Finance
+        - Library
+        - Online exams
+        - Flutter platform / UI
+        - Supabase / database
+        - Security / authorization
+        - Storage
+        - CI/CD / developer experience
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: users
+    attributes:
+      label: Who benefits?
+      placeholder: Students, professors, advisors, registrar, administrators, developers, etc.
+    validations:
+      required: true
+
+  - type: textarea
+    id: constraints
+    attributes:
+      label: Constraints / security considerations
+      description: Mention permissions, authoritative backend state, privacy, data ownership, migration impact, or performance concerns.
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: truth
+    attributes:
+      label: Project alignment
+      options:
+        - label: I have not represented a future or backend-only capability as already implemented.
+          required: true
+        - label: This proposal does not rely on client-side UI as an authorization boundary.
+          required: true

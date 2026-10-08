@@ -118,8 +118,9 @@ void main() {
       var failMore = true;
       repository.fetch = (user, offset) async {
         offsets.add(offset);
-        if (offset == 0)
+        if (offset == 0) {
           return List.generate(notificationPageSize, (i) => notice('$i', user));
+        }
         if (failMore) throw StateError('Network unavailable');
         return [notice('29', user), notice('30', user)];
       };

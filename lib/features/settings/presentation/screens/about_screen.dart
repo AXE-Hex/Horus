@@ -50,7 +50,7 @@ class AboutScreen extends StatelessWidget {
                 context,
                 Icons.groups_outlined,
                 t.settings.developer,
-                'GT-AXE Team',
+                'Developed and led by Axe under GT',
               ),
               const Divider(height: AppSpacing.xxl),
               _infoRow(
@@ -78,7 +78,7 @@ class AboutScreen extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.lg),
         Text(
-          '© 2026 Horus University. All rights reserved.',
+          '© 2026 GT. All rights reserved.',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodySmall,
         ),

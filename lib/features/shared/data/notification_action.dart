@@ -29,7 +29,8 @@ String? permittedNotificationAction(String? value, AuthState auth) {
     '/forums',
   };
   final path = value?.trim();
-  if (path == null || !destinations.contains(path) || !auth.isReady)
+  if (path == null || !destinations.contains(path) || !auth.isReady) {
     return null;
+  }
   return canAccessRouteForState(path, auth) ? path : null;
 }

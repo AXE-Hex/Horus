@@ -2,50 +2,83 @@
 
 This file defines the mandatory engineering rules for every AI coding agent, Codex session, developer, refactor, feature implementation, bug fix, database change, UI modification, and architectural change performed inside the Horus repository.
 
-These rules are the repository's default engineering contract. Follow them together with applicable system/developer instructions and the user's requested scope. Higher-priority instructions take precedence; user instructions may override project defaults where allowed, but never bypass security, privacy, or platform requirements.
+These rules are not optional.
+
+Every task must follow this document unless the user explicitly overrides a specific rule.
 
 ---
 
 # 1. PRIMARY OBJECTIVE
 
-Horus is a production-grade university platform.
+Horus must be engineered toward production-grade quality.
+
+Production-grade discipline does not mean unnecessary complexity. Changes must be proportional to the task: secure, correct, maintainable, and appropriately designed without introducing abstractions, infrastructure, or architectural complexity merely to appear production-grade.
 
 All changes must prioritize:
 
 1. Correctness
-2. Security
+2. Security and privacy
 3. Data integrity
-4. Maintainability
-5. Clear architecture
-6. Testability
-7. Performance
-8. Accessibility
-9. Consistent UX
-10. Long-term scalability
+4. Authorization correctness
+5. Reliability
+6. Maintainability
+7. Clear architecture
+8. Testability
+9. User experience
+10. Accessibility
+11. Performance
+12. Observability
+13. Long-term scalability
 
-Never optimize for speed of implementation at the expense of architecture, security, or maintainability.
+When priorities conflict, correctness, security, privacy, authorization correctness, and data integrity take precedence over convenience, visual polish, or delivery speed.
+
+Never optimize for implementation speed at the expense of security, privacy, data integrity, correctness, maintainability, or architectural integrity.
+
+Do not introduce unnecessary abstractions, services, dependencies, layers, or infrastructure merely to make a change appear more sophisticated or production-grade.
 
 ---
 
 # 2. AGENT OPERATING RULES
 
-Before modifying anything (BEFORE):
+Use targeted context, not broad repository-wide inspection.
+
+Before modifying anything:
 
 1. Read this `AGENTS.md`.
-2. Inspect the relevant existing files.
-3. Understand the current architecture.
-4. Trace affected dependencies.
-5. Inspect relevant Supabase migrations and database contracts when data is involved.
-6. Check existing models, repositories, providers/controllers, routes, localization, and tests.
-7. Determine the blast radius of the requested change.
+2. Inspect the exact file or files requested by the task.
+3. Inspect only directly related dependencies needed to understand the current execution path.
+4. Identify the existing implementation pattern in the same feature or the nearest comparable implementation.
+5. Preserve the current feature flow, coding style, naming, folder structure, state-management pattern, repository pattern, error-handling style, localization approach, and navigation conventions unless the task explicitly requires changing them.
+6. When data is involved, inspect only the migrations, schema contracts, RLS policies, RPCs/views, storage policies, repositories, and models directly related to the affected data path.
+7. Inspect only the tests directly related to the requested behavior unless failures show a wider impact.
+8. Determine the minimum necessary blast radius before implementation.
+
+Prefer the smallest context set that is sufficient to make the change safely and consistently.
+
+Do not perform a full-project audit, broad file scan, or unrelated architecture review unless the task explicitly requires it or evidence from the affected code shows that the change has a wider dependency.
+
+Before introducing a new pattern, abstraction, file, dependency, layer, service, or architectural concept, first determine whether the existing local implementation pattern can solve the task correctly.
+
+Do not add unrelated functionality, refactors, cleanup, abstractions, files, dependencies, or architectural changes that were not required by the task.
+
+Before editing, identify the current execution path of the affected feature and preserve that path unless the requested task explicitly requires changing it.
+
+Expand the investigation scope only when necessary, such as when:
+- a direct dependency requires it;
+- a schema or contract mismatch is discovered;
+- authorization, RLS, database schema, or migration behavior is affected;
+- a relevant test failure proves a wider impact;
+- the user explicitly requests architectural refactoring or broader review.
 
 Do not blindly edit files based only on filenames.
 
 Do not assume database columns, relationships, permissions, or API contracts.
 
-Verify them from the repository.
+Verify only the contracts that are relevant to the requested change.
 
-## Required task flow
+This section may be refined later if repeated real project work shows a clearer, safer, or lower-context operating rule, but any refinement must preserve the principles of targeted context, local consistency, minimal scope, and protection against unrelated changes.
+
+## Required task flow — current Horus implementation
 
 Before implementation, walk this sequence and record the answers in the work plan or task notes when the change is substantial:
 
@@ -119,28 +152,37 @@ Do not guess through a stop condition. Continue independent, safe work only when
 
 **AFTER:** format changed source; run `dart analyze`, `dart run custom_lint`, and focused tests proportional to impact; run affected regression suites and platform builds for higher-impact work; run `git diff --check`; review the complete diff and secret exposure; confirm only task files are staged; report checks not run and remaining debt honestly. For a documentation-only Level 0 task, do not run Flutter suites by default.
 
+## Phase-source precedence
+
+When a task touches S1, S2 or S3, consult the current canonical phase specification. The local-branch phase snapshot preserved in `docs/CODEX_LOCAL_PHASE_REFERENCE_20261008.md` is historical merge evidence, not a substitute for current code, approved product decisions, or verified tests. Do not treat the historical status statements as automatically current.
+
 ---
 
-# 3. NEVER MAKE UNRELATED CHANGES
+# 3. SCOPE BOUNDARY AND CHANGE DISCIPLINE
 
-A task must remain scoped.
+Every change must have a direct, explainable relationship to the requested task.
 
-Do not:
+Each modified file must have a concrete reason to be part of the change.
 
-- redesign unrelated screens;
-- rename unrelated classes;
-- move unrelated directories;
-- change behavior outside the requested feature;
-- rewrite working modules without a technical reason;
-- perform opportunistic large refactors during a small fix.
+Do not combine unrelated feature work, refactoring, cleanup, dependency upgrades, broad formatting, or architectural changes unless the user explicitly requests them together.
 
-If another problem is discovered, document it separately unless fixing it is required for the current task.
+Do not perform opportunistic cleanup while working on an unrelated task.
+
+If another issue is discovered:
+
+- do not fix it automatically when it is not required for the current task;
+- record it as a follow-up when it is worth surfacing;
+- fix only the minimum necessary part when it directly blocks correct completion of the requested task.
+
+Do not redesign, rename, move, restructure, or rewrite working code merely because another approach appears cleaner.
+
+If a change cannot be directly justified by the requested task or by a blocking dependency of that task, it should not be included.
 
 ---
 
 # 4. PRESERVE WORKING BEHAVIOR
 
-Refactoring must preserve behavior unless behavior change is explicitly required.
+Refactoring must preserve externally observable behavior and existing contracts unless the task explicitly requires a behavior change.
 
 When performing structural refactoring:
 
@@ -150,48 +192,80 @@ When performing structural refactoring:
 - do not alter business rules;
 - do not change user-visible copy;
 - do not change permissions;
-- do not silently remove functionality.
+- do not silently remove functionality;
+- do not change public method signatures, provider contracts, repository outputs, route parameters, or model semantics unless explicitly required;
+- preserve relevant state transitions, side effects, execution order, and request/write timing unless explicitly required to change.
 
-Structural refactoring and behavioral changes must be separate whenever reasonably possible.
+Existing relevant tests should be treated as behavior contracts unless the requested task intentionally changes that behavior.
+
+If behavior changes, do not describe the work as refactoring only. The behavior change must be explicit, intentional, and reflected in the relevant tests and documentation when applicable.
+
+Structural refactoring and behavioral changes must remain separate whenever reasonably possible.
 
 ---
 
 # 5. FILE SIZE POLICY
 
-Source files must remain focused and maintainable.
+Prefer small, cohesive, maintainable source files, but optimize for clear responsibility boundaries rather than arbitrary line counts.
 
-Target:
+Line counts are review thresholds, not automatic refactoring triggers.
 
-- Prefer files below 400 lines.
-- 400–600 lines is acceptable only when the file remains cohesive.
-- More than 600 lines requires refactoring unless there is a clear technical justification.
+Guidelines:
 
-Do not split files mechanically only to satisfy line counts.
+- below 400 lines is generally comfortable when the file has a clear responsibility;
+- 400–600 lines is acceptable when the file remains cohesive, understandable, and testable;
+- more than 600 lines should trigger an architectural review, not an automatic split.
 
-Split by responsibility.
+When reviewing a large file, evaluate whether:
+
+- it has more than one meaningful responsibility;
+- business logic is mixed into UI code;
+- reusable sections can be extracted cleanly;
+- validation, formatting, transformation, or state logic is mixed together;
+- testing is difficult because responsibilities are coupled;
+- navigation, lifecycle, or state behavior is becoming hard to follow;
+- the file contains excessive private methods or repeated patterns.
+
+Never split a cohesive file only to satisfy a line-count target.
+
+Any extraction must create a meaningful responsibility boundary, not merely move lines into another file.
+
+Do not expand a focused task into a large-file refactor solely because the touched file exceeds these guidelines.
+
+Evaluate both:
+
+- the complexity already present in the file; and
+- the complexity introduced by the requested change.
+
+Avoid making an already oversized file materially harder to maintain, but do not treat legacy file size as permission to broaden the scope of a focused task.
+
+Split by responsibility when there is a clear technical reason.
 
 Examples:
 
 ```text
-feed/
-├── feed_screen.dart
+screen/
+├── student_dashboard_screen.dart
 ├── widgets/
-│   ├── feed_header.dart
-│   ├── post_list.dart
-│   ├── feed_state.dart
-│   └── create_post_entry.dart
+│   ├── dashboard_header.dart
+│   ├── upcoming_classes.dart
+│   ├── attendance_summary.dart
+│   └── quick_actions.dart
 ├── controller/
 ├── state/
 └── models/
 ```
 
-A file must represent one clear responsibility.
+A file should represent one clear responsibility or one tightly cohesive concern.
 
 Exceptions may include:
 
 - generated files;
 - localization-generated files;
 - generated serialization code;
+- generated API clients;
+- code-generation output;
+- machine-maintained files;
 - database migration files where splitting would break migration integrity;
 - highly declarative configuration where extraction would reduce clarity.
 
@@ -201,31 +275,45 @@ Never manually edit generated files unless the generation system explicitly requ
 
 # 6. LARGE SCREEN POLICY
 
-Large Flutter screens must not contain the entire feature implementation.
+Large Flutter screens should coordinate feature sections, not own the entire feature implementation.
 
-A screen should primarily coordinate layout and feature components.
+A screen should primarily:
 
-Extract:
+- compose layout and feature sections;
+- connect presentation state to the UI;
+- pass clear inputs and callbacks;
+- coordinate screen-level navigation and interaction.
 
-- reusable widgets;
-- sections;
-- dialogs;
-- sheets;
-- forms;
-- controllers;
-- state;
-- formatters;
-- validators;
-- data transformations;
-- business rules.
+Do not keep business rules, raw data access, DTO mapping, permission resolution, complex validation, or heavy data transformation inside screen widgets when those responsibilities belong elsewhere in the existing architecture.
 
-Avoid enormous private widget methods such as:
+Extract code when doing so improves at least one of:
+
+- ownership clarity;
+- readability;
+- testability;
+- reuse;
+- state isolation;
+- rebuild boundaries.
+
+Do not extract code merely to reduce line count.
+
+Avoid oversized private widget methods such as:
 
 ```dart
 Widget _buildEverything(...)
 ```
 
-Prefer dedicated widgets with clear inputs.
+Prefer dedicated widgets or sections with clear inputs when the extracted unit has a meaningful responsibility.
+
+Do not perform fake refactors by moving a large screen into one equally large helper or `widgets.dart` file.
+
+Do not over-fragment simple one-off UI into excessive tiny files when keeping it local is clearer.
+
+Keep state ownership as close as practical to the behavior that uses it, while following the project's approved state-management pattern.
+
+When performance matters, prefer smaller rebuild scopes and focused listeners, but do not introduce complexity for premature optimization.
+
+Large-screen decomposition must preserve behavior, styling, navigation, state flow, and feature contracts unless the task explicitly requires changing them.
 
 ---
 
@@ -233,11 +321,17 @@ Prefer dedicated widgets with clear inputs.
 
 Horus uses feature-oriented architecture.
 
-New functionality must belong to the feature that owns it.
+Code should live with the feature that owns the behavior.
+
+Prefer clear ownership over architectural ceremony.
 
 Do not create random global folders for feature-specific code.
 
-Preferred conceptual structure:
+Feature boundaries are more important than making every feature folder look identical.
+
+Use layers only when they provide real value. Do not create empty or ceremonial `data`, `domain`, `usecases`, `services`, or other layers solely to imitate a pattern.
+
+Preferred conceptual structure when the feature complexity justifies it:
 
 ```text
 feature/
@@ -259,15 +353,47 @@ feature/
     └── controllers/
 ```
 
-The exact structure may adapt to the existing codebase, but responsibilities must remain separated.
+Dependency direction should remain clear:
+
+```text
+Presentation
+    ↓
+Application / Domain
+    ↓
+Repository Contract
+    ↓
+Data / Supabase
+```
+
+Presentation code must not depend directly on raw database implementation details when an existing repository/application boundary exists.
+
+Data-layer code must not depend on presentation code.
+
+Domain logic should remain independent from Flutter widgets and concrete Supabase implementation details whenever practical.
+
+Cross-feature dependencies must use clear, minimal contracts rather than importing another feature's internal presentation or implementation details.
+
+Features must not form circular dependencies.
+
+Each feature should expose only the minimum contract required by other parts of the application.
+
+Any architectural migration to a different pattern must be explicit, planned, and performed as a dedicated or clearly scoped migration rather than emerging accidentally during unrelated work.
+
+The exact internal structure may adapt to the existing codebase, but ownership, dependency direction, and responsibility boundaries must remain clear.
 
 ---
 
 # 8. SHARED CODE RULE
 
-Code belongs in shared/core packages only when it is genuinely reusable.
+Code belongs in shared/core only when it represents genuinely shared behavior, contracts, or foundations.
 
-Do not move feature-specific logic into `core` merely to reduce duplication.
+Do not move feature-specific logic into `core` or `shared` merely to reduce duplication.
+
+Similarity alone is not enough reason to create shared code.
+
+Before extracting shared code, verify that the consumers share the same responsibility and contract rather than only similar syntax or UI structure.
+
+When two features have similar code but different behavior, ownership, lifecycle, permissions, or future evolution, prefer keeping the implementations local.
 
 Shared code may include:
 
@@ -275,17 +401,26 @@ Shared code may include:
 - Supabase setup;
 - authentication infrastructure;
 - common error types;
-- localization;
+- localization foundations;
 - reusable UI foundations;
 - app-wide configuration;
 - shared domain primitives;
-- permissions infrastructure.
+- permissions infrastructure;
+- stable cross-feature contracts.
 
-Feature-specific rules stay inside the feature.
+Feature-specific business rules must stay inside the owning feature.
+
+Avoid turning `core`, `shared`, `utils`, or `common` into catch-all directories for code with unclear ownership.
+
+Do not generalize code prematurely. Prefer duplication over a bad abstraction when the shared contract is not yet clear.
+
+When shared code is introduced, keep its public API minimal and avoid leaking feature-specific assumptions into it.
 
 ---
 
-# 9. FINAL HORUS PRODUCT ARCHITECTURE
+# 9. CURRENT APPLICATION AND FUTURE MULTI-APPLICATION ARCHITECTURE
+
+## Current application architecture — five primary domains
 
 Horus is one integrated application with exactly five primary product domains:
 
@@ -307,129 +442,303 @@ Course Workspace is one course-contextual surface. Its approved section inventor
 
 Legacy dashboard paths remain guarded compatibility redirects: `/dashboard` and `/control` resolve to `/university`, `/professor-dashboard` resolves to `/courses`, and `/home` resolves to `/feed`. Preserve their existing guard behavior when changing redirects; they are not active destinations.
 
+## Future client separation (not authorized by this merge)
+
+A separately authorized future program may evolve Horus toward multiple clients:
+
+```text
+Horus Platform
+├── Horus Campus
+└── Horus Control
+```
+
+This is a strategic direction, not an instruction to split the repository during unrelated work.
+
+The current application remains the authoritative implementation until the user explicitly requests a migration phase.
+
+## Horus Campus
+
+`Horus Campus` serves academic and day-to-day university users such as:
+
+- students;
+- professors;
+- lecturers;
+- teaching assistants;
+- academic advisors.
+
+Typical Campus-owned experiences include:
+
+- courses and course workspaces;
+- registration;
+- grades and academic records;
+- attendance;
+- schedules;
+- messaging;
+- Digital ID;
+- student-facing library services;
+- scholarships and student services.
+
+## Horus Control
+
+`Horus Control` serves management and operational roles such as:
+
+- rector;
+- dean;
+- department head;
+- assistant department head;
+- academic coordinator;
+- registrar;
+- finance;
+- library administration;
+- dormitory administration;
+- security administration.
+
+Typical Control-owned capabilities include:
+
+- administrative workflows;
+- user and role management;
+- academic management;
+- financial operations;
+- library administration;
+- operational dashboards;
+- audit and system administration.
+
+## Domain Ownership
+
+Every capability should be classified as one of:
+
+- Campus-owned;
+- Control-owned;
+- shared foundation;
+- backend-only.
+
+Examples:
+
+```text
+Messaging              -> Campus
+Student registration   -> Campus
+Role administration    -> Control
+Payment settlement     -> Backend / Control
+Authentication         -> Shared foundation
+Permission contracts   -> Shared foundation
+Audit infrastructure   -> Backend / Control
+```
+
+Shared does not mean unrestricted.
+
+Shared packages should contain only genuinely shared contracts, primitives, and foundations.
+
+Do not place administrative-only capabilities into packages shipped unnecessarily to Campus.
+
+Application separation is not a security boundary by itself.
+
+RLS, permissions, and trusted backend authorization must continue to enforce access independently of which client exposes a screen.
+
+## No Premature Split
+
+AI agents must not create `apps/campus`, `apps/control`, shared packages, duplicate clients, or a monorepo migration unless the user explicitly requests that migration phase.
+
+Do not prepare for the split through speculative duplication or unrelated architectural changes.
+
+## Migration Preconditions
+
+A future split should begin only as an explicit migration task with:
+
+1. defined domain boundaries;
+2. dependency inventory;
+3. shared-package ownership;
+4. build and release strategy;
+5. environment and configuration strategy;
+6. migration order;
+7. behavior and security validation;
+8. rollback or recovery planning where appropriate.
+
+Prefer incremental extraction with a working application at every stage rather than a single big-bang migration.
+
+Share contracts deliberately; separate capabilities aggressively.
+
+The future split must improve ownership, security, deployment independence, and maintainability. If a proposed split increases coupling, duplicates sensitive logic, or adds complexity without clear operational benefit, do not perform it.
+
 ---
 
-# 10. ONE PRODUCT — AUTHORITATIVE BACKEND
+# 10. ONE BACKEND — MULTIPLE CLIENTS
 
-All five domains use the current authoritative backend and established contracts. They may share:
+Horus Campus and Horus Control must consume one authoritative backend and one coherent set of business contracts.
 
-- Supabase Auth;
-- database;
-- domain contracts;
-- common models;
+Clients may expose different workflows, navigation, release cycles, and capabilities, but they must not create separate sources of truth for shared institutional state.
+
+The backend is authoritative for:
+
+- identity;
+- authorization;
+- academic state;
+- financial state;
+- shared institutional records;
+- audit-sensitive operations.
+
+Shared contracts may include:
+
+- authentication/API contracts (future privileged identities may require an explicitly separate, trusted authentication boundary);
+- database schema contracts;
+- typed models/DTOs;
+- permission vocabulary;
 - localization foundations;
-- design primitives.
+- stable API/RPC contracts;
+- design primitives where appropriate.
 
-Shared infrastructure does not grant shared capabilities. Privileged operations remain independently authorized and scoped server-side; a single product shell does not weaken least privilege.
+Client separation is not a security boundary.
 
-Authentication is managed through Supabase Auth and the centralized Riverpod `authControllerProvider`. `AuthState` resolves identity phases `initializing`, `signedOut`, `loadingIdentity`, `ready`, `noRole`, `inactive`, `banned`, `missingProfile`, and `failed`. Preserve their route/session behavior and identity clearing on account changes. The router applies `routeCapabilities` and auth-state guards for navigation; those client checks are not a substitute for backend authorization.
+Security must remain enforced by RLS, permissions, trusted database functions, and secure server-side services.
+
+Do not create client-specific forks of the same business rule or conflicting schema contracts for Campus and Control.
+
+Backend changes that affect multiple clients must consider backward compatibility, migration order, and coordinated rollout when the contract changes.
+
+Privileged capabilities must remain server-authorized even when exposed only in Horus Control.
+
+Shared backend does not require identical UI, state-management structures, or identical user credential stores across clients. A future privileged Control client must honor the approved separate privileged identity/authentication boundary, if adopted by the canonical product specification; do not equate shared data with shared login authority.
+
+## Current application auth and navigation contract
+
+Authentication in the **current** integrated app is managed through Supabase Auth and centralized Riverpod `authControllerProvider`. Its state phases include `initializing`, `signedOut`, `loadingIdentity`, `ready`, `noRole`, `inactive`, `banned`, `missingProfile`, and `failed`. Preserve the established route/session behavior and identity clearing on account changes. Client `routeCapabilities` do not replace backend RLS/RPC authorization.
 
 ---
 
 # 11. DATABASE IS A CONTRACT
 
-Never guess the database schema.
+The database schema and authorization model are executable contracts, not implementation details to guess from UI code.
 
-Before writing or modifying code that interacts with Supabase:
+Before changing code that reads or writes Supabase data, inspect only the directly relevant contract and verify:
 
-1. inspect the relevant migration;
-2. verify table names;
-3. verify column names;
-4. verify column types;
-5. verify relationships;
-6. verify nullable fields;
-7. verify constraints;
-8. verify RLS policies;
-9. verify expected permissions.
+1. table/view/RPC name;
+2. column names and types;
+3. nullability and defaults;
+4. primary/foreign keys;
+5. relationship direction;
+6. constraints and enums;
+7. RLS policies;
+8. required permissions;
+9. expected insert/update/delete behavior;
+10. storage or function dependencies when relevant.
 
-Flutter models, repositories, database migrations, and RLS must agree.
+Flutter models, DTOs, repositories, database schema, RPCs, and RLS must agree on the same contract.
 
-Any mismatch must be corrected explicitly.
+Do not infer a schema from old documentation, stale generated code, or UI assumptions when the migration/schema source can be verified.
+
+When a mismatch is found, identify which side is authoritative and correct the mismatch explicitly.
+
+Do not silently compensate for schema mistakes with fragile client-side mapping hacks.
+
+Database contract checks must remain targeted to the affected data path unless evidence shows a wider inconsistency.
 
 ---
 
 # 12. DATABASE CHANGES MUST USE MIGRATIONS
 
-Never rely on undocumented manual database modifications.
+Every persistent schema or policy change must be reproducible through versioned repository-managed migrations.
 
-All schema changes must be represented as versioned migrations.
+Do not rely on undocumented manual changes in Supabase dashboards or direct production edits.
 
-Do not modify historical migrations that may already have been applied unless the task specifically concerns an unreleased clean schema.
+For released or remotely applied schemas:
 
-Prefer creating a new migration.
+- prefer a new forward migration;
+- do not rewrite historical migrations merely to make local history look cleaner;
+- preserve migration ordering;
+- make the migration safe to apply once and easy to reason about.
 
-Never use destructive reset commands against a remote or production database.
+Historical migrations may be edited only when the repository is explicitly treating the schema as unreleased/resettable and the task permits it.
 
-Never run:
+Migration files should describe one coherent change whenever practical.
 
-```text
-DROP DATABASE
-```
+Never use destructive reset commands against remote or production databases.
 
-or destructive equivalent against production.
+Never wipe remote data to resolve migration problems.
 
-Never wipe remote data to make migrations easier.
-
-Use isolated local or explicitly designated test projects for development and validation. Do not use production data as a test fixture or run migrations, seed data, exploratory writes, or regression tests against production. Any exceptional production operation requires explicit authorization, a reviewed runbook, and the appropriate safeguards; it is not part of ordinary validation.
+Any required manual operational step must be documented explicitly and should be eliminated through automation when practical.
 
 ---
 
 # 13. DATABASE SAFETY
 
-Before performing destructive operations such as:
+Database changes must default to preserving user and institutional data.
+
+Before any destructive or potentially lossy operation, determine:
+
+- what data can be lost;
+- who owns that data;
+- whether the operation is reversible;
+- whether a backup or verification step is required;
+- whether dependent clients or constraints will break.
+
+Destructive operations include, but are not limited to:
 
 - DROP TABLE;
 - DROP COLUMN;
 - TRUNCATE;
 - mass DELETE;
 - destructive type conversion;
-- constraint changes capable of deleting data;
+- enum contraction;
+- constraint changes that may delete or invalidate rows;
+- replacing populated structures without migration.
 
-first determine whether the operation can cause data loss.
-
-Prefer safe migration patterns:
+Prefer expand-and-contract migrations:
 
 1. add new structure;
-2. migrate data;
-3. verify data;
+2. backfill or migrate data;
+3. verify migrated data;
 4. switch application reads/writes;
-5. remove obsolete structure later.
+5. observe correctness;
+6. remove obsolete structure in a later safe step.
+
+When data loss is intentional, it must be explicit in the task and reported clearly.
+
+Do not treat local success as proof that a destructive migration is safe for production data.
 
 ---
 
 # 14. RLS IS MANDATORY
 
-Client-side permissions are not security.
+Client-side checks are UX controls, not authorization.
 
-Every Supabase table exposed to client applications must have appropriate Row Level Security.
+Every client-accessible Supabase table, view, storage path, or sensitive RPC must have an explicit server-enforced access model.
 
-Do not solve authorization only with:
+For affected client-accessible data, verify:
 
-```dart
-if (user.isAdmin)
-```
+- RLS is enabled where applicable;
+- SELECT behavior;
+- INSERT behavior;
+- UPDATE behavior;
+- DELETE behavior;
+- ownership scope;
+- institutional scope;
+- role/permission conditions;
+- anonymous/guest behavior;
+- privileged bypass paths;
+- storage policies when files are involved.
 
-The database must independently enforce access.
+Deny by default when access is ambiguous.
 
-When a client-used table is introduced or modified, verify:
+Do not broaden RLS simply to make a client query succeed.
 
-- RLS enabled;
-- SELECT rules;
-- INSERT rules;
-- UPDATE rules;
-- DELETE rules;
-- ownership rules;
-- role/permission rules.
+Do not duplicate authorization only in Dart.
+
+When a feature needs access not currently allowed by RLS, decide whether the correct fix is:
+
+- a new scoped policy;
+- a restricted view;
+- a secure RPC/database function;
+- a trusted backend operation;
+- or no client access at all.
+
+Every authorization change should include corresponding database tests where practical.
 
 ---
 
 # 15. RBAC SOURCE OF TRUTH
 
-Horus must have one canonical authorization system.
+Horus must maintain one canonical authorization model.
 
-Roles and permissions must not diverge across multiple independent representations.
-
-The current canonical authorization records are:
+The canonical role/permission foundation is:
 
 ```text
 role_definitions
@@ -438,15 +747,68 @@ permissions
 role_permissions
 ```
 
-Legacy role fields must not become a second security authority.
+Legacy role fields, UI labels, cached role names, profile metadata, or route-local assumptions must not become independent security authorities.
 
-UI role information may be cached or denormalized for presentation, but security decisions must use the canonical authorization system. The app loads permission codes from these records into authenticated profile state; `RolePermission` codes drive client route/action capability checks while backend policies and RPCs remain authoritative.
+Roles group permissions.
+
+Permissions authorize capabilities.
+
+Security-sensitive decisions should resolve from the canonical authorization model or trusted backend logic derived from it.
+
+UI may cache or denormalize role information for presentation, but cached values must not override server-side authorization.
+
+When legacy authorization representations exist, treat them as migration/compatibility concerns, not a second source of truth.
+
+Any future authorization redesign must explicitly define migration from the canonical model rather than silently introducing a parallel system.
+
+## Client implementation detail
+
+The integrated app currently resolves `RolePermission` codes into authenticated profile state for route/action affordances; such cached client state is not the database authority.
 
 ---
 
 # 16. PERMISSIONS OVER ROLE CHECKS
 
-For sensitive operations use permissions declared by the current `RolePermission` contract, such as:
+Authorize sensitive capabilities through permissions whenever practical.
+
+Prefer capability checks such as:
+
+```text
+students.read
+students.update
+grades.publish
+attendance.manage
+courses.manage
+finance.read
+finance.manage
+users.manage_roles
+```
+
+instead of hardcoding role identity such as:
+
+```text
+role == dean
+```
+
+Roles should grant permissions; features should depend on the permissions they require.
+
+Direct role checks are acceptable only when the role identity itself is the domain rule, not merely a shortcut for authorization.
+
+Avoid permission logic scattered across widgets.
+
+Use shared permission-resolution infrastructure and keep permission names stable, documented, and domain-oriented.
+
+When adding a new permission:
+
+- define its exact capability;
+- avoid overlapping or vague names;
+- wire it into the canonical RBAC model;
+- update RLS/backend enforcement where relevant;
+- test both allowed and denied behavior.
+
+## Existing client permission examples
+
+The current client-side permission vocabulary includes these `RolePermission` symbols (verify their current definitions before use):
 
 ```text
 RolePermission.manageCourses
@@ -460,169 +822,279 @@ RolePermission.manageTAs
 RolePermission.manageGroups
 ```
 
-instead of hardcoding a role check such as:
-
-```text
-role == dean
-```
-
-Roles should grant permissions.
-
-Features should depend on permissions whenever practical.
-
 ---
 
 # 17. PRIVILEGED OPERATIONS
 
-Never place Supabase `service_role` credentials inside:
+Privileged credentials and privileged authority must never be shipped to client applications.
 
-- Flutter;
-- Android;
-- iOS;
-- Web;
-- Windows;
-- Linux;
-- macOS clients.
+Never place Supabase `service_role` credentials or equivalent secrets inside Flutter, Android, iOS, Web, Windows, Linux, or macOS clients.
 
-Privileged operations must use secure server-side execution such as:
+Privileged operations must execute through trusted server-side boundaries such as:
 
 - Supabase Edge Functions;
 - trusted backend services;
-- secure database functions with carefully controlled permissions.
+- carefully scoped SECURITY DEFINER/database functions;
+- payment-provider webhooks;
+- controlled administrative services.
 
 Examples include:
 
-- scoped schedule or enrollment operations;
-- grade publication when implemented and authorized;
-- trusted financial settlement or payment-state changes;
-- other approved privileged academic operations.
+- deleting or banning users;
+- assigning privileged roles;
+- financial settlement;
+- changing authoritative payment status;
+- bulk administrative actions;
+- sensitive overrides;
+- operations requiring auditability beyond normal client writes.
 
-Historical manual user/account administration UI is excluded from the Horus product. Do not add account deletion, manual role assignment, ban/unban, or user-administration screens under the guise of this server-side security rule.
+Server-side execution alone is not sufficient: the operation must still authenticate the caller, authorize the requested capability, validate inputs, and record audit context when appropriate.
+
+Never expose a generic privileged endpoint that accepts arbitrary tables, SQL, roles, or unrestricted mutations.
+
+Use least privilege for every trusted service.
+
+## Scope of current client
+
+The current integrated application does not gain a new manual user/role administration screen merely because the backend has privileged-operation primitives. Treat any such UI as an explicitly scoped product decision, not an implication of these engineering rules. This does not pre-authorize or prohibit the separately approved future Control architecture.
 
 ---
 
 # 18. AUTHENTICATION
 
-Authentication logic must remain centralized.
+Authentication must remain centralized and consistent across the platform.
 
-Do not implement different independent authentication mechanisms for individual features.
+Features must not invent independent login/session mechanisms.
 
-Never expose secrets.
+Use the approved authentication infrastructure for:
 
-Never log:
+- sign-in/sign-out;
+- session restoration;
+- token refresh;
+- password reset;
+- identity state;
+- auth-driven navigation.
+
+Never expose, persist insecurely, print, or log:
 
 - passwords;
 - access tokens;
 - refresh tokens;
 - service keys;
-- private credentials.
+- private credentials;
+- authentication secrets.
 
-Development authentication shortcuts must never become production behavior.
+Development shortcuts, debug accounts, local-domain exceptions, or bypasses must be explicitly environment-scoped and impossible to activate accidentally in production.
+
+Authentication answers who the user is.
+
+Authorization answers what the user may do.
+
+Do not treat successful authentication as permission to access sensitive data.
+
+Auth failures should produce controlled application states without leaking security-sensitive implementation details.
 
 ---
 
 # 19. MOCK DATA POLICY
 
-Do not introduce fake production data.
+Production behavior must not depend on fake, placeholder, or fabricated data presented as real.
 
 Mocks are allowed only for:
 
-- tests;
+- automated tests;
 - isolated development fixtures;
-- explicitly marked prototypes;
-- development-only environments.
+- story/demo environments clearly marked as non-production;
+- explicitly approved prototypes.
 
-Mock authentication accounts and prototype content must be guarded against production use.
+Mock authentication, fake accounts, sample records, and prototype content must be guarded by environment or test boundaries.
+
+Do not fall back silently from a failed real backend request to mock data.
+
+Do not display decorative values that imply a real backend capability exists when it does not.
+
+If a feature is not implemented, prefer an honest empty/unavailable state or hide the action according to product goals.
+
+Test fixtures should be deterministic, minimal, and owned by tests rather than copied into production code paths.
 
 ---
 
 # 20. STRONG TYPING
 
-Avoid unstructured `dynamic` and raw `Map<String, dynamic>` propagation through the application.
+Typed boundaries are the default for application and domain code.
 
-Database rows should be mapped into typed DTOs/models.
+Avoid propagating unstructured `dynamic`, raw `Map<String, dynamic>`, or database JSON shapes through the application.
 
-Domain code should operate on typed entities.
-
-Prefer:
+Preferred flow:
 
 ```text
-Supabase response
+Supabase / API response
         ↓
-DTO
+DTO / row mapper
         ↓
 Domain model
         ↓
-UI state
+Typed state
+        ↓
+UI
 ```
 
-Do not let database JSON structures leak throughout presentation code.
+Raw maps may exist briefly at external boundaries, but they should be converted as close to the repository/data boundary as practical.
+
+Do not cast blindly to silence type errors.
+
+Model nullability, enums, identifiers, and state variants explicitly when they carry domain meaning.
+
+Prefer immutable typed models where practical.
+
+Do not introduce excessive DTO/entity duplication when one well-defined type is sufficient; strong typing should reduce ambiguity, not create ceremonial layers.
+
+When migrating legacy raw-map code, convert feature by feature and preserve behavior rather than attempting a repository-wide rewrite.
 
 ---
 
 # 21. REPOSITORY RESPONSIBILITY
 
-Repositories handle data operations.
+Repositories own data-access behavior and external data contracts.
 
-They must not contain UI logic.
+Repositories may:
 
-Widgets must not contain raw Supabase queries or RPC calls unless there is an exceptional documented reason. Prefer the feature's existing Riverpod provider/controller and repository/service boundary. The current known exception is the two documented Profile editing RPC calls described in the POST-ARCH debt report; do not extend the pattern.
+- query Supabase or external APIs;
+- map transport/database rows into typed DTOs or domain models;
+- coordinate data-source calls;
+- normalize infrastructure errors into repository/application errors;
+- perform data-layer caching when ownership is clear.
 
-Prefer:
+Repositories must not:
+
+- contain Flutter UI code;
+- own widget state;
+- navigate routes;
+- show dialogs/snackbars;
+- format data purely for a specific screen;
+- make presentation decisions.
+
+Prefer the flow:
 
 ```text
 UI
 ↓
-Riverpod Provider / Controller / State
+State / Controller
 ↓
-Feature Repository / Service
+Application / Domain Logic
 ↓
-Supabase / API
+Repository
+↓
+Supabase / API / Storage
 ```
 
-Use cases belong between state and repository where the feature already uses them or complexity warrants them; the current feature structure is not yet uniform. Profile editing retains two documented presentation-layer RPC calls in `lib/features/settings/presentation/screens/profile_editing_sections.dart`; do not spread this exception, and extract it only when the task can preserve behavior and test the boundary.
+Widgets must not issue raw Supabase queries when an existing repository boundary owns the data.
+
+Do not create repositories that merely rename a single SDK call without adding a meaningful boundary, contract, mapping, or ownership benefit.
+
+Repository APIs should be typed, intention-revealing, and feature-owned.
+
+## Existing migration exception (verify before use)
+
+Current code may have documented legacy presentation-layer Profile RPC calls in `lib/features/settings/presentation/screens/profile_editing_sections.dart`. Do not copy that exception into new features; verify its continued presence against the current branch before refactoring it. Use-case layers are optional when justified by complexity or the existing feature structure.
 
 ---
 
 # 22. BUSINESS LOGIC
 
-Business rules must not be embedded deeply inside UI widgets.
+Business rules must live outside presentation widgets.
 
-Examples:
+Examples include:
 
 - prerequisite validation;
 - registration eligibility;
-- GPA logic;
+- GPA calculation and interpretation;
 - payment eligibility;
 - academic standing;
-- permissions;
-- enrollment limits.
+- enrollment limits;
+- permission-dependent actions;
+- scheduling constraints;
+- policy-driven status transitions.
 
-These must live in testable application/domain layers.
+Place business logic in the narrowest testable layer that owns the rule, such as:
+
+- domain/application services;
+- use cases when they add value;
+- feature controllers/notifiers for orchestration;
+- repositories only when the rule is inseparable from persistence/data access.
+
+Do not duplicate the same business rule across screens.
+
+Do not rely on UI visibility as enforcement for sensitive rules.
+
+Keep pure calculations separate from I/O whenever practical so they can be tested deterministically.
+
+When a rule is authoritative on the backend, the client may mirror it for UX but must not replace backend enforcement.
 
 ---
 
 # 23. STATE MANAGEMENT
 
-Do not introduce a second state-management system casually.
+Riverpod is the approved application state-management system for Horus.
 
-Follow the currently approved project direction.
+Use:
 
-When migrating state-management architecture, migrate systematically feature by feature.
+- `flutter_riverpod` for application and feature state;
+- generated Riverpod APIs where they fit the existing local pattern;
+- `hooks_riverpod` and `flutter_hooks` for concise widget-local lifecycle/state where they improve clarity.
 
-Do not create a permanent uncontrolled mixture of:
+Do not introduce BLoC, Provider, GetX, Signals, MobX, or another competing application state-management system without an explicit architectural decision.
 
-- Riverpod;
-- BLoC;
-- Provider;
-- GetX;
-- custom global state.
+Hooks are not a replacement for application state management.
 
-Any state-management migration must have an explicit plan.
+Keep state ownership close to the feature or behavior that owns it.
+
+Avoid:
+
+- global providers for feature-local state;
+- giant notifiers/controllers that own unrelated concerns;
+- duplicating the same state in multiple providers;
+- storing derived state when it can be computed safely;
+- UI widgets mutating repository internals directly.
+
+Prefer typed state that represents meaningful conditions explicitly.
+
+Async state must expose clear loading, data, empty, and error behavior rather than relying on ad-hoc booleans.
+
+State-management migrations must be performed feature by feature with behavior preservation and tests.
+
+Do not rewrite working state architecture merely to adopt a newer pattern unless the migration has a concrete benefit.
 
 ---
 
 # 24. UI CONSISTENCY
+
+Use the shared design system as the default source for visual decisions.
+
+Prefer existing:
+
+- color tokens;
+- typography;
+- spacing;
+- radii;
+- shadows;
+- motion values;
+- reusable components;
+- interaction states.
+
+Do not hardcode arbitrary visual values when an existing token or component already represents the intended design.
+
+A unique page layout is allowed; a unique visual language is not.
+
+Before creating a new shared component, verify that an existing component cannot satisfy the need cleanly.
+
+Before modifying a shared component, consider all current consumers and preserve behavior unless the task explicitly changes the contract.
+
+Design-system exceptions must be intentional, local, and justified by a real product requirement rather than personal styling preference.
+
+Avoid one-off styling that creates visual drift across features.
+
+## DS1 visual and interaction implementation
 
 `docs/DESIGN_SYSTEM.md` is the exhaustive visual and interaction specification. Use the current DS1 implementation rather than creating parallel tokens or a feature-specific theme.
 
@@ -656,9 +1128,33 @@ Pages may have unique layouts while still using common design foundations.
 
 # 25. RESPONSIVE DESIGN
 
-Screens must not assume one device size.
+Responsive behavior must be designed intentionally for the form factors a feature supports.
 
-Verify layouts for relevant form factors:
+Do not assume a single screen width, aspect ratio, pointer type, or input method.
+
+Consider where relevant:
+
+- phone;
+- tablet;
+- desktop;
+- web;
+- portrait/landscape;
+- mouse/keyboard;
+- touch.
+
+Prefer constraints, adaptive layouts, wrapping, flexible sizing, and breakpoints over fragile fixed dimensions.
+
+Do not solve responsiveness with arbitrary per-device magic numbers.
+
+Administrative and data-dense experiences should prioritize large-screen efficiency without making smaller supported layouts unusable.
+
+Responsive changes must preserve information hierarchy and primary actions across form factors.
+
+Test representative widths for the affected screen rather than attempting every possible device size.
+
+When a platform/form factor is intentionally unsupported for a feature, document that limitation instead of pretending it is responsive.
+
+## Existing adaptive shell and breakpoints
 
 - phone;
 - tablet;
@@ -673,65 +1169,104 @@ Avoid fixed dimensions where responsive constraints are more appropriate. Apply 
 
 # 26. LOCALIZATION
 
-User-visible text must use the localization system.
+All user-visible product text must use the localization system unless explicitly exempted for technical/debug-only output.
 
-Do not hardcode interface strings into widgets unless explicitly exempted.
+Use stable, descriptive localization keys.
 
-Current supported localization infrastructure must remain compatible with:
+Do not hardcode interface copy into widgets.
 
-- Arabic;
-- English;
-- German;
-- Chinese.
+Do not rename or delete existing keys casually when they are already consumed; use a deliberate migration when key structure changes.
 
-Arabic layouts must remain RTL-safe.
+Layouts must tolerate:
+
+- longer translated text;
+- shorter translated text;
+- pluralization;
+- interpolation;
+- different word order;
+- RTL direction.
+
+Arabic must remain RTL-safe.
+
+The current localization infrastructure includes Arabic, English, German, and Chinese, but advertised language support must match actual translation completeness.
+
+Translation catalogs should maintain key parity through automated validation where practical.
+
+Do not manually edit generated localization output.
+
+When adding product copy, update all required source translation files according to the project's current language-support policy.
 
 ---
 
 # 27. ACCESSIBILITY
 
-Interactive controls must remain understandable and usable.
+Accessibility is a delivery requirement, not optional polish.
 
-Where relevant:
+Interactive UI should support, where applicable:
 
-- provide semantic labels;
-- preserve readable contrast;
-- support keyboard navigation on desktop/web;
-- avoid tiny tap targets;
-- handle text scaling;
-- avoid conveying status only through color.
+- semantic labels and meaningful control names;
+- readable color contrast;
+- logical focus order;
+- visible focus states;
+- keyboard navigation on desktop/web;
+- appropriate touch target sizes;
+- text scaling without broken layouts;
+- screen-reader-friendly structure;
+- status communication that does not rely on color alone;
+- reduced-motion considerations for nonessential animation.
+
+Every feature owns the accessibility quality of the UI it introduces.
+
+Do not defer obvious accessibility defects to a hypothetical later cleanup phase.
+
+For substantial UI changes, perform a targeted accessibility review of the affected flow and add automated coverage where practical.
+
+Accessibility improvements should follow the existing design system rather than creating unrelated visual changes.
 
 ---
 
 # 28. NAVIGATION
 
-Routes must be intentional and permission-aware.
+Navigation contracts must be intentional, stable, deep-link-safe where required, and permission-aware.
 
-Sensitive routes should use deny-by-default principles.
+Routes should use stable identifiers or slugs rather than depending on transient in-memory objects when the destination can be reloaded independently.
 
-Do not rely only on hiding navigation buttons.
+Sensitive routes must follow deny-by-default authorization.
 
-A user manually navigating to a restricted route must still be denied.
+Do not rely on hiding navigation buttons as access control.
 
-Unknown sensitive routes must not automatically become accessible.
+A user manually entering or restoring a restricted route must still be denied safely.
+
+Route guards, backend authorization, and destination behavior must agree.
+
+Avoid passing large mutable models or raw maps through route extras when the destination can load canonical data by ID.
+
+When route contracts change:
+
+- migrate callers;
+- preserve compatibility when needed;
+- update route-guard tests;
+- update deep-link/restoration tests for important destinations.
+
+Unknown or malformed sensitive routes must fail closed rather than becoming accessible accidentally.
 
 ---
 
 # 29. ERROR HANDLING
 
-Do not silently swallow exceptions.
+Errors must be explicit, typed where practical, and meaningful to the layer receiving them.
 
-Avoid:
+Do not silently swallow exceptions unless silence is intentional, safe, and documented.
+
+Avoid broad patterns such as:
 
 ```dart
 catch (_) {}
 ```
 
-unless silence is explicitly intentional and documented.
+Infrastructure errors should be translated before reaching presentation code.
 
-Translate infrastructure failures into controlled application errors.
-
-The UI should receive meaningful states such as:
+UI state should distinguish meaningful outcomes such as:
 
 ```text
 loading
@@ -741,32 +1276,62 @@ permissionDenied
 validationError
 networkError
 serverError
+notFound
+conflict
 ```
 
-instead of raw Supabase exceptions.
+Do not expose raw Supabase/PostgREST/internal exception text directly to end users when it leaks implementation detail or produces poor UX.
+
+Preserve diagnostic context for developers without exposing sensitive data.
+
+Retry only when the operation is safe to retry.
+
+Do not convert every failure into a generic "Something went wrong" state when the application can provide a more useful and safe explanation.
+
+Unexpected errors must remain observable through approved diagnostics rather than disappearing silently.
 
 ---
 
 # 30. LOGGING
 
-Logging should help debugging without leaking sensitive data.
+Logging must provide useful operational and development context without leaking sensitive data.
 
 Never log:
 
-- tokens;
 - passwords;
+- access or refresh tokens;
+- service keys;
 - private keys;
 - full national IDs;
 - payment credentials;
-- sensitive personal records.
+- sensitive personal or academic records;
+- unrestricted raw profile/database rows.
 
-Development diagnostics should be disabled or reduced in release builds.
+Prefer structured, minimal context such as:
+
+- operation name;
+- feature/domain;
+- safe identifiers when appropriate;
+- error category;
+- correlation/request identifiers when available.
+
+Do not log entire request/response payloads by default.
+
+Release builds should reduce development-only diagnostics and noisy logging.
+
+Security-sensitive failures should be diagnosable without exposing secrets.
+
+Avoid duplicate logging of the same error at every layer.
+
+Logging is for observability and debugging, not a substitute for proper error handling or audit logs.
 
 ---
 
 # 31. FINANCIAL DATA
 
-Client applications must not be authoritative for payment completion.
+Financial state is authoritative only when established by trusted backend verification.
+
+Client applications may initiate, display, or request financial workflows, but they must never be able to declare payment completion or mutate authoritative settlement state directly.
 
 A client must never be able to simply set:
 
@@ -774,119 +1339,198 @@ A client must never be able to simply set:
 invoice.status = paid
 ```
 
-Payment state must come from trusted backend verification or payment-provider events.
+Authoritative payment state must come from trusted sources such as:
 
-Financial operations require:
+- verified payment-provider webhooks;
+- secure backend services;
+- carefully scoped database functions;
+- approved financial administration workflows.
 
+Financial operations must provide:
+
+- authentication;
 - authorization;
-- validation;
+- input validation;
+- idempotency where applicable;
 - auditability;
-- idempotency where relevant.
+- replay/duplicate protection where relevant;
+- clear failure and reconciliation behavior.
+
+Do not trust client-provided totals, discounts, settlement state, or provider success flags without backend verification.
+
+Separate user-visible payment UX from authoritative accounting state.
+
+Financial records must preserve traceability for state changes and reversals.
 
 ---
 
 # 32. STORAGE
 
-Supabase Storage buckets and policies must be defined and reproducible.
+Supabase Storage configuration is infrastructure and must be reproducible from the repository.
 
-Do not depend on manually configured buckets that are absent from repository infrastructure.
+Do not depend on manually configured buckets or policies that are absent from migrations/infrastructure definitions.
 
-When introducing storage:
+For each bucket or storage workflow, define:
 
-- define bucket purpose;
-- define ownership;
-- define read policy;
-- define upload policy;
-- define delete policy;
-- define size/type restrictions where appropriate.
+- purpose;
+- ownership model;
+- public/private status;
+- read policy;
+- upload policy;
+- update/replace behavior;
+- delete policy;
+- path/naming convention;
+- accepted MIME types;
+- file-size limits;
+- authorization scope.
+
+Do not make a bucket public merely to simplify client access.
+
+Prefer signed URLs or scoped access for private content.
+
+Validate file type and size at trusted boundaries where appropriate.
+
+Storage paths must not encode sensitive information unnecessarily.
+
+Deleting database records and deleting associated storage objects must have a deliberate consistency strategy.
+
+Do not assume storage RLS is equivalent to database RLS; verify storage policies explicitly.
 
 ---
 
 # 33. REALTIME
 
-Realtime subscriptions must have lifecycle management.
+Realtime subscriptions must be scoped, authorized, and lifecycle-safe.
 
-Always consider:
+Every subscription should define:
 
-- unsubscribe/dispose;
-- duplicate subscriptions;
-- reconnect behavior;
+- exact data scope;
 - filtering;
-- authorization;
-- unnecessary bandwidth.
+- authorization expectations;
+- subscribe lifecycle;
+- unsubscribe/dispose behavior;
+- reconnect behavior;
+- duplicate-subscription prevention;
+- stale-state handling;
+- bandwidth implications.
 
-Do not subscribe entire large tables when a filtered stream is sufficient.
+Do not subscribe to entire large tables when a narrower stream can satisfy the feature.
 
-Add feature-data Realtime only when the feature's backend contract and migration report establish it. Supabase Auth/session events are not feature-data Realtime. Scope subscriptions, avoid duplicates, and preserve documented non-Realtime behavior rather than inventing it.
+Do not create multiple listeners for the same logical data source unless intentional.
+
+Realtime updates must not become an alternate authorization path; server-side access rules remain authoritative.
+
+Handle reconnect and resubscribe behavior without duplicating messages or state.
+
+When realtime is not required for UX, prefer normal fetch/cache flows rather than introducing persistent subscriptions.
+
+Measure high-volume realtime usage before optimizing or expanding it.
+
+## Current rollout discipline
+
+Feature-data Realtime is added only when the relevant backend contract supports it. Auth/session events do not establish feature-data Realtime. Do not claim messaging or other domain Realtime exists merely because the backend has a Realtime foundation.
 
 ---
 
 # 34. PERFORMANCE
 
-Avoid premature optimization, but prevent obvious performance problems.
+Optimize for clear, bounded behavior before pursuing micro-optimizations.
 
-Watch for:
+Prevent obvious performance problems such as:
 
-- unnecessary rebuilds;
-- repeated database requests;
-- N+1 queries;
+- unnecessary widget rebuilds;
+- repeated identical database requests;
+- N+1 query patterns;
 - oversized realtime subscriptions;
 - loading entire tables unnecessarily;
 - unbounded lists;
 - repeated expensive computations;
-- large images without optimization.
+- unoptimized large images or media;
+- redundant parsing/mapping;
+- excessive provider invalidation.
 
-Use pagination for potentially large datasets.
+Use pagination, lazy loading, caching, and targeted queries for potentially large datasets where appropriate.
+
+Prefer reducing work over adding complex optimization layers.
+
+Do not cache data without defining ownership, invalidation, and freshness expectations.
+
+Performance changes must preserve correctness and data freshness requirements.
+
+Profile or measure when performance is uncertain instead of guessing.
+
+Do not broaden task scope into speculative optimization unless a concrete problem is observed or requested.
 
 ---
 
 # 35. SECURITY-SENSITIVE DATA
 
-Personally identifiable and sensitive information must receive special treatment.
+Personally identifiable, academic, financial, and authentication-related data must follow least-exposure principles.
 
-Examples:
+Sensitive examples include:
 
 - national ID;
 - phone;
 - email;
 - academic records;
-- warnings;
+- disciplinary/warning records;
 - payment records;
-- authentication information.
+- authentication/session information;
+- privileged role assignments.
 
-Do not expose full profile database rows as a public directory.
+Do not expose complete profile rows merely because a user is authenticated.
 
-Create restricted views/RPCs when public subsets are needed.
+Expose only the minimum fields required for the intended workflow.
+
+For public or directory use cases, prefer restricted views, RPCs, or curated models containing intentionally public fields only.
+
+Avoid copying sensitive records into logs, analytics, local preferences, route extras, or client caches without a justified need.
+
+Mask or redact sensitive values when full visibility is unnecessary.
+
+Client-side hiding is not data protection; the backend must enforce field/row access appropriately.
+
+When uncertain whether data is public, treat it as private until the product contract explicitly says otherwise.
 
 ---
 
 # 36. TESTING REQUIREMENT
 
-Every meaningful behavior change should include or update tests.
+Meaningful behavior changes should include focused tests proportional to risk.
 
-Prioritize tests for:
+Prioritize automated coverage for:
 
 - authentication;
-- permissions;
+- authorization and permissions;
 - route guards;
-- registration;
-- enrollment;
-- grades;
+- registration and enrollment;
+- grades and academic records;
 - attendance;
-- payments;
+- financial workflows;
 - repositories;
-- RLS;
-- database functions.
+- state-management behavior;
+- database functions;
+- RLS-sensitive flows.
 
-Bug fixes should receive regression tests whenever practical.
+Bug fixes should receive regression tests whenever practical so the defect does not silently return.
+
+Do not add low-value tests that merely duplicate implementation details.
+
+Prefer testing observable contracts, domain rules, state transitions, and security boundaries.
+
+Keep tests deterministic and isolated from production services.
+
+A small low-risk presentation-only change may not need a new test if existing coverage is sufficient, but do not use this as an excuse to skip tests for logic or security changes.
+
+When testability is poor, treat that as an architectural signal rather than bypassing validation.
 
 ---
 
 # 37. DATABASE TESTING
 
-RLS and database authorization must be tested as different users.
+Database authorization must be tested from the perspective of different caller identities and permission sets.
 
-At minimum consider:
+At minimum, consider relevant actors such as:
 
 ```text
 anonymous
@@ -899,27 +1543,38 @@ registrar
 administrator
 ```
 
-Tests should verify both:
+Only test roles relevant to the affected contract; do not expand every small change into a full matrix unnecessarily.
+
+Authorization tests should verify both:
 
 - allowed operations succeed;
 - forbidden operations fail.
+
+Test relevant SELECT, INSERT, UPDATE, DELETE, RPC, and storage behaviors where applicable.
+
+Include ownership and institutional-scope boundaries when those rules matter.
+
+Do not validate RLS using service-role access and assume client policies are correct.
+
+Security tests should target the real policy/function behavior rather than only checking policy existence.
 
 ---
 
 # 38. BUILD VALIDATION
 
-After substantial Flutter changes, run the relevant available checks.
+Validation must match the scope and risk of the change.
 
-At minimum:
+For substantial Flutter changes, run the relevant available checks, typically including:
 
 ```bash
-dart format --output=none --set-exit-if-changed .
-dart analyze
-dart run custom_lint
+dart format .
+flutter analyze
 flutter test
 ```
 
-When the affected platform requires it, also run an appropriate build.
+Run targeted tests first when they provide faster feedback, then broader validation when the task warrants it.
+
+When platform-specific behavior is affected, run an appropriate build or platform check where the environment supports it.
 
 Examples:
 
@@ -928,29 +1583,45 @@ flutter build web
 flutter build apk --debug
 ```
 
-The latest U-POLISH closure report records 216/216 Flutter tests, with analyze and custom lint passing. Treat that as a historical baseline, not proof that later changes pass; rerun relevant checks.
+Do not run unrelated expensive builds merely for ceremony.
 
-Do not claim success if checks were not actually run.
+Do not claim a check passed unless it was actually executed successfully.
 
-If a check cannot be run, clearly report it.
+If a required validation step cannot run, report exactly what was not validated and why.
+
+Generated-code projects should also verify code generation consistency when the affected change depends on generated output.
 
 ---
 
 # 39. DATABASE VALIDATION
 
-After changing Supabase migrations or database behavior:
+Database changes require database-specific validation.
 
-- validate migration syntax;
-- run local migration/database tests where available;
-- verify RLS;
-- verify affected queries;
-- ensure migration ordering is correct.
+After changing migrations, schema, RLS, database functions, storage policies, or backend data behavior, verify the relevant subset of:
 
-Never claim the database is valid solely because Dart compiles.
+- migration syntax;
+- migration ordering;
+- local apply/reset behavior where safe and available;
+- database tests/pgTAP where present;
+- RLS and permission behavior;
+- affected queries;
+- RPC/function behavior;
+- constraints and data migration results;
+- storage policies where applicable.
+
+Do not claim database correctness solely because Flutter or Dart compiles.
+
+Do not use production or remote destructive operations as a substitute for local validation.
+
+When a migration includes backfill or transformation, verify resulting data assumptions explicitly.
+
+If local Supabase validation is unavailable, state that limitation instead of presenting the database change as fully verified.
 
 ---
 
 # 40. NO FALSE SUCCESS
+
+Completion claims must match what was actually implemented and verified.
 
 Never report:
 
@@ -959,16 +1630,27 @@ completed
 fixed
 working
 verified
+tested
+production-ready
 ```
 
-unless the relevant change has actually been implemented and checked.
+unless the statement is supported by the work performed.
 
-Use precise language.
+Distinguish clearly between:
 
-Example:
+- implemented;
+- statically checked;
+- unit tested;
+- integration tested;
+- database validated;
+- platform-built;
+- manually verified;
+- not verified.
+
+Use precise statements such as:
 
 ```text
-Implemented and verified with flutter analyze and 42 tests.
+Implemented and verified with flutter analyze and 42 passing tests.
 ```
 
 or:
@@ -977,44 +1659,70 @@ or:
 Implemented, but Android build was not run because the Android SDK is unavailable in this environment.
 ```
 
+Do not imply end-to-end success from a narrower check.
+
+Do not hide failed checks, skipped validation, or known blockers.
+
+A successful commit or code edit is not evidence that the feature works.
+
 ---
 
-# 41. NO SECRET MODIFICATIONS
+# 41. INTEGRITY OF VALIDATION AND SAFEGUARDS
 
-Do not:
+Do not weaken the project merely to obtain a passing result.
 
-- disable tests to obtain green status;
-- delete failing tests without justification;
+Never:
+
+- disable tests to make CI green;
+- delete failing tests without technical justification;
 - weaken security checks;
-- remove RLS to make queries work;
+- remove or bypass RLS to make queries succeed;
 - bypass validation;
-- suppress analyzer errors broadly;
-- replace real functionality with mocks.
+- suppress analyzer or lint errors broadly;
+- replace real functionality with mocks in production code paths;
+- hide failures instead of resolving or reporting them.
 
-Fix the root problem.
+Fix the underlying issue whenever it is within the task scope.
+
+If the root cause is outside the task scope, preserve the safeguard and report the blocker instead of bypassing it.
 
 ---
 
-# 42. COMMENTS
+# 42. COMMENTS AND CODE EXPLANATION
 
-Comments should explain why, not restate obvious code.
+Comments should explain intent, constraints, or non-obvious reasoning.
 
-Avoid excessive comments.
+Do not use comments to restate obvious code.
 
-Document:
+Prefer self-explanatory names and structure over excessive commentary.
+
+Use comments for:
 
 - non-obvious business constraints;
 - security assumptions;
-- architectural decisions;
-- unusual workarounds.
+- architectural boundaries;
+- compatibility requirements;
+- unusual workarounds;
+- temporary constraints with a clear reason.
+
+Do not leave stale comments that no longer match the implementation.
+
+Do not use comments as a substitute for proper documentation when a decision affects multiple files or features.
 
 ---
 
 # 43. NAMING
 
-Names must communicate intent.
+Names must communicate domain intent clearly.
 
-Avoid generic names such as:
+Prefer names that describe:
+
+- the owned concept;
+- the action performed;
+- the state represented;
+- the responsibility of the type or function.
+
+Avoid vague names such as:
 
 ```text
 data
@@ -1023,11 +1731,11 @@ helper2
 temp
 newFile
 managerThing
+utils2
+misc
 ```
 
-Prefer domain names.
-
-Examples:
+Prefer domain-oriented names such as:
 
 ```text
 EnrollmentRepository
@@ -1036,62 +1744,95 @@ StudentRegistrationState
 RolePermissionResolver
 ```
 
+Do not encode temporary implementation history into permanent names.
+
+Follow the local naming conventions of the affected feature unless there is an explicit migration plan.
+
 ---
 
-# 44. DEAD CODE
+# 44. DEAD CODE AND OBSOLETE IMPLEMENTATIONS
 
-Do not retain obsolete duplicate implementations indefinitely.
+Do not keep obsolete, duplicate, or superseded implementations indefinitely.
 
-After a successful migration:
+After a successful and verified migration, remove code that is no longer needed, including:
 
-- remove unused imports;
-- remove dead code;
-- remove abandoned widgets;
-- remove obsolete services;
-- update documentation.
+- unused imports;
+- unreachable code;
+- abandoned widgets;
+- superseded services;
+- duplicate implementations;
+- obsolete compatibility layers whose migration is complete.
 
-But never delete code merely because it appears unused without checking references and runtime usage.
+Never delete code merely because it appears unused.
+
+Before removal, verify relevant references, generated usage, runtime registration, routing, reflection-like patterns, and configuration where applicable.
+
+Dead-code cleanup must remain within task scope and must not become an unrelated refactor.
 
 ---
 
 # 45. DEPENDENCY POLICY
 
-Do not add packages unnecessarily.
+Dependencies must be introduced deliberately.
 
-Before introducing a dependency:
+Before adding a package:
 
-1. determine whether current dependencies already solve the problem;
-2. check maintenance and compatibility;
-3. understand platform impact;
-4. avoid packages for trivial utilities.
+1. confirm the problem cannot be solved cleanly with existing project dependencies or platform capabilities;
+2. verify maintenance status and compatibility;
+3. evaluate platform support;
+4. understand security and transitive dependency impact;
+5. avoid packages for trivial utilities;
+6. verify licensing when relevant;
+7. confirm the dependency fits the current architecture.
 
-Large architectural dependencies require strong justification.
+Do not add multiple libraries that solve the same core responsibility without an explicit architectural reason.
+
+Pin or constrain dependency versions appropriately; avoid unconstrained dependencies when predictable builds matter.
+
+Large architectural dependencies require a dedicated decision and migration plan.
+
+Removing or replacing a dependency must preserve behavior and be validated across affected platforms.
 
 ---
 
 # 46. DOCUMENTATION
 
-Major architecture changes must update relevant documentation.
+Documentation must describe the current implemented system and its approved operating rules.
 
-Documentation must describe the current system, not an aspirational system that does not yet exist.
+Do not present planned, hypothetical, partial, or retired behavior as if it already exists.
 
-If implementation and README disagree, correct the documentation as part of the appropriate task.
+Architecture or contract changes must update the documentation that governs or explains them.
+
+Use the correct document for the correct purpose:
+
+- `AGENTS.md` defines how engineering work must be performed;
+- `PROJECT_GOALS.md` defines product direction, feature decisions, priorities, and implementation intent;
+- audit/backlog documents track discovered issues, temporary remediation items, and current work;
+- README files describe the current project and usage at an appropriate level.
+
+Do not place temporary defects, current bug lists, or implementation backlogs into this engineering constitution.
+
+When implementation and documentation disagree, verify the current system and update the appropriate documentation rather than assuming the documentation is authoritative.
 
 ---
 
 # 47. GIT CHANGE DISCIPLINE
 
-Keep changes logically grouped.
+Keep changes logically grouped and easy to review.
 
-Avoid formatting the entire repository during an unrelated change.
+A commit or task should contain one coherent purpose whenever practical.
 
-Do not modify generated lockfiles or platform files unless the change actually requires it.
+Do not:
+
+- format the entire repository during an unrelated task;
+- modify generated lockfiles without a dependency-related reason;
+- touch platform files without a platform-related reason;
+- include unrelated cleanup in the same change;
+- overwrite unrelated user changes.
 
 Review the final diff before considering work complete.
 
-Inspect `git status` before and after work. Preserve unrelated user changes, stage only files in the approved task scope, and do not push unless the user explicitly requests it. Do not use destructive Git commands to clean or reset user work.
-
-Use:
+Use tools such as:
 
 ```bash
 git diff --check
@@ -1099,278 +1840,292 @@ git diff --check
 
 where appropriate.
 
+The final diff should make it clear why each changed file belongs to the task.
+
+## Local Git safety
+
+Inspect `git status` before and after edits. Preserve unrelated user work; stage only authorized task files. Never push, force-push, reset hard, or clean away user changes without explicit approval and a verified safe plan.
+
 ---
 
 # 48. REFACTORING LARGE FILES
 
-When the task is specifically to split oversized files:
+When a task explicitly requires decomposition of a large file, refactor incrementally and preserve behavior.
 
-Do not redesign them.
+For each file:
 
-Process each file as follows:
-
-1. understand the file;
-2. identify responsibilities;
-3. extract cohesive widgets/classes;
-4. preserve public API;
+1. understand the current responsibility and execution flow;
+2. identify meaningful responsibility boundaries;
+3. extract cohesive widgets/classes/functions;
+4. preserve public contracts;
 5. preserve state behavior;
-6. preserve UI appearance;
-7. format;
-8. analyze;
-9. test;
-10. compare behavior;
-11. continue to the next file.
+6. preserve UI appearance unless explicitly changing it;
+7. preserve navigation and side effects;
+8. format;
+9. analyze;
+10. run relevant tests;
+11. compare behavior;
+12. continue only after the current step is stable.
 
-Do not refactor all files simultaneously without intermediate verification.
+Do not split files mechanically by line count.
 
----
+Do not refactor many unrelated large files simultaneously without intermediate verification.
 
-# 49. CURRENT HIGH-PRIORITY LARGE FILES
-
-The following existing files are known candidates for decomposition:
-
-```text
-feed_screen.dart
-settings_screen.dart
-digital_id_screen.dart
-registration_screen.dart
-profile_screen.dart
-invoices_screen.dart
-create_post_screen.dart
-```
-
-Exact current paths and sizes must be verified before modification.
-
-Do not assume this list is exhaustive.
-
-Search the repository for additional oversized source files.
+Do not combine decomposition with redesign, behavior changes, or unrelated cleanup unless explicitly requested.
 
 ---
 
-# 50. DATABASE CONTRACT AUDIT AREAS
+# 49. TEMPORARY WORK DOES NOT BELONG IN THE CONSTITUTION
 
-The following are historical areas to verify when a task touches them, not a statement that defects currently exist or authorization to change the database:
+This file must contain durable engineering rules, not temporary project problems.
 
-1. canonical roles and permissions;
-2. profile privacy and update restrictions;
-3. missing RLS policies;
-4. Flutter ↔ SQL schema mismatches;
-5. course prerequisite schema;
-6. feed schema mismatches;
-7. support ticket schema;
-8. registration workflow policies;
-9. grade write permissions;
-10. attendance policies;
-11. notification policies;
-12. storage buckets and storage RLS;
-13. trusted financial workflows;
-14. typed repository contracts;
-15. database authorization tests.
+Do not add:
 
-Do not attempt to hide these problems with client-side workarounds.
+- current bug lists;
+- known broken screens;
+- one-time migration tasks;
+- temporary remediation priorities;
+- oversized-file inventories;
+- short-term cleanup targets;
+- feature backlogs;
+- release checklists tied to one milestone;
+- issues that may become outdated after implementation.
+
+Temporary work belongs in the appropriate product-goals, audit, backlog, issue-tracker, or task document.
+
+If a temporary problem reveals a reusable engineering lesson, encode only the durable rule here and keep the specific problem elsewhere.
 
 ---
 
-# 51. KNOWN CONTRACT RISKS
+# 50. SEPARATION OF POLICY, PRODUCT DECISIONS, AND WORK ITEMS
 
-The repository has previously shown schema-contract inconsistencies.
+Engineering policy, product direction, and current work must remain separate.
 
-Examples that must be verified before related work:
+Use:
 
-```text
-courses.name vs courses.name_en/name_ar
-courses.credits vs courses.credit_hours
-course prerequisites
-posts.department_id
-post_comments.parent_id
-shared_files.college_id
-support_tickets
-department/college name fields
-```
+- `AGENTS.md` for durable engineering behavior and constraints;
+- `PROJECT_GOALS.md` for product scope, feature decisions, priorities, and approved future direction;
+- audit/backlog/task documents for current defects, remediation items, and implementation work.
 
-Treat these as audit targets, not assumptions.
+AI agents must not interpret this constitution as a to-do list.
 
-Check the current repository because they may have been corrected since this file was written.
+Rules in this file define how to think and execute when a task is assigned.
+
+They do not authorize starting unrelated work merely because a rule mentions a domain, risk, or architectural concern.
+
+When a rule conflicts with a temporary work item, preserve the engineering rule and resolve the work item within that constraint unless the user explicitly overrides the rule.
+
+---
+
+# 51. CONTRACT VERIFICATION BEFORE CHANGE
+
+Known historical inconsistencies must never be treated as permanent assumptions.
+
+Before changing a contract, verify the current implementation that directly governs it.
+
+Relevant contracts may include:
+
+- schema names and types;
+- DTO/model fields;
+- repository inputs and outputs;
+- route parameters;
+- permission names;
+- localization keys;
+- storage paths;
+- RPC/function signatures;
+- public feature APIs.
+
+Do not copy historical bug lists into this constitution.
+
+If a prior audit, TODO, or document reports a mismatch, verify whether it still exists before acting on it.
+
+When a real mismatch is confirmed, fix or report it within task scope using the canonical source of truth for that contract.
 
 ---
 
 # 52. USER DATA PROTECTION
 
-Never expose sensitive profile fields merely because a user is authenticated.
+Access to user data must follow least exposure and purpose limitation.
 
-Public or directory profile interfaces should return only intentionally public fields.
+Authentication alone does not authorize access to sensitive profile or institutional data.
 
-Authorization must distinguish between:
+Interfaces must distinguish between scopes such as:
 
 - self;
-- public profile;
-- teaching staff;
+- intentionally public profile;
+- teaching staff access;
 - academic administration;
 - privileged administration.
 
+Expose only the fields required for the current workflow.
+
+Public or directory experiences must use intentionally public data contracts rather than unrestricted profile rows.
+
+Sensitive fields must not be copied unnecessarily into logs, analytics, route state, local preferences, or caches.
+
+When the required visibility is unclear, default to private until the product contract explicitly defines otherwise.
+
 ---
 
-# 53. PRIVILEGED OPERATIONS SECURITY
+# 53. ADMINISTRATION SECURITY
 
-University Operations and any other privileged workflows must use least privilege.
+Administrative access must follow least privilege.
 
-An authorized user should receive only capabilities and data scope required by their permissions. Being able to access the Horus application or a domain does not grant unrestricted database access.
+Access to Horus Control or an administrative screen does not imply unrestricted backend capability.
 
-Every privileged action should be independently authorized.
+Every privileged action must be independently authorized according to the canonical permission model.
 
-Critical operations should create audit records.
+Administrative workflows should:
+
+- validate actor permissions;
+- validate target scope;
+- validate requested state transitions;
+- enforce server-side authorization;
+- create audit context for critical actions.
+
+Avoid broad “admin” bypasses when narrower permissions can express the required capability.
+
+Administrative UI must reflect authorization state, but backend enforcement remains authoritative.
+
+## Integrated application scope
+
+For the current integrated app, University Operations is a permission-scoped capability; access to that domain is not a blanket grant. New manual account-administration surfaces require an explicit product task and trusted backend authority.
 
 ---
 
 # 54. AUDITABILITY
 
-Important administrative and financial operations should produce audit events.
+Important privileged, financial, and sensitive state changes should produce auditable events.
 
-Examples:
+Audit events should capture the minimum context needed to reconstruct what happened, such as:
 
-- role changes;
-- account suspension;
-- grade publication;
-- enrollment overrides;
-- payment state changes;
-- sensitive record changes.
+- actor;
+- action;
+- target;
+- timestamp;
+- result/status;
+- relevant request or correlation identifier where appropriate.
 
-Audit information should include appropriate actor, action, target, and timestamp without storing unnecessary secrets.
+Do not store unnecessary secrets or sensitive payloads in audit records.
 
----
+Audit logging must be tamper-resistant from ordinary client paths.
 
-# 55. FUTURE PACKAGE BOUNDARIES
+Examples of commonly auditable actions include role changes, account suspension, grade publication, enrollment overrides, payment state changes, and sensitive administrative updates.
 
-If a future, explicitly authorized architecture phase extracts packages, preserve the one-product, five-domain experience. A possible source organization is:
-
-```text
-horus/
-├── packages/
-│   ├── horus_core/
-│   ├── horus_auth/
-│   ├── horus_models/
-│   ├── horus_api/
-│   ├── horus_permissions/
-│   ├── horus_design_system/
-│   ├── horus_localization/
-│   └── horus_utils/
-│
-├── supabase/
-├── docs/
-└── tooling/
-```
-
-This is a structural option only, not an approved migration plan. Do not split Horus into role-specific clients or migrate the repository to this structure casually. Any package extraction requires a dedicated, verified phase and must retain the five-domain product architecture.
+Auditability must support accountability without becoming a duplicate copy of sensitive application data.
 
 ---
 
-# 56. DO NOT DUPLICATE DOMAIN LOGIC
+# 55. FUTURE REPOSITORY SPLIT AND MONOREPO MIGRATION
 
-Do not create parallel implementations of the same product capability for different roles. Keep business logic in its owning domain and expose permitted actions through the current permission and scope contracts. Extract genuinely generic infrastructure only when reuse improves clarity; do not move domain behavior into shared code merely to reduce duplication.
+A future split into multiple applications or packages must be treated as an explicit migration program, not a routine refactor.
 
----
+A possible target structure may include separate application and shared-package boundaries, but no exact folder layout is mandatory until the migration is approved.
 
-# 57. FROZEN S1 CONTRACT — COMPLETE
+Any migration must define:
 
-S1 is the completed registration and Schedule Builder phase. Preserve these business and security invariants in all later work:
+- application boundaries;
+- shared-package ownership;
+- dependency direction;
+- build and release strategy;
+- environment/configuration strategy;
+- migration order;
+- validation checkpoints;
+- rollback/recovery expectations where relevant.
 
-- Registration has a minimum of 9 **credits**, not a minimum number of courses.
-- Use server-authoritative cumulative GPA. GPA `< 2.00` allows at most 12 credits; GPA `>= 2.00` allows at most 18 credits. Exactly `2.00` therefore allows 18 credits.
-- Registration priority uses configurable GPA tiers and a published, stable server snapshot. The client displays server-returned GPA/tier/window data and cannot choose or override those values.
-- Recheck prerequisites, course status/availability, semester, duplicate enrollment, open window, cohort mapping, capacity, and schedule conflicts during server confirmation; client previews are not authoritative.
-- Every selected course uses one logical semester-wide Main Group and Section. Do not mix cohorts, silently change cohorts, or auto-switch a student to another group/section.
-- Capacity is reserved transactionally under the shared integrity lock. Confirmation writes the course registrations and semester lock atomically; any validation failure rolls back all writes.
-- After confirmation, S1 has no student add/drop or Main Group/Section change operation. Do not add one as part of unrelated work.
-- Timetable conflicts block confirmation. The overlap predicate is `new_start < existing_end AND new_end > existing_start`; end-to-start touching boundaries are allowed.
-- Schedule Builder remains University → Operations → Scheduling. Dean scope is college-bound, Department Head scope department-bound, and Professor scope assigned-course-bound. The server RPC enforces scope, assignment, and conflict rules; clients cannot write student schedules.
+Do not introduce speculative monorepo scaffolding during unrelated tasks.
 
-Current project lifecycle status is `COMPLETE`. Preserve the evidence limitation in `docs/S1_REGISTRATION_CONTRACT.md`: deterministic local transaction/concurrency coverage passed, but the additional manual losing-client UI response for a synchronized last-seat race was not verified. Do not claim that specific runtime interaction was visually verified.
+Prefer incremental migration that keeps the current application working at every stage.
 
----
-
-# 58. S2 CONTRACT — PHASED IMPLEMENTATION
-
-S2-1 database foundation and S2-2 Professor/TA structure and mark entry are implemented. S2-3 Dean review/publication, S2-4 student results/Transcript, S2-5 GPA/Academic Progress, and S2-6 Action Plan remain `NOT_STARTED`. Do not implement a later phase during unrelated work; require explicit phase authorization and resolve that phase's blocking decisions first. The canonical detailed contract is `docs/S2_GRADES_TRANSCRIPT_GPA_SPEC.md`; implementation evidence is in the phase reports under `docs/`.
-
-- Exactly one explicitly designated Lead Professor owns the shared grading structure for each canonical Course + Academic Term and controls structure edits and Submit/Resubmit. Other assigned Professors may enter marks only when explicitly authorized. TAs may enter only the revocable component subset granted by the Lead Professor after a legitimate teaching assignment is verified.
-- Grade workflow: `Draft → Submit → Dean Review → Dean Publish`. A Dean may return work before publication. There is no Department Head approval step.
-- All sections/subsections of a course-term share that one grading structure; each student's marks/results remain tied to the approved enrollment/attempt. Preserve per-attempt historical course/credit/display values and the immutable grading-policy version used.
-- Use the approved 4.0 numeric baseline and continuous bands in `docs/S2_GRADES_TRANSCRIPT_GPA_SPEC.md`. Configuration is a University-global baseline with active College override/fallback for grade bands, GPA points, and final-exam ratio. Store/configure as versioned server-side business data; do not hardcode policy as Flutter authority.
-- The final-exam minimum ratio is configurable and starts from baseline `0.40`. A final-exam score below the configured minimum yields `FR` under the approved S2 rules. Preserve no Parent academic access until a trusted parent/student relationship is modeled and verified server-side.
-- `F`, `FR`, and `ABS` contribute 0 GPA points.
-- Preserve every attempt in the transcript. After a retake, the latest attempt is the one counted by the approved S2 GPA rule; do not erase historical attempts.
-- S2 adds authoritative Academic Progress semantics and an Academic Action Plan triggered by cumulative GPA `< 2.00`.
-- Dean review/Return/Publish, student final results/Transcript, GPA, Academic Progress, and Action Plan remain future S2 phases. Current legacy read surfaces are not authoritative substitutes. S2D-06/07/08/09/10 remain blocking for their affected later phases as listed in the canonical specification.
+The target structure should emerge from verified ownership and dependency needs, not from a template copied in advance.
 
 ---
 
-# 59. FUTURE S3 CONTRACT — NOT STARTED
+# 56. SHARED LOGIC ACROSS MULTIPLE CLIENTS
 
-S3 is `NOT_STARTED`. Do not implement these rules during any unrelated task. Existing read-only attendance/exam surfaces do not authorize S3 mutation or scheduling workflows.
+When multiple Horus clients exist, genuinely shared logic should be extracted deliberately rather than copied between applications.
 
-## Attendance
+Good candidates for shared packages include stable contracts and foundations such as:
 
-- The recorder is the instructor assigned to that session.
-- Attendance status is `Present` or `Absent` only.
-- Recording opens at session start and closes 15 minutes before session end; the server clock is authoritative.
-- Cancelled sessions are excluded from the attendance denominator.
-- The universal absence limit is 20%: exactly 20% is `At Limit`; greater than 20% is `Deprived` and results in `F` under S3.
-- Continue to display the actual absence percentage. Do not hide it when the limit is crossed.
+- authentication primitives;
+- permission primitives;
+- shared models;
+- API contracts;
+- localization foundations;
+- design-system foundations;
+- reusable utilities with clear ownership.
 
-## Exams
+Do not move client-specific or administrative-only capabilities into shared packages merely to reduce duplication.
 
-- Types are Midterm, Final, Practical, and Oral.
-- Professors prepare exam data collaboratively; department/dean scheduling is followed by Dean review and publish.
-- An exam may use multiple rooms, but each student is assigned to one room.
-- A room may be reused only by exams that do not overlap.
-- Multiple exams on one day are allowed when they do not overlap.
+Do not force similar-looking UI or workflows into one shared implementation when their behavior, security, or lifecycle differs.
 
-Attendance timing, deprivation, exam planning, room allocation, publication, and conflict rules remain future S3 behavior until that phase is explicitly authorized.
+Shared code must reduce duplication without weakening domain or security boundaries.
 
 ---
 
-# 60. CURRENT POST-ARCH DEBT SNAPSHOT
+# 57. DEFINITION OF DONE
 
-Use the latest ARCH, POST-ARCH, and U-POLISH reports for debt status; this snapshot is not a claim that the listed capabilities work:
+A task is complete only when the requested scope is implemented and the relevant verification has been performed.
 
-- University visual status is `MINOR_DEBT` after U-POLISH closure, not `MAJOR_DEBT`. Registration and Schedule Builder retain bounded presentation debt; their S1 rules remain unchanged.
-- S2-1 and S2-2 are implemented. S2-3 through S2-6 remain `NOT_STARTED`; S3 remains `NOT_STARTED`. Student final results/Transcript, GPA/Progress/Action Plan remain future S2; attendance enforcement and exam operations remain future S3.
-- Feed retains documented search/filter/share and non-author-action debt; no Feed content Realtime is claimed.
-- Messages retains unsupported attachment, search, presence, receipt, and course-association capabilities; forums remain read-only pending product semantics.
-- Courses retains assignment, file open/download, course-chat, roster/scope, and manager limitations recorded by ARCH-5.
-- University retains invoice payment/export, rating, specialization-project detail, and exam-map/calendar control debt recorded by the latest University reports.
-- Profile / More retains profile-editing presentation RPC calls, session-revocation limitations, and non-authoritative Digital ID attributes.
-- The latest global debt report records 9 source-audited placeholder-value/action surfaces (not synthetic data sets); retain their classifications and do not turn them into fake authoritative data.
-- Screen-reader/device accessibility and runtime visual checks are not certified. Performance runtime profiling is not certified; report source/widget evidence separately from device/browser measurements.
-- Existing S1 runtime evidence limitation remains as stated in §57.
-
-Before changing any category, re-read `docs/POST_ARCH_FINAL_DEBT.md`, `docs/ARCH7_POST_MIGRATION_DEBT.md`, `docs/U_POLISH_REMAINING_DEBT.md`, and the latest relevant domain report. Keep this snapshot current when a substantial task changes debt status.
-
----
-
-# 61. DEFINITION OF DONE
-
-A task is not complete merely because code was written.
-
-Before reporting completion:
+Before reporting completion, confirm the applicable subset of:
 
 - requested behavior exists;
 - architecture remains coherent;
-- no unrelated behavior was changed;
-- formatting passes;
-- analyzer passes where applicable;
+- unrelated behavior was not changed;
+- formatting is valid;
+- static analysis passes;
 - relevant tests pass;
 - database validation passes when applicable;
-- security implications were checked;
-- no sensitive data was introduced;
+- security implications were reviewed;
+- no sensitive data or secrets were introduced;
+- generated output is current when relevant;
 - final diff was reviewed;
-- documentation was updated when needed.
+- required documentation was updated.
+
+Not every task requires every validation type.
+
+Use the validations appropriate to the change and report any missing verification precisely.
+
+Code written without relevant validation is implementation progress, not automatically completion.
 
 ---
 
-# 62. FINAL REPORT REQUIREMENT
+# 58. FINAL REPORT REQUIREMENT
 
-After a substantial task, use this concise report structure. Fill in only facts established by the work; use `NOT RUN`, `NOT APPLICABLE`, `BLOCKED`, or `UNKNOWN` instead of implying success.
+After any substantial task, provide a concise factual engineering report.
+
+Include only relevant sections from:
+
+## Completed
+What was actually implemented.
+
+## Files Changed
+Important files created, modified, moved, or deleted.
+
+## Architecture
+Structural or ownership decisions that changed.
+
+## Database
+Migrations, policies, functions, tables, storage, or contracts affected.
+
+## Security
+Authorization, privacy, or security implications.
+
+## Validation
+Commands, tests, builds, and checks actually executed, including their results.
+
+## Remaining Issues
+Relevant blockers or out-of-scope issues intentionally left unresolved.
+
+Do not include empty ceremonial sections when they add no value.
+
+Never hide failures, skipped checks, or incomplete work.
+
+The report must distinguish implementation from verification.
+
+## Project-specific report template
+
+For higher-impact tasks, the following project-specific template is suitable; report only sections that are relevant and evidence-backed:
 
 ```text
 STATUS:
@@ -1395,36 +2150,60 @@ Commit:
 Push:
 ```
 
-For Level 0 documentation work, state that application tests/builds were not run when that is the case. Record database and production as unchanged/not accessed only when verified. Do not omit relevant remaining issues or confuse widget/source tests with runtime verification.
+For documentation-only changes, do not imply tests/builds ran when they did not.
 
 ---
 
-# 63. WHEN UNCERTAIN
+# 59. WHEN UNCERTAIN
 
-Do not invent behavior.
+Do not invent project behavior, contracts, or architecture.
 
-Inspect the repository.
+Inspect the minimum relevant source of truth needed to resolve the uncertainty.
 
-Prefer existing project conventions unless they violate this constitution or the explicit task.
+Prefer existing local conventions unless they conflict with:
 
-When several valid implementations exist, choose the one with:
+- this constitution;
+- the explicit user task;
+- a verified product decision;
+- security or data-integrity requirements.
+
+When several valid implementations exist, prefer the option with:
 
 1. clearer ownership;
 2. lower coupling;
 3. stronger typing;
 4. easier testing;
 5. safer security boundaries;
-6. lower long-term maintenance cost.
+6. lower long-term maintenance cost;
+7. less unnecessary complexity.
+
+If uncertainty cannot be resolved from the relevant code or contract, report the uncertainty rather than silently guessing.
 
 ---
 
-# 64. CORE PRINCIPLE
+# 60. CORE PRINCIPLE
 
-Every change must leave Horus easier to understand, safer to operate, and easier to extend than it was before.
+Every change must leave Horus easier to understand, safer to operate, and easier to extend within the requested scope.
+
+The engineering constitution exists to guide how work is performed, not to create work by itself.
+
+Prefer:
+
+- correctness over shortcuts;
+- verified contracts over assumptions;
+- least privilege over convenience;
+- clear ownership over architectural ceremony;
+- focused changes over opportunistic refactors;
+- durable solutions over temporary bypasses;
+- truthful validation over optimistic claims.
 
 Do not trade long-term project integrity for short-term convenience.
 
-## Agent skills
+Do not use long-term architecture goals as justification for unrelated work.
+
+Implement what was requested, follow the established engineering rules, verify the relevant behavior, and stop when the task is complete.
+
+## Agent skills and local issue triage
 
 For this repository, follow this priority: explicit current user instruction → this `AGENTS.md` → canonical Horus specifications → installed skill guidance. The installed skills operate under this contract and must preserve its security, architecture, phase, and data rules.
 
@@ -1439,3 +2218,5 @@ Use `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `won
 ### Domain docs
 
 Single-context Horus app. Read this contract and the relevant canonical Horus docs under `docs/`; do not create parallel glossary or ADR governance. See `docs/agents/domain.md`.
+
+---
