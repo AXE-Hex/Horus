@@ -18,7 +18,10 @@ class _FixtureAuth extends AuthController {
   AuthState build() => fixture;
 }
 
-AuthState _auth({Set<String> permissions = const {'profiles.self_edit'}}) {
+AuthState _auth({
+  Set<String> permissions = const {'profiles.self_edit'},
+  String? studentId,
+}) {
   final user = User(
     id: 'arch2-profile-user',
     appMetadata: const {},
@@ -33,6 +36,7 @@ AuthState _auth({Set<String> permissions = const {'profiles.self_edit'}}) {
       email: 'arch2@example.invalid',
       fullName: 'ARCH-2 Profile User',
       roles: const [UserRole.student],
+      studentId: studentId,
       isActive: true,
       createdAt: DateTime.utc(2026),
       updatedAt: DateTime.utc(2026),
@@ -46,9 +50,11 @@ Future<void> _pump(
   required double width,
   String location = '/sessions',
   Set<String> permissions = const {'profiles.self_edit'},
+  String? studentId,
   AppLocale locale = AppLocale.en,
   ThemeMode themeMode = ThemeMode.light,
 }) async {
+  await tester.pumpWidget(const SizedBox.shrink());
   tester.view.physicalSize = Size(width, 900);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
@@ -59,7 +65,9 @@ Future<void> _pump(
       child: ProviderScope(
         overrides: [
           authControllerProvider.overrideWith(
-            () => _FixtureAuth(_auth(permissions: permissions)),
+            () => _FixtureAuth(
+              _auth(permissions: permissions, studentId: studentId),
+            ),
           ),
         ],
         child: MaterialApp(
@@ -114,7 +122,35 @@ void main() {
     await _pump(tester, width: 800, permissions: const {});
     expect(find.text('More'), findsWidgets);
     expect(find.text('Active Sessions'), findsNothing);
-    expect(find.text('Support & Help'), findsNothing);
+    expect(find.text('Support & Help'), findsWidgets);
+  });
+
+  testWidgets('Digital ID entry requires issued student ID and profile grant', (
+    tester,
+  ) async {
+    await _pump(tester, width: 800, permissions: {'profiles.read'});
+    expect(find.text('Digital ID'), findsNothing);
+    await _pump(
+      tester,
+      width: 800,
+      permissions: {'profiles.read'},
+      studentId: 'ST-1',
+    );
+    expect(find.text('Digital ID'), findsOneWidget);
+    await _pump(
+      tester,
+      width: 800,
+      permissions: {'courses.enroll'},
+      studentId: 'ST-1',
+    );
+    expect(find.text('Digital ID'), findsNothing);
+  });
+
+  testWidgets('informational Support remains visible without ticket grant', (
+    tester,
+  ) async {
+    await _pump(tester, width: 800, permissions: {});
+    expect(find.text('Support & Help'), findsWidgets);
   });
 
   testWidgets('Arabic context pane follows RTL direction', (tester) async {

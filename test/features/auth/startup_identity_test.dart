@@ -9,7 +9,11 @@ import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/splash/presentation/screens/splash_screen.dart';
 import 'package:horus/features/students/presentation/screens/digital_id_screen.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show User;
+import 'package:horus/features/academic/presentation/screens/specialization_projects_screen.dart';
+import 'package:horus/features/academic/data/repositories/academic_repository.dart';
+import 'package:horus/features/institutional/data/models/institutional_models.dart';
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show SupabaseClient, User;
 
 class FixtureAuth extends AuthController {
   FixtureAuth(this.fixture);
@@ -18,21 +22,53 @@ class FixtureAuth extends AuthController {
   AuthState build() => fixture;
 }
 
+class MutableFixtureAuth extends AuthController {
+  MutableFixtureAuth(this.fixture);
+  final AuthState fixture;
+  @override
+  AuthState build() => fixture;
+  void setFixture(AuthState next) => state = next;
+}
+
+class ProjectFixtureRepository extends AcademicRepository {
+  ProjectFixtureRepository(super.client);
+  int calls = 0;
+
+  @override
+  Future<List<DepartmentProjectModel>> getDepartmentProjects(
+    String departmentId,
+  ) async {
+    calls++;
+    return [
+      DepartmentProjectModel(
+        id: 'project-$calls',
+        departmentId: departmentId,
+        titleEn: 'Project $calls',
+        titleAr: 'مشروع $calls',
+        status: DepartmentProjectStatus.active,
+        createdAt: DateTime.utc(2026),
+      ),
+    ];
+  }
+}
+
 AuthState fixtureAuth({
+  String userId = 'fixture-user',
   UserRole role = UserRole.student,
   Set<String> permissions = const {'grades.read'},
   bool banned = false,
   String? studentId,
+  String? departmentId,
 }) => AuthState(
   user: User(
-    id: 'fixture-user',
+    id: userId,
     appMetadata: {},
     userMetadata: {},
     aud: 'authenticated',
     createdAt: '2026-01-01T00:00:00Z',
   ),
   profile: ProfileModel(
-    id: 'fixture-user',
+    id: userId,
     email: 'fixture@example.invalid',
     fullName: 'Test Identity Fixture',
     fullNameAr: 'هوية الاختبار',
@@ -40,6 +76,7 @@ AuthState fixtureAuth({
     isActive: true,
     isBanned: banned,
     studentId: studentId,
+    departmentId: departmentId,
     createdAt: DateTime.utc(2026),
     updatedAt: DateTime.utc(2026),
   ),
@@ -133,7 +170,12 @@ void main() {
             child: ProviderScope(
               overrides: [
                 authControllerProvider.overrideWith(
-                  () => FixtureAuth(fixtureAuth(studentId: 'TEST-ID-ONLY')),
+                  () => FixtureAuth(
+                    fixtureAuth(
+                      permissions: {'profiles.read'},
+                      studentId: 'TEST-ID-ONLY',
+                    ),
+                  ),
                 ),
               ],
               child: MaterialApp(
@@ -183,4 +225,135 @@ void main() {
     expect(find.text(t.students.id_unavailable), findsOneWidget);
     expect(find.text('20230001'), findsNothing);
   });
+
+  for (final scenario in [
+    fixtureAuth(permissions: {'profiles.read'}),
+    fixtureAuth(permissions: {}, departmentId: 'department-1'),
+  ]) {
+    testWidgets(
+      'project screen denies before fetch with department ${scenario.profile?.departmentId}',
+      (tester) async {
+        LocaleSettings.setLocale(AppLocale.en);
+        await tester.pumpWidget(
+          TranslationProvider(
+            child: ProviderScope(
+              overrides: [
+                authControllerProvider.overrideWith(
+                  () => FixtureAuth(scenario),
+                ),
+              ],
+              child: const MaterialApp(home: SpecializationProjectsScreen()),
+            ),
+          ),
+        );
+        await tester.pump();
+        expect(
+          find.text(t.extracted.no_projects_available_yet),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
+  test(
+    'project provider refuses a previous or different department identity',
+    () async {
+      final container = ProviderContainer(
+        overrides: [
+          authControllerProvider.overrideWith(
+            () => FixtureAuth(
+              fixtureAuth(
+                permissions: {'profiles.read'},
+                departmentId: 'department-1',
+              ),
+            ),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      expect(
+        await container.read(
+          departmentProjectsProvider((
+            userId: 'previous-user',
+            departmentId: 'department-1',
+          )).future,
+        ),
+        isEmpty,
+      );
+      expect(
+        await container.read(
+          departmentProjectsProvider((
+            userId: 'fixture-user',
+            departmentId: 'other-department',
+          )).future,
+        ),
+        isEmpty,
+      );
+    },
+  );
+
+  test(
+    'project cache separates identities and clears on grant revocation',
+    () async {
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-public-key',
+      );
+      addTearDown(client.dispose);
+      final repository = ProjectFixtureRepository(client);
+      final auth = MutableFixtureAuth(
+        fixtureAuth(
+          permissions: {'profiles.read'},
+          departmentId: 'department-1',
+        ),
+      );
+      final container = ProviderContainer(
+        overrides: [
+          authControllerProvider.overrideWith(() => auth),
+          academicRepositoryProvider.overrideWith((ref) => repository),
+        ],
+      );
+      addTearDown(container.dispose);
+      final oldKey = (userId: 'fixture-user', departmentId: 'department-1');
+      expect(
+        (await container.read(
+          departmentProjectsProvider(oldKey).future,
+        )).single.id,
+        'project-1',
+      );
+
+      auth.setFixture(
+        fixtureAuth(
+          userId: 'new-user',
+          permissions: {'profiles.read'},
+          departmentId: 'department-1',
+        ),
+      );
+      expect(
+        await container.read(departmentProjectsProvider(oldKey).future),
+        isEmpty,
+      );
+      final newKey = (userId: 'new-user', departmentId: 'department-1');
+      expect(
+        (await container.read(
+          departmentProjectsProvider(newKey).future,
+        )).single.id,
+        'project-2',
+      );
+
+      auth.setFixture(
+        fixtureAuth(
+          userId: 'new-user',
+          departmentId: 'department-1',
+          permissions: {},
+        ),
+      );
+      expect(
+        await container.read(departmentProjectsProvider(newKey).future),
+        isEmpty,
+      );
+      expect(repository.calls, 2);
+    },
+  );
 }

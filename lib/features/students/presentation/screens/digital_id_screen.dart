@@ -1,6 +1,7 @@
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/features/colleges/presentation/legacy_college_data.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 import 'dart:math' as math;
 
@@ -453,7 +454,7 @@ class _DigitalIDScreenState extends ConsumerState<DigitalIDScreen> {
   @override
   Widget build(BuildContext context) {
     final auth = ref.watch(authControllerProvider);
-    if (!auth.hasRole || auth.profile?.studentId == null) {
+    if (!canAccessRouteForState('/digital-id', auth)) {
       return Scaffold(
         appBar: AppBar(title: Text(t.students.smart_digital_id)),
         body: Center(child: Text(t.students.id_unavailable)),
