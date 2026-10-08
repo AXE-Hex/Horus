@@ -4,6 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/style_provider.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
@@ -16,14 +17,20 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:horus/features/academic/data/repositories/academic_repository.dart';
 import 'package:horus/features/institutional/data/models/institutional_models.dart';
 
-final departmentProjectsProvider =
-    FutureProvider.family<List<DepartmentProjectModel>, String>((
-      ref,
-      departmentId,
-    ) async {
+final departmentProjectsProvider = FutureProvider.autoDispose
+    .family<
+      List<DepartmentProjectModel>,
+      ({String userId, String departmentId})
+    >((ref, identity) async {
+      final auth = ref.watch(authControllerProvider);
+      if (!canAccessRouteForState('/specialization-projects', auth) ||
+          auth.user?.id != identity.userId ||
+          auth.profile?.departmentId != identity.departmentId) {
+        return [];
+      }
       return await ref
           .read(academicRepositoryProvider)
-          .getDepartmentProjects(departmentId);
+          .getDepartmentProjects(identity.departmentId);
     });
 
 class SpecializationProjectsScreen extends ConsumerWidget {
@@ -36,7 +43,10 @@ class SpecializationProjectsScreen extends ConsumerWidget {
     final isArabic = t.$meta.locale.languageCode == 'ar';
 
     final auth = ref.watch(authControllerProvider);
-    final departmentId = auth.profile?.departmentId;
+    final departmentId =
+        canAccessRouteForState('/specialization-projects', auth)
+        ? auth.profile?.departmentId
+        : null;
 
     if (departmentId == null || departmentId.isEmpty) {
       final noDepBody = CustomScrollView(
@@ -73,7 +83,10 @@ class SpecializationProjectsScreen extends ConsumerWidget {
           : Scaffold(body: noDepBody);
     }
 
-    final projectsAsync = ref.watch(departmentProjectsProvider(departmentId));
+    final projectIdentity = (userId: auth.user!.id, departmentId: departmentId);
+    final projectsAsync = ref.watch(
+      departmentProjectsProvider(projectIdentity),
+    );
 
     final body = CustomScrollView(
       physics: const BouncingScrollPhysics(),
@@ -128,7 +141,7 @@ class SpecializationProjectsScreen extends ConsumerWidget {
               child: HorusErrorState(
                 message: t.enrollment.error_loading,
                 onRetry: () =>
-                    ref.invalidate(departmentProjectsProvider(departmentId)),
+                    ref.invalidate(departmentProjectsProvider(projectIdentity)),
               ),
             ),
           ),

@@ -8,6 +8,9 @@ AuthState _authenticatedState({
   List<UserRole> roles = const [UserRole.student],
   Set<String> permissions = const {},
   bool active = true,
+  bool banned = false,
+  String? studentId,
+  String? departmentId,
 }) {
   final user = User(
     id: 'user-1',
@@ -22,14 +25,316 @@ AuthState _authenticatedState({
     email: user.email!,
     fullName: 'Student',
     roles: roles,
+    studentId: studentId,
+    departmentId: departmentId,
     createdAt: DateTime.utc(2026),
     updatedAt: DateTime.utc(2026),
     isActive: active,
+    isBanned: banned,
   );
   return AuthState(user: user, profile: profile, permissionCodes: permissions);
 }
 
 void main() {
+  test('Digital ID requires an active student identity and profile grant', () {
+    final student = _authenticatedState(
+      permissions: {'profiles.read'},
+      studentId: 'ST-1',
+    );
+    expect(canAccessRouteForState('/digital-id', student), isTrue);
+    expect(redirectForAuthState('/digital-id', student), isNull);
+    expect(canAccessRoute('/digital-id', {'profiles.read'}), isFalse);
+    expect(
+      canAccessRouteForState(
+        '/digital-id',
+        student.copyWith(permissionCodes: {}),
+      ),
+      isFalse,
+    );
+    expect(
+      canAccessRouteForState(
+        '/digital-id',
+        _authenticatedState(permissions: {'courses.enroll'}, studentId: 'ST-1'),
+      ),
+      isFalse,
+    );
+    for (final role in [
+      UserRole.professor,
+      UserRole.teachingAssistant,
+      UserRole.guest,
+      UserRole.parent,
+      UserRole.recruiter,
+    ]) {
+      expect(
+        canAccessRouteForState(
+          '/digital-id',
+          _authenticatedState(
+            roles: [role],
+            permissions: {'profiles.read'},
+            studentId: 'ST-1',
+          ),
+        ),
+        isFalse,
+        reason: role.name,
+      );
+    }
+    for (final studentRole in [
+      UserRole.freshman,
+      UserRole.regularStudent,
+      UserRole.student,
+      UserRole.classRepresentative,
+      UserRole.alumni,
+    ]) {
+      expect(
+        canAccessRouteForState(
+          '/digital-id',
+          _authenticatedState(
+            roles: [studentRole],
+            permissions: {'profiles.read'},
+            studentId: 'ST-1',
+          ),
+        ),
+        isTrue,
+        reason: studentRole.name,
+      );
+    }
+    expect(
+      canAccessRouteForState(
+        '/digital-id',
+        _authenticatedState(permissions: {'profiles.read'}, studentId: '  '),
+      ),
+      isFalse,
+    );
+    expect(
+      canAccessRouteForState(
+        '/digital-id',
+        _authenticatedState(
+          permissions: {'profiles.read'},
+          studentId: 'ST-1',
+          active: false,
+        ),
+      ),
+      isFalse,
+    );
+    expect(
+      canAccessRouteForState(
+        '/digital-id',
+        _authenticatedState(
+          permissions: {'profiles.read'},
+          studentId: 'ST-1',
+          banned: true,
+        ),
+      ),
+      isFalse,
+    );
+    expect(redirectForAuthState('/digital-id', const AuthState()), '/login');
+    final switchedUser = User(
+      id: 'user-2',
+      appMetadata: const {},
+      userMetadata: const {},
+      aud: 'authenticated',
+      createdAt: DateTime.utc(2026).toIso8601String(),
+    );
+    final switching = AuthState(
+      user: switchedUser,
+      profile: student.profile,
+      permissionCodes: student.permissionCodes,
+    );
+    expect(canAccessRouteForState('/digital-id', switching), isFalse);
+    expect(redirectForAuthState('/digital-id', switching), '/access-pending');
+    expect(
+      canAccessRouteForState(
+        '/digital-id',
+        AuthState(user: student.user, permissionCodes: student.permissionCodes),
+      ),
+      isFalse,
+    );
+    expect(
+      redirectForAuthState(
+        '/digital-id',
+        student.copyWith(permissionCodes: {}),
+      ),
+      '/access-pending',
+    );
+  });
+
+  test('informational Support requires ready identity, not ticket grant', () {
+    for (final role in [
+      UserRole.guest,
+      UserRole.parent,
+      UserRole.recruiter,
+      UserRole.student,
+      UserRole.professor,
+      UserRole.teachingAssistant,
+      UserRole.dean,
+    ]) {
+      final user = _authenticatedState(roles: [role]);
+      expect(
+        canAccessRouteForState('/support', user),
+        isTrue,
+        reason: role.name,
+      );
+      expect(redirectForAuthState('/support', user), isNull);
+    }
+    expect(canAccessRoute('/support', {'support.submit'}), isFalse);
+    expect(redirectForAuthState('/support', const AuthState()), '/login');
+    expect(
+      canAccessRouteForState('/support', _authenticatedState(active: false)),
+      isFalse,
+    );
+    expect(
+      canAccessRouteForState('/support', _authenticatedState(banned: true)),
+      isFalse,
+    );
+  });
+
+  test('project route requires a profile grant and department context', () {
+    for (final role in [
+      UserRole.student,
+      UserRole.regularStudent,
+      UserRole.freshman,
+      UserRole.classRepresentative,
+      UserRole.professor,
+      UserRole.lecturer,
+      UserRole.teachingAssistant,
+    ]) {
+      final user = _authenticatedState(
+        roles: [role],
+        permissions: {'profiles.read'},
+        departmentId: 'department-1',
+      );
+      expect(
+        canAccessRouteForState('/specialization-projects', user),
+        isTrue,
+        reason: role.name,
+      );
+      expect(redirectForAuthState('/specialization-projects', user), isNull);
+      expect(
+        canAccessRouteForState(
+          '/specialization-projects',
+          user.copyWith(permissionCodes: {}),
+        ),
+        isFalse,
+      );
+    }
+    expect(
+      canAccessRoute('/specialization-projects', {'courses.enroll'}),
+      isFalse,
+    );
+    expect(
+      canAccessRouteForState(
+        '/specialization-projects',
+        _authenticatedState(
+          permissions: {'courses.enroll'},
+          departmentId: 'department-1',
+        ),
+      ),
+      isFalse,
+    );
+    expect(
+      canAccessRouteForState(
+        '/specialization-projects',
+        _authenticatedState(permissions: {'profiles.read'}),
+      ),
+      isFalse,
+    );
+    for (final role in [
+      UserRole.guest,
+      UserRole.parent,
+      UserRole.recruiter,
+      UserRole.alumni,
+      UserRole.departmentHead,
+      UserRole.dean,
+      UserRole.academicAdvisor,
+    ]) {
+      expect(
+        canAccessRouteForState(
+          '/specialization-projects',
+          _authenticatedState(roles: [role], departmentId: 'department-1'),
+        ),
+        isFalse,
+      );
+      expect(
+        canAccessRouteForState(
+          '/specialization-projects',
+          _authenticatedState(
+            roles: [role],
+            permissions: {'profiles.read'},
+            departmentId: 'department-1',
+          ),
+        ),
+        isFalse,
+        reason: role.name,
+      );
+    }
+    expect(
+      canAccessRouteForState(
+        '/specialization-projects',
+        _authenticatedState(
+          roles: [UserRole.parent, UserRole.lecturer],
+          permissions: {'profiles.read'},
+          departmentId: 'department-1',
+        ),
+      ),
+      isTrue,
+    );
+    expect(
+      canAccessRouteForState(
+        '/specialization-projects',
+        _authenticatedState(
+          roles: [UserRole.parent, UserRole.guest],
+          permissions: {'profiles.read'},
+          departmentId: 'department-1',
+        ),
+      ),
+      isFalse,
+    );
+    final allowed = _authenticatedState(
+      permissions: {'profiles.read'},
+      departmentId: 'department-1',
+    );
+    final roleRevoked = _authenticatedState(
+      roles: [UserRole.alumni],
+      permissions: {'profiles.read'},
+      departmentId: 'department-1',
+    );
+    expect(canAccessRouteForState('/specialization-projects', allowed), isTrue);
+    expect(
+      canAccessRouteForState('/specialization-projects', roleRevoked),
+      isFalse,
+    );
+    expect(
+      redirectForAuthState('/specialization-projects', roleRevoked),
+      isNotNull,
+    );
+    expect(
+      canAccessRouteForState(
+        '/specialization-projects',
+        _authenticatedState(
+          permissions: {'profiles.read'},
+          departmentId: 'department-1',
+          active: false,
+        ),
+      ),
+      isFalse,
+    );
+    expect(
+      canAccessRouteForState(
+        '/specialization-projects',
+        _authenticatedState(
+          permissions: {'profiles.read'},
+          departmentId: 'department-1',
+          banned: true,
+        ),
+      ),
+      isFalse,
+    );
+    expect(
+      redirectForAuthState('/specialization-projects', const AuthState()),
+      '/login',
+    );
+  });
+
   test('allows a protected route only with its mapped permission', () {
     expect(
       canAccessRoute('/manage-tas', {'teaching_assistants.manage'}),

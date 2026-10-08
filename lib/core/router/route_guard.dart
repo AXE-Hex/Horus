@@ -17,6 +17,16 @@ const Set<String> publicRoutes = {
 /// and every linked destination keep their existing capability checks.
 const Set<String> shellRootRoutes = {'/university', '/more'};
 
+const Set<UserRole> _departmentProjectReaderRoles = {
+  UserRole.student,
+  UserRole.regularStudent,
+  UserRole.freshman,
+  UserRole.classRepresentative,
+  UserRole.professor,
+  UserRole.lecturer,
+  UserRole.teachingAssistant,
+};
+
 /// Client-side navigation capabilities. Database RLS/RPC remains authoritative.
 const Map<String, Set<RolePermission>> routeCapabilities = {
   '/university': {},
@@ -37,7 +47,7 @@ const Map<String, Set<RolePermission>> routeCapabilities = {
     RolePermission.manageGrades,
     RolePermission.viewStudentProgress,
   },
-  '/digital-id': {RolePermission.enrollCourses},
+  '/digital-id': {RolePermission.viewProfile},
   '/college-portal': {RolePermission.viewProfile},
   '/college-details': {RolePermission.viewProfile},
   '/academic-staff': {RolePermission.viewProfile},
@@ -69,10 +79,7 @@ const Map<String, Set<RolePermission>> routeCapabilities = {
     RolePermission.manageGrades,
     RolePermission.manageAttendance,
   },
-  '/specialization-projects': {
-    RolePermission.enrollCourses,
-    RolePermission.manageCourses,
-  },
+  '/specialization-projects': {RolePermission.viewProfile},
   '/registration': {
     RolePermission.enrollCourses,
     RolePermission.manageEnrollments,
@@ -108,7 +115,7 @@ const Map<String, Set<RolePermission>> routeCapabilities = {
   '/biometrics': {RolePermission.editOwnProfile},
   '/sessions': {RolePermission.editOwnProfile},
   '/notifications': {RolePermission.viewNotifications},
-  '/support': {RolePermission.submitSupportTicket},
+  '/support': {},
   '/tutorials': {RolePermission.viewProfile},
 };
 
@@ -127,6 +134,14 @@ Set<RolePermission>? requiredCapabilitiesForRoute(String path) =>
         : null);
 
 bool canAccessRoute(String path, Set<String> permissionCodes) {
+  // These routes need the live identity, not permission codes alone.
+  if (const {
+    '/digital-id',
+    '/specialization-projects',
+    '/support',
+  }.contains(path)) {
+    return false;
+  }
   if (shellRootRoutes.contains(path)) return true;
   final required = requiredCapabilitiesForRoute(path);
   if (required == null || required.isEmpty) return false;
@@ -137,6 +152,19 @@ bool canAccessRoute(String path, Set<String> permissionCodes) {
 
 bool canAccessRouteForState(String path, AuthState authState) {
   if (!authState.hasRole) return false;
+  if (path == '/support') return true;
+  if (path == '/digital-id') {
+    final profile = authState.profile!;
+    return authState.hasPermission(RolePermission.viewProfile) &&
+        profile.roles.any((role) => role.isStudent) &&
+        (profile.studentId?.trim().isNotEmpty ?? false);
+  }
+  if (path == '/specialization-projects') {
+    final profile = authState.profile!;
+    return authState.hasPermission(RolePermission.viewProfile) &&
+        profile.roles.any(_departmentProjectReaderRoles.contains) &&
+        (profile.departmentId?.trim().isNotEmpty ?? false);
+  }
   if (shellRootRoutes.contains(path)) return true;
   final required = requiredCapabilitiesForRoute(path);
   if (required == null || required.isEmpty) return false;
@@ -165,7 +193,6 @@ String resolveInitialDestination(AuthState authState) {
     '/biometrics',
     '/sessions',
     '/notifications',
-    '/support',
   ].any((path) => canAccessRouteForState(path, authState))) {
     return '/more';
   }
