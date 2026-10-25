@@ -1,15 +1,15 @@
-import 'package:horus/core/router/back_navigation.dart';
-import 'package:horus/core/auth/auth_provider.dart';
-import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/theme/horus_theme_extensions.dart';
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:horus/core/error/app_exception.dart';
-import 'package:horus/core/error/error_handler.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/password_policy.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/features/auth/data/password_recovery_repository.dart';
+import 'package:horus/shared/layout/horus_auth_layout.dart';
+import 'package:image_picker/image_picker.dart';
 
 class ForgotPasswordScreen extends ConsumerStatefulWidget {
   const ForgotPasswordScreen({super.key});
@@ -20,395 +20,444 @@ class ForgotPasswordScreen extends ConsumerStatefulWidget {
 }
 
 class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
-  final _phoneController = TextEditingController();
-  final _emailController = TextEditingController();
-
-  int _selectedMethod = 0;
-  final bool _isIdUploaded = false;
+  final _email = TextEditingController();
+  final _phone = TextEditingController();
+  final _studentId = TextEditingController();
+  final _code = TextEditingController();
+  final _password = TextEditingController();
+  final _confirm = TextEditingController();
+  final _emailFocus = FocusNode();
+  final _phoneFocus = FocusNode();
+  final _studentIdFocus = FocusNode();
+  final _codeFocus = FocusNode();
+  final _passwordFocus = FocusNode();
+  final _confirmFocus = FocusNode();
+  RecoveryTicket? _ticket;
+  String? _resetTicket;
+  Uint8List? _image;
+  String? _mime;
+  String? _error;
+  bool _busy = false;
+  int _step = 0;
+  DateTime? _lastSend;
 
   @override
   void dispose() {
-    _phoneController.dispose();
-    _emailController.dispose();
+    for (final controller in [
+      _email,
+      _phone,
+      _studentId,
+      _code,
+      _password,
+      _confirm,
+    ]) {
+      controller.dispose();
+    }
+    for (final focus in [
+      _emailFocus,
+      _phoneFocus,
+      _studentIdFocus,
+      _codeFocus,
+      _passwordFocus,
+      _confirmFocus,
+    ]) {
+      focus.dispose();
+    }
+    _image = null;
+    _ticket = null;
+    _resetTicket = null;
     super.dispose();
   }
 
-  Future<void> _submit() async {
+  String _errorText(Object error) {
+    if (error is RecoveryException) {
+      return switch (error.code) {
+        'invalid_or_expired_code' ||
+        'invalid_code' => t.auth.recovery.code_error,
+        'rate_limited' => t.auth.recovery.rate_limited,
+        'unauthorized_reset' ||
+        'recovery_expired' => t.auth.recovery.reset_error,
+        'invalid_image' => t.auth.recovery.invalid_image,
+        _ => t.auth.recovery.service_error,
+      };
+    }
+    return t.auth.recovery.service_error;
+  }
+
+  Future<void> _perform(Future<void> Function() action) async {
+    if (_busy) return;
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
     try {
-      String email = _emailController.text.trim();
-      if (email.isEmpty) {
-        throw ValidationException(code: '001', message: t.auth.login.email);
-      }
-
-      if (email.contains('@')) {
-        throw ValidationException(
-          code: '004',
-          message: t.$meta.locale.languageCode == 'ar'
-              ? 'الرجاء إدخال الجزء الأول فقط بدون @horus.edu.eg'
-              : 'Please enter prefix only (no @horus.edu.eg)',
-        );
-      }
-      email = '$email@horus.edu.eg';
-
-      if (_phoneController.text.isEmpty) {
-        throw ValidationException(
-          code: '002',
-          message: t.auth.forgot_password.error_empty_phone,
-        );
-      }
-      if (_selectedMethod == 1 && !_isIdUploaded) {
-        throw ValidationException(
-          code: '003',
-          message: t.auth.forgot_password.error_no_id,
-        );
-      }
-
-      showDialog(
-        context: context,
-        barrierDismissible: false,
-        builder: (context) => const Center(child: CircularProgressIndicator()),
-      );
-
-      await ref.read(authControllerProvider.notifier).resetPassword(email);
-      if (!mounted) return;
-      Navigator.pop(context);
-      final error = ref.read(authControllerProvider).error;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            error == null ? t.auth.forgot_password.success : t.academic.error,
-          ),
-          backgroundColor: error == null ? Colors.green : Colors.red,
-        ),
-      );
-      if (error == null) context.backToHorus();
-    } catch (e) {
-      ErrorHandler.showError(context, e);
+      await action();
+    } catch (error) {
+      if (mounted) setState(() => _error = _errorText(error));
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
-  void _showUnavailableIdUpload() {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(SnackBar(content: Text(t.academic.no_data)));
+  Future<void> _start() async {
+    final email = _email.text.trim();
+    final phone = _phone.text.trim();
+    final studentId = _studentId.text.trim();
+    final invalidEmail = !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email);
+    final invalidPhone = !RegExp(r'^\+[1-9]\d{7,14}$').hasMatch(phone);
+    if (invalidEmail || invalidPhone || studentId.isEmpty) {
+      setState(() => _error = t.auth.recovery.invalid_identity);
+      (invalidEmail
+              ? _emailFocus
+              : invalidPhone
+              ? _phoneFocus
+              : _studentIdFocus)
+          .requestFocus();
+      return;
+    }
+    await _perform(() async {
+      _ticket = await ref
+          .read(passwordRecoveryRepositoryProvider)
+          .start(email: email, phone: phone, studentId: studentId);
+      if (mounted) setState(() => _step = 1);
+    });
   }
 
-  @override
-  Widget build(BuildContext context) {
-    const isGlass = true;
+  Future<void> _pickImage() async {
+    await _perform(() async {
+      final picked = await ImagePicker().pickImage(source: ImageSource.gallery);
+      if (picked == null) return;
+      final bytes = await picked.readAsBytes();
+      final mime = switch (picked.name.toLowerCase()) {
+        final name when name.endsWith('.jpg') || name.endsWith('.jpeg') =>
+          'image/jpeg',
+        final name when name.endsWith('.png') => 'image/png',
+        final name when name.endsWith('.webp') => 'image/webp',
+        _ => '',
+      };
+      if (bytes.length < 32 || bytes.length > 5 * 1024 * 1024 || mime.isEmpty) {
+        if (mounted) setState(() => _error = t.auth.recovery.invalid_image);
+        return;
+      }
+      if (mounted) {
+        setState(() {
+          _image = bytes;
+          _mime = mime;
+        });
+      }
+    });
+  }
 
-    Widget formContent = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          t.settings.forgot_password,
-          textAlign: TextAlign.center,
-          style: GoogleFonts.outfit(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: Theme.of(context).textTheme.displayLarge?.color,
-          ),
-        ),
-        const SizedBox(height: 8),
-        Text(
-          t.auth.choose_account_recovery_method,
-          textAlign: TextAlign.center,
-          style: GoogleFonts.inter(
-            fontSize: 14,
-            color: Theme.of(
-              context,
-            ).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
-          ),
-        ),
-        const SizedBox(height: 24),
+  Future<void> _upload() async {
+    if (_image == null || _mime == null) {
+      setState(() => _error = t.auth.recovery.missing_image);
+      return;
+    }
+    await _perform(() async {
+      await ref
+          .read(passwordRecoveryRepositoryProvider)
+          .upload(_ticket!, _image!, _mime!);
+      if (mounted) {
+        setState(() {
+          _image = null;
+          _mime = null;
+          _lastSend = DateTime.now();
+          _step = 2;
+        });
+      }
+    });
+  }
 
-        Container(
-          padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(
-            color: Colors.grey.withValues(alpha: 0.1),
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: Colors.white.withValues(alpha: 0.2),
-              width: 1,
-            ),
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: _MethodTab(
-                  title: t.$meta.locale.languageCode == 'ar'
-                      ? 'زيارة شؤون الطلاب'
-                      : 'Visit Student Affairs',
-                  icon: LucideIcons.building,
-                  isSelected: _selectedMethod == 0,
-                  onTap: () => setState(() => _selectedMethod = 0),
-                ),
-              ),
-              Expanded(
-                child: _MethodTab(
-                  title: t.auth.forgot_password.method_online,
-                  icon: LucideIcons.smartphone,
-                  isSelected: _selectedMethod == 1,
-                  onTap: () => setState(() => _selectedMethod = 1),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 24),
+  Future<void> _resend() async {
+    if (_lastSend != null &&
+        DateTime.now().difference(_lastSend!) < const Duration(seconds: 60)) {
+      return;
+    }
+    await _perform(() async {
+      await ref.read(passwordRecoveryRepositoryProvider).resend(_ticket!);
+      if (mounted) setState(() => _lastSend = DateTime.now());
+    });
+  }
 
-        AnimatedCrossFade(
-          firstChild: _buildStudentAffairsContent(context),
-          secondChild: _buildOnlineContent(context, isGlass),
-          crossFadeState: _selectedMethod == 0
-              ? CrossFadeState.showFirst
-              : CrossFadeState.showSecond,
-          duration: const Duration(milliseconds: 300),
-        ),
+  Future<void> _verify() async {
+    if (!RegExp(r'^\d{6}$').hasMatch(_code.text.trim())) {
+      setState(() => _error = t.auth.recovery.invalid_code);
+      _codeFocus.requestFocus();
+      return;
+    }
+    await _perform(() async {
+      _resetTicket = await ref
+          .read(passwordRecoveryRepositoryProvider)
+          .verify(_ticket!, _code.text.trim());
+      if (mounted) {
+        setState(() {
+          _code.clear();
+          _step = 3;
+        });
+      }
+    });
+  }
 
-        const SizedBox(height: 16),
-        TextButton(
-          onPressed: () => context.backToHorus(),
-          child: Text(
-            t.auth.back,
-            style: GoogleFonts.inter(fontWeight: FontWeight.w600),
-          ),
-        ),
-      ],
-    );
+  Future<void> _reset() async {
+    if (!PasswordPolicy.accepts(_password.text)) {
+      setState(() => _error = t.auth.password_policy.requirements);
+      _passwordFocus.requestFocus();
+      return;
+    }
+    if (_password.text != _confirm.text) {
+      setState(() => _error = t.auth.recovery.password_mismatch);
+      _confirmFocus.requestFocus();
+      return;
+    }
+    await _perform(() async {
+      await ref
+          .read(passwordRecoveryRepositoryProvider)
+          .reset(_ticket!, _resetTicket!, _password.text);
+      if (ref.read(authControllerProvider).isAuthenticated) {
+        await ref.read(authControllerProvider.notifier).signOut();
+      }
+      if (mounted) {
+        setState(() {
+          for (final controller in [
+            _email,
+            _phone,
+            _studentId,
+            _code,
+            _password,
+            _confirm,
+          ]) {
+            controller.clear();
+          }
+          _ticket = null;
+          _resetTicket = null;
+          _step = 4;
+        });
+      }
+    });
+  }
 
-    return GlassScaffold(
-      resizeToAvoidBottomInset: true,
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image.asset(
-                    Theme.of(context).brightness == Brightness.dark
-                        ? 'assets/images/Logo_dark.png'
-                        : 'assets/images/Logo_light.png',
-                    width: 100,
-                    height: 100,
-                    fit: BoxFit.contain,
-                  )
-                  .animate()
-                  .fadeIn(duration: 600.ms, curve: Curves.easeOut)
-                  .scale(
-                    begin: const Offset(0.8, 0.8),
-                    end: const Offset(1.0, 1.0),
-                    duration: 600.ms,
-                    curve: Curves.easeOutBack,
-                  ),
-
-              const SizedBox(height: 24),
-
-              GlassContainer(
-                    padding: const EdgeInsets.all(32),
-                    borderRadius: BorderRadius.circular(32),
-                    child: formContent,
-                  )
-                  .animate()
-                  .fadeIn(delay: 200.ms, duration: 600.ms)
-                  .slideY(
-                    begin: 0.1,
-                    end: 0,
-                    duration: 600.ms,
-                    curve: Curves.easeOut,
-                  ),
-            ],
-          ),
-        ),
+  Widget _field(
+    TextEditingController controller,
+    String label, {
+    TextInputType? keyboard,
+    bool obscure = false,
+    FocusNode? focusNode,
+  }) => Padding(
+    padding: const EdgeInsets.only(bottom: 16),
+    child: TextField(
+      controller: controller,
+      focusNode: focusNode,
+      keyboardType: keyboard,
+      obscureText: obscure,
+      autocorrect: false,
+      enableSuggestions: false,
+      textDirection: TextDirection.ltr,
+      textInputAction: TextInputAction.next,
+      enabled: !_busy,
+      decoration: InputDecoration(
+        labelText: label,
+        border: const OutlineInputBorder(),
       ),
-    );
-  }
+    ),
+  );
 
-  Widget _buildStudentAffairsContent(BuildContext context) {
-    return Column(
-      children: [
-        Icon(
-          LucideIcons.graduationCap,
-          size: 64,
-          color: Theme.of(context).primaryColor.withValues(alpha: 0.8),
-        ),
-        const SizedBox(height: 24),
-        Text(
-          t.$meta.locale.languageCode == 'ar'
-              ? 'يرجى زيارة مكتب شؤون الطلاب لإعادة تعيين كلمة المرور. احضر بطاقتك الجامعية سارية المفعول.'
-              : 'Please visit the student affairs office to reset your password. Bring your valid university ID.',
-          textAlign: TextAlign.center,
-          style: GoogleFonts.inter(fontSize: 16, height: 1.5),
-        ),
-        const SizedBox(height: 24),
-      ],
-    );
-  }
+  Widget _button(String label, VoidCallback action) => SizedBox(
+    width: double.infinity,
+    child: FilledButton(
+      onPressed: _busy ? null : action,
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: _busy
+            ? const SizedBox(
+                width: 22,
+                height: 22,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Text(label),
+      ),
+    ),
+  );
 
-  Widget _buildOnlineContent(BuildContext context, bool isGlass) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        TextFormField(
-          controller: _emailController,
-          keyboardType: TextInputType.emailAddress,
-          decoration: InputDecoration(
-            labelText: t.auth.login.email,
-            prefixIcon: const Icon(LucideIcons.mail),
-            suffixText: '@horus.edu.eg',
-            suffixStyle: GoogleFonts.inter(
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withValues(alpha: 0.5),
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
-            ),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-            filled: isGlass,
-            fillColor: isGlass ? Colors.white.withValues(alpha: 0.4) : null,
-          ),
-        ),
-        const SizedBox(height: 16),
-        TextFormField(
-          controller: _phoneController,
-          keyboardType: TextInputType.phone,
-          decoration: InputDecoration(
-            labelText: t.auth.forgot_password.phone_label,
-            prefixIcon: const Icon(LucideIcons.phone),
-            border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
-            filled: isGlass,
-            fillColor: isGlass ? Colors.white.withValues(alpha: 0.4) : null,
-          ),
-        ),
-        const SizedBox(height: 16),
-        GestureDetector(
-          onTap: _showUnavailableIdUpload,
-          child: Container(
-            height: 120,
-            decoration: BoxDecoration(
-              color: isGlass
-                  ? Colors.white.withValues(alpha: 0.3)
-                  : Colors.grey.withValues(alpha: 0.1),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: _isIdUploaded
-                    ? Colors.green
-                    : Theme.of(context).dividerColor,
-                width: 2,
-              ),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(
-                  _isIdUploaded ? LucideIcons.checkCircle : LucideIcons.upload,
-                  size: 32,
-                  color: _isIdUploaded
-                      ? Colors.green
-                      : Theme.of(context).primaryColor,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  _isIdUploaded
-                      ? t.auth.forgot_password.id_uploaded
-                      : t.auth.forgot_password.upload_id,
-                  style: GoogleFonts.inter(
-                    fontWeight: FontWeight.bold,
-                    color: _isIdUploaded
-                        ? Colors.green
-                        : Theme.of(context).primaryColor,
-                  ),
-                ),
-                if (!_isIdUploaded) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    t.auth.forgot_password.upload_id_hint,
-                    textAlign: TextAlign.center,
-                    style: GoogleFonts.inter(fontSize: 10, color: Colors.grey),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 24),
-        ElevatedButton(
-          onPressed: _submit,
-          style: ElevatedButton.styleFrom(
-            backgroundColor: Theme.of(context).primaryColor,
-            foregroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(vertical: 16),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
-            elevation: isGlass ? 0 : 2,
-          ),
-          child: Text(
-            t.auth.login.submit,
-            style: GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.bold),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _MethodTab extends StatelessWidget {
-  final String title;
-  final IconData icon;
-  final bool isSelected;
-  final VoidCallback onTap;
-
-  const _MethodTab({
-    required this.title,
-    required this.icon,
-    required this.isSelected,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(
-          color: isSelected ? Colors.white : Colors.transparent,
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: isSelected
-              ? [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.05),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
-                  ),
-                ]
-              : [],
-        ),
-        child: Column(
+  Widget _content() {
+    final copy = t.auth.recovery;
+    switch (_step) {
+      case 0:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Icon(
-              icon,
-              size: 20,
-              color: isSelected
-                  ? Theme.of(context).primaryColor
-                  : Colors.grey.withValues(alpha: 0.8),
+            Text(copy.identity, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 16),
+            _field(
+              _email,
+              copy.email,
+              keyboard: TextInputType.emailAddress,
+              focusNode: _emailFocus,
             ),
-            const SizedBox(height: 4),
-            Text(
-              title,
-              textAlign: TextAlign.center,
-              style: GoogleFonts.inter(
-                fontSize: 12,
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                color: isSelected
-                    ? Theme.of(context).primaryColor
-                    : Colors.grey.withValues(alpha: 0.8),
+            _field(
+              _phone,
+              copy.phone,
+              keyboard: TextInputType.phone,
+              focusNode: _phoneFocus,
+            ),
+            _field(_studentId, copy.student_id, focusNode: _studentIdFocus),
+            _button(copy.kContinue, _start),
+          ],
+        );
+      case 1:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(copy.image, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Text(copy.image_hint),
+            const SizedBox(height: 16),
+            if (_image != null)
+              Image.memory(
+                _image!,
+                height: 180,
+                fit: BoxFit.contain,
+                semanticLabel: copy.image,
               ),
+            OutlinedButton.icon(
+              onPressed: _busy ? null : _pickImage,
+              icon: const Icon(Icons.add_photo_alternate_outlined),
+              label: Text(
+                _image == null ? copy.choose_image : copy.replace_image,
+              ),
+            ),
+            const SizedBox(height: 16),
+            _button(copy.send_code, _upload),
+          ],
+        );
+      case 2:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(copy.code, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Text(copy.code_hint),
+            const SizedBox(height: 16),
+            _field(
+              _code,
+              copy.code,
+              keyboard: TextInputType.number,
+              focusNode: _codeFocus,
+            ),
+            _button(copy.verify, _verify),
+            TextButton(
+              onPressed: _busy ? null : _resend,
+              child: Text(copy.resend),
             ),
           ],
-        ),
+        );
+      case 3:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(copy.password, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Text(t.auth.password_policy.requirements),
+            const SizedBox(height: 16),
+            _field(
+              _password,
+              copy.password,
+              obscure: true,
+              focusNode: _passwordFocus,
+            ),
+            _field(
+              _confirm,
+              copy.confirm_password,
+              obscure: true,
+              focusNode: _confirmFocus,
+            ),
+            _button(copy.set_password, _reset),
+          ],
+        );
+      default:
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Icon(
+              Icons.check_circle_outline,
+              size: 64,
+              color: HorusSemanticColors.of(context).success,
+            ),
+            const SizedBox(height: 16),
+            Text(
+              copy.success_title,
+              style: Theme.of(context).textTheme.titleLarge,
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 8),
+            Text(copy.success_body, textAlign: TextAlign.center),
+            const SizedBox(height: 24),
+            _button(copy.login, () => context.go('/login')),
+          ],
+        );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = t.auth.recovery;
+    return HorusAuthLayout(
+      title: copy.intro,
+      description: t.auth.experience.recovery_body,
+      onBack: _busy ? null : () => context.go('/login'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_step < 4) ...[
+            Text(
+              t.auth.experience.recovery_progress(
+                current: (_step + 1).toString(),
+                total: '4',
+              ),
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: (_step + 1) / 4,
+                minHeight: 6,
+              ),
+            ),
+            const SizedBox(height: 24),
+          ],
+          _content(),
+          if (_error != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  _error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+            ),
+          if (_step != 4) ...[
+            const SizedBox(height: 24),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(
+                copy.it_title,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: Text(copy.it_body),
+                ),
+              ],
+            ),
+            TextButton(
+              onPressed: _busy ? null : () => context.go('/login'),
+              child: Text(copy.cancel),
+            ),
+          ],
+        ],
       ),
     );
   }

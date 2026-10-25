@@ -27,9 +27,9 @@ extension _ProfessorProfileAnnouncements on ProfessorProfileScreen {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Icon(
+                Icon(
                   LucideIcons.alertCircle,
-                  color: Colors.redAccent,
+                  color: HorusSemanticColors.of(context).danger,
                   size: 24,
                 ),
                 const SizedBox(width: 12),
@@ -42,7 +42,7 @@ extension _ProfessorProfileAnnouncements on ProfessorProfileScreen {
                         style: GoogleFonts.outfit(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
-                          color: Colors.redAccent,
+                          color: HorusSemanticColors.of(context).danger,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -50,7 +50,7 @@ extension _ProfessorProfileAnnouncements on ProfessorProfileScreen {
                         ann.content,
                         style: GoogleFonts.inter(
                           fontSize: 13,
-                          color: isGlass ? Colors.white70 : Colors.black87,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       const SizedBox(height: 8),
@@ -58,7 +58,7 @@ extension _ProfessorProfileAnnouncements on ProfessorProfileScreen {
                         DateFormat('MMM dd, hh:mm a').format(ann.date),
                         style: GoogleFonts.inter(
                           fontSize: 10,
-                          color: Colors.grey,
+                          color: AppColors.neutral500,
                         ),
                       ),
                     ],
@@ -74,14 +74,16 @@ extension _ProfessorProfileAnnouncements on ProfessorProfileScreen {
                 ? GlassContainer(
                     padding: EdgeInsets.zero,
                     border: Border.all(
-                      color: Colors.redAccent.withValues(alpha: 0.3),
+                      color: HorusSemanticColors.of(
+                        context,
+                      ).danger.withValues(alpha: 0.3),
                     ),
                     child: block,
                   )
                 : Card(
                     shape: RoundedRectangleBorder(
-                      side: const BorderSide(
-                        color: Colors.redAccent,
+                      side: BorderSide(
+                        color: HorusSemanticColors.of(context).danger,
                         width: 0.5,
                       ),
                       borderRadius: BorderRadius.circular(16),
@@ -129,7 +131,7 @@ extension _ProfessorProfileAnnouncements on ProfessorProfileScreen {
                       ? null
                       : [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.05),
+                            color: AppColors.navy950.withValues(alpha: 0.05),
                             blurRadius: 8,
                           ),
                         ],
@@ -150,7 +152,9 @@ extension _ProfessorProfileAnnouncements on ProfessorProfileScreen {
                       style: GoogleFonts.outfit(
                         fontWeight: FontWeight.bold,
                         fontSize: 14,
-                        color: isGlass ? Colors.white : null,
+                        color: isGlass
+                            ? Theme.of(context).colorScheme.onSurface
+                            : null,
                       ),
                     ),
                     Text(
@@ -159,7 +163,7 @@ extension _ProfessorProfileAnnouncements on ProfessorProfileScreen {
                       overflow: TextOverflow.ellipsis,
                       style: GoogleFonts.inter(
                         fontSize: 10,
-                        color: isGlass ? Colors.white60 : Colors.grey,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -173,7 +177,11 @@ extension _ProfessorProfileAnnouncements on ProfessorProfileScreen {
                     HapticFeedback.mediumImpact();
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: Text('Action: ${ta.name}'),
+                        content: Text(
+                          t.ui.formats.staff_action(
+                            value: (ta.name).toString(),
+                          ),
+                        ),
                         duration: const Duration(seconds: 1),
                       ),
                     );

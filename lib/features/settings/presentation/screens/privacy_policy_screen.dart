@@ -11,8 +11,14 @@ class PrivacyPolicyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isArabic = t.$meta.locale.languageCode == 'ar';
-    final sections = isArabic ? _arabicSections : _englishSections;
+    final sections = [
+      (t.ui.privacy.collection.title, t.ui.privacy.collection.content),
+      (t.ui.privacy.usage.title, t.ui.privacy.usage.content),
+      (t.ui.privacy.security.title, t.ui.privacy.security.content),
+      (t.ui.privacy.sharing.title, t.ui.privacy.sharing.content),
+      (t.ui.privacy.rights.title, t.ui.privacy.rights.content),
+      (t.ui.privacy.contact.title, t.ui.privacy.contact.content),
+    ];
     return HorusPageScaffold(
       maxContentWidth: AppLayout.readingWidth,
       appBar: HorusAppBar(title: Text(t.settings.privacy_policy)),
@@ -31,12 +37,12 @@ class PrivacyPolicyScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    section['title']!,
+                    section.$1,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: AppSpacing.md),
                   Text(
-                    section['content']!,
+                    section.$2,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                 ],
@@ -45,7 +51,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           ],
           const SizedBox(height: AppSpacing.lg),
           Text(
-            '© 2026 Horus University',
+            t.ui.privacy.copyright,
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall,
           ),
@@ -54,69 +60,3 @@ class PrivacyPolicyScreen extends StatelessWidget {
     );
   }
 }
-
-const _englishSections = [
-  {
-    'title': 'Information We Collect',
-    'content':
-        'We collect personal information including your name, email address, student/staff ID, phone number, and academic records. This data is necessary to provide university services through the Horus application.',
-  },
-  {
-    'title': 'How We Use Your Data',
-    'content':
-        'Your information is used to: manage your academic records, facilitate course registration and enrollment, process financial transactions, send notifications about academic events, and provide access to university resources.',
-  },
-  {
-    'title': 'Data Security',
-    'content':
-        'We implement industry-standard security measures including encryption, secure authentication via Supabase, and row-level security on all database tables. Your data is stored securely and access is restricted based on your role.',
-  },
-  {
-    'title': 'Data Sharing',
-    'content':
-        'We do not sell or share your personal information with third parties. Your data may be shared with authorized university personnel (faculty, administration) only as necessary to provide academic services.',
-  },
-  {
-    'title': 'Your Rights',
-    'content':
-        'You have the right to: view your personal data, request corrections, export your data, and request deletion of your account. Contact the university administration for any data-related requests.',
-  },
-  {
-    'title': 'Contact Us',
-    'content':
-        'For privacy-related inquiries, contact us at: privacy@horus.edu.eg\nHorus University\nEl-Horreya, Cairo, Egypt',
-  },
-];
-
-const _arabicSections = [
-  {
-    'title': 'المعلومات التي نجمعها',
-    'content':
-        'نجمع معلومات شخصية تشمل الاسم والبريد الإلكتروني ورقم الطالب/الموظف ورقم الهاتف والسجلات الأكاديمية. هذه البيانات ضرورية لتقديم خدمات الجامعة من خلال تطبيق بوابة حورس.',
-  },
-  {
-    'title': 'كيف نستخدم بياناتك',
-    'content':
-        'تُستخدم معلوماتك لـ: إدارة سجلاتك الأكاديمية، تسهيل تسجيل المقررات والقبول، معالجة المعاملات المالية، إرسال إشعارات حول الأحداث الأكاديمية، وتوفير الوصول إلى موارد الجامعة.',
-  },
-  {
-    'title': 'أمان البيانات',
-    'content':
-        'نطبق معايير أمان عالية تشمل التشفير والمصادقة الآمنة عبر Supabase وأمان مستوى الصفوف على جميع جداول قاعدة البيانات. يتم تخزين بياناتك بشكل آمن ويُقيّد الوصول بناءً على دورك.',
-  },
-  {
-    'title': 'مشاركة البيانات',
-    'content':
-        'لا نبيع أو نشارك معلوماتك الشخصية مع أطراف خارجية. قد تتم مشاركة بياناتك مع موظفي الجامعة المخولين (الأساتذة، الإدارة) فقط حسب الضرورة لتقديم الخدمات الأكاديمية.',
-  },
-  {
-    'title': 'حقوقك',
-    'content':
-        'لديك الحق في: عرض بياناتك الشخصية، طلب التصحيحات، تصدير بياناتك، وطلب حذف حسابك. تواصل مع إدارة الجامعة لأي طلبات متعلقة بالبيانات.',
-  },
-  {
-    'title': 'تواصل معنا',
-    'content':
-        'للاستفسارات المتعلقة بالخصوصية، تواصل معنا على: privacy@horus.edu.eg\nجامعة حورس\nالحرية، القاهرة، مصر',
-  },
-];

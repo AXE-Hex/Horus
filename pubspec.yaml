@@ -1,7 +1,7 @@
 name: horus
 description: "A new Flutter project."
 publish_to: "none"
-version: 1.0.0+1
+version: 1.0.0-alpha.1+2
 
 environment:
   sdk: ^3.10.7
@@ -52,6 +52,7 @@ dependencies:
   photo_view: ^0.15.0
 
 dev_dependencies:
+  analyzer: ^8.4.0
   http: ^1.6.0
   flutter_test:
     sdk: flutter

@@ -1,3 +1,4 @@
+import 'package:horus/core/i18n/schedule_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -20,6 +21,8 @@ import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
+
+part 'course_workspace_navigation.dart';
 
 enum CourseWorkspaceSection {
   overview,
@@ -144,7 +147,7 @@ class _CourseWorkspaceContent extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => HorusPageScaffold(
-    maxContentWidth: AppLayout.pageWidth,
+    maxContentWidth: double.infinity,
     applyPagePadding: false,
     appBar: AppBar(
       leading: _BackButton(onPressed: onBack),
@@ -166,50 +169,42 @@ class _CourseWorkspaceContent extends ConsumerWidget {
         },
       ),
     ),
-    body: Column(
-      children: [
-        Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            AppSpacing.xl,
-            AppSpacing.md,
-            AppSpacing.xl,
-            AppSpacing.sm,
-          ),
-          child: Semantics(
-            label: '${course.code}, ${section.label(context)}',
-            child: DropdownButtonFormField<CourseWorkspaceSection>(
-              key: ValueKey(section),
-              initialValue: section,
-              isExpanded: true,
-              decoration: InputDecoration(
-                labelText: section.label(context),
-                prefixIcon: const Icon(Icons.school_outlined),
-              ),
-              items: [
-                for (final item in CourseWorkspaceSection.values)
-                  DropdownMenuItem(
-                    value: item,
-                    child: Text(item.label(context)),
-                  ),
-              ],
-              onChanged: (value) {
-                if (value != null) onSectionSelected(value);
-              },
-            ),
-          ),
-        ),
-        Expanded(
+    body: LayoutBuilder(
+      builder: (context, constraints) {
+        final expanded =
+            constraints.maxWidth >= 1040 &&
+            MediaQuery.textScalerOf(context).scale(16) <= 24;
+        final navigation = _CourseSectionNavigation(
+          section: section,
+          onSelected: onSectionSelected,
+          expanded: expanded,
+        );
+        final content = Expanded(
           child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              AppSpacing.xl,
-              AppSpacing.sm,
-              AppSpacing.xl,
-              AppSpacing.xl,
-            ),
+            padding: const EdgeInsets.all(AppSpacing.xl),
             child: _sectionBody(context),
           ),
-        ),
-      ],
+        );
+        if (expanded) {
+          return Padding(
+            padding: const EdgeInsetsDirectional.only(
+              start: AppSpacing.xl,
+              top: AppSpacing.xl,
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  width: (constraints.maxWidth * .20).clamp(220.0, 280.0),
+                  child: navigation,
+                ),
+                content,
+              ],
+            ),
+          );
+        }
+        return Column(children: [navigation, content]);
+      },
     ),
   );
 
@@ -684,7 +679,7 @@ class _CourseSchedule extends ConsumerWidget {
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.schedule_outlined),
                     title: Text(
-                      '${_dayLabel(item['day'])} · ${_formatTime(context, item['start_time'])}–${_formatTime(context, item['end_time'])}',
+                      '${scheduleDayLabel(item['day'])} · ${_formatTime(context, item['start_time'])}–${_formatTime(context, item['end_time'])}',
                     ),
                     subtitle: details.isEmpty ? null : Text(details),
                   ),
@@ -693,17 +688,6 @@ class _CourseSchedule extends ConsumerWidget {
             ),
     );
   }
-
-  String _dayLabel(Object? value) => switch (value?.toString().toLowerCase()) {
-    'monday' => t.schedule.monday,
-    'tuesday' => t.schedule.tuesday,
-    'wednesday' => t.schedule.wednesday,
-    'thursday' => t.schedule.thursday,
-    'friday' => t.schedule.friday,
-    'saturday' => t.schedule.saturday,
-    'sunday' => t.schedule.sunday,
-    _ => t.academic.no_data,
-  };
 
   String _formatTime(BuildContext context, Object? value) {
     final parts = value?.toString().split(':') ?? const [];

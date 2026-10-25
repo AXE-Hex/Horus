@@ -1,3 +1,5 @@
+import 'package:horus/core/theme/horus_theme_extensions.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/providers/student_attendance_provider.dart';
@@ -55,10 +57,13 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
           expandedHeight: 100,
           floating: true,
           pinned: true,
-          backgroundColor: Colors.transparent,
+          backgroundColor: AppColors.transparent,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(LucideIcons.arrowLeft, color: Colors.white),
+            icon: Icon(
+              LucideIcons.arrowLeft,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
             onPressed: () => context.backToHorus(),
           ),
           title: Text(
@@ -66,7 +71,7 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
             style: GoogleFonts.outfit(
               fontWeight: FontWeight.w900,
               fontSize: 24,
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.onSurface,
               letterSpacing: 1.2,
             ),
           ),
@@ -74,12 +79,12 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
           actions: [
             IconButton(
               tooltip: MaterialLocalizations.of(context).previousPageTooltip,
-              icon: const Icon(LucideIcons.chevronLeft),
+              icon: Icon(LucideIcons.chevronLeft),
               onPressed: _page > 0 ? () => setState(() => _page--) : null,
             ),
             IconButton(
               tooltip: MaterialLocalizations.of(context).nextPageTooltip,
-              icon: const Icon(LucideIcons.chevronRight),
+              icon: Icon(LucideIcons.chevronRight),
               onPressed: records.length == 50
                   ? () => setState(() => _page++)
                   : null,
@@ -138,7 +143,7 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
       'late': late,
       'ratio': ((present + late) * 100 / records.length).round(),
       'icon': LucideIcons.graduationCap,
-      'color': const Color(0xFF6366F1),
+      'color': Theme.of(context).colorScheme.primary,
       'trend': [
         for (final record in records.reversed)
           record.status == AttendanceStatus.present ||
@@ -181,7 +186,9 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
                                 ? GoogleFonts.tajawal()
                                 : GoogleFonts.outfit())
                             .copyWith(
-                              color: Colors.white60,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
                               fontSize: 10,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 2,
@@ -195,14 +202,14 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
                     style: GoogleFonts.outfit(
                       fontSize: 42,
                       fontWeight: FontWeight.w900,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                 ],
               ),
               _AttendanceGauge(
                 percentage: ratio,
-                color: const Color(0xFF6366F1),
+                color: Theme.of(context).colorScheme.primary,
               ),
             ],
           ),
@@ -213,17 +220,17 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
               _buildStatDetail(
                 t.attendance.present,
                 present.toString(),
-                Colors.greenAccent,
+                HorusSemanticColors.of(context).success,
               ),
               _buildStatDetail(
                 t.attendance.absent,
                 absent.toString(),
-                Colors.redAccent,
+                HorusSemanticColors.of(context).danger,
               ),
               _buildStatDetail(
                 t.attendance.late,
                 late.toString(),
-                Colors.orangeAccent,
+                HorusSemanticColors.of(context).warning,
               ),
             ],
           ),
@@ -256,14 +263,14 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
           style: GoogleFonts.shareTechMono(
             fontSize: 22,
             fontWeight: FontWeight.bold,
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
         Text(
           label.toUpperCase(),
           style: GoogleFonts.outfit(
             fontSize: 9,
-            color: Colors.white38,
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
             fontWeight: FontWeight.bold,
             letterSpacing: 1.2,
           ),
@@ -290,12 +297,15 @@ class _AttendanceGauge extends StatelessWidget {
           CircularProgressIndicator(
                 value: percentage,
                 strokeWidth: 8,
-                backgroundColor: Colors.white10,
+                backgroundColor: Theme.of(context).colorScheme.onSurfaceVariant,
                 valueColor: AlwaysStoppedAnimation<Color>(color),
                 strokeCap: StrokeCap.round,
               )
               .animate(onPlay: (c) => c.forward())
-              .shimmer(duration: 2.seconds, color: Colors.white24),
+              .shimmer(
+                duration: 2.seconds,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
           Icon(LucideIcons.checkCircle, color: color, size: 24),
         ],
       ),
@@ -354,14 +364,14 @@ class _AttendanceCourseCard extends StatelessWidget {
                               .copyWith(
                                 fontSize: 18,
                                 fontWeight: FontWeight.bold,
-                                color: Colors.white,
+                                color: Theme.of(context).colorScheme.onSurface,
                               ),
                     ),
                     Text(
                       '${t.attendance.present}: ${data['present']} | ${t.attendance.absent}: ${data['absent']}',
                       style: GoogleFonts.inter(
                         fontSize: 12,
-                        color: Colors.white54,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],
@@ -382,7 +392,7 @@ class _AttendanceCourseCard extends StatelessWidget {
                     t.academic.ratio,
                     style: GoogleFonts.outfit(
                       fontSize: 8,
-                      color: Colors.white24,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                       fontWeight: FontWeight.bold,
                       letterSpacing: 1,
                     ),
@@ -449,7 +459,7 @@ class _SparklinePainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [color.withValues(alpha: 0.2), Colors.transparent],
+          colors: [color.withValues(alpha: 0.2), AppColors.transparent],
         ).createShader(Rect.fromLTWH(0, 0, size.width, size.height)),
     );
 

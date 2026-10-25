@@ -18,9 +18,11 @@ extension _CollegePortalDepartments on _CollegePortalScreenState {
           children: [
             Icon(LucideIcons.grid, color: color, size: 22),
             const SizedBox(width: 10),
-            Text(
-              t.extracted.scientific_departments,
-              style: theme.textTheme.titleLarge,
+            Expanded(
+              child: Text(
+                t.extracted.scientific_departments,
+                style: theme.textTheme.titleLarge,
+              ),
             ),
           ],
         ),

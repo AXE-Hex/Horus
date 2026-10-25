@@ -194,7 +194,7 @@ void main() {
         find.text(
           path.startsWith('/manage')
               ? 'Courses destination'
-              : 'University destination',
+              : 'Colleges destination',
         ),
         findsOneWidget,
       );

@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_spacing.dart';
 import '../../core/theme/app_shadows.dart';
+import 'horus_glass_surface.dart';
 
 enum AppCardVariant { standard, academic, premium }
 
-class AppCard extends StatelessWidget {
+class AppCard extends StatefulWidget {
   final Widget child;
   final EdgeInsetsGeometry? padding;
   final EdgeInsetsGeometry? margin;
@@ -26,42 +27,76 @@ class AppCard extends StatelessWidget {
   });
 
   @override
+  State<AppCard> createState() => _AppCardState();
+}
+
+class _AppCardState extends State<AppCard> {
+  bool _hovered = false;
+  bool _focused = false;
+  @override
   Widget build(BuildContext context) {
+    final child = widget.child;
+    final padding = widget.padding;
+    final margin = widget.margin;
+    final onTap = widget.onTap;
+    final backgroundColor = widget.backgroundColor;
+    final borderSide = widget.borderSide;
+    final variant = widget.variant;
+    final highlighted = onTap != null && (_hovered || _focused);
+    final motion = HorusVisualEffects.enabledOf(context);
+
     final theme = Theme.of(context);
+    final dark = theme.brightness == Brightness.dark;
     final semantic = switch (variant) {
       AppCardVariant.standard => (
         color: theme.colorScheme.surface,
         border:
             borderSide ?? BorderSide(color: theme.colorScheme.outlineVariant),
-        shadows: AppShadows.none,
       ),
       AppCardVariant.academic => (
-        color: theme.colorScheme.surfaceContainerLow,
+        color: dark ? AppColors.navy800 : AppColors.navy100,
         border:
-            borderSide ?? BorderSide(color: theme.colorScheme.outlineVariant),
-        shadows: AppShadows.none,
+            borderSide ??
+            BorderSide(color: dark ? AppColors.navy600 : AppColors.navy200),
       ),
       AppCardVariant.premium => (
-        color: theme.colorScheme.surface,
-        border: borderSide ?? BorderSide(color: AppColors.gold500, width: 1),
-        shadows: AppShadows.forBrightness(theme.brightness, level: 1),
+        color: dark ? AppColors.navy900 : AppColors.warmWhite,
+        border: borderSide ?? AppBorders.goldSubtle,
       ),
     };
 
-    final cardWidget = Container(
+    final cardWidget = AnimatedContainer(
+      duration: motion ? const Duration(milliseconds: 180) : Duration.zero,
+      curve: Curves.easeOutCubic,
+      transform: Matrix4.translationValues(
+        0,
+        highlighted && motion ? -3 : 0,
+        0,
+      ),
       margin: margin,
       decoration: BoxDecoration(
         color: backgroundColor ?? semantic.color,
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.fromBorderSide(semantic.border),
-        boxShadow: semantic.shadows,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+        border: Border.fromBorderSide(
+          highlighted
+              ? BorderSide(
+                  color: theme.colorScheme.primary.withValues(alpha: .55),
+                )
+              : semantic.border,
+        ),
+        boxShadow: AppShadows.forBrightness(
+          theme.brightness,
+          level: variant == AppCardVariant.premium ? 2 : 1,
+        ),
       ),
       child: ClipRRect(
-        borderRadius: BorderRadius.circular(AppRadius.card),
+        borderRadius: BorderRadius.circular(AppRadius.xl),
         child: Material(
-          color: Colors.transparent,
+          color: AppColors.transparent,
           child: InkWell(
             onTap: onTap,
+            onHover: (value) => setState(() => _hovered = value),
+            onFocusChange: (value) => setState(() => _focused = value),
             child: Padding(
               padding: padding ?? const EdgeInsets.all(AppSpacing.lg),
               child: child,
@@ -91,7 +126,7 @@ class UniversityCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final radius = BorderRadius.circular(AppRadius.card);
+    final radius = BorderRadius.circular(AppRadius.xl);
     return Container(
       margin: margin,
       decoration: BoxDecoration(
@@ -100,7 +135,7 @@ class UniversityCard extends StatelessWidget {
         border: Border.fromBorderSide(AppBorders.goldSubtle),
       ),
       child: Material(
-        color: Colors.transparent,
+        color: AppColors.transparent,
         child: InkWell(
           onTap: onTap,
           borderRadius: radius,

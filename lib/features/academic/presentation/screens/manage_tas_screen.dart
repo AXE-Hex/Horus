@@ -1,3 +1,5 @@
+import 'package:horus/core/theme/horus_theme_extensions.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -25,7 +27,7 @@ class ManageTasScreen extends HookConsumerWidget {
     final appStyle = ref.watch(styleControllerProvider);
     final isGlass = appStyle.value == AppStyle.glass;
     final isArabic = t.$meta.locale.languageCode == 'ar';
-    final color = const Color(0xFF6366F1);
+    final color = Theme.of(context).colorScheme.primary;
 
     return profileAsync.when(
       data: (currentProfile) {
@@ -91,12 +93,12 @@ class ManageTasScreen extends HookConsumerWidget {
     return GlassSliverAppBar(
       expandedHeight: 140,
       pinned: true,
-      backgroundColor: isGlass ? Colors.transparent : null,
+      backgroundColor: isGlass ? AppColors.transparent : null,
       elevation: 0,
       leading: IconButton(
         icon: Icon(
           isArabic ? LucideIcons.chevronRight : LucideIcons.chevronLeft,
-          color: Colors.white,
+          color: Theme.of(context).colorScheme.onSurface,
         ),
         onPressed: () => context.backToHorus(),
       ),
@@ -131,7 +133,7 @@ class ManageTasScreen extends HookConsumerWidget {
           style: GoogleFonts.outfit(
             fontSize: 24,
             fontWeight: FontWeight.w900,
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.onSurface,
           ),
         ),
       ),
@@ -167,25 +169,29 @@ class ManageTasScreen extends HookConsumerWidget {
         title: Text(
           t.academic.confirm_removal,
           style: GoogleFonts.outfit(
-            color: Colors.white,
+            color: Theme.of(context).colorScheme.onSurface,
             fontWeight: FontWeight.bold,
           ),
         ),
         content: Text(
           t.academic.are_you_sure_you_want_to_remov,
-          style: GoogleFonts.outfit(color: Colors.white70),
+          style: GoogleFonts.outfit(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
             child: Text(
               t.academic.cancel,
-              style: const TextStyle(color: Colors.white38),
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.redAccent,
+              backgroundColor: HorusSemanticColors.of(context).danger,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -193,7 +199,7 @@ class ManageTasScreen extends HookConsumerWidget {
             onPressed: () => Navigator.pop(context, true),
             child: Text(
               t.academic.remove,
-              style: const TextStyle(fontWeight: FontWeight.bold),
+              style: TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -206,7 +212,7 @@ class ManageTasScreen extends HookConsumerWidget {
       ref.invalidate(professorProfileProvider);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: Colors.redAccent,
+          backgroundColor: HorusSemanticColors.of(context).danger,
           content: Text(t.academic.removed_successfully),
         ),
       );
@@ -224,7 +230,7 @@ class ManageTasScreen extends HookConsumerWidget {
   ) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.transparent,
       isScrollControlled: true,
       builder: (context) => Consumer(
         builder: (context, ref, child) {
@@ -243,7 +249,7 @@ class ManageTasScreen extends HookConsumerWidget {
                       width: 40,
                       height: 4,
                       decoration: BoxDecoration(
-                        color: Colors.white24,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                         borderRadius: BorderRadius.circular(2),
                       ),
                     ),
@@ -254,7 +260,7 @@ class ManageTasScreen extends HookConsumerWidget {
                     style: GoogleFonts.outfit(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -262,7 +268,7 @@ class ManageTasScreen extends HookConsumerWidget {
                     t.academic.select_a_ta_from_the_list_to_a,
                     style: GoogleFonts.outfit(
                       fontSize: 14,
-                      color: Colors.white38,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                   const SizedBox(height: 24),
@@ -279,7 +285,11 @@ class ManageTasScreen extends HookConsumerWidget {
                           return Center(
                             child: Text(
                               t.academic.no_available_tas_currently,
-                              style: const TextStyle(color: Colors.white38),
+                              style: TextStyle(
+                                color: Theme.of(
+                                  context,
+                                ).colorScheme.onSurfaceVariant,
+                              ),
                             ),
                           );
                         }
@@ -307,14 +317,18 @@ class ManageTasScreen extends HookConsumerWidget {
                                         ta.name,
                                         style: GoogleFonts.outfit(
                                           fontWeight: FontWeight.bold,
-                                          color: Colors.white,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.onSurface,
                                         ),
                                       ),
                                       subtitle: Text(
                                         ta.email,
                                         style: GoogleFonts.inter(
                                           fontSize: 12,
-                                          color: Colors.white38,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.onSurfaceVariant,
                                         ),
                                       ),
                                       trailing: ElevatedButton(
@@ -428,9 +442,12 @@ class _TACard extends StatelessWidget {
                     width: 14,
                     height: 14,
                     decoration: BoxDecoration(
-                      color: const Color(0xFF10B981),
+                      color: AppColors.navy700,
                       shape: BoxShape.circle,
-                      border: Border.all(color: Colors.transparent, width: 2),
+                      border: Border.all(
+                        color: AppColors.transparent,
+                        width: 2,
+                      ),
                     ),
                   ),
                 ),
@@ -446,7 +463,7 @@ class _TACard extends StatelessWidget {
                     style: GoogleFonts.outfit(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      color: Theme.of(context).colorScheme.onSurface,
                     ),
                   ),
                   const SizedBox(height: 4),
@@ -473,16 +490,16 @@ class _TACard extends StatelessWidget {
                     ta.email,
                     style: GoogleFonts.inter(
                       fontSize: 12,
-                      color: Colors.white38,
+                      color: Theme.of(context).colorScheme.onSurfaceVariant,
                     ),
                   ),
                 ],
               ),
             ),
             IconButton(
-              icon: const Icon(
+              icon: Icon(
                 LucideIcons.trash2,
-                color: Colors.redAccent,
+                color: HorusSemanticColors.of(context).danger,
                 size: 20,
               ),
               onPressed: onDelete,

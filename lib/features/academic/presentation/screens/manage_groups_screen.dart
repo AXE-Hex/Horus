@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -51,7 +52,7 @@ class _ManageGroupsScreenState extends ConsumerState<ManageGroupsScreen> {
     final appStyle = ref.watch(styleControllerProvider);
     final isGlass = appStyle.value == AppStyle.glass;
     final theme = Theme.of(context);
-    final color = Colors.indigo;
+    final color = theme.colorScheme.primary;
     final isArabic = t.$meta.locale.languageCode == 'ar';
 
     final allSelected =
@@ -65,13 +66,13 @@ class _ManageGroupsScreenState extends ConsumerState<ManageGroupsScreen> {
           expandedHeight: 140,
           pinned: true,
           backgroundColor: isGlass
-              ? Colors.transparent
+              ? AppColors.transparent
               : theme.scaffoldBackgroundColor,
           elevation: 0,
           leading: IconButton(
             icon: Icon(
               isArabic ? LucideIcons.chevronRight : LucideIcons.chevronLeft,
-              color: isGlass ? Colors.white : Colors.black87,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
             onPressed: () => context.backToHorus(),
           ),
@@ -85,7 +86,7 @@ class _ManageGroupsScreenState extends ConsumerState<ManageGroupsScreen> {
               style: GoogleFonts.outfit(
                 fontSize: 24,
                 fontWeight: FontWeight.bold,
-                color: isGlass ? Colors.white : Colors.black87,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
           ),
@@ -97,7 +98,7 @@ class _ManageGroupsScreenState extends ConsumerState<ManageGroupsScreen> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  '${_selectedGroupIds.length} selected',
+                  t.glass_ui.selected_count(count: _selectedGroupIds.length),
                   style: GoogleFonts.inter(
                     fontWeight: FontWeight.bold,
                     color: color,
@@ -136,14 +137,16 @@ class _ManageGroupsScreenState extends ConsumerState<ManageGroupsScreen> {
                         Icon(
                           LucideIcons.network,
                           size: 64,
-                          color: isGlass ? Colors.white24 : Colors.grey[300],
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                         const SizedBox(height: 16),
                         Text(
                           t.professor.no_groups,
                           style: GoogleFonts.outfit(
                             fontSize: 18,
-                            color: isGlass ? Colors.white70 : Colors.grey,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
                           ),
                         ),
                       ],
@@ -171,7 +174,9 @@ class _ManageGroupsScreenState extends ConsumerState<ManageGroupsScreen> {
                         ),
                         child: Icon(
                           LucideIcons.users,
-                          color: isSelected ? Colors.white : color,
+                          color: isSelected
+                              ? Theme.of(context).colorScheme.onSurface
+                              : color,
                         ),
                       ),
                       title: Text(
@@ -179,7 +184,7 @@ class _ManageGroupsScreenState extends ConsumerState<ManageGroupsScreen> {
                         style: GoogleFonts.outfit(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
-                          color: isGlass ? Colors.white : Colors.black87,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                       subtitle: Text(
@@ -188,7 +193,7 @@ class _ManageGroupsScreenState extends ConsumerState<ManageGroupsScreen> {
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.inter(
                           fontSize: 12,
-                          color: isGlass ? Colors.white60 : Colors.grey[600],
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                       ),
                       trailing: Checkbox(
@@ -207,7 +212,7 @@ class _ManageGroupsScreenState extends ConsumerState<ManageGroupsScreen> {
                                   border: isSelected
                                       ? Border.all(color: color, width: 2)
                                       : Border.all(
-                                          color: Colors.transparent,
+                                          color: AppColors.transparent,
                                           width: 2,
                                         ),
                                   borderRadius: BorderRadius.circular(16),
@@ -277,12 +282,15 @@ class _ManageGroupsScreenState extends ConsumerState<ManageGroupsScreen> {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(LucideIcons.megaphone, color: Colors.white),
+          Icon(
+            LucideIcons.megaphone,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
           const SizedBox(width: 12),
           Text(
-            'Announcement',
+            t.extracted.announcements,
             style: GoogleFonts.outfit(
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.onSurface,
               fontWeight: FontWeight.bold,
               fontSize: 16,
             ),

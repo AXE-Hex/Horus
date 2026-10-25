@@ -36,7 +36,7 @@ class _CommentItem extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      comment.authorName ?? 'User',
+                      comment.authorName ?? t.extracted.user,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                         fontSize: 13,

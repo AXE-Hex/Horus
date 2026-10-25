@@ -2,7 +2,7 @@ part of 'feed_screen.dart';
 
 class _PostCard extends ConsumerStatefulWidget {
   final PostModel post;
-  const _PostCard({required this.post});
+  const _PostCard({super.key, required this.post});
 
   @override
   ConsumerState<_PostCard> createState() => _PostCardState();
@@ -20,6 +20,25 @@ class _PostCardState extends ConsumerState<_PostCard>
     _likeAnim = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 300),
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _expanded =
+        PageStorage.maybeOf(
+          context,
+        )?.readState(context, identifier: 'feed-expanded-${widget.post.id}') ==
+        true;
+  }
+
+  void _toggleExpanded() {
+    setState(() => _expanded = !_expanded);
+    PageStorage.maybeOf(context)?.writeState(
+      context,
+      _expanded,
+      identifier: 'feed-expanded-${widget.post.id}',
     );
   }
 
@@ -249,7 +268,7 @@ class _PostCardState extends ConsumerState<_PostCard>
                   if (isLong) ...[
                     const SizedBox(height: 4),
                     GestureDetector(
-                      onTap: () => setState(() => _expanded = !_expanded),
+                      onTap: _toggleExpanded,
                       child: Text(
                         _expanded ? t.feed.showLess : t.feed.showMore,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(

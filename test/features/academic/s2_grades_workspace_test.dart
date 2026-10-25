@@ -11,6 +11,7 @@ import 'package:horus/features/academic/presentation/providers/course_workspace_
 import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
 import 'package:horus/features/academic/presentation/providers/s2_grading_provider.dart';
 import 'package:horus/features/academic/presentation/screens/course_workspace_screen.dart';
+import 'package:horus/features/academic/presentation/screens/course_grades_screen.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
@@ -249,7 +250,12 @@ void main() {
     await tester.scrollUntilVisible(
       find.text('Student marks'),
       250,
-      scrollable: find.byType(Scrollable).first,
+      scrollable: find
+          .descendant(
+            of: find.byType(CourseGradesScreen),
+            matching: find.byType(Scrollable),
+          )
+          .first,
     );
     expect(
       tester.widget<TextField>(find.byType(TextField).first).enabled,
@@ -270,7 +276,12 @@ void main() {
       await tester.scrollUntilVisible(
         find.text('Choose a student'),
         200,
-        scrollable: find.byType(Scrollable).first,
+        scrollable: find
+            .descendant(
+              of: find.byType(CourseGradesScreen),
+              matching: find.byType(Scrollable),
+            )
+            .first,
       );
       expect(find.text('Choose a student'), findsOneWidget);
       expect(find.text('Student One'), findsWidgets);
@@ -303,7 +314,9 @@ void main() {
         );
         expect(
           find.byType(DataTable),
-          width < 720 ? findsNothing : findsOneWidget,
+          tester.getSize(find.byType(CourseGradesScreen)).width < 720
+              ? findsNothing
+              : findsOneWidget,
           reason: 'width: $width',
         );
       }

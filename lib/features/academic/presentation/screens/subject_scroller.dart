@@ -35,12 +35,12 @@ class _SubjectScroller extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: isSelected
                       ? color
-                      : Colors.white.withValues(alpha: 0.05),
+                      : Theme.of(context).colorScheme.surfaceContainerHigh,
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
                     color: isSelected
                         ? color
-                        : Colors.white.withValues(alpha: 0.1),
+                        : Theme.of(context).colorScheme.outlineVariant,
                   ),
                   boxShadow: isSelected
                       ? [
@@ -54,7 +54,7 @@ class _SubjectScroller extends StatelessWidget {
                 child: Text(
                   subjects[index]['code'],
                   style: GoogleFonts.shareTechMono(
-                    color: isSelected ? Colors.white : Colors.white60,
+                    color: isSelected ? Theme.of(context).colorScheme.onSurface : Theme.of(context).colorScheme.onSurfaceVariant,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

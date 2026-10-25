@@ -1,5 +1,7 @@
 # ARCH-1 Route → Domain Map
 
+> Current navigation presentation: the user-approved `hest.md` integration now exposes Home, My workspace, Courses, Colleges and Messages, with account access in the top bar. See [main application integration](design/main-application-integration.md). Historical phase counts below are preserved as phase evidence; route permissions and business contracts are unchanged.
+
 The source of truth is `lib/core/navigation/route_domain_map.dart`, generated against the 59-route UI-A0C/UI-A1 inventory and tested for complete key coverage. The machine-readable route inventory is `docs/evidence/arch1/route_domain_map.json`.
 
 ## Current route projection

@@ -1,3 +1,5 @@
+import 'package:horus/core/theme/app_colors.dart';
+import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/router/route_guard.dart';
@@ -100,20 +102,20 @@ class _SplashScreenState extends ConsumerState<SplashScreen> {
                         shaderCallback: (bounds) => LinearGradient(
                           colors: [
                             Theme.of(context).brightness == Brightness.dark
-                                ? Colors.white
-                                : Colors.black87,
+                                ? AppColors.white
+                                : AppColors.scrim87,
                             Theme.of(context).primaryColor,
                           ],
                           begin: Alignment.topLeft,
                           end: Alignment.bottomRight,
                         ).createShader(bounds),
                         child: Text(
-                          'HORUS',
+                          t.ui.welcome.horus,
                           style: GoogleFonts.outfit(
                             fontSize: 48,
                             fontWeight: FontWeight.w900,
                             letterSpacing: 8,
-                            color: Colors.white,
+                            color: AppColors.white,
                             height: 1.0,
                           ),
                         ),

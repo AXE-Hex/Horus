@@ -1,0 +1,121 @@
+import 'package:flutter/material.dart';
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/navigation/horus_primary_destination.dart';
+import 'package:horus/core/router/route_guard.dart';
+import 'horus_destination.dart';
+
+List<HorusDestination> _authorized(
+  List<HorusDestination> items,
+  AuthState auth,
+) => items.where((item) => canAccessRouteForState(item.route, auth)).toList();
+
+List<HorusDestination> primaryDestinations(AuthState auth) => _authorized([
+  for (final destination in primaryNavigationOrder)
+    HorusDestination(
+      route: destination.location,
+      label: destination.labelFromTranslations(t),
+      icon: destination.icon,
+    ),
+], auth);
+
+List<HorusDestination> serviceDestinations(AuthState auth) => _authorized([
+  HorusDestination(
+    route: '/registration',
+    label: t.registration.title,
+    icon: Icons.how_to_reg_outlined,
+  ),
+  HorusDestination(
+    route: '/schedule',
+    label: t.schedule.title,
+    icon: Icons.calendar_month_outlined,
+  ),
+  HorusDestination(
+    route: '/exam-schedule',
+    label: t.exam_schedule.title,
+    icon: Icons.event_note_outlined,
+  ),
+  HorusDestination(
+    route: '/transcript',
+    label: t.academic.transcript_title,
+    icon: Icons.receipt_long_outlined,
+  ),
+  HorusDestination(
+    route: '/grades',
+    label: t.academic.grades_title,
+    icon: Icons.grade_outlined,
+  ),
+  HorusDestination(
+    route: '/progress',
+    label: t.academic.academic_progress,
+    icon: Icons.trending_up_outlined,
+  ),
+  HorusDestination(
+    route: '/invoices',
+    label: t.invoices.title,
+    icon: Icons.payments_outlined,
+  ),
+  HorusDestination(
+    route: '/payment',
+    label: t.payment.title,
+    icon: Icons.account_balance_wallet_outlined,
+  ),
+  HorusDestination(
+    route: '/advisor-approval',
+    label: t.academic.registration_requests,
+    icon: Icons.fact_check_outlined,
+  ),
+  HorusDestination(
+    route: '/dean-assignment',
+    label: t.navigation.advisor_assignments,
+    icon: Icons.groups_outlined,
+  ),
+  HorusDestination(
+    route: '/schedule-builder',
+    label: t.navigation.university_scheduling,
+    icon: Icons.edit_calendar_outlined,
+  ),
+], auth);
+
+List<HorusDestination> accountDestinations(AuthState auth) => _authorized([
+  HorusDestination(
+    route: '/more',
+    label: t.navigation.account,
+    icon: Icons.account_circle_outlined,
+  ),
+  HorusDestination(
+    route: '/profile',
+    label: t.navigation.view_profile,
+    icon: Icons.person_outline,
+  ),
+  HorusDestination(
+    route: '/digital-id',
+    label: t.navigation.digital_id,
+    icon: Icons.badge_outlined,
+  ),
+  HorusDestination(
+    route: '/settings',
+    label: t.settings.title,
+    icon: Icons.settings_outlined,
+  ),
+  HorusDestination(
+    route: '/biometrics',
+    label: t.students.security,
+    icon: Icons.shield_outlined,
+  ),
+  HorusDestination(
+    route: '/sessions',
+    label: t.shared.sessions_title,
+    icon: Icons.devices_outlined,
+  ),
+  HorusDestination(
+    route: '/support',
+    label: t.students.support,
+    icon: Icons.support_agent_outlined,
+  ),
+  HorusDestination(
+    route: '/about',
+    label: t.extracted.about,
+    icon: Icons.info_outline,
+  ),
+], auth);

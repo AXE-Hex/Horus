@@ -156,7 +156,7 @@ class MediaGrid extends StatelessWidget {
       button: true,
       label: t.feed.openMedia,
       child: Material(
-        color: Colors.transparent,
+        color: AppColors.transparent,
         child: InkWell(
           onTap: () => _openGallery(context, index),
           child: Hero(tag: url, child: child),

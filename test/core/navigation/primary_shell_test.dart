@@ -14,6 +14,7 @@ import 'package:horus/core/navigation/route_domain_map.dart';
 import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/core/router/app_router.dart';
 import 'package:horus/core/theme/app_theme.dart';
+import 'package:horus/shared/layout/horus_sidebar.dart';
 import 'package:horus/features/university/presentation/screens/university_home_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
@@ -297,7 +298,13 @@ void main() {
     await _pumpShell(tester, location: '/university');
 
     final navigation = tester.widget<NavigationBar>(find.byType(NavigationBar));
-    expect(navigation.selectedIndex, HorusPrimaryDestination.university.index);
+    expect(
+      navigation.selectedIndex,
+      primaryNavigationOrder.indexOf(HorusPrimaryDestination.university),
+    );
+    expect(find.byKey(const ValueKey('university-directory')), findsNothing);
+    expect(find.byKey(const ValueKey('university-workspace')), findsOneWidget);
+    await _selectUniversityTab(tester, 'university-workspace');
     expect(find.text('Academic'), findsOneWidget);
     expect(find.text('Academic records'), findsOneWidget);
     expect(find.text('Course Registration'), findsOneWidget);
@@ -311,7 +318,7 @@ void main() {
     expect(find.text('Registration'), findsOneWidget);
     expect(
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-      HorusPrimaryDestination.university.index,
+      primaryNavigationOrder.indexOf(HorusPrimaryDestination.university),
     );
   });
 
@@ -348,11 +355,15 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.text('Scheduling'), findsNothing);
+    await _selectUniversityTab(tester, 'university-operations');
     expect(find.text('Operations'), findsOneWidget);
     expect(find.text('Scheduling'), findsOneWidget);
     expect(find.text('Registration Requests'), findsOneWidget);
     expect(find.text('Advisor assignments'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Registration Requests'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Registration Requests'));
     await tester.pumpAndSettle();
     expect(find.text('Registration review destination'), findsOneWidget);
@@ -386,13 +397,14 @@ void main() {
       tester,
     ) async {
       await _pumpShell(tester, location: '/university', width: widthCase.$1);
+      await _selectUniversityTab(tester, 'university-workspace');
       expect(find.text('Academic records'), findsOneWidget);
       if (widthCase.$2 != null) {
         expect(find.byType(widthCase.$2!), findsOneWidget);
       } else {
         expect(find.byType(NavigationBar), findsNothing);
         expect(find.byType(NavigationRail), findsNothing);
-        expect(find.text('Primary navigation'), findsOneWidget);
+        expect(find.byType(HorusSidebar), findsOneWidget);
       }
       expect(tester.takeException(), isNull);
     });
@@ -400,6 +412,7 @@ void main() {
 
   testWidgets('University root follows Arabic RTL layout', (tester) async {
     await _pumpShell(tester, location: '/university', locale: AppLocale.ar);
+    await _selectUniversityTab(tester, 'university-workspace');
     expect(find.text('الشؤون الأكاديمية'), findsOneWidget);
     expect(
       Directionality.of(tester.element(find.byType(UniversityHomeScreen))),
@@ -411,6 +424,7 @@ void main() {
   for (final mode in [ThemeMode.light, ThemeMode.dark]) {
     testWidgets('University root builds in $mode', (tester) async {
       await _pumpShell(tester, location: '/university', themeMode: mode);
+      await _selectUniversityTab(tester, 'university-workspace');
       expect(find.text('Academic'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
@@ -493,11 +507,14 @@ void main() {
           hasLength(5),
         );
       }
-      expect(find.text('Feed'), findsWidgets);
-      expect(find.text('Messages'), findsWidgets);
-      expect(find.text('Courses'), findsWidgets);
-      expect(find.text('University'), findsWidgets);
-      expect(find.text('More'), findsWidgets);
+      final context = tester.element(find.byType(widthCase.$2));
+      expect(primaryNavigationOrder.map((item) => item.label(context)), [
+        'Home',
+        'My workspace',
+        'Courses',
+        'Colleges',
+        'Messages',
+      ]);
     });
   }
 
@@ -507,8 +524,10 @@ void main() {
     await _pumpShell(tester, width: 1200);
     expect(find.byType(NavigationBar), findsNothing);
     expect(find.byType(NavigationRail), findsNothing);
-    expect(find.text('Primary navigation'), findsOneWidget);
-    expect(find.text('University'), findsOneWidget);
+    expect(find.byType(HorusSidebar), findsOneWidget);
+    await tester.tap(find.byTooltip(t.navigation.expand));
+    await tester.pumpAndSettle();
+    expect(find.text('My workspace'), findsWidgets);
   });
 
   testWidgets('switching primary branches preserves the Feed branch state', (
@@ -519,22 +538,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Count 1'), findsOneWidget);
 
-    await tester.tap(find.text('Messages').first);
+    await tester.tap(find.byType(NavigationDestination).at(4));
     await tester.pumpAndSettle();
     expect(find.text('Messages'), findsWidgets);
 
-    await tester.tap(find.text('Feed').first);
+    await tester.tap(find.byType(NavigationDestination).at(0));
     await tester.pumpAndSettle();
     expect(find.text('Count 1'), findsOneWidget);
   });
 
   for (final entry in <(String, int)>[
     ('/feed', 0),
-    ('/conversations/abc', 1),
+    ('/conversations/abc', 4),
     ('/courses', 2),
-    ('/registration', 3),
-    ('/digital-id', 4),
-    ('/settings', 4),
+    ('/registration', 1),
+    ('/digital-id', 0),
+    ('/settings', 0),
   ]) {
     testWidgets('${entry.$1} selects primary domain ${entry.$2}', (
       tester,
@@ -564,7 +583,7 @@ void main() {
     await _pumpShell(tester);
     final navigation = tester.widget<NavigationBar>(find.byType(NavigationBar));
     final context = tester.element(find.byType(NavigationBar));
-    final labels = HorusPrimaryDestination.values.map(
+    final labels = primaryNavigationOrder.map(
       (destination) => destination.label(context),
     );
     expect(labels.toSet(), hasLength(5));
@@ -590,7 +609,7 @@ void main() {
       tester.widget<NavigationBar>(find.byType(NavigationBar)).destinations,
       hasLength(5),
     );
-    expect(find.text('المنشورات'), findsWidgets);
+    expect(find.text('الرئيسية'), findsWidgets);
     expect(
       Directionality.of(tester.element(find.byType(NavigationBar))),
       TextDirection.rtl,
@@ -614,10 +633,11 @@ void main() {
     tester,
   ) async {
     await _pumpShell(tester, location: '/dashboard');
+    await _selectUniversityTab(tester, 'university-workspace');
     expect(find.text('Academic'), findsOneWidget);
     expect(
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-      HorusPrimaryDestination.university.index,
+      primaryNavigationOrder.indexOf(HorusPrimaryDestination.university),
     );
   });
 
@@ -625,11 +645,12 @@ void main() {
     tester,
   ) async {
     await _pumpShell(tester, location: '/control');
+    await _selectUniversityTab(tester, 'university-workspace');
     expect(find.text('Academic'), findsOneWidget);
     expect(find.text('Dashboard'), findsNothing);
     expect(
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-      HorusPrimaryDestination.university.index,
+      primaryNavigationOrder.indexOf(HorusPrimaryDestination.university),
     );
   });
 
@@ -637,4 +658,11 @@ void main() {
     await _pumpShell(tester, location: '/professor-dashboard');
     expect(find.text('Courses workspace'), findsOneWidget);
   });
+}
+
+Future<void> _selectUniversityTab(WidgetTester tester, String key) async {
+  final tab = find.byKey(ValueKey(key));
+  await tester.ensureVisible(tab);
+  await tester.tap(tab);
+  await tester.pumpAndSettle();
 }

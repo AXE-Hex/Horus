@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_spacing.dart';
-import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/shared/widgets/horus_glass_surface.dart';
 import 'package:horus/core/utils/responsive_helper.dart';
 import 'package:horus/features/messaging/data/repositories/conversation_repository.dart';
 import 'package:horus/features/messaging/presentation/providers/conversation_provider.dart';
@@ -35,15 +35,17 @@ class _ConversationListScreenState
   final List<ConversationRecord> _additional = [];
   bool _hasMore = true;
   bool _loadingMore = false;
+  String? _identity;
 
   Future<void> _loadMore(int currentPageLength) async {
     if (_loadingMore || !_hasMore) return;
+    final actor = _identity;
     setState(() => _loadingMore = true);
     try {
       final page = await ref
           .read(conversationRepositoryProvider)
           .getConversations(offset: currentPageLength + _additional.length);
-      if (!mounted) return;
+      if (!mounted || _identity != actor) return;
       setState(() {
         final existingIds = {
           ...ref
@@ -58,9 +60,9 @@ class _ConversationListScreenState
         _hasMore = page.length == 30;
       });
     } catch (_) {
-      if (mounted) _showError();
+      if (mounted && _identity == actor) _showError();
     } finally {
-      if (mounted) setState(() => _loadingMore = false);
+      if (mounted && _identity == actor) setState(() => _loadingMore = false);
     }
   }
 
@@ -72,13 +74,20 @@ class _ConversationListScreenState
 
   @override
   Widget build(BuildContext context) {
-    final conversations = ref.watch(conversationsProvider);
     final currentUserId = ref.watch(authControllerProvider).user?.id;
+    if (_identity != currentUserId) {
+      _identity = currentUserId;
+      _additional.clear();
+      _hasMore = true;
+      _loadingMore = false;
+    }
+    final conversations = ref.watch(conversationsProvider);
     return LayoutBuilder(
       builder: (context, constraints) {
-        final wide =
-            constraints.maxWidth >=
-            ResponsiveHelper.compactBreakpoint + AppSpacing.xxl;
+        final wide = ResponsiveHelper.supportsMessageDetail(
+          context,
+          constraints.maxWidth,
+        );
         return Scaffold(
           appBar: AppBar(
             title: Text(t.messaging.title),
@@ -119,11 +128,9 @@ class _ConversationListScreenState
               return Row(
                 children: [
                   SizedBox(
-                    width:
-                        constraints.maxWidth >=
-                            ResponsiveHelper.mediumBreakpoint
-                        ? AppLayout.detailPanelWidth
-                        : AppLayout.minimumCardWidth,
+                    width: ResponsiveHelper.messageListWidth(
+                      constraints.maxWidth,
+                    ),
                     child: _ConversationListPanel(
                       conversations: all,
                       currentUserId: currentUserId,
@@ -257,72 +264,77 @@ class _ConversationTile extends StatelessWidget {
         : (otherProfile?.fullName ?? t.extracted.user);
     final avatarUrl = conversation.isGroup ? null : otherProfile?.avatarUrl;
 
-    return ListTile(
-      selected: selected,
-      selectedTileColor: theme.colorScheme.primary.withValues(alpha: 0.08),
-      onTap: onTap,
-      minVerticalPadding: 12,
-      leading: CircleAvatar(
-        radius: 24,
-        backgroundColor: Theme.of(context).colorScheme.primary,
-        backgroundImage: avatarUrl == null || avatarUrl.isEmpty
-            ? null
-            : NetworkImage(avatarUrl),
-        child: avatarUrl == null || avatarUrl.isEmpty
-            ? Icon(
-                conversation.isGroup ? Icons.groups_rounded : Icons.person,
-                color: Theme.of(context).colorScheme.onPrimary,
-                size: conversation.isGroup ? 22 : 18,
-                semanticLabel: title,
-              )
-            : null,
-      ),
-      title: Row(
-        children: [
-          Expanded(
-            child: Text(
-              title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: theme.textTheme.titleSmall?.copyWith(
-                fontWeight: unread ? FontWeight.w700 : FontWeight.w600,
-              ),
-            ),
+    return Padding(
+      padding: const EdgeInsetsDirectional.fromSTEB(12, 4, 12, 4),
+      child: HorusGlassSurface(
+        child: ListTile(
+          selected: selected,
+          selectedTileColor: theme.colorScheme.primary.withValues(alpha: 0.08),
+          onTap: onTap,
+          minVerticalPadding: 12,
+          leading: CircleAvatar(
+            radius: 24,
+            backgroundColor: Theme.of(context).colorScheme.primary,
+            backgroundImage: avatarUrl == null || avatarUrl.isEmpty
+                ? null
+                : NetworkImage(avatarUrl),
+            child: avatarUrl == null || avatarUrl.isEmpty
+                ? Icon(
+                    conversation.isGroup ? Icons.groups_rounded : Icons.person,
+                    color: Theme.of(context).colorScheme.onPrimary,
+                    size: conversation.isGroup ? 22 : 18,
+                    semanticLabel: title,
+                  )
+                : null,
           ),
-          if (conversation.lastMessageAt != null)
-            Text(
-              DateFormat.jm(
-                Localizations.localeOf(context).toString(),
-              ).format(conversation.lastMessageAt!.toLocal()),
-              style: theme.textTheme.labelSmall,
-            ),
-        ],
-      ),
-      subtitle: Padding(
-        padding: const EdgeInsets.only(top: 4),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                conversation.lastMessage ?? '',
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: theme.textTheme.bodySmall,
-              ),
-            ),
-            if (unread)
-              Semantics(
-                label: t.messaging.unread,
-                child: Container(
-                  width: 9,
-                  height: 9,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).colorScheme.tertiary,
-                    shape: BoxShape.circle,
+          title: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: unread ? FontWeight.w700 : FontWeight.w600,
                   ),
                 ),
               ),
-          ],
+              if (conversation.lastMessageAt != null)
+                Text(
+                  DateFormat.jm(
+                    Localizations.localeOf(context).toString(),
+                  ).format(conversation.lastMessageAt!.toLocal()),
+                  style: theme.textTheme.labelSmall,
+                ),
+            ],
+          ),
+          subtitle: Padding(
+            padding: const EdgeInsets.only(top: 4),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    conversation.lastMessage ?? '',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+                if (unread)
+                  Semantics(
+                    label: t.messaging.unread,
+                    child: Container(
+                      width: 9,
+                      height: 9,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).colorScheme.tertiary,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
         ),
       ),
     );

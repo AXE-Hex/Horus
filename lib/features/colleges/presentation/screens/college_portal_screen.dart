@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -35,45 +36,63 @@ class _CollegePortalScreenState extends ConsumerState<CollegePortalScreen> {
     final title = isArabic ? college.nameAr : college.nameEn;
     final color = college.themeColor;
 
-    final content = Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 1200),
-        child: CustomScrollView(
-          physics: const BouncingScrollPhysics(),
-          slivers: [
-            _buildSliverAppBar(context, college, title, color),
-            SliverToBoxAdapter(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 20,
-                  vertical: 24,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+    final content = CustomScrollView(
+      physics: const BouncingScrollPhysics(),
+      slivers: [
+        _buildSliverAppBar(context, college, title, color),
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final overview = Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _buildStatsGrid(college, color, isArabic),
                     const SizedBox(height: 32),
                     _buildAboutSection(college, color, isArabic),
-                    const SizedBox(height: 32),
+                  ],
+                );
+                final people = Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
                     _buildDeanSection(college, color, isArabic),
                     const SizedBox(height: 32),
                     _buildStaffSection(college, color, isArabic),
                     const SizedBox(height: 32),
                     _buildDepartmentsSection(college, color, isArabic),
-                    const SizedBox(height: 100),
                   ],
-                ),
-              ),
+                );
+                final wide =
+                    constraints.maxWidth >= 1200 &&
+                    MediaQuery.textScalerOf(context).scale(16) <= 24;
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 80),
+                  child: wide
+                      ? Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(flex: 6, child: overview),
+                            const SizedBox(width: 32),
+                            Expanded(flex: 5, child: people),
+                          ],
+                        )
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            overview,
+                            const SizedBox(height: 32),
+                            people,
+                          ],
+                        ),
+                );
+              },
             ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
 
-    return HorusPageScaffold(
-      maxContentWidth: 1200,
-      applyPagePadding: false,
-      body: content,
-    );
+    return HorusPageScaffold(applyPagePadding: false, body: content);
   }
 }

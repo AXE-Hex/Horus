@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -63,7 +64,34 @@ Future<void> _pumpWorkspace(
   CourseWorkspaceSection section = CourseWorkspaceSection.overview,
   bool courseAllowed = true,
 }) async {
-  LocaleSettings.setLocale(locale);
+  await tester.runAsync(
+    () => LocaleSettings.setLocale(locale, listenToDeviceLocale: false),
+  );
+  final initialPath = section == CourseWorkspaceSection.overview
+      ? '/courses/course-123'
+      : '/courses/course-123/${section.path}';
+  final router = GoRouter(
+    initialLocation: initialPath,
+    routes: [
+      GoRoute(
+        path: '/courses/:courseId',
+        builder: (context, state) =>
+            CourseWorkspaceScreen(courseId: state.pathParameters['courseId']!),
+        routes: [
+          GoRoute(
+            path: ':section',
+            builder: (context, state) => CourseWorkspaceScreen(
+              courseId: state.pathParameters['courseId']!,
+              section: CourseWorkspaceSectionX.parse(
+                state.pathParameters['section'],
+              ),
+            ),
+          ),
+        ],
+      ),
+    ],
+  );
+  addTearDown(router.dispose);
   await tester.pumpWidget(
     TranslationProvider(
       child: ProviderScope(
@@ -93,11 +121,11 @@ Future<void> _pumpWorkspace(
             return const [];
           }),
         ],
-        child: MaterialApp(
+        child: MaterialApp.router(
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
           locale: locale.flutterLocale,
-          home: CourseWorkspaceScreen(courseId: 'course-123', section: section),
+          routerConfig: router,
         ),
       ),
     ),
@@ -106,6 +134,33 @@ Future<void> _pumpWorkspace(
 }
 
 void main() {
+  for (final width in [390.0, 1200.0]) {
+    testWidgets('course sections navigate and retain context at $width px', (
+      tester,
+    ) async {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await _pumpWorkspace(tester);
+      final assignments = find.text('Assignments').first;
+      await tester.ensureVisible(assignments);
+      await tester.tap(assignments);
+      await tester.pumpAndSettle();
+      expect(
+        find.text('This course area is not available in the current release.'),
+        findsOneWidget,
+      );
+      expect(find.text('BIO101 · Biology'), findsOneWidget);
+      final overview = find.text('Overview').first;
+      await tester.ensureVisible(overview);
+      await tester.tap(overview);
+      await tester.pumpAndSettle();
+      expect(find.text('An introduction to biology.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('workspace overview renders source-backed course identity', (
     tester,
   ) async {

@@ -48,7 +48,7 @@ void main() {
       } else if (width < 1024) {
         expect(find.byType(NavigationRail), findsOneWidget);
       } else {
-        expect(find.text('Horus'), findsOneWidget);
+        expect(find.text('HORUS'), findsOneWidget);
       }
       if (width >= 1440) {
         expect(find.text('Context panel'), findsOneWidget);

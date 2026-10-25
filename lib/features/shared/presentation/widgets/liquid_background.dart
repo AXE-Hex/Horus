@@ -1,3 +1,5 @@
+import 'package:horus/core/theme/horus_theme_extensions.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
@@ -36,10 +38,10 @@ class _LiquidBackgroundState extends State<LiquidBackground>
     final primary = widget.colors?[0] ?? theme.primaryColor;
     final secondary = widget.colors != null && widget.colors!.length > 1
         ? widget.colors![1]
-        : Colors.indigoAccent;
+        : HorusSemanticColors.of(context).info;
     final tertiary = widget.colors != null && widget.colors!.length > 2
         ? widget.colors![2]
-        : Colors.cyanAccent;
+        : HorusSemanticColors.of(context).info;
 
     return RepaintBoundary(
       child: AnimatedBuilder(
@@ -105,9 +107,9 @@ class _LiquidPainter extends CustomPainter {
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: [
-          Colors.white.withValues(alpha: isDark ? 0.02 : 0.05),
-          Colors.transparent,
-          Colors.black.withValues(alpha: isDark ? 0.05 : 0.02),
+          AppColors.white.withValues(alpha: isDark ? 0.02 : 0.05),
+          AppColors.transparent,
+          AppColors.navy950.withValues(alpha: isDark ? 0.05 : 0.02),
         ],
       ).createShader(rect);
     canvas.drawRect(rect, overlayPaint);
@@ -208,7 +210,7 @@ class _ParticlePainter extends CustomPainter {
     final paint = Paint();
     for (var p in particles) {
       final yPos = (p.y - animation * p.speed) % 1.0;
-      paint.color = Colors.white.withValues(alpha: p.opacity);
+      paint.color = AppColors.white.withValues(alpha: p.opacity);
       canvas.drawCircle(
         Offset(p.x * size.width, yPos * size.height),
         p.size,

@@ -87,7 +87,6 @@ New request
   → Read AGENTS.md and inspect repository state
   → Identify the owning product domain
   → Confirm the architecture and migration scope allowed for this request
-  → Read and follow the canonical Design System
   → Check permissions, authorization, privacy, and security boundaries
   → Check whether the work touches S1, S2, or S3 contracts
   → Trace the real data source and current backend path
@@ -105,17 +104,16 @@ Required decisions:
 1. **Repository and request:** inspect `git status`, branch, and current changes before editing. Preserve unrelated user work. Read existing project guidance before changing it.
 2. **Domain:** assign the change to Feed, Messages, Courses, University, Profile / More, Auth/System, or shared infrastructure using the current information architecture. If ownership is unclear, inspect the authoritative architecture documents; do not decide from a filename alone.
 3. **Allowed architecture:** reuse the existing domain, router, shell, state management, and data boundaries. Follow `REUSE → EXTEND → CREATE`. Do not add a primary domain, parallel shell, role-specific product, or cross-domain behavior without explicit architectural authorization.
-4. **Design System:** use `docs/DESIGN_SYSTEM.md`, existing DS1 tokens, and shared components. Do not create feature-specific themes or token systems. Preserve approved visual identity and architecture.
-5. **Security:** trace route guards, permissions, scope, backend authorization, RLS/RPC, sensitive data, and identity switching affected by the change. UI visibility is not authorization. Keep backend authorization authoritative and fail closed for protected operations.
-6. **S1/S2/S3:** identify affected phase contracts before editing. Preserve completed S1 semantics. S2 and S3 are not authorized by implication; implement their business rules only when the user explicitly starts that phase. Keep future/debt states truthful.
-7. **Real data:** trace UI → state/controller/provider → repository/service → backend. Use the established real source. Do not invent runtime values or report success before the backend confirms it. Do not change schema or production data without explicit authorization and the required safety process.
-8. **Responsive behavior:** account for Compact phone, Medium tablet, and Expanded desktop/web using the existing responsive primitives. Prevent overflow, excessive stretching, and competing navigation.
-9. **Direction and language:** preserve localization and verify Arabic RTL, English LTR, and mixed-direction backend content as relevant. Use directional layout APIs and localized UI copy.
-10. **Theme:** preserve System as the default and support Light and Dark with semantic theme tokens. Keep intentional media/artwork treatment intact.
-11. **Accessibility and performance:** consider semantics, focus/keyboard use, target size, text scaling, contrast, reduced motion, lazy rendering, rebuild scope, image cost, and expensive effects where relevant.
-12. **Tests:** identify tests for changed behavior plus the affected security, phase, and domain regressions. Add focused coverage where the task requests implementation/verification and repository conventions support it; do not claim widget tests are runtime E2E.
-13. **Implementation:** make the smallest cohesive change that satisfies the request. Do not alter unrelated behavior or silently retire working functionality.
-14. **Validation:** run the validations required by the task and feasible for the environment. Report each command's actual result, unrun checks, and remaining limitations; never infer a pass.
+4. **Security:** trace route guards, permissions, scope, backend authorization, RLS/RPC, sensitive data, and identity switching affected by the change. UI visibility is not authorization. Keep backend authorization authoritative and fail closed for protected operations.
+5. **S1/S2/S3:** identify affected phase contracts before editing. Preserve completed S1 semantics. S2 and S3 are not authorized by implication; implement their business rules only when the user explicitly starts that phase. Keep future/debt states truthful.
+6. **Real data:** trace UI → state/controller/provider → repository/service → backend. Use the established real source. Do not invent runtime values or report success before the backend confirms it. Do not change schema or production data without explicit authorization and the required safety process.
+7. **Responsive behavior:** account for Compact phone, Medium tablet, and Expanded desktop/web using the existing responsive primitives. Prevent overflow, excessive stretching, and competing navigation.
+8. **Direction and language:** preserve localization and verify Arabic RTL, English LTR, and mixed-direction backend content as relevant. Use directional layout APIs and localized UI copy.
+9. **Theme:** preserve System as the default and support Light and Dark with semantic theme tokens. Keep intentional media/artwork treatment intact.
+10. **Accessibility and performance:** consider semantics, focus/keyboard use, target size, text scaling, contrast, reduced motion, lazy rendering, rebuild scope, image cost, and expensive effects where relevant.
+11. **Tests:** identify tests for changed behavior plus the affected security, phase, and domain regressions. Add focused coverage where the task requests implementation/verification and repository conventions support it; do not claim widget tests are runtime E2E.
+12. **Implementation:** make the smallest cohesive change that satisfies the request. Do not alter unrelated behavior or silently retire working functionality.
+13. **Validation:** run the validations required by the task and feasible for the environment. Report each command's actual result, unrun checks, and remaining limitations; never infer a pass.
 
 If a required database/schema change is discovered where the task forbids it, stop before modifying the database, document the blocker and security/migration impact, and continue only with independent safe work.
 
@@ -148,7 +146,7 @@ Do not guess through a stop condition. Continue independent, safe work only when
 
 ## During and after implementation
 
-**DURING:** preserve the five-domain architecture, canonical Design System, working permissions/security, and S1/S2/S3 boundary; use source-backed data; keep copy localized; retain RTL/LTR, responsive, Light/Dark, accessibility, and performance behavior appropriate to the change; protect unrelated worktree state; add focused tests for changed behavior when warranted.
+**DURING:** preserve the five-domain architecture, working permissions/security, and S1/S2/S3 boundary; use source-backed data; keep copy localized; retain RTL/LTR, responsive, Light/Dark, accessibility, and performance behavior appropriate to the change; protect unrelated worktree state; add focused tests for changed behavior when warranted.
 
 **AFTER:** format changed source; run `dart analyze`, `dart run custom_lint`, and focused tests proportional to impact; run affected regression suites and platform builds for higher-impact work; run `git diff --check`; review the complete diff and secret exposure; confirm only task files are staged; report checks not run and remaining debt honestly. For a documentation-only Level 0 task, do not run Flutter suites by default.
 
@@ -436,7 +434,7 @@ Feed is the signed-in default destination when the identity has its route capabi
 
 Management is a capability within Courses for course-contextual work and within University for institution-wide operations. Personal identity, preferences, and security belong in Profile / More. No Dashboard, Admin, Control, Portal, or Management primary destination may be added. Compatibility redirects may remain only when documented and required for existing links. Do not reintroduce historical user/account administration UI; existing Auth, RBAC, account-state enforcement, and server-side security remain infrastructure.
 
-The current primary destinations are defined by `HorusPrimaryDestination` in `lib/core/navigation/horus_primary_destination.dart`. GoRouter uses a stateful indexed shell, and `HorusRouterShell` derives nested-route selection from `route_domain_map.dart`. The adaptive `HorusAppShell` uses NavigationBar on Compact, NavigationRail on Medium, and the Horus sidebar on Expanded/Large. Read `docs/UI_A1_FINAL_INFORMATION_ARCHITECTURE.md`, `docs/DESIGN_SYSTEM.md`, `docs/ARCH1_ROUTE_DOMAIN_MAP.md`, and current ARCH reports before changing ownership or routes.
+The current primary destinations are defined by `HorusPrimaryDestination` in `lib/core/navigation/horus_primary_destination.dart`. GoRouter uses a stateful indexed shell, and `HorusRouterShell` derives nested-route selection from `route_domain_map.dart`. The adaptive `HorusAppShell` uses NavigationBar on Compact, NavigationRail on Medium, and the Horus sidebar on Expanded/Large. Read `docs/UI_A1_FINAL_INFORMATION_ARCHITECTURE.md`, `docs/ARCH1_ROUTE_DOMAIN_MAP.md`, and current ARCH reports before changing ownership or routes.
 
 Course Workspace is one course-contextual surface. Its approved section inventory and current/future status are in `docs/ARCH5_COURSE_WORKSPACE_CONTRACT.md`; keep the stable course ID while switching workspace sections. University is service-first and organized as Academic, Academic Records, Finance, Directory, and permission-dependent Operations per `docs/ARCH6_UNIVERSITY_ARCHITECTURE.md`. Do not create role-specific variants or infer that a listed future/read surface is fully implemented.
 
@@ -1067,65 +1065,6 @@ Do not rewrite working state architecture merely to adopt a newer pattern unless
 
 ---
 
-# 24. UI CONSISTENCY
-
-Use the shared design system as the default source for visual decisions.
-
-Prefer existing:
-
-- color tokens;
-- typography;
-- spacing;
-- radii;
-- shadows;
-- motion values;
-- reusable components;
-- interaction states.
-
-Do not hardcode arbitrary visual values when an existing token or component already represents the intended design.
-
-A unique page layout is allowed; a unique visual language is not.
-
-Before creating a new shared component, verify that an existing component cannot satisfy the need cleanly.
-
-Before modifying a shared component, consider all current consumers and preserve behavior unless the task explicitly changes the contract.
-
-Design-system exceptions must be intentional, local, and justified by a real product requirement rather than personal styling preference.
-
-Avoid one-off styling that creates visual drift across features.
-
-## DS1 visual and interaction implementation
-
-`docs/DESIGN_SYSTEM.md` is the exhaustive visual and interaction specification. Use the current DS1 implementation rather than creating parallel tokens or a feature-specific theme.
-
-The enforceable design baseline is:
-
-- Preserve HUE Deep Navy and controlled Horus Gold identity. Gold is an accent, not a warning/error color or the default for every action.
-- Use `AppColors`, `HorusSemanticColors`, `AppSpacing`, `AppRadius`, `AppBorders`, `AppTextStyles` / Material `TextTheme`, `AppShadows`, `AppDurations`, `AppCurves`, `AppMotion`, and `AppTheme` from `lib/core/theme/` as appropriate.
-- Keep Material 3 as the interaction foundation; extend `ThemeData`, `ColorScheme`, `TextTheme`, and component themes before replacing Material controls.
-- Arabic uses Cairo and RTL layout; English uses Inter and LTR layout. Respect system text scaling and localized strings.
-- Status must use semantic color plus text/icon/shape; do not rely on color alone.
-- Reuse shared buttons, cards, fields, app bars, dialogs, sheets, states, and layout primitives. Apply `REUSE → EXTEND → CREATE`; generic shared components must not absorb feature business logic.
-- Use the approved spacing, radius, border, and shadow tokens. Most cards need no shadow; avoid card-within-card nesting and arbitrary raw style values when a token fits.
-- Light, Dark, and System theme behavior must use semantic theme roles. Do not hardcode a screen's foreground/background to one brightness.
-- Keep glass/blur limited to DS1-approved identity or hero surfaces. Never add expensive blur to repeated/high-frequency list items; use restrained motion and honor reduced-motion/accessibility settings.
-- Keep Feed content-first, Messages low-noise, Course Workspace contextual, University service/workflow-first, and Profile / More hierarchical. Digital ID remains the bounded premium identity surface.
-
-Do not hardcode random:
-
-- colors;
-- font sizes;
-- border radii;
-- spacing;
-- shadows;
-- animation durations.
-
-Reusable design tokens and components should be used.
-
-Pages may have unique layouts while still using common design foundations.
-
----
-
 # 25. RESPONSIVE DESIGN
 
 Responsive behavior must be designed intentionally for the form factors a feature supports.
@@ -1220,8 +1159,6 @@ Every feature owns the accessibility quality of the UI it introduces.
 Do not defer obvious accessibility defects to a hypothetical later cleanup phase.
 
 For substantial UI changes, perform a targeted accessibility review of the affected flow and add automated coverage where practical.
-
-Accessibility improvements should follow the existing design system rather than creating unrelated visual changes.
 
 ---
 
@@ -2052,7 +1989,6 @@ Good candidates for shared packages include stable contracts and foundations suc
 - shared models;
 - API contracts;
 - localization foundations;
-- design-system foundations;
 - reusable utilities with clear ownership.
 
 Do not move client-specific or administrative-only capabilities into shared packages merely to reduce duplication.
@@ -2136,7 +2072,6 @@ HEAD before:
 HEAD after:
 What changed:
 Architecture impact:
-Design System status:
 Security impact:
 Database status:
 Production status:

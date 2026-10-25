@@ -141,7 +141,9 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
             children: [
               if (studentIdNum.isNotEmpty)
                 Text(
-                  'ID: $studentIdNum',
+                  t.ui.formats.student_identifier(
+                    value: (studentIdNum).toString(),
+                  ),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               Row(

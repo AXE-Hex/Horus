@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_spacing.dart';
 
 class AppTextField extends StatelessWidget {
+  final Iterable<String>? autofillHints;
+  final TextDirection? textDirection;
   final String? label;
   final String? hintText;
   final TextEditingController? controller;
@@ -22,6 +24,8 @@ class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
     this.label,
+    this.autofillHints,
+    this.textDirection,
     this.hintText,
     this.controller,
     this.focusNode,
@@ -53,6 +57,11 @@ class AppTextField extends StatelessWidget {
         ],
         TextFormField(
           controller: controller,
+          autofillHints: autofillHints,
+          textDirection: textDirection,
+          autocorrect:
+              !obscureText && keyboardType != TextInputType.emailAddress,
+          enableSuggestions: !obscureText,
           focusNode: focusNode,
           obscureText: obscureText,
           readOnly: readOnly,

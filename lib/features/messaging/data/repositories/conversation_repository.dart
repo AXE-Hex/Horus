@@ -1,9 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final conversationRepositoryProvider = Provider<ConversationRepository>(
-  (ref) => ConversationRepository(Supabase.instance.client),
+  (ref) => ConversationRepository(ref.watch(supabaseClientProvider)),
 );
 
 class ConversationRepository {

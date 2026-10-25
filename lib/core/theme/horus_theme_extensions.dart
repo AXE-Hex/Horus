@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 
 /// Theme-aware semantic pairs used for status content and state components.
-/// Brand gold is deliberately absent from warning and danger semantics.
+/// Status icons and labels supplement the restricted brand palette.
 @immutable
 class HorusSemanticColors extends ThemeExtension<HorusSemanticColors> {
   const HorusSemanticColors({
@@ -43,6 +43,10 @@ class HorusSemanticColors extends ThemeExtension<HorusSemanticColors> {
   final Color onInfoContainer;
   final Color disabled;
 
+  static HorusSemanticColors of(BuildContext context) =>
+      Theme.of(context).extension<HorusSemanticColors>() ??
+      (Theme.of(context).brightness == Brightness.dark ? dark : light);
+
   static const light = HorusSemanticColors(
     success: AppColors.success,
     onSuccess: AppColors.white,
@@ -80,7 +84,7 @@ class HorusSemanticColors extends ThemeExtension<HorusSemanticColors> {
     onInfo: AppColors.onInfoDark,
     infoContainer: AppColors.infoContainerDark,
     onInfoContainer: AppColors.onInfoContainerDark,
-    disabled: Color(0xFF64748B),
+    disabled: AppColors.disabledDark,
   );
 
   @override

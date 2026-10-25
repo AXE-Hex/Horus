@@ -1,5 +1,7 @@
 # ARCH-6 University Architecture
 
+> Current navigation presentation: the user-approved `hest.md` integration now exposes Home, My workspace, Courses, Colleges and Messages, with account access in the top bar. See [main application integration](design/main-application-integration.md). Historical phase counts below are preserved as phase evidence; route permissions and business contracts are unchanged.
+
 The University destination is organized by service ownership, not by user
 role. All identities enter the same University root; available rows follow the
 existing route capabilities, and actual data access remains governed by the

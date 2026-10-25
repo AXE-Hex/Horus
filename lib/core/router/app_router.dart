@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/navigation/horus_router_shell.dart';
+import 'package:horus/core/navigation/horus_primary_destination.dart';
+import 'package:horus/core/navigation/route_domain_map.dart';
 import 'package:horus/core/router/route_guard.dart';
 
 import 'package:horus/core/router/routes/auth_routes.dart';
@@ -73,7 +75,9 @@ final routerProvider = Provider<GoRouter>((ref) {
   final authenticatedOnboardingRoutes = onboardingRoutes
       .where(
         (route) =>
-            route is! GoRoute || !publicOnboardingPaths.contains(route.path),
+            route is! GoRoute ||
+            (!publicOnboardingPaths.contains(route.path) &&
+                route.path != '/colleges-selection'),
       )
       .toList(growable: false);
 
@@ -84,24 +88,46 @@ final routerProvider = Provider<GoRouter>((ref) {
     ..._routesForPaths(academicRoutes, _profileMoreRoutePaths),
   ];
 
-  final shellRoutes = <RouteBase>[
-    StatefulShellRoute.indexedStack(
-      builder: (context, state, navigationShell) => navigationShell,
-      restorationScopeId: 'horus-primary-shell',
-      branches: horusPrimaryBranches,
-    ),
+  final featureRoutes = <RouteBase>[
     ...authenticatedOnboardingRoutes,
-    ShellRoute(
-      builder: (context, state, child) =>
-          ProfileMoreWorkspaceShell(location: state.uri.path, child: child),
-      routes: profileMoreRoutes,
-    ),
     ..._routesOutsidePaths(homeRoutes, _profileMoreRoutePaths),
     ..._routesOutsidePaths(academicRoutes, _profileMoreRoutePaths),
     ...enrollmentRoutes,
     ..._routesOutsidePaths(settingsRoutes, _profileMoreRoutePaths),
     ..._routesOutsidePaths(sharedRoutes, _profileMoreRoutePaths),
     ...feedRoutes,
+  ];
+  final shellRoutes = <RouteBase>[
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) => navigationShell,
+      restorationScopeId: 'horus-primary-shell',
+      branches: [
+        for (final destination in HorusPrimaryDestination.values)
+          StatefulShellBranch(
+            navigatorKey: horusPrimaryBranches[destination.index].navigatorKey,
+            restorationScopeId:
+                horusPrimaryBranches[destination.index].restorationScopeId,
+            routes: [
+              ...horusPrimaryBranches[destination.index].routes,
+              ...featureRoutes.whereType<GoRoute>().where(
+                (route) =>
+                    primaryDestinationForLocation(route.path) == destination,
+              ),
+              if (destination == HorusPrimaryDestination.more)
+                ShellRoute(
+                  builder: (context, state, child) => ProfileMoreWorkspaceShell(
+                    location: state.uri.path,
+                    child: child,
+                  ),
+                  routes: profileMoreRoutes,
+                ),
+            ],
+          ),
+      ],
+    ),
+    ...featureRoutes.whereType<GoRoute>().where(
+      (route) => primaryDestinationForLocation(route.path) == null,
+    ),
   ];
   final signedInSettingsCompatibilityRoutes = onboardingRoutes.where(
     (route) =>

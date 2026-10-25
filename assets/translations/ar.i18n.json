@@ -29,7 +29,34 @@
     "university_academic_records": "السجلات الأكاديمية",
     "university_finance": "الشؤون المالية",
     "university_directory": "الكليات والأقسام",
-    "university_scheduling": "الجدولة"
+    "university_scheduling": "الجدولة",
+    "workspace": "مساحتي",
+    "workspaceIntro": "خدماتك الجامعية، مرتبة حول دورك.",
+    "workspaceHint": "اختر المساحة التي تريد العمل فيها. تظهر الخدمات وفق صلاحياتك الفعلية.",
+    "studentSpace": "مساحة الطالب",
+    "teachingSpace": "مساحة التدريس",
+    "advisingSpace": "الإرشاد الأكاديمي",
+    "administrationSpace": "الإدارة الأكاديمية",
+    "registrationSpace": "التسجيل الأكاديمي",
+    "account": "الحساب",
+    "expand": "توسيع قائمة التنقل",
+    "collapse": "طي قائمة التنقل",
+    "quickSearch": "انتقل إلى صفحة",
+    "searchHint": "ابحث عن صفحة أو خدمة…",
+    "communicationIntro": "كل طرق التواصل، في مكان واضح.",
+    "communicationHint": "تابع النقاشات والمنتديات المتاحة لحسابك.",
+    "forums": "المنتديات الجامعية",
+    "openForums": "استعراض المنتديات",
+    "overview": "نظرة عامة",
+    "yourServices": "خدماتك المتاحة",
+    "navigation": "التنقل الرئيسي",
+    "homeIntro": "يوم جديد، وفرص أقرب.",
+    "homeHint": "تابع أخبار مجتمعك الجامعي وما يستحق اهتمامك.",
+    "noServices": "لا توجد خدمات متاحة لهذا الحساب حاليًا.",
+    "backToSection": "العودة إلى القسم",
+    "appearance": "المظهر واللغة",
+    "dean": "عميد الكلية",
+    "departmentHeads": "رؤساء الأقسام"
   },
   "welcome": {
     "title": "مرحبا بك في حورس",
@@ -157,6 +184,60 @@
       "sign_in_again": "سجّل الدخول مجددًا قبل تغيير كلمة المرور.",
       "not_allowed": "لا يمكنك تغيير كلمة المرور الآن. تواصل مع دعم الجامعة.",
       "update_failed": "تعذر تغيير كلمة المرور. حاول مجددًا."
+    },
+    "recovery": {
+      "intro": "استعادة حسابك",
+      "identity": "بيانات الحساب",
+      "student_id": "الرقم الجامعي للطالب",
+      "phone": "رقم الهاتف الموثق (+رمز الدولة)",
+      "email": "البريد الإلكتروني المسجل بالكامل",
+      "continue": "متابعة",
+      "image": "البطاقة الجامعية",
+      "image_hint": "اختر صورة واضحة بصيغة JPEG أو PNG أو WebP (حتى 5 ميغابايت). يمكنك استبدالها قبل المتابعة.",
+      "choose_image": "اختر صورة",
+      "replace_image": "استبدل الصورة",
+      "send_code": "المتابعة إلى التحقق برسالة نصية",
+      "code": "رمز التحقق عبر الرسائل النصية",
+      "code_hint": "إذا طابقت بياناتك حسابًا نشطًا به هاتف موثق، سيصل الرمز إلى ذلك الهاتف. وإلا فتواصل مع تقنية المعلومات بالجامعة.",
+      "verify": "تحقق من الرمز",
+      "resend": "إعادة إرسال الرمز",
+      "password": "كلمة المرور الجديدة",
+      "confirm_password": "تأكيد كلمة المرور الجديدة",
+      "set_password": "تعيين كلمة المرور",
+      "success_title": "تم تغيير كلمة المرور",
+      "success_body": "تم تغيير كلمة مرورك. سجل الدخول بكلمة المرور الجديدة.",
+      "login": "العودة إلى تسجيل الدخول",
+      "it_title": "هل تحتاج مساعدة تقنية المعلومات؟",
+      "it_body": "إذا تعذر تلقي الرمز على هاتفك الموثق سابقًا، زر تقنية المعلومات بالجامعة مع بطاقتك الجامعية.",
+      "invalid_identity": "أدخل البريد الكامل والرقم الجامعي والهاتف الموثق بالصيغة الدولية.",
+      "invalid_image": "اختر صورة صالحة لا تتجاوز 5 ميغابايت.",
+      "missing_image": "اختر صورة بطاقتك الجامعية أولًا.",
+      "invalid_code": "أدخل الرمز المكون من ستة أرقام.",
+      "password_mismatch": "كلمتا المرور غير متطابقتين.",
+      "service_error": "خدمة الاستعادة غير متاحة. حاول لاحقًا أو تواصل مع تقنية المعلومات.",
+      "code_error": "الرمز غير صحيح أو منتهي الصلاحية. حاول مجددًا أو اطلب رمزًا جديدًا.",
+      "reset_error": "انتهت صلاحية طلب إعادة التعيين أو استُخدم سابقًا. ابدأ من جديد.",
+      "rate_limited": "محاولات كثيرة. انتظر قبل المحاولة مجددًا.",
+      "pending": "تحقق من هاتفك الموثق سابقًا إذا طابقت بياناتك.",
+      "cancel": "إلغاء الاستعادة"
+    },
+    "experience": {
+      "hero_eyebrow": "جامعة حورس",
+      "hero_title": "مرحبا بكم في الجامعة الذكية",
+      "hero_body": "سجل الدخول للمتابعة",
+      "welcome_title": "بوابة حورس",
+      "welcome_body": "مرحبا بكم في الجامعة الذكية",
+      "welcome_back_body": "سجل الدخول للمتابعة",
+      "sign_in_title": "تسجيل الدخول",
+      "feature_learning": "المقررات",
+      "feature_community": "الرسائل",
+      "enter_app": "ابدأ الآن",
+      "confirm_email_title": "تحقق من بريدك",
+      "automatic_preferences": "تتبع اللغة والمظهر إعدادات جهازك تلقائيًا.",
+      "greeting": "أهلًا، ${name}",
+      "recovery_body": "استعد حسابك بالتحقق من هويتك والرمز، ثم تعيين كلمة مرور جديدة.",
+      "recovery_progress": "الخطوة ${current} من ${total}",
+      "email_domain": "@horus.edu.eg"
     }
   },
   "home": {
@@ -420,7 +501,7 @@
     "completion": "نسبة إنجاز الدرجة العلمية",
     "total_credits": "إجمالي الساعات",
     "categories": {
-      "university": "متطلبات جامعة حورس",
+      "university": "متطلبات الجامعة",
       "faculty": "متطلبات الكلية",
       "major": "متطلبات التخصص",
       "electives": "المواد الاختيارية",
@@ -1056,7 +1137,15 @@
     "read": "مقروء",
     "unread": "غير مقروء",
     "profile_saved_successfully": "تم حفظ الملف الشخصي بنجاح.",
-    "profile_photo_updated": "تم تحديث الصورة الشخصية."
+    "profile_photo_updated": "تم تحديث الصورة الشخصية.",
+    "remove_staff_fullname_from_this_departme": "هل تريد إزالة ${staff_fullName} من هذا القسم؟",
+    "delete_role_nameen_this_cannot_be_undone": "هل تريد حذف \"${role_nameEn}\"؟ لا يمكن التراجع.",
+    "unban_user_fullname": "هل تريد إلغاء حظر ${user_fullName}؟",
+    "verify_user_fullname": "هل تريد توثيق حساب ${user_fullName}؟",
+    "ban_user_fullname_they_will_lose_system_": "هل تريد حظر ${user_fullName}؟ لن يتمكن من الوصول للنظام.",
+    "remove_verification_from_user_fullname": "هل تريد إلغاء توثيق حساب ${user_fullName}؟",
+    "deactivate_user_fullname": "هل تريد تعطيل حساب ${user_fullName}؟",
+    "permanently_delete_user_fullname_this_ca": "هل أنت متأكد من حذف ${user_fullName} نهائياً؟ لا يمكن التراجع!"
   },
   "academic": {
     "university_requirements": "متطلبات الجامعة",
@@ -1576,5 +1665,886 @@
     "you": "أنت",
     "info_unavailable": "معلومات المحادثة غير متاحة.",
     "participant_count": "الأعضاء: ${count}"
+  },
+  "glass_ui": {
+    "courses_title": "كل مقرر، مساحة لتقدّمك.",
+    "courses_subtitle": "المحاضرات والملفات وفريق التدريس والمجموعات، في سياق واحد واضح.",
+    "university_title": "الجامعة، أقرب إليك.",
+    "university_subtitle": "اكتشف الكليات، وتابع رحلتك الأكاديمية وخدماتك من مكان واحد.",
+    "feed_title": "مجتمعك، ومساحة لطموحك.",
+    "feed_subtitle": "تابع مستجدات الجامعة، وشارك المعرفة، وابقَ على تواصل.",
+    "weekly": "أسبوعي",
+    "daily": "يومي",
+    "today": "اليوم",
+    "previous_week": "الأسبوع السابق",
+    "next_week": "الأسبوع التالي",
+    "show_password": "إظهار كلمة المرور",
+    "hide_password": "إخفاء كلمة المرور",
+    "selected_count": "${count} محدد",
+    "my_workspace": "مساحتي الجامعية",
+    "directory": "دليل الجامعة",
+    "administration": "مساحة الإدارة",
+    "workspace_subtitle": "خدمات دراستك في مكان واحد.",
+    "course_search": "ابحث باسم المقرر أو الكود",
+    "no_search_results": "لا توجد مقررات تطابق بحثك.",
+    "courses_intro": "المقررات المسجلة والمحتوى الأكاديمي، بوضوح."
+  },
+  "ui": {
+    "welcome": {
+      "horus": "HORUS",
+      "horus_university_egypt": "جامعة حورس — مصر",
+      "horus_university": "جامعة حورس"
+    },
+    "style": {
+      "applying_classic_style": "جارٍ تطبيق النمط الكلاسيكي...",
+      "applying_glass_style": "جارٍ تطبيق النمط الزجاجي..."
+    },
+    "language_switch": {
+      "arabic": "جاري التحويل للعربية...",
+      "german": "Wechsel zu Deutsch...",
+      "chinese": "正在切换到中文...",
+      "english": "Switching to English..."
+    },
+    "languages": {
+      "english": "English",
+      "arabic": "العربية",
+      "german": "Deutsch",
+      "chinese": "中文"
+    },
+    "digital_id_card_back": {
+      "encrypted_verification_system": "نظام التحقق المشفّر"
+    },
+    "schedule_builder": {
+      "b1_b2_b3": "B1, B2, B3",
+      "schedule_builder_could_not_be_loaded": "تعذّر تحميل محرر الجدول.",
+      "priority_policy_is_unavailable": "سياسة أولوية التسجيل غير متاحة.",
+      "choose_an_available_time_slot": "اختر فترة زمنية متاحة.",
+      "unable_to_verify_this_time_slot": "تعذّر التحقق من هذه الفترة الزمنية.",
+      "the_schedule_item_could_not_be_saved": "تعذّر حفظ نشاط الجدول.",
+      "the_schedule_item_could_not_be_removed": "تعذّر حذف نشاط الجدول.",
+      "choose_a_valid_opening_and_closing_time": "اختر وقتي فتح وإغلاق صالحين.",
+      "registration_window_saved": "تم حفظ فترة التسجيل.",
+      "the_registration_window_could_not_be_saved": "تعذّر حفظ فترة التسجيل.",
+      "gpa_priority_policy_saved": "تم حفظ سياسة أولوية المعدل التراكمي.",
+      "priority_policy_was_not_saved_check_gpa_and_offsets": "لم تُحفظ سياسة الأولوية. راجع المعدل والتأخيرات الزمنية.",
+      "registration_priority_snapshot_published": "تم نشر لقطة أولوية التسجيل.",
+      "the_priority_snapshot_could_not_be_published": "تعذّر نشر لقطة الأولوية.",
+      "the_main_group_could_not_be_created": "تعذّر إنشاء المجموعة الرئيسية.",
+      "timetable": "الجدول الدراسي",
+      "registration_access": "إتاحة التسجيل",
+      "course": "المقرر",
+      "main_group": "المجموعة الرئيسية",
+      "section_sub_section": "الشعبة / الشعبة الفرعية",
+      "all_sections_main_group_meeting": "جميع الشعب / لقاء المجموعة الرئيسية",
+      "day": "اليوم",
+      "activity": "النشاط",
+      "lab": "معمل",
+      "tutorial": "حصة تطبيقية",
+      "none": "بدون",
+      "building_campus": "المبنى / الحرم الجامعي",
+      "room_hall_lab": "الغرفة / القاعة / المعمل",
+      "this_time_slot_is_available": "هذه الفترة الزمنية متاحة",
+      "saving": "جارٍ الحفظ…",
+      "add_timetable_activity": "إضافة نشاط للجدول",
+      "published_timetable": "الجدول المنشور",
+      "registration_window": "فترة التسجيل",
+      "college_wide_window": "فترة تسجيل على مستوى الكلية",
+      "window_for_your_assigned_course": "فترة تسجيل مقررك المكلّف به",
+      "department_window": "فترة تسجيل القسم",
+      "window_scope_course": "مقرر نطاق التسجيل",
+      "applicable_scope": "النطاق المشمول",
+      "choose_opening_time": "اختر وقت الفتح",
+      "choose_closing_time": "اختر وقت الإغلاق",
+      "save_registration_window": "حفظ فترة التسجيل",
+      "college_gpa_priority_bands": "شرائح أولوية المعدل التراكمي بالكلية",
+      "minimum_gpa": "الحد الأدنى للمعدل التراكمي",
+      "opens_after_min": "الفتح بعد (دقيقة)",
+      "save_gpa_policy": "حفظ سياسة المعدل التراكمي",
+      "publish_semester_gpa_snapshot": "نشر لقطة المعدل التراكمي للفصل",
+      "publish_once_at_the_approved_cutoff_before_opening_registration": "انشر مرة واحدة عند الموعد المعتمد قبل فتح التسجيل. تبقى اللقطة ثابتة طوال الفترة.",
+      "create_main_group": "إنشاء مجموعة رئيسية",
+      "group_name": "اسم المجموعة",
+      "group_capacity": "سعة المجموعة",
+      "sections_comma_separated": "الشعب (مفصولة بفواصل)",
+      "section_seats_are_distributed_evenly_any_remainder_is_spread": "توزّع المقاعد بالتساوي على الشعب، وتوزّع المقاعد المتبقية بالترتيب.",
+      "create_group": "إنشاء مجموعة",
+      "all_group": "المجموعة كاملة"
+    },
+    "course_file_actions": {
+      "file_launcher_unavailable": "فتح الملفات غير متاح."
+    },
+    "registration": {
+      "registration_could_not_be_loaded_try_again": "تعذّر تحميل التسجيل. حاول مجددًا.",
+      "registration_details_could_not_be_refreshed": "تعذّر تحديث تفاصيل التسجيل.",
+      "registration_confirmed_and_locked": "تم تأكيد التسجيل وقَفله.",
+      "registration_could_not_be_completed_refresh_and_review_your": "تعذّر إكمال التسجيل. حدّث الصفحة وراجع اختياراتك.",
+      "registration_schedule_is_not_configured": "لم يُضبط جدول التسجيل بعد.",
+      "registration_closed": "التسجيل مغلق",
+      "registration_open": "التسجيل مفتوح",
+      "your_registration_is_confirmed_and_locked_for_this_semester": "تسجيلك مؤكّد ومقفل لهذا الفصل الدراسي.",
+      "choose_courses": "اختر المقررات",
+      "one_group_for_all_selected_courses": "مجموعة واحدة لجميع المقررات المختارة",
+      "live_timetable_preview": "معاينة مباشرة للجدول",
+      "select_courses_to_preview_the_timetable": "اختر مقررات لمعاينة الجدول.",
+      "no_published_timetable_is_available_for_this_combination_yet": "لا يوجد جدول منشور لهذه المجموعة من الاختيارات بعد.",
+      "published_timetable_conflict_registration_is_blocked_contact_academic_affairs": "يوجد تعارض في الجدول المنشور. التسجيل متوقف؛ تواصل مع الشؤون الأكاديمية.",
+      "review_registration": "مراجعة التسجيل",
+      "confirmation_is_locked_until_the_server_authorized_priority_window": "التأكيد مغلق حتى تبدأ فترة الأولوية المعتمدة من الخادم.",
+      "review_before_confirming": "راجع قبل التأكيد",
+      "weekly_timetable": "الجدول الأسبوعي",
+      "back_to_edit": "العودة للتعديل",
+      "confirming": "جارٍ التأكيد…",
+      "confirm_and_lock": "تأكيد وقفل التسجيل",
+      "resolve_the_credit_capacity_or_timetable_requirement_before_confirmation": "عالج متطلبات الساعات أو السعة أو الجدول قبل التأكيد.",
+      "your_gpa": "معدلك التراكمي",
+      "pending_publication": "بانتظار النشر",
+      "priority_tier": "شريحة الأولوية",
+      "opens": "يفتح",
+      "closes": "يغلق",
+      "class_activity": "حصة"
+    },
+    "about": {
+      "developed_and_led_by_axe_under_gt": "تطوير وإدارة Axe تحت مظلة GT",
+      "flutter_dart": "Flutter / Dart",
+      "supabase": "Supabase",
+      "copyright_2026_gt_all_rights_reserved": "© 2026 GT. جميع الحقوق محفوظة.",
+      "v1_0_0": "v1.0.0"
+    },
+    "horus_app": {
+      "horus": "Horus"
+    },
+    "digital_id_theme_repository": {
+      "applied_health_sciences": "العلوم الصحية التطبيقية",
+      "business_admin": "إدارة الأعمال",
+      "dentistry": "طب الأسنان",
+      "engineering": "الهندسة",
+      "fine_arts": "الفنون الجميلة",
+      "human_medicine": "الطب البشري",
+      "languages_translation": "اللغات والترجمة",
+      "pharmacy": "الصيدلة",
+      "physical_therapy": "العلاج الطبيعي",
+      "medical_laboratories": "المختبرات الطبية",
+      "radiology_imaging": "الأشعة والتصوير",
+      "respiratory_care": "الرعاية التنفسية",
+      "dental_prosthetics": "الاستعاضة الصناعية للأسنان",
+      "health_admin": "الإدارة الصحية",
+      "management": "الإدارة",
+      "accounting_en": "المحاسبة (بالإنجليزية)",
+      "business_en": "إدارة الأعمال (بالإنجليزية)",
+      "basic_dental_sciences": "علوم طب الأسنان الأساسية",
+      "clinical_sciences": "العلوم السريرية",
+      "oral_surgery": "جراحة الفم",
+      "orthodontics": "تقويم الأسنان",
+      "periodontology": "أمراض اللثة",
+      "endodontics": "علاج الجذور",
+      "architecture": "الهندسة المعمارية",
+      "mechanical_eng": "الهندسة الميكانيكية",
+      "electrical_eng": "الهندسة الكهربائية",
+      "ai_engineering": "هندسة الذكاء الاصطناعي",
+      "interior_design": "التصميم الداخلي",
+      "furniture_design": "تصميم الأثاث",
+      "graphic_arts": "الفنون الجرافيكية",
+      "animation": "الرسوم المتحركة",
+      "histology": "علم الأنسجة",
+      "anatomy": "علم التشريح",
+      "physiology": "علم وظائف الأعضاء",
+      "microbiology": "علم الأحياء الدقيقة",
+      "forensic_medicine": "الطب الشرعي",
+      "public_health": "الصحة العامة",
+      "english_program": "برنامج الإنجليزية",
+      "german_program": "برنامج الألمانية",
+      "chinese_program": "برنامج الصينية",
+      "french_dept": "قسم الفرنسية",
+      "translation": "الترجمة",
+      "pharma_chemistry": "الكيمياء الصيدلية",
+      "pharmacology": "علم الأدوية",
+      "pharma_micro": "الأحياء الدقيقة الصيدلية",
+      "pharma_tech": "التكنولوجيا الصيدلية",
+      "internal_medicine": "الباطنة",
+      "women_health": "صحة المرأة",
+      "surgery_derma": "الجراحة والجلدية",
+      "orthopedics": "جراحة العظام",
+      "neurology": "طب الأعصاب",
+      "pediatrics": "طب الأطفال",
+      "biomedical_computing": "الحوسبة الطبية الحيوية",
+      "data_science": "علم البيانات",
+      "robotics": "الروبوتات"
+    },
+    "formats": {
+      "section_seats": "${value1} (${value2} مقعدًا)",
+      "duration_minutes": "${value} دقيقة",
+      "selected_time": "المحدد: ${value1}–${value2}",
+      "opens_at": "الفتح: ${value}",
+      "closes_at": "الإغلاق: ${value}",
+      "priority_tier": "الشريحة ${value}",
+      "unavailable_time": "غير متاح · ${value1}–${value2}",
+      "out_of": "من ${value}",
+      "student_count": "${value} طالبًا",
+      "staff_action": "إجراء: ${value}",
+      "invoice_amount": "${value} ج.م.",
+      "student_identifier": "الرقم: ${value}",
+      "balance_amount": "${value} ج.م.",
+      "priority_opens_in": "يفتح التسجيل ذو الأولوية بعد ${value}",
+      "remaining_seats": "${value} مقعدًا متاحًا",
+      "selected_credits": "الساعات المختارة: ${value1} / ${value2} (الحد الأدنى 9)",
+      "semester_label": "الفصل الدراسي: ${value}",
+      "selected_group_section": "المجموعة الرئيسية: ${value1}  •  الشعبة: ${value2}",
+      "allowed_credits": "الساعات المسموحة: 9–${value1}  •  المختارة: ${value2}",
+      "capacity_remaining": "السعة: ${value1}/${value2}  •  المتاح: ${value3} مقعدًا",
+      "course_registration_summary": "${value1} — ${value2} (${value3} ساعة) · ${value4}/${value5}",
+      "credit_hours": "${value} ساعة معتمدة",
+      "prerequisite_required": "🔒 متطلب: ${value1} — ${value2}",
+      "professor_name": "الأستاذ: ${value}",
+      "teaching_assistant_name": "المعيد: ${value}",
+      "system_alert": "تنبيه النظام: ${value}"
+    },
+    "horus_top_bar": {
+      "h": "H"
+    },
+    "privacy": {
+      "collection": {
+        "title": "المعلومات التي نجمعها",
+        "content": "نجمع معلومات شخصية تشمل الاسم والبريد الإلكتروني ورقم الطالب/الموظف ورقم الهاتف والسجلات الأكاديمية. هذه البيانات ضرورية لتقديم خدمات الجامعة من خلال تطبيق بوابة حورس."
+      },
+      "usage": {
+        "title": "كيف نستخدم بياناتك",
+        "content": "تُستخدم معلوماتك لـ: إدارة سجلاتك الأكاديمية، تسهيل تسجيل المقررات والقبول، معالجة المعاملات المالية، إرسال إشعارات حول الأحداث الأكاديمية، وتوفير الوصول إلى موارد الجامعة."
+      },
+      "security": {
+        "title": "أمان البيانات",
+        "content": "نطبق معايير أمان عالية تشمل التشفير والمصادقة الآمنة عبر Supabase وأمان مستوى الصفوف على جميع جداول قاعدة البيانات. يتم تخزين بياناتك بشكل آمن ويُقيّد الوصول بناءً على دورك."
+      },
+      "sharing": {
+        "title": "مشاركة البيانات",
+        "content": "لا نبيع أو نشارك معلوماتك الشخصية مع أطراف خارجية. قد تتم مشاركة بياناتك مع موظفي الجامعة المخولين (الأساتذة، الإدارة) فقط حسب الضرورة لتقديم الخدمات الأكاديمية."
+      },
+      "rights": {
+        "title": "حقوقك",
+        "content": "لديك الحق في: عرض بياناتك الشخصية، طلب التصحيحات، تصدير بياناتك، وطلب حذف حسابك. تواصل مع إدارة الجامعة لأي طلبات متعلقة بالبيانات."
+      },
+      "contact": {
+        "title": "تواصل معنا",
+        "content": "للاستفسارات المتعلقة بالخصوصية، تواصل معنا على: privacy@horus.edu.eg\nجامعة حورس\nالحرية، القاهرة، مصر"
+      },
+      "copyright": "© 2026 جامعة حورس"
+    },
+    "route_recovery": {
+      "message": "يجب فتح هذا الرابط من داخل حورس.",
+      "return_to_horus": "العودة إلى حورس"
+    }
+  },
+  "reference_copy": {
+    "colleges": {
+      "dentistry": {
+        "name_en": "Faculty of Dentistry",
+        "name_ar": "كلية طب الفم والأسنان",
+        "about": {
+          "origins_ar": "تعد الكلية واحدة من المؤسسات الرائدة في تعليم طب الأسنان في المنطقة، تهدف إلى إعداد أطباء أكفاء متميزين علمياً ومهارياً.",
+          "origins_en": "The faculty is one of the leading institutions in dental education in the region, aiming to prepare scientifically and skillfully distinguished competent doctors.",
+          "vision_ar": "ريادة تعليم طب الأسنان والبحث العلمي على المستويين المحلي والدولي.",
+          "vision_en": "Leadership in dental education and scientific research at the local and international levels.",
+          "mission_ar": "تقديم برامج تعليمية وبحثية متميزة تلبي احتياجات المجتمع وتواكب التطور العالمي.",
+          "mission_en": "Providing distinguished educational and research programs that meet community needs and keep pace with global developments.",
+          "goals_ar": [
+            "تطوير المهارات السريرية للطلاب",
+            "تشجيع البحث العلمي المبتكر",
+            "خدمة المجتمع المحيط"
+          ],
+          "goals_en": [
+            "Develop clinical skills for students",
+            "Encourage innovative scientific research",
+            "Serve the surrounding community"
+          ]
+        },
+        "departments_ar": [
+          "قسم جراحة الفم والوجة والفكين",
+          "قسم التقويم وطب أسنان الأطفال",
+          "قسم أمراض اللثة وطب الفم"
+        ],
+        "departments_en": [
+          "Oral and Maxillofacial Surgery",
+          "Orthodontics and Pediatric Dentistry",
+          "Periodontics and Oral Medicine"
+        ]
+      },
+      "pharmacy": {
+        "name_en": "Faculty of Pharmacy",
+        "name_ar": "كلية الصيدلة",
+        "about": {
+          "origins_ar": "تسعى الكلية للتميز في مجال العلوم الصيدلية وتخريج صيادلة مؤهلين للمنافسة في سوق العمل.",
+          "origins_en": "The college strives for excellence in pharmaceutical sciences and graduating pharmacists qualified to compete in the labor market.",
+          "vision_ar": "أن تكون الكلية مركزاً عالمياً للبحث والتعليم الصيدلي.",
+          "vision_en": "To be an international center for pharmaceutical research and education.",
+          "mission_ar": "توفير بيئة تعليمية محفزة للإبداع والابتكار في مجال الدواء.",
+          "mission_en": "Providing a stimulating educational environment for creativity and innovation in the field of medicine.",
+          "goals_ar": [
+            "تحسين جودة التعليم الصيدلي",
+            "دعم مشاريع البحث الدوائي",
+            "تحقيق المعايير الأكاديمية الدولية"
+          ],
+          "goals_en": [
+            "Improve the quality of pharmaceutical education",
+            "Support drug research projects",
+            "Achieve international academic standards"
+          ]
+        },
+        "departments_ar": [
+          "قسم الكيمياء الصيدلية",
+          "قسم العقاقير",
+          "قسم الصيدلة الإكلينيكية"
+        ],
+        "departments_en": [
+          "Pharmaceutical Chemistry",
+          "Pharmacognosy",
+          "Clinical Pharmacy"
+        ]
+      },
+      "engineering": {
+        "name_en": "Faculty of Engineering",
+        "name_ar": "كلية الهندسة",
+        "about": {
+          "origins_ar": "تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.",
+          "origins_en": "Established to be a beacon for engineering sciences and advanced technology.",
+          "vision_ar": "الريادة في الابتكار والحلول الهندسية المستدامة.",
+          "vision_en": "Leadership in innovation and sustainable engineering solutions.",
+          "mission_ar": "تخريج مهندسين قادرين على محاكاة احتياجات الثورة الصناعية الرابعة.",
+          "mission_en": "Graduating engineers capable of simulating the needs of the fourth industrial revolution.",
+          "goals_ar": [
+            "تعزيز الشراكات الصناعية",
+            "توفير تدريب ميداني متقدم",
+            "التميز في هندسة الذكاء الاصطناعي"
+          ],
+          "goals_en": [
+            "Enhance industrial partnerships",
+            "Provide advanced field training",
+            "Excellence in AI Engineering"
+          ]
+        },
+        "departments_ar": [
+          "قسم الهندسة المعمارية",
+          "قسم الهندسة المدنية",
+          "قسم هندسة الذكاء الاصطناعي"
+        ],
+        "departments_en": [
+          "Architectural Engineering",
+          "Civil Engineering",
+          "AI Engineering"
+        ]
+      },
+      "pt": {
+        "name_en": "Faculty of Physical Therapy",
+        "name_ar": "كلية العلاج الطبيعي",
+        "about": {
+          "origins_ar": "أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.",
+          "origins_en": "The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.",
+          "vision_ar": "الوصول للعالمية في خدمات التأهيل والبحث العلمي الحركي.",
+          "vision_en": "Reach global levels in rehabilitation services and kinetic scientific research.",
+          "mission_ar": "إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.",
+          "mission_en": "Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.",
+          "goals_ar": [
+            "تطوير برامج التأهيل الرياضي",
+            "تعزيز دور العيادات الخارجية",
+            "الارتقاء بالبحث العلمي الإكلينيكي"
+          ],
+          "goals_en": [
+            "Develop sports rehabilitation programs",
+            "Enhance the role of outpatient clinics",
+            "Raise the level of clinical scientific research"
+          ]
+        },
+        "departments_ar": [
+          "قسم الميكانيكا الحيوية",
+          "قسم العلاج الطبيعي لأمراض العظام",
+          "قسم العلاج الطبيعي للأعصاب"
+        ],
+        "departments_en": [
+          "Biomechanics",
+          "Orthopedic PT",
+          "Neurological PT"
+        ]
+      },
+      "business": {
+        "name_en": "Faculty of Business",
+        "name_ar": "كلية إدارة الأعمال",
+        "about": {
+          "origins_ar": "كلية عصرية تهدف لتشكيل قادة المستقبل في عالم المال والأعمال.",
+          "origins_en": "A modern faculty aiming to shape future leaders in the world of finance and business.",
+          "vision_ar": "أن نكون الخيار الأول لتعليم الأعمال في مصر.",
+          "vision_en": "To be the first choice for business education in Egypt.",
+          "mission_ar": "دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.",
+          "mission_en": "Integrating theory with practical application through partnerships with the business sector.",
+          "goals_ar": [
+            "دعم ريادة الأعمال",
+            "تطوير المهارات القيادية",
+            "تحقيق التحول الرقمي الإداري"
+          ],
+          "goals_en": [
+            "Support entrepreneurship",
+            "Develop leadership skills",
+            "Achieve administrative digital transformation"
+          ]
+        },
+        "departments_ar": [
+          "قسم المحاسبة",
+          "قسم إدارة الأعمال",
+          "قسم الاقتصاد"
+        ],
+        "departments_en": [
+          "Accounting",
+          "Business Management",
+          "Economics"
+        ]
+      },
+      "arts": {
+        "name_en": "Faculty of Fine Arts",
+        "name_ar": "كلية الفنون الجميلة",
+        "about": {
+          "origins_ar": "أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.",
+          "origins_en": "The university's newest faculty, focused on visual creativity and contemporary design.",
+          "vision_ar": "مرجع فني رائد يجمع بين الأصالة والحداثة.",
+          "vision_en": "A leading artistic reference combining authenticity and modernity.",
+          "mission_ar": "تحفيز الخيال وتوفير مساحات إبداعية للفنانين والمصممين الواعدين.",
+          "mission_en": "Stimulating imagination and providing creative spaces for promising artists and designers.",
+          "goals_ar": [
+            "تعزيز الذوق الفني العام",
+            "المشاركة في المعارض الدولية",
+            "دمج التكنولوجيا في الفنون الرقمية"
+          ],
+          "goals_en": [
+            "Enhance general artistic taste",
+            "Participate in international exhibitions",
+            "Integrate technology into digital arts"
+          ]
+        },
+        "departments_ar": [
+          "برنامج العمارة الداخلية",
+          "برنامج الجرافيك والفنون الرقمية",
+          "برنامج الرسوم المتحركة"
+        ],
+        "departments_en": [
+          "Interior Architecture",
+          "Graphics and Digital Arts",
+          "Animation"
+        ]
+      },
+      "medicine": {
+        "name_en": "Faculty of Human Medicine",
+        "name_ar": "كلية الطب البشري",
+        "about": {
+          "origins_ar": "نبض الجامعة الطبي، تسعى لإعداد أطباء بأعلى المستويات الكلينيكية.",
+          "origins_en": "The medical pulse of the university, aiming to prepare doctors with the highest clinical levels.",
+          "vision_ar": "الريادة والتميز في التعليم الطبي والرعاية الصحية بجمهورية مصر العربية.",
+          "vision_en": "Leadership and excellence in medical education and healthcare in the Arab Republic of Egypt.",
+          "mission_ar": "تخريج أطباء أكفاء وباحثين متميزين ذو أخلاقيات مهنية عالية.",
+          "mission_en": "Graduating competent doctors and distinguished researchers with high professional ethics.",
+          "goals_ar": [
+            "توفير تدريب طبي متميز",
+            "تطوير البحث العلمي الطبي",
+            "تحسين جودة حياة المجتمع"
+          ],
+          "goals_en": [
+            "Provide distinguished medical training",
+            "Develop medical scientific research",
+            "Improve society's quality of life"
+          ]
+        },
+        "departments_ar": [
+          "قسم التشريح البشري",
+          "قسم الكيمياء الحيوية",
+          "قسم علم الأمراض"
+        ],
+        "departments_en": [
+          "Human Anatomy",
+          "Biochemistry",
+          "Pathology"
+        ]
+      },
+      "health": {
+        "name_en": "Faculty of Health Sciences",
+        "name_ar": "كلية تكنولوجيا العلوم الصحية",
+        "about": {
+          "origins_ar": "تجمع بين التكنولوجيا والطب لتوفير كوادر تقنية طبية متخصصة.",
+          "origins_en": "Combines technology and medicine to provide specialized medical technical cadres.",
+          "vision_ar": "أن نكون الرواد في تكنولوجيا الرعاية الصحية الذكية.",
+          "vision_en": "To be the pioneers in smart healthcare technology.",
+          "mission_ar": "توفير تعليم تقني عالي الجودة يدعم المنظومة الصحية.",
+          "mission_en": "Providing high-quality technical education that supports the health system.",
+          "goals_ar": [
+            "تحديث المعامل التكنولوجية",
+            "تطوير مهارات التشخيص بالصور",
+            "تعزيز الرعاية التنفسية"
+          ],
+          "goals_en": [
+            "Update technological labs",
+            "Develop imaging diagnosis skills",
+            "Enhance respiratory care"
+          ]
+        },
+        "departments_ar": [
+          "تكنولوجيا المختبرات الطبية",
+          "تكنولوجيا الأشعة والتصوير",
+          "تكنولوجيا الرعاية التنفسية"
+        ],
+        "departments_en": [
+          "Medical Lab Tech",
+          "Radiology and Imaging",
+          "Respiratory Care"
+        ]
+      },
+      "ai": {
+        "name_en": "Faculty of Artificial Intelligence",
+        "name_ar": "كلية الذكاء الاصطناعي",
+        "about": {
+          "origins_ar": "مركز الابتكار الرقمي، ترسم مستقبل التكنولوجيا في المنطقة.",
+          "origins_en": "The Digital Innovation Hub, mapping the future of technology in the region.",
+          "vision_ar": "صناعة عقول تبني المستقبل الذكي.",
+          "vision_en": "Building minds that create the smart future.",
+          "mission_ar": "تمكين الطلاب من أدوات الذكاء الاصطناعي لحل مشكلات العالم الحقيقي.",
+          "mission_en": "Empowering students with AI tools to solve real-world problems.",
+          "goals_ar": [
+            "بناء أنظمة ذكية مبتكرة",
+            "تعزيز الأمن السيبراني",
+            "تطوير أبحاث الروبوتات"
+          ],
+          "goals_en": [
+            "Build innovative smart systems",
+            "Enhance cybersecurity",
+            "Develop robotics research"
+          ]
+        },
+        "departments_ar": [
+          "الحوسبة الطبية الحيوية",
+          "الأمن السيبراني",
+          "روبوتات وذكاء اصطناعي"
+        ],
+        "departments_en": [
+          "Biomedical Computing",
+          "Cybersecurity",
+          "Robotics and AI"
+        ]
+      },
+      "linguistics": {
+        "name_en": "Faculty of Linguistics",
+        "name_ar": "كلية الألسن والترجمة",
+        "about": {
+          "origins_ar": "جسر التواصل الحضاري، تعنى بدراسة اللغات والترجمة.",
+          "origins_en": "The bridge of cultural communication, concerned with the study of languages and translation.",
+          "vision_ar": "التميز في اكتساب اللغات والتبادل الثقافي.",
+          "vision_en": "Excellence in language acquisition and cultural exchange.",
+          "mission_ar": "إعداد مترجمين وكوادر لغوية قادرة على المنافسة دولياً.",
+          "mission_en": "Preparing translators and linguistic cadres capable of competing internationally.",
+          "goals_ar": [
+            "تطوير مختبرات اللغات",
+            "تعزيز مهارات الترجمة الفورية",
+            "دعم تعلم اللغات الأجنبية"
+          ],
+          "goals_en": [
+            "Develop language labs",
+            "Enhance simultaneous translation skills",
+            "Support foreign language learning"
+          ]
+        },
+        "departments_ar": [
+          "قسم اللغة الإنجليزية",
+          "قسم اللغة الألمانية",
+          "قسم اللغة الصينية"
+        ],
+        "departments_en": [
+          "English Department",
+          "German Department",
+          "Chinese Department"
+        ]
+      }
+    },
+    "identity": {
+      "applied_health": {
+        "name_en": "Applied Health",
+        "name_ar": "العلوم الصحية التطبيقية"
+      },
+      "medical_laboratories_technology": {
+        "name_en": "Medical Labs",
+        "name_ar": "تكنولوجيا المختبرات الطبية"
+      },
+      "radiology_and_imaging_technology": {
+        "name_en": "Radiology",
+        "name_ar": "تكنولوجيا الأشعة والتصوير الطبي"
+      },
+      "respiratory_care_technology": {
+        "name_en": "Respiratory Care",
+        "name_ar": "تكنولوجيا الرعاية التنفسية"
+      },
+      "dental_prosthetics_technology": {
+        "name_en": "Dental Prosthetics",
+        "name_ar": "تكنولوجيا الاستعاضة الصناعية للأسنان"
+      },
+      "health_administration_and_informatics_technology": {
+        "name_en": "Health Admin",
+        "name_ar": "تكنولوجيا الإدارة الصحية والمعلوماتية"
+      },
+      "business": {
+        "name_en": "Business",
+        "name_ar": "إدارة الأعمال"
+      },
+      "accounting": {
+        "name_en": "Accounting",
+        "name_ar": "المحاسبة"
+      },
+      "business_management": {
+        "name_en": "Management",
+        "name_ar": "إدارة الأعمال"
+      },
+      "economics": {
+        "name_en": "Economics",
+        "name_ar": "الاقتصاد"
+      },
+      "marketing": {
+        "name_en": "Marketing",
+        "name_ar": "التسويق"
+      },
+      "accounting_english": {
+        "name_en": "Accounting (EN)",
+        "name_ar": "برنامج المحاسبة (الإنجليزية)"
+      },
+      "business_english": {
+        "name_en": "Business (EN)",
+        "name_ar": "برنامج إدارة الأعمال (الإنجليزية)"
+      },
+      "dentistry": {
+        "name_en": "Dentistry",
+        "name_ar": "طب الأسنان"
+      },
+      "basic_dental_sciences": {
+        "name_en": "Basic Dental",
+        "name_ar": "العلوم الأساسية في طب الأسنان"
+      },
+      "basic_medical_clinical_sciences": {
+        "name_en": "Clinical Sciences",
+        "name_ar": "العلوم الطبية والسريرية"
+      },
+      "oral_maxillofacial_surgery": {
+        "name_en": "Oral Surgery",
+        "name_ar": "جراحة الفم والوجه والفكين"
+      },
+      "orthodontics_pediatric_dentistry": {
+        "name_en": "Orthodontics",
+        "name_ar": "تقويم الأسنان وطب الأطفال"
+      },
+      "periodontology_oral_medicine": {
+        "name_en": "Periodontology",
+        "name_ar": "طب أمراض اللثة والفم"
+      },
+      "prosthodontics": {
+        "name_en": "Prosthodontics",
+        "name_ar": "الاستعاضة الصناعية"
+      },
+      "conservative_endodontics": {
+        "name_en": "Endodontics",
+        "name_ar": "العلاج التحفظي وعلاج الجذور"
+      },
+      "engineering": {
+        "name_en": "Engineering",
+        "name_ar": "الهندسة"
+      },
+      "architectural_engineering": {
+        "name_en": "Architecture",
+        "name_ar": "الهندسة المعمارية"
+      },
+      "basic_sciences_eng": {
+        "name_en": "Basic Sciences",
+        "name_ar": "العلوم الأساسية"
+      },
+      "civil_engineering": {
+        "name_en": "Civil Eng",
+        "name_ar": "الهندسة المدنية"
+      },
+      "mechanical_engineering": {
+        "name_en": "Mechanical Eng",
+        "name_ar": "الهندسة الميكانيكية"
+      },
+      "electrical_engineering": {
+        "name_en": "Electrical Eng",
+        "name_ar": "الهندسة الكهربائية"
+      },
+      "artificial_intelligence_engineering": {
+        "name_en": "AI Eng",
+        "name_ar": "هندسة الذكاء الاصطناعي"
+      },
+      "fine_arts": {
+        "name_en": "Fine Arts",
+        "name_ar": "الفنون الجميلة"
+      },
+      "interior_design_architecture": {
+        "name_en": "Interior Design",
+        "name_ar": "التصميم الداخلي والعمارة"
+      },
+      "furniture_design_production": {
+        "name_en": "Furniture Design",
+        "name_ar": "تكنولوجيا تصميم وإنتاج الأثاث"
+      },
+      "graphic_digital_arts": {
+        "name_en": "Graphic Arts",
+        "name_ar": "الجرافيك والفنون الرقمية"
+      },
+      "animation_multimedia": {
+        "name_en": "Animation",
+        "name_ar": "الرسوم المتحركة والوسائط المتعددة"
+      },
+      "medicine": {
+        "name_en": "Medicine",
+        "name_ar": "الطب البشري"
+      },
+      "medical_education": {
+        "name_en": "Med Education",
+        "name_ar": "التعليم الطبي"
+      },
+      "histology_cell_biology": {
+        "name_en": "Histology",
+        "name_ar": "علم الأنسجة وبيولوجيا الخلية"
+      },
+      "human_anatomy_embryology": {
+        "name_en": "Anatomy",
+        "name_ar": "التشريح البشري وعلم الأجنة"
+      },
+      "medical_physiology": {
+        "name_en": "Physiology",
+        "name_ar": "الفسيولوجيا الطبية"
+      },
+      "medical_microbiology_immunology": {
+        "name_en": "Microbiology",
+        "name_ar": "الميكروبيولوجيا والمناعة"
+      },
+      "forensic_medicine_toxicology": {
+        "name_en": "Forensic",
+        "name_ar": "الطب الشرعي والسموم"
+      },
+      "community_medicine_public_health": {
+        "name_en": "Public Health",
+        "name_ar": "طب المجتمع والصحة العامة"
+      },
+      "biochemistry": {
+        "name_en": "Biochemistry",
+        "name_ar": "الكيمياء الحيوية"
+      },
+      "pathology": {
+        "name_en": "Pathology",
+        "name_ar": "الباثولوجيا (علم الأمراض)"
+      },
+      "linguistics": {
+        "name_en": "Linguistics",
+        "name_ar": "الألسن والترجمة"
+      },
+      "english_program": {
+        "name_en": "English",
+        "name_ar": "برنامج اللغة الإنجليزية"
+      },
+      "german_program": {
+        "name_en": "German",
+        "name_ar": "برنامج اللغة الألمانية"
+      },
+      "chinese_program": {
+        "name_en": "Chinese",
+        "name_ar": "برنامج اللغة الصينية"
+      },
+      "french_department": {
+        "name_en": "French",
+        "name_ar": "قسم اللغة الفرنسية"
+      },
+      "translation_department": {
+        "name_en": "Translation",
+        "name_ar": "قسم الترجمة"
+      },
+      "pharmacy": {
+        "name_en": "Pharmacy",
+        "name_ar": "الصيدلة"
+      },
+      "clinical_pharmacy": {
+        "name_en": "Clinical Pharmacy",
+        "name_ar": "الصيدلة الإكلينيكية"
+      },
+      "pharmaceutical_chemistry": {
+        "name_en": "Pharma Chem",
+        "name_ar": "الكيمياء الصيدلية"
+      },
+      "pharmacology_biochemistry": {
+        "name_en": "Pharmacology",
+        "name_ar": "علم الأدوية والكيمياء الحيوية"
+      },
+      "pharmacognosy": {
+        "name_en": "Pharmacognosy",
+        "name_ar": "العقاقير"
+      },
+      "pharm_microbiology_immunology": {
+        "name_en": "Microbiology",
+        "name_ar": "الميكروبيولوجيا والمناعة"
+      },
+      "pharmaceutical_technology": {
+        "name_en": "Pharma Tech",
+        "name_ar": "التكنولوجيا الصيدلية"
+      },
+      "pharmacy_practice": {
+        "name_en": "Pharmacy Practice",
+        "name_ar": "الممارسة الصيدلية"
+      },
+      "physical_therapy": {
+        "name_en": "Physical Therapy",
+        "name_ar": "العلاج الطبيعي"
+      },
+      "pt_basic_sciences": {
+        "name_en": "Basic Sciences",
+        "name_ar": "العلوم الأساسية للعلاج الطبيعي"
+      },
+      "biomechanics": {
+        "name_en": "Biomechanics",
+        "name_ar": "الميكانيكا الحيوية"
+      },
+      "pt_internal_medicine": {
+        "name_en": "Internal Med",
+        "name_ar": "العلاج الطبيعي للباطنة والمسنين"
+      },
+      "pt_womens_health": {
+        "name_en": "Womens Health",
+        "name_ar": "العلاج الطبيعي لصحة المرأة"
+      },
+      "pt_surgery_dermatology": {
+        "name_en": "Surgery/Derma",
+        "name_ar": "العلاج الطبيعي للجراحة والجلدية"
+      },
+      "pt_orthopedics": {
+        "name_en": "Orthopedics",
+        "name_ar": "العلاج الطبيعي للعظام"
+      },
+      "pt_neurology": {
+        "name_en": "Neurology",
+        "name_ar": "العلاج الطبيعي للجهاز العصبي"
+      },
+      "pt_pediatrics": {
+        "name_en": "Pediatrics",
+        "name_ar": "العلاج الطبيعي للأطفال"
+      },
+      "ai": {
+        "name_en": "Artificial Intelligence",
+        "name_ar": "الذكاء الاصطناعي"
+      },
+      "ai_biomedical_computing": {
+        "name_en": "Biomedical AI",
+        "name_ar": "الحوسبة الحيوية الطبية"
+      },
+      "ai_cybersecurity": {
+        "name_en": "Cyber Security",
+        "name_ar": "الأمن السيبراني الذكي"
+      },
+      "ai_data_science": {
+        "name_en": "Data Science",
+        "name_ar": "الذكاء الاصطناعي وعلوم البيانات"
+      },
+      "ai_robotics": {
+        "name_en": "Robotics",
+        "name_ar": "الذكاء الاصطناعي للروبوتات"
+      },
+      "ai_smart_systems": {
+        "name_en": "Smart Systems",
+        "name_ar": "الأنظمة الذكية"
+      }
+    }
   }
 }

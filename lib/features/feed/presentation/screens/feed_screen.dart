@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,6 +16,7 @@ import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:horus/shared/widgets/app_text_field.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/app_skeleton.dart';
+import 'package:horus/shared/widgets/horus_feature_banner.dart';
 
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -28,6 +30,7 @@ part 'feed_post_card.dart';
 part 'feed_post_options.dart';
 part 'feed_comments.dart';
 part 'feed_comment_widgets.dart';
+part 'feed_post_grid.dart';
 
 // ─── Design Tokens ────────────────────────────────────────────────────────────
 const _kPrimary = AppColors.navy600;
@@ -35,7 +38,6 @@ const _kGold = AppColors.gold500;
 const _kDanger = AppColors.danger;
 const _kSurface = AppColors.darkSurfaceElevated;
 const _kBg = AppColors.darkBackground;
-const _kSurfaceLight = AppColors.lightBackground;
 const _kBorderLight = AppColors.neutral200;
 
 // ─── Feed Screen ──────────────────────────────────────────────────────────────
@@ -57,7 +59,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
     final feedController = ref.read(feedProvider.notifier);
 
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
+      backgroundColor: AppColors.transparent,
       body: RefreshIndicator(
         onRefresh: () => ref.read(feedProvider.notifier).refresh(),
         color: _kPrimary,
@@ -79,6 +81,18 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
             slivers: [
               // ── Header ──────────────────────────────────────────────────────
               _FeedHeader(canPost: canPost, isDark: isDark),
+              SliverToBoxAdapter(
+                child: _FeedContentWidth(
+                  maxWidth: double.infinity,
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpacing.lg),
+                    child: HorusFeatureBanner(
+                      title: t.glass_ui.feed_title,
+                      subtitle: t.glass_ui.feed_subtitle,
+                    ),
+                  ),
+                ),
+              ),
 
               // ── Story-style quick-post bar ───────────────────────────────────
               if (canPost)
@@ -94,13 +108,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                   if (posts.isEmpty) {
                     return SliverFillRemaining(child: const _EmptyFeedState());
                   }
-                  return SliverList(
-                    delegate: SliverChildBuilderDelegate((context, index) {
-                      return _FeedContentWidth(
-                        child: _PostCard(post: posts[index]),
-                      );
-                    }, childCount: posts.length),
-                  );
+                  return _FeedPostGrid(posts: posts);
                 },
                 loading: () => SliverList(
                   delegate: SliverChildBuilderDelegate(
@@ -154,8 +162,10 @@ class _FeedHeader extends StatelessWidget {
       floating: true,
       snap: true,
       expandedHeight: 110,
-      backgroundColor: isDark ? _kBg : _kSurfaceLight,
-      surfaceTintColor: Colors.transparent,
+      backgroundColor: Theme.of(
+        context,
+      ).colorScheme.surface.withValues(alpha: .86),
+      surfaceTintColor: AppColors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0.5,
       shadowColor: AppColors.neutral900.withValues(alpha: 0.26),
@@ -199,7 +209,7 @@ class _FeedHeader extends StatelessWidget {
           ],
         ),
         background: Container(
-          decoration: BoxDecoration(color: isDark ? _kBg : _kSurfaceLight),
+          decoration: const BoxDecoration(color: AppColors.transparent),
           padding: const EdgeInsets.fromLTRB(
             AppSpacing.xl,
             56,
@@ -286,7 +296,7 @@ class _QuickPostBar extends StatelessWidget {
                 button: true,
                 label: t.feed.createPost,
                 child: Material(
-                  color: Colors.transparent,
+                  color: AppColors.transparent,
                   child: InkWell(
                     borderRadius: BorderRadius.circular(AppRadius.full),
                     onTap: () => context.push('/create-post'),
@@ -318,7 +328,7 @@ class _QuickPostBar extends StatelessWidget {
             const SizedBox(width: 10),
             _QuickActionBtn(
               icon: LucideIcons.image,
-              color: AppColors.success,
+              color: HorusSemanticColors.of(context).success,
               onTap: () => context.push('/create-post'),
             ),
             const SizedBox(width: 6),
@@ -380,13 +390,17 @@ class _PostFab extends StatelessWidget {
 }
 
 class _FeedContentWidth extends StatelessWidget {
-  const _FeedContentWidth({required this.child});
+  const _FeedContentWidth({
+    required this.child,
+    this.maxWidth = AppLayout.readingWidth,
+  });
   final Widget child;
+  final double maxWidth;
 
   @override
   Widget build(BuildContext context) => Center(
     child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: AppLayout.readingWidth),
+      constraints: BoxConstraints(maxWidth: maxWidth),
       child: SizedBox(width: double.infinity, child: child),
     ),
   );

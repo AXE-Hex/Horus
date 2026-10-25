@@ -1,6 +1,8 @@
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:horus/core/utils/responsive_helper.dart';
+import 'package:horus/core/theme/app_shadows.dart';
+import 'package:horus/core/theme/app_spacing.dart';
 
 class GlassContainer extends ConsumerWidget {
   final Widget child;
@@ -38,53 +40,35 @@ class GlassContainer extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    final isMobile = ResponsiveHelper.isMobile(context);
-    final defaultRadius = isMobile ? 24.0 : 32.0;
+    const defaultRadius = AppRadius.card;
     final BorderRadius radius =
         borderRadius ?? BorderRadius.circular(defaultRadius);
 
-    return _buildClassic(context, radius, theme);
+    return _buildSurface(context, radius);
   }
 
-  Widget _buildClassic(
-    BuildContext context,
-    BorderRadius radius,
-    ThemeData theme,
-  ) {
+  Widget _buildSurface(BuildContext context, BorderRadius radius) {
     final container = Container(
       width: width,
       height: height,
       margin: margin,
       padding: padding ?? const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: color ?? theme.cardTheme.color ?? theme.cardColor,
+        color: color ?? Theme.of(context).colorScheme.surface,
+        gradient: gradient,
         borderRadius: radius,
         border:
             border ??
-            (theme.cardTheme.shape is RoundedRectangleBorder
-                ? Border.fromBorderSide(
-                    (theme.cardTheme.shape as RoundedRectangleBorder).side,
-                  )
-                : Border.all(color: theme.dividerColor.withValues(alpha: 0.1))),
+            Border.all(color: Theme.of(context).colorScheme.outlineVariant),
         boxShadow:
-            boxShadow ??
-            (theme.cardTheme.elevation != null && theme.cardTheme.elevation! > 0
-                ? [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.05),
-                      blurRadius: 10,
-                      offset: const Offset(0, 4),
-                    ),
-                  ]
-                : []),
+            boxShadow ?? AppShadows.forBrightness(Theme.of(context).brightness),
       ),
       child: child,
     );
 
     if (onTap != null || onLongPress != null) {
       return Material(
-        color: Colors.transparent,
+        color: AppColors.transparent,
         child: InkWell(
           onTap: onTap,
           onLongPress: onLongPress,

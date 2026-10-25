@@ -8,11 +8,12 @@ import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/horus_feature_banner.dart';
 import 'package:horus/shared/widgets/app_section_header.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 
-/// Service-first entry to University workflows. Route guards and backend
-/// authorization continue to control each destination independently.
+/// Directory, personal services and authorized operations share the University
+/// domain while retaining their independent route and backend authorization.
 class UniversityHomeScreen extends ConsumerWidget {
   const UniversityHomeScreen({super.key});
 
@@ -28,25 +29,69 @@ class UniversityHomeScreen extends ConsumerWidget {
         ),
     ].where((section) => section.entries.isNotEmpty).toList(growable: false);
 
-    return HorusPageScaffold(
-      appBar: AppBar(title: Text(strings.navigation.university)),
-      maxContentWidth: AppLayout.pageWidth,
-      applyPagePadding: false,
-      body: visibleSections.isEmpty
-          ? HorusEmptyState(
-              icon: Icons.account_balance_outlined,
-              title: strings.navigation.destination_unavailable,
-            )
-          : LayoutBuilder(
-              builder: (context, constraints) => ListView.separated(
-                padding: AppSpacing.pagePaddingFor(constraints.maxWidth),
-                itemCount: visibleSections.length,
-                separatorBuilder: (context, index) =>
-                    const SizedBox(height: AppSpacing.lg),
-                itemBuilder: (context, index) =>
-                    _UniversitySectionView(section: visibleSections[index]),
+    final services = visibleSections
+        .where(
+          (section) =>
+              section.title != strings.navigation.university_directory &&
+              section.title != strings.navigation.university_operations,
+        )
+        .toList();
+    final operations = visibleSections
+        .where(
+          (section) =>
+              section.title == strings.navigation.university_operations,
+        )
+        .toList();
+    final tabs = [
+      if (services.isNotEmpty)
+        Tab(
+          key: const ValueKey('university-workspace'),
+          text: strings.glass_ui.my_workspace,
+        ),
+      if (operations.isNotEmpty)
+        Tab(
+          key: const ValueKey('university-operations'),
+          text: strings.glass_ui.administration,
+        ),
+    ];
+    if (tabs.isEmpty) {
+      return HorusPageScaffold(
+        appBar: AppBar(title: Text(strings.navigation.workspace)),
+        body: HorusEmptyState(
+          icon: Icons.account_balance_outlined,
+          title: strings.navigation.destination_unavailable,
+        ),
+      );
+    }
+    return DefaultTabController(
+      key: ValueKey(tabs.length),
+      length: tabs.length,
+      child: HorusPageScaffold(
+        appBar: AppBar(
+          title: Text(strings.navigation.workspace),
+          bottom: TabBar(
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
+            tabs: tabs,
+          ),
+        ),
+        maxContentWidth: double.infinity,
+        applyPagePadding: false,
+        body: TabBarView(
+          children: [
+            if (services.isNotEmpty)
+              _UniversityWorkspace(
+                title: strings.glass_ui.my_workspace,
+                sections: services,
               ),
-            ),
+            if (operations.isNotEmpty)
+              _UniversityWorkspace(
+                title: strings.glass_ui.administration,
+                sections: operations,
+              ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -198,14 +243,70 @@ class _UniversityServiceRow extends StatelessWidget {
     child: ListTile(
       key: ValueKey(entry.route),
       minTileHeight: AppLayout.minimumTouchTarget,
-      leading: Icon(entry.icon),
-      title: Text(entry.label),
-      trailing: Icon(
-        Directionality.of(context) == TextDirection.rtl
-            ? Icons.chevron_left
-            : Icons.chevron_right,
+      leading: Container(
+        width: 42,
+        height: 42,
+        decoration: BoxDecoration(
+          color: Theme.of(context).colorScheme.secondaryContainer,
+          borderRadius: BorderRadius.circular(AppRadius.md),
+        ),
+        child: Icon(
+          entry.icon,
+          color: Theme.of(context).colorScheme.onSecondaryContainer,
+        ),
       ),
+      title: Text(entry.label),
+      trailing: const Icon(Icons.chevron_right),
       onTap: () => context.push(entry.route),
     ),
+  );
+}
+
+class _UniversityWorkspace extends StatelessWidget {
+  const _UniversityWorkspace({required this.title, required this.sections});
+  final String title;
+  final List<_UniversitySection> sections;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+      final requestedColumns = AppLayout.columnsFor(
+        constraints.maxWidth -
+            AppSpacing.pagePaddingFor(constraints.maxWidth).horizontal,
+        minimumWidth: 340 * scale.clamp(1, 2),
+        gap: AppSpacing.xl,
+        maximumColumns: 3,
+      );
+      final columns = requestedColumns.clamp(1, sections.length);
+      final padding = AppSpacing.pagePaddingFor(constraints.maxWidth);
+      final contentWidth = constraints.maxWidth - padding.horizontal;
+      final sectionWidth =
+          (contentWidth - AppSpacing.xl * (columns - 1)) / columns;
+      return SingleChildScrollView(
+        padding: padding,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            HorusFeatureBanner(
+              title: title,
+              subtitle: t.glass_ui.workspace_subtitle,
+            ),
+            const SizedBox(height: AppSpacing.xxl),
+            Wrap(
+              spacing: AppSpacing.xl,
+              runSpacing: AppSpacing.xxl,
+              children: [
+                for (final section in sections)
+                  SizedBox(
+                    width: sectionWidth,
+                    child: _UniversitySectionView(section: section),
+                  ),
+              ],
+            ),
+          ],
+        ),
+      );
+    },
   );
 }

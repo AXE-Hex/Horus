@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:horus/core/auth/roles.dart';
@@ -130,11 +131,15 @@ bool isUniversityEmail(String value) {
 
 @Riverpod(keepAlive: true)
 class AuthController extends _$AuthController {
-  SupabaseClient get _client => ref.read(supabaseClientProvider);
+  SupabaseClient? _cachedClient;
+  SupabaseClient get _client =>
+      (_cachedClient ??= ref.read(supabaseClientProvider))!;
   RealtimeChannel? _profileChannel;
   StreamSubscription? _authSub;
   Timer? _roleExpiryTimer;
+  AppLifecycleListener? _lifecycleListener;
   int _loadGeneration = 0;
+  bool _signedOutLocally = false;
   Future<void>? _profileLoadInFlight;
   String? _profileLoadUserId;
 
@@ -143,9 +148,12 @@ class AuthController extends _$AuthController {
     ref.onDispose(() {
       _authSub?.cancel();
       _roleExpiryTimer?.cancel();
+      _lifecycleListener?.dispose();
       _loadGeneration++;
       _unsubscribeFromProfile();
     });
+
+    _lifecycleListener = AppLifecycleListener(onResume: _refreshAuthorization);
 
     final currentUser = _client.auth.currentUser;
     if (currentUser != null) {
@@ -155,12 +163,27 @@ class AuthController extends _$AuthController {
     _authSub = _client.auth.onAuthStateChange.listen((data) {
       final event = data.event;
       final session = data.session;
+      if (session?.user != null &&
+          _client.auth.currentUser?.id != session!.user.id) {
+        return;
+      }
 
       if ((event == AuthChangeEvent.signedIn ||
               event == AuthChangeEvent.initialSession) &&
           session?.user != null) {
-        _loadProfile(session!.user);
+        _signedOutLocally = false;
+        if (state.user?.id != session!.user.id) {
+          _roleExpiryTimer?.cancel();
+          _unsubscribeFromProfile();
+          state = AuthState(user: session.user, isLoading: true);
+          _loadProfile(session.user);
+        } else if (state.isReady) {
+          _refreshAuthorization(user: session.user);
+        } else {
+          _loadProfile(session.user);
+        }
       } else if (event == AuthChangeEvent.signedOut) {
+        _signedOutLocally = true;
         _loadGeneration++;
         _profileLoadInFlight = null;
         _profileLoadUserId = null;
@@ -170,11 +193,7 @@ class AuthController extends _$AuthController {
       } else if ((event == AuthChangeEvent.tokenRefreshed ||
               event == AuthChangeEvent.userUpdated) &&
           session?.user != null) {
-        if (state.user?.id == session!.user.id && state.profileLoaded) {
-          state = state.copyWith(user: session.user);
-        } else {
-          _loadProfile(session.user);
-        }
+        _refreshAuthorization(user: session!.user);
       }
     });
 
@@ -239,6 +258,7 @@ class AuthController extends _$AuthController {
   }
 
   Future<void> signOut() async {
+    _signedOutLocally = true;
     _loadGeneration++;
     _profileLoadInFlight = null;
     _profileLoadUserId = null;
@@ -436,18 +456,33 @@ class AuthController extends _$AuthController {
           table: 'role_permissions',
           callback: (_) => _refreshAuthorization(),
         )
-        .onPostgresChanges(
-          event: PostgresChangeEvent.all,
-          schema: 'public',
-          table: 'role_definitions',
-          callback: (_) => _refreshAuthorization(),
-        )
-        .subscribe();
+        .subscribe((status, _) {
+          if (status == RealtimeSubscribeStatus.subscribed) {
+            if (_authorizationChannelSubscribed) {
+              _refreshAuthorization();
+            } else {
+              _authorizationChannelSubscribed = true;
+            }
+          }
+        });
   }
 
-  void _refreshAuthorization() {
-    final user = state.user;
-    if (user != null) _loadProfile(user, force: true);
+  bool _authorizationChannelSubscribed = false;
+
+  void _refreshAuthorization({User? user}) {
+    if (_signedOutLocally) return;
+    if (user != null && _client.auth.currentUser?.id != user.id) return;
+    final currentUser = user ?? _client.auth.currentUser;
+    if (currentUser == null) {
+      _loadGeneration++;
+      _roleExpiryTimer?.cancel();
+      _unsubscribeFromProfile();
+      state = const AuthState();
+      return;
+    }
+    _roleExpiryTimer?.cancel();
+    state = AuthState(user: currentUser, isLoading: true);
+    _loadProfile(currentUser, force: true);
   }
 
   void _unsubscribeFromProfile() {
@@ -455,6 +490,7 @@ class AuthController extends _$AuthController {
       _client.removeChannel(_profileChannel!);
       _profileChannel = null;
     }
+    _authorizationChannelSubscribed = false;
   }
 }
 

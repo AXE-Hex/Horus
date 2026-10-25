@@ -76,6 +76,9 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsStudentsEn students = TranslationsStudentsEn.internal(_root);
 	late final TranslationsExtractedEn extracted = TranslationsExtractedEn.internal(_root);
 	late final TranslationsMessagingEn messaging = TranslationsMessagingEn.internal(_root);
+	late final TranslationsGlassUiEn glass_ui = TranslationsGlassUiEn.internal(_root);
+	late final TranslationsUiEn ui = TranslationsUiEn.internal(_root);
+	late final TranslationsReferenceCopyEn reference_copy = TranslationsReferenceCopyEn.internal(_root);
 }
 
 // Path: common
@@ -178,6 +181,87 @@ class TranslationsNavigationEn {
 
 	/// en: 'Scheduling'
 	String get university_scheduling => 'Scheduling';
+
+	/// en: 'My workspace'
+	String get workspace => 'My workspace';
+
+	/// en: 'Your university, organized around you.'
+	String get workspaceIntro => 'Your university, organized around you.';
+
+	/// en: 'Choose a workspace. Services reflect your actual permissions.'
+	String get workspaceHint => 'Choose a workspace. Services reflect your actual permissions.';
+
+	/// en: 'Student workspace'
+	String get studentSpace => 'Student workspace';
+
+	/// en: 'Teaching workspace'
+	String get teachingSpace => 'Teaching workspace';
+
+	/// en: 'Academic advising'
+	String get advisingSpace => 'Academic advising';
+
+	/// en: 'Academic administration'
+	String get administrationSpace => 'Academic administration';
+
+	/// en: 'Academic registration'
+	String get registrationSpace => 'Academic registration';
+
+	/// en: 'Account'
+	String get account => 'Account';
+
+	/// en: 'Expand navigation'
+	String get expand => 'Expand navigation';
+
+	/// en: 'Collapse navigation'
+	String get collapse => 'Collapse navigation';
+
+	/// en: 'Go to a page'
+	String get quickSearch => 'Go to a page';
+
+	/// en: 'Find a page or service…'
+	String get searchHint => 'Find a page or service…';
+
+	/// en: 'A clearer place to connect.'
+	String get communicationIntro => 'A clearer place to connect.';
+
+	/// en: 'Explore the discussions and forums available to your account.'
+	String get communicationHint => 'Explore the discussions and forums available to your account.';
+
+	/// en: 'University forums'
+	String get forums => 'University forums';
+
+	/// en: 'Browse forums'
+	String get openForums => 'Browse forums';
+
+	/// en: 'Overview'
+	String get overview => 'Overview';
+
+	/// en: 'Available services'
+	String get yourServices => 'Available services';
+
+	/// en: 'Primary navigation'
+	String get navigation => 'Primary navigation';
+
+	/// en: 'A new day. New possibilities.'
+	String get homeIntro => 'A new day. New possibilities.';
+
+	/// en: 'Follow your university community and the updates that matter.'
+	String get homeHint => 'Follow your university community and the updates that matter.';
+
+	/// en: 'No services are available for this account yet.'
+	String get noServices => 'No services are available for this account yet.';
+
+	/// en: 'Back to section'
+	String get backToSection => 'Back to section';
+
+	/// en: 'Appearance and language'
+	String get appearance => 'Appearance and language';
+
+	/// en: 'College dean'
+	String get dean => 'College dean';
+
+	/// en: 'Department heads'
+	String get departmentHeads => 'Department heads';
 }
 
 // Path: welcome
@@ -290,6 +374,8 @@ class TranslationsAuthEn {
 	String get choose_account_recovery_method => 'Choose Account Recovery Method';
 
 	late final TranslationsAuthPasswordPolicyEn password_policy = TranslationsAuthPasswordPolicyEn.internal(_root);
+	late final TranslationsAuthRecoveryEn recovery = TranslationsAuthRecoveryEn.internal(_root);
+	late final TranslationsAuthExperienceEn experience = TranslationsAuthExperienceEn.internal(_root);
 }
 
 // Path: home
@@ -3729,6 +3815,30 @@ class TranslationsExtractedEn {
 
 	/// en: 'Profile photo updated.'
 	String get profile_photo_updated => 'Profile photo updated.';
+
+	/// en: 'Remove ${staff_fullName} from this department?'
+	String remove_staff_fullname_from_this_departme({required Object staff_fullName}) => 'Remove ${staff_fullName} from this department?';
+
+	/// en: 'Delete "${role_nameEn}"? This cannot be undone.'
+	String delete_role_nameen_this_cannot_be_undone({required Object role_nameEn}) => 'Delete "${role_nameEn}"? This cannot be undone.';
+
+	/// en: 'Unban ${user_fullName}?'
+	String unban_user_fullname({required Object user_fullName}) => 'Unban ${user_fullName}?';
+
+	/// en: 'Verify ${user_fullName}'
+	String verify_user_fullname({required Object user_fullName}) => 'Verify ${user_fullName}';
+
+	/// en: 'Ban ${user_fullName}? They will lose system access.'
+	String ban_user_fullname_they_will_lose_system_({required Object user_fullName}) => 'Ban ${user_fullName}? They will lose system access.';
+
+	/// en: 'Remove verification from ${user_fullName}?'
+	String remove_verification_from_user_fullname({required Object user_fullName}) => 'Remove verification from ${user_fullName}?';
+
+	/// en: 'Deactivate ${user_fullName}'
+	String deactivate_user_fullname({required Object user_fullName}) => 'Deactivate ${user_fullName}';
+
+	/// en: 'Permanently delete ${user_fullName}? This cannot be undone!'
+	String permanently_delete_user_fullname_this_ca({required Object user_fullName}) => 'Permanently delete ${user_fullName}? This cannot be undone!';
 }
 
 // Path: messaging
@@ -3777,6 +3887,113 @@ class TranslationsMessagingEn {
 
 	/// en: 'Members: ${count}'
 	String participant_count({required Object count}) => 'Members: ${count}';
+}
+
+// Path: glass_ui
+class TranslationsGlassUiEn {
+	TranslationsGlassUiEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Every course, a space to grow.'
+	String get courses_title => 'Every course, a space to grow.';
+
+	/// en: 'Lectures, materials, teaching teams and groups, all in context.'
+	String get courses_subtitle => 'Lectures, materials, teaching teams and groups, all in context.';
+
+	/// en: 'Your university, closer.'
+	String get university_title => 'Your university, closer.';
+
+	/// en: 'Explore colleges and access your academic journey and university services.'
+	String get university_subtitle => 'Explore colleges and access your academic journey and university services.';
+
+	/// en: 'Your community. Room for ambition.'
+	String get feed_title => 'Your community. Room for ambition.';
+
+	/// en: 'Follow university updates, share knowledge and stay connected.'
+	String get feed_subtitle => 'Follow university updates, share knowledge and stay connected.';
+
+	/// en: 'Weekly'
+	String get weekly => 'Weekly';
+
+	/// en: 'Daily'
+	String get daily => 'Daily';
+
+	/// en: 'Today'
+	String get today => 'Today';
+
+	/// en: 'Previous week'
+	String get previous_week => 'Previous week';
+
+	/// en: 'Next week'
+	String get next_week => 'Next week';
+
+	/// en: 'Show password'
+	String get show_password => 'Show password';
+
+	/// en: 'Hide password'
+	String get hide_password => 'Hide password';
+
+	/// en: '${count} selected'
+	String selected_count({required Object count}) => '${count} selected';
+
+	/// en: 'My workspace'
+	String get my_workspace => 'My workspace';
+
+	/// en: 'University directory'
+	String get directory => 'University directory';
+
+	/// en: 'Administration'
+	String get administration => 'Administration';
+
+	/// en: 'Your academic services, in one place.'
+	String get workspace_subtitle => 'Your academic services, in one place.';
+
+	/// en: 'Search by course name or code'
+	String get course_search => 'Search by course name or code';
+
+	/// en: 'No courses match your search.'
+	String get no_search_results => 'No courses match your search.';
+
+	/// en: 'Your courses and academic content, clearly organized.'
+	String get courses_intro => 'Your courses and academic content, clearly organized.';
+}
+
+// Path: ui
+class TranslationsUiEn {
+	TranslationsUiEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final TranslationsUiWelcomeEn welcome = TranslationsUiWelcomeEn.internal(_root);
+	late final TranslationsUiStyleEn style = TranslationsUiStyleEn.internal(_root);
+	late final TranslationsUiLanguageSwitchEn language_switch = TranslationsUiLanguageSwitchEn.internal(_root);
+	late final TranslationsUiLanguagesEn languages = TranslationsUiLanguagesEn.internal(_root);
+	late final TranslationsUiDigitalIdCardBackEn digital_id_card_back = TranslationsUiDigitalIdCardBackEn.internal(_root);
+	late final TranslationsUiScheduleBuilderEn schedule_builder = TranslationsUiScheduleBuilderEn.internal(_root);
+	late final TranslationsUiCourseFileActionsEn course_file_actions = TranslationsUiCourseFileActionsEn.internal(_root);
+	late final TranslationsUiRegistrationEn registration = TranslationsUiRegistrationEn.internal(_root);
+	late final TranslationsUiAboutEn about = TranslationsUiAboutEn.internal(_root);
+	late final TranslationsUiHorusAppEn horus_app = TranslationsUiHorusAppEn.internal(_root);
+	late final TranslationsUiDigitalIdThemeRepositoryEn digital_id_theme_repository = TranslationsUiDigitalIdThemeRepositoryEn.internal(_root);
+	late final TranslationsUiFormatsEn formats = TranslationsUiFormatsEn.internal(_root);
+	late final TranslationsUiHorusTopBarEn horus_top_bar = TranslationsUiHorusTopBarEn.internal(_root);
+	late final TranslationsUiPrivacyEn privacy = TranslationsUiPrivacyEn.internal(_root);
+	late final TranslationsUiRouteRecoveryEn route_recovery = TranslationsUiRouteRecoveryEn.internal(_root);
+}
+
+// Path: reference_copy
+class TranslationsReferenceCopyEn {
+	TranslationsReferenceCopyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final TranslationsReferenceCopyCollegesEn colleges = TranslationsReferenceCopyCollegesEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityEn identity = TranslationsReferenceCopyIdentityEn.internal(_root);
 }
 
 // Path: onboarding.language
@@ -4080,6 +4297,174 @@ class TranslationsAuthPasswordPolicyEn {
 
 	/// en: 'Could not update your password. Please try again.'
 	String get update_failed => 'Could not update your password. Please try again.';
+}
+
+// Path: auth.recovery
+class TranslationsAuthRecoveryEn {
+	TranslationsAuthRecoveryEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Recover your account'
+	String get intro => 'Recover your account';
+
+	/// en: 'Account information'
+	String get identity => 'Account information';
+
+	/// en: 'University student ID'
+	String get student_id => 'University student ID';
+
+	/// en: 'Verified phone number (+country code)'
+	String get phone => 'Verified phone number (+country code)';
+
+	/// en: 'Full registered email'
+	String get email => 'Full registered email';
+
+	/// en: 'Continue'
+	String get kContinue => 'Continue';
+
+	/// en: 'University ID card'
+	String get image => 'University ID card';
+
+	/// en: 'Choose a clear JPEG, PNG, or WebP image (up to 5 MB). You may replace it before continuing.'
+	String get image_hint => 'Choose a clear JPEG, PNG, or WebP image (up to 5 MB). You may replace it before continuing.';
+
+	/// en: 'Choose image'
+	String get choose_image => 'Choose image';
+
+	/// en: 'Replace image'
+	String get replace_image => 'Replace image';
+
+	/// en: 'Continue to SMS verification'
+	String get send_code => 'Continue to SMS verification';
+
+	/// en: 'SMS verification code'
+	String get code => 'SMS verification code';
+
+	/// en: 'If your details match an active account with a verified phone, a code will arrive there. Otherwise, contact university IT.'
+	String get code_hint => 'If your details match an active account with a verified phone, a code will arrive there. Otherwise, contact university IT.';
+
+	/// en: 'Verify code'
+	String get verify => 'Verify code';
+
+	/// en: 'Resend code'
+	String get resend => 'Resend code';
+
+	/// en: 'New password'
+	String get password => 'New password';
+
+	/// en: 'Confirm new password'
+	String get confirm_password => 'Confirm new password';
+
+	/// en: 'Set new password'
+	String get set_password => 'Set new password';
+
+	/// en: 'Password changed'
+	String get success_title => 'Password changed';
+
+	/// en: 'Your password has been changed. Sign in with your new password.'
+	String get success_body => 'Your password has been changed. Sign in with your new password.';
+
+	/// en: 'Return to login'
+	String get login => 'Return to login';
+
+	/// en: 'Need university IT help?'
+	String get it_title => 'Need university IT help?';
+
+	/// en: 'If you cannot receive a code at your previously verified phone, visit university IT with your university ID.'
+	String get it_body => 'If you cannot receive a code at your previously verified phone, visit university IT with your university ID.';
+
+	/// en: 'Enter a full email, student ID, and verified phone in international format.'
+	String get invalid_identity => 'Enter a full email, student ID, and verified phone in international format.';
+
+	/// en: 'Choose a valid image no larger than 5 MB.'
+	String get invalid_image => 'Choose a valid image no larger than 5 MB.';
+
+	/// en: 'Choose your university ID image first.'
+	String get missing_image => 'Choose your university ID image first.';
+
+	/// en: 'Enter the six-digit code.'
+	String get invalid_code => 'Enter the six-digit code.';
+
+	/// en: 'The passwords do not match.'
+	String get password_mismatch => 'The passwords do not match.';
+
+	/// en: 'Recovery is unavailable. Please try again later or contact university IT.'
+	String get service_error => 'Recovery is unavailable. Please try again later or contact university IT.';
+
+	/// en: 'The code is invalid or expired. Try again or request a new code.'
+	String get code_error => 'The code is invalid or expired. Try again or request a new code.';
+
+	/// en: 'This reset request has expired or was already used. Start again.'
+	String get reset_error => 'This reset request has expired or was already used. Start again.';
+
+	/// en: 'Too many attempts. Wait before trying again.'
+	String get rate_limited => 'Too many attempts. Wait before trying again.';
+
+	/// en: 'Check your previously verified phone for a code if your details match.'
+	String get pending => 'Check your previously verified phone for a code if your details match.';
+
+	/// en: 'Cancel recovery'
+	String get cancel => 'Cancel recovery';
+}
+
+// Path: auth.experience
+class TranslationsAuthExperienceEn {
+	TranslationsAuthExperienceEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Horus University'
+	String get hero_eyebrow => 'Horus University';
+
+	/// en: 'Welcome to the Smart University'
+	String get hero_title => 'Welcome to the Smart University';
+
+	/// en: 'Sign in to continue'
+	String get hero_body => 'Sign in to continue';
+
+	/// en: 'Horus Portal'
+	String get welcome_title => 'Horus Portal';
+
+	/// en: 'Welcome to the Smart University'
+	String get welcome_body => 'Welcome to the Smart University';
+
+	/// en: 'Sign in to continue'
+	String get welcome_back_body => 'Sign in to continue';
+
+	/// en: 'Login'
+	String get sign_in_title => 'Login';
+
+	/// en: 'Courses'
+	String get feature_learning => 'Courses';
+
+	/// en: 'Messages'
+	String get feature_community => 'Messages';
+
+	/// en: 'Get Started'
+	String get enter_app => 'Get Started';
+
+	/// en: 'Check your inbox'
+	String get confirm_email_title => 'Check your inbox';
+
+	/// en: 'Language and appearance follow your device by default.'
+	String get automatic_preferences => 'Language and appearance follow your device by default.';
+
+	/// en: 'Hello, ${name}'
+	String greeting({required Object name}) => 'Hello, ${name}';
+
+	/// en: 'Recover access through identity verification, a code, and a new password.'
+	String get recovery_body => 'Recover access through identity verification, a code, and a new password.';
+
+	/// en: 'Step ${current} of ${total}'
+	String recovery_progress({required Object current, required Object total}) => 'Step ${current} of ${total}';
+
+	/// en: '@horus.edu.eg'
+	String get email_domain => '@horus.edu.eg';
 }
 
 // Path: home.tabs
@@ -4514,6 +4899,9 @@ class TranslationsAcademicProgressCategoriesEn {
 
 	/// en: 'Electives'
 	String get electives => 'Electives';
+
+	/// en: 'University Requirements'
+	String get university => 'University Requirements';
 }
 
 // Path: academic_progress.status
@@ -5017,6 +5405,811 @@ class TranslationsSharedTutorialGuidesEn {
 	String get more => 'Open Profile / More to find your account, preferences, and help. Use Appearance to select System, Light, or Dark, and Language to change the app language.';
 }
 
+// Path: ui.welcome
+class TranslationsUiWelcomeEn {
+	TranslationsUiWelcomeEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'HORUS'
+	String get horus => 'HORUS';
+
+	/// en: 'Horus University — Egypt'
+	String get horus_university_egypt => 'Horus University — Egypt';
+
+	/// en: 'HORUS UNIVERSITY'
+	String get horus_university => 'HORUS UNIVERSITY';
+}
+
+// Path: ui.style
+class TranslationsUiStyleEn {
+	TranslationsUiStyleEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Applying Classic Style...'
+	String get applying_classic_style => 'Applying Classic Style...';
+
+	/// en: 'Applying Glass Style...'
+	String get applying_glass_style => 'Applying Glass Style...';
+}
+
+// Path: ui.language_switch
+class TranslationsUiLanguageSwitchEn {
+	TranslationsUiLanguageSwitchEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'جاري التحويل للعربية...'
+	String get arabic => 'جاري التحويل للعربية...';
+
+	/// en: 'Wechsel zu Deutsch...'
+	String get german => 'Wechsel zu Deutsch...';
+
+	/// en: '正在切换到中文...'
+	String get chinese => '正在切换到中文...';
+
+	/// en: 'Switching to English...'
+	String get english => 'Switching to English...';
+}
+
+// Path: ui.languages
+class TranslationsUiLanguagesEn {
+	TranslationsUiLanguagesEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'English'
+	String get english => 'English';
+
+	/// en: 'العربية'
+	String get arabic => 'العربية';
+
+	/// en: 'Deutsch'
+	String get german => 'Deutsch';
+
+	/// en: '中文'
+	String get chinese => '中文';
+}
+
+// Path: ui.digital_id_card_back
+class TranslationsUiDigitalIdCardBackEn {
+	TranslationsUiDigitalIdCardBackEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'ENCRYPTED VERIFICATION SYSTEM'
+	String get encrypted_verification_system => 'ENCRYPTED VERIFICATION SYSTEM';
+}
+
+// Path: ui.schedule_builder
+class TranslationsUiScheduleBuilderEn {
+	TranslationsUiScheduleBuilderEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'B1, B2, B3'
+	String get b1_b2_b3 => 'B1, B2, B3';
+
+	/// en: 'Schedule builder could not be loaded.'
+	String get schedule_builder_could_not_be_loaded => 'Schedule builder could not be loaded.';
+
+	/// en: 'Priority policy is unavailable.'
+	String get priority_policy_is_unavailable => 'Priority policy is unavailable.';
+
+	/// en: 'Choose an available time slot.'
+	String get choose_an_available_time_slot => 'Choose an available time slot.';
+
+	/// en: 'Unable to verify this time slot.'
+	String get unable_to_verify_this_time_slot => 'Unable to verify this time slot.';
+
+	/// en: 'The schedule item could not be saved.'
+	String get the_schedule_item_could_not_be_saved => 'The schedule item could not be saved.';
+
+	/// en: 'The schedule item could not be removed.'
+	String get the_schedule_item_could_not_be_removed => 'The schedule item could not be removed.';
+
+	/// en: 'Choose a valid opening and closing time.'
+	String get choose_a_valid_opening_and_closing_time => 'Choose a valid opening and closing time.';
+
+	/// en: 'Registration window saved.'
+	String get registration_window_saved => 'Registration window saved.';
+
+	/// en: 'The registration window could not be saved.'
+	String get the_registration_window_could_not_be_saved => 'The registration window could not be saved.';
+
+	/// en: 'GPA priority policy saved.'
+	String get gpa_priority_policy_saved => 'GPA priority policy saved.';
+
+	/// en: 'Priority policy was not saved. Check GPA and offsets.'
+	String get priority_policy_was_not_saved_check_gpa_and_offsets => 'Priority policy was not saved. Check GPA and offsets.';
+
+	/// en: 'Registration priority snapshot published.'
+	String get registration_priority_snapshot_published => 'Registration priority snapshot published.';
+
+	/// en: 'The priority snapshot could not be published.'
+	String get the_priority_snapshot_could_not_be_published => 'The priority snapshot could not be published.';
+
+	/// en: 'The main group could not be created.'
+	String get the_main_group_could_not_be_created => 'The main group could not be created.';
+
+	/// en: 'Timetable'
+	String get timetable => 'Timetable';
+
+	/// en: 'Registration access'
+	String get registration_access => 'Registration access';
+
+	/// en: 'Course'
+	String get course => 'Course';
+
+	/// en: 'Main Group'
+	String get main_group => 'Main Group';
+
+	/// en: 'Section / Sub-section'
+	String get section_sub_section => 'Section / Sub-section';
+
+	/// en: 'All sections / Main Group meeting'
+	String get all_sections_main_group_meeting => 'All sections / Main Group meeting';
+
+	/// en: 'Day'
+	String get day => 'Day';
+
+	/// en: 'Activity'
+	String get activity => 'Activity';
+
+	/// en: 'Lab'
+	String get lab => 'Lab';
+
+	/// en: 'Tutorial'
+	String get tutorial => 'Tutorial';
+
+	/// en: 'None'
+	String get none => 'None';
+
+	/// en: 'Building / campus'
+	String get building_campus => 'Building / campus';
+
+	/// en: 'Room / hall / lab'
+	String get room_hall_lab => 'Room / hall / lab';
+
+	/// en: 'This time slot is available'
+	String get this_time_slot_is_available => 'This time slot is available';
+
+	/// en: 'Saving…'
+	String get saving => 'Saving…';
+
+	/// en: 'Add timetable activity'
+	String get add_timetable_activity => 'Add timetable activity';
+
+	/// en: 'Published timetable'
+	String get published_timetable => 'Published timetable';
+
+	/// en: 'Registration window'
+	String get registration_window => 'Registration window';
+
+	/// en: 'College-wide window'
+	String get college_wide_window => 'College-wide window';
+
+	/// en: 'Window for your assigned course'
+	String get window_for_your_assigned_course => 'Window for your assigned course';
+
+	/// en: 'Department window'
+	String get department_window => 'Department window';
+
+	/// en: 'Window scope course'
+	String get window_scope_course => 'Window scope course';
+
+	/// en: 'Applicable scope'
+	String get applicable_scope => 'Applicable scope';
+
+	/// en: 'Choose opening time'
+	String get choose_opening_time => 'Choose opening time';
+
+	/// en: 'Choose closing time'
+	String get choose_closing_time => 'Choose closing time';
+
+	/// en: 'Save registration window'
+	String get save_registration_window => 'Save registration window';
+
+	/// en: 'College GPA priority bands'
+	String get college_gpa_priority_bands => 'College GPA priority bands';
+
+	/// en: 'Minimum GPA'
+	String get minimum_gpa => 'Minimum GPA';
+
+	/// en: 'Opens after (min)'
+	String get opens_after_min => 'Opens after (min)';
+
+	/// en: 'Save GPA policy'
+	String get save_gpa_policy => 'Save GPA policy';
+
+	/// en: 'Publish semester GPA snapshot'
+	String get publish_semester_gpa_snapshot => 'Publish semester GPA snapshot';
+
+	/// en: 'Publish once at the approved cutoff before opening registration. The snapshot remains fixed for the period.'
+	String get publish_once_at_the_approved_cutoff_before_opening_registration => 'Publish once at the approved cutoff before opening registration. The snapshot remains fixed for the period.';
+
+	/// en: 'Create Main Group'
+	String get create_main_group => 'Create Main Group';
+
+	/// en: 'Group name'
+	String get group_name => 'Group name';
+
+	/// en: 'Group capacity'
+	String get group_capacity => 'Group capacity';
+
+	/// en: 'Sections (comma-separated)'
+	String get sections_comma_separated => 'Sections (comma-separated)';
+
+	/// en: 'Section seats are distributed evenly. Any remainder is spread in order.'
+	String get section_seats_are_distributed_evenly_any_remainder_is_spread => 'Section seats are distributed evenly. Any remainder is spread in order.';
+
+	/// en: 'Create group'
+	String get create_group => 'Create group';
+
+	/// en: 'All group'
+	String get all_group => 'All group';
+}
+
+// Path: ui.course_file_actions
+class TranslationsUiCourseFileActionsEn {
+	TranslationsUiCourseFileActionsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'File launcher unavailable.'
+	String get file_launcher_unavailable => 'File launcher unavailable.';
+}
+
+// Path: ui.registration
+class TranslationsUiRegistrationEn {
+	TranslationsUiRegistrationEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Registration could not be loaded. Try again.'
+	String get registration_could_not_be_loaded_try_again => 'Registration could not be loaded. Try again.';
+
+	/// en: 'Registration details could not be refreshed.'
+	String get registration_details_could_not_be_refreshed => 'Registration details could not be refreshed.';
+
+	/// en: 'Registration confirmed and locked.'
+	String get registration_confirmed_and_locked => 'Registration confirmed and locked.';
+
+	/// en: 'Registration could not be completed. Refresh and review your selection.'
+	String get registration_could_not_be_completed_refresh_and_review_your => 'Registration could not be completed. Refresh and review your selection.';
+
+	/// en: 'Registration schedule is not configured.'
+	String get registration_schedule_is_not_configured => 'Registration schedule is not configured.';
+
+	/// en: 'Registration Closed'
+	String get registration_closed => 'Registration Closed';
+
+	/// en: 'Registration Open'
+	String get registration_open => 'Registration Open';
+
+	/// en: 'Your registration is confirmed and locked for this semester.'
+	String get your_registration_is_confirmed_and_locked_for_this_semester => 'Your registration is confirmed and locked for this semester.';
+
+	/// en: 'Choose courses'
+	String get choose_courses => 'Choose courses';
+
+	/// en: 'One group for all selected courses'
+	String get one_group_for_all_selected_courses => 'One group for all selected courses';
+
+	/// en: 'Live timetable preview'
+	String get live_timetable_preview => 'Live timetable preview';
+
+	/// en: 'Select courses to preview the timetable.'
+	String get select_courses_to_preview_the_timetable => 'Select courses to preview the timetable.';
+
+	/// en: 'No published timetable is available for this combination yet.'
+	String get no_published_timetable_is_available_for_this_combination_yet => 'No published timetable is available for this combination yet.';
+
+	/// en: 'Published timetable conflict. Registration is blocked; contact academic affairs.'
+	String get published_timetable_conflict_registration_is_blocked_contact_academic_affairs => 'Published timetable conflict. Registration is blocked; contact academic affairs.';
+
+	/// en: 'Review registration'
+	String get review_registration => 'Review registration';
+
+	/// en: 'Confirmation is locked until the server-authorized priority window opens.'
+	String get confirmation_is_locked_until_the_server_authorized_priority_window => 'Confirmation is locked until the server-authorized priority window opens.';
+
+	/// en: 'Review before confirming'
+	String get review_before_confirming => 'Review before confirming';
+
+	/// en: 'Weekly timetable'
+	String get weekly_timetable => 'Weekly timetable';
+
+	/// en: 'Back to edit'
+	String get back_to_edit => 'Back to edit';
+
+	/// en: 'Confirming…'
+	String get confirming => 'Confirming…';
+
+	/// en: 'Confirm and lock'
+	String get confirm_and_lock => 'Confirm and lock';
+
+	/// en: 'Resolve the credit, capacity, or timetable requirement before confirmation.'
+	String get resolve_the_credit_capacity_or_timetable_requirement_before_confirmation => 'Resolve the credit, capacity, or timetable requirement before confirmation.';
+
+	/// en: 'Your GPA'
+	String get your_gpa => 'Your GPA';
+
+	/// en: 'Pending publication'
+	String get pending_publication => 'Pending publication';
+
+	/// en: 'Priority tier'
+	String get priority_tier => 'Priority tier';
+
+	/// en: 'Opens'
+	String get opens => 'Opens';
+
+	/// en: 'Closes'
+	String get closes => 'Closes';
+
+	/// en: 'class'
+	String get class_activity => 'class';
+}
+
+// Path: ui.about
+class TranslationsUiAboutEn {
+	TranslationsUiAboutEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Developed and led by Axe under GT'
+	String get developed_and_led_by_axe_under_gt => 'Developed and led by Axe under GT';
+
+	/// en: 'Flutter / Dart'
+	String get flutter_dart => 'Flutter / Dart';
+
+	/// en: 'Supabase'
+	String get supabase => 'Supabase';
+
+	/// en: '© 2026 GT. All rights reserved.'
+	String get copyright_2026_gt_all_rights_reserved => '© 2026 GT. All rights reserved.';
+
+	/// en: 'v1.0.0'
+	String get v1_0_0 => 'v1.0.0';
+}
+
+// Path: ui.horus_app
+class TranslationsUiHorusAppEn {
+	TranslationsUiHorusAppEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Horus'
+	String get horus => 'Horus';
+}
+
+// Path: ui.digital_id_theme_repository
+class TranslationsUiDigitalIdThemeRepositoryEn {
+	TranslationsUiDigitalIdThemeRepositoryEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Applied Health Sciences'
+	String get applied_health_sciences => 'Applied Health Sciences';
+
+	/// en: 'Business Admin'
+	String get business_admin => 'Business Admin';
+
+	/// en: 'Dentistry'
+	String get dentistry => 'Dentistry';
+
+	/// en: 'Engineering'
+	String get engineering => 'Engineering';
+
+	/// en: 'Fine Arts'
+	String get fine_arts => 'Fine Arts';
+
+	/// en: 'Human Medicine'
+	String get human_medicine => 'Human Medicine';
+
+	/// en: 'Languages & Translation'
+	String get languages_translation => 'Languages & Translation';
+
+	/// en: 'Pharmacy'
+	String get pharmacy => 'Pharmacy';
+
+	/// en: 'Physical Therapy'
+	String get physical_therapy => 'Physical Therapy';
+
+	/// en: 'Medical Laboratories'
+	String get medical_laboratories => 'Medical Laboratories';
+
+	/// en: 'Radiology & Imaging'
+	String get radiology_imaging => 'Radiology & Imaging';
+
+	/// en: 'Respiratory Care'
+	String get respiratory_care => 'Respiratory Care';
+
+	/// en: 'Dental Prosthetics'
+	String get dental_prosthetics => 'Dental Prosthetics';
+
+	/// en: 'Health Admin'
+	String get health_admin => 'Health Admin';
+
+	/// en: 'Management'
+	String get management => 'Management';
+
+	/// en: 'Accounting (EN)'
+	String get accounting_en => 'Accounting (EN)';
+
+	/// en: 'Business (EN)'
+	String get business_en => 'Business (EN)';
+
+	/// en: 'Basic Dental Sciences'
+	String get basic_dental_sciences => 'Basic Dental Sciences';
+
+	/// en: 'Clinical Sciences'
+	String get clinical_sciences => 'Clinical Sciences';
+
+	/// en: 'Oral Surgery'
+	String get oral_surgery => 'Oral Surgery';
+
+	/// en: 'Orthodontics'
+	String get orthodontics => 'Orthodontics';
+
+	/// en: 'Periodontology'
+	String get periodontology => 'Periodontology';
+
+	/// en: 'Endodontics'
+	String get endodontics => 'Endodontics';
+
+	/// en: 'Architecture'
+	String get architecture => 'Architecture';
+
+	/// en: 'Mechanical Eng'
+	String get mechanical_eng => 'Mechanical Eng';
+
+	/// en: 'Electrical Eng'
+	String get electrical_eng => 'Electrical Eng';
+
+	/// en: 'AI Engineering'
+	String get ai_engineering => 'AI Engineering';
+
+	/// en: 'Interior Design'
+	String get interior_design => 'Interior Design';
+
+	/// en: 'Furniture Design'
+	String get furniture_design => 'Furniture Design';
+
+	/// en: 'Graphic Arts'
+	String get graphic_arts => 'Graphic Arts';
+
+	/// en: 'Animation'
+	String get animation => 'Animation';
+
+	/// en: 'Histology'
+	String get histology => 'Histology';
+
+	/// en: 'Anatomy'
+	String get anatomy => 'Anatomy';
+
+	/// en: 'Physiology'
+	String get physiology => 'Physiology';
+
+	/// en: 'Microbiology'
+	String get microbiology => 'Microbiology';
+
+	/// en: 'Forensic Medicine'
+	String get forensic_medicine => 'Forensic Medicine';
+
+	/// en: 'Public Health'
+	String get public_health => 'Public Health';
+
+	/// en: 'English Program'
+	String get english_program => 'English Program';
+
+	/// en: 'German Program'
+	String get german_program => 'German Program';
+
+	/// en: 'Chinese Program'
+	String get chinese_program => 'Chinese Program';
+
+	/// en: 'French Dept'
+	String get french_dept => 'French Dept';
+
+	/// en: 'Translation'
+	String get translation => 'Translation';
+
+	/// en: 'Pharma Chemistry'
+	String get pharma_chemistry => 'Pharma Chemistry';
+
+	/// en: 'Pharmacology'
+	String get pharmacology => 'Pharmacology';
+
+	/// en: 'Pharma Micro'
+	String get pharma_micro => 'Pharma Micro';
+
+	/// en: 'Pharma Tech'
+	String get pharma_tech => 'Pharma Tech';
+
+	/// en: 'Internal Medicine'
+	String get internal_medicine => 'Internal Medicine';
+
+	/// en: 'Women Health'
+	String get women_health => 'Women Health';
+
+	/// en: 'Surgery/Derma'
+	String get surgery_derma => 'Surgery/Derma';
+
+	/// en: 'Orthopedics'
+	String get orthopedics => 'Orthopedics';
+
+	/// en: 'Neurology'
+	String get neurology => 'Neurology';
+
+	/// en: 'Pediatrics'
+	String get pediatrics => 'Pediatrics';
+
+	/// en: 'Biomedical Computing'
+	String get biomedical_computing => 'Biomedical Computing';
+
+	/// en: 'Data Science'
+	String get data_science => 'Data Science';
+
+	/// en: 'Robotics'
+	String get robotics => 'Robotics';
+}
+
+// Path: ui.formats
+class TranslationsUiFormatsEn {
+	TranslationsUiFormatsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: '${value1} (${value2} seats)'
+	String section_seats({required Object value1, required Object value2}) => '${value1} (${value2} seats)';
+
+	/// en: '${value} minutes'
+	String duration_minutes({required Object value}) => '${value} minutes';
+
+	/// en: 'Selected: ${value1}–${value2}'
+	String selected_time({required Object value1, required Object value2}) => 'Selected: ${value1}–${value2}';
+
+	/// en: 'Opens: ${value}'
+	String opens_at({required Object value}) => 'Opens: ${value}';
+
+	/// en: 'Closes: ${value}'
+	String closes_at({required Object value}) => 'Closes: ${value}';
+
+	/// en: 'Tier ${value}'
+	String priority_tier({required Object value}) => 'Tier ${value}';
+
+	/// en: 'Unavailable · ${value1}–${value2}'
+	String unavailable_time({required Object value1, required Object value2}) => 'Unavailable · ${value1}–${value2}';
+
+	/// en: 'OUT OF ${value}'
+	String out_of({required Object value}) => 'OUT OF ${value}';
+
+	/// en: '${value} students'
+	String student_count({required Object value}) => '${value} students';
+
+	/// en: 'Action: ${value}'
+	String staff_action({required Object value}) => 'Action: ${value}';
+
+	/// en: '${value} EGP'
+	String invoice_amount({required Object value}) => '${value} EGP';
+
+	/// en: 'ID: ${value}'
+	String student_identifier({required Object value}) => 'ID: ${value}';
+
+	/// en: '${value} EGP'
+	String balance_amount({required Object value}) => '${value} EGP';
+
+	/// en: 'Priority registration opens in ${value}'
+	String priority_opens_in({required Object value}) => 'Priority registration opens in ${value}';
+
+	/// en: '${value} seats remaining'
+	String remaining_seats({required Object value}) => '${value} seats remaining';
+
+	/// en: 'Selected credits: ${value1} / ${value2} (minimum 9)'
+	String selected_credits({required Object value1, required Object value2}) => 'Selected credits: ${value1} / ${value2} (minimum 9)';
+
+	/// en: 'Semester: ${value}'
+	String semester_label({required Object value}) => 'Semester: ${value}';
+
+	/// en: 'Main Group: ${value1} • Section: ${value2}'
+	String selected_group_section({required Object value1, required Object value2}) => 'Main Group: ${value1}  •  Section: ${value2}';
+
+	/// en: 'Allowed credits: 9–${value1} • Selected: ${value2}'
+	String allowed_credits({required Object value1, required Object value2}) => 'Allowed credits: 9–${value1}  •  Selected: ${value2}';
+
+	/// en: 'Capacity: ${value1}/${value2} • ${value3} seats remaining'
+	String capacity_remaining({required Object value1, required Object value2, required Object value3}) => 'Capacity: ${value1}/${value2}  •  ${value3} seats remaining';
+
+	/// en: '${value1} — ${value2} (${value3} cr) · ${value4}/${value5}'
+	String course_registration_summary({required Object value1, required Object value2, required Object value3, required Object value4, required Object value5}) => '${value1} — ${value2} (${value3} cr) · ${value4}/${value5}';
+
+	/// en: '${value} credit hours'
+	String credit_hours({required Object value}) => '${value} credit hours';
+
+	/// en: '🔒 Required: ${value1} — ${value2}'
+	String prerequisite_required({required Object value1, required Object value2}) => '🔒 Required: ${value1} — ${value2}';
+
+	/// en: 'Professor: ${value}'
+	String professor_name({required Object value}) => 'Professor: ${value}';
+
+	/// en: 'TA: ${value}'
+	String teaching_assistant_name({required Object value}) => 'TA: ${value}';
+
+	/// en: 'SYSTEM ALERT: ${value}'
+	String system_alert({required Object value}) => 'SYSTEM ALERT: ${value}';
+}
+
+// Path: ui.horus_top_bar
+class TranslationsUiHorusTopBarEn {
+	TranslationsUiHorusTopBarEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'H'
+	String get h => 'H';
+}
+
+// Path: ui.privacy
+class TranslationsUiPrivacyEn {
+	TranslationsUiPrivacyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final TranslationsUiPrivacyCollectionEn collection = TranslationsUiPrivacyCollectionEn.internal(_root);
+	late final TranslationsUiPrivacyUsageEn usage = TranslationsUiPrivacyUsageEn.internal(_root);
+	late final TranslationsUiPrivacySecurityEn security = TranslationsUiPrivacySecurityEn.internal(_root);
+	late final TranslationsUiPrivacySharingEn sharing = TranslationsUiPrivacySharingEn.internal(_root);
+	late final TranslationsUiPrivacyRightsEn rights = TranslationsUiPrivacyRightsEn.internal(_root);
+	late final TranslationsUiPrivacyContactEn contact = TranslationsUiPrivacyContactEn.internal(_root);
+
+	/// en: '© 2026 Horus University'
+	String get copyright => '© 2026 Horus University';
+}
+
+// Path: ui.route_recovery
+class TranslationsUiRouteRecoveryEn {
+	TranslationsUiRouteRecoveryEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'This link needs to be opened from Horus.'
+	String get message => 'This link needs to be opened from Horus.';
+
+	/// en: 'Return to Horus'
+	String get return_to_horus => 'Return to Horus';
+}
+
+// Path: reference_copy.colleges
+class TranslationsReferenceCopyCollegesEn {
+	TranslationsReferenceCopyCollegesEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final TranslationsReferenceCopyCollegesDentistryEn dentistry = TranslationsReferenceCopyCollegesDentistryEn.internal(_root);
+	late final TranslationsReferenceCopyCollegesPharmacyEn pharmacy = TranslationsReferenceCopyCollegesPharmacyEn.internal(_root);
+	late final TranslationsReferenceCopyCollegesEngineeringEn engineering = TranslationsReferenceCopyCollegesEngineeringEn.internal(_root);
+	late final TranslationsReferenceCopyCollegesPtEn pt = TranslationsReferenceCopyCollegesPtEn.internal(_root);
+	late final TranslationsReferenceCopyCollegesBusinessEn business = TranslationsReferenceCopyCollegesBusinessEn.internal(_root);
+	late final TranslationsReferenceCopyCollegesArtsEn arts = TranslationsReferenceCopyCollegesArtsEn.internal(_root);
+	late final TranslationsReferenceCopyCollegesMedicineEn medicine = TranslationsReferenceCopyCollegesMedicineEn.internal(_root);
+	late final TranslationsReferenceCopyCollegesHealthEn health = TranslationsReferenceCopyCollegesHealthEn.internal(_root);
+	late final TranslationsReferenceCopyCollegesAiEn ai = TranslationsReferenceCopyCollegesAiEn.internal(_root);
+	late final TranslationsReferenceCopyCollegesLinguisticsEn linguistics = TranslationsReferenceCopyCollegesLinguisticsEn.internal(_root);
+}
+
+// Path: reference_copy.identity
+class TranslationsReferenceCopyIdentityEn {
+	TranslationsReferenceCopyIdentityEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+	late final TranslationsReferenceCopyIdentityAppliedHealthEn applied_health = TranslationsReferenceCopyIdentityAppliedHealthEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityMedicalLaboratoriesTechnologyEn medical_laboratories_technology = TranslationsReferenceCopyIdentityMedicalLaboratoriesTechnologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityRadiologyAndImagingTechnologyEn radiology_and_imaging_technology = TranslationsReferenceCopyIdentityRadiologyAndImagingTechnologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityRespiratoryCareTechnologyEn respiratory_care_technology = TranslationsReferenceCopyIdentityRespiratoryCareTechnologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityDentalProstheticsTechnologyEn dental_prosthetics_technology = TranslationsReferenceCopyIdentityDentalProstheticsTechnologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityHealthAdministrationAndInformaticsTechnologyEn health_administration_and_informatics_technology = TranslationsReferenceCopyIdentityHealthAdministrationAndInformaticsTechnologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityBusinessEn business = TranslationsReferenceCopyIdentityBusinessEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityAccountingEn accounting = TranslationsReferenceCopyIdentityAccountingEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityBusinessManagementEn business_management = TranslationsReferenceCopyIdentityBusinessManagementEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityEconomicsEn economics = TranslationsReferenceCopyIdentityEconomicsEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityMarketingEn marketing = TranslationsReferenceCopyIdentityMarketingEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityAccountingEnglishEn accounting_english = TranslationsReferenceCopyIdentityAccountingEnglishEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityBusinessEnglishEn business_english = TranslationsReferenceCopyIdentityBusinessEnglishEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityDentistryEn dentistry = TranslationsReferenceCopyIdentityDentistryEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityBasicDentalSciencesEn basic_dental_sciences = TranslationsReferenceCopyIdentityBasicDentalSciencesEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityBasicMedicalClinicalSciencesEn basic_medical_clinical_sciences = TranslationsReferenceCopyIdentityBasicMedicalClinicalSciencesEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityOralMaxillofacialSurgeryEn oral_maxillofacial_surgery = TranslationsReferenceCopyIdentityOralMaxillofacialSurgeryEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityOrthodonticsPediatricDentistryEn orthodontics_pediatric_dentistry = TranslationsReferenceCopyIdentityOrthodonticsPediatricDentistryEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPeriodontologyOralMedicineEn periodontology_oral_medicine = TranslationsReferenceCopyIdentityPeriodontologyOralMedicineEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityProsthodonticsEn prosthodontics = TranslationsReferenceCopyIdentityProsthodonticsEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityConservativeEndodonticsEn conservative_endodontics = TranslationsReferenceCopyIdentityConservativeEndodonticsEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityEngineeringEn engineering = TranslationsReferenceCopyIdentityEngineeringEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityArchitecturalEngineeringEn architectural_engineering = TranslationsReferenceCopyIdentityArchitecturalEngineeringEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityBasicSciencesEngEn basic_sciences_eng = TranslationsReferenceCopyIdentityBasicSciencesEngEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityCivilEngineeringEn civil_engineering = TranslationsReferenceCopyIdentityCivilEngineeringEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityMechanicalEngineeringEn mechanical_engineering = TranslationsReferenceCopyIdentityMechanicalEngineeringEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityElectricalEngineeringEn electrical_engineering = TranslationsReferenceCopyIdentityElectricalEngineeringEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityArtificialIntelligenceEngineeringEn artificial_intelligence_engineering = TranslationsReferenceCopyIdentityArtificialIntelligenceEngineeringEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityFineArtsEn fine_arts = TranslationsReferenceCopyIdentityFineArtsEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityInteriorDesignArchitectureEn interior_design_architecture = TranslationsReferenceCopyIdentityInteriorDesignArchitectureEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityFurnitureDesignProductionEn furniture_design_production = TranslationsReferenceCopyIdentityFurnitureDesignProductionEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityGraphicDigitalArtsEn graphic_digital_arts = TranslationsReferenceCopyIdentityGraphicDigitalArtsEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityAnimationMultimediaEn animation_multimedia = TranslationsReferenceCopyIdentityAnimationMultimediaEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityMedicineEn medicine = TranslationsReferenceCopyIdentityMedicineEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityMedicalEducationEn medical_education = TranslationsReferenceCopyIdentityMedicalEducationEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityHistologyCellBiologyEn histology_cell_biology = TranslationsReferenceCopyIdentityHistologyCellBiologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityHumanAnatomyEmbryologyEn human_anatomy_embryology = TranslationsReferenceCopyIdentityHumanAnatomyEmbryologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityMedicalPhysiologyEn medical_physiology = TranslationsReferenceCopyIdentityMedicalPhysiologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityMedicalMicrobiologyImmunologyEn medical_microbiology_immunology = TranslationsReferenceCopyIdentityMedicalMicrobiologyImmunologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityForensicMedicineToxicologyEn forensic_medicine_toxicology = TranslationsReferenceCopyIdentityForensicMedicineToxicologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityCommunityMedicinePublicHealthEn community_medicine_public_health = TranslationsReferenceCopyIdentityCommunityMedicinePublicHealthEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityBiochemistryEn biochemistry = TranslationsReferenceCopyIdentityBiochemistryEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPathologyEn pathology = TranslationsReferenceCopyIdentityPathologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityLinguisticsEn linguistics = TranslationsReferenceCopyIdentityLinguisticsEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityEnglishProgramEn english_program = TranslationsReferenceCopyIdentityEnglishProgramEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityGermanProgramEn german_program = TranslationsReferenceCopyIdentityGermanProgramEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityChineseProgramEn chinese_program = TranslationsReferenceCopyIdentityChineseProgramEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityFrenchDepartmentEn french_department = TranslationsReferenceCopyIdentityFrenchDepartmentEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityTranslationDepartmentEn translation_department = TranslationsReferenceCopyIdentityTranslationDepartmentEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPharmacyEn pharmacy = TranslationsReferenceCopyIdentityPharmacyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityClinicalPharmacyEn clinical_pharmacy = TranslationsReferenceCopyIdentityClinicalPharmacyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPharmaceuticalChemistryEn pharmaceutical_chemistry = TranslationsReferenceCopyIdentityPharmaceuticalChemistryEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPharmacologyBiochemistryEn pharmacology_biochemistry = TranslationsReferenceCopyIdentityPharmacologyBiochemistryEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPharmacognosyEn pharmacognosy = TranslationsReferenceCopyIdentityPharmacognosyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPharmMicrobiologyImmunologyEn pharm_microbiology_immunology = TranslationsReferenceCopyIdentityPharmMicrobiologyImmunologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPharmaceuticalTechnologyEn pharmaceutical_technology = TranslationsReferenceCopyIdentityPharmaceuticalTechnologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPharmacyPracticeEn pharmacy_practice = TranslationsReferenceCopyIdentityPharmacyPracticeEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPhysicalTherapyEn physical_therapy = TranslationsReferenceCopyIdentityPhysicalTherapyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPtBasicSciencesEn pt_basic_sciences = TranslationsReferenceCopyIdentityPtBasicSciencesEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityBiomechanicsEn biomechanics = TranslationsReferenceCopyIdentityBiomechanicsEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPtInternalMedicineEn pt_internal_medicine = TranslationsReferenceCopyIdentityPtInternalMedicineEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPtWomensHealthEn pt_womens_health = TranslationsReferenceCopyIdentityPtWomensHealthEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPtSurgeryDermatologyEn pt_surgery_dermatology = TranslationsReferenceCopyIdentityPtSurgeryDermatologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPtOrthopedicsEn pt_orthopedics = TranslationsReferenceCopyIdentityPtOrthopedicsEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPtNeurologyEn pt_neurology = TranslationsReferenceCopyIdentityPtNeurologyEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityPtPediatricsEn pt_pediatrics = TranslationsReferenceCopyIdentityPtPediatricsEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityAiEn ai = TranslationsReferenceCopyIdentityAiEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityAiBiomedicalComputingEn ai_biomedical_computing = TranslationsReferenceCopyIdentityAiBiomedicalComputingEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityAiCybersecurityEn ai_cybersecurity = TranslationsReferenceCopyIdentityAiCybersecurityEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityAiDataScienceEn ai_data_science = TranslationsReferenceCopyIdentityAiDataScienceEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityAiRoboticsEn ai_robotics = TranslationsReferenceCopyIdentityAiRoboticsEn.internal(_root);
+	late final TranslationsReferenceCopyIdentityAiSmartSystemsEn ai_smart_systems = TranslationsReferenceCopyIdentityAiSmartSystemsEn.internal(_root);
+}
+
 // Path: onboarding.style.classic
 class TranslationsOnboardingStyleClassicEn {
 	TranslationsOnboardingStyleClassicEn.internal(this._root);
@@ -5062,6 +6255,1826 @@ class TranslationsTranscriptCourseStatusEn {
 	String get transferred => 'Transferred';
 }
 
+// Path: ui.privacy.collection
+class TranslationsUiPrivacyCollectionEn {
+	TranslationsUiPrivacyCollectionEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Information We Collect'
+	String get title => 'Information We Collect';
+
+	/// en: 'We collect personal information including your name, email address, student/staff ID, phone number, and academic records. This data is necessary to provide university services through the Horus application.'
+	String get content => 'We collect personal information including your name, email address, student/staff ID, phone number, and academic records. This data is necessary to provide university services through the Horus application.';
+}
+
+// Path: ui.privacy.usage
+class TranslationsUiPrivacyUsageEn {
+	TranslationsUiPrivacyUsageEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'How We Use Your Data'
+	String get title => 'How We Use Your Data';
+
+	/// en: 'Your information is used to: manage your academic records, facilitate course registration and enrollment, process financial transactions, send notifications about academic events, and provide access to university resources.'
+	String get content => 'Your information is used to: manage your academic records, facilitate course registration and enrollment, process financial transactions, send notifications about academic events, and provide access to university resources.';
+}
+
+// Path: ui.privacy.security
+class TranslationsUiPrivacySecurityEn {
+	TranslationsUiPrivacySecurityEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Data Security'
+	String get title => 'Data Security';
+
+	/// en: 'We implement industry-standard security measures including encryption, secure authentication via Supabase, and row-level security on all database tables. Your data is stored securely and access is restricted based on your role.'
+	String get content => 'We implement industry-standard security measures including encryption, secure authentication via Supabase, and row-level security on all database tables. Your data is stored securely and access is restricted based on your role.';
+}
+
+// Path: ui.privacy.sharing
+class TranslationsUiPrivacySharingEn {
+	TranslationsUiPrivacySharingEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Data Sharing'
+	String get title => 'Data Sharing';
+
+	/// en: 'We do not sell or share your personal information with third parties. Your data may be shared with authorized university personnel (faculty, administration) only as necessary to provide academic services.'
+	String get content => 'We do not sell or share your personal information with third parties. Your data may be shared with authorized university personnel (faculty, administration) only as necessary to provide academic services.';
+}
+
+// Path: ui.privacy.rights
+class TranslationsUiPrivacyRightsEn {
+	TranslationsUiPrivacyRightsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Your Rights'
+	String get title => 'Your Rights';
+
+	/// en: 'You have the right to: view your personal data, request corrections, export your data, and request deletion of your account. Contact the university administration for any data-related requests.'
+	String get content => 'You have the right to: view your personal data, request corrections, export your data, and request deletion of your account. Contact the university administration for any data-related requests.';
+}
+
+// Path: ui.privacy.contact
+class TranslationsUiPrivacyContactEn {
+	TranslationsUiPrivacyContactEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Contact Us'
+	String get title => 'Contact Us';
+
+	/// en: 'For privacy-related inquiries, contact us at: privacy@horus.edu.eg Horus University El-Horreya, Cairo, Egypt'
+	String get content => 'For privacy-related inquiries, contact us at: privacy@horus.edu.eg\nHorus University\nEl-Horreya, Cairo, Egypt';
+}
+
+// Path: reference_copy.colleges.dentistry
+class TranslationsReferenceCopyCollegesDentistryEn {
+	TranslationsReferenceCopyCollegesDentistryEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Faculty of Dentistry'
+	String get name_en => 'Faculty of Dentistry';
+
+	/// en: 'كلية طب الفم والأسنان'
+	String get name_ar => 'كلية طب الفم والأسنان';
+
+	late final TranslationsReferenceCopyCollegesDentistryAboutEn about = TranslationsReferenceCopyCollegesDentistryAboutEn.internal(_root);
+	List<String> get departments_ar => [
+		'قسم جراحة الفم والوجة والفكين',
+		'قسم التقويم وطب أسنان الأطفال',
+		'قسم أمراض اللثة وطب الفم',
+	];
+	List<String> get departments_en => [
+		'Oral and Maxillofacial Surgery',
+		'Orthodontics and Pediatric Dentistry',
+		'Periodontics and Oral Medicine',
+	];
+}
+
+// Path: reference_copy.colleges.pharmacy
+class TranslationsReferenceCopyCollegesPharmacyEn {
+	TranslationsReferenceCopyCollegesPharmacyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Faculty of Pharmacy'
+	String get name_en => 'Faculty of Pharmacy';
+
+	/// en: 'كلية الصيدلة'
+	String get name_ar => 'كلية الصيدلة';
+
+	late final TranslationsReferenceCopyCollegesPharmacyAboutEn about = TranslationsReferenceCopyCollegesPharmacyAboutEn.internal(_root);
+	List<String> get departments_ar => [
+		'قسم الكيمياء الصيدلية',
+		'قسم العقاقير',
+		'قسم الصيدلة الإكلينيكية',
+	];
+	List<String> get departments_en => [
+		'Pharmaceutical Chemistry',
+		'Pharmacognosy',
+		'Clinical Pharmacy',
+	];
+}
+
+// Path: reference_copy.colleges.engineering
+class TranslationsReferenceCopyCollegesEngineeringEn {
+	TranslationsReferenceCopyCollegesEngineeringEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Faculty of Engineering'
+	String get name_en => 'Faculty of Engineering';
+
+	/// en: 'كلية الهندسة'
+	String get name_ar => 'كلية الهندسة';
+
+	late final TranslationsReferenceCopyCollegesEngineeringAboutEn about = TranslationsReferenceCopyCollegesEngineeringAboutEn.internal(_root);
+	List<String> get departments_ar => [
+		'قسم الهندسة المعمارية',
+		'قسم الهندسة المدنية',
+		'قسم هندسة الذكاء الاصطناعي',
+	];
+	List<String> get departments_en => [
+		'Architectural Engineering',
+		'Civil Engineering',
+		'AI Engineering',
+	];
+}
+
+// Path: reference_copy.colleges.pt
+class TranslationsReferenceCopyCollegesPtEn {
+	TranslationsReferenceCopyCollegesPtEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Faculty of Physical Therapy'
+	String get name_en => 'Faculty of Physical Therapy';
+
+	/// en: 'كلية العلاج الطبيعي'
+	String get name_ar => 'كلية العلاج الطبيعي';
+
+	late final TranslationsReferenceCopyCollegesPtAboutEn about = TranslationsReferenceCopyCollegesPtAboutEn.internal(_root);
+	List<String> get departments_ar => [
+		'قسم الميكانيكا الحيوية',
+		'قسم العلاج الطبيعي لأمراض العظام',
+		'قسم العلاج الطبيعي للأعصاب',
+	];
+	List<String> get departments_en => [
+		'Biomechanics',
+		'Orthopedic PT',
+		'Neurological PT',
+	];
+}
+
+// Path: reference_copy.colleges.business
+class TranslationsReferenceCopyCollegesBusinessEn {
+	TranslationsReferenceCopyCollegesBusinessEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Faculty of Business'
+	String get name_en => 'Faculty of Business';
+
+	/// en: 'كلية إدارة الأعمال'
+	String get name_ar => 'كلية إدارة الأعمال';
+
+	late final TranslationsReferenceCopyCollegesBusinessAboutEn about = TranslationsReferenceCopyCollegesBusinessAboutEn.internal(_root);
+	List<String> get departments_ar => [
+		'قسم المحاسبة',
+		'قسم إدارة الأعمال',
+		'قسم الاقتصاد',
+	];
+	List<String> get departments_en => [
+		'Accounting',
+		'Business Management',
+		'Economics',
+	];
+}
+
+// Path: reference_copy.colleges.arts
+class TranslationsReferenceCopyCollegesArtsEn {
+	TranslationsReferenceCopyCollegesArtsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Faculty of Fine Arts'
+	String get name_en => 'Faculty of Fine Arts';
+
+	/// en: 'كلية الفنون الجميلة'
+	String get name_ar => 'كلية الفنون الجميلة';
+
+	late final TranslationsReferenceCopyCollegesArtsAboutEn about = TranslationsReferenceCopyCollegesArtsAboutEn.internal(_root);
+	List<String> get departments_ar => [
+		'برنامج العمارة الداخلية',
+		'برنامج الجرافيك والفنون الرقمية',
+		'برنامج الرسوم المتحركة',
+	];
+	List<String> get departments_en => [
+		'Interior Architecture',
+		'Graphics and Digital Arts',
+		'Animation',
+	];
+}
+
+// Path: reference_copy.colleges.medicine
+class TranslationsReferenceCopyCollegesMedicineEn {
+	TranslationsReferenceCopyCollegesMedicineEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Faculty of Human Medicine'
+	String get name_en => 'Faculty of Human Medicine';
+
+	/// en: 'كلية الطب البشري'
+	String get name_ar => 'كلية الطب البشري';
+
+	late final TranslationsReferenceCopyCollegesMedicineAboutEn about = TranslationsReferenceCopyCollegesMedicineAboutEn.internal(_root);
+	List<String> get departments_ar => [
+		'قسم التشريح البشري',
+		'قسم الكيمياء الحيوية',
+		'قسم علم الأمراض',
+	];
+	List<String> get departments_en => [
+		'Human Anatomy',
+		'Biochemistry',
+		'Pathology',
+	];
+}
+
+// Path: reference_copy.colleges.health
+class TranslationsReferenceCopyCollegesHealthEn {
+	TranslationsReferenceCopyCollegesHealthEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Faculty of Health Sciences'
+	String get name_en => 'Faculty of Health Sciences';
+
+	/// en: 'كلية تكنولوجيا العلوم الصحية'
+	String get name_ar => 'كلية تكنولوجيا العلوم الصحية';
+
+	late final TranslationsReferenceCopyCollegesHealthAboutEn about = TranslationsReferenceCopyCollegesHealthAboutEn.internal(_root);
+	List<String> get departments_ar => [
+		'تكنولوجيا المختبرات الطبية',
+		'تكنولوجيا الأشعة والتصوير',
+		'تكنولوجيا الرعاية التنفسية',
+	];
+	List<String> get departments_en => [
+		'Medical Lab Tech',
+		'Radiology and Imaging',
+		'Respiratory Care',
+	];
+}
+
+// Path: reference_copy.colleges.ai
+class TranslationsReferenceCopyCollegesAiEn {
+	TranslationsReferenceCopyCollegesAiEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Faculty of Artificial Intelligence'
+	String get name_en => 'Faculty of Artificial Intelligence';
+
+	/// en: 'كلية الذكاء الاصطناعي'
+	String get name_ar => 'كلية الذكاء الاصطناعي';
+
+	late final TranslationsReferenceCopyCollegesAiAboutEn about = TranslationsReferenceCopyCollegesAiAboutEn.internal(_root);
+	List<String> get departments_ar => [
+		'الحوسبة الطبية الحيوية',
+		'الأمن السيبراني',
+		'روبوتات وذكاء اصطناعي',
+	];
+	List<String> get departments_en => [
+		'Biomedical Computing',
+		'Cybersecurity',
+		'Robotics and AI',
+	];
+}
+
+// Path: reference_copy.colleges.linguistics
+class TranslationsReferenceCopyCollegesLinguisticsEn {
+	TranslationsReferenceCopyCollegesLinguisticsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Faculty of Linguistics'
+	String get name_en => 'Faculty of Linguistics';
+
+	/// en: 'كلية الألسن والترجمة'
+	String get name_ar => 'كلية الألسن والترجمة';
+
+	late final TranslationsReferenceCopyCollegesLinguisticsAboutEn about = TranslationsReferenceCopyCollegesLinguisticsAboutEn.internal(_root);
+	List<String> get departments_ar => [
+		'قسم اللغة الإنجليزية',
+		'قسم اللغة الألمانية',
+		'قسم اللغة الصينية',
+	];
+	List<String> get departments_en => [
+		'English Department',
+		'German Department',
+		'Chinese Department',
+	];
+}
+
+// Path: reference_copy.identity.applied_health
+class TranslationsReferenceCopyIdentityAppliedHealthEn {
+	TranslationsReferenceCopyIdentityAppliedHealthEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Applied Health'
+	String get name_en => 'Applied Health';
+
+	/// en: 'العلوم الصحية التطبيقية'
+	String get name_ar => 'العلوم الصحية التطبيقية';
+}
+
+// Path: reference_copy.identity.medical_laboratories_technology
+class TranslationsReferenceCopyIdentityMedicalLaboratoriesTechnologyEn {
+	TranslationsReferenceCopyIdentityMedicalLaboratoriesTechnologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Medical Labs'
+	String get name_en => 'Medical Labs';
+
+	/// en: 'تكنولوجيا المختبرات الطبية'
+	String get name_ar => 'تكنولوجيا المختبرات الطبية';
+}
+
+// Path: reference_copy.identity.radiology_and_imaging_technology
+class TranslationsReferenceCopyIdentityRadiologyAndImagingTechnologyEn {
+	TranslationsReferenceCopyIdentityRadiologyAndImagingTechnologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Radiology'
+	String get name_en => 'Radiology';
+
+	/// en: 'تكنولوجيا الأشعة والتصوير الطبي'
+	String get name_ar => 'تكنولوجيا الأشعة والتصوير الطبي';
+}
+
+// Path: reference_copy.identity.respiratory_care_technology
+class TranslationsReferenceCopyIdentityRespiratoryCareTechnologyEn {
+	TranslationsReferenceCopyIdentityRespiratoryCareTechnologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Respiratory Care'
+	String get name_en => 'Respiratory Care';
+
+	/// en: 'تكنولوجيا الرعاية التنفسية'
+	String get name_ar => 'تكنولوجيا الرعاية التنفسية';
+}
+
+// Path: reference_copy.identity.dental_prosthetics_technology
+class TranslationsReferenceCopyIdentityDentalProstheticsTechnologyEn {
+	TranslationsReferenceCopyIdentityDentalProstheticsTechnologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Dental Prosthetics'
+	String get name_en => 'Dental Prosthetics';
+
+	/// en: 'تكنولوجيا الاستعاضة الصناعية للأسنان'
+	String get name_ar => 'تكنولوجيا الاستعاضة الصناعية للأسنان';
+}
+
+// Path: reference_copy.identity.health_administration_and_informatics_technology
+class TranslationsReferenceCopyIdentityHealthAdministrationAndInformaticsTechnologyEn {
+	TranslationsReferenceCopyIdentityHealthAdministrationAndInformaticsTechnologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Health Admin'
+	String get name_en => 'Health Admin';
+
+	/// en: 'تكنولوجيا الإدارة الصحية والمعلوماتية'
+	String get name_ar => 'تكنولوجيا الإدارة الصحية والمعلوماتية';
+}
+
+// Path: reference_copy.identity.business
+class TranslationsReferenceCopyIdentityBusinessEn {
+	TranslationsReferenceCopyIdentityBusinessEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Business'
+	String get name_en => 'Business';
+
+	/// en: 'إدارة الأعمال'
+	String get name_ar => 'إدارة الأعمال';
+}
+
+// Path: reference_copy.identity.accounting
+class TranslationsReferenceCopyIdentityAccountingEn {
+	TranslationsReferenceCopyIdentityAccountingEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Accounting'
+	String get name_en => 'Accounting';
+
+	/// en: 'المحاسبة'
+	String get name_ar => 'المحاسبة';
+}
+
+// Path: reference_copy.identity.business_management
+class TranslationsReferenceCopyIdentityBusinessManagementEn {
+	TranslationsReferenceCopyIdentityBusinessManagementEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Management'
+	String get name_en => 'Management';
+
+	/// en: 'إدارة الأعمال'
+	String get name_ar => 'إدارة الأعمال';
+}
+
+// Path: reference_copy.identity.economics
+class TranslationsReferenceCopyIdentityEconomicsEn {
+	TranslationsReferenceCopyIdentityEconomicsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Economics'
+	String get name_en => 'Economics';
+
+	/// en: 'الاقتصاد'
+	String get name_ar => 'الاقتصاد';
+}
+
+// Path: reference_copy.identity.marketing
+class TranslationsReferenceCopyIdentityMarketingEn {
+	TranslationsReferenceCopyIdentityMarketingEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Marketing'
+	String get name_en => 'Marketing';
+
+	/// en: 'التسويق'
+	String get name_ar => 'التسويق';
+}
+
+// Path: reference_copy.identity.accounting_english
+class TranslationsReferenceCopyIdentityAccountingEnglishEn {
+	TranslationsReferenceCopyIdentityAccountingEnglishEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Accounting (EN)'
+	String get name_en => 'Accounting (EN)';
+
+	/// en: 'برنامج المحاسبة (الإنجليزية)'
+	String get name_ar => 'برنامج المحاسبة (الإنجليزية)';
+}
+
+// Path: reference_copy.identity.business_english
+class TranslationsReferenceCopyIdentityBusinessEnglishEn {
+	TranslationsReferenceCopyIdentityBusinessEnglishEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Business (EN)'
+	String get name_en => 'Business (EN)';
+
+	/// en: 'برنامج إدارة الأعمال (الإنجليزية)'
+	String get name_ar => 'برنامج إدارة الأعمال (الإنجليزية)';
+}
+
+// Path: reference_copy.identity.dentistry
+class TranslationsReferenceCopyIdentityDentistryEn {
+	TranslationsReferenceCopyIdentityDentistryEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Dentistry'
+	String get name_en => 'Dentistry';
+
+	/// en: 'طب الأسنان'
+	String get name_ar => 'طب الأسنان';
+}
+
+// Path: reference_copy.identity.basic_dental_sciences
+class TranslationsReferenceCopyIdentityBasicDentalSciencesEn {
+	TranslationsReferenceCopyIdentityBasicDentalSciencesEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Basic Dental'
+	String get name_en => 'Basic Dental';
+
+	/// en: 'العلوم الأساسية في طب الأسنان'
+	String get name_ar => 'العلوم الأساسية في طب الأسنان';
+}
+
+// Path: reference_copy.identity.basic_medical_clinical_sciences
+class TranslationsReferenceCopyIdentityBasicMedicalClinicalSciencesEn {
+	TranslationsReferenceCopyIdentityBasicMedicalClinicalSciencesEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Clinical Sciences'
+	String get name_en => 'Clinical Sciences';
+
+	/// en: 'العلوم الطبية والسريرية'
+	String get name_ar => 'العلوم الطبية والسريرية';
+}
+
+// Path: reference_copy.identity.oral_maxillofacial_surgery
+class TranslationsReferenceCopyIdentityOralMaxillofacialSurgeryEn {
+	TranslationsReferenceCopyIdentityOralMaxillofacialSurgeryEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Oral Surgery'
+	String get name_en => 'Oral Surgery';
+
+	/// en: 'جراحة الفم والوجه والفكين'
+	String get name_ar => 'جراحة الفم والوجه والفكين';
+}
+
+// Path: reference_copy.identity.orthodontics_pediatric_dentistry
+class TranslationsReferenceCopyIdentityOrthodonticsPediatricDentistryEn {
+	TranslationsReferenceCopyIdentityOrthodonticsPediatricDentistryEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Orthodontics'
+	String get name_en => 'Orthodontics';
+
+	/// en: 'تقويم الأسنان وطب الأطفال'
+	String get name_ar => 'تقويم الأسنان وطب الأطفال';
+}
+
+// Path: reference_copy.identity.periodontology_oral_medicine
+class TranslationsReferenceCopyIdentityPeriodontologyOralMedicineEn {
+	TranslationsReferenceCopyIdentityPeriodontologyOralMedicineEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Periodontology'
+	String get name_en => 'Periodontology';
+
+	/// en: 'طب أمراض اللثة والفم'
+	String get name_ar => 'طب أمراض اللثة والفم';
+}
+
+// Path: reference_copy.identity.prosthodontics
+class TranslationsReferenceCopyIdentityProsthodonticsEn {
+	TranslationsReferenceCopyIdentityProsthodonticsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Prosthodontics'
+	String get name_en => 'Prosthodontics';
+
+	/// en: 'الاستعاضة الصناعية'
+	String get name_ar => 'الاستعاضة الصناعية';
+}
+
+// Path: reference_copy.identity.conservative_endodontics
+class TranslationsReferenceCopyIdentityConservativeEndodonticsEn {
+	TranslationsReferenceCopyIdentityConservativeEndodonticsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Endodontics'
+	String get name_en => 'Endodontics';
+
+	/// en: 'العلاج التحفظي وعلاج الجذور'
+	String get name_ar => 'العلاج التحفظي وعلاج الجذور';
+}
+
+// Path: reference_copy.identity.engineering
+class TranslationsReferenceCopyIdentityEngineeringEn {
+	TranslationsReferenceCopyIdentityEngineeringEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Engineering'
+	String get name_en => 'Engineering';
+
+	/// en: 'الهندسة'
+	String get name_ar => 'الهندسة';
+}
+
+// Path: reference_copy.identity.architectural_engineering
+class TranslationsReferenceCopyIdentityArchitecturalEngineeringEn {
+	TranslationsReferenceCopyIdentityArchitecturalEngineeringEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Architecture'
+	String get name_en => 'Architecture';
+
+	/// en: 'الهندسة المعمارية'
+	String get name_ar => 'الهندسة المعمارية';
+}
+
+// Path: reference_copy.identity.basic_sciences_eng
+class TranslationsReferenceCopyIdentityBasicSciencesEngEn {
+	TranslationsReferenceCopyIdentityBasicSciencesEngEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Basic Sciences'
+	String get name_en => 'Basic Sciences';
+
+	/// en: 'العلوم الأساسية'
+	String get name_ar => 'العلوم الأساسية';
+}
+
+// Path: reference_copy.identity.civil_engineering
+class TranslationsReferenceCopyIdentityCivilEngineeringEn {
+	TranslationsReferenceCopyIdentityCivilEngineeringEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Civil Eng'
+	String get name_en => 'Civil Eng';
+
+	/// en: 'الهندسة المدنية'
+	String get name_ar => 'الهندسة المدنية';
+}
+
+// Path: reference_copy.identity.mechanical_engineering
+class TranslationsReferenceCopyIdentityMechanicalEngineeringEn {
+	TranslationsReferenceCopyIdentityMechanicalEngineeringEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Mechanical Eng'
+	String get name_en => 'Mechanical Eng';
+
+	/// en: 'الهندسة الميكانيكية'
+	String get name_ar => 'الهندسة الميكانيكية';
+}
+
+// Path: reference_copy.identity.electrical_engineering
+class TranslationsReferenceCopyIdentityElectricalEngineeringEn {
+	TranslationsReferenceCopyIdentityElectricalEngineeringEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Electrical Eng'
+	String get name_en => 'Electrical Eng';
+
+	/// en: 'الهندسة الكهربائية'
+	String get name_ar => 'الهندسة الكهربائية';
+}
+
+// Path: reference_copy.identity.artificial_intelligence_engineering
+class TranslationsReferenceCopyIdentityArtificialIntelligenceEngineeringEn {
+	TranslationsReferenceCopyIdentityArtificialIntelligenceEngineeringEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'AI Eng'
+	String get name_en => 'AI Eng';
+
+	/// en: 'هندسة الذكاء الاصطناعي'
+	String get name_ar => 'هندسة الذكاء الاصطناعي';
+}
+
+// Path: reference_copy.identity.fine_arts
+class TranslationsReferenceCopyIdentityFineArtsEn {
+	TranslationsReferenceCopyIdentityFineArtsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Fine Arts'
+	String get name_en => 'Fine Arts';
+
+	/// en: 'الفنون الجميلة'
+	String get name_ar => 'الفنون الجميلة';
+}
+
+// Path: reference_copy.identity.interior_design_architecture
+class TranslationsReferenceCopyIdentityInteriorDesignArchitectureEn {
+	TranslationsReferenceCopyIdentityInteriorDesignArchitectureEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Interior Design'
+	String get name_en => 'Interior Design';
+
+	/// en: 'التصميم الداخلي والعمارة'
+	String get name_ar => 'التصميم الداخلي والعمارة';
+}
+
+// Path: reference_copy.identity.furniture_design_production
+class TranslationsReferenceCopyIdentityFurnitureDesignProductionEn {
+	TranslationsReferenceCopyIdentityFurnitureDesignProductionEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Furniture Design'
+	String get name_en => 'Furniture Design';
+
+	/// en: 'تكنولوجيا تصميم وإنتاج الأثاث'
+	String get name_ar => 'تكنولوجيا تصميم وإنتاج الأثاث';
+}
+
+// Path: reference_copy.identity.graphic_digital_arts
+class TranslationsReferenceCopyIdentityGraphicDigitalArtsEn {
+	TranslationsReferenceCopyIdentityGraphicDigitalArtsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Graphic Arts'
+	String get name_en => 'Graphic Arts';
+
+	/// en: 'الجرافيك والفنون الرقمية'
+	String get name_ar => 'الجرافيك والفنون الرقمية';
+}
+
+// Path: reference_copy.identity.animation_multimedia
+class TranslationsReferenceCopyIdentityAnimationMultimediaEn {
+	TranslationsReferenceCopyIdentityAnimationMultimediaEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Animation'
+	String get name_en => 'Animation';
+
+	/// en: 'الرسوم المتحركة والوسائط المتعددة'
+	String get name_ar => 'الرسوم المتحركة والوسائط المتعددة';
+}
+
+// Path: reference_copy.identity.medicine
+class TranslationsReferenceCopyIdentityMedicineEn {
+	TranslationsReferenceCopyIdentityMedicineEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Medicine'
+	String get name_en => 'Medicine';
+
+	/// en: 'الطب البشري'
+	String get name_ar => 'الطب البشري';
+}
+
+// Path: reference_copy.identity.medical_education
+class TranslationsReferenceCopyIdentityMedicalEducationEn {
+	TranslationsReferenceCopyIdentityMedicalEducationEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Med Education'
+	String get name_en => 'Med Education';
+
+	/// en: 'التعليم الطبي'
+	String get name_ar => 'التعليم الطبي';
+}
+
+// Path: reference_copy.identity.histology_cell_biology
+class TranslationsReferenceCopyIdentityHistologyCellBiologyEn {
+	TranslationsReferenceCopyIdentityHistologyCellBiologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Histology'
+	String get name_en => 'Histology';
+
+	/// en: 'علم الأنسجة وبيولوجيا الخلية'
+	String get name_ar => 'علم الأنسجة وبيولوجيا الخلية';
+}
+
+// Path: reference_copy.identity.human_anatomy_embryology
+class TranslationsReferenceCopyIdentityHumanAnatomyEmbryologyEn {
+	TranslationsReferenceCopyIdentityHumanAnatomyEmbryologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Anatomy'
+	String get name_en => 'Anatomy';
+
+	/// en: 'التشريح البشري وعلم الأجنة'
+	String get name_ar => 'التشريح البشري وعلم الأجنة';
+}
+
+// Path: reference_copy.identity.medical_physiology
+class TranslationsReferenceCopyIdentityMedicalPhysiologyEn {
+	TranslationsReferenceCopyIdentityMedicalPhysiologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Physiology'
+	String get name_en => 'Physiology';
+
+	/// en: 'الفسيولوجيا الطبية'
+	String get name_ar => 'الفسيولوجيا الطبية';
+}
+
+// Path: reference_copy.identity.medical_microbiology_immunology
+class TranslationsReferenceCopyIdentityMedicalMicrobiologyImmunologyEn {
+	TranslationsReferenceCopyIdentityMedicalMicrobiologyImmunologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Microbiology'
+	String get name_en => 'Microbiology';
+
+	/// en: 'الميكروبيولوجيا والمناعة'
+	String get name_ar => 'الميكروبيولوجيا والمناعة';
+}
+
+// Path: reference_copy.identity.forensic_medicine_toxicology
+class TranslationsReferenceCopyIdentityForensicMedicineToxicologyEn {
+	TranslationsReferenceCopyIdentityForensicMedicineToxicologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Forensic'
+	String get name_en => 'Forensic';
+
+	/// en: 'الطب الشرعي والسموم'
+	String get name_ar => 'الطب الشرعي والسموم';
+}
+
+// Path: reference_copy.identity.community_medicine_public_health
+class TranslationsReferenceCopyIdentityCommunityMedicinePublicHealthEn {
+	TranslationsReferenceCopyIdentityCommunityMedicinePublicHealthEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Public Health'
+	String get name_en => 'Public Health';
+
+	/// en: 'طب المجتمع والصحة العامة'
+	String get name_ar => 'طب المجتمع والصحة العامة';
+}
+
+// Path: reference_copy.identity.biochemistry
+class TranslationsReferenceCopyIdentityBiochemistryEn {
+	TranslationsReferenceCopyIdentityBiochemistryEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Biochemistry'
+	String get name_en => 'Biochemistry';
+
+	/// en: 'الكيمياء الحيوية'
+	String get name_ar => 'الكيمياء الحيوية';
+}
+
+// Path: reference_copy.identity.pathology
+class TranslationsReferenceCopyIdentityPathologyEn {
+	TranslationsReferenceCopyIdentityPathologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pathology'
+	String get name_en => 'Pathology';
+
+	/// en: 'الباثولوجيا (علم الأمراض)'
+	String get name_ar => 'الباثولوجيا (علم الأمراض)';
+}
+
+// Path: reference_copy.identity.linguistics
+class TranslationsReferenceCopyIdentityLinguisticsEn {
+	TranslationsReferenceCopyIdentityLinguisticsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Linguistics'
+	String get name_en => 'Linguistics';
+
+	/// en: 'الألسن والترجمة'
+	String get name_ar => 'الألسن والترجمة';
+}
+
+// Path: reference_copy.identity.english_program
+class TranslationsReferenceCopyIdentityEnglishProgramEn {
+	TranslationsReferenceCopyIdentityEnglishProgramEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'English'
+	String get name_en => 'English';
+
+	/// en: 'برنامج اللغة الإنجليزية'
+	String get name_ar => 'برنامج اللغة الإنجليزية';
+}
+
+// Path: reference_copy.identity.german_program
+class TranslationsReferenceCopyIdentityGermanProgramEn {
+	TranslationsReferenceCopyIdentityGermanProgramEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'German'
+	String get name_en => 'German';
+
+	/// en: 'برنامج اللغة الألمانية'
+	String get name_ar => 'برنامج اللغة الألمانية';
+}
+
+// Path: reference_copy.identity.chinese_program
+class TranslationsReferenceCopyIdentityChineseProgramEn {
+	TranslationsReferenceCopyIdentityChineseProgramEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Chinese'
+	String get name_en => 'Chinese';
+
+	/// en: 'برنامج اللغة الصينية'
+	String get name_ar => 'برنامج اللغة الصينية';
+}
+
+// Path: reference_copy.identity.french_department
+class TranslationsReferenceCopyIdentityFrenchDepartmentEn {
+	TranslationsReferenceCopyIdentityFrenchDepartmentEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'French'
+	String get name_en => 'French';
+
+	/// en: 'قسم اللغة الفرنسية'
+	String get name_ar => 'قسم اللغة الفرنسية';
+}
+
+// Path: reference_copy.identity.translation_department
+class TranslationsReferenceCopyIdentityTranslationDepartmentEn {
+	TranslationsReferenceCopyIdentityTranslationDepartmentEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Translation'
+	String get name_en => 'Translation';
+
+	/// en: 'قسم الترجمة'
+	String get name_ar => 'قسم الترجمة';
+}
+
+// Path: reference_copy.identity.pharmacy
+class TranslationsReferenceCopyIdentityPharmacyEn {
+	TranslationsReferenceCopyIdentityPharmacyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pharmacy'
+	String get name_en => 'Pharmacy';
+
+	/// en: 'الصيدلة'
+	String get name_ar => 'الصيدلة';
+}
+
+// Path: reference_copy.identity.clinical_pharmacy
+class TranslationsReferenceCopyIdentityClinicalPharmacyEn {
+	TranslationsReferenceCopyIdentityClinicalPharmacyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Clinical Pharmacy'
+	String get name_en => 'Clinical Pharmacy';
+
+	/// en: 'الصيدلة الإكلينيكية'
+	String get name_ar => 'الصيدلة الإكلينيكية';
+}
+
+// Path: reference_copy.identity.pharmaceutical_chemistry
+class TranslationsReferenceCopyIdentityPharmaceuticalChemistryEn {
+	TranslationsReferenceCopyIdentityPharmaceuticalChemistryEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pharma Chem'
+	String get name_en => 'Pharma Chem';
+
+	/// en: 'الكيمياء الصيدلية'
+	String get name_ar => 'الكيمياء الصيدلية';
+}
+
+// Path: reference_copy.identity.pharmacology_biochemistry
+class TranslationsReferenceCopyIdentityPharmacologyBiochemistryEn {
+	TranslationsReferenceCopyIdentityPharmacologyBiochemistryEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pharmacology'
+	String get name_en => 'Pharmacology';
+
+	/// en: 'علم الأدوية والكيمياء الحيوية'
+	String get name_ar => 'علم الأدوية والكيمياء الحيوية';
+}
+
+// Path: reference_copy.identity.pharmacognosy
+class TranslationsReferenceCopyIdentityPharmacognosyEn {
+	TranslationsReferenceCopyIdentityPharmacognosyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pharmacognosy'
+	String get name_en => 'Pharmacognosy';
+
+	/// en: 'العقاقير'
+	String get name_ar => 'العقاقير';
+}
+
+// Path: reference_copy.identity.pharm_microbiology_immunology
+class TranslationsReferenceCopyIdentityPharmMicrobiologyImmunologyEn {
+	TranslationsReferenceCopyIdentityPharmMicrobiologyImmunologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Microbiology'
+	String get name_en => 'Microbiology';
+
+	/// en: 'الميكروبيولوجيا والمناعة'
+	String get name_ar => 'الميكروبيولوجيا والمناعة';
+}
+
+// Path: reference_copy.identity.pharmaceutical_technology
+class TranslationsReferenceCopyIdentityPharmaceuticalTechnologyEn {
+	TranslationsReferenceCopyIdentityPharmaceuticalTechnologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pharma Tech'
+	String get name_en => 'Pharma Tech';
+
+	/// en: 'التكنولوجيا الصيدلية'
+	String get name_ar => 'التكنولوجيا الصيدلية';
+}
+
+// Path: reference_copy.identity.pharmacy_practice
+class TranslationsReferenceCopyIdentityPharmacyPracticeEn {
+	TranslationsReferenceCopyIdentityPharmacyPracticeEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pharmacy Practice'
+	String get name_en => 'Pharmacy Practice';
+
+	/// en: 'الممارسة الصيدلية'
+	String get name_ar => 'الممارسة الصيدلية';
+}
+
+// Path: reference_copy.identity.physical_therapy
+class TranslationsReferenceCopyIdentityPhysicalTherapyEn {
+	TranslationsReferenceCopyIdentityPhysicalTherapyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Physical Therapy'
+	String get name_en => 'Physical Therapy';
+
+	/// en: 'العلاج الطبيعي'
+	String get name_ar => 'العلاج الطبيعي';
+}
+
+// Path: reference_copy.identity.pt_basic_sciences
+class TranslationsReferenceCopyIdentityPtBasicSciencesEn {
+	TranslationsReferenceCopyIdentityPtBasicSciencesEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Basic Sciences'
+	String get name_en => 'Basic Sciences';
+
+	/// en: 'العلوم الأساسية للعلاج الطبيعي'
+	String get name_ar => 'العلوم الأساسية للعلاج الطبيعي';
+}
+
+// Path: reference_copy.identity.biomechanics
+class TranslationsReferenceCopyIdentityBiomechanicsEn {
+	TranslationsReferenceCopyIdentityBiomechanicsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Biomechanics'
+	String get name_en => 'Biomechanics';
+
+	/// en: 'الميكانيكا الحيوية'
+	String get name_ar => 'الميكانيكا الحيوية';
+}
+
+// Path: reference_copy.identity.pt_internal_medicine
+class TranslationsReferenceCopyIdentityPtInternalMedicineEn {
+	TranslationsReferenceCopyIdentityPtInternalMedicineEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Internal Med'
+	String get name_en => 'Internal Med';
+
+	/// en: 'العلاج الطبيعي للباطنة والمسنين'
+	String get name_ar => 'العلاج الطبيعي للباطنة والمسنين';
+}
+
+// Path: reference_copy.identity.pt_womens_health
+class TranslationsReferenceCopyIdentityPtWomensHealthEn {
+	TranslationsReferenceCopyIdentityPtWomensHealthEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Womens Health'
+	String get name_en => 'Womens Health';
+
+	/// en: 'العلاج الطبيعي لصحة المرأة'
+	String get name_ar => 'العلاج الطبيعي لصحة المرأة';
+}
+
+// Path: reference_copy.identity.pt_surgery_dermatology
+class TranslationsReferenceCopyIdentityPtSurgeryDermatologyEn {
+	TranslationsReferenceCopyIdentityPtSurgeryDermatologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Surgery/Derma'
+	String get name_en => 'Surgery/Derma';
+
+	/// en: 'العلاج الطبيعي للجراحة والجلدية'
+	String get name_ar => 'العلاج الطبيعي للجراحة والجلدية';
+}
+
+// Path: reference_copy.identity.pt_orthopedics
+class TranslationsReferenceCopyIdentityPtOrthopedicsEn {
+	TranslationsReferenceCopyIdentityPtOrthopedicsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Orthopedics'
+	String get name_en => 'Orthopedics';
+
+	/// en: 'العلاج الطبيعي للعظام'
+	String get name_ar => 'العلاج الطبيعي للعظام';
+}
+
+// Path: reference_copy.identity.pt_neurology
+class TranslationsReferenceCopyIdentityPtNeurologyEn {
+	TranslationsReferenceCopyIdentityPtNeurologyEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Neurology'
+	String get name_en => 'Neurology';
+
+	/// en: 'العلاج الطبيعي للجهاز العصبي'
+	String get name_ar => 'العلاج الطبيعي للجهاز العصبي';
+}
+
+// Path: reference_copy.identity.pt_pediatrics
+class TranslationsReferenceCopyIdentityPtPediatricsEn {
+	TranslationsReferenceCopyIdentityPtPediatricsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Pediatrics'
+	String get name_en => 'Pediatrics';
+
+	/// en: 'العلاج الطبيعي للأطفال'
+	String get name_ar => 'العلاج الطبيعي للأطفال';
+}
+
+// Path: reference_copy.identity.ai
+class TranslationsReferenceCopyIdentityAiEn {
+	TranslationsReferenceCopyIdentityAiEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Artificial Intelligence'
+	String get name_en => 'Artificial Intelligence';
+
+	/// en: 'الذكاء الاصطناعي'
+	String get name_ar => 'الذكاء الاصطناعي';
+}
+
+// Path: reference_copy.identity.ai_biomedical_computing
+class TranslationsReferenceCopyIdentityAiBiomedicalComputingEn {
+	TranslationsReferenceCopyIdentityAiBiomedicalComputingEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Biomedical AI'
+	String get name_en => 'Biomedical AI';
+
+	/// en: 'الحوسبة الحيوية الطبية'
+	String get name_ar => 'الحوسبة الحيوية الطبية';
+}
+
+// Path: reference_copy.identity.ai_cybersecurity
+class TranslationsReferenceCopyIdentityAiCybersecurityEn {
+	TranslationsReferenceCopyIdentityAiCybersecurityEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Cyber Security'
+	String get name_en => 'Cyber Security';
+
+	/// en: 'الأمن السيبراني الذكي'
+	String get name_ar => 'الأمن السيبراني الذكي';
+}
+
+// Path: reference_copy.identity.ai_data_science
+class TranslationsReferenceCopyIdentityAiDataScienceEn {
+	TranslationsReferenceCopyIdentityAiDataScienceEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Data Science'
+	String get name_en => 'Data Science';
+
+	/// en: 'الذكاء الاصطناعي وعلوم البيانات'
+	String get name_ar => 'الذكاء الاصطناعي وعلوم البيانات';
+}
+
+// Path: reference_copy.identity.ai_robotics
+class TranslationsReferenceCopyIdentityAiRoboticsEn {
+	TranslationsReferenceCopyIdentityAiRoboticsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Robotics'
+	String get name_en => 'Robotics';
+
+	/// en: 'الذكاء الاصطناعي للروبوتات'
+	String get name_ar => 'الذكاء الاصطناعي للروبوتات';
+}
+
+// Path: reference_copy.identity.ai_smart_systems
+class TranslationsReferenceCopyIdentityAiSmartSystemsEn {
+	TranslationsReferenceCopyIdentityAiSmartSystemsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Smart Systems'
+	String get name_en => 'Smart Systems';
+
+	/// en: 'الأنظمة الذكية'
+	String get name_ar => 'الأنظمة الذكية';
+}
+
+// Path: reference_copy.colleges.dentistry.about
+class TranslationsReferenceCopyCollegesDentistryAboutEn {
+	TranslationsReferenceCopyCollegesDentistryAboutEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'تعد الكلية واحدة من المؤسسات الرائدة في تعليم طب الأسنان في المنطقة، تهدف إلى إعداد أطباء أكفاء متميزين علمياً ومهارياً.'
+	String get origins_ar => 'تعد الكلية واحدة من المؤسسات الرائدة في تعليم طب الأسنان في المنطقة، تهدف إلى إعداد أطباء أكفاء متميزين علمياً ومهارياً.';
+
+	/// en: 'The faculty is one of the leading institutions in dental education in the region, aiming to prepare scientifically and skillfully distinguished competent doctors.'
+	String get origins_en => 'The faculty is one of the leading institutions in dental education in the region, aiming to prepare scientifically and skillfully distinguished competent doctors.';
+
+	/// en: 'ريادة تعليم طب الأسنان والبحث العلمي على المستويين المحلي والدولي.'
+	String get vision_ar => 'ريادة تعليم طب الأسنان والبحث العلمي على المستويين المحلي والدولي.';
+
+	/// en: 'Leadership in dental education and scientific research at the local and international levels.'
+	String get vision_en => 'Leadership in dental education and scientific research at the local and international levels.';
+
+	/// en: 'تقديم برامج تعليمية وبحثية متميزة تلبي احتياجات المجتمع وتواكب التطور العالمي.'
+	String get mission_ar => 'تقديم برامج تعليمية وبحثية متميزة تلبي احتياجات المجتمع وتواكب التطور العالمي.';
+
+	/// en: 'Providing distinguished educational and research programs that meet community needs and keep pace with global developments.'
+	String get mission_en => 'Providing distinguished educational and research programs that meet community needs and keep pace with global developments.';
+
+	List<String> get goals_ar => [
+		'تطوير المهارات السريرية للطلاب',
+		'تشجيع البحث العلمي المبتكر',
+		'خدمة المجتمع المحيط',
+	];
+	List<String> get goals_en => [
+		'Develop clinical skills for students',
+		'Encourage innovative scientific research',
+		'Serve the surrounding community',
+	];
+}
+
+// Path: reference_copy.colleges.pharmacy.about
+class TranslationsReferenceCopyCollegesPharmacyAboutEn {
+	TranslationsReferenceCopyCollegesPharmacyAboutEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'تسعى الكلية للتميز في مجال العلوم الصيدلية وتخريج صيادلة مؤهلين للمنافسة في سوق العمل.'
+	String get origins_ar => 'تسعى الكلية للتميز في مجال العلوم الصيدلية وتخريج صيادلة مؤهلين للمنافسة في سوق العمل.';
+
+	/// en: 'The college strives for excellence in pharmaceutical sciences and graduating pharmacists qualified to compete in the labor market.'
+	String get origins_en => 'The college strives for excellence in pharmaceutical sciences and graduating pharmacists qualified to compete in the labor market.';
+
+	/// en: 'أن تكون الكلية مركزاً عالمياً للبحث والتعليم الصيدلي.'
+	String get vision_ar => 'أن تكون الكلية مركزاً عالمياً للبحث والتعليم الصيدلي.';
+
+	/// en: 'To be an international center for pharmaceutical research and education.'
+	String get vision_en => 'To be an international center for pharmaceutical research and education.';
+
+	/// en: 'توفير بيئة تعليمية محفزة للإبداع والابتكار في مجال الدواء.'
+	String get mission_ar => 'توفير بيئة تعليمية محفزة للإبداع والابتكار في مجال الدواء.';
+
+	/// en: 'Providing a stimulating educational environment for creativity and innovation in the field of medicine.'
+	String get mission_en => 'Providing a stimulating educational environment for creativity and innovation in the field of medicine.';
+
+	List<String> get goals_ar => [
+		'تحسين جودة التعليم الصيدلي',
+		'دعم مشاريع البحث الدوائي',
+		'تحقيق المعايير الأكاديمية الدولية',
+	];
+	List<String> get goals_en => [
+		'Improve the quality of pharmaceutical education',
+		'Support drug research projects',
+		'Achieve international academic standards',
+	];
+}
+
+// Path: reference_copy.colleges.engineering.about
+class TranslationsReferenceCopyCollegesEngineeringAboutEn {
+	TranslationsReferenceCopyCollegesEngineeringAboutEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.'
+	String get origins_ar => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.';
+
+	/// en: 'Established to be a beacon for engineering sciences and advanced technology.'
+	String get origins_en => 'Established to be a beacon for engineering sciences and advanced technology.';
+
+	/// en: 'الريادة في الابتكار والحلول الهندسية المستدامة.'
+	String get vision_ar => 'الريادة في الابتكار والحلول الهندسية المستدامة.';
+
+	/// en: 'Leadership in innovation and sustainable engineering solutions.'
+	String get vision_en => 'Leadership in innovation and sustainable engineering solutions.';
+
+	/// en: 'تخريج مهندسين قادرين على محاكاة احتياجات الثورة الصناعية الرابعة.'
+	String get mission_ar => 'تخريج مهندسين قادرين على محاكاة احتياجات الثورة الصناعية الرابعة.';
+
+	/// en: 'Graduating engineers capable of simulating the needs of the fourth industrial revolution.'
+	String get mission_en => 'Graduating engineers capable of simulating the needs of the fourth industrial revolution.';
+
+	List<String> get goals_ar => [
+		'تعزيز الشراكات الصناعية',
+		'توفير تدريب ميداني متقدم',
+		'التميز في هندسة الذكاء الاصطناعي',
+	];
+	List<String> get goals_en => [
+		'Enhance industrial partnerships',
+		'Provide advanced field training',
+		'Excellence in AI Engineering',
+	];
+}
+
+// Path: reference_copy.colleges.pt.about
+class TranslationsReferenceCopyCollegesPtAboutEn {
+	TranslationsReferenceCopyCollegesPtAboutEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.'
+	String get origins_ar => 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.';
+
+	/// en: 'The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.'
+	String get origins_en => 'The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.';
+
+	/// en: 'الوصول للعالمية في خدمات التأهيل والبحث العلمي الحركي.'
+	String get vision_ar => 'الوصول للعالمية في خدمات التأهيل والبحث العلمي الحركي.';
+
+	/// en: 'Reach global levels in rehabilitation services and kinetic scientific research.'
+	String get vision_en => 'Reach global levels in rehabilitation services and kinetic scientific research.';
+
+	/// en: 'إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.'
+	String get mission_ar => 'إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.';
+
+	/// en: 'Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.'
+	String get mission_en => 'Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.';
+
+	List<String> get goals_ar => [
+		'تطوير برامج التأهيل الرياضي',
+		'تعزيز دور العيادات الخارجية',
+		'الارتقاء بالبحث العلمي الإكلينيكي',
+	];
+	List<String> get goals_en => [
+		'Develop sports rehabilitation programs',
+		'Enhance the role of outpatient clinics',
+		'Raise the level of clinical scientific research',
+	];
+}
+
+// Path: reference_copy.colleges.business.about
+class TranslationsReferenceCopyCollegesBusinessAboutEn {
+	TranslationsReferenceCopyCollegesBusinessAboutEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'كلية عصرية تهدف لتشكيل قادة المستقبل في عالم المال والأعمال.'
+	String get origins_ar => 'كلية عصرية تهدف لتشكيل قادة المستقبل في عالم المال والأعمال.';
+
+	/// en: 'A modern faculty aiming to shape future leaders in the world of finance and business.'
+	String get origins_en => 'A modern faculty aiming to shape future leaders in the world of finance and business.';
+
+	/// en: 'أن نكون الخيار الأول لتعليم الأعمال في مصر.'
+	String get vision_ar => 'أن نكون الخيار الأول لتعليم الأعمال في مصر.';
+
+	/// en: 'To be the first choice for business education in Egypt.'
+	String get vision_en => 'To be the first choice for business education in Egypt.';
+
+	/// en: 'دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.'
+	String get mission_ar => 'دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.';
+
+	/// en: 'Integrating theory with practical application through partnerships with the business sector.'
+	String get mission_en => 'Integrating theory with practical application through partnerships with the business sector.';
+
+	List<String> get goals_ar => [
+		'دعم ريادة الأعمال',
+		'تطوير المهارات القيادية',
+		'تحقيق التحول الرقمي الإداري',
+	];
+	List<String> get goals_en => [
+		'Support entrepreneurship',
+		'Develop leadership skills',
+		'Achieve administrative digital transformation',
+	];
+}
+
+// Path: reference_copy.colleges.arts.about
+class TranslationsReferenceCopyCollegesArtsAboutEn {
+	TranslationsReferenceCopyCollegesArtsAboutEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.'
+	String get origins_ar => 'أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.';
+
+	/// en: 'The university's newest faculty, focused on visual creativity and contemporary design.'
+	String get origins_en => 'The university\'s newest faculty, focused on visual creativity and contemporary design.';
+
+	/// en: 'مرجع فني رائد يجمع بين الأصالة والحداثة.'
+	String get vision_ar => 'مرجع فني رائد يجمع بين الأصالة والحداثة.';
+
+	/// en: 'A leading artistic reference combining authenticity and modernity.'
+	String get vision_en => 'A leading artistic reference combining authenticity and modernity.';
+
+	/// en: 'تحفيز الخيال وتوفير مساحات إبداعية للفنانين والمصممين الواعدين.'
+	String get mission_ar => 'تحفيز الخيال وتوفير مساحات إبداعية للفنانين والمصممين الواعدين.';
+
+	/// en: 'Stimulating imagination and providing creative spaces for promising artists and designers.'
+	String get mission_en => 'Stimulating imagination and providing creative spaces for promising artists and designers.';
+
+	List<String> get goals_ar => [
+		'تعزيز الذوق الفني العام',
+		'المشاركة في المعارض الدولية',
+		'دمج التكنولوجيا في الفنون الرقمية',
+	];
+	List<String> get goals_en => [
+		'Enhance general artistic taste',
+		'Participate in international exhibitions',
+		'Integrate technology into digital arts',
+	];
+}
+
+// Path: reference_copy.colleges.medicine.about
+class TranslationsReferenceCopyCollegesMedicineAboutEn {
+	TranslationsReferenceCopyCollegesMedicineAboutEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'نبض الجامعة الطبي، تسعى لإعداد أطباء بأعلى المستويات الكلينيكية.'
+	String get origins_ar => 'نبض الجامعة الطبي، تسعى لإعداد أطباء بأعلى المستويات الكلينيكية.';
+
+	/// en: 'The medical pulse of the university, aiming to prepare doctors with the highest clinical levels.'
+	String get origins_en => 'The medical pulse of the university, aiming to prepare doctors with the highest clinical levels.';
+
+	/// en: 'الريادة والتميز في التعليم الطبي والرعاية الصحية بجمهورية مصر العربية.'
+	String get vision_ar => 'الريادة والتميز في التعليم الطبي والرعاية الصحية بجمهورية مصر العربية.';
+
+	/// en: 'Leadership and excellence in medical education and healthcare in the Arab Republic of Egypt.'
+	String get vision_en => 'Leadership and excellence in medical education and healthcare in the Arab Republic of Egypt.';
+
+	/// en: 'تخريج أطباء أكفاء وباحثين متميزين ذو أخلاقيات مهنية عالية.'
+	String get mission_ar => 'تخريج أطباء أكفاء وباحثين متميزين ذو أخلاقيات مهنية عالية.';
+
+	/// en: 'Graduating competent doctors and distinguished researchers with high professional ethics.'
+	String get mission_en => 'Graduating competent doctors and distinguished researchers with high professional ethics.';
+
+	List<String> get goals_ar => [
+		'توفير تدريب طبي متميز',
+		'تطوير البحث العلمي الطبي',
+		'تحسين جودة حياة المجتمع',
+	];
+	List<String> get goals_en => [
+		'Provide distinguished medical training',
+		'Develop medical scientific research',
+		'Improve society\'s quality of life',
+	];
+}
+
+// Path: reference_copy.colleges.health.about
+class TranslationsReferenceCopyCollegesHealthAboutEn {
+	TranslationsReferenceCopyCollegesHealthAboutEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'تجمع بين التكنولوجيا والطب لتوفير كوادر تقنية طبية متخصصة.'
+	String get origins_ar => 'تجمع بين التكنولوجيا والطب لتوفير كوادر تقنية طبية متخصصة.';
+
+	/// en: 'Combines technology and medicine to provide specialized medical technical cadres.'
+	String get origins_en => 'Combines technology and medicine to provide specialized medical technical cadres.';
+
+	/// en: 'أن نكون الرواد في تكنولوجيا الرعاية الصحية الذكية.'
+	String get vision_ar => 'أن نكون الرواد في تكنولوجيا الرعاية الصحية الذكية.';
+
+	/// en: 'To be the pioneers in smart healthcare technology.'
+	String get vision_en => 'To be the pioneers in smart healthcare technology.';
+
+	/// en: 'توفير تعليم تقني عالي الجودة يدعم المنظومة الصحية.'
+	String get mission_ar => 'توفير تعليم تقني عالي الجودة يدعم المنظومة الصحية.';
+
+	/// en: 'Providing high-quality technical education that supports the health system.'
+	String get mission_en => 'Providing high-quality technical education that supports the health system.';
+
+	List<String> get goals_ar => [
+		'تحديث المعامل التكنولوجية',
+		'تطوير مهارات التشخيص بالصور',
+		'تعزيز الرعاية التنفسية',
+	];
+	List<String> get goals_en => [
+		'Update technological labs',
+		'Develop imaging diagnosis skills',
+		'Enhance respiratory care',
+	];
+}
+
+// Path: reference_copy.colleges.ai.about
+class TranslationsReferenceCopyCollegesAiAboutEn {
+	TranslationsReferenceCopyCollegesAiAboutEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'مركز الابتكار الرقمي، ترسم مستقبل التكنولوجيا في المنطقة.'
+	String get origins_ar => 'مركز الابتكار الرقمي، ترسم مستقبل التكنولوجيا في المنطقة.';
+
+	/// en: 'The Digital Innovation Hub, mapping the future of technology in the region.'
+	String get origins_en => 'The Digital Innovation Hub, mapping the future of technology in the region.';
+
+	/// en: 'صناعة عقول تبني المستقبل الذكي.'
+	String get vision_ar => 'صناعة عقول تبني المستقبل الذكي.';
+
+	/// en: 'Building minds that create the smart future.'
+	String get vision_en => 'Building minds that create the smart future.';
+
+	/// en: 'تمكين الطلاب من أدوات الذكاء الاصطناعي لحل مشكلات العالم الحقيقي.'
+	String get mission_ar => 'تمكين الطلاب من أدوات الذكاء الاصطناعي لحل مشكلات العالم الحقيقي.';
+
+	/// en: 'Empowering students with AI tools to solve real-world problems.'
+	String get mission_en => 'Empowering students with AI tools to solve real-world problems.';
+
+	List<String> get goals_ar => [
+		'بناء أنظمة ذكية مبتكرة',
+		'تعزيز الأمن السيبراني',
+		'تطوير أبحاث الروبوتات',
+	];
+	List<String> get goals_en => [
+		'Build innovative smart systems',
+		'Enhance cybersecurity',
+		'Develop robotics research',
+	];
+}
+
+// Path: reference_copy.colleges.linguistics.about
+class TranslationsReferenceCopyCollegesLinguisticsAboutEn {
+	TranslationsReferenceCopyCollegesLinguisticsAboutEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'جسر التواصل الحضاري، تعنى بدراسة اللغات والترجمة.'
+	String get origins_ar => 'جسر التواصل الحضاري، تعنى بدراسة اللغات والترجمة.';
+
+	/// en: 'The bridge of cultural communication, concerned with the study of languages and translation.'
+	String get origins_en => 'The bridge of cultural communication, concerned with the study of languages and translation.';
+
+	/// en: 'التميز في اكتساب اللغات والتبادل الثقافي.'
+	String get vision_ar => 'التميز في اكتساب اللغات والتبادل الثقافي.';
+
+	/// en: 'Excellence in language acquisition and cultural exchange.'
+	String get vision_en => 'Excellence in language acquisition and cultural exchange.';
+
+	/// en: 'إعداد مترجمين وكوادر لغوية قادرة على المنافسة دولياً.'
+	String get mission_ar => 'إعداد مترجمين وكوادر لغوية قادرة على المنافسة دولياً.';
+
+	/// en: 'Preparing translators and linguistic cadres capable of competing internationally.'
+	String get mission_en => 'Preparing translators and linguistic cadres capable of competing internationally.';
+
+	List<String> get goals_ar => [
+		'تطوير مختبرات اللغات',
+		'تعزيز مهارات الترجمة الفورية',
+		'دعم تعلم اللغات الأجنبية',
+	];
+	List<String> get goals_en => [
+		'Develop language labs',
+		'Enhance simultaneous translation skills',
+		'Support foreign language learning',
+	];
+}
+
 /// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
 ///
@@ -5098,6 +8111,33 @@ extension on Translations {
 			'navigation.university_finance' => 'Finance',
 			'navigation.university_directory' => 'Colleges and departments',
 			'navigation.university_scheduling' => 'Scheduling',
+			'navigation.workspace' => 'My workspace',
+			'navigation.workspaceIntro' => 'Your university, organized around you.',
+			'navigation.workspaceHint' => 'Choose a workspace. Services reflect your actual permissions.',
+			'navigation.studentSpace' => 'Student workspace',
+			'navigation.teachingSpace' => 'Teaching workspace',
+			'navigation.advisingSpace' => 'Academic advising',
+			'navigation.administrationSpace' => 'Academic administration',
+			'navigation.registrationSpace' => 'Academic registration',
+			'navigation.account' => 'Account',
+			'navigation.expand' => 'Expand navigation',
+			'navigation.collapse' => 'Collapse navigation',
+			'navigation.quickSearch' => 'Go to a page',
+			'navigation.searchHint' => 'Find a page or service…',
+			'navigation.communicationIntro' => 'A clearer place to connect.',
+			'navigation.communicationHint' => 'Explore the discussions and forums available to your account.',
+			'navigation.forums' => 'University forums',
+			'navigation.openForums' => 'Browse forums',
+			'navigation.overview' => 'Overview',
+			'navigation.yourServices' => 'Available services',
+			'navigation.navigation' => 'Primary navigation',
+			'navigation.homeIntro' => 'A new day. New possibilities.',
+			'navigation.homeHint' => 'Follow your university community and the updates that matter.',
+			'navigation.noServices' => 'No services are available for this account yet.',
+			'navigation.backToSection' => 'Back to section',
+			'navigation.appearance' => 'Appearance and language',
+			'navigation.dean' => 'College dean',
+			'navigation.departmentHeads' => 'Department heads',
 			'welcome.title' => 'Welcome To Horus',
 			'welcome.subtitle' => 'Light up your world with meaningful connections.',
 			'welcome.get_started' => 'Get Started',
@@ -5196,6 +8236,56 @@ extension on Translations {
 			'auth.password_policy.sign_in_again' => 'Please sign in again before changing your password.',
 			'auth.password_policy.not_allowed' => 'You cannot change your password right now. Contact university support.',
 			'auth.password_policy.update_failed' => 'Could not update your password. Please try again.',
+			'auth.recovery.intro' => 'Recover your account',
+			'auth.recovery.identity' => 'Account information',
+			'auth.recovery.student_id' => 'University student ID',
+			'auth.recovery.phone' => 'Verified phone number (+country code)',
+			'auth.recovery.email' => 'Full registered email',
+			'auth.recovery.kContinue' => 'Continue',
+			'auth.recovery.image' => 'University ID card',
+			'auth.recovery.image_hint' => 'Choose a clear JPEG, PNG, or WebP image (up to 5 MB). You may replace it before continuing.',
+			'auth.recovery.choose_image' => 'Choose image',
+			'auth.recovery.replace_image' => 'Replace image',
+			'auth.recovery.send_code' => 'Continue to SMS verification',
+			'auth.recovery.code' => 'SMS verification code',
+			'auth.recovery.code_hint' => 'If your details match an active account with a verified phone, a code will arrive there. Otherwise, contact university IT.',
+			'auth.recovery.verify' => 'Verify code',
+			'auth.recovery.resend' => 'Resend code',
+			'auth.recovery.password' => 'New password',
+			'auth.recovery.confirm_password' => 'Confirm new password',
+			'auth.recovery.set_password' => 'Set new password',
+			'auth.recovery.success_title' => 'Password changed',
+			'auth.recovery.success_body' => 'Your password has been changed. Sign in with your new password.',
+			'auth.recovery.login' => 'Return to login',
+			'auth.recovery.it_title' => 'Need university IT help?',
+			'auth.recovery.it_body' => 'If you cannot receive a code at your previously verified phone, visit university IT with your university ID.',
+			'auth.recovery.invalid_identity' => 'Enter a full email, student ID, and verified phone in international format.',
+			'auth.recovery.invalid_image' => 'Choose a valid image no larger than 5 MB.',
+			'auth.recovery.missing_image' => 'Choose your university ID image first.',
+			'auth.recovery.invalid_code' => 'Enter the six-digit code.',
+			'auth.recovery.password_mismatch' => 'The passwords do not match.',
+			'auth.recovery.service_error' => 'Recovery is unavailable. Please try again later or contact university IT.',
+			'auth.recovery.code_error' => 'The code is invalid or expired. Try again or request a new code.',
+			'auth.recovery.reset_error' => 'This reset request has expired or was already used. Start again.',
+			'auth.recovery.rate_limited' => 'Too many attempts. Wait before trying again.',
+			'auth.recovery.pending' => 'Check your previously verified phone for a code if your details match.',
+			'auth.recovery.cancel' => 'Cancel recovery',
+			'auth.experience.hero_eyebrow' => 'Horus University',
+			'auth.experience.hero_title' => 'Welcome to the Smart University',
+			'auth.experience.hero_body' => 'Sign in to continue',
+			'auth.experience.welcome_title' => 'Horus Portal',
+			'auth.experience.welcome_body' => 'Welcome to the Smart University',
+			'auth.experience.welcome_back_body' => 'Sign in to continue',
+			'auth.experience.sign_in_title' => 'Login',
+			'auth.experience.feature_learning' => 'Courses',
+			'auth.experience.feature_community' => 'Messages',
+			'auth.experience.enter_app' => 'Get Started',
+			'auth.experience.confirm_email_title' => 'Check your inbox',
+			'auth.experience.automatic_preferences' => 'Language and appearance follow your device by default.',
+			'auth.experience.greeting' => ({required Object name}) => 'Hello, ${name}',
+			'auth.experience.recovery_body' => 'Recover access through identity verification, a code, and a new password.',
+			'auth.experience.recovery_progress' => ({required Object current, required Object total}) => 'Step ${current} of ${total}',
+			'auth.experience.email_domain' => '@horus.edu.eg',
 			'home.tabs.home' => 'Home',
 			'home.tabs.colleges' => 'Colleges',
 			'home.tabs.student' => 'Student',
@@ -5429,6 +8519,7 @@ extension on Translations {
 			'academic_progress.categories.faculty' => 'Faculty Requirements',
 			'academic_progress.categories.major' => 'Major Requirements',
 			'academic_progress.categories.electives' => 'Electives',
+			'academic_progress.categories.university' => 'University Requirements',
 			'academic_progress.status.completed' => 'Completed',
 			'academic_progress.status.in_progress' => 'In Progress',
 			'academic_progress.status.remaining' => 'Remaining',
@@ -5504,6 +8595,8 @@ extension on Translations {
 			'course_workspace.s2_grades.component_ar' => 'Component name (Arabic)',
 			'course_workspace.s2_grades.component_key' => 'Component key',
 			'course_workspace.s2_grades.order' => 'Display order',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.s2_grades.total' => 'Structure total',
 			'course_workspace.s2_grades.student_marks' => 'Student marks',
 			'course_workspace.s2_grades.not_entered' => 'Not entered',
@@ -5582,8 +8675,6 @@ extension on Translations {
 			'schedule.north' => 'North',
 			'exam_schedule.title' => 'Exam Schedule',
 			'exam_schedule.date' => 'Date',
-			_ => null,
-		} ?? switch (path) {
 			'exam_schedule.duration' => 'Duration',
 			'exam_schedule.seat' => 'Seat Number',
 			'attendance.title' => 'Attendance Statistics',
@@ -6018,6 +9109,8 @@ extension on Translations {
 			'enrollment.confirm_submit' => 'Confirm & Submit',
 			'enrollment.cr' => 'CR',
 			'enrollment.dormitory_fee' => 'Dormitory Fee',
+			_ => null,
+		} ?? switch (path) {
 			'enrollment.download' => 'Download',
 			'enrollment.due' => 'Due',
 			'enrollment.error_loading_summary' => 'Error Loading Summary',
@@ -6096,8 +9189,6 @@ extension on Translations {
 			'shared.faq' => 'FAQ',
 			'shared.report_issue' => 'Report an Issue',
 			'shared.tutorials_title' => 'Tutorials & Guides',
-			_ => null,
-		} ?? switch (path) {
 			'shared.forums_title' => 'Forums',
 			'shared.create_post' => 'Create Post',
 			'shared.search_forums' => 'Search forums...',
@@ -6500,6 +9591,14 @@ extension on Translations {
 			'extracted.unread' => 'Unread',
 			'extracted.profile_saved_successfully' => 'Profile saved successfully.',
 			'extracted.profile_photo_updated' => 'Profile photo updated.',
+			'extracted.remove_staff_fullname_from_this_departme' => ({required Object staff_fullName}) => 'Remove ${staff_fullName} from this department?',
+			'extracted.delete_role_nameen_this_cannot_be_undone' => ({required Object role_nameEn}) => 'Delete "${role_nameEn}"? This cannot be undone.',
+			'extracted.unban_user_fullname' => ({required Object user_fullName}) => 'Unban ${user_fullName}?',
+			'extracted.verify_user_fullname' => ({required Object user_fullName}) => 'Verify ${user_fullName}',
+			'extracted.ban_user_fullname_they_will_lose_system_' => ({required Object user_fullName}) => 'Ban ${user_fullName}? They will lose system access.',
+			'extracted.remove_verification_from_user_fullname' => ({required Object user_fullName}) => 'Remove verification from ${user_fullName}?',
+			'extracted.deactivate_user_fullname' => ({required Object user_fullName}) => 'Deactivate ${user_fullName}',
+			'extracted.permanently_delete_user_fullname_this_ca' => ({required Object user_fullName}) => 'Permanently delete ${user_fullName}? This cannot be undone!',
 			'messaging.title' => 'Chats',
 			'messaging.no_conversations' => 'Your conversations will appear here.',
 			'messaging.unavailable' => 'This conversation is unavailable or you are no longer a member.',
@@ -6513,6 +9612,575 @@ extension on Translations {
 			'messaging.you' => 'You',
 			'messaging.info_unavailable' => 'Conversation information is unavailable.',
 			'messaging.participant_count' => ({required Object count}) => 'Members: ${count}',
+			'glass_ui.courses_title' => 'Every course, a space to grow.',
+			'glass_ui.courses_subtitle' => 'Lectures, materials, teaching teams and groups, all in context.',
+			'glass_ui.university_title' => 'Your university, closer.',
+			'glass_ui.university_subtitle' => 'Explore colleges and access your academic journey and university services.',
+			'glass_ui.feed_title' => 'Your community. Room for ambition.',
+			'glass_ui.feed_subtitle' => 'Follow university updates, share knowledge and stay connected.',
+			'glass_ui.weekly' => 'Weekly',
+			'glass_ui.daily' => 'Daily',
+			'glass_ui.today' => 'Today',
+			'glass_ui.previous_week' => 'Previous week',
+			'glass_ui.next_week' => 'Next week',
+			_ => null,
+		} ?? switch (path) {
+			'glass_ui.show_password' => 'Show password',
+			'glass_ui.hide_password' => 'Hide password',
+			'glass_ui.selected_count' => ({required Object count}) => '${count} selected',
+			'glass_ui.my_workspace' => 'My workspace',
+			'glass_ui.directory' => 'University directory',
+			'glass_ui.administration' => 'Administration',
+			'glass_ui.workspace_subtitle' => 'Your academic services, in one place.',
+			'glass_ui.course_search' => 'Search by course name or code',
+			'glass_ui.no_search_results' => 'No courses match your search.',
+			'glass_ui.courses_intro' => 'Your courses and academic content, clearly organized.',
+			'ui.welcome.horus' => 'HORUS',
+			'ui.welcome.horus_university_egypt' => 'Horus University — Egypt',
+			'ui.welcome.horus_university' => 'HORUS UNIVERSITY',
+			'ui.style.applying_classic_style' => 'Applying Classic Style...',
+			'ui.style.applying_glass_style' => 'Applying Glass Style...',
+			'ui.language_switch.arabic' => 'جاري التحويل للعربية...',
+			'ui.language_switch.german' => 'Wechsel zu Deutsch...',
+			'ui.language_switch.chinese' => '正在切换到中文...',
+			'ui.language_switch.english' => 'Switching to English...',
+			'ui.languages.english' => 'English',
+			'ui.languages.arabic' => 'العربية',
+			'ui.languages.german' => 'Deutsch',
+			'ui.languages.chinese' => '中文',
+			'ui.digital_id_card_back.encrypted_verification_system' => 'ENCRYPTED VERIFICATION SYSTEM',
+			'ui.schedule_builder.b1_b2_b3' => 'B1, B2, B3',
+			'ui.schedule_builder.schedule_builder_could_not_be_loaded' => 'Schedule builder could not be loaded.',
+			'ui.schedule_builder.priority_policy_is_unavailable' => 'Priority policy is unavailable.',
+			'ui.schedule_builder.choose_an_available_time_slot' => 'Choose an available time slot.',
+			'ui.schedule_builder.unable_to_verify_this_time_slot' => 'Unable to verify this time slot.',
+			'ui.schedule_builder.the_schedule_item_could_not_be_saved' => 'The schedule item could not be saved.',
+			'ui.schedule_builder.the_schedule_item_could_not_be_removed' => 'The schedule item could not be removed.',
+			'ui.schedule_builder.choose_a_valid_opening_and_closing_time' => 'Choose a valid opening and closing time.',
+			'ui.schedule_builder.registration_window_saved' => 'Registration window saved.',
+			'ui.schedule_builder.the_registration_window_could_not_be_saved' => 'The registration window could not be saved.',
+			'ui.schedule_builder.gpa_priority_policy_saved' => 'GPA priority policy saved.',
+			'ui.schedule_builder.priority_policy_was_not_saved_check_gpa_and_offsets' => 'Priority policy was not saved. Check GPA and offsets.',
+			'ui.schedule_builder.registration_priority_snapshot_published' => 'Registration priority snapshot published.',
+			'ui.schedule_builder.the_priority_snapshot_could_not_be_published' => 'The priority snapshot could not be published.',
+			'ui.schedule_builder.the_main_group_could_not_be_created' => 'The main group could not be created.',
+			'ui.schedule_builder.timetable' => 'Timetable',
+			'ui.schedule_builder.registration_access' => 'Registration access',
+			'ui.schedule_builder.course' => 'Course',
+			'ui.schedule_builder.main_group' => 'Main Group',
+			'ui.schedule_builder.section_sub_section' => 'Section / Sub-section',
+			'ui.schedule_builder.all_sections_main_group_meeting' => 'All sections / Main Group meeting',
+			'ui.schedule_builder.day' => 'Day',
+			'ui.schedule_builder.activity' => 'Activity',
+			'ui.schedule_builder.lab' => 'Lab',
+			'ui.schedule_builder.tutorial' => 'Tutorial',
+			'ui.schedule_builder.none' => 'None',
+			'ui.schedule_builder.building_campus' => 'Building / campus',
+			'ui.schedule_builder.room_hall_lab' => 'Room / hall / lab',
+			'ui.schedule_builder.this_time_slot_is_available' => 'This time slot is available',
+			'ui.schedule_builder.saving' => 'Saving…',
+			'ui.schedule_builder.add_timetable_activity' => 'Add timetable activity',
+			'ui.schedule_builder.published_timetable' => 'Published timetable',
+			'ui.schedule_builder.registration_window' => 'Registration window',
+			'ui.schedule_builder.college_wide_window' => 'College-wide window',
+			'ui.schedule_builder.window_for_your_assigned_course' => 'Window for your assigned course',
+			'ui.schedule_builder.department_window' => 'Department window',
+			'ui.schedule_builder.window_scope_course' => 'Window scope course',
+			'ui.schedule_builder.applicable_scope' => 'Applicable scope',
+			'ui.schedule_builder.choose_opening_time' => 'Choose opening time',
+			'ui.schedule_builder.choose_closing_time' => 'Choose closing time',
+			'ui.schedule_builder.save_registration_window' => 'Save registration window',
+			'ui.schedule_builder.college_gpa_priority_bands' => 'College GPA priority bands',
+			'ui.schedule_builder.minimum_gpa' => 'Minimum GPA',
+			'ui.schedule_builder.opens_after_min' => 'Opens after (min)',
+			'ui.schedule_builder.save_gpa_policy' => 'Save GPA policy',
+			'ui.schedule_builder.publish_semester_gpa_snapshot' => 'Publish semester GPA snapshot',
+			'ui.schedule_builder.publish_once_at_the_approved_cutoff_before_opening_registration' => 'Publish once at the approved cutoff before opening registration. The snapshot remains fixed for the period.',
+			'ui.schedule_builder.create_main_group' => 'Create Main Group',
+			'ui.schedule_builder.group_name' => 'Group name',
+			'ui.schedule_builder.group_capacity' => 'Group capacity',
+			'ui.schedule_builder.sections_comma_separated' => 'Sections (comma-separated)',
+			'ui.schedule_builder.section_seats_are_distributed_evenly_any_remainder_is_spread' => 'Section seats are distributed evenly. Any remainder is spread in order.',
+			'ui.schedule_builder.create_group' => 'Create group',
+			'ui.schedule_builder.all_group' => 'All group',
+			'ui.course_file_actions.file_launcher_unavailable' => 'File launcher unavailable.',
+			'ui.registration.registration_could_not_be_loaded_try_again' => 'Registration could not be loaded. Try again.',
+			'ui.registration.registration_details_could_not_be_refreshed' => 'Registration details could not be refreshed.',
+			'ui.registration.registration_confirmed_and_locked' => 'Registration confirmed and locked.',
+			'ui.registration.registration_could_not_be_completed_refresh_and_review_your' => 'Registration could not be completed. Refresh and review your selection.',
+			'ui.registration.registration_schedule_is_not_configured' => 'Registration schedule is not configured.',
+			'ui.registration.registration_closed' => 'Registration Closed',
+			'ui.registration.registration_open' => 'Registration Open',
+			'ui.registration.your_registration_is_confirmed_and_locked_for_this_semester' => 'Your registration is confirmed and locked for this semester.',
+			'ui.registration.choose_courses' => 'Choose courses',
+			'ui.registration.one_group_for_all_selected_courses' => 'One group for all selected courses',
+			'ui.registration.live_timetable_preview' => 'Live timetable preview',
+			'ui.registration.select_courses_to_preview_the_timetable' => 'Select courses to preview the timetable.',
+			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => 'No published timetable is available for this combination yet.',
+			'ui.registration.published_timetable_conflict_registration_is_blocked_contact_academic_affairs' => 'Published timetable conflict. Registration is blocked; contact academic affairs.',
+			'ui.registration.review_registration' => 'Review registration',
+			'ui.registration.confirmation_is_locked_until_the_server_authorized_priority_window' => 'Confirmation is locked until the server-authorized priority window opens.',
+			'ui.registration.review_before_confirming' => 'Review before confirming',
+			'ui.registration.weekly_timetable' => 'Weekly timetable',
+			'ui.registration.back_to_edit' => 'Back to edit',
+			'ui.registration.confirming' => 'Confirming…',
+			'ui.registration.confirm_and_lock' => 'Confirm and lock',
+			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Resolve the credit, capacity, or timetable requirement before confirmation.',
+			'ui.registration.your_gpa' => 'Your GPA',
+			'ui.registration.pending_publication' => 'Pending publication',
+			'ui.registration.priority_tier' => 'Priority tier',
+			'ui.registration.opens' => 'Opens',
+			'ui.registration.closes' => 'Closes',
+			'ui.registration.class_activity' => 'class',
+			'ui.about.developed_and_led_by_axe_under_gt' => 'Developed and led by Axe under GT',
+			'ui.about.flutter_dart' => 'Flutter / Dart',
+			'ui.about.supabase' => 'Supabase',
+			'ui.about.copyright_2026_gt_all_rights_reserved' => '© 2026 GT. All rights reserved.',
+			'ui.about.v1_0_0' => 'v1.0.0',
+			'ui.horus_app.horus' => 'Horus',
+			'ui.digital_id_theme_repository.applied_health_sciences' => 'Applied Health Sciences',
+			'ui.digital_id_theme_repository.business_admin' => 'Business Admin',
+			'ui.digital_id_theme_repository.dentistry' => 'Dentistry',
+			'ui.digital_id_theme_repository.engineering' => 'Engineering',
+			'ui.digital_id_theme_repository.fine_arts' => 'Fine Arts',
+			'ui.digital_id_theme_repository.human_medicine' => 'Human Medicine',
+			'ui.digital_id_theme_repository.languages_translation' => 'Languages & Translation',
+			'ui.digital_id_theme_repository.pharmacy' => 'Pharmacy',
+			'ui.digital_id_theme_repository.physical_therapy' => 'Physical Therapy',
+			'ui.digital_id_theme_repository.medical_laboratories' => 'Medical Laboratories',
+			'ui.digital_id_theme_repository.radiology_imaging' => 'Radiology & Imaging',
+			'ui.digital_id_theme_repository.respiratory_care' => 'Respiratory Care',
+			'ui.digital_id_theme_repository.dental_prosthetics' => 'Dental Prosthetics',
+			'ui.digital_id_theme_repository.health_admin' => 'Health Admin',
+			'ui.digital_id_theme_repository.management' => 'Management',
+			'ui.digital_id_theme_repository.accounting_en' => 'Accounting (EN)',
+			'ui.digital_id_theme_repository.business_en' => 'Business (EN)',
+			'ui.digital_id_theme_repository.basic_dental_sciences' => 'Basic Dental Sciences',
+			'ui.digital_id_theme_repository.clinical_sciences' => 'Clinical Sciences',
+			'ui.digital_id_theme_repository.oral_surgery' => 'Oral Surgery',
+			'ui.digital_id_theme_repository.orthodontics' => 'Orthodontics',
+			'ui.digital_id_theme_repository.periodontology' => 'Periodontology',
+			'ui.digital_id_theme_repository.endodontics' => 'Endodontics',
+			'ui.digital_id_theme_repository.architecture' => 'Architecture',
+			'ui.digital_id_theme_repository.mechanical_eng' => 'Mechanical Eng',
+			'ui.digital_id_theme_repository.electrical_eng' => 'Electrical Eng',
+			'ui.digital_id_theme_repository.ai_engineering' => 'AI Engineering',
+			'ui.digital_id_theme_repository.interior_design' => 'Interior Design',
+			'ui.digital_id_theme_repository.furniture_design' => 'Furniture Design',
+			'ui.digital_id_theme_repository.graphic_arts' => 'Graphic Arts',
+			'ui.digital_id_theme_repository.animation' => 'Animation',
+			'ui.digital_id_theme_repository.histology' => 'Histology',
+			'ui.digital_id_theme_repository.anatomy' => 'Anatomy',
+			'ui.digital_id_theme_repository.physiology' => 'Physiology',
+			'ui.digital_id_theme_repository.microbiology' => 'Microbiology',
+			'ui.digital_id_theme_repository.forensic_medicine' => 'Forensic Medicine',
+			'ui.digital_id_theme_repository.public_health' => 'Public Health',
+			'ui.digital_id_theme_repository.english_program' => 'English Program',
+			'ui.digital_id_theme_repository.german_program' => 'German Program',
+			'ui.digital_id_theme_repository.chinese_program' => 'Chinese Program',
+			'ui.digital_id_theme_repository.french_dept' => 'French Dept',
+			'ui.digital_id_theme_repository.translation' => 'Translation',
+			'ui.digital_id_theme_repository.pharma_chemistry' => 'Pharma Chemistry',
+			'ui.digital_id_theme_repository.pharmacology' => 'Pharmacology',
+			'ui.digital_id_theme_repository.pharma_micro' => 'Pharma Micro',
+			'ui.digital_id_theme_repository.pharma_tech' => 'Pharma Tech',
+			'ui.digital_id_theme_repository.internal_medicine' => 'Internal Medicine',
+			'ui.digital_id_theme_repository.women_health' => 'Women Health',
+			'ui.digital_id_theme_repository.surgery_derma' => 'Surgery/Derma',
+			'ui.digital_id_theme_repository.orthopedics' => 'Orthopedics',
+			'ui.digital_id_theme_repository.neurology' => 'Neurology',
+			'ui.digital_id_theme_repository.pediatrics' => 'Pediatrics',
+			'ui.digital_id_theme_repository.biomedical_computing' => 'Biomedical Computing',
+			'ui.digital_id_theme_repository.data_science' => 'Data Science',
+			'ui.digital_id_theme_repository.robotics' => 'Robotics',
+			'ui.formats.section_seats' => ({required Object value1, required Object value2}) => '${value1} (${value2} seats)',
+			'ui.formats.duration_minutes' => ({required Object value}) => '${value} minutes',
+			'ui.formats.selected_time' => ({required Object value1, required Object value2}) => 'Selected: ${value1}–${value2}',
+			'ui.formats.opens_at' => ({required Object value}) => 'Opens: ${value}',
+			'ui.formats.closes_at' => ({required Object value}) => 'Closes: ${value}',
+			'ui.formats.priority_tier' => ({required Object value}) => 'Tier ${value}',
+			'ui.formats.unavailable_time' => ({required Object value1, required Object value2}) => 'Unavailable · ${value1}–${value2}',
+			'ui.formats.out_of' => ({required Object value}) => 'OUT OF ${value}',
+			'ui.formats.student_count' => ({required Object value}) => '${value} students',
+			'ui.formats.staff_action' => ({required Object value}) => 'Action: ${value}',
+			'ui.formats.invoice_amount' => ({required Object value}) => '${value} EGP',
+			'ui.formats.student_identifier' => ({required Object value}) => 'ID: ${value}',
+			'ui.formats.balance_amount' => ({required Object value}) => '${value} EGP',
+			'ui.formats.priority_opens_in' => ({required Object value}) => 'Priority registration opens in ${value}',
+			'ui.formats.remaining_seats' => ({required Object value}) => '${value} seats remaining',
+			'ui.formats.selected_credits' => ({required Object value1, required Object value2}) => 'Selected credits: ${value1} / ${value2} (minimum 9)',
+			'ui.formats.semester_label' => ({required Object value}) => 'Semester: ${value}',
+			'ui.formats.selected_group_section' => ({required Object value1, required Object value2}) => 'Main Group: ${value1}  •  Section: ${value2}',
+			'ui.formats.allowed_credits' => ({required Object value1, required Object value2}) => 'Allowed credits: 9–${value1}  •  Selected: ${value2}',
+			'ui.formats.capacity_remaining' => ({required Object value1, required Object value2, required Object value3}) => 'Capacity: ${value1}/${value2}  •  ${value3} seats remaining',
+			'ui.formats.course_registration_summary' => ({required Object value1, required Object value2, required Object value3, required Object value4, required Object value5}) => '${value1} — ${value2} (${value3} cr) · ${value4}/${value5}',
+			'ui.formats.credit_hours' => ({required Object value}) => '${value} credit hours',
+			'ui.formats.prerequisite_required' => ({required Object value1, required Object value2}) => '🔒 Required: ${value1} — ${value2}',
+			'ui.formats.professor_name' => ({required Object value}) => 'Professor: ${value}',
+			'ui.formats.teaching_assistant_name' => ({required Object value}) => 'TA: ${value}',
+			'ui.formats.system_alert' => ({required Object value}) => 'SYSTEM ALERT: ${value}',
+			'ui.horus_top_bar.h' => 'H',
+			'ui.privacy.collection.title' => 'Information We Collect',
+			'ui.privacy.collection.content' => 'We collect personal information including your name, email address, student/staff ID, phone number, and academic records. This data is necessary to provide university services through the Horus application.',
+			'ui.privacy.usage.title' => 'How We Use Your Data',
+			'ui.privacy.usage.content' => 'Your information is used to: manage your academic records, facilitate course registration and enrollment, process financial transactions, send notifications about academic events, and provide access to university resources.',
+			'ui.privacy.security.title' => 'Data Security',
+			'ui.privacy.security.content' => 'We implement industry-standard security measures including encryption, secure authentication via Supabase, and row-level security on all database tables. Your data is stored securely and access is restricted based on your role.',
+			'ui.privacy.sharing.title' => 'Data Sharing',
+			'ui.privacy.sharing.content' => 'We do not sell or share your personal information with third parties. Your data may be shared with authorized university personnel (faculty, administration) only as necessary to provide academic services.',
+			'ui.privacy.rights.title' => 'Your Rights',
+			'ui.privacy.rights.content' => 'You have the right to: view your personal data, request corrections, export your data, and request deletion of your account. Contact the university administration for any data-related requests.',
+			'ui.privacy.contact.title' => 'Contact Us',
+			'ui.privacy.contact.content' => 'For privacy-related inquiries, contact us at: privacy@horus.edu.eg\nHorus University\nEl-Horreya, Cairo, Egypt',
+			'ui.privacy.copyright' => '© 2026 Horus University',
+			'ui.route_recovery.message' => 'This link needs to be opened from Horus.',
+			'ui.route_recovery.return_to_horus' => 'Return to Horus',
+			'reference_copy.colleges.dentistry.name_en' => 'Faculty of Dentistry',
+			'reference_copy.colleges.dentistry.name_ar' => 'كلية طب الفم والأسنان',
+			'reference_copy.colleges.dentistry.about.origins_ar' => 'تعد الكلية واحدة من المؤسسات الرائدة في تعليم طب الأسنان في المنطقة، تهدف إلى إعداد أطباء أكفاء متميزين علمياً ومهارياً.',
+			'reference_copy.colleges.dentistry.about.origins_en' => 'The faculty is one of the leading institutions in dental education in the region, aiming to prepare scientifically and skillfully distinguished competent doctors.',
+			'reference_copy.colleges.dentistry.about.vision_ar' => 'ريادة تعليم طب الأسنان والبحث العلمي على المستويين المحلي والدولي.',
+			'reference_copy.colleges.dentistry.about.vision_en' => 'Leadership in dental education and scientific research at the local and international levels.',
+			'reference_copy.colleges.dentistry.about.mission_ar' => 'تقديم برامج تعليمية وبحثية متميزة تلبي احتياجات المجتمع وتواكب التطور العالمي.',
+			'reference_copy.colleges.dentistry.about.mission_en' => 'Providing distinguished educational and research programs that meet community needs and keep pace with global developments.',
+			'reference_copy.colleges.dentistry.about.goals_ar.0' => 'تطوير المهارات السريرية للطلاب',
+			'reference_copy.colleges.dentistry.about.goals_ar.1' => 'تشجيع البحث العلمي المبتكر',
+			'reference_copy.colleges.dentistry.about.goals_ar.2' => 'خدمة المجتمع المحيط',
+			'reference_copy.colleges.dentistry.about.goals_en.0' => 'Develop clinical skills for students',
+			'reference_copy.colleges.dentistry.about.goals_en.1' => 'Encourage innovative scientific research',
+			'reference_copy.colleges.dentistry.about.goals_en.2' => 'Serve the surrounding community',
+			'reference_copy.colleges.dentistry.departments_ar.0' => 'قسم جراحة الفم والوجة والفكين',
+			'reference_copy.colleges.dentistry.departments_ar.1' => 'قسم التقويم وطب أسنان الأطفال',
+			'reference_copy.colleges.dentistry.departments_ar.2' => 'قسم أمراض اللثة وطب الفم',
+			'reference_copy.colleges.dentistry.departments_en.0' => 'Oral and Maxillofacial Surgery',
+			'reference_copy.colleges.dentistry.departments_en.1' => 'Orthodontics and Pediatric Dentistry',
+			'reference_copy.colleges.dentistry.departments_en.2' => 'Periodontics and Oral Medicine',
+			'reference_copy.colleges.pharmacy.name_en' => 'Faculty of Pharmacy',
+			'reference_copy.colleges.pharmacy.name_ar' => 'كلية الصيدلة',
+			'reference_copy.colleges.pharmacy.about.origins_ar' => 'تسعى الكلية للتميز في مجال العلوم الصيدلية وتخريج صيادلة مؤهلين للمنافسة في سوق العمل.',
+			'reference_copy.colleges.pharmacy.about.origins_en' => 'The college strives for excellence in pharmaceutical sciences and graduating pharmacists qualified to compete in the labor market.',
+			'reference_copy.colleges.pharmacy.about.vision_ar' => 'أن تكون الكلية مركزاً عالمياً للبحث والتعليم الصيدلي.',
+			'reference_copy.colleges.pharmacy.about.vision_en' => 'To be an international center for pharmaceutical research and education.',
+			'reference_copy.colleges.pharmacy.about.mission_ar' => 'توفير بيئة تعليمية محفزة للإبداع والابتكار في مجال الدواء.',
+			'reference_copy.colleges.pharmacy.about.mission_en' => 'Providing a stimulating educational environment for creativity and innovation in the field of medicine.',
+			'reference_copy.colleges.pharmacy.about.goals_ar.0' => 'تحسين جودة التعليم الصيدلي',
+			'reference_copy.colleges.pharmacy.about.goals_ar.1' => 'دعم مشاريع البحث الدوائي',
+			'reference_copy.colleges.pharmacy.about.goals_ar.2' => 'تحقيق المعايير الأكاديمية الدولية',
+			'reference_copy.colleges.pharmacy.about.goals_en.0' => 'Improve the quality of pharmaceutical education',
+			'reference_copy.colleges.pharmacy.about.goals_en.1' => 'Support drug research projects',
+			'reference_copy.colleges.pharmacy.about.goals_en.2' => 'Achieve international academic standards',
+			'reference_copy.colleges.pharmacy.departments_ar.0' => 'قسم الكيمياء الصيدلية',
+			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
+			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
+			'reference_copy.colleges.pharmacy.departments_en.0' => 'Pharmaceutical Chemistry',
+			'reference_copy.colleges.pharmacy.departments_en.1' => 'Pharmacognosy',
+			'reference_copy.colleges.pharmacy.departments_en.2' => 'Clinical Pharmacy',
+			'reference_copy.colleges.engineering.name_en' => 'Faculty of Engineering',
+			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
+			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
+			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
+			'reference_copy.colleges.engineering.about.vision_ar' => 'الريادة في الابتكار والحلول الهندسية المستدامة.',
+			'reference_copy.colleges.engineering.about.vision_en' => 'Leadership in innovation and sustainable engineering solutions.',
+			'reference_copy.colleges.engineering.about.mission_ar' => 'تخريج مهندسين قادرين على محاكاة احتياجات الثورة الصناعية الرابعة.',
+			'reference_copy.colleges.engineering.about.mission_en' => 'Graduating engineers capable of simulating the needs of the fourth industrial revolution.',
+			'reference_copy.colleges.engineering.about.goals_ar.0' => 'تعزيز الشراكات الصناعية',
+			'reference_copy.colleges.engineering.about.goals_ar.1' => 'توفير تدريب ميداني متقدم',
+			'reference_copy.colleges.engineering.about.goals_ar.2' => 'التميز في هندسة الذكاء الاصطناعي',
+			'reference_copy.colleges.engineering.about.goals_en.0' => 'Enhance industrial partnerships',
+			'reference_copy.colleges.engineering.about.goals_en.1' => 'Provide advanced field training',
+			'reference_copy.colleges.engineering.about.goals_en.2' => 'Excellence in AI Engineering',
+			'reference_copy.colleges.engineering.departments_ar.0' => 'قسم الهندسة المعمارية',
+			'reference_copy.colleges.engineering.departments_ar.1' => 'قسم الهندسة المدنية',
+			'reference_copy.colleges.engineering.departments_ar.2' => 'قسم هندسة الذكاء الاصطناعي',
+			'reference_copy.colleges.engineering.departments_en.0' => 'Architectural Engineering',
+			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
+			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
+			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
+			'reference_copy.colleges.pt.name_ar' => 'كلية العلاج الطبيعي',
+			'reference_copy.colleges.pt.about.origins_ar' => 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.',
+			'reference_copy.colleges.pt.about.origins_en' => 'The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.',
+			'reference_copy.colleges.pt.about.vision_ar' => 'الوصول للعالمية في خدمات التأهيل والبحث العلمي الحركي.',
+			'reference_copy.colleges.pt.about.vision_en' => 'Reach global levels in rehabilitation services and kinetic scientific research.',
+			'reference_copy.colleges.pt.about.mission_ar' => 'إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.',
+			'reference_copy.colleges.pt.about.mission_en' => 'Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.',
+			'reference_copy.colleges.pt.about.goals_ar.0' => 'تطوير برامج التأهيل الرياضي',
+			'reference_copy.colleges.pt.about.goals_ar.1' => 'تعزيز دور العيادات الخارجية',
+			'reference_copy.colleges.pt.about.goals_ar.2' => 'الارتقاء بالبحث العلمي الإكلينيكي',
+			'reference_copy.colleges.pt.about.goals_en.0' => 'Develop sports rehabilitation programs',
+			'reference_copy.colleges.pt.about.goals_en.1' => 'Enhance the role of outpatient clinics',
+			'reference_copy.colleges.pt.about.goals_en.2' => 'Raise the level of clinical scientific research',
+			'reference_copy.colleges.pt.departments_ar.0' => 'قسم الميكانيكا الحيوية',
+			'reference_copy.colleges.pt.departments_ar.1' => 'قسم العلاج الطبيعي لأمراض العظام',
+			'reference_copy.colleges.pt.departments_ar.2' => 'قسم العلاج الطبيعي للأعصاب',
+			'reference_copy.colleges.pt.departments_en.0' => 'Biomechanics',
+			'reference_copy.colleges.pt.departments_en.1' => 'Orthopedic PT',
+			'reference_copy.colleges.pt.departments_en.2' => 'Neurological PT',
+			'reference_copy.colleges.business.name_en' => 'Faculty of Business',
+			'reference_copy.colleges.business.name_ar' => 'كلية إدارة الأعمال',
+			'reference_copy.colleges.business.about.origins_ar' => 'كلية عصرية تهدف لتشكيل قادة المستقبل في عالم المال والأعمال.',
+			'reference_copy.colleges.business.about.origins_en' => 'A modern faculty aiming to shape future leaders in the world of finance and business.',
+			'reference_copy.colleges.business.about.vision_ar' => 'أن نكون الخيار الأول لتعليم الأعمال في مصر.',
+			'reference_copy.colleges.business.about.vision_en' => 'To be the first choice for business education in Egypt.',
+			'reference_copy.colleges.business.about.mission_ar' => 'دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.',
+			'reference_copy.colleges.business.about.mission_en' => 'Integrating theory with practical application through partnerships with the business sector.',
+			'reference_copy.colleges.business.about.goals_ar.0' => 'دعم ريادة الأعمال',
+			'reference_copy.colleges.business.about.goals_ar.1' => 'تطوير المهارات القيادية',
+			'reference_copy.colleges.business.about.goals_ar.2' => 'تحقيق التحول الرقمي الإداري',
+			'reference_copy.colleges.business.about.goals_en.0' => 'Support entrepreneurship',
+			'reference_copy.colleges.business.about.goals_en.1' => 'Develop leadership skills',
+			'reference_copy.colleges.business.about.goals_en.2' => 'Achieve administrative digital transformation',
+			'reference_copy.colleges.business.departments_ar.0' => 'قسم المحاسبة',
+			'reference_copy.colleges.business.departments_ar.1' => 'قسم إدارة الأعمال',
+			'reference_copy.colleges.business.departments_ar.2' => 'قسم الاقتصاد',
+			'reference_copy.colleges.business.departments_en.0' => 'Accounting',
+			'reference_copy.colleges.business.departments_en.1' => 'Business Management',
+			'reference_copy.colleges.business.departments_en.2' => 'Economics',
+			'reference_copy.colleges.arts.name_en' => 'Faculty of Fine Arts',
+			'reference_copy.colleges.arts.name_ar' => 'كلية الفنون الجميلة',
+			'reference_copy.colleges.arts.about.origins_ar' => 'أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.',
+			'reference_copy.colleges.arts.about.origins_en' => 'The university\'s newest faculty, focused on visual creativity and contemporary design.',
+			'reference_copy.colleges.arts.about.vision_ar' => 'مرجع فني رائد يجمع بين الأصالة والحداثة.',
+			'reference_copy.colleges.arts.about.vision_en' => 'A leading artistic reference combining authenticity and modernity.',
+			'reference_copy.colleges.arts.about.mission_ar' => 'تحفيز الخيال وتوفير مساحات إبداعية للفنانين والمصممين الواعدين.',
+			'reference_copy.colleges.arts.about.mission_en' => 'Stimulating imagination and providing creative spaces for promising artists and designers.',
+			'reference_copy.colleges.arts.about.goals_ar.0' => 'تعزيز الذوق الفني العام',
+			'reference_copy.colleges.arts.about.goals_ar.1' => 'المشاركة في المعارض الدولية',
+			'reference_copy.colleges.arts.about.goals_ar.2' => 'دمج التكنولوجيا في الفنون الرقمية',
+			'reference_copy.colleges.arts.about.goals_en.0' => 'Enhance general artistic taste',
+			'reference_copy.colleges.arts.about.goals_en.1' => 'Participate in international exhibitions',
+			'reference_copy.colleges.arts.about.goals_en.2' => 'Integrate technology into digital arts',
+			'reference_copy.colleges.arts.departments_ar.0' => 'برنامج العمارة الداخلية',
+			'reference_copy.colleges.arts.departments_ar.1' => 'برنامج الجرافيك والفنون الرقمية',
+			'reference_copy.colleges.arts.departments_ar.2' => 'برنامج الرسوم المتحركة',
+			'reference_copy.colleges.arts.departments_en.0' => 'Interior Architecture',
+			'reference_copy.colleges.arts.departments_en.1' => 'Graphics and Digital Arts',
+			'reference_copy.colleges.arts.departments_en.2' => 'Animation',
+			'reference_copy.colleges.medicine.name_en' => 'Faculty of Human Medicine',
+			'reference_copy.colleges.medicine.name_ar' => 'كلية الطب البشري',
+			'reference_copy.colleges.medicine.about.origins_ar' => 'نبض الجامعة الطبي، تسعى لإعداد أطباء بأعلى المستويات الكلينيكية.',
+			'reference_copy.colleges.medicine.about.origins_en' => 'The medical pulse of the university, aiming to prepare doctors with the highest clinical levels.',
+			'reference_copy.colleges.medicine.about.vision_ar' => 'الريادة والتميز في التعليم الطبي والرعاية الصحية بجمهورية مصر العربية.',
+			'reference_copy.colleges.medicine.about.vision_en' => 'Leadership and excellence in medical education and healthcare in the Arab Republic of Egypt.',
+			'reference_copy.colleges.medicine.about.mission_ar' => 'تخريج أطباء أكفاء وباحثين متميزين ذو أخلاقيات مهنية عالية.',
+			'reference_copy.colleges.medicine.about.mission_en' => 'Graduating competent doctors and distinguished researchers with high professional ethics.',
+			'reference_copy.colleges.medicine.about.goals_ar.0' => 'توفير تدريب طبي متميز',
+			'reference_copy.colleges.medicine.about.goals_ar.1' => 'تطوير البحث العلمي الطبي',
+			'reference_copy.colleges.medicine.about.goals_ar.2' => 'تحسين جودة حياة المجتمع',
+			'reference_copy.colleges.medicine.about.goals_en.0' => 'Provide distinguished medical training',
+			'reference_copy.colleges.medicine.about.goals_en.1' => 'Develop medical scientific research',
+			'reference_copy.colleges.medicine.about.goals_en.2' => 'Improve society\'s quality of life',
+			'reference_copy.colleges.medicine.departments_ar.0' => 'قسم التشريح البشري',
+			'reference_copy.colleges.medicine.departments_ar.1' => 'قسم الكيمياء الحيوية',
+			'reference_copy.colleges.medicine.departments_ar.2' => 'قسم علم الأمراض',
+			'reference_copy.colleges.medicine.departments_en.0' => 'Human Anatomy',
+			'reference_copy.colleges.medicine.departments_en.1' => 'Biochemistry',
+			'reference_copy.colleges.medicine.departments_en.2' => 'Pathology',
+			'reference_copy.colleges.health.name_en' => 'Faculty of Health Sciences',
+			'reference_copy.colleges.health.name_ar' => 'كلية تكنولوجيا العلوم الصحية',
+			'reference_copy.colleges.health.about.origins_ar' => 'تجمع بين التكنولوجيا والطب لتوفير كوادر تقنية طبية متخصصة.',
+			'reference_copy.colleges.health.about.origins_en' => 'Combines technology and medicine to provide specialized medical technical cadres.',
+			'reference_copy.colleges.health.about.vision_ar' => 'أن نكون الرواد في تكنولوجيا الرعاية الصحية الذكية.',
+			'reference_copy.colleges.health.about.vision_en' => 'To be the pioneers in smart healthcare technology.',
+			'reference_copy.colleges.health.about.mission_ar' => 'توفير تعليم تقني عالي الجودة يدعم المنظومة الصحية.',
+			'reference_copy.colleges.health.about.mission_en' => 'Providing high-quality technical education that supports the health system.',
+			'reference_copy.colleges.health.about.goals_ar.0' => 'تحديث المعامل التكنولوجية',
+			'reference_copy.colleges.health.about.goals_ar.1' => 'تطوير مهارات التشخيص بالصور',
+			'reference_copy.colleges.health.about.goals_ar.2' => 'تعزيز الرعاية التنفسية',
+			'reference_copy.colleges.health.about.goals_en.0' => 'Update technological labs',
+			'reference_copy.colleges.health.about.goals_en.1' => 'Develop imaging diagnosis skills',
+			'reference_copy.colleges.health.about.goals_en.2' => 'Enhance respiratory care',
+			'reference_copy.colleges.health.departments_ar.0' => 'تكنولوجيا المختبرات الطبية',
+			'reference_copy.colleges.health.departments_ar.1' => 'تكنولوجيا الأشعة والتصوير',
+			'reference_copy.colleges.health.departments_ar.2' => 'تكنولوجيا الرعاية التنفسية',
+			'reference_copy.colleges.health.departments_en.0' => 'Medical Lab Tech',
+			'reference_copy.colleges.health.departments_en.1' => 'Radiology and Imaging',
+			'reference_copy.colleges.health.departments_en.2' => 'Respiratory Care',
+			'reference_copy.colleges.ai.name_en' => 'Faculty of Artificial Intelligence',
+			'reference_copy.colleges.ai.name_ar' => 'كلية الذكاء الاصطناعي',
+			'reference_copy.colleges.ai.about.origins_ar' => 'مركز الابتكار الرقمي، ترسم مستقبل التكنولوجيا في المنطقة.',
+			'reference_copy.colleges.ai.about.origins_en' => 'The Digital Innovation Hub, mapping the future of technology in the region.',
+			'reference_copy.colleges.ai.about.vision_ar' => 'صناعة عقول تبني المستقبل الذكي.',
+			'reference_copy.colleges.ai.about.vision_en' => 'Building minds that create the smart future.',
+			'reference_copy.colleges.ai.about.mission_ar' => 'تمكين الطلاب من أدوات الذكاء الاصطناعي لحل مشكلات العالم الحقيقي.',
+			'reference_copy.colleges.ai.about.mission_en' => 'Empowering students with AI tools to solve real-world problems.',
+			'reference_copy.colleges.ai.about.goals_ar.0' => 'بناء أنظمة ذكية مبتكرة',
+			'reference_copy.colleges.ai.about.goals_ar.1' => 'تعزيز الأمن السيبراني',
+			'reference_copy.colleges.ai.about.goals_ar.2' => 'تطوير أبحاث الروبوتات',
+			'reference_copy.colleges.ai.about.goals_en.0' => 'Build innovative smart systems',
+			'reference_copy.colleges.ai.about.goals_en.1' => 'Enhance cybersecurity',
+			'reference_copy.colleges.ai.about.goals_en.2' => 'Develop robotics research',
+			'reference_copy.colleges.ai.departments_ar.0' => 'الحوسبة الطبية الحيوية',
+			'reference_copy.colleges.ai.departments_ar.1' => 'الأمن السيبراني',
+			'reference_copy.colleges.ai.departments_ar.2' => 'روبوتات وذكاء اصطناعي',
+			'reference_copy.colleges.ai.departments_en.0' => 'Biomedical Computing',
+			'reference_copy.colleges.ai.departments_en.1' => 'Cybersecurity',
+			'reference_copy.colleges.ai.departments_en.2' => 'Robotics and AI',
+			'reference_copy.colleges.linguistics.name_en' => 'Faculty of Linguistics',
+			'reference_copy.colleges.linguistics.name_ar' => 'كلية الألسن والترجمة',
+			'reference_copy.colleges.linguistics.about.origins_ar' => 'جسر التواصل الحضاري، تعنى بدراسة اللغات والترجمة.',
+			'reference_copy.colleges.linguistics.about.origins_en' => 'The bridge of cultural communication, concerned with the study of languages and translation.',
+			'reference_copy.colleges.linguistics.about.vision_ar' => 'التميز في اكتساب اللغات والتبادل الثقافي.',
+			'reference_copy.colleges.linguistics.about.vision_en' => 'Excellence in language acquisition and cultural exchange.',
+			'reference_copy.colleges.linguistics.about.mission_ar' => 'إعداد مترجمين وكوادر لغوية قادرة على المنافسة دولياً.',
+			'reference_copy.colleges.linguistics.about.mission_en' => 'Preparing translators and linguistic cadres capable of competing internationally.',
+			'reference_copy.colleges.linguistics.about.goals_ar.0' => 'تطوير مختبرات اللغات',
+			'reference_copy.colleges.linguistics.about.goals_ar.1' => 'تعزيز مهارات الترجمة الفورية',
+			'reference_copy.colleges.linguistics.about.goals_ar.2' => 'دعم تعلم اللغات الأجنبية',
+			'reference_copy.colleges.linguistics.about.goals_en.0' => 'Develop language labs',
+			'reference_copy.colleges.linguistics.about.goals_en.1' => 'Enhance simultaneous translation skills',
+			'reference_copy.colleges.linguistics.about.goals_en.2' => 'Support foreign language learning',
+			'reference_copy.colleges.linguistics.departments_ar.0' => 'قسم اللغة الإنجليزية',
+			'reference_copy.colleges.linguistics.departments_ar.1' => 'قسم اللغة الألمانية',
+			'reference_copy.colleges.linguistics.departments_ar.2' => 'قسم اللغة الصينية',
+			'reference_copy.colleges.linguistics.departments_en.0' => 'English Department',
+			'reference_copy.colleges.linguistics.departments_en.1' => 'German Department',
+			'reference_copy.colleges.linguistics.departments_en.2' => 'Chinese Department',
+			'reference_copy.identity.applied_health.name_en' => 'Applied Health',
+			'reference_copy.identity.applied_health.name_ar' => 'العلوم الصحية التطبيقية',
+			'reference_copy.identity.medical_laboratories_technology.name_en' => 'Medical Labs',
+			'reference_copy.identity.medical_laboratories_technology.name_ar' => 'تكنولوجيا المختبرات الطبية',
+			'reference_copy.identity.radiology_and_imaging_technology.name_en' => 'Radiology',
+			'reference_copy.identity.radiology_and_imaging_technology.name_ar' => 'تكنولوجيا الأشعة والتصوير الطبي',
+			'reference_copy.identity.respiratory_care_technology.name_en' => 'Respiratory Care',
+			'reference_copy.identity.respiratory_care_technology.name_ar' => 'تكنولوجيا الرعاية التنفسية',
+			'reference_copy.identity.dental_prosthetics_technology.name_en' => 'Dental Prosthetics',
+			'reference_copy.identity.dental_prosthetics_technology.name_ar' => 'تكنولوجيا الاستعاضة الصناعية للأسنان',
+			'reference_copy.identity.health_administration_and_informatics_technology.name_en' => 'Health Admin',
+			'reference_copy.identity.health_administration_and_informatics_technology.name_ar' => 'تكنولوجيا الإدارة الصحية والمعلوماتية',
+			'reference_copy.identity.business.name_en' => 'Business',
+			'reference_copy.identity.business.name_ar' => 'إدارة الأعمال',
+			'reference_copy.identity.accounting.name_en' => 'Accounting',
+			'reference_copy.identity.accounting.name_ar' => 'المحاسبة',
+			'reference_copy.identity.business_management.name_en' => 'Management',
+			'reference_copy.identity.business_management.name_ar' => 'إدارة الأعمال',
+			'reference_copy.identity.economics.name_en' => 'Economics',
+			'reference_copy.identity.economics.name_ar' => 'الاقتصاد',
+			'reference_copy.identity.marketing.name_en' => 'Marketing',
+			'reference_copy.identity.marketing.name_ar' => 'التسويق',
+			'reference_copy.identity.accounting_english.name_en' => 'Accounting (EN)',
+			'reference_copy.identity.accounting_english.name_ar' => 'برنامج المحاسبة (الإنجليزية)',
+			'reference_copy.identity.business_english.name_en' => 'Business (EN)',
+			'reference_copy.identity.business_english.name_ar' => 'برنامج إدارة الأعمال (الإنجليزية)',
+			'reference_copy.identity.dentistry.name_en' => 'Dentistry',
+			'reference_copy.identity.dentistry.name_ar' => 'طب الأسنان',
+			'reference_copy.identity.basic_dental_sciences.name_en' => 'Basic Dental',
+			'reference_copy.identity.basic_dental_sciences.name_ar' => 'العلوم الأساسية في طب الأسنان',
+			'reference_copy.identity.basic_medical_clinical_sciences.name_en' => 'Clinical Sciences',
+			'reference_copy.identity.basic_medical_clinical_sciences.name_ar' => 'العلوم الطبية والسريرية',
+			'reference_copy.identity.oral_maxillofacial_surgery.name_en' => 'Oral Surgery',
+			'reference_copy.identity.oral_maxillofacial_surgery.name_ar' => 'جراحة الفم والوجه والفكين',
+			'reference_copy.identity.orthodontics_pediatric_dentistry.name_en' => 'Orthodontics',
+			'reference_copy.identity.orthodontics_pediatric_dentistry.name_ar' => 'تقويم الأسنان وطب الأطفال',
+			'reference_copy.identity.periodontology_oral_medicine.name_en' => 'Periodontology',
+			'reference_copy.identity.periodontology_oral_medicine.name_ar' => 'طب أمراض اللثة والفم',
+			'reference_copy.identity.prosthodontics.name_en' => 'Prosthodontics',
+			'reference_copy.identity.prosthodontics.name_ar' => 'الاستعاضة الصناعية',
+			'reference_copy.identity.conservative_endodontics.name_en' => 'Endodontics',
+			'reference_copy.identity.conservative_endodontics.name_ar' => 'العلاج التحفظي وعلاج الجذور',
+			'reference_copy.identity.engineering.name_en' => 'Engineering',
+			'reference_copy.identity.engineering.name_ar' => 'الهندسة',
+			'reference_copy.identity.architectural_engineering.name_en' => 'Architecture',
+			'reference_copy.identity.architectural_engineering.name_ar' => 'الهندسة المعمارية',
+			'reference_copy.identity.basic_sciences_eng.name_en' => 'Basic Sciences',
+			'reference_copy.identity.basic_sciences_eng.name_ar' => 'العلوم الأساسية',
+			'reference_copy.identity.civil_engineering.name_en' => 'Civil Eng',
+			'reference_copy.identity.civil_engineering.name_ar' => 'الهندسة المدنية',
+			'reference_copy.identity.mechanical_engineering.name_en' => 'Mechanical Eng',
+			'reference_copy.identity.mechanical_engineering.name_ar' => 'الهندسة الميكانيكية',
+			'reference_copy.identity.electrical_engineering.name_en' => 'Electrical Eng',
+			'reference_copy.identity.electrical_engineering.name_ar' => 'الهندسة الكهربائية',
+			'reference_copy.identity.artificial_intelligence_engineering.name_en' => 'AI Eng',
+			'reference_copy.identity.artificial_intelligence_engineering.name_ar' => 'هندسة الذكاء الاصطناعي',
+			'reference_copy.identity.fine_arts.name_en' => 'Fine Arts',
+			'reference_copy.identity.fine_arts.name_ar' => 'الفنون الجميلة',
+			'reference_copy.identity.interior_design_architecture.name_en' => 'Interior Design',
+			'reference_copy.identity.interior_design_architecture.name_ar' => 'التصميم الداخلي والعمارة',
+			'reference_copy.identity.furniture_design_production.name_en' => 'Furniture Design',
+			'reference_copy.identity.furniture_design_production.name_ar' => 'تكنولوجيا تصميم وإنتاج الأثاث',
+			'reference_copy.identity.graphic_digital_arts.name_en' => 'Graphic Arts',
+			'reference_copy.identity.graphic_digital_arts.name_ar' => 'الجرافيك والفنون الرقمية',
+			'reference_copy.identity.animation_multimedia.name_en' => 'Animation',
+			'reference_copy.identity.animation_multimedia.name_ar' => 'الرسوم المتحركة والوسائط المتعددة',
+			'reference_copy.identity.medicine.name_en' => 'Medicine',
+			'reference_copy.identity.medicine.name_ar' => 'الطب البشري',
+			'reference_copy.identity.medical_education.name_en' => 'Med Education',
+			'reference_copy.identity.medical_education.name_ar' => 'التعليم الطبي',
+			'reference_copy.identity.histology_cell_biology.name_en' => 'Histology',
+			'reference_copy.identity.histology_cell_biology.name_ar' => 'علم الأنسجة وبيولوجيا الخلية',
+			'reference_copy.identity.human_anatomy_embryology.name_en' => 'Anatomy',
+			'reference_copy.identity.human_anatomy_embryology.name_ar' => 'التشريح البشري وعلم الأجنة',
+			'reference_copy.identity.medical_physiology.name_en' => 'Physiology',
+			'reference_copy.identity.medical_physiology.name_ar' => 'الفسيولوجيا الطبية',
+			'reference_copy.identity.medical_microbiology_immunology.name_en' => 'Microbiology',
+			'reference_copy.identity.medical_microbiology_immunology.name_ar' => 'الميكروبيولوجيا والمناعة',
+			'reference_copy.identity.forensic_medicine_toxicology.name_en' => 'Forensic',
+			'reference_copy.identity.forensic_medicine_toxicology.name_ar' => 'الطب الشرعي والسموم',
+			'reference_copy.identity.community_medicine_public_health.name_en' => 'Public Health',
+			'reference_copy.identity.community_medicine_public_health.name_ar' => 'طب المجتمع والصحة العامة',
+			'reference_copy.identity.biochemistry.name_en' => 'Biochemistry',
+			'reference_copy.identity.biochemistry.name_ar' => 'الكيمياء الحيوية',
+			'reference_copy.identity.pathology.name_en' => 'Pathology',
+			'reference_copy.identity.pathology.name_ar' => 'الباثولوجيا (علم الأمراض)',
+			'reference_copy.identity.linguistics.name_en' => 'Linguistics',
+			'reference_copy.identity.linguistics.name_ar' => 'الألسن والترجمة',
+			'reference_copy.identity.english_program.name_en' => 'English',
+			'reference_copy.identity.english_program.name_ar' => 'برنامج اللغة الإنجليزية',
+			'reference_copy.identity.german_program.name_en' => 'German',
+			'reference_copy.identity.german_program.name_ar' => 'برنامج اللغة الألمانية',
+			'reference_copy.identity.chinese_program.name_en' => 'Chinese',
+			'reference_copy.identity.chinese_program.name_ar' => 'برنامج اللغة الصينية',
+			'reference_copy.identity.french_department.name_en' => 'French',
+			'reference_copy.identity.french_department.name_ar' => 'قسم اللغة الفرنسية',
+			'reference_copy.identity.translation_department.name_en' => 'Translation',
+			'reference_copy.identity.translation_department.name_ar' => 'قسم الترجمة',
+			'reference_copy.identity.pharmacy.name_en' => 'Pharmacy',
+			'reference_copy.identity.pharmacy.name_ar' => 'الصيدلة',
+			'reference_copy.identity.clinical_pharmacy.name_en' => 'Clinical Pharmacy',
+			'reference_copy.identity.clinical_pharmacy.name_ar' => 'الصيدلة الإكلينيكية',
+			_ => null,
+		} ?? switch (path) {
+			'reference_copy.identity.pharmaceutical_chemistry.name_en' => 'Pharma Chem',
+			'reference_copy.identity.pharmaceutical_chemistry.name_ar' => 'الكيمياء الصيدلية',
+			'reference_copy.identity.pharmacology_biochemistry.name_en' => 'Pharmacology',
+			'reference_copy.identity.pharmacology_biochemistry.name_ar' => 'علم الأدوية والكيمياء الحيوية',
+			'reference_copy.identity.pharmacognosy.name_en' => 'Pharmacognosy',
+			'reference_copy.identity.pharmacognosy.name_ar' => 'العقاقير',
+			'reference_copy.identity.pharm_microbiology_immunology.name_en' => 'Microbiology',
+			'reference_copy.identity.pharm_microbiology_immunology.name_ar' => 'الميكروبيولوجيا والمناعة',
+			'reference_copy.identity.pharmaceutical_technology.name_en' => 'Pharma Tech',
+			'reference_copy.identity.pharmaceutical_technology.name_ar' => 'التكنولوجيا الصيدلية',
+			'reference_copy.identity.pharmacy_practice.name_en' => 'Pharmacy Practice',
+			'reference_copy.identity.pharmacy_practice.name_ar' => 'الممارسة الصيدلية',
+			'reference_copy.identity.physical_therapy.name_en' => 'Physical Therapy',
+			'reference_copy.identity.physical_therapy.name_ar' => 'العلاج الطبيعي',
+			'reference_copy.identity.pt_basic_sciences.name_en' => 'Basic Sciences',
+			'reference_copy.identity.pt_basic_sciences.name_ar' => 'العلوم الأساسية للعلاج الطبيعي',
+			'reference_copy.identity.biomechanics.name_en' => 'Biomechanics',
+			'reference_copy.identity.biomechanics.name_ar' => 'الميكانيكا الحيوية',
+			'reference_copy.identity.pt_internal_medicine.name_en' => 'Internal Med',
+			'reference_copy.identity.pt_internal_medicine.name_ar' => 'العلاج الطبيعي للباطنة والمسنين',
+			'reference_copy.identity.pt_womens_health.name_en' => 'Womens Health',
+			'reference_copy.identity.pt_womens_health.name_ar' => 'العلاج الطبيعي لصحة المرأة',
+			'reference_copy.identity.pt_surgery_dermatology.name_en' => 'Surgery/Derma',
+			'reference_copy.identity.pt_surgery_dermatology.name_ar' => 'العلاج الطبيعي للجراحة والجلدية',
+			'reference_copy.identity.pt_orthopedics.name_en' => 'Orthopedics',
+			'reference_copy.identity.pt_orthopedics.name_ar' => 'العلاج الطبيعي للعظام',
+			'reference_copy.identity.pt_neurology.name_en' => 'Neurology',
+			'reference_copy.identity.pt_neurology.name_ar' => 'العلاج الطبيعي للجهاز العصبي',
+			'reference_copy.identity.pt_pediatrics.name_en' => 'Pediatrics',
+			'reference_copy.identity.pt_pediatrics.name_ar' => 'العلاج الطبيعي للأطفال',
+			'reference_copy.identity.ai.name_en' => 'Artificial Intelligence',
+			'reference_copy.identity.ai.name_ar' => 'الذكاء الاصطناعي',
+			'reference_copy.identity.ai_biomedical_computing.name_en' => 'Biomedical AI',
+			'reference_copy.identity.ai_biomedical_computing.name_ar' => 'الحوسبة الحيوية الطبية',
+			'reference_copy.identity.ai_cybersecurity.name_en' => 'Cyber Security',
+			'reference_copy.identity.ai_cybersecurity.name_ar' => 'الأمن السيبراني الذكي',
+			'reference_copy.identity.ai_data_science.name_en' => 'Data Science',
+			'reference_copy.identity.ai_data_science.name_ar' => 'الذكاء الاصطناعي وعلوم البيانات',
+			'reference_copy.identity.ai_robotics.name_en' => 'Robotics',
+			'reference_copy.identity.ai_robotics.name_ar' => 'الذكاء الاصطناعي للروبوتات',
+			'reference_copy.identity.ai_smart_systems.name_en' => 'Smart Systems',
+			'reference_copy.identity.ai_smart_systems.name_ar' => 'الأنظمة الذكية',
 			_ => null,
 		};
 	}

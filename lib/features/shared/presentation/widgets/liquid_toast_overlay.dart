@@ -1,3 +1,5 @@
+import 'package:horus/core/theme/horus_theme_extensions.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -111,19 +113,19 @@ class _LiquidToastOverlayState extends ConsumerState<LiquidToastOverlay>
     IconData icon;
     switch (note.category) {
       case NotificationCategory.academic:
-        color = Colors.blue;
+        color = HorusSemanticColors.of(context).info;
         icon = LucideIcons.bookOpen;
         break;
       case NotificationCategory.finance:
-        color = Colors.green;
+        color = HorusSemanticColors.of(context).success;
         icon = LucideIcons.dollarSign;
         break;
       case NotificationCategory.security:
-        color = Colors.red;
+        color = HorusSemanticColors.of(context).danger;
         icon = LucideIcons.shieldAlert;
         break;
       default:
-        color = Colors.orange;
+        color = HorusSemanticColors.of(context).warning;
         icon = LucideIcons.bell;
     }
 
@@ -158,14 +160,17 @@ class _LiquidToastOverlayState extends ConsumerState<LiquidToastOverlay>
                   style: GoogleFonts.outfit(
                     fontWeight: FontWeight.bold,
                     fontSize: 14,
-                    color: Colors.white,
+                    color: AppColors.white,
                   ),
                 ),
                 Text(
                   note.message,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.inter(fontSize: 12, color: Colors.white70),
+                  style: GoogleFonts.inter(
+                    fontSize: 12,
+                    color: AppColors.onMedia70,
+                  ),
                 ),
               ],
             ),

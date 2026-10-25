@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/auth/roles.dart';
 import 'package:horus/core/constants/colleges_data.dart';
@@ -63,8 +64,8 @@ class CollegeDetailsScreen extends ConsumerWidget {
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            Colors.black.withValues(alpha: 0.3),
-                            Colors.black.withValues(alpha: 0.8),
+                            AppColors.navy950.withValues(alpha: 0.3),
+                            AppColors.navy950.withValues(alpha: 0.8),
                           ],
                         ),
                       ),
@@ -76,17 +77,17 @@ class CollegeDetailsScreen extends ConsumerWidget {
                         Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.15),
+                            color: AppColors.white.withValues(alpha: 0.15),
                             shape: BoxShape.circle,
                             border: Border.all(
-                              color: Colors.white.withValues(alpha: 0.2),
+                              color: AppColors.white.withValues(alpha: 0.2),
                               width: 1.5,
                             ),
                           ),
                           child: Icon(
                             LucideIcons.school,
                             size: 48,
-                            color: Colors.white,
+                            color: AppColors.white,
                           ),
                         ).animate().scale(
                           curve: Curves.easeOutBack,
@@ -102,7 +103,7 @@ class CollegeDetailsScreen extends ConsumerWidget {
                                 textAlign: TextAlign.center,
                                 style: Theme.of(context).textTheme.headlineSmall
                                     ?.copyWith(
-                                      color: Colors.white,
+                                      color: AppColors.white,
                                       fontWeight: FontWeight.bold,
                                     ),
                               ),

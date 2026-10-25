@@ -35,7 +35,11 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
               ),
               child: Opacity(
                 opacity: 0.1,
-                child: Icon(LucideIcons.school, size: 200, color: Colors.white),
+                child: Icon(
+                  LucideIcons.school,
+                  size: 200,
+                  color: AppColors.white,
+                ),
               ),
             ),
             Container(
@@ -44,8 +48,8 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withValues(alpha: 0.2),
-                    Colors.black.withValues(alpha: 0.7),
+                    AppColors.navy950.withValues(alpha: 0.2),
+                    AppColors.navy950.withValues(alpha: 0.7),
                   ],
                 ),
               ),
@@ -63,22 +67,22 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.white.withValues(alpha: 0.2),
+                      color: AppColors.white.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(20),
                     ),
                     child: Text(
                       '${t.extracted.est} ${college.established}',
                       style: Theme.of(
                         context,
-                      ).textTheme.labelLarge?.copyWith(color: Colors.white),
+                      ).textTheme.labelLarge?.copyWith(color: AppColors.white),
                     ),
                   ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.5),
                   const SizedBox(height: 8),
                   Text(
                     title,
-                    style: Theme.of(
-                      context,
-                    ).textTheme.headlineMedium?.copyWith(color: Colors.white),
+                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
+                      color: AppColors.white,
+                    ),
                   ).animate().fadeIn(delay: 400.ms).slideY(begin: 0.3),
                 ],
               ),
@@ -197,9 +201,11 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
           children: [
             Icon(LucideIcons.info, color: color, size: 24),
             const SizedBox(width: 12),
-            Text(
-              t.extracted.about_college,
-              style: Theme.of(context).textTheme.titleLarge,
+            Expanded(
+              child: Text(
+                t.extracted.about_college,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
             ),
           ],
         ),

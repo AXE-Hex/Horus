@@ -39,7 +39,7 @@ class _ImmersiveLayout extends StatelessWidget {
                         style: GoogleFonts.outfit(
                           fontSize: 20,
                           fontWeight: FontWeight.w900,
-                          color: Colors.white,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                       ),
                     ],
@@ -49,13 +49,14 @@ class _ImmersiveLayout extends StatelessWidget {
               ),
               const SizedBox(height: 32),
               _buildCircularProgress(
+                context,
                 subject['totalScore'],
                 subject['maxScore'],
                 color,
                 isArabic,
               ),
               const SizedBox(height: 32),
-              _buildInsights(isArabic),
+              _buildInsights(context, isArabic),
             ],
           ),
         ),
@@ -90,7 +91,13 @@ class _ImmersiveLayout extends StatelessWidget {
     );
   }
 
-  Widget _buildCircularProgress(int? score, int max, Color color, bool isAr) {
+  Widget _buildCircularProgress(
+    BuildContext context,
+    int? score,
+    int max,
+    Color color,
+    bool isAr,
+  ) {
     return Stack(
       alignment: Alignment.center,
       children: [
@@ -100,7 +107,7 @@ class _ImmersiveLayout extends StatelessWidget {
           child: CircularProgressIndicator(
             value: score == null ? 0 : score / max,
             strokeWidth: 10,
-            backgroundColor: Colors.white.withValues(alpha: 0.05),
+            backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
             valueColor: AlwaysStoppedAnimation<Color>(color),
           ),
         ),
@@ -111,14 +118,14 @@ class _ImmersiveLayout extends StatelessWidget {
               style: GoogleFonts.shareTechMono(
                 fontSize: 44,
                 fontWeight: FontWeight.w900,
-                color: Colors.white,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             Text(
-              isAr ? 'من $max' : 'OUT OF $max',
+              t.ui.formats.out_of(value: (max).toString()),
               style: GoogleFonts.outfit(
                 fontSize: 10,
-                color: Colors.white38,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
                 fontWeight: FontWeight.w900,
               ),
             ),
@@ -128,28 +135,42 @@ class _ImmersiveLayout extends StatelessWidget {
     );
   }
 
-  Widget _buildInsights(bool isAr) {
+  Widget _buildInsights(BuildContext context, bool isAr) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
         Row(
           children: [
-            Icon(LucideIcons.trendingUp, size: 14, color: Colors.green),
+            Icon(
+              LucideIcons.trendingUp,
+              size: 14,
+              color: HorusSemanticColors.of(context).success,
+            ),
             const SizedBox(width: 8),
             Text(
               '—',
-              style: GoogleFonts.outfit(fontSize: 12, color: Colors.white60),
+              style: GoogleFonts.outfit(
+                fontSize: 12,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
         ),
-        Container(width: 1, height: 16, color: Colors.white10),
+        Container(
+          width: 1,
+          height: 16,
+          color: Theme.of(context).colorScheme.onSurfaceVariant,
+        ),
         Row(
           children: [
-            Icon(LucideIcons.award, size: 14, color: Colors.amber),
+            Icon(LucideIcons.award, size: 14, color: AppColors.gold500),
             const SizedBox(width: 8),
             Text(
               '—',
-              style: GoogleFonts.outfit(fontSize: 12, color: Colors.white60),
+              style: GoogleFonts.outfit(
+                fontSize: 12,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ],
         ),

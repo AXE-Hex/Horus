@@ -2,8 +2,21 @@ part of 'profile_screen.dart';
 
 extension _ProfileDisplaySections on _ProfileScreenState {
   Widget _buildProfileScreen(BuildContext context) {
-    _loadProfile();
     final auth = ref.watch(authControllerProvider);
+    _syncProfile(auth);
+    if (!auth.hasPermission(RolePermission.editOwnProfile)) {
+      return HorusPageScaffold(
+        maxContentWidth: AppLayout.readingWidth,
+        appBar: HorusAppBar(title: Text(t.navigation.view_profile)),
+        body: Center(
+          child: Text(
+            auth.isLoading
+                ? t.extracted.loading_profile
+                : t.auth.access_pending.body,
+          ),
+        ),
+      );
+    }
     final profile = auth.profile;
     final avatarProvider = _selectedImage != null
         ? FileImage(_selectedImage!) as ImageProvider

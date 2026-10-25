@@ -52,7 +52,11 @@ class AppButton extends StatelessWidget {
                 child: Text(
                   text,
                   textAlign: TextAlign.center,
-                  style: theme.textTheme.labelLarge,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: variant == AppButtonVariant.primary
+                        ? theme.colorScheme.onPrimary
+                        : foreground,
+                  ),
                 ),
               ),
             ],
@@ -162,7 +166,7 @@ class GoldButton extends StatelessWidget {
     final buttonWidget = ElevatedButton(
       onPressed: isLoading ? null : onPressed,
       style: ElevatedButton.styleFrom(
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColors.transparent,
         elevation: 0,
         minimumSize: const Size(double.infinity, AppLayout.buttonHeight),
         shape: RoundedRectangleBorder(

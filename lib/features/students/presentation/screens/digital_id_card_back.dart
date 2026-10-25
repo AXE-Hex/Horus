@@ -21,7 +21,7 @@ class _BackCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(32),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.5),
+            color: AppColors.navy950.withValues(alpha: 0.5),
             blurRadius: 40,
             offset: Offset(tilt.dx * 50, tilt.dy * 50),
           ),
@@ -34,7 +34,7 @@ class _BackCard extends StatelessWidget {
           begin: Alignment.bottomRight,
           end: Alignment.topLeft,
           colors: [
-            const Color(0xFF0F172A),
+            AppColors.navy950,
             theme.primaryColor.withValues(alpha: 0.5),
           ],
         ),
@@ -53,7 +53,7 @@ class _BackCard extends StatelessWidget {
                                 ? GoogleFonts.tajawal()
                                 : GoogleFonts.outfit())
                             .copyWith(
-                              color: Colors.white.withValues(alpha: 0.6),
+                              color: AppColors.white.withValues(alpha: 0.6),
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
                               letterSpacing: 2,
@@ -71,13 +71,13 @@ class _BackCard extends StatelessWidget {
                 children: [
                   const Icon(
                     LucideIcons.shieldCheck,
-                    color: Colors.white24,
+                    color: AppColors.onMedia24,
                     size: 20,
                   ),
                   Text(
-                    'ENCRYPTED VERIFICATION SYSTEM',
+                    t.ui.digital_id_card_back.encrypted_verification_system,
                     style: GoogleFonts.outfit(
-                      color: Colors.white10,
+                      color: AppColors.onMedia10,
                       fontSize: 8,
                       letterSpacing: 1,
                     ),
@@ -95,7 +95,7 @@ class _BackCard extends StatelessWidget {
     return Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColors.white,
             borderRadius: BorderRadius.circular(24),
             boxShadow: [
               BoxShadow(
@@ -105,7 +105,11 @@ class _BackCard extends StatelessWidget {
               ),
             ],
           ),
-          child: const Icon(LucideIcons.qrCode, color: Colors.black, size: 120),
+          child: const Icon(
+            LucideIcons.qrCode,
+            color: AppColors.navy950,
+            size: 120,
+          ),
         )
         .animate(onPlay: (c) => c.repeat())
         .shimmer(
@@ -145,7 +149,7 @@ class _ShareOption extends StatelessWidget {
           label,
           style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.outfit())
               .copyWith(
-                color: Colors.white,
+                color: AppColors.white,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),

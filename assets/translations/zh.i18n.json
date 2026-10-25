@@ -29,7 +29,34 @@
     "university_academic_records": "学业记录",
     "university_finance": "财务",
     "university_directory": "学院与院系",
-    "university_scheduling": "排课"
+    "university_scheduling": "排课",
+    "workspace": "我的工作区",
+    "workspaceIntro": "围绕您的角色组织大学服务。",
+    "workspaceHint": "选择工作区。服务根据您的实际权限显示。",
+    "studentSpace": "学生工作区",
+    "teachingSpace": "教学工作区",
+    "advisingSpace": "学业指导",
+    "administrationSpace": "教务管理",
+    "registrationSpace": "课程注册",
+    "account": "账户",
+    "expand": "展开导航",
+    "collapse": "收起导航",
+    "quickSearch": "跳转页面",
+    "searchHint": "查找页面或服务…",
+    "communicationIntro": "更清晰地沟通。",
+    "communicationHint": "探索您有权访问的讨论与论坛。",
+    "forums": "大学论坛",
+    "openForums": "浏览论坛",
+    "overview": "概览",
+    "yourServices": "可用服务",
+    "navigation": "主导航",
+    "homeIntro": "新的一天，新的可能。",
+    "homeHint": "关注大学社区的重要动态。",
+    "noServices": "此账户暂无可用服务。",
+    "backToSection": "返回分区",
+    "appearance": "外观和语言",
+    "dean": "学院院长",
+    "departmentHeads": "系主任"
   },
   "welcome": {
     "title": "欢迎来到 Horus",
@@ -157,6 +184,60 @@
       "sign_in_again": "更改密码前请重新登录。",
       "not_allowed": "目前无法更改密码。请联系大学支持团队。",
       "update_failed": "无法更新密码。请重试。"
+    },
+    "recovery": {
+      "intro": "恢复账户",
+      "identity": "账户信息",
+      "student_id": "大学学号",
+      "phone": "已验证手机号（含国际区号）",
+      "email": "完整的注册邮箱",
+      "continue": "继续",
+      "image": "大学学生证",
+      "image_hint": "选择清晰的 JPEG、PNG 或 WebP 图片（不超过 5 MB）。继续前可更换。",
+      "choose_image": "选择图片",
+      "replace_image": "更换图片",
+      "send_code": "继续短信验证",
+      "code": "短信验证码",
+      "code_hint": "如果信息与已验证手机号的有效账户匹配，验证码将发送至该号码。否则请联系大学 IT 部门。",
+      "verify": "验证代码",
+      "resend": "重新发送",
+      "password": "新密码",
+      "confirm_password": "确认新密码",
+      "set_password": "设置新密码",
+      "success_title": "密码已更改",
+      "success_body": "密码已更改。请使用新密码登录。",
+      "login": "返回登录",
+      "it_title": "需要大学 IT 协助？",
+      "it_body": "如果无法在之前验证的手机上接收验证码，请携带学生证前往大学 IT 部门。",
+      "invalid_identity": "请输入完整邮箱、学号和国际格式的已验证手机号。",
+      "invalid_image": "请选择不超过 5 MB 的有效图片。",
+      "missing_image": "请先选择学生证图片。",
+      "invalid_code": "请输入六位验证码。",
+      "password_mismatch": "两次输入的密码不一致。",
+      "service_error": "恢复服务不可用。请稍后重试或联系大学 IT。",
+      "code_error": "验证码无效或已过期。请重试或获取新验证码。",
+      "reset_error": "重置请求已过期或已使用。请重新开始。",
+      "rate_limited": "尝试次数过多，请稍后重试。",
+      "pending": "如果信息匹配，请查看之前验证的手机。",
+      "cancel": "取消恢复"
+    },
+    "experience": {
+      "hero_eyebrow": "荷鲁斯大学",
+      "hero_title": "欢迎来到智慧大学",
+      "hero_body": "登录以继续",
+      "welcome_title": "学生门户",
+      "welcome_body": "欢迎来到智慧大学",
+      "welcome_back_body": "登录以继续",
+      "sign_in_title": "登录",
+      "feature_learning": "课程",
+      "feature_community": "消息",
+      "enter_app": "开始使用",
+      "confirm_email_title": "请查收邮件",
+      "automatic_preferences": "语言和外观默认跟随设备设置。",
+      "greeting": "你好，${name}",
+      "recovery_body": "通过身份验证和验证码重设密码。",
+      "recovery_progress": "第 ${current} 步，共 ${total} 步",
+      "email_domain": "@horus.edu.eg"
     }
   },
   "home": {
@@ -1123,7 +1204,11 @@
     "unpaid": "未付",
     "withdrawn": "撤回",
     "you_have_successfully_register": "您已成功注册课程！",
-    "your_account_is_clearnno_invoi": "你的账目清清楚楚。没有找到发票。"
+    "your_account_is_clearnno_invoi": "你的账目清清楚楚。没有找到发票。",
+    "no_schedules_available": "No schedules available",
+    "registration_success_message": "Registration successful!",
+    "advisor_name_label": "Advisor: ${name}",
+    "semester_label_with_value": "Semester: ${semester}"
   },
   "shared": {
     "no_notifications_yet": "还没有通知",
@@ -1391,7 +1476,7 @@
     "department_code": "部门代码",
     "add_faculty": "添加教师",
     "merge": "合并",
-    "remove_staff_fullname_from_this_departme": "将${staffFullName}从该部门中删除？",
+    "remove_staff_fullname_from_this_departme": "将${staff_fullName}从该部门中删除？",
     "no_faculty_members_assigned": "没有分配教职人员",
     "create_a_new_role_or_merge_two_roles": "创建新角色或合并两个角色",
     "could_not_load_custom_roles": "无法加载自定义角色",
@@ -1433,7 +1518,7 @@
     "permissions_1": "权限：",
     "deactivate": "停用",
     "unverify": "取消验证",
-    "delete_role_nameen_this_cannot_be_undone": "删除“${roleNameEn}”？此操作无法撤消。",
+    "delete_role_nameen_this_cannot_be_undone": "删除“${role_nameEn}”？此操作无法撤消。",
     "role_updated": "角色更新",
     "ban_management": "禁令管理",
     "ban": "禁止",
@@ -1452,22 +1537,22 @@
     "ban_user": "禁止用户",
     "permanently_delete": "永久删除",
     "verify_account": "验证账户",
-    "unban_user_fullname": "解禁${userFullName}？",
+    "unban_user_fullname": "解禁${user_fullName}？",
     "user_has_normal_access": "用户可以正常访问",
     "soft_delete_deactivate": "软删除（停用）",
     "remove_verification": "删除验证",
     "not_banned": "未禁止",
-    "verify_user_fullname": "验证${userFullName}",
+    "verify_user_fullname": "验证${user_fullName}",
     "account_verified": "账户已验证",
     "user_banned": "用户被禁止",
     "tag_name": "标签名称",
     "warning_level_set_to_level": "警告级别设置为$level",
     "tag_removed": "标签已删除",
     "unban_user": "解封用户",
-    "ban_user_fullname_they_will_lose_system_": "禁止${userFullName}？他们将失去系统访问权限。",
+    "ban_user_fullname_they_will_lose_system_": "禁止${user_fullName}？他们将失去系统访问权限。",
     "identity_not_yet_verified": "身份尚未验证",
     "user_identity_has_been_verified": "用户身份已验证",
-    "remove_verification_from_user_fullname": "从${userFullName}中删除验证？",
+    "remove_verification_from_user_fullname": "从${user_fullName}中删除验证？",
     "institution": "机构",
     "user_cannot_access_the_system": "用户无法访问系统",
     "exceeding": "超越",
@@ -1476,11 +1561,11 @@
     "grade": "年级",
     "college_is_required": "需要大学学历",
     "out_of_max": "超出$max",
-    "deactivate_user_fullname": "停用${userFullName}",
+    "deactivate_user_fullname": "停用${user_fullName}",
     "select_college": "选择学院",
     "select_department": "选择部门",
     "department_is_required": "部门为必填项",
-    "permanently_delete_user_fullname_this_ca": "永久删除${userFullName}？这无法撤销！",
+    "permanently_delete_user_fullname_this_ca": "永久删除${user_fullName}？这无法撤销！",
     "soft_delete": "软删除",
     "permanent_delete": "永久删除",
     "system_appearance": "跟随系统",
@@ -1488,7 +1573,83 @@
     "read": "已读",
     "unread": "未读",
     "profile_saved_successfully": "个人资料已保存。",
-    "profile_photo_updated": "头像已更新。"
+    "profile_photo_updated": "头像已更新。",
+    "remove_stafffullname_from_this_department": "将${staff_fullName}从该部门中删除？",
+    "delete_role_rolenameen_this_cannot_be_undone": "删除“${role_nameEn}”？此操作无法撤消。",
+    "verify_userfullname": "验证${user_fullName}",
+    "remove_verification_from_userfullname": "从${user_fullName}中删除验证？",
+    "ban_userfullname_they_will_lose_system_access": "禁止${user_fullName}？他们将失去系统访问权限。",
+    "unban_userfullname": "解禁${user_fullName}？",
+    "permanently_delete_userfullname_this_cannot_be_undone": "永久删除${user_fullName}？这无法撤销！",
+    "deactivate_userfullname": "停用${user_fullName}",
+    "mmm_dd_yyyy": "MMM dd, yyyy",
+    "no_projects_available_yet": "No projects available yet",
+    "details": "Details",
+    "completed": "Completed",
+    "paused": "Paused",
+    "cancelled": "Cancelled",
+    "faculty_members": "Faculty Members",
+    "please_assign_an_assistant_head_for_the": "Please assign an assistant head for the department",
+    "roles": "Roles",
+    "permissions_2": "Permissions",
+    "academic_leadership": "Academic Leadership",
+    "manage_grades": "Manage Grades",
+    "manage_attendance": "Manage Attendance",
+    "manage_tas": "Manage TAs",
+    "loading_profile": "Loading Profile...",
+    "manage_groups": "Manage Groups",
+    "upload_materials": "Upload Materials",
+    "professor_chat": "Professor Chat",
+    "manage_courses": "Manage Courses",
+    "manage_schedules": "Manage Schedules",
+    "approve_enrollments": "Approve Enrollments",
+    "announcements": "Announcements",
+    "manage_enrollments": "Manage Enrollments",
+    "academic_advising": "Academic Advising",
+    "manage_library": "Manage Library",
+    "student_records": "Student Records",
+    "manage_users": "Manage Users",
+    "manage_colleges": "Manage Colleges",
+    "manage_departments": "Manage Departments",
+    "audit_logs": "Audit Logs",
+    "manage_roles": "Manage Roles",
+    "finances": "Finances",
+    "you_do_not_have_permission_to_access_this_section": "You do not have permission to access this section",
+    "personal_details": "Personal Details",
+    "account_credentials": "Account Credentials",
+    "roles_permissions": "Roles & Permissions",
+    "academic_affiliation": "Academic Affiliation",
+    "gender": "Gender",
+    "male": "Male",
+    "female": "Female",
+    "enter_prefix_only": "Enter prefix only (e.g., ahmed123)",
+    "previous": "Previous",
+    "create_account": "Create Account",
+    "next": "Next",
+    "about_college": "About College",
+    "origins_roots": "Origins & Roots",
+    "vision_mission": "Vision & Mission",
+    "strategic_goals": "Strategic Goals",
+    "faculty_management": "Faculty Management",
+    "faculty_staff": "Faculty & Staff",
+    "no_staff_registered_yet": "No staff registered yet",
+    "scientific_departments": "Scientific Departments",
+    "posted_successfully": "Posted Successfully!",
+    "your_post_is_now_live_on_the_feed": "Your post is now live on the feed",
+    "create_post": "Create Post",
+    "post": "Post",
+    "as_college": "As College",
+    "public": "Public",
+    "mention_collegedept": "Mention College/Dept",
+    "dept": "Dept",
+    "whats_on_your_mind": "What's on your mind?",
+    "paste_link_here": "Paste link here...",
+    "add_to_your_post": "Add to your post",
+    "en": "en",
+    "news": "News",
+    "edit_post": "Edit Post",
+    "write_something": "Write something...",
+    "share_your_thoughts_to_help_improve_the": "Share your thoughts to help improve the system"
   },
   "messaging": {
     "title": "聊天",
@@ -1504,5 +1665,886 @@
     "you": "你",
     "info_unavailable": "会话信息不可用。",
     "participant_count": "成员：${count}"
+  },
+  "glass_ui": {
+    "courses_title": "每门课程，都是成长的空间。",
+    "courses_subtitle": "讲座、资料、教学团队与学习小组，尽在课程空间。",
+    "university_title": "大学生活，触手可及。",
+    "university_subtitle": "探索学院，查看学业进展并使用校园服务。",
+    "feed_title": "你的社区，承载你的志向。",
+    "feed_subtitle": "关注校园动态、分享知识、保持联系。",
+    "weekly": "每周",
+    "daily": "每日",
+    "today": "今天",
+    "previous_week": "上一周",
+    "next_week": "下一周",
+    "show_password": "显示密码",
+    "hide_password": "隐藏密码",
+    "selected_count": "已选择 ${count} 项",
+    "my_workspace": "我的工作区",
+    "directory": "大学目录",
+    "administration": "管理工作区",
+    "workspace_subtitle": "所有学业服务集中于此。",
+    "course_search": "按课程名称或代码搜索",
+    "no_search_results": "没有符合搜索条件的课程。",
+    "courses_intro": "课程与学习内容，清晰有序。"
+  },
+  "ui": {
+    "welcome": {
+      "horus": "HORUS",
+      "horus_university_egypt": "荷鲁斯大学 — 埃及",
+      "horus_university": "荷鲁斯大学"
+    },
+    "style": {
+      "applying_classic_style": "正在应用经典样式…",
+      "applying_glass_style": "正在应用玻璃样式…"
+    },
+    "language_switch": {
+      "arabic": "جاري التحويل للعربية...",
+      "german": "Wechsel zu Deutsch...",
+      "chinese": "正在切换到中文...",
+      "english": "Switching to English..."
+    },
+    "languages": {
+      "english": "English",
+      "arabic": "العربية",
+      "german": "Deutsch",
+      "chinese": "中文"
+    },
+    "digital_id_card_back": {
+      "encrypted_verification_system": "加密验证系统"
+    },
+    "schedule_builder": {
+      "b1_b2_b3": "B1, B2, B3",
+      "schedule_builder_could_not_be_loaded": "无法加载课表编辑器。",
+      "priority_policy_is_unavailable": "优先注册规则不可用。",
+      "choose_an_available_time_slot": "请选择可用时段。",
+      "unable_to_verify_this_time_slot": "无法验证此时段。",
+      "the_schedule_item_could_not_be_saved": "无法保存课表项目。",
+      "the_schedule_item_could_not_be_removed": "无法删除课表项目。",
+      "choose_a_valid_opening_and_closing_time": "请选择有效的开放和截止时间。",
+      "registration_window_saved": "注册时段已保存。",
+      "the_registration_window_could_not_be_saved": "无法保存注册时段。",
+      "gpa_priority_policy_saved": "绩点优先规则已保存。",
+      "priority_policy_was_not_saved_check_gpa_and_offsets": "优先规则未保存。请检查绩点和时间偏移。",
+      "registration_priority_snapshot_published": "注册优先级快照已发布。",
+      "the_priority_snapshot_could_not_be_published": "无法发布优先级快照。",
+      "the_main_group_could_not_be_created": "无法创建主组。",
+      "timetable": "课表",
+      "registration_access": "注册权限",
+      "course": "课程",
+      "main_group": "主组",
+      "section_sub_section": "分班 / 子分班",
+      "all_sections_main_group_meeting": "所有分班 / 主组课程",
+      "day": "日期",
+      "activity": "活动",
+      "lab": "实验",
+      "tutorial": "辅导课",
+      "none": "无",
+      "building_campus": "楼宇 / 校区",
+      "room_hall_lab": "房间 / 教室 / 实验室",
+      "this_time_slot_is_available": "此时段可用",
+      "saving": "正在保存…",
+      "add_timetable_activity": "添加课表活动",
+      "published_timetable": "已发布课表",
+      "registration_window": "注册时段",
+      "college_wide_window": "全学院注册时段",
+      "window_for_your_assigned_course": "所分配课程的注册时段",
+      "department_window": "系注册时段",
+      "window_scope_course": "注册范围课程",
+      "applicable_scope": "适用范围",
+      "choose_opening_time": "选择开放时间",
+      "choose_closing_time": "选择截止时间",
+      "save_registration_window": "保存注册时段",
+      "college_gpa_priority_bands": "学院绩点优先分段",
+      "minimum_gpa": "最低绩点",
+      "opens_after_min": "延迟开放（分钟）",
+      "save_gpa_policy": "保存绩点规则",
+      "publish_semester_gpa_snapshot": "发布学期绩点快照",
+      "publish_once_at_the_approved_cutoff_before_opening_registration": "请在注册开放前的批准截止时间发布一次。快照在该时段内保持不变。",
+      "create_main_group": "创建主组",
+      "group_name": "组名",
+      "group_capacity": "组容量",
+      "sections_comma_separated": "分班（用逗号分隔）",
+      "section_seats_are_distributed_evenly_any_remainder_is_spread": "名额在各分班间平均分配，余数按顺序分配。",
+      "create_group": "创建组",
+      "all_group": "全组"
+    },
+    "course_file_actions": {
+      "file_launcher_unavailable": "文件打开功能不可用。"
+    },
+    "registration": {
+      "registration_could_not_be_loaded_try_again": "无法加载注册信息，请重试。",
+      "registration_details_could_not_be_refreshed": "无法刷新注册详情。",
+      "registration_confirmed_and_locked": "注册已确认并锁定。",
+      "registration_could_not_be_completed_refresh_and_review_your": "无法完成注册，请刷新并检查所选课程。",
+      "registration_schedule_is_not_configured": "尚未配置注册时间表。",
+      "registration_closed": "注册已关闭",
+      "registration_open": "注册已开放",
+      "your_registration_is_confirmed_and_locked_for_this_semester": "您本学期的注册已确认并锁定。",
+      "choose_courses": "选择课程",
+      "one_group_for_all_selected_courses": "所有所选课程使用同一组",
+      "live_timetable_preview": "实时课表预览",
+      "select_courses_to_preview_the_timetable": "选择课程以预览课表。",
+      "no_published_timetable_is_available_for_this_combination_yet": "此组合尚无已发布课表。",
+      "published_timetable_conflict_registration_is_blocked_contact_academic_affairs": "已发布课表存在冲突，注册已被阻止，请联系教务处。",
+      "review_registration": "检查注册",
+      "confirmation_is_locked_until_the_server_authorized_priority_window": "在服务器授权的优先时段开放前，确认功能处于锁定状态。",
+      "review_before_confirming": "确认前检查",
+      "weekly_timetable": "周课表",
+      "back_to_edit": "返回编辑",
+      "confirming": "正在确认…",
+      "confirm_and_lock": "确认并锁定",
+      "resolve_the_credit_capacity_or_timetable_requirement_before_confirmation": "确认前请解决学分、容量或课表要求。",
+      "your_gpa": "您的绩点",
+      "pending_publication": "等待发布",
+      "priority_tier": "优先级",
+      "opens": "开放",
+      "closes": "截止",
+      "class_activity": "课堂"
+    },
+    "about": {
+      "developed_and_led_by_axe_under_gt": "由 GT 旗下 Axe 开发和领导",
+      "flutter_dart": "Flutter / Dart",
+      "supabase": "Supabase",
+      "copyright_2026_gt_all_rights_reserved": "© 2026 GT。保留所有权利。",
+      "v1_0_0": "v1.0.0"
+    },
+    "horus_app": {
+      "horus": "Horus"
+    },
+    "digital_id_theme_repository": {
+      "applied_health_sciences": "应用健康科学",
+      "business_admin": "工商管理",
+      "dentistry": "牙医学",
+      "engineering": "工程学",
+      "fine_arts": "美术",
+      "human_medicine": "临床医学",
+      "languages_translation": "语言与翻译",
+      "pharmacy": "药学",
+      "physical_therapy": "物理治疗",
+      "medical_laboratories": "医学检验",
+      "radiology_imaging": "放射与影像",
+      "respiratory_care": "呼吸治疗",
+      "dental_prosthetics": "口腔修复",
+      "health_admin": "卫生管理",
+      "management": "管理",
+      "accounting_en": "会计（英语）",
+      "business_en": "工商管理（英语）",
+      "basic_dental_sciences": "口腔基础医学",
+      "clinical_sciences": "临床科学",
+      "oral_surgery": "口腔外科",
+      "orthodontics": "正畸学",
+      "periodontology": "牙周病学",
+      "endodontics": "牙髓病学",
+      "architecture": "建筑学",
+      "mechanical_eng": "机械工程",
+      "electrical_eng": "电气工程",
+      "ai_engineering": "人工智能工程",
+      "interior_design": "室内设计",
+      "furniture_design": "家具设计",
+      "graphic_arts": "平面艺术",
+      "animation": "动画",
+      "histology": "组织学",
+      "anatomy": "解剖学",
+      "physiology": "生理学",
+      "microbiology": "微生物学",
+      "forensic_medicine": "法医学",
+      "public_health": "公共卫生",
+      "english_program": "英语专业",
+      "german_program": "德语专业",
+      "chinese_program": "汉语专业",
+      "french_dept": "法语系",
+      "translation": "翻译",
+      "pharma_chemistry": "药物化学",
+      "pharmacology": "药理学",
+      "pharma_micro": "药学微生物学",
+      "pharma_tech": "制药技术",
+      "internal_medicine": "内科学",
+      "women_health": "妇女健康",
+      "surgery_derma": "外科 / 皮肤科",
+      "orthopedics": "骨科学",
+      "neurology": "神经病学",
+      "pediatrics": "儿科学",
+      "biomedical_computing": "生物医学计算",
+      "data_science": "数据科学",
+      "robotics": "机器人学"
+    },
+    "formats": {
+      "section_seats": "${value1}（${value2} 个名额）",
+      "duration_minutes": "${value} 分钟",
+      "selected_time": "已选：${value1}–${value2}",
+      "opens_at": "开放：${value}",
+      "closes_at": "截止：${value}",
+      "priority_tier": "第 ${value} 级",
+      "unavailable_time": "不可用 · ${value1}–${value2}",
+      "out_of": "满分 ${value}",
+      "student_count": "${value} 名学生",
+      "staff_action": "操作：${value}",
+      "invoice_amount": "${value} 埃镑",
+      "student_identifier": "编号：${value}",
+      "balance_amount": "${value} 埃镑",
+      "priority_opens_in": "优先注册将在 ${value} 后开放",
+      "remaining_seats": "剩余 ${value} 个名额",
+      "selected_credits": "已选学分：${value1} / ${value2}（最低 9）",
+      "semester_label": "学期：${value}",
+      "selected_group_section": "主组：${value1}  •  分班：${value2}",
+      "allowed_credits": "允许学分：9–${value1}  •  已选：${value2}",
+      "capacity_remaining": "容量：${value1}/${value2}  •  剩余 ${value3} 个名额",
+      "course_registration_summary": "${value1} — ${value2}（${value3} 学分）· ${value4}/${value5}",
+      "credit_hours": "${value} 学分",
+      "prerequisite_required": "🔒 先修要求：${value1} — ${value2}",
+      "professor_name": "教师：${value}",
+      "teaching_assistant_name": "助教：${value}",
+      "system_alert": "系统警报：${value}"
+    },
+    "horus_top_bar": {
+      "h": "H"
+    },
+    "privacy": {
+      "collection": {
+        "title": "Information We Collect",
+        "content": "We collect personal information including your name, email address, student/staff ID, phone number, and academic records. This data is necessary to provide university services through the Horus application."
+      },
+      "usage": {
+        "title": "How We Use Your Data",
+        "content": "Your information is used to: manage your academic records, facilitate course registration and enrollment, process financial transactions, send notifications about academic events, and provide access to university resources."
+      },
+      "security": {
+        "title": "Data Security",
+        "content": "We implement industry-standard security measures including encryption, secure authentication via Supabase, and row-level security on all database tables. Your data is stored securely and access is restricted based on your role."
+      },
+      "sharing": {
+        "title": "Data Sharing",
+        "content": "We do not sell or share your personal information with third parties. Your data may be shared with authorized university personnel (faculty, administration) only as necessary to provide academic services."
+      },
+      "rights": {
+        "title": "Your Rights",
+        "content": "You have the right to: view your personal data, request corrections, export your data, and request deletion of your account. Contact the university administration for any data-related requests."
+      },
+      "contact": {
+        "title": "Contact Us",
+        "content": "For privacy-related inquiries, contact us at: privacy@horus.edu.eg\nHorus University\nEl-Horreya, Cairo, Egypt"
+      },
+      "copyright": "© 2026 Horus University"
+    },
+    "route_recovery": {
+      "message": "此链接需要从 Horus 内打开。",
+      "return_to_horus": "返回 Horus"
+    }
+  },
+  "reference_copy": {
+    "colleges": {
+      "dentistry": {
+        "name_en": "Faculty of Dentistry",
+        "name_ar": "كلية طب الفم والأسنان",
+        "about": {
+          "origins_ar": "تعد الكلية واحدة من المؤسسات الرائدة في تعليم طب الأسنان في المنطقة، تهدف إلى إعداد أطباء أكفاء متميزين علمياً ومهارياً.",
+          "origins_en": "The faculty is one of the leading institutions in dental education in the region, aiming to prepare scientifically and skillfully distinguished competent doctors.",
+          "vision_ar": "ريادة تعليم طب الأسنان والبحث العلمي على المستويين المحلي والدولي.",
+          "vision_en": "Leadership in dental education and scientific research at the local and international levels.",
+          "mission_ar": "تقديم برامج تعليمية وبحثية متميزة تلبي احتياجات المجتمع وتواكب التطور العالمي.",
+          "mission_en": "Providing distinguished educational and research programs that meet community needs and keep pace with global developments.",
+          "goals_ar": [
+            "تطوير المهارات السريرية للطلاب",
+            "تشجيع البحث العلمي المبتكر",
+            "خدمة المجتمع المحيط"
+          ],
+          "goals_en": [
+            "Develop clinical skills for students",
+            "Encourage innovative scientific research",
+            "Serve the surrounding community"
+          ]
+        },
+        "departments_ar": [
+          "قسم جراحة الفم والوجة والفكين",
+          "قسم التقويم وطب أسنان الأطفال",
+          "قسم أمراض اللثة وطب الفم"
+        ],
+        "departments_en": [
+          "Oral and Maxillofacial Surgery",
+          "Orthodontics and Pediatric Dentistry",
+          "Periodontics and Oral Medicine"
+        ]
+      },
+      "pharmacy": {
+        "name_en": "Faculty of Pharmacy",
+        "name_ar": "كلية الصيدلة",
+        "about": {
+          "origins_ar": "تسعى الكلية للتميز في مجال العلوم الصيدلية وتخريج صيادلة مؤهلين للمنافسة في سوق العمل.",
+          "origins_en": "The college strives for excellence in pharmaceutical sciences and graduating pharmacists qualified to compete in the labor market.",
+          "vision_ar": "أن تكون الكلية مركزاً عالمياً للبحث والتعليم الصيدلي.",
+          "vision_en": "To be an international center for pharmaceutical research and education.",
+          "mission_ar": "توفير بيئة تعليمية محفزة للإبداع والابتكار في مجال الدواء.",
+          "mission_en": "Providing a stimulating educational environment for creativity and innovation in the field of medicine.",
+          "goals_ar": [
+            "تحسين جودة التعليم الصيدلي",
+            "دعم مشاريع البحث الدوائي",
+            "تحقيق المعايير الأكاديمية الدولية"
+          ],
+          "goals_en": [
+            "Improve the quality of pharmaceutical education",
+            "Support drug research projects",
+            "Achieve international academic standards"
+          ]
+        },
+        "departments_ar": [
+          "قسم الكيمياء الصيدلية",
+          "قسم العقاقير",
+          "قسم الصيدلة الإكلينيكية"
+        ],
+        "departments_en": [
+          "Pharmaceutical Chemistry",
+          "Pharmacognosy",
+          "Clinical Pharmacy"
+        ]
+      },
+      "engineering": {
+        "name_en": "Faculty of Engineering",
+        "name_ar": "كلية الهندسة",
+        "about": {
+          "origins_ar": "تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.",
+          "origins_en": "Established to be a beacon for engineering sciences and advanced technology.",
+          "vision_ar": "الريادة في الابتكار والحلول الهندسية المستدامة.",
+          "vision_en": "Leadership in innovation and sustainable engineering solutions.",
+          "mission_ar": "تخريج مهندسين قادرين على محاكاة احتياجات الثورة الصناعية الرابعة.",
+          "mission_en": "Graduating engineers capable of simulating the needs of the fourth industrial revolution.",
+          "goals_ar": [
+            "تعزيز الشراكات الصناعية",
+            "توفير تدريب ميداني متقدم",
+            "التميز في هندسة الذكاء الاصطناعي"
+          ],
+          "goals_en": [
+            "Enhance industrial partnerships",
+            "Provide advanced field training",
+            "Excellence in AI Engineering"
+          ]
+        },
+        "departments_ar": [
+          "قسم الهندسة المعمارية",
+          "قسم الهندسة المدنية",
+          "قسم هندسة الذكاء الاصطناعي"
+        ],
+        "departments_en": [
+          "Architectural Engineering",
+          "Civil Engineering",
+          "AI Engineering"
+        ]
+      },
+      "pt": {
+        "name_en": "Faculty of Physical Therapy",
+        "name_ar": "كلية العلاج الطبيعي",
+        "about": {
+          "origins_ar": "أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.",
+          "origins_en": "The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.",
+          "vision_ar": "الوصول للعالمية في خدمات التأهيل والبحث العلمي الحركي.",
+          "vision_en": "Reach global levels in rehabilitation services and kinetic scientific research.",
+          "mission_ar": "إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.",
+          "mission_en": "Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.",
+          "goals_ar": [
+            "تطوير برامج التأهيل الرياضي",
+            "تعزيز دور العيادات الخارجية",
+            "الارتقاء بالبحث العلمي الإكلينيكي"
+          ],
+          "goals_en": [
+            "Develop sports rehabilitation programs",
+            "Enhance the role of outpatient clinics",
+            "Raise the level of clinical scientific research"
+          ]
+        },
+        "departments_ar": [
+          "قسم الميكانيكا الحيوية",
+          "قسم العلاج الطبيعي لأمراض العظام",
+          "قسم العلاج الطبيعي للأعصاب"
+        ],
+        "departments_en": [
+          "Biomechanics",
+          "Orthopedic PT",
+          "Neurological PT"
+        ]
+      },
+      "business": {
+        "name_en": "Faculty of Business",
+        "name_ar": "كلية إدارة الأعمال",
+        "about": {
+          "origins_ar": "كلية عصرية تهدف لتشكيل قادة المستقبل في عالم المال والأعمال.",
+          "origins_en": "A modern faculty aiming to shape future leaders in the world of finance and business.",
+          "vision_ar": "أن نكون الخيار الأول لتعليم الأعمال في مصر.",
+          "vision_en": "To be the first choice for business education in Egypt.",
+          "mission_ar": "دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.",
+          "mission_en": "Integrating theory with practical application through partnerships with the business sector.",
+          "goals_ar": [
+            "دعم ريادة الأعمال",
+            "تطوير المهارات القيادية",
+            "تحقيق التحول الرقمي الإداري"
+          ],
+          "goals_en": [
+            "Support entrepreneurship",
+            "Develop leadership skills",
+            "Achieve administrative digital transformation"
+          ]
+        },
+        "departments_ar": [
+          "قسم المحاسبة",
+          "قسم إدارة الأعمال",
+          "قسم الاقتصاد"
+        ],
+        "departments_en": [
+          "Accounting",
+          "Business Management",
+          "Economics"
+        ]
+      },
+      "arts": {
+        "name_en": "Faculty of Fine Arts",
+        "name_ar": "كلية الفنون الجميلة",
+        "about": {
+          "origins_ar": "أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.",
+          "origins_en": "The university's newest faculty, focused on visual creativity and contemporary design.",
+          "vision_ar": "مرجع فني رائد يجمع بين الأصالة والحداثة.",
+          "vision_en": "A leading artistic reference combining authenticity and modernity.",
+          "mission_ar": "تحفيز الخيال وتوفير مساحات إبداعية للفنانين والمصممين الواعدين.",
+          "mission_en": "Stimulating imagination and providing creative spaces for promising artists and designers.",
+          "goals_ar": [
+            "تعزيز الذوق الفني العام",
+            "المشاركة في المعارض الدولية",
+            "دمج التكنولوجيا في الفنون الرقمية"
+          ],
+          "goals_en": [
+            "Enhance general artistic taste",
+            "Participate in international exhibitions",
+            "Integrate technology into digital arts"
+          ]
+        },
+        "departments_ar": [
+          "برنامج العمارة الداخلية",
+          "برنامج الجرافيك والفنون الرقمية",
+          "برنامج الرسوم المتحركة"
+        ],
+        "departments_en": [
+          "Interior Architecture",
+          "Graphics and Digital Arts",
+          "Animation"
+        ]
+      },
+      "medicine": {
+        "name_en": "Faculty of Human Medicine",
+        "name_ar": "كلية الطب البشري",
+        "about": {
+          "origins_ar": "نبض الجامعة الطبي، تسعى لإعداد أطباء بأعلى المستويات الكلينيكية.",
+          "origins_en": "The medical pulse of the university, aiming to prepare doctors with the highest clinical levels.",
+          "vision_ar": "الريادة والتميز في التعليم الطبي والرعاية الصحية بجمهورية مصر العربية.",
+          "vision_en": "Leadership and excellence in medical education and healthcare in the Arab Republic of Egypt.",
+          "mission_ar": "تخريج أطباء أكفاء وباحثين متميزين ذو أخلاقيات مهنية عالية.",
+          "mission_en": "Graduating competent doctors and distinguished researchers with high professional ethics.",
+          "goals_ar": [
+            "توفير تدريب طبي متميز",
+            "تطوير البحث العلمي الطبي",
+            "تحسين جودة حياة المجتمع"
+          ],
+          "goals_en": [
+            "Provide distinguished medical training",
+            "Develop medical scientific research",
+            "Improve society's quality of life"
+          ]
+        },
+        "departments_ar": [
+          "قسم التشريح البشري",
+          "قسم الكيمياء الحيوية",
+          "قسم علم الأمراض"
+        ],
+        "departments_en": [
+          "Human Anatomy",
+          "Biochemistry",
+          "Pathology"
+        ]
+      },
+      "health": {
+        "name_en": "Faculty of Health Sciences",
+        "name_ar": "كلية تكنولوجيا العلوم الصحية",
+        "about": {
+          "origins_ar": "تجمع بين التكنولوجيا والطب لتوفير كوادر تقنية طبية متخصصة.",
+          "origins_en": "Combines technology and medicine to provide specialized medical technical cadres.",
+          "vision_ar": "أن نكون الرواد في تكنولوجيا الرعاية الصحية الذكية.",
+          "vision_en": "To be the pioneers in smart healthcare technology.",
+          "mission_ar": "توفير تعليم تقني عالي الجودة يدعم المنظومة الصحية.",
+          "mission_en": "Providing high-quality technical education that supports the health system.",
+          "goals_ar": [
+            "تحديث المعامل التكنولوجية",
+            "تطوير مهارات التشخيص بالصور",
+            "تعزيز الرعاية التنفسية"
+          ],
+          "goals_en": [
+            "Update technological labs",
+            "Develop imaging diagnosis skills",
+            "Enhance respiratory care"
+          ]
+        },
+        "departments_ar": [
+          "تكنولوجيا المختبرات الطبية",
+          "تكنولوجيا الأشعة والتصوير",
+          "تكنولوجيا الرعاية التنفسية"
+        ],
+        "departments_en": [
+          "Medical Lab Tech",
+          "Radiology and Imaging",
+          "Respiratory Care"
+        ]
+      },
+      "ai": {
+        "name_en": "Faculty of Artificial Intelligence",
+        "name_ar": "كلية الذكاء الاصطناعي",
+        "about": {
+          "origins_ar": "مركز الابتكار الرقمي، ترسم مستقبل التكنولوجيا في المنطقة.",
+          "origins_en": "The Digital Innovation Hub, mapping the future of technology in the region.",
+          "vision_ar": "صناعة عقول تبني المستقبل الذكي.",
+          "vision_en": "Building minds that create the smart future.",
+          "mission_ar": "تمكين الطلاب من أدوات الذكاء الاصطناعي لحل مشكلات العالم الحقيقي.",
+          "mission_en": "Empowering students with AI tools to solve real-world problems.",
+          "goals_ar": [
+            "بناء أنظمة ذكية مبتكرة",
+            "تعزيز الأمن السيبراني",
+            "تطوير أبحاث الروبوتات"
+          ],
+          "goals_en": [
+            "Build innovative smart systems",
+            "Enhance cybersecurity",
+            "Develop robotics research"
+          ]
+        },
+        "departments_ar": [
+          "الحوسبة الطبية الحيوية",
+          "الأمن السيبراني",
+          "روبوتات وذكاء اصطناعي"
+        ],
+        "departments_en": [
+          "Biomedical Computing",
+          "Cybersecurity",
+          "Robotics and AI"
+        ]
+      },
+      "linguistics": {
+        "name_en": "Faculty of Linguistics",
+        "name_ar": "كلية الألسن والترجمة",
+        "about": {
+          "origins_ar": "جسر التواصل الحضاري، تعنى بدراسة اللغات والترجمة.",
+          "origins_en": "The bridge of cultural communication, concerned with the study of languages and translation.",
+          "vision_ar": "التميز في اكتساب اللغات والتبادل الثقافي.",
+          "vision_en": "Excellence in language acquisition and cultural exchange.",
+          "mission_ar": "إعداد مترجمين وكوادر لغوية قادرة على المنافسة دولياً.",
+          "mission_en": "Preparing translators and linguistic cadres capable of competing internationally.",
+          "goals_ar": [
+            "تطوير مختبرات اللغات",
+            "تعزيز مهارات الترجمة الفورية",
+            "دعم تعلم اللغات الأجنبية"
+          ],
+          "goals_en": [
+            "Develop language labs",
+            "Enhance simultaneous translation skills",
+            "Support foreign language learning"
+          ]
+        },
+        "departments_ar": [
+          "قسم اللغة الإنجليزية",
+          "قسم اللغة الألمانية",
+          "قسم اللغة الصينية"
+        ],
+        "departments_en": [
+          "English Department",
+          "German Department",
+          "Chinese Department"
+        ]
+      }
+    },
+    "identity": {
+      "applied_health": {
+        "name_en": "Applied Health",
+        "name_ar": "العلوم الصحية التطبيقية"
+      },
+      "medical_laboratories_technology": {
+        "name_en": "Medical Labs",
+        "name_ar": "تكنولوجيا المختبرات الطبية"
+      },
+      "radiology_and_imaging_technology": {
+        "name_en": "Radiology",
+        "name_ar": "تكنولوجيا الأشعة والتصوير الطبي"
+      },
+      "respiratory_care_technology": {
+        "name_en": "Respiratory Care",
+        "name_ar": "تكنولوجيا الرعاية التنفسية"
+      },
+      "dental_prosthetics_technology": {
+        "name_en": "Dental Prosthetics",
+        "name_ar": "تكنولوجيا الاستعاضة الصناعية للأسنان"
+      },
+      "health_administration_and_informatics_technology": {
+        "name_en": "Health Admin",
+        "name_ar": "تكنولوجيا الإدارة الصحية والمعلوماتية"
+      },
+      "business": {
+        "name_en": "Business",
+        "name_ar": "إدارة الأعمال"
+      },
+      "accounting": {
+        "name_en": "Accounting",
+        "name_ar": "المحاسبة"
+      },
+      "business_management": {
+        "name_en": "Management",
+        "name_ar": "إدارة الأعمال"
+      },
+      "economics": {
+        "name_en": "Economics",
+        "name_ar": "الاقتصاد"
+      },
+      "marketing": {
+        "name_en": "Marketing",
+        "name_ar": "التسويق"
+      },
+      "accounting_english": {
+        "name_en": "Accounting (EN)",
+        "name_ar": "برنامج المحاسبة (الإنجليزية)"
+      },
+      "business_english": {
+        "name_en": "Business (EN)",
+        "name_ar": "برنامج إدارة الأعمال (الإنجليزية)"
+      },
+      "dentistry": {
+        "name_en": "Dentistry",
+        "name_ar": "طب الأسنان"
+      },
+      "basic_dental_sciences": {
+        "name_en": "Basic Dental",
+        "name_ar": "العلوم الأساسية في طب الأسنان"
+      },
+      "basic_medical_clinical_sciences": {
+        "name_en": "Clinical Sciences",
+        "name_ar": "العلوم الطبية والسريرية"
+      },
+      "oral_maxillofacial_surgery": {
+        "name_en": "Oral Surgery",
+        "name_ar": "جراحة الفم والوجه والفكين"
+      },
+      "orthodontics_pediatric_dentistry": {
+        "name_en": "Orthodontics",
+        "name_ar": "تقويم الأسنان وطب الأطفال"
+      },
+      "periodontology_oral_medicine": {
+        "name_en": "Periodontology",
+        "name_ar": "طب أمراض اللثة والفم"
+      },
+      "prosthodontics": {
+        "name_en": "Prosthodontics",
+        "name_ar": "الاستعاضة الصناعية"
+      },
+      "conservative_endodontics": {
+        "name_en": "Endodontics",
+        "name_ar": "العلاج التحفظي وعلاج الجذور"
+      },
+      "engineering": {
+        "name_en": "Engineering",
+        "name_ar": "الهندسة"
+      },
+      "architectural_engineering": {
+        "name_en": "Architecture",
+        "name_ar": "الهندسة المعمارية"
+      },
+      "basic_sciences_eng": {
+        "name_en": "Basic Sciences",
+        "name_ar": "العلوم الأساسية"
+      },
+      "civil_engineering": {
+        "name_en": "Civil Eng",
+        "name_ar": "الهندسة المدنية"
+      },
+      "mechanical_engineering": {
+        "name_en": "Mechanical Eng",
+        "name_ar": "الهندسة الميكانيكية"
+      },
+      "electrical_engineering": {
+        "name_en": "Electrical Eng",
+        "name_ar": "الهندسة الكهربائية"
+      },
+      "artificial_intelligence_engineering": {
+        "name_en": "AI Eng",
+        "name_ar": "هندسة الذكاء الاصطناعي"
+      },
+      "fine_arts": {
+        "name_en": "Fine Arts",
+        "name_ar": "الفنون الجميلة"
+      },
+      "interior_design_architecture": {
+        "name_en": "Interior Design",
+        "name_ar": "التصميم الداخلي والعمارة"
+      },
+      "furniture_design_production": {
+        "name_en": "Furniture Design",
+        "name_ar": "تكنولوجيا تصميم وإنتاج الأثاث"
+      },
+      "graphic_digital_arts": {
+        "name_en": "Graphic Arts",
+        "name_ar": "الجرافيك والفنون الرقمية"
+      },
+      "animation_multimedia": {
+        "name_en": "Animation",
+        "name_ar": "الرسوم المتحركة والوسائط المتعددة"
+      },
+      "medicine": {
+        "name_en": "Medicine",
+        "name_ar": "الطب البشري"
+      },
+      "medical_education": {
+        "name_en": "Med Education",
+        "name_ar": "التعليم الطبي"
+      },
+      "histology_cell_biology": {
+        "name_en": "Histology",
+        "name_ar": "علم الأنسجة وبيولوجيا الخلية"
+      },
+      "human_anatomy_embryology": {
+        "name_en": "Anatomy",
+        "name_ar": "التشريح البشري وعلم الأجنة"
+      },
+      "medical_physiology": {
+        "name_en": "Physiology",
+        "name_ar": "الفسيولوجيا الطبية"
+      },
+      "medical_microbiology_immunology": {
+        "name_en": "Microbiology",
+        "name_ar": "الميكروبيولوجيا والمناعة"
+      },
+      "forensic_medicine_toxicology": {
+        "name_en": "Forensic",
+        "name_ar": "الطب الشرعي والسموم"
+      },
+      "community_medicine_public_health": {
+        "name_en": "Public Health",
+        "name_ar": "طب المجتمع والصحة العامة"
+      },
+      "biochemistry": {
+        "name_en": "Biochemistry",
+        "name_ar": "الكيمياء الحيوية"
+      },
+      "pathology": {
+        "name_en": "Pathology",
+        "name_ar": "الباثولوجيا (علم الأمراض)"
+      },
+      "linguistics": {
+        "name_en": "Linguistics",
+        "name_ar": "الألسن والترجمة"
+      },
+      "english_program": {
+        "name_en": "English",
+        "name_ar": "برنامج اللغة الإنجليزية"
+      },
+      "german_program": {
+        "name_en": "German",
+        "name_ar": "برنامج اللغة الألمانية"
+      },
+      "chinese_program": {
+        "name_en": "Chinese",
+        "name_ar": "برنامج اللغة الصينية"
+      },
+      "french_department": {
+        "name_en": "French",
+        "name_ar": "قسم اللغة الفرنسية"
+      },
+      "translation_department": {
+        "name_en": "Translation",
+        "name_ar": "قسم الترجمة"
+      },
+      "pharmacy": {
+        "name_en": "Pharmacy",
+        "name_ar": "الصيدلة"
+      },
+      "clinical_pharmacy": {
+        "name_en": "Clinical Pharmacy",
+        "name_ar": "الصيدلة الإكلينيكية"
+      },
+      "pharmaceutical_chemistry": {
+        "name_en": "Pharma Chem",
+        "name_ar": "الكيمياء الصيدلية"
+      },
+      "pharmacology_biochemistry": {
+        "name_en": "Pharmacology",
+        "name_ar": "علم الأدوية والكيمياء الحيوية"
+      },
+      "pharmacognosy": {
+        "name_en": "Pharmacognosy",
+        "name_ar": "العقاقير"
+      },
+      "pharm_microbiology_immunology": {
+        "name_en": "Microbiology",
+        "name_ar": "الميكروبيولوجيا والمناعة"
+      },
+      "pharmaceutical_technology": {
+        "name_en": "Pharma Tech",
+        "name_ar": "التكنولوجيا الصيدلية"
+      },
+      "pharmacy_practice": {
+        "name_en": "Pharmacy Practice",
+        "name_ar": "الممارسة الصيدلية"
+      },
+      "physical_therapy": {
+        "name_en": "Physical Therapy",
+        "name_ar": "العلاج الطبيعي"
+      },
+      "pt_basic_sciences": {
+        "name_en": "Basic Sciences",
+        "name_ar": "العلوم الأساسية للعلاج الطبيعي"
+      },
+      "biomechanics": {
+        "name_en": "Biomechanics",
+        "name_ar": "الميكانيكا الحيوية"
+      },
+      "pt_internal_medicine": {
+        "name_en": "Internal Med",
+        "name_ar": "العلاج الطبيعي للباطنة والمسنين"
+      },
+      "pt_womens_health": {
+        "name_en": "Womens Health",
+        "name_ar": "العلاج الطبيعي لصحة المرأة"
+      },
+      "pt_surgery_dermatology": {
+        "name_en": "Surgery/Derma",
+        "name_ar": "العلاج الطبيعي للجراحة والجلدية"
+      },
+      "pt_orthopedics": {
+        "name_en": "Orthopedics",
+        "name_ar": "العلاج الطبيعي للعظام"
+      },
+      "pt_neurology": {
+        "name_en": "Neurology",
+        "name_ar": "العلاج الطبيعي للجهاز العصبي"
+      },
+      "pt_pediatrics": {
+        "name_en": "Pediatrics",
+        "name_ar": "العلاج الطبيعي للأطفال"
+      },
+      "ai": {
+        "name_en": "Artificial Intelligence",
+        "name_ar": "الذكاء الاصطناعي"
+      },
+      "ai_biomedical_computing": {
+        "name_en": "Biomedical AI",
+        "name_ar": "الحوسبة الحيوية الطبية"
+      },
+      "ai_cybersecurity": {
+        "name_en": "Cyber Security",
+        "name_ar": "الأمن السيبراني الذكي"
+      },
+      "ai_data_science": {
+        "name_en": "Data Science",
+        "name_ar": "الذكاء الاصطناعي وعلوم البيانات"
+      },
+      "ai_robotics": {
+        "name_en": "Robotics",
+        "name_ar": "الذكاء الاصطناعي للروبوتات"
+      },
+      "ai_smart_systems": {
+        "name_en": "Smart Systems",
+        "name_ar": "الأنظمة الذكية"
+      }
+    }
   }
 }

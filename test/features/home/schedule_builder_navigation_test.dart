@@ -77,8 +77,12 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
+      final operations = find.byKey(const ValueKey('university-operations'));
+      await tester.ensureVisible(operations);
+      await tester.tap(operations);
+      await tester.pumpAndSettle();
       final entry = find.byKey(const ValueKey('/schedule-builder'));
-      await tester.scrollUntilVisible(entry, 300);
+      await tester.ensureVisible(entry);
       await tester.tap(entry);
       await tester.pumpAndSettle();
       expect(
@@ -104,6 +108,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('university-operations')), findsNothing);
     expect(find.byKey(const ValueKey('/schedule-builder')), findsNothing);
   });
 }

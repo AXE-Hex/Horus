@@ -7,6 +7,7 @@ import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/core/theme/horus_glass_theme.dart';
 import 'package:horus/core/utils/responsive_helper.dart';
 import 'package:horus/features/messaging/data/repositories/conversation_repository.dart';
 import 'package:horus/features/messaging/presentation/providers/conversation_provider.dart';
@@ -57,9 +58,10 @@ class ConversationThreadScreen extends ConsumerWidget {
 
         return LayoutBuilder(
           builder: (context, constraints) {
-            final masterDetail =
-                constraints.maxWidth >=
-                ResponsiveHelper.compactBreakpoint + AppSpacing.xxl;
+            final masterDetail = ResponsiveHelper.supportsMessageDetail(
+              context,
+              constraints.maxWidth,
+            );
             final thread = ConversationThreadView(
               key: ValueKey(record.id),
               conversation: record,
@@ -71,10 +73,9 @@ class ConversationThreadScreen extends ConsumerWidget {
 
             if (!masterDetail) return detail;
 
-            final listWidth =
-                constraints.maxWidth >= ResponsiveHelper.mediumBreakpoint
-                ? AppLayout.detailPanelWidth
-                : AppLayout.minimumCardWidth;
+            final listWidth = ResponsiveHelper.messageListWidth(
+              constraints.maxWidth,
+            );
             return Row(
               children: [
                 SizedBox(
@@ -165,6 +166,7 @@ class _ConversationThreadViewState
   bool _sending = false;
   bool _loadingOlder = false;
   bool _hasOlder = true;
+  String? _identity;
 
   @override
   void initState() {
@@ -179,21 +181,28 @@ class _ConversationThreadViewState
     super.dispose();
   }
 
+  bool _isCurrentIdentity(String? actor) =>
+      mounted && ref.read(authControllerProvider).user?.id == actor;
+
   Future<void> _markRead() async {
-    if (ref.read(authControllerProvider).user == null) return;
+    final actor = ref.read(authControllerProvider).user?.id;
+    if (actor == null) return;
     try {
       await ref
           .read(conversationRepositoryProvider)
           .markConversationRead(widget.conversation.id);
+      if (!_isCurrentIdentity(actor)) return;
       ref.invalidate(conversationsProvider);
     } catch (_) {
-      if (mounted) _showMessage(t.shared.error);
+      if (_isCurrentIdentity(actor)) _showMessage(t.shared.error);
     }
   }
 
   Future<void> _send() async {
     final content = _messageController.text.trim();
     if (content.isEmpty || _sending) return;
+    final actor = ref.read(authControllerProvider).user?.id;
+    if (actor == null) return;
     setState(() => _sending = true);
     try {
       await ref
@@ -202,20 +211,25 @@ class _ConversationThreadViewState
             conversationId: widget.conversation.id,
             content: content,
           );
+      if (!_isCurrentIdentity(actor)) return;
       _messageController.clear();
       HapticFeedback.selectionClick();
       ref.invalidate(messagesProvider(widget.conversation.id));
       ref.invalidate(conversationsProvider);
     } catch (_) {
       // Keep the draft in the composer so the user can retry.
-      _showMessage(t.messaging.send_failed);
+      if (_isCurrentIdentity(actor)) {
+        _showMessage(t.messaging.send_failed);
+      }
     } finally {
-      if (mounted) setState(() => _sending = false);
+      if (_isCurrentIdentity(actor)) setState(() => _sending = false);
     }
   }
 
   Future<void> _loadOlder(List<MessageRecord> loadedMessages) async {
     if (_loadingOlder || !_hasOlder || loadedMessages.isEmpty) return;
+    final actor = ref.read(authControllerProvider).user?.id;
+    if (actor == null) return;
     setState(() => _loadingOlder = true);
     try {
       final page = await ref
@@ -224,7 +238,7 @@ class _ConversationThreadViewState
             widget.conversation.id,
             before: loadedMessages.last.createdAt,
           );
-      if (!mounted) return;
+      if (!_isCurrentIdentity(actor)) return;
       setState(() {
         final knownIds = loadedMessages.map((message) => message.id).toSet();
         _olderMessages.addAll(
@@ -233,9 +247,9 @@ class _ConversationThreadViewState
         _hasOlder = page.length == 50;
       });
     } catch (_) {
-      if (mounted) _showMessage(t.shared.error);
+      if (_isCurrentIdentity(actor)) _showMessage(t.shared.error);
     } finally {
-      if (mounted) setState(() => _loadingOlder = false);
+      if (_isCurrentIdentity(actor)) setState(() => _loadingOlder = false);
     }
   }
 
@@ -248,15 +262,22 @@ class _ConversationThreadViewState
 
   @override
   Widget build(BuildContext context) {
-    final messagesAsync = ref.watch(messagesProvider(widget.conversation.id));
     final currentUserId = ref.watch(authControllerProvider).user?.id;
-    final theme = Theme.of(context);
+    if (_identity != currentUserId) {
+      _identity = currentUserId;
+      _olderMessages.clear();
+      _messageController.clear();
+      _hasOlder = true;
+      _sending = false;
+      _loadingOlder = false;
+    }
+    final messagesAsync = ref.watch(messagesProvider(widget.conversation.id));
 
     return Column(
       children: [
         if (widget.embedded)
           Material(
-            color: theme.colorScheme.surface,
+            color: HorusGlassTheme.of(context).surface,
             child: Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(
                 AppSpacing.lg,
@@ -474,7 +495,7 @@ class _MessageComposer extends StatelessWidget {
   Widget build(BuildContext context) => SafeArea(
     top: false,
     child: Material(
-      color: Theme.of(context).colorScheme.surface,
+      color: HorusGlassTheme.of(context).surface,
       child: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(
           AppSpacing.md,

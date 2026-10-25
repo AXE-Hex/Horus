@@ -17,6 +17,15 @@ class ResponsiveHelper {
   static HorusWindowClass windowClassOf(BuildContext context) =>
       windowClassForWidth(MediaQuery.sizeOf(context).width);
 
+  static bool supportsMessageDetail(
+    BuildContext context,
+    double availableWidth,
+  ) =>
+      availableWidth >= 960 && MediaQuery.textScalerOf(context).scale(16) <= 24;
+
+  static double messageListWidth(double availableWidth) =>
+      (availableWidth * .30).clamp(300, 460);
+
   static bool isCompact(BuildContext context) =>
       MediaQuery.sizeOf(context).width < compactBreakpoint;
 

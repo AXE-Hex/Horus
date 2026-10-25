@@ -39,7 +39,7 @@ class _CourseFileActionsState extends ConsumerState<CourseFileActions> {
         return;
       }
       if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
-        throw StateError('File launcher unavailable.');
+        throw StateError(t.ui.course_file_actions.file_launcher_unavailable);
       }
     } catch (_) {
       if (mounted && ref.read(authControllerProvider).user?.id == userId) {

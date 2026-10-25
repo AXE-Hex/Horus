@@ -1,5 +1,7 @@
 # UI-A1 Final Information Architecture
 
+> Current navigation presentation: the user-approved `hest.md` integration now exposes Home, My workspace, Courses, Colleges and Messages, with account access in the top bar. See [main application integration](design/main-application-integration.md). Historical phase counts below are preserved as phase evidence; route permissions and business contracts are unchanged.
+
 Planning target derived from the complete UI-A0C inventory. This is an architecture proposal, not implemented navigation. Horus is one university super app; role and permission capabilities affect available data/actions, never application identity.
 
 ```text

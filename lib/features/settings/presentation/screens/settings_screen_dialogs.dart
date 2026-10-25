@@ -18,7 +18,7 @@ extension _SettingsScreenDialogs on _SettingsScreenState {
               (LucideIcons.phone, t.extracted.call_hotline, '20 10 0000 0000'),
               (
                 LucideIcons.messageCircle,
-                'WhatsApp',
+                t.shared.whatsapp,
                 t.extracted.chat_with_us_on_whatsapp,
               ),
             ])
@@ -44,7 +44,7 @@ extension _SettingsScreenDialogs on _SettingsScreenState {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.transparent,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setStateLocal) => Padding(
           padding: EdgeInsets.only(
@@ -55,7 +55,7 @@ extension _SettingsScreenDialogs on _SettingsScreenState {
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [Color(0xFF1E1E3A), Color(0xFF12122A)],
+                colors: [AppColors.navy950, AppColors.navy950],
               ),
               borderRadius: const BorderRadius.vertical(
                 top: Radius.circular(28),
@@ -94,7 +94,7 @@ extension _SettingsScreenDialogs on _SettingsScreenState {
                       ),
                       child: Icon(
                         LucideIcons.messageSquare,
-                        color: Color(0xFF8B5CF6),
+                        color: AppColors.navy700,
                         size: 26,
                       ),
                     ),
@@ -199,7 +199,7 @@ extension _SettingsScreenDialogs on _SettingsScreenState {
                     height: 54,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
-                        colors: [Color(0xFF7C3AED), Color(0xFF8B5CF6)],
+                        colors: [AppColors.navy700, AppColors.navy700],
                         begin: Alignment.centerLeft,
                         end: Alignment.centerRight,
                       ),

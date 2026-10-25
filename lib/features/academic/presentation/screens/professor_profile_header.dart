@@ -9,16 +9,16 @@ extension _ProfessorProfileHeader on ProfessorProfileScreen {
     return GlassSliverAppBar(
       expandedHeight: 280,
       pinned: true,
-      backgroundColor: isGlass ? Colors.transparent : color,
+      backgroundColor: isGlass ? AppColors.transparent : color,
       elevation: 0,
       leading: IconButton(
         icon: Container(
           padding: const EdgeInsets.all(8),
           decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.3),
+            color: AppColors.navy950.withValues(alpha: 0.3),
             shape: BoxShape.circle,
           ),
-          child: const Icon(LucideIcons.chevronLeft, color: Colors.white),
+          child: const Icon(LucideIcons.chevronLeft, color: AppColors.white),
         ),
         onPressed: () => context.backToHorus(),
       ),
@@ -31,7 +31,7 @@ extension _ProfessorProfileHeader on ProfessorProfileScreen {
                 gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [color, color.withValues(alpha: 0.6)],
+                  colors: [AppColors.navy800, AppColors.navy500],
                 ),
               ),
             ),
@@ -43,11 +43,11 @@ extension _ProfessorProfileHeader on ProfessorProfileScreen {
                     tag: 'staff_${profile.name}',
                     child: CircleAvatar(
                       radius: 45,
-                      backgroundColor: Colors.white24,
+                      backgroundColor: AppColors.onMedia24,
                       child: const Icon(
                         LucideIcons.user,
                         size: 45,
-                        color: Colors.white,
+                        color: AppColors.white,
                       ),
                     ),
                   ),
@@ -57,14 +57,14 @@ extension _ProfessorProfileHeader on ProfessorProfileScreen {
                     style: GoogleFonts.outfit(
                       fontSize: 24,
                       fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                      color: AppColors.white,
                     ),
                   ),
                   Text(
                     '${profile.role} • ${profile.department}',
                     style: GoogleFonts.inter(
                       fontSize: 14,
-                      color: Colors.white.withValues(alpha: 0.8),
+                      color: AppColors.white.withValues(alpha: 0.8),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -76,13 +76,13 @@ extension _ProfessorProfileHeader on ProfessorProfileScreen {
                         profile.totalRatings > 0
                             ? '${profile.generalRating}'
                             : '—',
-                        Colors.amber,
+                        AppColors.gold500,
                       ),
                       const SizedBox(width: 8),
                       _buildMiniTag(
                         LucideIcons.mapPin,
                         profile.officeSymbol,
-                        Colors.white,
+                        AppColors.white,
                       ),
                     ],
                   ),
@@ -99,7 +99,7 @@ extension _ProfessorProfileHeader on ProfessorProfileScreen {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.2),
+        color: AppColors.navy950.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(12),
       ),
       child: Row(
@@ -111,7 +111,7 @@ extension _ProfessorProfileHeader on ProfessorProfileScreen {
             text,
             style: GoogleFonts.inter(
               fontSize: 12,
-              color: Colors.white,
+              color: AppColors.white,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -145,7 +145,7 @@ extension _ProfessorProfileHeader on ProfessorProfileScreen {
             t.professor.stats.office_hours,
             LucideIcons.calendarClock,
             isGlass,
-            Colors.teal,
+            HorusSemanticColors.of(context).info,
             isArabic,
           ),
         ),
@@ -170,13 +170,13 @@ extension _ProfessorProfileHeader on ProfessorProfileScreen {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, size: 18, color: isGlass ? Colors.white : baseColor),
+          Icon(icon, size: 18, color: Theme.of(context).colorScheme.primary),
           const SizedBox(width: 8),
           Text(
             title,
             style: GoogleFonts.outfit(
               fontWeight: FontWeight.bold,
-              color: isGlass ? Colors.white : baseColor,
+              color: Theme.of(context).colorScheme.primary,
             ),
           ),
         ],

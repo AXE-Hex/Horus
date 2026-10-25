@@ -28,10 +28,10 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
 
     final message = switch (newLocale?.languageCode ??
         LocaleSettings.currentLocale.languageCode) {
-      'ar' => 'جاري التحويل للعربية...',
-      'de' => 'Wechsel zu Deutsch...',
-      'zh' => '正在切换到中文...',
-      _ => 'Switching to English...',
+      'ar' => t.ui.language_switch.arabic,
+      'de' => t.ui.language_switch.german,
+      'zh' => t.ui.language_switch.chinese,
+      _ => t.ui.language_switch.english,
     };
     context.go(
       '/transition',
@@ -48,8 +48,8 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
   Widget build(BuildContext context) {
     final current = LocaleSettings.currentLocale;
     final choices = <(String, AppLocale)>[
-      ('English', AppLocale.en),
-      ('العربية', AppLocale.ar),
+      (t.ui.languages.english, AppLocale.en),
+      (t.ui.languages.arabic, AppLocale.ar),
       (t.settings.deutsch, AppLocale.de),
       (t.settings.dynamic_val, AppLocale.zh),
     ];

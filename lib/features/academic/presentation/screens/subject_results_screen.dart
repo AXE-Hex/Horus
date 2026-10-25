@@ -1,3 +1,5 @@
+import 'package:horus/core/theme/horus_theme_extensions.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/features/academic/presentation/legacy_academic_view_data.dart';
 import 'package:horus/features/academic/presentation/providers/student_grades_provider.dart';
@@ -61,10 +63,13 @@ class SubjectResultsScreen extends HookConsumerWidget {
           expandedHeight: 100,
           floating: true,
           pinned: true,
-          backgroundColor: Colors.transparent,
+          backgroundColor: AppColors.transparent,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(LucideIcons.arrowLeft, color: Colors.white),
+            icon: Icon(
+              LucideIcons.arrowLeft,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
             onPressed: () => context.backToHorus(),
           ),
           title: Text(
@@ -72,7 +77,7 @@ class SubjectResultsScreen extends HookConsumerWidget {
             style: GoogleFonts.outfit(
               fontWeight: FontWeight.w900,
               fontSize: 22,
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
           actions: [

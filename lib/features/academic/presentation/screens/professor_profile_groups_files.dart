@@ -28,18 +28,23 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
               group.name,
               style: GoogleFonts.outfit(
                 fontWeight: FontWeight.bold,
-                color: isGlass ? Colors.white : null,
+                color: isGlass ? Theme.of(context).colorScheme.onSurface : null,
               ),
             ),
             subtitle: Text(
-              '${group.studentCount} students',
+              t.ui.formats.student_count(
+                value: (group.studentCount).toString(),
+              ),
               style: GoogleFonts.inter(
                 fontSize: 12,
-                color: isGlass ? Colors.white60 : Colors.grey,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
             trailing: group.isJoined
-                ? const Icon(LucideIcons.checkCircle2, color: Colors.green)
+                ? Icon(
+                    LucideIcons.checkCircle2,
+                    color: HorusSemanticColors.of(context).success,
+                  )
                 : OutlinedButton(
                     onPressed: () {
                       HapticFeedback.selectionClick();
@@ -51,8 +56,14 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
                       );
                     },
                     style: OutlinedButton.styleFrom(
-                      foregroundColor: isGlass ? Colors.white : color,
-                      side: BorderSide(color: isGlass ? Colors.white30 : color),
+                      foregroundColor: isGlass
+                          ? Theme.of(context).colorScheme.onSurface
+                          : color,
+                      side: BorderSide(
+                        color: isGlass
+                            ? Theme.of(context).colorScheme.onSurfaceVariant
+                            : color,
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
                       ),
@@ -96,22 +107,22 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
                   ? LucideIcons.fileText
                   : LucideIcons.file,
               color: file.fileType == SharedFileType.pdf
-                  ? Colors.redAccent
-                  : Colors.blueAccent,
+                  ? HorusSemanticColors.of(context).danger
+                  : HorusSemanticColors.of(context).info,
             ),
             title: Text(
               file.title,
               style: GoogleFonts.outfit(
                 fontWeight: FontWeight.w600,
                 fontSize: 14,
-                color: isGlass ? Colors.white : null,
+                color: isGlass ? Theme.of(context).colorScheme.onSurface : null,
               ),
             ),
             subtitle: Text(
               '${file.fileType.name.toUpperCase()} • ${file.sizeLabel}',
               style: GoogleFonts.inter(
                 fontSize: 11,
-                color: isGlass ? Colors.white60 : Colors.grey,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
             ),
             trailing: file.courseId == null
@@ -156,7 +167,9 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
                         style: GoogleFonts.outfit(
                           fontWeight: FontWeight.bold,
                           fontSize: 16,
-                          color: isGlass ? Colors.white : null,
+                          color: isGlass
+                              ? Theme.of(context).colorScheme.onSurface
+                              : null,
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -174,14 +187,18 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
                           Icon(
                             LucideIcons.mapPin,
                             size: 12,
-                            color: isGlass ? Colors.white60 : Colors.grey,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             oh.location,
                             style: GoogleFonts.inter(
                               fontSize: 12,
-                              color: isGlass ? Colors.white60 : Colors.grey,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
                             ),
                           ),
                         ],
@@ -196,14 +213,16 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
                       vertical: 4,
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.green.withValues(alpha: 0.2),
+                      color: HorusSemanticColors.of(
+                        context,
+                      ).success.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
                       t.professor.walk_in,
                       style: GoogleFonts.inter(
                         fontSize: 11,
-                        color: Colors.green,
+                        color: HorusSemanticColors.of(context).success,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -229,7 +248,9 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
       style: GoogleFonts.outfit(
         fontSize: 18,
         fontWeight: FontWeight.bold,
-        color: isGlass ? Colors.white : Theme.of(context).primaryColor,
+        color: isGlass
+            ? Theme.of(context).colorScheme.onSurface
+            : Theme.of(context).primaryColor,
       ),
     );
   }

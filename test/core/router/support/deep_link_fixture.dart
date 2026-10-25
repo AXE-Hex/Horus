@@ -229,6 +229,10 @@ Future<({GoRouter router, FixtureAuth auth})> pumpLink(
         builder: (_, _) => const Scaffold(body: Text('University destination')),
       ),
       GoRoute(
+        path: '/colleges-selection',
+        builder: (_, _) => const Scaffold(body: Text('Colleges destination')),
+      ),
+      GoRoute(
         path: '/more',
         builder: (_, _) => const Scaffold(body: Text('More destination')),
       ),

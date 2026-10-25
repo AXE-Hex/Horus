@@ -1,238 +1,94 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/features/shared/presentation/widgets/animated_mesh_background.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:horus/core/router/route_guard.dart';
+import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/shared/layout/horus_auth_layout.dart';
+import 'package:horus/shared/widgets/app_button.dart';
 
 class WelcomeScreen extends ConsumerWidget {
   const WelcomeScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-    final primary = Theme.of(context).primaryColor;
-
-    return Scaffold(
-      body: Stack(
+    final auth = ref.watch(authControllerProvider);
+    final profile = auth.isReady ? auth.profile : null;
+    final name =
+        (t.$meta.locale == AppLocale.ar
+                ? profile?.fullNameAr ?? profile?.fullName
+                : profile?.fullName)
+            ?.trim();
+    final personalized = name != null && name.isNotEmpty;
+    return HorusAuthLayout(
+      title: personalized
+          ? t.auth.experience.greeting(name: name)
+          : t.auth.experience.welcome_title,
+      description: personalized
+          ? t.auth.experience.welcome_back_body
+          : t.auth.experience.welcome_body,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const AnimatedMeshBackground(),
-
-          SafeArea(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 24.0),
-              child: Column(
-                children: [
-                  const Spacer(flex: 3),
-
-                  _buildLogoCenterpiece(context, isDark)
-                      .animate()
-                      .fadeIn(duration: 1000.ms, curve: Curves.easeOut)
-                      .slideY(begin: 0.2, end: 0, curve: Curves.easeOutBack),
-
-                  const SizedBox(height: 50),
-
-                  _buildHeroText(context, primary)
-                      .animate()
-                      .fadeIn(delay: 500.ms, duration: 800.ms)
-                      .slideY(begin: 0.3, end: 0, curve: Curves.easeOutQuart),
-
-                  const Spacer(flex: 4),
-
-                  _buildActionButtons(context, primary)
-                      .animate()
-                      .fadeIn(delay: 900.ms, duration: 800.ms)
-                      .slideY(begin: 0.4, end: 0, curve: Curves.easeOutQuart),
-
-                  const SizedBox(height: 48),
-                ],
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surface,
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: Theme.of(context).colorScheme.outlineVariant,
               ),
             ),
+            child: Column(
+              children: [
+                _entry(
+                  context,
+                  Icons.auto_stories_outlined,
+                  t.auth.experience.feature_learning,
+                ),
+                const Divider(height: 28),
+                _entry(
+                  context,
+                  Icons.hub_outlined,
+                  t.auth.experience.feature_community,
+                ),
+              ],
+            ),
           ),
+          const SizedBox(height: AppSpacing.xxl),
+          AppButton(
+            text: auth.isAuthenticated
+                ? t.auth.experience.enter_app
+                : t.auth.login.submit,
+            icon: const Icon(Icons.arrow_forward_rounded),
+            onPressed: auth.isLoading
+                ? null
+                : () => context.go(
+                    auth.isAuthenticated
+                        ? resolveInitialDestination(auth)
+                        : '/login',
+                  ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          if (!auth.isAuthenticated)
+            AppButton(
+              text: t.auth.guest_registration.title,
+              variant: AppButtonVariant.secondary,
+              onPressed: () => context.push('/guest-registration'),
+            ),
         ],
       ),
     );
   }
 
-  Widget _buildLogoCenterpiece(BuildContext context, bool isDark) {
-    return Center(
-      child:
-          Container(
-                width: 180,
-                height: 180,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  boxShadow: [
-                    BoxShadow(
-                      color: Theme.of(
-                        context,
-                      ).primaryColor.withValues(alpha: 0.25),
-                      blurRadius: 50,
-                      spreadRadius: 10,
-                    ),
-                    if (!isDark)
-                      BoxShadow(
-                        color: Colors.white.withValues(alpha: 0.8),
-                        blurRadius: 30,
-                        spreadRadius: 5,
-                      ),
-                  ],
-                ),
-                child: Image.asset(
-                  isDark
-                      ? 'assets/images/Logo_dark.png'
-                      : 'assets/images/Logo_light.png',
-                  width: 160,
-                  height: 160,
-                  fit: BoxFit.contain,
-                ),
-              )
-              .animate(onPlay: (c) => c.repeat(reverse: true))
-              .moveY(
-                begin: -10,
-                end: 10,
-                duration: 3.seconds,
-                curve: Curves.easeInOutSine,
-              ),
-    );
-  }
-
-  Widget _buildHeroText(BuildContext context, Color primary) {
-    final isDark = Theme.of(context).brightness == Brightness.dark;
-
-    return Column(
-      children: [
-        ShaderMask(
-          shaderCallback: (bounds) => LinearGradient(
-            colors: [isDark ? Colors.white : Colors.black87, primary],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ).createShader(bounds),
-          child: Text(
-            t.welcome.student_portal,
-            textAlign: TextAlign.center,
-            style: GoogleFonts.outfit(
-              fontSize: 56,
-              fontWeight: FontWeight.w900,
-              color: Colors.white,
-              letterSpacing: -1.5,
-              height: 1.0,
-            ),
-          ),
-        ),
-        const SizedBox(height: 24),
-        Text(
-          t.welcome.welcome_to_the_smart_universit,
-          textAlign: TextAlign.center,
-          style: GoogleFonts.inter(
-            fontSize: 18,
-            color: Theme.of(
-              context,
-            ).colorScheme.onSurface.withValues(alpha: 0.7),
-            fontWeight: FontWeight.w500,
-            height: 1.5,
-            letterSpacing: 0.2,
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildActionButtons(BuildContext context, Color primary) {
-    return Column(
-      children: [
-        GestureDetector(
-              onTap: () {
-                HapticFeedback.mediumImpact();
-                context.go('/language-selection');
-              },
-              child: Container(
-                width: double.infinity,
-                padding: const EdgeInsets.symmetric(vertical: 20),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30),
-                  gradient: LinearGradient(
-                    colors: [
-                      primary,
-                      Color.fromRGBO(
-                        (primary.r * 255.0).round(),
-                        (primary.g * 255.0).round(),
-                        ((primary.b * 255.0).round() < 200)
-                            ? (primary.b * 255.0).round() + 50
-                            : 255,
-                        primary.a,
-                      ),
-                    ],
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: primary.withValues(alpha: 0.4),
-                      blurRadius: 24,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      t.welcome.get_started,
-                      style: GoogleFonts.outfit(
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                        letterSpacing: 1,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    const Icon(
-                      LucideIcons.arrowRight,
-                      color: Colors.white,
-                      size: 24,
-                    ),
-                  ],
-                ),
-              ),
-            )
-            .animate(onPlay: (c) => c.repeat(reverse: true))
-            .scale(
-              begin: const Offset(1, 1),
-              end: const Offset(1.02, 1.02),
-              duration: 2.seconds,
-              curve: Curves.easeInOutSine,
-            ),
-
-        const SizedBox(height: 24),
-
-        TextButton(
-          onPressed: () {
-            HapticFeedback.lightImpact();
-            context.push('/login');
-          },
-          style: TextButton.styleFrom(
-            padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 32),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(30),
-            ),
-          ),
-          child: Text(
-            t.welcome.i_already_have_an_account,
-            style: GoogleFonts.outfit(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: Theme.of(
-                context,
-              ).colorScheme.onSurface.withValues(alpha: 0.8),
-              letterSpacing: 0.5,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+  Widget _entry(BuildContext context, IconData icon, String title) => Row(
+    children: [
+      Icon(icon, color: Theme.of(context).colorScheme.primary),
+      const SizedBox(width: AppSpacing.md),
+      Expanded(
+        child: Text(title, style: Theme.of(context).textTheme.bodyMedium),
+      ),
+    ],
+  );
 }

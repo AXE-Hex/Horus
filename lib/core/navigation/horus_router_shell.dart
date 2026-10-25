@@ -7,6 +7,7 @@ import 'package:horus/core/navigation/horus_primary_destination.dart';
 import 'package:horus/core/navigation/route_domain_map.dart';
 import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/shared/layout/horus_app_shell.dart';
+import 'package:horus/shared/layout/horus_top_bar.dart';
 
 /// Router-aware application shell shared by primary branches and legacy routes.
 class HorusRouterShell extends ConsumerWidget {
@@ -33,7 +34,25 @@ class HorusRouterShell extends ConsumerWidget {
             : HorusPrimaryDestination.values[shell.currentIndex]);
 
     return HorusAppShell.primary(
+      key: ValueKey(auth.user?.id),
       workspace: child,
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(60),
+        child: HorusTopBar(
+          section: selected.label(context),
+          onNavigate: (route) {
+            if (route.isEmpty) return;
+            final target = primaryDestinationForLocation(route);
+            if (target != null && route == target.location && shell != null) {
+              shell.goBranch(target.index, initialLocation: selected == target);
+            } else if (target != selected) {
+              context.go(route);
+            } else {
+              context.push(route);
+            }
+          },
+        ),
+      ),
       selectedDestination: selected,
       navigationLabel: context.t.navigation.app_navigation,
       onPrimaryDestinationSelected: (destination) {

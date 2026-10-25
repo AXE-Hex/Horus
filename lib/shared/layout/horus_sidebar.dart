@@ -1,0 +1,190 @@
+import 'package:flutter/material.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/theme/app_colors.dart';
+import 'package:horus/shared/widgets/horus_glass_surface.dart';
+import 'horus_destination.dart';
+
+/// Desktop navigation keeps compact icons until the user expands its labels.
+class HorusSidebar extends StatefulWidget {
+  const HorusSidebar({
+    super.key,
+    required this.destinations,
+    required this.selectedIndex,
+    required this.onSelected,
+    required this.navigationLabel,
+  });
+  final List<HorusDestination> destinations;
+  final int selectedIndex;
+  final ValueChanged<int> onSelected;
+  final String navigationLabel;
+  @override
+  State<HorusSidebar> createState() => _HorusSidebarState();
+}
+
+class _HorusSidebarState extends State<HorusSidebar> {
+  bool _expanded = false;
+  @override
+  Widget build(BuildContext context) {
+    final motion = HorusVisualEffects.enabledOf(context);
+    return AnimatedContainer(
+      duration: motion ? const Duration(milliseconds: 220) : Duration.zero,
+      curve: Curves.easeOutCubic,
+      width: _expanded ? 244 : 92,
+      child: Material(
+        color: AppColors.navy900,
+        child: SafeArea(
+          child: Column(
+            children: [
+              const SizedBox(height: 24),
+              Image.asset(
+                'assets/images/Logo_dark.png',
+                width: _expanded ? 128 : 64,
+                height: 56,
+                fit: BoxFit.contain,
+                semanticLabel: t.ui.welcome.horus_university_egypt,
+              ),
+              const SizedBox(height: 20),
+              IconButton(
+                tooltip: _expanded
+                    ? t.navigation.collapse
+                    : t.navigation.expand,
+                color: AppColors.neutral100,
+                onPressed: () => setState(() => _expanded = !_expanded),
+                icon: Icon(
+                  _expanded ? Icons.menu_open_rounded : Icons.menu_rounded,
+                ),
+              ),
+              if (_expanded)
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(
+                    widget.navigationLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: AppColors.neutral100,
+                    ),
+                  ),
+                ),
+              const SizedBox(height: 12),
+              Expanded(
+                child: ListView.separated(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  itemCount: widget.destinations.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 10),
+                  itemBuilder: (context, index) {
+                    final destination = widget.destinations[index];
+                    final selected = index == widget.selectedIndex;
+                    return Tooltip(
+                      message: destination.label,
+                      child: Material(
+                        color: selected
+                            ? AppColors.gold500
+                            : AppColors.transparent,
+                        borderRadius: BorderRadius.circular(16),
+                        clipBehavior: Clip.antiAlias,
+                        child: InkWell(
+                          onTap: () => widget.onSelected(index),
+                          focusColor: AppColors.gold500.withValues(alpha: .3),
+                          hoverColor: AppColors.white.withValues(alpha: .08),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 64),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 10,
+                                vertical: 10,
+                              ),
+                              child: _expanded
+                                  ? Row(
+                                      children: [
+                                        Icon(
+                                          selected
+                                              ? destination.selectedIcon ??
+                                                    destination.icon
+                                              : destination.icon,
+                                          color: selected
+                                              ? AppColors.navy900
+                                              : AppColors.neutral100,
+                                        ),
+                                        const SizedBox(width: 14),
+                                        Expanded(
+                                          child: Text(
+                                            destination.label,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .labelLarge
+                                                ?.copyWith(
+                                                  color: selected
+                                                      ? AppColors.navy900
+                                                      : AppColors.neutral100,
+                                                ),
+                                          ),
+                                        ),
+                                      ],
+                                    )
+                                  : Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        AnimatedScale(
+                                          scale: selected ? 1.08 : 1,
+                                          duration: motion
+                                              ? const Duration(
+                                                  milliseconds: 180,
+                                                )
+                                              : Duration.zero,
+                                          child: Icon(
+                                            selected
+                                                ? destination.selectedIcon ??
+                                                      destination.icon
+                                                : destination.icon,
+                                            color: selected
+                                                ? AppColors.navy900
+                                                : AppColors.neutral100,
+                                          ),
+                                        ),
+                                        if (selected) ...[
+                                          const SizedBox(height: 6),
+                                          Text(
+                                            destination.label,
+                                            maxLines: 1,
+                                            softWrap: false,
+                                            overflow: TextOverflow.ellipsis,
+                                            textAlign: TextAlign.center,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .labelSmall
+                                                ?.copyWith(
+                                                  color: AppColors.navy900,
+                                                ),
+                                          ),
+                                        ],
+                                      ],
+                                    ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(20),
+                child: Text(
+                  t.ui.welcome.horus,
+                  style: TextStyle(
+                    color: AppColors.neutral100,
+                    letterSpacing: 2,
+                    fontSize: 10,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

@@ -27,7 +27,7 @@ class _AnalyticalLayout extends StatelessWidget {
                 style: GoogleFonts.outfit(
                   fontSize: 18,
                   fontWeight: FontWeight.w900,
-                  color: Colors.white,
+                  color: Theme.of(context).colorScheme.onSurface,
                 ),
               ),
               const SizedBox(height: 24),
@@ -43,7 +43,9 @@ class _AnalyticalLayout extends StatelessWidget {
                             c['title'],
                             style: GoogleFonts.outfit(
                               fontSize: 14,
-                              color: Colors.white70,
+                              color: Theme.of(
+                                context,
+                              ).colorScheme.onSurfaceVariant,
                             ),
                           ),
                           Text(
@@ -61,7 +63,9 @@ class _AnalyticalLayout extends StatelessWidget {
                         child: LinearProgressIndicator(
                           value: c['score'] / c['max'],
                           minHeight: 6,
-                          backgroundColor: Colors.white.withValues(alpha: 0.05),
+                          backgroundColor: Theme.of(
+                            context,
+                          ).colorScheme.surfaceContainerHigh,
                           valueColor: AlwaysStoppedAnimation<Color>(c['color']),
                         ),
                       ),
@@ -83,7 +87,7 @@ class _AnalyticalLayout extends StatelessWidget {
       children: [
         Expanded(
           child: _StatCard(
-            label: isAr ? 'المجموع' : 'Total',
+            label: t.extracted.total,
             value: '${subject['totalScore'] ?? '—'}%',
             color: subject['color'],
           ),
@@ -91,9 +95,9 @@ class _AnalyticalLayout extends StatelessWidget {
         const SizedBox(width: 16),
         Expanded(
           child: _StatCard(
-            label: isAr ? 'التقدير' : 'Grade',
+            label: t.extracted.grade,
             value: subject['grade'],
-            color: Colors.amber,
+            color: AppColors.gold500,
           ),
         ),
       ],

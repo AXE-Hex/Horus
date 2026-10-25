@@ -10,6 +10,11 @@ It should be updated after each screen/module review.
 > context. Where they conflict with the current status/report, the current source and
 > canonical phase contract take precedence. Product goals and decisions remain preserved.
 
+> **Phase 2 update (2026-10-09):** The approved SMS recovery implementation and its
+> remaining deployment dependencies are recorded in
+> [the password recovery implementation report](audits/PHASE2_PASSWORD_RECOVERY_IMPLEMENTATION_REPORT.md).
+> The 2026-10-08 recovery observations below are historical where superseded.
+
 ## Reconciled status snapshot — 2026-10-08
 
 | # | Goal | Current status | Current evidence / scope |
@@ -787,21 +792,15 @@ Target flow:
 **Decision:** keep as an exception/onboarding state, not as a primary navigation destination.
 
 ### Password recovery
-The current `ForgotPasswordScreen` is **not a real recovery workflow**:
-- Online submission waits two seconds and shows success.
-- ID upload is simulated with a boolean toggle.
-- Phone number is collected but not verified.
-- The screen does not call the existing real `AuthController.resetPassword()` method.
-
-Meanwhile, the auth layer already supports Supabase password-reset email delivery.
-
-**Decision:** replace the simulated online flow.
-
-Target:
-- Primary: verified university-email reset link using Supabase/Auth email flow.
-- Secondary: Student Affairs recovery instructions if university policy requires in-person verification.
-- Do not request phone or identity-document upload unless there is a real, secure, university-approved verification backend.
-- Never show success for a recovery request that was not actually submitted.
+The earlier audit found a simulated online request and proposed an email-link reset.
+The approved Phase 2 implementation replaces that plan with server-matched email,
+student ID and previously verified phone, a private university ID image, SMS OTP,
+and a single-use server-side password reset. Local end-to-end validation passes.
+Live self-service delivery remains **blocked** until the SMS provider and recovery
+HMAC secret are configured and accounts have verified Auth phone numbers. Accounts
+without a verified phone use the separate future IT-assisted route. The
+[implementation report](audits/PHASE2_PASSWORD_RECOVERY_IMPLEMENTATION_REPORT.md)
+tracks the security controls and deployment limits.
 
 ### Change password
 `ChangePasswordScreen` performs a real authenticated Supabase password update.
@@ -954,7 +953,7 @@ Current settings contain several UI actions that do not perform the claimed oper
 - **Keep:** Login.
 - **Keep/reframe:** Guest Registration -> Account Activation / Access Request.
 - **Keep:** Access Pending.
-- **Keep and rebuild:** Forgot Password.
+- **Keep:** Forgot Password; local implementation is complete, with live SMS deployment pending.
 - **Keep:** Profile.
 - **Keep:** Settings.
 - **Keep:** Change Password.
@@ -965,7 +964,7 @@ Current settings contain several UI actions that do not perform the claimed oper
 - **Limit languages:** Arabic + English unless product scope changes.
 
 ### Current status
-🟡 Core auth/profile are strong; recovery, preferences, and security UX contain significant placeholder behavior
+🟡 Core auth/profile are strong; recovery is locally implemented but live SMS delivery is pending. Preferences and other security UX still contain placeholder behavior.
 
 ---
 

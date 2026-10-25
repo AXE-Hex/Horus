@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -8,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:horus/core/security/axe_fingerprint.dart';
 import 'package:horus/core/theme/style_provider.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';

@@ -91,15 +91,14 @@ Future<void> _pump(
 }
 
 void main() {
-  testWidgets('medium Profile / More surfaces contextual navigation', (
+  testWidgets('medium Profile / More preserves full detail width', (
     tester,
   ) async {
     await _pump(tester, width: 800);
-    expect(find.text('More'), findsWidgets);
-    expect(find.text('ARCH-2 Profile User'), findsOneWidget);
-    expect(find.text('Security'), findsWidgets);
-    expect(find.text('Active Sessions'), findsOneWidget);
+    expect(find.text('ARCH-2 Profile User'), findsNothing);
     expect(find.text('Profile detail surface'), findsOneWidget);
+    expect(tester.getSize(find.byType(ProfileMoreWorkspaceShell)).width, 800);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('compact Profile / More keeps the destination full width', (
@@ -119,7 +118,7 @@ void main() {
   });
 
   testWidgets('context entries follow permission visibility', (tester) async {
-    await _pump(tester, width: 800, permissions: const {});
+    await _pump(tester, width: 1200, permissions: const {});
     expect(find.text('More'), findsWidgets);
     expect(find.text('Active Sessions'), findsNothing);
     expect(find.text('Support & Help'), findsWidgets);
@@ -128,18 +127,18 @@ void main() {
   testWidgets('Digital ID entry requires issued student ID and profile grant', (
     tester,
   ) async {
-    await _pump(tester, width: 800, permissions: {'profiles.read'});
+    await _pump(tester, width: 1200, permissions: {'profiles.read'});
     expect(find.text('Digital ID'), findsNothing);
     await _pump(
       tester,
-      width: 800,
+      width: 1200,
       permissions: {'profiles.read'},
       studentId: 'ST-1',
     );
     expect(find.text('Digital ID'), findsOneWidget);
     await _pump(
       tester,
-      width: 800,
+      width: 1200,
       permissions: {'courses.enroll'},
       studentId: 'ST-1',
     );
@@ -149,12 +148,12 @@ void main() {
   testWidgets('informational Support remains visible without ticket grant', (
     tester,
   ) async {
-    await _pump(tester, width: 800, permissions: {});
+    await _pump(tester, width: 1200, permissions: {});
     expect(find.text('Support & Help'), findsWidgets);
   });
 
   testWidgets('Arabic context pane follows RTL direction', (tester) async {
-    await _pump(tester, width: 800, locale: AppLocale.ar);
+    await _pump(tester, width: 1200, locale: AppLocale.ar);
     expect(
       Directionality.of(tester.element(find.text('ARCH-2 Profile User'))),
       TextDirection.rtl,
@@ -164,7 +163,7 @@ void main() {
   testWidgets('Profile / More context shell uses the dark theme', (
     tester,
   ) async {
-    await _pump(tester, width: 800, themeMode: ThemeMode.dark);
+    await _pump(tester, width: 1200, themeMode: ThemeMode.dark);
     expect(
       Theme.of(tester.element(find.text('More').first)).brightness,
       Brightness.dark,
