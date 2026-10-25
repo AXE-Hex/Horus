@@ -54,7 +54,7 @@ jobs:
         run: |
           test -n "$SUPABASE_URL"
           test -n "$SUPABASE_PUBLISHABLE_KEY"
-          flutter build ios --release --no-codesign --no-pub --build-name=1.0.0 --build-number=2 \
+          flutter build ios --release --no-codesign --build-name=1.0.0 --build-number=2 \
             --dart-define="SUPABASE_URL=$SUPABASE_URL" \
             --dart-define="SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY" \
             --dart-define="COMMIT_HASH=$GITHUB_SHA" \
