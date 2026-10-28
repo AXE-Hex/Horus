@@ -45,6 +45,15 @@ VALUES
     'STAFF-COURSE-2','Non Assigned Course','مقرر غير مكلف',
     NULL);
 
+INSERT INTO auth.users(id,aud,role,email,raw_user_meta_data) VALUES
+  ('b9000000-0000-4000-8000-000000000005','authenticated','authenticated','approved-student@example.invalid','{"full_name":"Approved Student"}'),
+  ('b9000000-0000-4000-8000-000000000006','authenticated','authenticated','pending-student@example.invalid','{"full_name":"Pending Student"}');
+INSERT INTO public.enrollments(student_id,course_id,semester,status) VALUES
+  ('b9000000-0000-4000-8000-000000000005',
+    'b9300000-0000-4000-8000-000000000001','staff-test','approved'),
+  ('b9000000-0000-4000-8000-000000000006',
+    'b9300000-0000-4000-8000-000000000001','staff-test','pending');
+
 SET LOCAL ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','b9000000-0000-4000-8000-000000000001',true);
 SELECT extensions.ok(public.s1_can_manage_academic_scope(
@@ -62,6 +71,19 @@ SELECT extensions.ok(NOT public.s1_can_manage_academic_scope(
   'b9200000-0000-4000-8000-000000000002',
   'b9300000-0000-4000-8000-000000000002'),
   'professor assignment cannot authorize an unrelated course');
+
+SELECT extensions.lives_ok(
+  $INSERT INTO public.attendance(student_id,course_id,date,status,recorded_by)
+    VALUES ('b9000000-0000-4000-8000-000000000005',
+      'b9300000-0000-4000-8000-000000000001','2026-10-29','present',
+      'b9000000-0000-4000-8000-000000000001')$,
+  'assigned professor may mark an approved student's attendance');
+SELECT extensions.throws_ok(
+  $INSERT INTO public.attendance(student_id,course_id,date,status,recorded_by)
+    VALUES ('b9000000-0000-4000-8000-000000000006',
+      'b9300000-0000-4000-8000-000000000001','2026-10-29','present',
+      'b9000000-0000-4000-8000-000000000001')$,
+  '42501', NULL, 'teacher cannot mark pending enrollment as attended');
 
 SELECT set_config('request.jwt.claim.sub','b9000000-0000-4000-8000-000000000002',true);
 SELECT extensions.ok(public.s1_can_manage_academic_scope(
