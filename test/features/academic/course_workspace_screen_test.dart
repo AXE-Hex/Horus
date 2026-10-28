@@ -7,6 +7,7 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/academic/presentation/providers/course_workspace_provider.dart';
+import 'package:horus/features/academic/data/repositories/staff_attendance_repository.dart';
 import 'package:horus/features/academic/presentation/screens/course_workspace_screen.dart';
 import 'package:horus/features/academic/presentation/providers/course_catalog_provider.dart';
 import 'package:horus/features/academic/presentation/screens/courses_screen.dart';
@@ -130,6 +131,16 @@ Future<void> _pumpWorkspace(
             expect(courseId, 'course-123');
             return const [];
           }),
+          staffCourseAttendanceProvider.overrideWith((ref, query) async {
+            expect(query.courseId, 'course-123');
+            return const [
+              StaffAttendanceStudent(
+                studentId: 'student-123',
+                name: 'Test Student',
+                status: 'present',
+              ),
+            ];
+          }),
         ],
         child: MaterialApp.router(
           theme: AppTheme.lightTheme,
@@ -217,7 +228,24 @@ void main() {
     expect(find.widgetWithText(ChoiceChip, 'People'), findsOneWidget);
     expect(find.widgetWithText(ChoiceChip, 'Groups'), findsNothing);
     expect(find.widgetWithText(ChoiceChip, 'Assignments'), findsNothing);
-    expect(find.widgetWithText(ChoiceChip, 'Attendance'), findsNothing);
+    expect(find.widgetWithText(ChoiceChip, 'Attendance'), findsOneWidget);
+  });
+
+  testWidgets('staff attendance shows the scoped enrolled roster', (
+    tester,
+  ) async {
+    await _pumpWorkspace(
+      tester,
+      role: UserRole.professor,
+      section: CourseWorkspaceSection.attendance,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.manageAttendance.code,
+      },
+    );
+    expect(find.text('Test Student'), findsOneWidget);
+    expect(find.text(t.attendance.present), findsWidgets);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('TA does not get group management or automatic grade rights', (
