@@ -36,21 +36,21 @@ class ManageTasScreen extends HookConsumerWidget {
           if (courseId != null)
             profileAsync.when(
               data: (currentProfile) => IconButton(
-              tooltip: t.academic.add_new_ta,
-              icon: const Icon(LucideIcons.userPlus),
-              onPressed: () {
-                HapticFeedback.lightImpact();
-                _showAddTaBottomSheet(
-                  context,
-                  color,
-                  currentProfile?.teachingAssistants ?? [],
-                  currentProfile,
-                );
-              },
+                tooltip: t.academic.add_new_ta,
+                icon: const Icon(LucideIcons.userPlus),
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+                  _showAddTaBottomSheet(
+                    context,
+                    color,
+                    currentProfile?.teachingAssistants ?? [],
+                    currentProfile,
+                  );
+                },
+              ),
+              loading: () => const SizedBox.shrink(),
+              error: (_, _) => const SizedBox.shrink(),
             ),
-            loading: () => const SizedBox.shrink(),
-            error: (_, _) => const SizedBox.shrink(),
-          ),
         ],
       ),
       body: profileAsync.when(
