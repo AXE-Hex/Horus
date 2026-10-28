@@ -82,7 +82,7 @@ extension CourseWorkspaceSectionX on CourseWorkspaceSection {
       CourseWorkspaceSection.grades,
     CourseWorkspaceSection.schedule,
     CourseWorkspaceSection.exams,
-    if (auth.hasPermission(RolePermission.manageGroups) ||
+    if (auth.profile?.roles.contains(UserRole.professor) == true &&
         auth.hasPermission(RolePermission.manageTAs))
       CourseWorkspaceSection.people,
   ];
@@ -225,7 +225,7 @@ class _CourseWorkspaceContent extends ConsumerWidget {
     CourseWorkspaceSection.schedule => _CourseSchedule(courseId: course.id),
     CourseWorkspaceSection.exams => _CourseExams(courseId: course.id),
     CourseWorkspaceSection.people ||
-    CourseWorkspaceSection.groups => const _CoursePeople(),
+    CourseWorkspaceSection.groups => _CoursePeople(courseId: course.id),
     CourseWorkspaceSection.assignments => HorusEmptyState(
       icon: _sectionIcon(section),
       title: section.label(context),
@@ -715,14 +715,17 @@ class _CourseSchedule extends ConsumerWidget {
 }
 
 class _CoursePeople extends ConsumerWidget {
-  const _CoursePeople();
+  const _CoursePeople({required this.courseId});
+
+  final String courseId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authControllerProvider);
-    final canManageGroups = auth.hasPermission(RolePermission.manageGroups);
-    final canManageTAs = auth.hasPermission(RolePermission.manageTAs);
-    if (!canManageGroups && !canManageTAs) {
+    final canManageTAs =
+        auth.profile?.roles.contains(UserRole.professor) == true &&
+        auth.hasPermission(RolePermission.manageTAs);
+    if (!canManageTAs) {
       return HorusEmptyState(
         icon: Icons.people_outline,
         title: t.course_workspace.people,
@@ -743,23 +746,12 @@ class _CoursePeople extends ConsumerWidget {
             )
           : ListView(
               children: [
-                if (canManageGroups)
-                  HorusCard(
-                    onTap: () => context.push('/manage-groups', extra: value),
-                    child: ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.groups_outlined),
-                      title: Text(t.professor.stats.groups),
-                      trailing: Icon(
-                        directionalChevron(context, forward: true),
-                      ),
-                    ),
-                  ),
-                if (canManageGroups && canManageTAs)
-                  const SizedBox(height: AppSpacing.md),
                 if (canManageTAs)
                   HorusCard(
-                    onTap: () => context.push('/manage-tas', extra: value),
+                    onTap: () => context.push(
+                      '/manage-tas?courseId=${Uri.encodeComponent(courseId)}',
+                      extra: value,
+                    ),
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.people_alt_outlined),
