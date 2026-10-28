@@ -54,3 +54,18 @@ REVOKE ALL ON FUNCTION public.s1_can_manage_academic_scope(uuid,uuid,uuid)
   FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.s1_can_manage_academic_scope(uuid,uuid,uuid)
   TO authenticated;
+
+-- Roster editing must never mark unapproved/pending students present.
+-- Existing course assignment and recorded_by checks are retained.
+ALTER POLICY attendance_insert_teacher ON public.attendance
+  WITH CHECK (
+    recorded_by = (SELECT auth.uid())
+    AND public.has_permission('attendance.manage')
+    AND public.can_teach_course(course_id)
+    AND EXISTS (
+      SELECT 1 FROM public.enrollments enrollment
+      WHERE enrollment.student_id = attendance.student_id
+        AND enrollment.course_id = attendance.course_id
+        AND enrollment.status = 'approved'
+    )
+  );
