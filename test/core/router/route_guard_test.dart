@@ -368,6 +368,28 @@ void main() {
       );
       expect(canAccessRouteForState('/schedule-builder', manager), isTrue);
     }
+    for (final role in [
+      UserRole.rector,
+      UserRole.assistantHod,
+      UserRole.academicCoordinator,
+      UserRole.teachingAssistant,
+      UserRole.lecturer,
+    ]) {
+      final unavailable = _authenticatedState(
+        roles: [role],
+        permissions: {'schedules.manage'},
+      );
+      expect(
+        canAccessRouteForState('/schedule-builder', unavailable),
+        isFalse,
+        reason: '${role.name} is not authorized by the scheduling RPC',
+      );
+    }
+    final dualRole = _authenticatedState(
+      roles: const [UserRole.dean, UserRole.professor],
+      permissions: {'schedules.manage'},
+    );
+    expect(canAccessRouteForState('/schedule-builder', dualRole), isTrue);
     final student = _authenticatedState(
       roles: const [UserRole.regularStudent],
       permissions: {'courses.enroll'},
