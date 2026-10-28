@@ -1,3 +1,4 @@
+import 'package:horus/features/academic/presentation/providers/department_projects_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,7 +12,7 @@ import 'package:horus/features/splash/presentation/screens/splash_screen.dart';
 import 'package:horus/features/students/presentation/screens/digital_id_screen.dart';
 import 'package:horus/features/academic/presentation/screens/specialization_projects_screen.dart';
 import 'package:horus/features/academic/data/repositories/academic_repository.dart';
-import 'package:horus/features/institutional/data/models/institutional_models.dart';
+import 'package:horus/features/institutional/institutional.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show SupabaseClient, User;
 

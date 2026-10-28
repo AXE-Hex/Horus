@@ -1,3 +1,4 @@
+import 'package:horus/features/academic/data/models/course_mapper.dart';
 import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,6 +6,7 @@ import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/data/db_row.dart';
 import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/core/error/app_exception.dart';
+import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/features/enrollment/data/models/registration_capacity.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -49,7 +51,7 @@ class RegistrationRepository {
           .eq('is_active', true)
           .order('code');
       return (rows as List)
-          .map((row) => Course.fromJson(Map<String, dynamic>.from(row)))
+          .map((row) => CourseMapper.fromJson(Map<String, dynamic>.from(row)))
           .toList();
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
@@ -539,37 +541,12 @@ class RegistrationRepository {
     );
   }
 
-  String _safeFailureMessage(RegistrationFailure failure) => switch (failure) {
-    RegistrationFailure.registrationClosed => 'Registration is closed.',
-    RegistrationFailure.priorityWindowNotOpen =>
-      'Priority registration has not opened yet.',
-    RegistrationFailure.prerequisiteMissing =>
-      'A required prerequisite is not satisfied.',
-    RegistrationFailure.belowMinimumCredits =>
-      'Select at least 9 credit hours.',
-    RegistrationFailure.aboveMaximumCredits =>
-      'The selected courses exceed your credit limit.',
-    RegistrationFailure.sectionFull => 'This section has no remaining seats.',
-    RegistrationFailure.groupMismatch =>
-      'The selected main group is no longer available.',
-    RegistrationFailure.sectionMismatch =>
-      'The selected section is no longer available.',
-    RegistrationFailure.scheduleConflict ||
-    RegistrationFailure.scheduleDataInvalid =>
-      'The published timetable contains a conflict. Contact academic affairs.',
-    RegistrationFailure.alreadyRegistered =>
-      'Your registration is already locked for this semester.',
-    RegistrationFailure.courseUnavailable =>
-      'One or more selected courses are unavailable.',
-    RegistrationFailure.unauthorized => 'Please sign in again to continue.',
-    RegistrationFailure.forbidden =>
-      'You do not have permission to complete registration.',
-    RegistrationFailure.conflict =>
-      'Registration changed. Refresh and review your selection.',
-    RegistrationFailure.network => 'Check your connection and try again.',
-    RegistrationFailure.unknown =>
-      'Registration could not be completed. Try again.',
-  };
+  String _safeFailureMessage(RegistrationFailure failure) {
+    final key = failure == RegistrationFailure.scheduleDataInvalid
+        ? RegistrationFailure.scheduleConflict.name
+        : failure.name;
+    return t['registration_failures.$key'];
+  }
 
   Future<List<Course>> fetchCoursesBySemester(String semester) async {
     final response = await _supabase
@@ -585,7 +562,7 @@ class RegistrationRepository {
         ''')
         .eq('is_active', true);
     return (response as List)
-        .map((json) => Course.fromJson(json as Map<String, dynamic>))
+        .map((json) => CourseMapper.fromJson(json as Map<String, dynamic>))
         .toList();
   }
 

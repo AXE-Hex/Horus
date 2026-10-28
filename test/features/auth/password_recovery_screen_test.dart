@@ -54,7 +54,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text(t.auth.recovery.kContinue));
+    await _tapVisible(tester, find.text(t.auth.recovery.kContinue));
     await tester.pump();
     expect(
       tester
@@ -94,7 +94,7 @@ void main() {
       find.widgetWithText(TextField, t.auth.recovery.student_id),
       'STUDENT-1',
     );
-    await tester.tap(find.text(t.auth.recovery.kContinue));
+    await _tapVisible(tester, find.text(t.auth.recovery.kContinue));
     await tester.pumpAndSettle();
     expect(find.text(t.auth.recovery.service_error), findsOneWidget);
     expect(
@@ -106,7 +106,7 @@ void main() {
           .text,
       'student@example.invalid',
     );
-    await tester.tap(find.text(t.auth.recovery.kContinue));
+    await _tapVisible(tester, find.text(t.auth.recovery.kContinue));
     await tester.pumpAndSettle();
     expect(fixture.starts, 2);
     expect(find.text(t.auth.recovery.choose_image), findsOneWidget);
@@ -139,11 +139,11 @@ void main() {
       find.widgetWithText(TextField, t.auth.recovery.student_id),
       'STUDENT-1',
     );
-    await tester.tap(find.text(t.auth.recovery.kContinue));
+    await _tapVisible(tester, find.text(t.auth.recovery.kContinue));
     await tester.pumpAndSettle();
     expect(fixture.starts, 1);
     expect(find.text(t.auth.recovery.choose_image), findsOneWidget);
-    await tester.tap(find.text(t.auth.recovery.send_code));
+    await _tapVisible(tester, find.text(t.auth.recovery.send_code));
     await tester.pump();
     expect(find.text(t.auth.recovery.missing_image), findsOneWidget);
   });
@@ -187,9 +187,9 @@ void main() {
       find.widgetWithText(TextField, t.auth.recovery.student_id),
       'STUDENT-1',
     );
-    await tester.tap(find.text(t.auth.recovery.kContinue));
+    await _tapVisible(tester, find.text(t.auth.recovery.kContinue));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(t.auth.recovery.choose_image));
+    await _tapVisible(tester, find.text(t.auth.recovery.choose_image));
     await tester.pumpAndSettle();
     expect(find.text(t.auth.recovery.service_error), findsOneWidget);
     expect(find.text(t.auth.recovery.choose_image), findsOneWidget);
@@ -228,7 +228,7 @@ void main() {
       find.widgetWithText(TextField, t.auth.recovery.email),
       'private@example.invalid',
     );
-    await tester.tap(find.text(t.auth.recovery.cancel));
+    await _tapVisible(tester, find.text(t.auth.recovery.cancel));
     await tester.pumpAndSettle();
     expect(find.text('Login destination'), findsOneWidget);
     router.go('/forgot-password');
@@ -239,4 +239,10 @@ void main() {
     expect(email.controller!.text, isEmpty);
     router.dispose();
   });
+}
+
+Future<void> _tapVisible(WidgetTester tester, Finder finder) async {
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
 }

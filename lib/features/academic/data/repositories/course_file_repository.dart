@@ -1,3 +1,4 @@
+import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/error/app_error_mapper.dart';
@@ -32,9 +33,9 @@ class CourseFileRepository {
           .isFilter('deleted_at', null)
           .maybeSingle();
       if (row == null) {
-        throw const SecurityException(
+        throw SecurityException(
           code: 'COURSE-FILE-ACCESS',
-          message: 'This course file is unavailable.',
+          message: t.resource_errors.course_file_unavailable,
         );
       }
       final file = SharedFileRecord.fromJson(row);
@@ -50,9 +51,9 @@ class CourseFileRepository {
                 fileId: fileId,
                 fileName: parts.last,
               )) {
-        throw const SecurityException(
+        throw SecurityException(
           code: 'COURSE-FILE-PATH',
-          message: 'This course file is unavailable.',
+          message: t.resource_errors.course_file_unavailable,
         );
       }
       final url = Uri.parse(

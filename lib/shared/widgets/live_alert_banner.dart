@@ -93,10 +93,10 @@ class LiveAlertBanner extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // In dark mode: gold-050 background -> gold-500/accent backgrounds or darker
-    final bg = isDark ? const Color(0xFF2A2110) : const Color(0xFFFEF9EC);
+    final bg = isDark ? AppColors.navy950 : AppColors.lightBackground;
     final borderCol = AppColors.gold500.withValues(alpha: isDark ? 0.3 : 0.5);
-    final textColor = isDark ? const Color(0xFFF4E5A8) : AppColors.neutral900;
-    final iconColor = isDark ? AppColors.gold400 : const Color(0xFF8A6A12);
+    final textColor = isDark ? AppColors.gold500 : AppColors.neutral900;
+    final iconColor = isDark ? AppColors.gold400 : AppColors.gold500;
 
     final bannerWidget = Container(
       decoration: BoxDecoration(

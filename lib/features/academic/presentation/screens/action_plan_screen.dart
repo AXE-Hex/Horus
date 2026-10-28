@@ -1,21 +1,16 @@
+import 'package:horus/features/academic/presentation/providers/action_plan_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
-import 'package:horus/features/academic/data/repositories/academic_repository.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-
-final actionPlanProvider =
-    FutureProvider.family<List<ActionPlanItemRecord>, String>((ref, studentId) {
-      return ref.read(academicRepositoryProvider).getActionPlan(studentId);
-    });
 
 /// Shows existing recorded plan rows without implying final S2 completion or
 /// GPA based progress semantics.
@@ -36,7 +31,6 @@ class ActionPlanScreen extends ConsumerWidget {
 
     final planAsync = ref.watch(actionPlanProvider(studentId));
     return HorusPageScaffold(
-      maxContentWidth: 960,
       applyPagePadding: false,
       body: planAsync.when(
         loading: () => const HorusLoadingState(),

@@ -2,22 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/core/i18n/locale_preferences.dart';
 import 'package:horus/core/theme/low_performance_provider.dart';
 import 'package:horus/core/theme/theme_provider.dart';
 
-import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/horus_app_bar.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/horus_bottom_sheet.dart';
+import 'package:horus/shared/utils/directional_icons.dart';
 
 part 'settings_screen_sections.dart';
 part 'settings_screen_items.dart';
@@ -58,34 +58,64 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     final isArabic = LocaleSettings.currentLocale == AppLocale.ar;
 
     return HorusPageScaffold(
-      maxContentWidth: AppLayout.readingWidth,
       appBar: HorusAppBar(title: Text(t.settings.title)),
       body: _buildBody(context, isArabic, false),
     );
   }
 
   Widget _buildBody(BuildContext context, bool isArabic, bool isGlass) {
-    return ListView(
-      padding: const EdgeInsetsDirectional.fromSTEB(0, 0, 0, 24),
-      children: [
-        _buildSectionHeader(t.extracted.account, LucideIcons.userCircle),
+    final sections = <(String, IconData, Widget)>[
+      (
+        t.extracted.account,
+        LucideIcons.userCircle,
         _buildAccountSection(context, isArabic, isGlass),
-        const SizedBox(height: 24),
-        _buildSectionHeader(t.extracted.appearance, LucideIcons.palette),
-        _buildAppearanceSection(context, isArabic, isGlass),
-        const SizedBox(height: 24),
-        _buildSectionHeader(t.extracted.notifications, LucideIcons.bellRing),
+      ),
+      (
+        t.extracted.notifications,
+        LucideIcons.bellRing,
         _buildNotificationsSection(context, isArabic, isGlass),
-        const SizedBox(height: 24),
-        _buildSectionHeader(t.extracted.language_region, LucideIcons.globe),
+      ),
+      (
+        t.extracted.appearance,
+        LucideIcons.palette,
+        _buildAppearanceSection(context, isArabic, isGlass),
+      ),
+      (
+        t.extracted.language_region,
+        LucideIcons.globe,
         _buildLanguageSection(context, isArabic, isGlass),
-        const SizedBox(height: 24),
-        _buildSectionHeader(t.extracted.support_feedback, LucideIcons.lifeBuoy),
+      ),
+      (
+        t.extracted.support_feedback,
+        LucideIcons.lifeBuoy,
         _buildSupportSection(context, isArabic, isGlass),
-        const SizedBox(height: 24),
-        _buildSectionHeader(t.extracted.about, LucideIcons.info),
+      ),
+      (
+        t.extracted.about,
+        LucideIcons.info,
         _buildAboutSection(context, isArabic, isGlass),
-        const SizedBox(height: 32),
+      ),
+    ];
+    return ListView(
+      padding: const EdgeInsetsDirectional.only(bottom: 24),
+      children: [
+        for (final section in sections)
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: HorusCard(
+              padding: EdgeInsets.zero,
+              child: ExpansionTile(
+                key: ValueKey(section.$1),
+                leading: Icon(
+                  section.$2,
+                  color: Theme.of(context).colorScheme.primary,
+                ),
+                title: Text(section.$1),
+                children: [section.$3],
+              ),
+            ),
+          ),
+        const SizedBox(height: AppSpacing.lg),
         _buildLogoutButton(context, isArabic, isGlass),
       ],
     );

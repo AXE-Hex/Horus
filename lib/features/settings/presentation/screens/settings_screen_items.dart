@@ -62,7 +62,10 @@ extension _SettingsScreenItems on _SettingsScreenState {
     title: Text(title),
     subtitle: subtitle == null ? null : Text(subtitle),
     trailing:
-        trailing ?? (onTap == null ? null : const Icon(Icons.chevron_right)),
+        trailing ??
+        (onTap == null
+            ? null
+            : Icon(directionalChevron(context, forward: true))),
     onTap: onTap,
   );
 

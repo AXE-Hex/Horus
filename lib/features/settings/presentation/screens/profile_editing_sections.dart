@@ -39,10 +39,13 @@ extension _ProfileEditingSections on _ProfileScreenState {
                 ctx,
                 icon: LucideIcons.trash2,
                 label: t.extracted.remove_photo,
-                color: Colors.redAccent,
+                color: HorusSemanticColors.of(context).danger,
                 onTap: () {
                   Navigator.pop(ctx);
-                  _updateState(() => _selectedImage = null);
+                  _updateState(() {
+                    _selectedImage = null;
+                    _selectedImageBytes = null;
+                  });
                 },
               ),
             ],
@@ -79,7 +82,12 @@ extension _ProfileEditingSections on _ProfileScreenState {
         maxHeight: 800,
       );
       if (picked != null && _ownsCurrentProfile(userId)) {
-        _updateState(() => _selectedImage = File(picked.path));
+        final bytes = await picked.readAsBytes();
+        if (!_ownsCurrentProfile(userId)) return;
+        _updateState(() {
+          _selectedImage = picked;
+          _selectedImageBytes = bytes;
+        });
         await _uploadAvatar();
       }
     } catch (e) {
@@ -92,38 +100,32 @@ extension _ProfileEditingSections on _ProfileScreenState {
   }
 
   Future<void> _uploadAvatar() async {
-    if (_selectedImage == null) return;
+    if (_selectedImage == null || _selectedImageBytes == null) return;
     final auth = ref.read(authControllerProvider);
     final userId = auth.user?.id;
     if (userId == null || !_ownsCurrentProfile(userId)) return;
     final selectedImage = _selectedImage!;
+    final bytes = _selectedImageBytes!;
 
     _updateState(() => _isUploadingAvatar = true);
     try {
-      final supabase = ref.read(supabaseClientProvider);
-      final session = supabase.auth.currentSession;
-      if (session?.user.id != userId) return;
-      final bytes = await selectedImage.readAsBytes();
-      if (!_ownsCurrentProfile(userId)) return;
-      final ext = selectedImage.path.split('.').last;
-      final filePath = '$userId/${DateTime.now().millisecondsSinceEpoch}.$ext';
-
-      await supabase.storage.from('avatars').uploadBinary(filePath, bytes);
+      final repository = ref.read(profileRepositoryProvider);
+      final publicUrl = await repository.uploadAvatar(
+        userId,
+        bytes: bytes,
+        fileName: selectedImage.name,
+      );
       if (!_ownsCurrentProfile(userId)) return;
 
-      final publicUrl = supabase.storage.from('avatars').getPublicUrl(filePath);
-
-      await supabase
-          .rpc(
-            'update_my_profile',
-            params: {
-              'p_full_name': auth.profile?.fullName ?? '',
-              'p_phone': auth.profile?.phone ?? '',
-              'p_bio': auth.profile?.bio ?? '',
-              'p_avatar_url': publicUrl,
-            },
-          )
-          .setHeader('Authorization', 'Bearer ${session!.accessToken}');
+      await repository.updateOwnProfile(
+        userId,
+        ProfileChanges(
+          fullName: auth.profile?.fullName ?? '',
+          phone: auth.profile?.phone ?? '',
+          bio: auth.profile?.bio ?? '',
+          avatarUrl: publicUrl,
+        ),
+      );
 
       if (mounted && _ownsCurrentProfile(userId)) {
         ScaffoldMessenger.of(context).showSnackBar(
@@ -160,19 +162,16 @@ extension _ProfileEditingSections on _ProfileScreenState {
     try {
       if (!_ownsCurrentProfile(userId)) return;
 
-      final supabase = ref.read(supabaseClientProvider);
-      final session = supabase.auth.currentSession;
-      if (session?.user.id != userId) return;
-      await supabase
-          .rpc(
-            'update_my_profile',
-            params: {
-              'p_full_name': _nameController.text.trim(),
-              'p_phone': _phoneController.text.trim(),
-              'p_bio': _bioController.text.trim(),
-            },
-          )
-          .setHeader('Authorization', 'Bearer ${session!.accessToken}');
+      await ref
+          .read(profileRepositoryProvider)
+          .updateOwnProfile(
+            userId,
+            ProfileChanges(
+              fullName: _nameController.text.trim(),
+              phone: _phoneController.text.trim(),
+              bio: _bioController.text.trim(),
+            ),
+          );
 
       HapticFeedback.heavyImpact();
       if (mounted && _ownsCurrentProfile(userId)) {

@@ -15,6 +15,21 @@ class _NoPermissionAuthController extends AuthController {
 }
 
 class _SinglePostNotifier extends FeedNotifier {
+  FeedFilter _selected = FeedFilter.all;
+  List<PostModel> _original = [];
+
+  @override
+  FeedFilter get filter => _selected;
+
+  @override
+  Future<void> selectFilter(FeedFilter filter) async {
+    if (_selected == FeedFilter.all) _original = state.requireValue;
+    _selected = filter;
+    state = AsyncValue.data(
+      filter == FeedFilter.all ? _original : <PostModel>[],
+    );
+  }
+
   @override
   Future<List<PostModel>> build() async => [
     PostModel(
@@ -67,11 +82,25 @@ void main() {
     expect(find.text('A university community post'), findsOneWidget);
     expect(find.text('Horus Student'), findsOneWidget);
     expect(
-      tester.getSize(find.byType(HorusCard)).width,
-      lessThanOrEqualTo(760),
+      tester
+          .getSize(
+            find.ancestor(
+              of: find.text('A university community post'),
+              matching: find.byType(HorusCard),
+            ),
+          )
+          .width,
+      inInclusiveRange(1400, 1440),
     );
-    expect(find.byTooltip(t.feed.searchUnavailable), findsOneWidget);
-    expect(find.byTooltip(t.feed.filterUnavailable), findsOneWidget);
+    expect(find.byType(ChoiceChip), findsNWidgets(2));
+    await tester.tap(
+      find.widgetWithText(ChoiceChip, t.extracted.announcements),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('A university community post'), findsNothing);
+    await tester.tap(find.widgetWithText(ChoiceChip, t.academic.all));
+    await tester.pumpAndSettle();
+    expect(find.text('A university community post'), findsOneWidget);
     expect(find.byTooltip(t.feed.shareUnavailable), findsOneWidget);
     expect(find.text(t.feed.createPost), findsNothing);
     expect(tester.takeException(), isNull);
@@ -110,7 +139,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('A university community post'), findsOneWidget);
-    expect(find.byTooltip(t.feed.searchUnavailable), findsOneWidget);
+    expect(find.byType(ChoiceChip), findsNWidgets(2));
     expect(tester.takeException(), isNull);
   });
 }

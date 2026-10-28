@@ -6,6 +6,7 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/messaging/presentation/providers/conversation_provider.dart';
 import 'package:horus/features/messaging/presentation/screens/conversation_list_screen.dart';
+import 'package:horus/features/messaging/presentation/screens/conversation_thread_screen.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 
 class _EmptyAuthController extends AuthController {
@@ -74,6 +75,10 @@ void main() {
       expect(find.text('Test Member'), findsAtLeastNWidgets(1));
       expect(tester.takeException(), isNull);
       expect(find.text('Fixture message'), findsOneWidget);
+      expect(
+        find.byType(ConversationThreadView),
+        width >= 960 ? findsOneWidget : findsNothing,
+      );
     });
   }
 }

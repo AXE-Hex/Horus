@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
@@ -28,10 +27,10 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
 
     final message = switch (newLocale?.languageCode ??
         LocaleSettings.currentLocale.languageCode) {
-      'ar' => 'جاري التحويل للعربية...',
-      'de' => 'Wechsel zu Deutsch...',
-      'zh' => '正在切换到中文...',
-      _ => 'Switching to English...',
+      'ar' => t.ui.language_switch.arabic,
+      'de' => t.ui.language_switch.german,
+      'zh' => t.ui.language_switch.chinese,
+      _ => t.ui.language_switch.english,
     };
     context.go(
       '/transition',
@@ -48,13 +47,12 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
   Widget build(BuildContext context) {
     final current = LocaleSettings.currentLocale;
     final choices = <(String, AppLocale)>[
-      ('English', AppLocale.en),
-      ('العربية', AppLocale.ar),
+      (t.ui.languages.english, AppLocale.en),
+      (t.ui.languages.arabic, AppLocale.ar),
       (t.settings.deutsch, AppLocale.de),
       (t.settings.dynamic_val, AppLocale.zh),
     ];
     return HorusPageScaffold(
-      maxContentWidth: AppLayout.formWidth,
       appBar: HorusAppBar(title: Text(t.onboarding.choose_language)),
       body: ListView(
         children: [

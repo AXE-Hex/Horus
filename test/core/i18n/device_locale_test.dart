@@ -56,6 +56,27 @@ void main() {
     },
   );
 
+  testWidgets(
+    'first run follows device language without saving an explicit choice',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      tester.platformDispatcher.localeTestValue = const Locale('de');
+      addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+      await tester.runAsync(() async {
+        expect(await LocalePreferences.initialize(), AppLocale.de);
+        expect(LocaleSettings.currentLocale, AppLocale.de);
+        final preferences = await SharedPreferences.getInstance();
+        expect(
+          preferences.containsKey(LocalePreferences.preferenceKey),
+          isFalse,
+        );
+      });
+      addTearDown(
+        () => tester.runAsync(() => LocaleSettings.setLocale(AppLocale.en)),
+      );
+    },
+  );
+
   test('saved language is restored before device locale fallback', () async {
     SharedPreferences.setMockInitialValues({'app_locale': 'ar'});
     final locale = await LocalePreferences.initialize();

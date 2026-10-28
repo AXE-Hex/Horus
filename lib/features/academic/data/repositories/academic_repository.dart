@@ -1,10 +1,11 @@
+import 'package:horus/features/academic/data/models/course_mapper.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/data/base_repository.dart';
 import 'package:horus/core/data/db_row.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
-import 'package:horus/features/enrollment/data/models/registration_models.dart';
-import 'package:horus/features/institutional/data/models/institutional_models.dart';
+import 'package:horus/features/academic/domain/course.dart';
+import 'package:horus/features/institutional/institutional.dart';
 
 final academicRepositoryProvider = Provider<AcademicRepository>((ref) {
   return AcademicRepository(ref.watch(supabaseClientProvider));
@@ -39,7 +40,7 @@ class AcademicRepository extends BaseRepository {
     query = query.eq('is_active', true);
     if (semester != null) query = query.eq('semester', semester);
     final rows = await query.order('code').range(offset, offset + limit - 1);
-    return rows.map((row) => Course.fromJson(row)).toList();
+    return rows.map((row) => CourseMapper.fromJson(row)).toList();
   }
 
   Future<Course> getCourse(String courseId) async {
@@ -50,7 +51,7 @@ class AcademicRepository extends BaseRepository {
         )
         .eq('id', courseId)
         .single();
-    return Course.fromJson(row);
+    return CourseMapper.fromJson(row);
   }
 
   /// Uses the database's canonical course-scope helper before loading a
@@ -73,7 +74,7 @@ class AcademicRepository extends BaseRepository {
         )
         .eq('professor_id', professorId)
         .order('code');
-    return rows.map((row) => Course.fromJson(row)).toList();
+    return rows.map((row) => CourseMapper.fromJson(row)).toList();
   }
 
   /// Courses with a current-term schedule assignment for this authorized
@@ -93,7 +94,7 @@ class AcademicRepository extends BaseRepository {
     for (final row in rows) {
       final nested = row['courses'];
       if (nested is Map) {
-        final course = Course.fromJson(Map<String, dynamic>.from(nested));
+        final course = CourseMapper.fromJson(Map<String, dynamic>.from(nested));
         courses[course.id] = course;
       }
     }
@@ -122,7 +123,7 @@ class AcademicRepository extends BaseRepository {
         .inFilter('id', courseIds.toList())
         .eq('is_active', true)
         .order('code');
-    return rows.map((row) => Course.fromJson(row)).toList();
+    return rows.map((row) => CourseMapper.fromJson(row)).toList();
   }
 
   Future<List<Course>> getCoursesByDepartment(String departmentId) async {
@@ -134,7 +135,7 @@ class AcademicRepository extends BaseRepository {
         .eq('department_id', departmentId)
         .eq('is_active', true)
         .order('code');
-    return rows.map((row) => Course.fromJson(row)).toList();
+    return rows.map((row) => CourseMapper.fromJson(row)).toList();
   }
 
   Future<List<GradeRecord>> getStudentGrades(
@@ -315,13 +316,34 @@ class AcademicRepository extends BaseRepository {
           final selected = registrations[row['course_id'] as String];
           return selected != null &&
               (selected.$4 != null
-                  ? row['course_sub_section_id'] == selected.$4
+                  ? row['course_sub_section_id'] == null ||
+                        row['course_sub_section_id'] == selected.$4
                   : selected.$1 == null ||
                         row['section_name'] == selected.$1) &&
               (selected.$3 == null || row['course_section_id'] == selected.$3);
         })
         .map((row) => StudentScheduleRecord.fromJson(row))
         .toList();
+  }
+
+  /// Loads only timetable entries assigned directly to the current academic
+  /// staff member. Database RLS still checks access to every course row.
+  Future<List<StudentScheduleRecord>> getTeachingStaffSchedule({
+    required String profileId,
+    required String semester,
+  }) async {
+    final rows = await client
+        .from('schedules')
+        .select(
+          'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,course_section_id,course_sub_section_id,professor_id,teaching_assistant_id,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name)),assigned_professor:profiles!schedules_professor_id_fkey(full_name),teaching_assistant:profiles!schedules_teaching_assistant_id_fkey(full_name)',
+        )
+        .eq('semester', semester)
+        .or('professor_id.eq.$profileId,teaching_assistant_id.eq.$profileId')
+        .order('start_time');
+
+    return rows
+        .map((row) => StudentScheduleRecord.fromJson(row))
+        .toList(growable: false);
   }
 
   Future<List<Map<String, dynamic>>> getColleges() async {

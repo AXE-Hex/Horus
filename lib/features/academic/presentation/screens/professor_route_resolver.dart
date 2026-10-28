@@ -1,3 +1,4 @@
+import 'package:horus/features/academic/presentation/providers/professor_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -5,7 +6,6 @@ import 'package:horus/core/router/route_arguments.dart';
 import 'package:horus/core/router/route_data_screen.dart';
 import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
-import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 import 'package:horus/features/academic/presentation/screens/manage_groups_screen.dart';
 import 'package:horus/features/academic/presentation/screens/manage_tas_screen.dart';
 import 'package:horus/features/academic/presentation/screens/professor_profile_screen.dart';

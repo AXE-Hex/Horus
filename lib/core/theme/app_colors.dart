@@ -1,118 +1,116 @@
 import 'package:flutter/material.dart';
 
-class AppColors {
-  // 🔵 Navy Family (Primary)
-  static const Color navy950 = Color(0xFF040D1A);
-  static const Color navy900 = Color(0xFF0A1730);
-  static const Color navy800 = Color(0xFF0E2347);
-  static const Color navy700 = Color(0xFF16294F);
-  static const Color navy600 = Color(0xFF1B3A6B);
-  static const Color navy500 = Color(0xFF2C4E8A);
-  static const Color navy400 = Color(0xFF3A6BC4);
-  static const Color navy300 = Color(0xFF6F91D0);
-  static const Color navy200 = Color(0xFFB9C9E8);
-  static const Color navy100 = Color(0xFFE8EEFA);
-  static const Color navy050 = Color(0xFFF2F5FD);
+/// Canonical Horus palette. Feature screens should use theme roles first and
+/// these scale values only for branded or semantic accents.
+abstract final class AppColors {
+  static const transparent = Color(0x00FFFFFF);
+  static const onMedia70 = Color(0xB3FFFFFF);
+  static const onMedia24 = Color(0x3DFFFFFF);
+  static const onMedia38 = Color(0x61FFFFFF);
+  static const onMedia10 = Color(0x1AFFFFFF);
+  static const scrim87 = Color(0xDD071626);
+  static const scrim54 = Color(0x8A071626);
+  static const navy900Alpha40 = Color(0x40081C3B);
+  static const navy900Alpha0A = Color(0x0A081C3B);
+  static const navy900Alpha10 = Color(0x10081C3B);
+  static const navy900Alpha14 = Color(0x14081C3B);
+  static const navy900Alpha1A = Color(0x1A081C3B);
+  static const navy900Alpha66 = Color(0x66081C3B);
+  static const navy950AlphaF0 = Color(0xF0071626);
 
-  // 🟡 Gold Family (Accent / Achievement)
-  static const Color gold700 = Color(0xFF815F16);
-  static const Color gold600 = Color(0xFFA07820);
-  static const Color gold500 = Color(0xFFD4AF37);
-  static const Color gold400 = Color(0xFFE8C766);
-  static const Color gold300 = Color(0xFFF4E5A8);
-  static const Color gold100 = Color(0xFFFBF1D8);
-  static const Color gold050 = Color(0xFFFEF9EC);
+  static const navy950 = Color(0xFF071626);
+  static const navy900 = Color(0xFF081C3B);
+  static const navy800 = Color(0xFF11253D);
+  static const navy700 = Color(0xFF10375F);
+  static const navy600 = navy700;
+  static const navy500 = navy700;
+  static const navy400 = gold500;
+  static const navy300 = neutral100;
+  static const navy200 = neutral100;
+  static const navy100 = lightBackground;
 
-  // ⚪ Neutral Family
-  static const Color neutral900 = Color(0xFF111827);
-  static const Color neutral700 = Color(0xFF374151);
-  static const Color neutral500 = Color(0xFF6B7280);
-  static const Color neutral600 = Color(0xFF5D6878);
-  static const Color neutral800 = Color(0xFF293342);
-  static const Color neutral400 = Color(
-    0xFF9CA3AF,
-  ); // Added neutral-400 as per 9.3 and 10.2
-  static const Color neutral300 = Color(0xFFD1D5DB);
-  static const Color neutral200 = Color(0xFFE5E7EB);
-  static const Color neutral100 = Color(0xFFF3F4F6);
-  static const Color neutral050 = Color(0xFFF9FAFB);
-  static const Color white = Color(0xFFFFFFFF);
-  static const Color warmWhite = Color(0xFFFFFEFC);
+  static const gold900 = Color(0xFF90651E);
+  static const gold700 = gold900;
+  static const gold600 = gold900;
+  static const gold500 = Color(0xFFD4A849);
+  static const gold400 = gold500;
+  static const gold300 = gold500;
 
-  // Semantic colors are independent of the Horus brand accent. Theme-specific
-  // foreground/container pairs live in HorusSemanticColors.
-  static const Color success = Color(0xFF16804A);
-  static const Color successBg = Color(0xFFE5F4EC);
-  static const Color warning = Color(0xFFB45309);
-  static const Color warningBg = Color(0xFFFFF3D9);
-  static const Color danger = Color(0xFFB42318);
-  static const Color dangerBg = Color(0xFFFCE9E7);
-  static const Color info = Color(0xFF175CD3);
-  static const Color infoBg = Color(0xFFE6F1F8);
-  static const Color onSuccessBg = Color(0xFF14532D);
-  static const Color onWarningBg = Color(0xFF78350F);
-  static const Color onDangerBg = Color(0xFF7A271A);
-  static const Color onInfoBg = Color(0xFF1849A9);
+  static const white = Color(0xFFFFFFFF);
+  static const warmWhite = white;
+  static const neutral050 = lightBackground;
+  static const neutral100 = Color(0xFFEDF4FB);
+  static const neutral200 = neutral100;
+  static const neutral300 = neutral100;
+  static const neutral400 = neutral100;
+  static const neutral500 = neutral900;
+  static const neutral600 = neutral900;
+  static const neutral700 = neutral900;
+  static const neutral800 = navy800;
+  static const neutral900 = Color(0xFF142943);
 
-  // Dark-theme semantic pairs. Kept as tokens so ColorScheme and status
-  // components resolve the same values.
-  static const Color successDark = Color(0xFF70D69A);
-  static const Color onSuccessDark = Color(0xFF092E1C);
-  static const Color successContainerDark = Color(0xFF153B2B);
-  static const Color onSuccessContainerDark = Color(0xFFB7F0CC);
-  static const Color warningDark = Color(0xFFFFB95C);
-  static const Color onWarningDark = Color(0xFF3C2108);
-  static const Color warningContainerDark = Color(0xFF4A3216);
-  static const Color onWarningContainerDark = Color(0xFFFFD9A6);
-  static const Color dangerDark = Color(0xFFFF9D96);
-  static const Color onDangerDark = Color(0xFF4A1013);
-  static const Color dangerContainerDark = Color(0xFF4A1F25);
-  static const Color onDangerContainerDark = Color(0xFFFFDAD6);
-  static const Color infoDark = Color(0xFF88B4FF);
-  static const Color onInfoDark = Color(0xFF102A50);
-  static const Color infoContainerDark = Color(0xFF162E4D);
-  static const Color onInfoContainerDark = Color(0xFFD6E4FF);
+  static const success = navy700;
+  static const successContainer = lightBackground;
+  static const warning = gold900;
+  static const warningContainer = lightBackground;
+  static const danger = gold900;
+  static const dangerContainer = lightBackground;
+  static const info = navy700;
+  static const infoContainer = lightBackground;
 
-  // Theme interaction states.
-  static const Color lightHover = Color(0x0A1B3A6B);
-  static const Color lightPressed = Color(0x141B3A6B);
-  static const Color lightSelected = Color(0xFFE8EEFA);
-  static const Color lightFocus = Color(0x801B3A6B);
-  static const Color darkHover = Color(0x14B9C9E8);
-  static const Color darkPressed = Color(0x1FB9C9E8);
-  static const Color darkSelected = Color(0xFF1A2E4A);
-  static const Color darkFocus = Color(0xB93A6BC4);
-  static const Color disabledLight = Color(0xFF9CA3AF);
-  static const Color disabledDark = Color(0xFF64748B);
+  static const lightBackground = Color(0xFFF5F7FB);
+  static const lightSurface = white;
+  static const darkBackground = navy950;
+  static const darkSurface = navy800;
+  static const darkSurfaceElevated = navy800;
 
-  // 🟢🔴🧡 Semantic States
-  static const Color successContainer = successBg;
-  static const Color warningContainer = warningBg;
-  static const Color dangerContainer = dangerBg;
-  static const Color infoContainer = infoBg;
-
-  // Compatibility surfaces used by later feature screens.
-  static const Color lightBackground = Color(0xFFF6F7F9);
-  static const Color lightSurface = white;
-  static const Color darkBackground = Color(0xFF081421);
-  static const Color darkSurface = navy900;
-  static const Color darkSurfaceElevated = navy800;
-
-  // Gradients
-  static const universityCardGradient = LinearGradient(
+  // Compatibility gradients for legacy surfaces while they are migrated.
+  static const goldGradient = LinearGradient(
+    colors: [gold400, gold600],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [navy900, navy700],
   );
-
-  static const goldGradient = LinearGradient(
-    begin: Alignment.centerLeft,
-    end: Alignment.centerRight,
-    colors: [gold500, gold400],
+  static const universityCardGradient = LinearGradient(
+    colors: [navy700, navy900],
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
   );
-
-  static const goldTextGradient = LinearGradient(
-    colors: [gold500, gold300, gold500],
-    stops: [0.0, 0.5, 1.0],
-  );
+  static const navy050 = lightBackground;
+  static const gold100 = lightBackground;
+  static const gold050 = lightBackground;
+  static const successBg = lightBackground;
+  static const warningBg = lightBackground;
+  static const dangerBg = lightBackground;
+  static const infoBg = lightBackground;
+  static const onSuccessBg = navy700;
+  static const onWarningBg = gold700;
+  static const onDangerBg = gold700;
+  static const onInfoBg = navy700;
+  static const successDark = neutral100;
+  static const onSuccessDark = navy950;
+  static const successContainerDark = navy800;
+  static const onSuccessContainerDark = neutral100;
+  static const warningDark = gold500;
+  static const onWarningDark = navy950;
+  static const warningContainerDark = navy800;
+  static const onWarningContainerDark = neutral100;
+  static const dangerDark = gold500;
+  static const onDangerDark = navy950;
+  static const dangerContainerDark = navy800;
+  static const onDangerContainerDark = neutral100;
+  static const infoDark = neutral100;
+  static const onInfoDark = navy950;
+  static const infoContainerDark = navy800;
+  static const onInfoContainerDark = neutral100;
+  static const lightHover = neutral100;
+  static const lightPressed = neutral100;
+  static const lightSelected = neutral100;
+  static const lightFocus = navy700;
+  static const darkHover = navy700;
+  static const darkPressed = navy700;
+  static const darkSelected = navy700;
+  static const darkFocus = gold500;
+  static const disabledLight = neutral600;
+  static const disabledDark = neutral100;
+  static const goldTextGradient = goldGradient;
 }

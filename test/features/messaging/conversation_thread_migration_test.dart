@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,6 +19,10 @@ const _currentUserId = 'current-user';
 const _otherUserId = 'other-user';
 
 class _FixtureAuth extends AuthController {
+  void changePermissions(Set<String> permissions) {
+    state = state.copyWith(permissionCodes: permissions);
+  }
+
   @override
   AuthState build() {
     final user = User(
@@ -87,6 +93,20 @@ class _FixtureConversationRepository extends ConversationRepository {
   }
 }
 
+class _PagedFixtureRepository extends _FixtureConversationRepository {
+  Completer<List<MessageRecord>>? pending;
+
+  @override
+  Future<List<MessageRecord>> getMessages(
+    String conversationId, {
+    int limit = 50,
+    DateTime? before,
+    String? beforeId,
+  }) async =>
+      pending?.future ??
+      [_message(senderId: _otherUserId, content: 'Old private message')];
+}
+
 ConversationRecord _conversation({bool isGroup = false}) {
   final joinedAt = DateTime.utc(2026, 1, 1);
   return ConversationRecord(
@@ -136,6 +156,112 @@ MessageRecord _message({required String senderId, required String content}) =>
     );
 
 void main() {
+  for (final scenario in ['cached', 'pending', 'refresh']) {
+    testWidgets(
+      'thread discards $scenario older messages across scope changes',
+      (tester) async {
+        await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.en));
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        final repository = _PagedFixtureRepository();
+        if (scenario != 'cached') {
+          repository.pending = Completer<List<MessageRecord>>();
+        }
+        final container = ProviderContainer(
+          overrides: [
+            authControllerProvider.overrideWith(_FixtureAuth.new),
+            conversationRepositoryProvider.overrideWithValue(repository),
+            messagesProvider.overrideWith(
+              (ref, id) async => [
+                for (var i = 0; i < 50; i++)
+                  MessageRecord(
+                    id: 'latest-$i',
+                    conversationId: _conversationId,
+                    senderId: _otherUserId,
+                    content: 'Recent $i',
+                    status: MessageStatus.sent,
+                    isEdited: false,
+                    createdAt: DateTime.utc(
+                      2026,
+                      1,
+                      2,
+                    ).subtract(Duration(minutes: i)),
+                  ),
+              ],
+            ),
+          ],
+        );
+        addTearDown(container.dispose);
+        await tester.pumpWidget(
+          TranslationProvider(
+            child: UncontrolledProviderScope(
+              container: container,
+              child: MaterialApp(
+                theme: AppTheme.lightTheme,
+                home: ConversationThreadScreen(
+                  conversationId: _conversationId,
+                  initialConversation: _conversation(),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.text(t.messaging.load_older),
+          500,
+          scrollable: find
+              .descendant(
+                of: find.byType(ListView),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
+        await tester.tap(find.text(t.messaging.load_older));
+        await tester.pump();
+        if (scenario == 'cached') {
+          await tester.pumpAndSettle();
+          expect(find.text('Old private message'), findsOneWidget);
+        }
+        await tester.enterText(find.byType(TextField), 'private draft');
+        if (scenario == 'refresh') {
+          await tester.tap(find.byTooltip(t.messaging.refresh));
+        } else {
+          (container.read(authControllerProvider.notifier) as _FixtureAuth)
+              .changePermissions({'forums.access', 'profile.read'});
+        }
+        if (scenario == 'refresh') {
+          await tester.pump();
+        } else {
+          await tester.pumpAndSettle();
+        }
+        final gate = repository.pending;
+        if (gate != null) {
+          gate.complete([
+            _message(senderId: _otherUserId, content: 'Old private message'),
+          ]);
+          await tester.pumpAndSettle();
+        }
+        expect(find.text('Old private message'), findsNothing);
+        if (scenario != 'refresh') {
+          expect(
+            tester.widget<TextField>(find.byType(TextField)).controller!.text,
+            isEmpty,
+          );
+        }
+        (container.read(authControllerProvider.notifier) as _FixtureAuth)
+            .changePermissions({});
+        await tester.pumpAndSettle();
+        expect(find.text(t.messaging.unavailable), findsOneWidget);
+        expect(find.byType(TextField), findsNothing);
+        expect(find.text('Other Member'), findsNothing);
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox());
+      },
+    );
+  }
   test(
     'legacy Professor Chat resolves the matching shared group record',
     () async {
@@ -177,6 +303,14 @@ void main() {
 
       expect(resolved?.id, _conversationId);
       expect(resolved?.title, 'Teaching team');
+      (container.read(authControllerProvider.notifier) as _FixtureAuth)
+          .changePermissions({});
+      expect(
+        await container.read(
+          professorTeamConversationProvider('professor-profile').future,
+        ),
+        isNull,
+      );
     },
   );
 

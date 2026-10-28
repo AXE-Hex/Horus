@@ -1,9 +1,9 @@
+import 'package:horus/features/academic/presentation/providers/academic_summary_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_theme.dart';
-import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 import 'package:horus/features/academic/presentation/screens/academic_progress_screen.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/providers/student_grades_provider.dart';

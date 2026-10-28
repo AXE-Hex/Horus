@@ -4,19 +4,23 @@ import 'package:horus/features/messaging/data/repositories/conversation_reposito
 import 'package:horus/features/shared/data/models/shared_records.dart';
 
 final conversationsProvider =
-    FutureProvider.autoDispose<List<ConversationRecord>>(
-      (ref) => ref.watch(conversationRepositoryProvider).getConversations(),
-    );
+    FutureProvider.autoDispose<List<ConversationRecord>>((ref) {
+      final auth = ref.watch(authControllerProvider);
+      if (!auth.isReady || !auth.hasPermission(RolePermission.accessForums)) {
+        return const [];
+      }
+      return ref.watch(conversationRepositoryProvider).getConversations();
+    });
 
 /// Compatibility lookup for the legacy professor TA-team route. The route
 /// keeps its existing profile payload and resolves to the shared conversation
 /// record/thread implementation.
 final professorTeamConversationProvider = FutureProvider.autoDispose
     .family<ConversationRecord?, String>((ref, professorId) async {
-      final userId = ref.watch(
-        authControllerProvider.select((auth) => auth.user?.id),
-      );
-      if (userId == null) return null;
+      final auth = ref.watch(authControllerProvider);
+      if (!auth.isReady || !auth.hasPermission(RolePermission.accessForums)) {
+        return null;
+      }
       final conversations = await ref
           .watch(conversationRepositoryProvider)
           .getConversations();
@@ -32,12 +36,19 @@ final professorTeamConversationProvider = FutureProvider.autoDispose
     });
 
 final conversationProvider = FutureProvider.autoDispose
-    .family<ConversationRecord?, String>(
-      (ref, id) =>
-          ref.watch(conversationRepositoryProvider).getConversation(id),
-    );
+    .family<ConversationRecord?, String>((ref, id) {
+      final auth = ref.watch(authControllerProvider);
+      if (!auth.isReady || !auth.hasPermission(RolePermission.accessForums)) {
+        return null;
+      }
+      return ref.watch(conversationRepositoryProvider).getConversation(id);
+    });
 
 final messagesProvider = FutureProvider.autoDispose
-    .family<List<MessageRecord>, String>(
-      (ref, id) => ref.watch(conversationRepositoryProvider).getMessages(id),
-    );
+    .family<List<MessageRecord>, String>((ref, id) {
+      final auth = ref.watch(authControllerProvider);
+      if (!auth.isReady || !auth.hasPermission(RolePermission.accessForums)) {
+        return const [];
+      }
+      return ref.watch(conversationRepositoryProvider).getMessages(id);
+    });

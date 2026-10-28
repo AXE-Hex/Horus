@@ -65,9 +65,15 @@ class _AuthorHeader extends StatelessWidget {
           backgroundImage: authState.profile?.avatarUrl != null
               ? NetworkImage(authState.profile!.avatarUrl!)
               : null,
-          backgroundColor: _kPrimary.withValues(alpha: 0.1),
+          backgroundColor: (isDark ? AppColors.gold500 : _kPrimary).withValues(
+            alpha: 0.12,
+          ),
           child: authState.profile?.avatarUrl == null
-              ? Icon(LucideIcons.user, color: _kPrimary, size: 22)
+              ? Icon(
+                  LucideIcons.user,
+                  color: isDark ? AppColors.gold500 : _kPrimary,
+                  size: 22,
+                )
               : null,
         ),
         const SizedBox(width: 12),
@@ -91,7 +97,7 @@ class _AuthorHeader extends StatelessWidget {
                     icon: LucideIcons.globe,
                     label: t.feed.publicAudience,
                     isDark: isDark,
-                    color: _kPrimary,
+                    color: isDark ? AppColors.gold500 : _kPrimary,
                   ),
                   if (canPostAsCollege)
                     FilterChip(

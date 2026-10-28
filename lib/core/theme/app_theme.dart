@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'app_layout.dart';
+import 'horus_glass_theme.dart';
 import 'app_colors.dart';
 import 'app_shadows.dart';
 import 'app_spacing.dart';
@@ -16,74 +17,48 @@ abstract final class AppTheme {
   static ThemeData lightThemeFor(Locale locale) => _build(
     locale: locale,
     brightness: Brightness.light,
-    colorScheme: const ColorScheme.light(
-      primary: AppColors.navy600,
-      onPrimary: AppColors.white,
-      primaryContainer: AppColors.navy100,
-      onPrimaryContainer: AppColors.navy800,
-      secondary: AppColors.navy500,
-      onSecondary: AppColors.white,
-      secondaryContainer: AppColors.navy050,
-      onSecondaryContainer: AppColors.navy800,
-      tertiary: AppColors.gold600,
-      onTertiary: AppColors.navy950,
-      tertiaryContainer: AppColors.gold100,
-      onTertiaryContainer: AppColors.gold700,
-      error: AppColors.danger,
-      onError: AppColors.white,
-      errorContainer: AppColors.dangerBg,
-      onErrorContainer: AppColors.onDangerBg,
-      surface: AppColors.white,
-      onSurface: AppColors.neutral900,
-      surfaceContainerLowest: AppColors.white,
-      surfaceContainerLow: AppColors.navy050,
-      surfaceContainer: AppColors.neutral050,
-      surfaceContainerHigh: AppColors.neutral100,
-      surfaceContainerHighest: AppColors.neutral200,
-      onSurfaceVariant: AppColors.neutral700,
-      outline: AppColors.neutral400,
-      outlineVariant: AppColors.neutral200,
-      shadow: Color(0xFF0A1730),
-      scrim: Color(0x990A1730),
-      surfaceTint: AppColors.navy600,
-    ),
+    colorScheme: _scheme(false),
   );
 
   static ThemeData darkThemeFor(Locale locale) => _build(
     locale: locale,
     brightness: Brightness.dark,
-    colorScheme: const ColorScheme.dark(
-      primary: AppColors.navy300,
-      onPrimary: AppColors.navy950,
-      primaryContainer: Color(0xFF203B62),
-      onPrimaryContainer: Color(0xFFD6E4FF),
-      secondary: AppColors.navy300,
-      onSecondary: AppColors.navy950,
-      secondaryContainer: AppColors.darkSelected,
-      onSecondaryContainer: Color(0xFFD6E4FF),
-      tertiary: AppColors.gold400,
-      onTertiary: AppColors.navy950,
-      tertiaryContainer: Color(0xFF45350F),
-      onTertiaryContainer: Color(0xFFFFE7A5),
-      error: AppColors.dangerDark,
-      onError: AppColors.onDangerDark,
-      errorContainer: AppColors.dangerContainerDark,
-      onErrorContainer: AppColors.onDangerContainerDark,
-      surface: AppColors.navy900,
-      onSurface: Color(0xFFF1F5F9),
-      surfaceContainerLowest: AppColors.navy950,
-      surfaceContainerLow: Color(0xFF0D1D33),
-      surfaceContainer: AppColors.navy900,
-      surfaceContainerHigh: AppColors.navy800,
-      surfaceContainerHighest: Color(0xFF1A3150),
-      onSurfaceVariant: Color(0xFFC5D3E5),
-      outline: Color(0xFF71849F),
-      outlineVariant: Color(0xFF344761),
-      shadow: Color(0xFF000000),
-      scrim: Color(0xB3000000),
-      surfaceTint: AppColors.navy400,
-    ),
+    colorScheme: _scheme(true),
   );
+
+  static ColorScheme _scheme(bool dark) {
+    return ColorScheme(
+      brightness: dark ? Brightness.dark : Brightness.light,
+      primary: dark ? AppColors.gold500 : AppColors.navy600,
+      onPrimary: dark ? AppColors.navy900 : AppColors.white,
+      secondary: AppColors.gold500,
+      onSecondary: AppColors.navy900,
+      error: dark ? AppColors.gold500 : AppColors.gold900,
+      onError: dark ? AppColors.navy900 : AppColors.white,
+      surface: dark ? AppColors.darkSurface : AppColors.lightSurface,
+      onSurface: dark ? AppColors.neutral100 : AppColors.neutral900,
+      onSurfaceVariant: (dark ? AppColors.neutral100 : AppColors.neutral900)
+          .withValues(alpha: .68),
+      outline: (dark ? AppColors.neutral100 : AppColors.navy900).withValues(
+        alpha: .18,
+      ),
+      outlineVariant: (dark ? AppColors.neutral100 : AppColors.navy900)
+          .withValues(alpha: .10),
+      primaryContainer: AppColors.gold500,
+      onPrimaryContainer: AppColors.navy900,
+      secondaryContainer: dark ? AppColors.navy900 : AppColors.lightBackground,
+      onSecondaryContainer: dark ? AppColors.neutral100 : AppColors.neutral900,
+      surfaceContainerHighest: dark
+          ? AppColors.navy900
+          : AppColors.lightBackground,
+      inverseSurface: dark ? AppColors.lightSurface : AppColors.navy900,
+      onInverseSurface: dark ? AppColors.neutral900 : AppColors.neutral100,
+      inversePrimary: AppColors.gold500,
+      surfaceTint: AppColors.transparent,
+      shadow: AppColors.navy900,
+      scrim: AppColors.navy950,
+    );
+  }
 
   static ThemeData _build({
     required Locale locale,
@@ -94,7 +69,11 @@ abstract final class AppTheme {
     final semantic = isDark
         ? HorusSemanticColors.dark
         : HorusSemanticColors.light;
+    final glass = isDark ? HorusGlassTheme.dark : HorusGlassTheme.light;
     final outline = colorScheme.outlineVariant;
+    final background = isDark
+        ? AppColors.darkBackground
+        : AppColors.lightBackground;
     final buttonShape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(AppRadius.md),
     );
@@ -109,17 +88,15 @@ abstract final class AppTheme {
       brightness: brightness,
       colorScheme: colorScheme,
       primaryColor: colorScheme.primary,
-      scaffoldBackgroundColor: isDark
-          ? AppColors.darkBackground
-          : AppColors.lightBackground,
-      canvasColor: isDark ? AppColors.navy950 : AppColors.white,
-      cardColor: colorScheme.surface,
+      scaffoldBackgroundColor: background,
+      canvasColor: background,
+      cardColor: glass.surface,
       dividerColor: outline,
       disabledColor: disabled,
       hoverColor: isDark ? AppColors.darkHover : AppColors.lightHover,
       focusColor: isDark ? AppColors.darkFocus : AppColors.lightFocus,
       splashColor: isDark ? AppColors.darkPressed : AppColors.lightPressed,
-      extensions: <ThemeExtension<dynamic>>[semantic],
+      extensions: <ThemeExtension<dynamic>>[semantic, glass],
       textTheme: textTheme,
       primaryTextTheme: textTheme,
       visualDensity: VisualDensity.standard,
@@ -127,9 +104,9 @@ abstract final class AppTheme {
       appBarTheme: AppBarTheme(
         backgroundColor: colorScheme.surface,
         foregroundColor: colorScheme.onSurface,
-        surfaceTintColor: Colors.transparent,
+        surfaceTintColor: AppColors.transparent,
         elevation: 0,
-        scrolledUnderElevation: 1,
+        scrolledUnderElevation: 0,
         centerTitle: false,
         iconTheme: IconThemeData(color: colorScheme.onSurface, size: 24),
         titleTextStyle: textTheme.titleLarge?.copyWith(
@@ -137,9 +114,9 @@ abstract final class AppTheme {
         ),
       ),
       cardTheme: CardThemeData(
-        color: colorScheme.surface,
-        surfaceTintColor: Colors.transparent,
-        shadowColor: Colors.transparent,
+        color: glass.surface,
+        surfaceTintColor: AppColors.transparent,
+        shadowColor: AppColors.transparent,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
@@ -148,6 +125,23 @@ abstract final class AppTheme {
         ),
       ),
       dividerTheme: DividerThemeData(color: outline, thickness: 1, space: 1),
+      listTileTheme: ListTileThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.lg),
+        ),
+        iconColor: colorScheme.primary,
+        selectedColor: colorScheme.tertiary,
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(
+            AppLayout.minimumTouchTarget,
+            AppLayout.buttonHeight,
+          ),
+          shape: buttonShape,
+          textStyle: textTheme.labelLarge,
+        ),
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: isDark
@@ -233,18 +227,18 @@ abstract final class AppTheme {
         ),
       ),
       navigationBarTheme: NavigationBarThemeData(
-        height: 72,
+        height: 76,
         backgroundColor: colorScheme.surface,
-        surfaceTintColor: Colors.transparent,
+        surfaceTintColor: AppColors.transparent,
         elevation: 0,
-        indicatorColor: colorScheme.secondaryContainer,
+        indicatorColor: AppColors.transparent,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
         labelTextStyle: WidgetStateProperty.resolveWith((states) {
           final selected = states.contains(WidgetState.selected);
           return textTheme.labelSmall?.copyWith(
             color: selected
-                ? colorScheme.onSecondaryContainer
-                : colorScheme.onSurfaceVariant,
+                ? (isDark ? AppColors.gold500 : AppColors.gold900)
+                : colorScheme.onSurface,
             fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
           );
         }),
@@ -252,25 +246,25 @@ abstract final class AppTheme {
           final selected = states.contains(WidgetState.selected);
           return IconThemeData(
             color: selected
-                ? colorScheme.primary
-                : colorScheme.onSurfaceVariant,
+                ? (isDark ? AppColors.gold500 : AppColors.gold900)
+                : colorScheme.onSurface,
             size: 24,
           );
         }),
       ),
       navigationRailTheme: NavigationRailThemeData(
-        backgroundColor: colorScheme.surface,
-        indicatorColor: colorScheme.secondaryContainer,
-        selectedIconTheme: IconThemeData(color: colorScheme.primary),
-        unselectedIconTheme: IconThemeData(color: colorScheme.onSurfaceVariant),
+        backgroundColor: background,
+        indicatorColor: AppColors.gold500,
+        selectedIconTheme: const IconThemeData(color: AppColors.navy900),
+        unselectedIconTheme: IconThemeData(color: colorScheme.onSurface),
         selectedLabelTextStyle: textTheme.labelMedium?.copyWith(
-          color: colorScheme.primary,
+          color: AppColors.gold500,
         ),
         unselectedLabelTextStyle: textTheme.labelMedium?.copyWith(
-          color: colorScheme.onSurfaceVariant,
+          color: AppColors.neutral100,
         ),
         minWidth: 88,
-        groupAlignment: 0,
+        groupAlignment: -1,
       ),
       tabBarTheme: TabBarThemeData(
         labelColor: colorScheme.primary,
@@ -285,8 +279,8 @@ abstract final class AppTheme {
         ),
       ),
       dialogTheme: DialogThemeData(
-        backgroundColor: colorScheme.surfaceContainerLow,
-        surfaceTintColor: Colors.transparent,
+        backgroundColor: glass.opaqueSurface,
+        surfaceTintColor: AppColors.transparent,
         elevation: isDark ? 0 : 3,
         shadowColor: AppShadows.level3.first.color,
         shape: RoundedRectangleBorder(
@@ -300,9 +294,9 @@ abstract final class AppTheme {
         ),
       ),
       bottomSheetTheme: BottomSheetThemeData(
-        backgroundColor: colorScheme.surface,
-        modalBackgroundColor: colorScheme.surface,
-        surfaceTintColor: Colors.transparent,
+        backgroundColor: glass.opaqueSurface,
+        modalBackgroundColor: glass.opaqueSurface,
+        surfaceTintColor: AppColors.transparent,
         elevation: 2,
         modalElevation: isDark ? 0 : 3,
         showDragHandle: true,
@@ -330,7 +324,7 @@ abstract final class AppTheme {
         fillColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.disabled)) return disabled;
           if (states.contains(WidgetState.selected)) return colorScheme.primary;
-          return Colors.transparent;
+          return AppColors.transparent;
         }),
         checkColor: WidgetStatePropertyAll(colorScheme.onPrimary),
         side: BorderSide(color: outline, width: 1.5),

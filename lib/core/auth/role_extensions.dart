@@ -10,7 +10,7 @@ extension UserRoleX on UserRole {
       case UserRole.departmentHead:
         return t.roles.names.department_head;
       case UserRole.assistantHod:
-        return 'Assistant Head of Department';
+        return t.roles.names.assistant_hod;
       case UserRole.academicCoordinator:
         return t.roles.names.academic_coordinator;
       case UserRole.professor:
@@ -57,7 +57,7 @@ extension UserRoleX on UserRole {
       case UserRole.departmentHead:
         return t.roles.descriptions.department_head;
       case UserRole.assistantHod:
-        return 'Assists the head of an academic department';
+        return t.roles.descriptions.assistant_hod;
       case UserRole.academicCoordinator:
         return t.roles.descriptions.academic_coordinator;
       case UserRole.professor:

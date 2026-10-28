@@ -23,7 +23,6 @@ class StaffRatingDetailScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return HorusPageScaffold(
-      maxContentWidth: 760,
       applyPagePadding: false,
       appBar: HorusAppBar(
         title: Text(name, maxLines: 1, overflow: TextOverflow.ellipsis),

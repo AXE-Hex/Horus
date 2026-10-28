@@ -25,10 +25,10 @@ abstract final class LocalePreferences {
   static Future<AppLocale> initialize() async {
     final prefs = await SharedPreferences.getInstance();
     final saved = prefs.getString(preferenceKey);
-    final device = AppLocaleUtils.findDeviceLocale();
-    final locale = resolve(savedLanguageCode: saved, deviceLocale: device);
-    await LocaleSettings.setLocale(locale, listenToDeviceLocale: false);
-    return locale;
+    final explicitLocale = _localeFor(saved);
+    if (explicitLocale == null) return LocaleSettings.useDeviceLocale();
+    await LocaleSettings.setLocale(explicitLocale, listenToDeviceLocale: false);
+    return explicitLocale;
   }
 
   static Future<void> set(AppLocale locale) async {

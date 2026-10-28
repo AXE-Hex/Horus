@@ -7,19 +7,19 @@ class _ExamCountdown extends HookWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (!nextExam.isAfter(DateTime.now())) return const SizedBox.shrink();
-
-    final timeLeft = useState(nextExam.difference(DateTime.now()));
+    final now = useState(DateTime.now());
     useEffect(() {
       final timer = Timer.periodic(const Duration(minutes: 1), (_) {
-        timeLeft.value = nextExam.difference(DateTime.now());
+        now.value = DateTime.now();
       });
       return timer.cancel;
     }, [nextExam]);
+    final timeLeft = nextExam.difference(now.value);
+    if (timeLeft.isNegative) return const SizedBox.shrink();
 
-    final days = timeLeft.value.inDays;
-    final hours = timeLeft.value.inHours % 24;
-    final minutes = timeLeft.value.inMinutes % 60;
+    final days = timeLeft.inDays;
+    final hours = timeLeft.inHours % 24;
+    final minutes = timeLeft.inMinutes % 60;
     final theme = Theme.of(context);
 
     return AppCard(

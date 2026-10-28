@@ -39,7 +39,7 @@ void main() async {
     debug: false,
   );
 
-  // Resolve the saved choice first, then use the supported device locale.
+  // Follow the device automatically unless settings contain an explicit choice.
   await LocalePreferences.initialize();
 
   runApp(TranslationProvider(child: const ProviderScope(child: HorusApp())));

@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
-import 'package:horus/features/shared/data/shared_data_providers.dart';
+import 'package:horus/features/shared/presentation/providers/shared_data_providers.dart';
 import 'package:horus/features/shared/presentation/screens/forums_screen.dart';
 
 void main() {

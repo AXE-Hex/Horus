@@ -75,6 +75,12 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsSharedAr shared = _TranslationsSharedAr._(_root);
 	@override late final _TranslationsStudentsAr students = _TranslationsStudentsAr._(_root);
 	@override late final _TranslationsMessagingAr messaging = _TranslationsMessagingAr._(_root);
+	@override late final _TranslationsGlassUiAr glass_ui = _TranslationsGlassUiAr._(_root);
+	@override late final _TranslationsUiAr ui = _TranslationsUiAr._(_root);
+	@override late final _TranslationsReferenceCopyAr reference_copy = _TranslationsReferenceCopyAr._(_root);
+	@override late final _TranslationsAcademicCatalogAr academic_catalog = _TranslationsAcademicCatalogAr._(_root);
+	@override late final _TranslationsResourceErrorsAr resource_errors = _TranslationsResourceErrorsAr._(_root);
+	@override late final _TranslationsRegistrationFailuresAr registration_failures = _TranslationsRegistrationFailuresAr._(_root);
 }
 
 // Path: common
@@ -121,6 +127,33 @@ class _TranslationsNavigationAr extends TranslationsNavigationEn {
 	@override String get university_finance => 'الشؤون المالية';
 	@override String get university_directory => 'الكليات والأقسام';
 	@override String get university_scheduling => 'الجدولة';
+	@override String get workspace => 'مساحتي';
+	@override String get workspaceIntro => 'خدماتك الجامعية، مرتبة حول دورك.';
+	@override String get workspaceHint => 'اختر المساحة التي تريد العمل فيها. تظهر الخدمات وفق صلاحياتك الفعلية.';
+	@override String get studentSpace => 'مساحة الطالب';
+	@override String get teachingSpace => 'مساحة التدريس';
+	@override String get advisingSpace => 'الإرشاد الأكاديمي';
+	@override String get administrationSpace => 'الإدارة الأكاديمية';
+	@override String get registrationSpace => 'التسجيل الأكاديمي';
+	@override String get account => 'الحساب';
+	@override String get expand => 'توسيع قائمة التنقل';
+	@override String get collapse => 'طي قائمة التنقل';
+	@override String get quickSearch => 'انتقل إلى صفحة';
+	@override String get searchHint => 'ابحث عن صفحة أو خدمة…';
+	@override String get communicationIntro => 'كل طرق التواصل، في مكان واضح.';
+	@override String get communicationHint => 'تابع النقاشات والمنتديات المتاحة لحسابك.';
+	@override String get forums => 'المنتديات الجامعية';
+	@override String get openForums => 'استعراض المنتديات';
+	@override String get overview => 'نظرة عامة';
+	@override String get yourServices => 'خدماتك المتاحة';
+	@override String get navigation => 'التنقل الرئيسي';
+	@override String get homeIntro => 'يوم جديد، وفرص أقرب.';
+	@override String get homeHint => 'تابع أخبار مجتمعك الجامعي وما يستحق اهتمامك.';
+	@override String get noServices => 'لا توجد خدمات متاحة لهذا الحساب حاليًا.';
+	@override String get backToSection => 'العودة إلى القسم';
+	@override String get appearance => 'المظهر واللغة';
+	@override String get dean => 'عميد الكلية';
+	@override String get departmentHeads => 'رؤساء الأقسام';
 }
 
 // Path: welcome
@@ -183,6 +216,7 @@ class _TranslationsAuthAr extends TranslationsAuthEn {
 	@override String get choose_account_recovery_method => 'اختر طريقة استرداد الحساب';
 	@override late final _TranslationsAuthPasswordPolicyAr password_policy = _TranslationsAuthPasswordPolicyAr._(_root);
 	@override late final _TranslationsAuthRecoveryAr recovery = _TranslationsAuthRecoveryAr._(_root);
+	@override late final _TranslationsAuthExperienceAr experience = _TranslationsAuthExperienceAr._(_root);
 }
 
 // Path: home
@@ -258,6 +292,15 @@ class _TranslationsFeedAr extends TranslationsFeedEn {
 	@override String get manualLinkHint => 'الصق رابطاً';
 	@override String get contentHint => 'شارك تحديثاً مع مجتمع الجامعة…';
 	@override String get addToPost => 'إضافة إلى المنشور';
+	@override String get discardPostTitle => 'هل تريد تجاهل المنشور؟';
+	@override String get discardPostMessage => 'ستفقد المسودة.';
+	@override String get discardPostAction => 'تجاهل';
+	@override String get invalidPostLink => 'أدخل رابطًا صالحًا يبدأ بـ http أو https.';
+	@override String get postUploadFailed => 'تعذر رفع الوسائط. يرجى المحاولة مجددًا.';
+	@override String get filterPhotos => 'الصور';
+	@override String get filterVideos => 'الفيديوهات';
+	@override String get filterLinks => 'الروابط';
+	@override String get postMediaTooLarge => 'يجب ألا يتجاوز حجم كل مرفق 15 ميغابايت.';
 }
 
 // Path: settings
@@ -476,6 +519,9 @@ class _TranslationsScheduleAr extends TranslationsScheduleEn {
 	@override String get title => 'جدول المحاضرات';
 	@override String get daily_title => 'الجدول اليومي';
 	@override String get no_lectures => 'لا توجد محاضرات اليوم';
+	@override String get full_week => 'الأسبوع كاملًا';
+	@override String get day_cards => 'بطاقات الأيام';
+	@override String get empty_day => 'لا توجد محاضرات أو سكاشن';
 	@override String get time => 'الوقت';
 	@override String get room => 'القاعة';
 	@override String get monday => 'الاثنين';
@@ -527,6 +573,7 @@ class _TranslationsAttendanceAr extends TranslationsAttendanceEn {
 
 	// Translations
 	@override String get title => 'إحصائيات الحضور';
+	@override String get page_scope => 'إحصاءات هذه الصفحة';
 	@override String get present => 'حاضر';
 	@override String get absent => 'غائب';
 	@override String get late => 'متأخر';
@@ -965,7 +1012,7 @@ class _TranslationsExtractedAr extends TranslationsExtractedEn {
 	@override String get previous => 'Previous';
 	@override String get create_account => 'Create Account';
 	@override String get next => 'Next';
-	@override String get about_college => 'About College';
+	@override String get about_college => 'عن الكلية';
 	@override String get origins_roots => 'Origins & Roots';
 	@override String get vision_mission => 'Vision & Mission';
 	@override String get strategic_goals => 'Strategic Goals';
@@ -995,6 +1042,14 @@ class _TranslationsExtractedAr extends TranslationsExtractedEn {
 	@override String get unread => 'غير مقروء';
 	@override String get profile_saved_successfully => 'تم حفظ الملف الشخصي بنجاح.';
 	@override String get profile_photo_updated => 'تم تحديث الصورة الشخصية.';
+	@override String remove_staff_fullname_from_this_departme({required Object staff_fullName}) => 'هل تريد إزالة ${staff_fullName} من هذا القسم؟';
+	@override String delete_role_nameen_this_cannot_be_undone({required Object role_nameEn}) => 'هل تريد حذف "${role_nameEn}"؟ لا يمكن التراجع.';
+	@override String unban_user_fullname({required Object user_fullName}) => 'هل تريد إلغاء حظر ${user_fullName}؟';
+	@override String verify_user_fullname({required Object user_fullName}) => 'هل تريد توثيق حساب ${user_fullName}؟';
+	@override String ban_user_fullname_they_will_lose_system_({required Object user_fullName}) => 'هل تريد حظر ${user_fullName}؟ لن يتمكن من الوصول للنظام.';
+	@override String remove_verification_from_user_fullname({required Object user_fullName}) => 'هل تريد إلغاء توثيق حساب ${user_fullName}؟';
+	@override String deactivate_user_fullname({required Object user_fullName}) => 'هل تريد تعطيل حساب ${user_fullName}؟';
+	@override String permanently_delete_user_fullname_this_ca({required Object user_fullName}) => 'هل أنت متأكد من حذف ${user_fullName} نهائياً؟ لا يمكن التراجع!';
 }
 
 // Path: academic
@@ -1544,6 +1599,164 @@ class _TranslationsMessagingAr extends TranslationsMessagingEn {
 	@override String participant_count({required Object count}) => 'الأعضاء: ${count}';
 }
 
+// Path: glass_ui
+class _TranslationsGlassUiAr extends TranslationsGlassUiEn {
+	_TranslationsGlassUiAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get courses_title => 'كل مقرر، مساحة لتقدّمك.';
+	@override String get courses_subtitle => 'المحاضرات والملفات وفريق التدريس والمجموعات، في سياق واحد واضح.';
+	@override String get university_title => 'الجامعة، أقرب إليك.';
+	@override String get university_subtitle => 'اكتشف الكليات، وتابع رحلتك الأكاديمية وخدماتك من مكان واحد.';
+	@override String get feed_title => 'مجتمعك، ومساحة لطموحك.';
+	@override String get feed_subtitle => 'تابع مستجدات الجامعة، وشارك المعرفة، وابقَ على تواصل.';
+	@override String get weekly => 'أسبوعي';
+	@override String get daily => 'يومي';
+	@override String get today => 'اليوم';
+	@override String get previous_week => 'الأسبوع السابق';
+	@override String get next_week => 'الأسبوع التالي';
+	@override String get show_password => 'إظهار كلمة المرور';
+	@override String get hide_password => 'إخفاء كلمة المرور';
+	@override String selected_count({required Object count}) => '${count} محدد';
+	@override String get my_workspace => 'مساحتي الجامعية';
+	@override String get directory => 'دليل الجامعة';
+	@override String get administration => 'مساحة الإدارة';
+	@override String get workspace_subtitle => 'خدمات دراستك في مكان واحد.';
+	@override String get course_search => 'ابحث باسم المقرر أو الكود';
+	@override String get no_search_results => 'لا توجد مقررات تطابق بحثك.';
+	@override String get courses_intro => 'المقررات المسجلة والمحتوى الأكاديمي، بوضوح.';
+}
+
+// Path: ui
+class _TranslationsUiAr extends TranslationsUiEn {
+	_TranslationsUiAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _TranslationsUiWelcomeAr welcome = _TranslationsUiWelcomeAr._(_root);
+	@override late final _TranslationsUiStyleAr style = _TranslationsUiStyleAr._(_root);
+	@override late final _TranslationsUiLanguageSwitchAr language_switch = _TranslationsUiLanguageSwitchAr._(_root);
+	@override late final _TranslationsUiLanguagesAr languages = _TranslationsUiLanguagesAr._(_root);
+	@override late final _TranslationsUiDigitalIdCardBackAr digital_id_card_back = _TranslationsUiDigitalIdCardBackAr._(_root);
+	@override late final _TranslationsUiScheduleBuilderAr schedule_builder = _TranslationsUiScheduleBuilderAr._(_root);
+	@override late final _TranslationsUiCourseFileActionsAr course_file_actions = _TranslationsUiCourseFileActionsAr._(_root);
+	@override late final _TranslationsUiRegistrationAr registration = _TranslationsUiRegistrationAr._(_root);
+	@override late final _TranslationsUiAboutAr about = _TranslationsUiAboutAr._(_root);
+	@override late final _TranslationsUiHorusAppAr horus_app = _TranslationsUiHorusAppAr._(_root);
+	@override late final _TranslationsUiDigitalIdThemeRepositoryAr digital_id_theme_repository = _TranslationsUiDigitalIdThemeRepositoryAr._(_root);
+	@override late final _TranslationsUiFormatsAr formats = _TranslationsUiFormatsAr._(_root);
+	@override late final _TranslationsUiHorusTopBarAr horus_top_bar = _TranslationsUiHorusTopBarAr._(_root);
+	@override late final _TranslationsUiPrivacyAr privacy = _TranslationsUiPrivacyAr._(_root);
+	@override late final _TranslationsUiRouteRecoveryAr route_recovery = _TranslationsUiRouteRecoveryAr._(_root);
+}
+
+// Path: reference_copy
+class _TranslationsReferenceCopyAr extends TranslationsReferenceCopyEn {
+	_TranslationsReferenceCopyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _TranslationsReferenceCopyCollegesAr colleges = _TranslationsReferenceCopyCollegesAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityAr identity = _TranslationsReferenceCopyIdentityAr._(_root);
+}
+
+// Path: academic_catalog
+class _TranslationsAcademicCatalogAr extends TranslationsAcademicCatalogEn {
+	_TranslationsAcademicCatalogAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'الدليل الأكاديمي';
+	@override String get departments => 'الأقسام';
+	@override String get programs => 'التخصصات والبرامج';
+	@override String get department => 'قسم علمي';
+	@override String get program => 'برنامج أكاديمي';
+	@override String get specialization => 'تخصص';
+	@override String get track => 'مسار أكاديمي';
+	@override String get faculties => 'الكليات';
+	@override String get placeholder => 'صورة توضيحية مؤقتة';
+	@override String get local_notice => 'تصفح المعلومات الأكاديمية المنشورة. لا يؤكد الدليل القبول الحالي ولا يغير القيد الدراسي.';
+	@override String get unconfirmed => 'تفاصيل لم يتم التحقق منها بعد';
+	@override String get empty_departments => 'لا تتوفر معلومات موثقة عن الأقسام حتى الآن.';
+	@override String get empty_programs => 'لا تتوفر معلومات موثقة عن التخصصات أو البرامج لهذا الاختيار.';
+	@override String get no_results => 'لا توجد نتائج أكاديمية مطابقة.';
+	@override String get sources => 'المصادر الأكاديمية';
+	@override String get faculty_parent => 'الكلية';
+	@override String get department_parent => 'القسم المشرف';
+	@override String get overview => 'نظرة عامة';
+	@override String get curriculum => 'الخطة والتفاصيل الأكاديمية';
+	@override String get curriculum_missing => 'لا تتوفر في دليل التصفح خطة دراسية أو متطلبات مقررات أو تفاصيل تشغيلية تم التحقق منها.';
+	@override String get documented => 'موثق في المصدر';
+	@override String get historical => 'لائحة تاريخية؛ الإتاحة الحالية غير مؤكدة';
+	@override String get admissionListed => 'مدرج في القبول؛ التشغيل غير مؤكد';
+	@override String get structureUnconfirmed => 'الهيكل الأكاديمي يحتاج إلى تأكيد';
+	@override String get view_directory => 'فتح الدليل';
+	@override String get faculty_programs => 'تصفح جميع برامج الكلية';
+	@override String get source_local => 'لائحة أكاديمية قدمها المستخدم';
+	@override String get relationship => 'الارتباط الأكاديمي';
+	@override late final _TranslationsAcademicCatalogNotesAr notes = _TranslationsAcademicCatalogNotesAr._(_root);
+}
+
+// Path: resource_errors
+class _TranslationsResourceErrorsAr extends TranslationsResourceErrorsEn {
+	_TranslationsResourceErrorsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get unauthorized => 'تعذر التحقق من تسجيل الدخول. يرجى تسجيل الدخول مرة أخرى.';
+	@override String get forbidden => 'ليس لديك إذن لإكمال هذا الإجراء.';
+	@override String get notFound => 'تعذر العثور على المعلومات المطلوبة.';
+	@override String get validation => 'بعض المعلومات غير صحيحة. راجعها وحاول مجددًا.';
+	@override String get conflict => 'يتعارض هذا التغيير مع السجل الحالي. حدّث الصفحة وحاول مجددًا.';
+	@override String get network => 'حدث خطأ في الشبكة. تحقق من الاتصال وحاول مجددًا.';
+	@override String get rateLimited => 'طلبات كثيرة جدًا. انتظر قليلًا وحاول مجددًا.';
+	@override String get server => 'الخدمة غير متاحة مؤقتًا. حاول مجددًا لاحقًا.';
+	@override String get unknown => 'حدث خطأ. يرجى المحاولة مجددًا.';
+	@override String invalid_repository({required Object label}) => 'معرّف ${label} في المستودع غير صالح.';
+	@override String get invalid_limit => 'حد النتائج غير صالح.';
+	@override String get invalid_page => 'نطاق الصفحة غير صالح.';
+	@override String get record_missing => 'تعذر العثور على السجل المطلوب.';
+	@override String get invalid_link_duration => 'مدة رابط الملف غير صالحة.';
+	@override String get course_file_unavailable => 'ملف المقرر هذا غير متاح.';
+	@override String get upload_failed => 'تعذر إكمال رفع الملف.';
+	@override String get unknown_name => 'غير معروف';
+	@override String get identifier_table => 'الجدول';
+	@override String get identifier_filter_column => 'عمود التصفية';
+	@override String get identifier_order_column => 'عمود الترتيب';
+	@override String get identifier_storage_bucket => 'حاوية التخزين';
+}
+
+// Path: registration_failures
+class _TranslationsRegistrationFailuresAr extends TranslationsRegistrationFailuresEn {
+	_TranslationsRegistrationFailuresAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get registrationClosed => 'التسجيل مغلق.';
+	@override String get priorityWindowNotOpen => 'لم يبدأ التسجيل ذي الأولوية بعد.';
+	@override String get prerequisiteMissing => 'لم يتحقق متطلب سابق مطلوب.';
+	@override String get belowMinimumCredits => 'اختر 9 ساعات معتمدة على الأقل.';
+	@override String get aboveMaximumCredits => 'تتجاوز المقررات المختارة الحد المسموح لساعاتك المعتمدة.';
+	@override String get sectionFull => 'لا توجد أماكن متبقية في هذه الشعبة.';
+	@override String get groupMismatch => 'المجموعة الرئيسية المختارة لم تعد متاحة.';
+	@override String get sectionMismatch => 'الشعبة المختارة لم تعد متاحة.';
+	@override String get scheduleConflict => 'يحتوي الجدول المنشور على تعارض. تواصل مع شؤون الطلاب.';
+	@override String get alreadyRegistered => 'تم تثبيت تسجيلك لهذا الفصل الدراسي بالفعل.';
+	@override String get courseUnavailable => 'مقرر واحد أو أكثر من المقررات المختارة غير متاح.';
+	@override String get unauthorized => 'يرجى تسجيل الدخول مجددًا للمتابعة.';
+	@override String get forbidden => 'ليس لديك إذن لإكمال التسجيل.';
+	@override String get conflict => 'تغير التسجيل. حدّث الصفحة وراجع اختيارك.';
+	@override String get network => 'تحقق من اتصالك وحاول مجددًا.';
+	@override String get unknown => 'تعذر إكمال التسجيل. حاول مجددًا.';
+}
+
 // Path: onboarding.language
 class _TranslationsOnboardingLanguageAr extends TranslationsOnboardingLanguageEn {
 	_TranslationsOnboardingLanguageAr._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -1749,6 +1962,31 @@ class _TranslationsAuthRecoveryAr extends TranslationsAuthRecoveryEn {
 	@override String get cancel => 'إلغاء الاستعادة';
 }
 
+// Path: auth.experience
+class _TranslationsAuthExperienceAr extends TranslationsAuthExperienceEn {
+	_TranslationsAuthExperienceAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get hero_eyebrow => 'جامعة حورس';
+	@override String get hero_title => 'مرحبا بكم في الجامعة الذكية';
+	@override String get hero_body => 'سجل الدخول للمتابعة';
+	@override String get welcome_title => 'بوابة حورس';
+	@override String get welcome_body => 'مرحبا بكم في الجامعة الذكية';
+	@override String get welcome_back_body => 'سجل الدخول للمتابعة';
+	@override String get sign_in_title => 'تسجيل الدخول';
+	@override String get feature_learning => 'المقررات';
+	@override String get feature_community => 'الرسائل';
+	@override String get enter_app => 'ابدأ الآن';
+	@override String get confirm_email_title => 'تحقق من بريدك';
+	@override String get automatic_preferences => 'تتبع اللغة والمظهر إعدادات جهازك تلقائيًا.';
+	@override String greeting({required Object name}) => 'أهلًا، ${name}';
+	@override String get recovery_body => 'استعد حسابك بالتحقق من هويتك والرمز، ثم تعيين كلمة مرور جديدة.';
+	@override String recovery_progress({required Object current, required Object total}) => 'الخطوة ${current} من ${total}';
+	@override String get email_domain => '@horus.edu.eg';
+}
+
 // Path: home.tabs
 class _TranslationsHomeTabsAr extends TranslationsHomeTabsEn {
 	_TranslationsHomeTabsAr._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -1948,7 +2186,7 @@ class _TranslationsAcademicProgressCategoriesAr extends TranslationsAcademicProg
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get university => 'متطلبات جامعة حورس';
+	@override String get university => 'متطلبات الجامعة';
 	@override String get faculty => 'متطلبات الكلية';
 	@override String get major => 'متطلبات التخصص';
 	@override String get electives => 'المواد الاختيارية';
@@ -2136,6 +2374,7 @@ class _TranslationsRolesNamesAr extends TranslationsRolesNamesEn {
 	@override String get guest => 'زائر';
 	@override String get parent => 'ولي الأمر';
 	@override String get recruiter => 'جهة توظيف';
+	@override String get assistant_hod => 'مساعد رئيس القسم';
 }
 
 // Path: roles.descriptions
@@ -2165,6 +2404,7 @@ class _TranslationsRolesDescriptionsAr extends TranslationsRolesDescriptionsEn {
 	@override String get guest => 'زائر مؤقت مع صلاحيات محدودة';
 	@override String get parent => 'يمكنه متابعة تقدم الطالب المرتبط ودرجاته';
 	@override String get recruiter => 'جهة توظيف خارجية';
+	@override String get assistant_hod => 'يساعد رئيس القسم الأكاديمي';
 }
 
 // Path: shared.tutorial_guides
@@ -2180,6 +2420,453 @@ class _TranslationsSharedTutorialGuidesAr extends TranslationsSharedTutorialGuid
 	@override String get courses => 'افتح المقررات واختر مقررًا للدخول إلى مساحة عمله. استخدم الأقسام المتاحة لعرض مواده وجدوله وأنشطة المقرر المسموح بها.';
 	@override String get university => 'افتح الجامعة للوصول إلى خدمات الشؤون الأكاديمية والسجلات والمالية والدليل. تعتمد الخدمات والعمليات المتاحة على صلاحياتك.';
 	@override String get more => 'افتح الملف الشخصي / المزيد للوصول إلى حسابك وتفضيلاتك والمساعدة. اختر النظام أو الفاتح أو الداكن من المظهر، وغيّر لغة التطبيق من اللغة.';
+}
+
+// Path: ui.welcome
+class _TranslationsUiWelcomeAr extends TranslationsUiWelcomeEn {
+	_TranslationsUiWelcomeAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get horus => 'HORUS';
+	@override String get horus_university_egypt => 'جامعة حورس — مصر';
+	@override String get horus_university => 'جامعة حورس';
+}
+
+// Path: ui.style
+class _TranslationsUiStyleAr extends TranslationsUiStyleEn {
+	_TranslationsUiStyleAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get applying_classic_style => 'جارٍ تطبيق النمط الكلاسيكي...';
+	@override String get applying_glass_style => 'جارٍ تطبيق النمط الزجاجي...';
+}
+
+// Path: ui.language_switch
+class _TranslationsUiLanguageSwitchAr extends TranslationsUiLanguageSwitchEn {
+	_TranslationsUiLanguageSwitchAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get arabic => 'جاري التحويل للعربية...';
+	@override String get german => 'Wechsel zu Deutsch...';
+	@override String get chinese => '正在切换到中文...';
+	@override String get english => 'Switching to English...';
+}
+
+// Path: ui.languages
+class _TranslationsUiLanguagesAr extends TranslationsUiLanguagesEn {
+	_TranslationsUiLanguagesAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get english => 'English';
+	@override String get arabic => 'العربية';
+	@override String get german => 'Deutsch';
+	@override String get chinese => '中文';
+}
+
+// Path: ui.digital_id_card_back
+class _TranslationsUiDigitalIdCardBackAr extends TranslationsUiDigitalIdCardBackEn {
+	_TranslationsUiDigitalIdCardBackAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get encrypted_verification_system => 'نظام التحقق المشفّر';
+}
+
+// Path: ui.schedule_builder
+class _TranslationsUiScheduleBuilderAr extends TranslationsUiScheduleBuilderEn {
+	_TranslationsUiScheduleBuilderAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get b1_b2_b3 => 'B1, B2, B3';
+	@override String get schedule_builder_could_not_be_loaded => 'تعذّر تحميل محرر الجدول.';
+	@override String get priority_policy_is_unavailable => 'سياسة أولوية التسجيل غير متاحة.';
+	@override String get choose_an_available_time_slot => 'اختر فترة زمنية متاحة.';
+	@override String get unable_to_verify_this_time_slot => 'تعذّر التحقق من هذه الفترة الزمنية.';
+	@override String get the_schedule_item_could_not_be_saved => 'تعذّر حفظ نشاط الجدول.';
+	@override String get the_schedule_item_could_not_be_removed => 'تعذّر حذف نشاط الجدول.';
+	@override String get choose_a_valid_opening_and_closing_time => 'اختر وقتي فتح وإغلاق صالحين.';
+	@override String get registration_window_saved => 'تم حفظ فترة التسجيل.';
+	@override String get the_registration_window_could_not_be_saved => 'تعذّر حفظ فترة التسجيل.';
+	@override String get gpa_priority_policy_saved => 'تم حفظ سياسة أولوية المعدل التراكمي.';
+	@override String get priority_policy_was_not_saved_check_gpa_and_offsets => 'لم تُحفظ سياسة الأولوية. راجع المعدل والتأخيرات الزمنية.';
+	@override String get registration_priority_snapshot_published => 'تم نشر لقطة أولوية التسجيل.';
+	@override String get the_priority_snapshot_could_not_be_published => 'تعذّر نشر لقطة الأولوية.';
+	@override String get the_main_group_could_not_be_created => 'تعذّر إنشاء المجموعة الرئيسية.';
+	@override String get timetable => 'الجدول الدراسي';
+	@override String get registration_access => 'إتاحة التسجيل';
+	@override String get course => 'المقرر';
+	@override String get main_group => 'المجموعة الرئيسية';
+	@override String get section_sub_section => 'الشعبة / الشعبة الفرعية';
+	@override String get all_sections_main_group_meeting => 'جميع الشعب / لقاء المجموعة الرئيسية';
+	@override String get day => 'اليوم';
+	@override String get activity => 'النشاط';
+	@override String get lab => 'معمل';
+	@override String get tutorial => 'حصة تطبيقية';
+	@override String get none => 'بدون';
+	@override String get building_campus => 'المبنى / الحرم الجامعي';
+	@override String get room_hall_lab => 'الغرفة / القاعة / المعمل';
+	@override String get this_time_slot_is_available => 'هذه الفترة الزمنية متاحة';
+	@override String get saving => 'جارٍ الحفظ…';
+	@override String get add_timetable_activity => 'إضافة نشاط للجدول';
+	@override String get published_timetable => 'الجدول المنشور';
+	@override String get registration_window => 'فترة التسجيل';
+	@override String get college_wide_window => 'فترة تسجيل على مستوى الكلية';
+	@override String get window_for_your_assigned_course => 'فترة تسجيل مقررك المكلّف به';
+	@override String get department_window => 'فترة تسجيل القسم';
+	@override String get window_scope_course => 'مقرر نطاق التسجيل';
+	@override String get applicable_scope => 'النطاق المشمول';
+	@override String get choose_opening_time => 'اختر وقت الفتح';
+	@override String get choose_closing_time => 'اختر وقت الإغلاق';
+	@override String get save_registration_window => 'حفظ فترة التسجيل';
+	@override String get college_gpa_priority_bands => 'شرائح أولوية المعدل التراكمي بالكلية';
+	@override String get minimum_gpa => 'الحد الأدنى للمعدل التراكمي';
+	@override String get opens_after_min => 'الفتح بعد (دقيقة)';
+	@override String get save_gpa_policy => 'حفظ سياسة المعدل التراكمي';
+	@override String get publish_semester_gpa_snapshot => 'نشر لقطة المعدل التراكمي للفصل';
+	@override String get publish_once_at_the_approved_cutoff_before_opening_registration => 'انشر مرة واحدة عند الموعد المعتمد قبل فتح التسجيل. تبقى اللقطة ثابتة طوال الفترة.';
+	@override String get create_main_group => 'إنشاء مجموعة رئيسية';
+	@override String get group_name => 'اسم المجموعة';
+	@override String get group_capacity => 'سعة المجموعة';
+	@override String get sections_comma_separated => 'الشعب (مفصولة بفواصل)';
+	@override String get section_seats_are_distributed_evenly_any_remainder_is_spread => 'توزّع المقاعد بالتساوي على الشعب، وتوزّع المقاعد المتبقية بالترتيب.';
+	@override String get create_group => 'إنشاء مجموعة';
+	@override String get all_group => 'المجموعة كاملة';
+	@override String get available_time_slot => 'الفترة الزمنية المتاحة';
+}
+
+// Path: ui.course_file_actions
+class _TranslationsUiCourseFileActionsAr extends TranslationsUiCourseFileActionsEn {
+	_TranslationsUiCourseFileActionsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get file_launcher_unavailable => 'فتح الملفات غير متاح.';
+}
+
+// Path: ui.registration
+class _TranslationsUiRegistrationAr extends TranslationsUiRegistrationEn {
+	_TranslationsUiRegistrationAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get registration_could_not_be_loaded_try_again => 'تعذّر تحميل التسجيل. حاول مجددًا.';
+	@override String get registration_details_could_not_be_refreshed => 'تعذّر تحديث تفاصيل التسجيل.';
+	@override String get registration_confirmed_and_locked => 'تم تأكيد التسجيل وقَفله.';
+	@override String get registration_could_not_be_completed_refresh_and_review_your => 'تعذّر إكمال التسجيل. حدّث الصفحة وراجع اختياراتك.';
+	@override String get registration_schedule_is_not_configured => 'لم يُضبط جدول التسجيل بعد.';
+	@override String get registration_closed => 'التسجيل مغلق';
+	@override String get registration_open => 'التسجيل مفتوح';
+	@override String get your_registration_is_confirmed_and_locked_for_this_semester => 'تسجيلك مؤكّد ومقفل لهذا الفصل الدراسي.';
+	@override String get choose_courses => 'اختر المقررات';
+	@override String get one_group_for_all_selected_courses => 'مجموعة واحدة لجميع المقررات المختارة';
+	@override String get live_timetable_preview => 'معاينة مباشرة للجدول';
+	@override String get select_courses_to_preview_the_timetable => 'اختر مقررات لمعاينة الجدول.';
+	@override String get no_published_timetable_is_available_for_this_combination_yet => 'لا يوجد جدول منشور لهذه المجموعة من الاختيارات بعد.';
+	@override String get published_timetable_conflict_registration_is_blocked_contact_academic_affairs => 'يوجد تعارض في الجدول المنشور. التسجيل متوقف؛ تواصل مع الشؤون الأكاديمية.';
+	@override String get review_registration => 'مراجعة التسجيل';
+	@override String get confirmation_is_locked_until_the_server_authorized_priority_window => 'التأكيد مغلق حتى تبدأ فترة الأولوية المعتمدة من الخادم.';
+	@override String get review_before_confirming => 'راجع قبل التأكيد';
+	@override String get weekly_timetable => 'الجدول الأسبوعي';
+	@override String get back_to_edit => 'العودة للتعديل';
+	@override String get confirming => 'جارٍ التأكيد…';
+	@override String get confirm_and_lock => 'تأكيد وقفل التسجيل';
+	@override String get resolve_the_credit_capacity_or_timetable_requirement_before_confirmation => 'عالج متطلبات الساعات أو السعة أو الجدول قبل التأكيد.';
+	@override String get your_gpa => 'معدلك التراكمي';
+	@override String get pending_publication => 'بانتظار النشر';
+	@override String get priority_tier => 'شريحة الأولوية';
+	@override String get opens => 'يفتح';
+	@override String get closes => 'يغلق';
+	@override String get class_activity => 'حصة';
+}
+
+// Path: ui.about
+class _TranslationsUiAboutAr extends TranslationsUiAboutEn {
+	_TranslationsUiAboutAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get developed_and_led_by_axe_under_gt => 'تطوير وإدارة Axe تحت مظلة GT';
+	@override String get flutter_dart => 'Flutter / Dart';
+	@override String get supabase => 'Supabase';
+	@override String get copyright_2026_gt_all_rights_reserved => '© 2026 GT. جميع الحقوق محفوظة.';
+	@override String get v1_0_0 => 'v1.0.0';
+}
+
+// Path: ui.horus_app
+class _TranslationsUiHorusAppAr extends TranslationsUiHorusAppEn {
+	_TranslationsUiHorusAppAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get horus => 'Horus';
+}
+
+// Path: ui.digital_id_theme_repository
+class _TranslationsUiDigitalIdThemeRepositoryAr extends TranslationsUiDigitalIdThemeRepositoryEn {
+	_TranslationsUiDigitalIdThemeRepositoryAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get applied_health_sciences => 'العلوم الصحية التطبيقية';
+	@override String get business_admin => 'إدارة الأعمال';
+	@override String get dentistry => 'طب الأسنان';
+	@override String get engineering => 'الهندسة';
+	@override String get fine_arts => 'الفنون الجميلة';
+	@override String get human_medicine => 'الطب البشري';
+	@override String get languages_translation => 'اللغات والترجمة';
+	@override String get pharmacy => 'الصيدلة';
+	@override String get physical_therapy => 'العلاج الطبيعي';
+	@override String get medical_laboratories => 'المختبرات الطبية';
+	@override String get radiology_imaging => 'الأشعة والتصوير';
+	@override String get respiratory_care => 'الرعاية التنفسية';
+	@override String get dental_prosthetics => 'الاستعاضة الصناعية للأسنان';
+	@override String get health_admin => 'الإدارة الصحية';
+	@override String get management => 'الإدارة';
+	@override String get accounting_en => 'المحاسبة (بالإنجليزية)';
+	@override String get business_en => 'إدارة الأعمال (بالإنجليزية)';
+	@override String get basic_dental_sciences => 'علوم طب الأسنان الأساسية';
+	@override String get clinical_sciences => 'العلوم السريرية';
+	@override String get oral_surgery => 'جراحة الفم';
+	@override String get orthodontics => 'تقويم الأسنان';
+	@override String get periodontology => 'أمراض اللثة';
+	@override String get endodontics => 'علاج الجذور';
+	@override String get architecture => 'الهندسة المعمارية';
+	@override String get mechanical_eng => 'الهندسة الميكانيكية';
+	@override String get electrical_eng => 'الهندسة الكهربائية';
+	@override String get ai_engineering => 'هندسة الذكاء الاصطناعي';
+	@override String get interior_design => 'التصميم الداخلي';
+	@override String get furniture_design => 'تصميم الأثاث';
+	@override String get graphic_arts => 'الفنون الجرافيكية';
+	@override String get animation => 'الرسوم المتحركة';
+	@override String get histology => 'علم الأنسجة';
+	@override String get anatomy => 'علم التشريح';
+	@override String get physiology => 'علم وظائف الأعضاء';
+	@override String get microbiology => 'علم الأحياء الدقيقة';
+	@override String get forensic_medicine => 'الطب الشرعي';
+	@override String get public_health => 'الصحة العامة';
+	@override String get english_program => 'برنامج الإنجليزية';
+	@override String get german_program => 'برنامج الألمانية';
+	@override String get chinese_program => 'برنامج الصينية';
+	@override String get french_dept => 'قسم الفرنسية';
+	@override String get translation => 'الترجمة';
+	@override String get pharma_chemistry => 'الكيمياء الصيدلية';
+	@override String get pharmacology => 'علم الأدوية';
+	@override String get pharma_micro => 'الأحياء الدقيقة الصيدلية';
+	@override String get pharma_tech => 'التكنولوجيا الصيدلية';
+	@override String get internal_medicine => 'الباطنة';
+	@override String get women_health => 'صحة المرأة';
+	@override String get surgery_derma => 'الجراحة والجلدية';
+	@override String get orthopedics => 'جراحة العظام';
+	@override String get neurology => 'طب الأعصاب';
+	@override String get pediatrics => 'طب الأطفال';
+	@override String get biomedical_computing => 'الحوسبة الطبية الحيوية';
+	@override String get data_science => 'علم البيانات';
+	@override String get robotics => 'الروبوتات';
+}
+
+// Path: ui.formats
+class _TranslationsUiFormatsAr extends TranslationsUiFormatsEn {
+	_TranslationsUiFormatsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String section_seats({required Object value1, required Object value2}) => '${value1} (${value2} مقعدًا)';
+	@override String duration_minutes({required Object value}) => '${value} دقيقة';
+	@override String selected_time({required Object value1, required Object value2}) => 'المحدد: ${value1}–${value2}';
+	@override String opens_at({required Object value}) => 'الفتح: ${value}';
+	@override String closes_at({required Object value}) => 'الإغلاق: ${value}';
+	@override String priority_tier({required Object value}) => 'الشريحة ${value}';
+	@override String unavailable_time({required Object value1, required Object value2}) => 'غير متاح · ${value1}–${value2}';
+	@override String out_of({required Object value}) => 'من ${value}';
+	@override String student_count({required Object value}) => '${value} طالبًا';
+	@override String staff_action({required Object value}) => 'إجراء: ${value}';
+	@override String invoice_amount({required Object value}) => '${value} ج.م.';
+	@override String student_identifier({required Object value}) => 'الرقم: ${value}';
+	@override String balance_amount({required Object value}) => '${value} ج.م.';
+	@override String priority_opens_in({required Object value}) => 'يفتح التسجيل ذو الأولوية بعد ${value}';
+	@override String remaining_seats({required Object value}) => '${value} مقعدًا متاحًا';
+	@override String selected_credits({required Object value1, required Object value2}) => 'الساعات المختارة: ${value1} / ${value2} (الحد الأدنى 9)';
+	@override String semester_label({required Object value}) => 'الفصل الدراسي: ${value}';
+	@override String selected_group_section({required Object value1, required Object value2}) => 'المجموعة الرئيسية: ${value1}  •  الشعبة: ${value2}';
+	@override String allowed_credits({required Object value1, required Object value2}) => 'الساعات المسموحة: 9–${value1}  •  المختارة: ${value2}';
+	@override String capacity_remaining({required Object value1, required Object value2, required Object value3}) => 'السعة: ${value1}/${value2}  •  المتاح: ${value3} مقعدًا';
+	@override String course_registration_summary({required Object value1, required Object value2, required Object value3, required Object value4, required Object value5}) => '${value1} — ${value2} (${value3} ساعة) · ${value4}/${value5}';
+	@override String credit_hours({required Object value}) => '${value} ساعة معتمدة';
+	@override String prerequisite_required({required Object value1, required Object value2}) => '🔒 متطلب: ${value1} — ${value2}';
+	@override String professor_name({required Object value}) => 'الأستاذ: ${value}';
+	@override String teaching_assistant_name({required Object value}) => 'المعيد: ${value}';
+	@override String system_alert({required Object value}) => 'تنبيه النظام: ${value}';
+}
+
+// Path: ui.horus_top_bar
+class _TranslationsUiHorusTopBarAr extends TranslationsUiHorusTopBarEn {
+	_TranslationsUiHorusTopBarAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get h => 'H';
+}
+
+// Path: ui.privacy
+class _TranslationsUiPrivacyAr extends TranslationsUiPrivacyEn {
+	_TranslationsUiPrivacyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _TranslationsUiPrivacyCollectionAr collection = _TranslationsUiPrivacyCollectionAr._(_root);
+	@override late final _TranslationsUiPrivacyUsageAr usage = _TranslationsUiPrivacyUsageAr._(_root);
+	@override late final _TranslationsUiPrivacySecurityAr security = _TranslationsUiPrivacySecurityAr._(_root);
+	@override late final _TranslationsUiPrivacySharingAr sharing = _TranslationsUiPrivacySharingAr._(_root);
+	@override late final _TranslationsUiPrivacyRightsAr rights = _TranslationsUiPrivacyRightsAr._(_root);
+	@override late final _TranslationsUiPrivacyContactAr contact = _TranslationsUiPrivacyContactAr._(_root);
+	@override String get copyright => '© 2026 جامعة حورس';
+}
+
+// Path: ui.route_recovery
+class _TranslationsUiRouteRecoveryAr extends TranslationsUiRouteRecoveryEn {
+	_TranslationsUiRouteRecoveryAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get message => 'يجب فتح هذا الرابط من داخل حورس.';
+	@override String get return_to_horus => 'العودة إلى حورس';
+}
+
+// Path: reference_copy.colleges
+class _TranslationsReferenceCopyCollegesAr extends TranslationsReferenceCopyCollegesEn {
+	_TranslationsReferenceCopyCollegesAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _TranslationsReferenceCopyCollegesDentistryAr dentistry = _TranslationsReferenceCopyCollegesDentistryAr._(_root);
+	@override late final _TranslationsReferenceCopyCollegesPharmacyAr pharmacy = _TranslationsReferenceCopyCollegesPharmacyAr._(_root);
+	@override late final _TranslationsReferenceCopyCollegesEngineeringAr engineering = _TranslationsReferenceCopyCollegesEngineeringAr._(_root);
+	@override late final _TranslationsReferenceCopyCollegesPtAr pt = _TranslationsReferenceCopyCollegesPtAr._(_root);
+	@override late final _TranslationsReferenceCopyCollegesBusinessAr business = _TranslationsReferenceCopyCollegesBusinessAr._(_root);
+	@override late final _TranslationsReferenceCopyCollegesArtsAr arts = _TranslationsReferenceCopyCollegesArtsAr._(_root);
+	@override late final _TranslationsReferenceCopyCollegesMedicineAr medicine = _TranslationsReferenceCopyCollegesMedicineAr._(_root);
+	@override late final _TranslationsReferenceCopyCollegesHealthAr health = _TranslationsReferenceCopyCollegesHealthAr._(_root);
+	@override late final _TranslationsReferenceCopyCollegesAiAr ai = _TranslationsReferenceCopyCollegesAiAr._(_root);
+	@override late final _TranslationsReferenceCopyCollegesLinguisticsAr linguistics = _TranslationsReferenceCopyCollegesLinguisticsAr._(_root);
+	@override late final _TranslationsReferenceCopyCollegesNursingAr nursing = _TranslationsReferenceCopyCollegesNursingAr._(_root);
+}
+
+// Path: reference_copy.identity
+class _TranslationsReferenceCopyIdentityAr extends TranslationsReferenceCopyIdentityEn {
+	_TranslationsReferenceCopyIdentityAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override late final _TranslationsReferenceCopyIdentityAppliedHealthAr applied_health = _TranslationsReferenceCopyIdentityAppliedHealthAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityMedicalLaboratoriesTechnologyAr medical_laboratories_technology = _TranslationsReferenceCopyIdentityMedicalLaboratoriesTechnologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityRadiologyAndImagingTechnologyAr radiology_and_imaging_technology = _TranslationsReferenceCopyIdentityRadiologyAndImagingTechnologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityRespiratoryCareTechnologyAr respiratory_care_technology = _TranslationsReferenceCopyIdentityRespiratoryCareTechnologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityDentalProstheticsTechnologyAr dental_prosthetics_technology = _TranslationsReferenceCopyIdentityDentalProstheticsTechnologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityHealthAdministrationAndInformaticsTechnologyAr health_administration_and_informatics_technology = _TranslationsReferenceCopyIdentityHealthAdministrationAndInformaticsTechnologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityBusinessAr business = _TranslationsReferenceCopyIdentityBusinessAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityAccountingAr accounting = _TranslationsReferenceCopyIdentityAccountingAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityBusinessManagementAr business_management = _TranslationsReferenceCopyIdentityBusinessManagementAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityEconomicsAr economics = _TranslationsReferenceCopyIdentityEconomicsAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityMarketingAr marketing = _TranslationsReferenceCopyIdentityMarketingAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityAccountingEnglishAr accounting_english = _TranslationsReferenceCopyIdentityAccountingEnglishAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityBusinessEnglishAr business_english = _TranslationsReferenceCopyIdentityBusinessEnglishAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityDentistryAr dentistry = _TranslationsReferenceCopyIdentityDentistryAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityBasicDentalSciencesAr basic_dental_sciences = _TranslationsReferenceCopyIdentityBasicDentalSciencesAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityBasicMedicalClinicalSciencesAr basic_medical_clinical_sciences = _TranslationsReferenceCopyIdentityBasicMedicalClinicalSciencesAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityOralMaxillofacialSurgeryAr oral_maxillofacial_surgery = _TranslationsReferenceCopyIdentityOralMaxillofacialSurgeryAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityOrthodonticsPediatricDentistryAr orthodontics_pediatric_dentistry = _TranslationsReferenceCopyIdentityOrthodonticsPediatricDentistryAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPeriodontologyOralMedicineAr periodontology_oral_medicine = _TranslationsReferenceCopyIdentityPeriodontologyOralMedicineAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityProsthodonticsAr prosthodontics = _TranslationsReferenceCopyIdentityProsthodonticsAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityConservativeEndodonticsAr conservative_endodontics = _TranslationsReferenceCopyIdentityConservativeEndodonticsAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityEngineeringAr engineering = _TranslationsReferenceCopyIdentityEngineeringAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityArchitecturalEngineeringAr architectural_engineering = _TranslationsReferenceCopyIdentityArchitecturalEngineeringAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityBasicSciencesEngAr basic_sciences_eng = _TranslationsReferenceCopyIdentityBasicSciencesEngAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityCivilEngineeringAr civil_engineering = _TranslationsReferenceCopyIdentityCivilEngineeringAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityMechanicalEngineeringAr mechanical_engineering = _TranslationsReferenceCopyIdentityMechanicalEngineeringAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityElectricalEngineeringAr electrical_engineering = _TranslationsReferenceCopyIdentityElectricalEngineeringAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityArtificialIntelligenceEngineeringAr artificial_intelligence_engineering = _TranslationsReferenceCopyIdentityArtificialIntelligenceEngineeringAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityFineArtsAr fine_arts = _TranslationsReferenceCopyIdentityFineArtsAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityInteriorDesignArchitectureAr interior_design_architecture = _TranslationsReferenceCopyIdentityInteriorDesignArchitectureAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityFurnitureDesignProductionAr furniture_design_production = _TranslationsReferenceCopyIdentityFurnitureDesignProductionAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityGraphicDigitalArtsAr graphic_digital_arts = _TranslationsReferenceCopyIdentityGraphicDigitalArtsAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityAnimationMultimediaAr animation_multimedia = _TranslationsReferenceCopyIdentityAnimationMultimediaAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityMedicineAr medicine = _TranslationsReferenceCopyIdentityMedicineAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityMedicalEducationAr medical_education = _TranslationsReferenceCopyIdentityMedicalEducationAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityHistologyCellBiologyAr histology_cell_biology = _TranslationsReferenceCopyIdentityHistologyCellBiologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityHumanAnatomyEmbryologyAr human_anatomy_embryology = _TranslationsReferenceCopyIdentityHumanAnatomyEmbryologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityMedicalPhysiologyAr medical_physiology = _TranslationsReferenceCopyIdentityMedicalPhysiologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityMedicalMicrobiologyImmunologyAr medical_microbiology_immunology = _TranslationsReferenceCopyIdentityMedicalMicrobiologyImmunologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityForensicMedicineToxicologyAr forensic_medicine_toxicology = _TranslationsReferenceCopyIdentityForensicMedicineToxicologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityCommunityMedicinePublicHealthAr community_medicine_public_health = _TranslationsReferenceCopyIdentityCommunityMedicinePublicHealthAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityBiochemistryAr biochemistry = _TranslationsReferenceCopyIdentityBiochemistryAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPathologyAr pathology = _TranslationsReferenceCopyIdentityPathologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityLinguisticsAr linguistics = _TranslationsReferenceCopyIdentityLinguisticsAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityEnglishProgramAr english_program = _TranslationsReferenceCopyIdentityEnglishProgramAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityGermanProgramAr german_program = _TranslationsReferenceCopyIdentityGermanProgramAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityChineseProgramAr chinese_program = _TranslationsReferenceCopyIdentityChineseProgramAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityFrenchDepartmentAr french_department = _TranslationsReferenceCopyIdentityFrenchDepartmentAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityTranslationDepartmentAr translation_department = _TranslationsReferenceCopyIdentityTranslationDepartmentAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPharmacyAr pharmacy = _TranslationsReferenceCopyIdentityPharmacyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityClinicalPharmacyAr clinical_pharmacy = _TranslationsReferenceCopyIdentityClinicalPharmacyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPharmaceuticalChemistryAr pharmaceutical_chemistry = _TranslationsReferenceCopyIdentityPharmaceuticalChemistryAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPharmacologyBiochemistryAr pharmacology_biochemistry = _TranslationsReferenceCopyIdentityPharmacologyBiochemistryAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPharmacognosyAr pharmacognosy = _TranslationsReferenceCopyIdentityPharmacognosyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPharmMicrobiologyImmunologyAr pharm_microbiology_immunology = _TranslationsReferenceCopyIdentityPharmMicrobiologyImmunologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPharmaceuticalTechnologyAr pharmaceutical_technology = _TranslationsReferenceCopyIdentityPharmaceuticalTechnologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPharmacyPracticeAr pharmacy_practice = _TranslationsReferenceCopyIdentityPharmacyPracticeAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPhysicalTherapyAr physical_therapy = _TranslationsReferenceCopyIdentityPhysicalTherapyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPtBasicSciencesAr pt_basic_sciences = _TranslationsReferenceCopyIdentityPtBasicSciencesAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityBiomechanicsAr biomechanics = _TranslationsReferenceCopyIdentityBiomechanicsAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPtInternalMedicineAr pt_internal_medicine = _TranslationsReferenceCopyIdentityPtInternalMedicineAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPtWomensHealthAr pt_womens_health = _TranslationsReferenceCopyIdentityPtWomensHealthAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPtSurgeryDermatologyAr pt_surgery_dermatology = _TranslationsReferenceCopyIdentityPtSurgeryDermatologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPtOrthopedicsAr pt_orthopedics = _TranslationsReferenceCopyIdentityPtOrthopedicsAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPtNeurologyAr pt_neurology = _TranslationsReferenceCopyIdentityPtNeurologyAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityPtPediatricsAr pt_pediatrics = _TranslationsReferenceCopyIdentityPtPediatricsAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityAiAr ai = _TranslationsReferenceCopyIdentityAiAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityAiBiomedicalComputingAr ai_biomedical_computing = _TranslationsReferenceCopyIdentityAiBiomedicalComputingAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityAiCybersecurityAr ai_cybersecurity = _TranslationsReferenceCopyIdentityAiCybersecurityAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityAiDataScienceAr ai_data_science = _TranslationsReferenceCopyIdentityAiDataScienceAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityAiRoboticsAr ai_robotics = _TranslationsReferenceCopyIdentityAiRoboticsAr._(_root);
+	@override late final _TranslationsReferenceCopyIdentityAiSmartSystemsAr ai_smart_systems = _TranslationsReferenceCopyIdentityAiSmartSystemsAr._(_root);
+}
+
+// Path: academic_catalog.notes
+class _TranslationsAcademicCatalogNotesAr extends TranslationsAcademicCatalogNotesEn {
+	_TranslationsAcademicCatalogNotesAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get nursing_unknown => 'كلية التمريض مدرجة في قائمة القبول. لم يتم تأكيد أسماء الأقسام أو البرامج أو الحالة التشغيلية.';
+	@override String get engineering_structure => 'تختلف تقسيمات الأقسام بين المصادر الرسمية للهندسة. يتبع هذا المجال قائمة الأقسام، ويحتاج تقسيم إعلان التوظيف الأحدث إلى تأكيد.';
+	@override String get business_offerings => 'تعرض التخصصات الدراسية المنشورة. لم يتم التحقق بشكل مستقل من القبول أو التشغيل الحالي لكل تخصص.';
+	@override String get regulation_supervision => 'إشراف القسم موثق في اللائحة المقدمة لعام 2024، الصفحة 5. لا يؤكد ذلك القبول الحالي.';
+	@override String get arts_offerings => 'توثق صفحة الدرجات هذا البرنامج، بينما تعرض الأسئلة الشائعة عددًا أقل من البرامج النشطة. يلزم تأكيد التشغيل الحالي.';
+	@override String get spanish_offering => 'تظهر اللغة الإسبانية في خيارات التقديم لعام 2026–2027. لم يتم تأكيد الارتباط بقسم رسمي أو التفاصيل التشغيلية.';
+	@override String get arabic_department => 'تظهر العربية كاسم قسم في دليل أعضاء هيئة التدريس. لم يتم تأكيد وضعه كقسم رسمي أو وجود برنامج دراسي له.';
 }
 
 // Path: onboarding.style.classic
@@ -2213,6 +2900,1345 @@ class _TranslationsTranscriptCourseStatusAr extends TranslationsTranscriptCourse
 	// Translations
 	@override String get completed => 'مكتمل';
 	@override String get transferred => 'معادلة';
+}
+
+// Path: ui.privacy.collection
+class _TranslationsUiPrivacyCollectionAr extends TranslationsUiPrivacyCollectionEn {
+	_TranslationsUiPrivacyCollectionAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'المعلومات التي نجمعها';
+	@override String get content => 'نجمع معلومات شخصية تشمل الاسم والبريد الإلكتروني ورقم الطالب/الموظف ورقم الهاتف والسجلات الأكاديمية. هذه البيانات ضرورية لتقديم خدمات الجامعة من خلال تطبيق بوابة حورس.';
+}
+
+// Path: ui.privacy.usage
+class _TranslationsUiPrivacyUsageAr extends TranslationsUiPrivacyUsageEn {
+	_TranslationsUiPrivacyUsageAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'كيف نستخدم بياناتك';
+	@override String get content => 'تُستخدم معلوماتك لـ: إدارة سجلاتك الأكاديمية، تسهيل تسجيل المقررات والقبول، معالجة المعاملات المالية، إرسال إشعارات حول الأحداث الأكاديمية، وتوفير الوصول إلى موارد الجامعة.';
+}
+
+// Path: ui.privacy.security
+class _TranslationsUiPrivacySecurityAr extends TranslationsUiPrivacySecurityEn {
+	_TranslationsUiPrivacySecurityAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'أمان البيانات';
+	@override String get content => 'نطبق معايير أمان عالية تشمل التشفير والمصادقة الآمنة عبر Supabase وأمان مستوى الصفوف على جميع جداول قاعدة البيانات. يتم تخزين بياناتك بشكل آمن ويُقيّد الوصول بناءً على دورك.';
+}
+
+// Path: ui.privacy.sharing
+class _TranslationsUiPrivacySharingAr extends TranslationsUiPrivacySharingEn {
+	_TranslationsUiPrivacySharingAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'مشاركة البيانات';
+	@override String get content => 'لا نبيع أو نشارك معلوماتك الشخصية مع أطراف خارجية. قد تتم مشاركة بياناتك مع موظفي الجامعة المخولين (الأساتذة، الإدارة) فقط حسب الضرورة لتقديم الخدمات الأكاديمية.';
+}
+
+// Path: ui.privacy.rights
+class _TranslationsUiPrivacyRightsAr extends TranslationsUiPrivacyRightsEn {
+	_TranslationsUiPrivacyRightsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'حقوقك';
+	@override String get content => 'لديك الحق في: عرض بياناتك الشخصية، طلب التصحيحات، تصدير بياناتك، وطلب حذف حسابك. تواصل مع إدارة الجامعة لأي طلبات متعلقة بالبيانات.';
+}
+
+// Path: ui.privacy.contact
+class _TranslationsUiPrivacyContactAr extends TranslationsUiPrivacyContactEn {
+	_TranslationsUiPrivacyContactAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get title => 'تواصل معنا';
+	@override String get content => 'للاستفسارات المتعلقة بالخصوصية، تواصل معنا على: privacy@horus.edu.eg\nجامعة حورس\nالحرية، القاهرة، مصر';
+}
+
+// Path: reference_copy.colleges.dentistry
+class _TranslationsReferenceCopyCollegesDentistryAr extends TranslationsReferenceCopyCollegesDentistryEn {
+	_TranslationsReferenceCopyCollegesDentistryAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Faculty of Oral and Dental Medicine';
+	@override String get name_ar => 'كلية طب الفم والأسنان';
+	@override late final _TranslationsReferenceCopyCollegesDentistryAboutAr about = _TranslationsReferenceCopyCollegesDentistryAboutAr._(_root);
+	@override List<String> get departments_ar => [
+		'قسم جراحة الفم والوجة والفكين',
+		'قسم التقويم وطب أسنان الأطفال',
+		'قسم أمراض اللثة وطب الفم',
+	];
+	@override List<String> get departments_en => [
+		'Oral and Maxillofacial Surgery',
+		'Orthodontics and Pediatric Dentistry',
+		'Periodontics and Oral Medicine',
+	];
+}
+
+// Path: reference_copy.colleges.pharmacy
+class _TranslationsReferenceCopyCollegesPharmacyAr extends TranslationsReferenceCopyCollegesPharmacyEn {
+	_TranslationsReferenceCopyCollegesPharmacyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Faculty of Pharmacy';
+	@override String get name_ar => 'كلية الصيدلة';
+	@override late final _TranslationsReferenceCopyCollegesPharmacyAboutAr about = _TranslationsReferenceCopyCollegesPharmacyAboutAr._(_root);
+	@override List<String> get departments_ar => [
+		'قسم الكيمياء الصيدلية',
+		'قسم العقاقير',
+		'قسم الصيدلة الإكلينيكية',
+	];
+	@override List<String> get departments_en => [
+		'Pharmaceutical Chemistry',
+		'Pharmacognosy',
+		'Clinical Pharmacy',
+	];
+}
+
+// Path: reference_copy.colleges.engineering
+class _TranslationsReferenceCopyCollegesEngineeringAr extends TranslationsReferenceCopyCollegesEngineeringEn {
+	_TranslationsReferenceCopyCollegesEngineeringAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Faculty of Engineering';
+	@override String get name_ar => 'كلية الهندسة';
+	@override late final _TranslationsReferenceCopyCollegesEngineeringAboutAr about = _TranslationsReferenceCopyCollegesEngineeringAboutAr._(_root);
+	@override List<String> get departments_ar => [
+		'قسم الهندسة المعمارية',
+		'قسم الهندسة المدنية',
+		'قسم هندسة الذكاء الاصطناعي',
+	];
+	@override List<String> get departments_en => [
+		'Architectural Engineering',
+		'Civil Engineering',
+		'AI Engineering',
+	];
+}
+
+// Path: reference_copy.colleges.pt
+class _TranslationsReferenceCopyCollegesPtAr extends TranslationsReferenceCopyCollegesPtEn {
+	_TranslationsReferenceCopyCollegesPtAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Faculty of Physical Therapy';
+	@override String get name_ar => 'كلية العلاج الطبيعي';
+	@override late final _TranslationsReferenceCopyCollegesPtAboutAr about = _TranslationsReferenceCopyCollegesPtAboutAr._(_root);
+	@override List<String> get departments_ar => [
+		'قسم الميكانيكا الحيوية',
+		'قسم العلاج الطبيعي لأمراض العظام',
+		'قسم العلاج الطبيعي للأعصاب',
+	];
+	@override List<String> get departments_en => [
+		'Biomechanics',
+		'Orthopedic PT',
+		'Neurological PT',
+	];
+}
+
+// Path: reference_copy.colleges.business
+class _TranslationsReferenceCopyCollegesBusinessAr extends TranslationsReferenceCopyCollegesBusinessEn {
+	_TranslationsReferenceCopyCollegesBusinessAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Faculty of Business Administration';
+	@override String get name_ar => 'كلية إدارة الأعمال';
+	@override late final _TranslationsReferenceCopyCollegesBusinessAboutAr about = _TranslationsReferenceCopyCollegesBusinessAboutAr._(_root);
+	@override List<String> get departments_ar => [
+		'قسم المحاسبة',
+		'قسم إدارة الأعمال',
+		'قسم الاقتصاد',
+	];
+	@override List<String> get departments_en => [
+		'Accounting',
+		'Business Management',
+		'Economics',
+	];
+}
+
+// Path: reference_copy.colleges.arts
+class _TranslationsReferenceCopyCollegesArtsAr extends TranslationsReferenceCopyCollegesArtsEn {
+	_TranslationsReferenceCopyCollegesArtsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Faculty of Fine Arts and Design';
+	@override String get name_ar => 'كلية الفنون الجميلة والتصميم';
+	@override late final _TranslationsReferenceCopyCollegesArtsAboutAr about = _TranslationsReferenceCopyCollegesArtsAboutAr._(_root);
+	@override List<String> get departments_ar => [
+		'برنامج العمارة الداخلية',
+		'برنامج الجرافيك والفنون الرقمية',
+		'برنامج الرسوم المتحركة',
+	];
+	@override List<String> get departments_en => [
+		'Interior Architecture',
+		'Graphics and Digital Arts',
+		'Animation',
+	];
+}
+
+// Path: reference_copy.colleges.medicine
+class _TranslationsReferenceCopyCollegesMedicineAr extends TranslationsReferenceCopyCollegesMedicineEn {
+	_TranslationsReferenceCopyCollegesMedicineAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Faculty of Medicine';
+	@override String get name_ar => 'كلية الطب البشري';
+	@override late final _TranslationsReferenceCopyCollegesMedicineAboutAr about = _TranslationsReferenceCopyCollegesMedicineAboutAr._(_root);
+	@override List<String> get departments_ar => [
+		'قسم التشريح البشري',
+		'قسم الكيمياء الحيوية',
+		'قسم علم الأمراض',
+	];
+	@override List<String> get departments_en => [
+		'Human Anatomy',
+		'Biochemistry',
+		'Pathology',
+	];
+}
+
+// Path: reference_copy.colleges.health
+class _TranslationsReferenceCopyCollegesHealthAr extends TranslationsReferenceCopyCollegesHealthEn {
+	_TranslationsReferenceCopyCollegesHealthAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Faculty of Applied Health Sciences Technology';
+	@override String get name_ar => 'كلية تكنولوجيا العلوم الصحية التطبيقية';
+	@override late final _TranslationsReferenceCopyCollegesHealthAboutAr about = _TranslationsReferenceCopyCollegesHealthAboutAr._(_root);
+	@override List<String> get departments_ar => [
+		'تكنولوجيا المختبرات الطبية',
+		'تكنولوجيا الأشعة والتصوير',
+		'تكنولوجيا الرعاية التنفسية',
+	];
+	@override List<String> get departments_en => [
+		'Medical Lab Tech',
+		'Radiology and Imaging',
+		'Respiratory Care',
+	];
+}
+
+// Path: reference_copy.colleges.ai
+class _TranslationsReferenceCopyCollegesAiAr extends TranslationsReferenceCopyCollegesAiEn {
+	_TranslationsReferenceCopyCollegesAiAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Faculty of Artificial Intelligence and Informatics';
+	@override String get name_ar => 'كلية الذكاء الاصطناعي والمعلوماتية';
+	@override late final _TranslationsReferenceCopyCollegesAiAboutAr about = _TranslationsReferenceCopyCollegesAiAboutAr._(_root);
+	@override List<String> get departments_ar => [
+		'الحوسبة الطبية الحيوية',
+		'الأمن السيبراني',
+		'روبوتات وذكاء اصطناعي',
+	];
+	@override List<String> get departments_en => [
+		'Biomedical Computing',
+		'Cybersecurity',
+		'Robotics and AI',
+	];
+}
+
+// Path: reference_copy.colleges.linguistics
+class _TranslationsReferenceCopyCollegesLinguisticsAr extends TranslationsReferenceCopyCollegesLinguisticsEn {
+	_TranslationsReferenceCopyCollegesLinguisticsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Faculty of Al-Alsun and Translation';
+	@override String get name_ar => 'كلية الألسن والترجمة';
+	@override late final _TranslationsReferenceCopyCollegesLinguisticsAboutAr about = _TranslationsReferenceCopyCollegesLinguisticsAboutAr._(_root);
+	@override List<String> get departments_ar => [
+		'قسم اللغة الإنجليزية',
+		'قسم اللغة الألمانية',
+		'قسم اللغة الصينية',
+	];
+	@override List<String> get departments_en => [
+		'English Department',
+		'German Department',
+		'Chinese Department',
+	];
+}
+
+// Path: reference_copy.colleges.nursing
+class _TranslationsReferenceCopyCollegesNursingAr extends TranslationsReferenceCopyCollegesNursingEn {
+	_TranslationsReferenceCopyCollegesNursingAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Faculty of Nursing';
+	@override String get name_ar => 'كلية التمريض';
+}
+
+// Path: reference_copy.identity.applied_health
+class _TranslationsReferenceCopyIdentityAppliedHealthAr extends TranslationsReferenceCopyIdentityAppliedHealthEn {
+	_TranslationsReferenceCopyIdentityAppliedHealthAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Applied Health';
+	@override String get name_ar => 'العلوم الصحية التطبيقية';
+}
+
+// Path: reference_copy.identity.medical_laboratories_technology
+class _TranslationsReferenceCopyIdentityMedicalLaboratoriesTechnologyAr extends TranslationsReferenceCopyIdentityMedicalLaboratoriesTechnologyEn {
+	_TranslationsReferenceCopyIdentityMedicalLaboratoriesTechnologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Medical Labs';
+	@override String get name_ar => 'تكنولوجيا المختبرات الطبية';
+}
+
+// Path: reference_copy.identity.radiology_and_imaging_technology
+class _TranslationsReferenceCopyIdentityRadiologyAndImagingTechnologyAr extends TranslationsReferenceCopyIdentityRadiologyAndImagingTechnologyEn {
+	_TranslationsReferenceCopyIdentityRadiologyAndImagingTechnologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Radiology';
+	@override String get name_ar => 'تكنولوجيا الأشعة والتصوير الطبي';
+}
+
+// Path: reference_copy.identity.respiratory_care_technology
+class _TranslationsReferenceCopyIdentityRespiratoryCareTechnologyAr extends TranslationsReferenceCopyIdentityRespiratoryCareTechnologyEn {
+	_TranslationsReferenceCopyIdentityRespiratoryCareTechnologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Respiratory Care';
+	@override String get name_ar => 'تكنولوجيا الرعاية التنفسية';
+}
+
+// Path: reference_copy.identity.dental_prosthetics_technology
+class _TranslationsReferenceCopyIdentityDentalProstheticsTechnologyAr extends TranslationsReferenceCopyIdentityDentalProstheticsTechnologyEn {
+	_TranslationsReferenceCopyIdentityDentalProstheticsTechnologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Dental Prosthetics';
+	@override String get name_ar => 'تكنولوجيا الاستعاضة الصناعية للأسنان';
+}
+
+// Path: reference_copy.identity.health_administration_and_informatics_technology
+class _TranslationsReferenceCopyIdentityHealthAdministrationAndInformaticsTechnologyAr extends TranslationsReferenceCopyIdentityHealthAdministrationAndInformaticsTechnologyEn {
+	_TranslationsReferenceCopyIdentityHealthAdministrationAndInformaticsTechnologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Health Admin';
+	@override String get name_ar => 'تكنولوجيا الإدارة الصحية والمعلوماتية';
+}
+
+// Path: reference_copy.identity.business
+class _TranslationsReferenceCopyIdentityBusinessAr extends TranslationsReferenceCopyIdentityBusinessEn {
+	_TranslationsReferenceCopyIdentityBusinessAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Business';
+	@override String get name_ar => 'إدارة الأعمال';
+}
+
+// Path: reference_copy.identity.accounting
+class _TranslationsReferenceCopyIdentityAccountingAr extends TranslationsReferenceCopyIdentityAccountingEn {
+	_TranslationsReferenceCopyIdentityAccountingAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Accounting';
+	@override String get name_ar => 'المحاسبة';
+}
+
+// Path: reference_copy.identity.business_management
+class _TranslationsReferenceCopyIdentityBusinessManagementAr extends TranslationsReferenceCopyIdentityBusinessManagementEn {
+	_TranslationsReferenceCopyIdentityBusinessManagementAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Management';
+	@override String get name_ar => 'إدارة الأعمال';
+}
+
+// Path: reference_copy.identity.economics
+class _TranslationsReferenceCopyIdentityEconomicsAr extends TranslationsReferenceCopyIdentityEconomicsEn {
+	_TranslationsReferenceCopyIdentityEconomicsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Economics';
+	@override String get name_ar => 'الاقتصاد';
+}
+
+// Path: reference_copy.identity.marketing
+class _TranslationsReferenceCopyIdentityMarketingAr extends TranslationsReferenceCopyIdentityMarketingEn {
+	_TranslationsReferenceCopyIdentityMarketingAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Marketing';
+	@override String get name_ar => 'التسويق';
+}
+
+// Path: reference_copy.identity.accounting_english
+class _TranslationsReferenceCopyIdentityAccountingEnglishAr extends TranslationsReferenceCopyIdentityAccountingEnglishEn {
+	_TranslationsReferenceCopyIdentityAccountingEnglishAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Accounting (EN)';
+	@override String get name_ar => 'برنامج المحاسبة (الإنجليزية)';
+}
+
+// Path: reference_copy.identity.business_english
+class _TranslationsReferenceCopyIdentityBusinessEnglishAr extends TranslationsReferenceCopyIdentityBusinessEnglishEn {
+	_TranslationsReferenceCopyIdentityBusinessEnglishAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Business (EN)';
+	@override String get name_ar => 'برنامج إدارة الأعمال (الإنجليزية)';
+}
+
+// Path: reference_copy.identity.dentistry
+class _TranslationsReferenceCopyIdentityDentistryAr extends TranslationsReferenceCopyIdentityDentistryEn {
+	_TranslationsReferenceCopyIdentityDentistryAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Dentistry';
+	@override String get name_ar => 'طب الأسنان';
+}
+
+// Path: reference_copy.identity.basic_dental_sciences
+class _TranslationsReferenceCopyIdentityBasicDentalSciencesAr extends TranslationsReferenceCopyIdentityBasicDentalSciencesEn {
+	_TranslationsReferenceCopyIdentityBasicDentalSciencesAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Basic Dental';
+	@override String get name_ar => 'العلوم الأساسية في طب الأسنان';
+}
+
+// Path: reference_copy.identity.basic_medical_clinical_sciences
+class _TranslationsReferenceCopyIdentityBasicMedicalClinicalSciencesAr extends TranslationsReferenceCopyIdentityBasicMedicalClinicalSciencesEn {
+	_TranslationsReferenceCopyIdentityBasicMedicalClinicalSciencesAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Clinical Sciences';
+	@override String get name_ar => 'العلوم الطبية والسريرية';
+}
+
+// Path: reference_copy.identity.oral_maxillofacial_surgery
+class _TranslationsReferenceCopyIdentityOralMaxillofacialSurgeryAr extends TranslationsReferenceCopyIdentityOralMaxillofacialSurgeryEn {
+	_TranslationsReferenceCopyIdentityOralMaxillofacialSurgeryAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Oral Surgery';
+	@override String get name_ar => 'جراحة الفم والوجه والفكين';
+}
+
+// Path: reference_copy.identity.orthodontics_pediatric_dentistry
+class _TranslationsReferenceCopyIdentityOrthodonticsPediatricDentistryAr extends TranslationsReferenceCopyIdentityOrthodonticsPediatricDentistryEn {
+	_TranslationsReferenceCopyIdentityOrthodonticsPediatricDentistryAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Orthodontics';
+	@override String get name_ar => 'تقويم الأسنان وطب الأطفال';
+}
+
+// Path: reference_copy.identity.periodontology_oral_medicine
+class _TranslationsReferenceCopyIdentityPeriodontologyOralMedicineAr extends TranslationsReferenceCopyIdentityPeriodontologyOralMedicineEn {
+	_TranslationsReferenceCopyIdentityPeriodontologyOralMedicineAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Periodontology';
+	@override String get name_ar => 'طب أمراض اللثة والفم';
+}
+
+// Path: reference_copy.identity.prosthodontics
+class _TranslationsReferenceCopyIdentityProsthodonticsAr extends TranslationsReferenceCopyIdentityProsthodonticsEn {
+	_TranslationsReferenceCopyIdentityProsthodonticsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Prosthodontics';
+	@override String get name_ar => 'الاستعاضة الصناعية';
+}
+
+// Path: reference_copy.identity.conservative_endodontics
+class _TranslationsReferenceCopyIdentityConservativeEndodonticsAr extends TranslationsReferenceCopyIdentityConservativeEndodonticsEn {
+	_TranslationsReferenceCopyIdentityConservativeEndodonticsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Endodontics';
+	@override String get name_ar => 'العلاج التحفظي وعلاج الجذور';
+}
+
+// Path: reference_copy.identity.engineering
+class _TranslationsReferenceCopyIdentityEngineeringAr extends TranslationsReferenceCopyIdentityEngineeringEn {
+	_TranslationsReferenceCopyIdentityEngineeringAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Engineering';
+	@override String get name_ar => 'الهندسة';
+}
+
+// Path: reference_copy.identity.architectural_engineering
+class _TranslationsReferenceCopyIdentityArchitecturalEngineeringAr extends TranslationsReferenceCopyIdentityArchitecturalEngineeringEn {
+	_TranslationsReferenceCopyIdentityArchitecturalEngineeringAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Architecture';
+	@override String get name_ar => 'الهندسة المعمارية';
+}
+
+// Path: reference_copy.identity.basic_sciences_eng
+class _TranslationsReferenceCopyIdentityBasicSciencesEngAr extends TranslationsReferenceCopyIdentityBasicSciencesEngEn {
+	_TranslationsReferenceCopyIdentityBasicSciencesEngAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Basic Sciences';
+	@override String get name_ar => 'العلوم الأساسية';
+}
+
+// Path: reference_copy.identity.civil_engineering
+class _TranslationsReferenceCopyIdentityCivilEngineeringAr extends TranslationsReferenceCopyIdentityCivilEngineeringEn {
+	_TranslationsReferenceCopyIdentityCivilEngineeringAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Civil Eng';
+	@override String get name_ar => 'الهندسة المدنية';
+}
+
+// Path: reference_copy.identity.mechanical_engineering
+class _TranslationsReferenceCopyIdentityMechanicalEngineeringAr extends TranslationsReferenceCopyIdentityMechanicalEngineeringEn {
+	_TranslationsReferenceCopyIdentityMechanicalEngineeringAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Mechanical Eng';
+	@override String get name_ar => 'الهندسة الميكانيكية';
+}
+
+// Path: reference_copy.identity.electrical_engineering
+class _TranslationsReferenceCopyIdentityElectricalEngineeringAr extends TranslationsReferenceCopyIdentityElectricalEngineeringEn {
+	_TranslationsReferenceCopyIdentityElectricalEngineeringAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Electrical Eng';
+	@override String get name_ar => 'الهندسة الكهربائية';
+}
+
+// Path: reference_copy.identity.artificial_intelligence_engineering
+class _TranslationsReferenceCopyIdentityArtificialIntelligenceEngineeringAr extends TranslationsReferenceCopyIdentityArtificialIntelligenceEngineeringEn {
+	_TranslationsReferenceCopyIdentityArtificialIntelligenceEngineeringAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'AI Eng';
+	@override String get name_ar => 'هندسة الذكاء الاصطناعي';
+}
+
+// Path: reference_copy.identity.fine_arts
+class _TranslationsReferenceCopyIdentityFineArtsAr extends TranslationsReferenceCopyIdentityFineArtsEn {
+	_TranslationsReferenceCopyIdentityFineArtsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Fine Arts';
+	@override String get name_ar => 'الفنون الجميلة';
+}
+
+// Path: reference_copy.identity.interior_design_architecture
+class _TranslationsReferenceCopyIdentityInteriorDesignArchitectureAr extends TranslationsReferenceCopyIdentityInteriorDesignArchitectureEn {
+	_TranslationsReferenceCopyIdentityInteriorDesignArchitectureAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Interior Design';
+	@override String get name_ar => 'التصميم الداخلي والعمارة';
+}
+
+// Path: reference_copy.identity.furniture_design_production
+class _TranslationsReferenceCopyIdentityFurnitureDesignProductionAr extends TranslationsReferenceCopyIdentityFurnitureDesignProductionEn {
+	_TranslationsReferenceCopyIdentityFurnitureDesignProductionAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Furniture Design';
+	@override String get name_ar => 'تكنولوجيا تصميم وإنتاج الأثاث';
+}
+
+// Path: reference_copy.identity.graphic_digital_arts
+class _TranslationsReferenceCopyIdentityGraphicDigitalArtsAr extends TranslationsReferenceCopyIdentityGraphicDigitalArtsEn {
+	_TranslationsReferenceCopyIdentityGraphicDigitalArtsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Graphic Arts';
+	@override String get name_ar => 'الجرافيك والفنون الرقمية';
+}
+
+// Path: reference_copy.identity.animation_multimedia
+class _TranslationsReferenceCopyIdentityAnimationMultimediaAr extends TranslationsReferenceCopyIdentityAnimationMultimediaEn {
+	_TranslationsReferenceCopyIdentityAnimationMultimediaAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Animation';
+	@override String get name_ar => 'الرسوم المتحركة والوسائط المتعددة';
+}
+
+// Path: reference_copy.identity.medicine
+class _TranslationsReferenceCopyIdentityMedicineAr extends TranslationsReferenceCopyIdentityMedicineEn {
+	_TranslationsReferenceCopyIdentityMedicineAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Medicine';
+	@override String get name_ar => 'الطب البشري';
+}
+
+// Path: reference_copy.identity.medical_education
+class _TranslationsReferenceCopyIdentityMedicalEducationAr extends TranslationsReferenceCopyIdentityMedicalEducationEn {
+	_TranslationsReferenceCopyIdentityMedicalEducationAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Med Education';
+	@override String get name_ar => 'التعليم الطبي';
+}
+
+// Path: reference_copy.identity.histology_cell_biology
+class _TranslationsReferenceCopyIdentityHistologyCellBiologyAr extends TranslationsReferenceCopyIdentityHistologyCellBiologyEn {
+	_TranslationsReferenceCopyIdentityHistologyCellBiologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Histology';
+	@override String get name_ar => 'علم الأنسجة وبيولوجيا الخلية';
+}
+
+// Path: reference_copy.identity.human_anatomy_embryology
+class _TranslationsReferenceCopyIdentityHumanAnatomyEmbryologyAr extends TranslationsReferenceCopyIdentityHumanAnatomyEmbryologyEn {
+	_TranslationsReferenceCopyIdentityHumanAnatomyEmbryologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Anatomy';
+	@override String get name_ar => 'التشريح البشري وعلم الأجنة';
+}
+
+// Path: reference_copy.identity.medical_physiology
+class _TranslationsReferenceCopyIdentityMedicalPhysiologyAr extends TranslationsReferenceCopyIdentityMedicalPhysiologyEn {
+	_TranslationsReferenceCopyIdentityMedicalPhysiologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Physiology';
+	@override String get name_ar => 'الفسيولوجيا الطبية';
+}
+
+// Path: reference_copy.identity.medical_microbiology_immunology
+class _TranslationsReferenceCopyIdentityMedicalMicrobiologyImmunologyAr extends TranslationsReferenceCopyIdentityMedicalMicrobiologyImmunologyEn {
+	_TranslationsReferenceCopyIdentityMedicalMicrobiologyImmunologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Microbiology';
+	@override String get name_ar => 'الميكروبيولوجيا والمناعة';
+}
+
+// Path: reference_copy.identity.forensic_medicine_toxicology
+class _TranslationsReferenceCopyIdentityForensicMedicineToxicologyAr extends TranslationsReferenceCopyIdentityForensicMedicineToxicologyEn {
+	_TranslationsReferenceCopyIdentityForensicMedicineToxicologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Forensic';
+	@override String get name_ar => 'الطب الشرعي والسموم';
+}
+
+// Path: reference_copy.identity.community_medicine_public_health
+class _TranslationsReferenceCopyIdentityCommunityMedicinePublicHealthAr extends TranslationsReferenceCopyIdentityCommunityMedicinePublicHealthEn {
+	_TranslationsReferenceCopyIdentityCommunityMedicinePublicHealthAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Public Health';
+	@override String get name_ar => 'طب المجتمع والصحة العامة';
+}
+
+// Path: reference_copy.identity.biochemistry
+class _TranslationsReferenceCopyIdentityBiochemistryAr extends TranslationsReferenceCopyIdentityBiochemistryEn {
+	_TranslationsReferenceCopyIdentityBiochemistryAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Biochemistry';
+	@override String get name_ar => 'الكيمياء الحيوية';
+}
+
+// Path: reference_copy.identity.pathology
+class _TranslationsReferenceCopyIdentityPathologyAr extends TranslationsReferenceCopyIdentityPathologyEn {
+	_TranslationsReferenceCopyIdentityPathologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Pathology';
+	@override String get name_ar => 'الباثولوجيا (علم الأمراض)';
+}
+
+// Path: reference_copy.identity.linguistics
+class _TranslationsReferenceCopyIdentityLinguisticsAr extends TranslationsReferenceCopyIdentityLinguisticsEn {
+	_TranslationsReferenceCopyIdentityLinguisticsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Linguistics';
+	@override String get name_ar => 'الألسن والترجمة';
+}
+
+// Path: reference_copy.identity.english_program
+class _TranslationsReferenceCopyIdentityEnglishProgramAr extends TranslationsReferenceCopyIdentityEnglishProgramEn {
+	_TranslationsReferenceCopyIdentityEnglishProgramAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'English';
+	@override String get name_ar => 'برنامج اللغة الإنجليزية';
+}
+
+// Path: reference_copy.identity.german_program
+class _TranslationsReferenceCopyIdentityGermanProgramAr extends TranslationsReferenceCopyIdentityGermanProgramEn {
+	_TranslationsReferenceCopyIdentityGermanProgramAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'German';
+	@override String get name_ar => 'برنامج اللغة الألمانية';
+}
+
+// Path: reference_copy.identity.chinese_program
+class _TranslationsReferenceCopyIdentityChineseProgramAr extends TranslationsReferenceCopyIdentityChineseProgramEn {
+	_TranslationsReferenceCopyIdentityChineseProgramAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Chinese';
+	@override String get name_ar => 'برنامج اللغة الصينية';
+}
+
+// Path: reference_copy.identity.french_department
+class _TranslationsReferenceCopyIdentityFrenchDepartmentAr extends TranslationsReferenceCopyIdentityFrenchDepartmentEn {
+	_TranslationsReferenceCopyIdentityFrenchDepartmentAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'French';
+	@override String get name_ar => 'قسم اللغة الفرنسية';
+}
+
+// Path: reference_copy.identity.translation_department
+class _TranslationsReferenceCopyIdentityTranslationDepartmentAr extends TranslationsReferenceCopyIdentityTranslationDepartmentEn {
+	_TranslationsReferenceCopyIdentityTranslationDepartmentAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Translation';
+	@override String get name_ar => 'قسم الترجمة';
+}
+
+// Path: reference_copy.identity.pharmacy
+class _TranslationsReferenceCopyIdentityPharmacyAr extends TranslationsReferenceCopyIdentityPharmacyEn {
+	_TranslationsReferenceCopyIdentityPharmacyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Pharmacy';
+	@override String get name_ar => 'الصيدلة';
+}
+
+// Path: reference_copy.identity.clinical_pharmacy
+class _TranslationsReferenceCopyIdentityClinicalPharmacyAr extends TranslationsReferenceCopyIdentityClinicalPharmacyEn {
+	_TranslationsReferenceCopyIdentityClinicalPharmacyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Clinical Pharmacy';
+	@override String get name_ar => 'الصيدلة الإكلينيكية';
+}
+
+// Path: reference_copy.identity.pharmaceutical_chemistry
+class _TranslationsReferenceCopyIdentityPharmaceuticalChemistryAr extends TranslationsReferenceCopyIdentityPharmaceuticalChemistryEn {
+	_TranslationsReferenceCopyIdentityPharmaceuticalChemistryAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Pharma Chem';
+	@override String get name_ar => 'الكيمياء الصيدلية';
+}
+
+// Path: reference_copy.identity.pharmacology_biochemistry
+class _TranslationsReferenceCopyIdentityPharmacologyBiochemistryAr extends TranslationsReferenceCopyIdentityPharmacologyBiochemistryEn {
+	_TranslationsReferenceCopyIdentityPharmacologyBiochemistryAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Pharmacology';
+	@override String get name_ar => 'علم الأدوية والكيمياء الحيوية';
+}
+
+// Path: reference_copy.identity.pharmacognosy
+class _TranslationsReferenceCopyIdentityPharmacognosyAr extends TranslationsReferenceCopyIdentityPharmacognosyEn {
+	_TranslationsReferenceCopyIdentityPharmacognosyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Pharmacognosy';
+	@override String get name_ar => 'العقاقير';
+}
+
+// Path: reference_copy.identity.pharm_microbiology_immunology
+class _TranslationsReferenceCopyIdentityPharmMicrobiologyImmunologyAr extends TranslationsReferenceCopyIdentityPharmMicrobiologyImmunologyEn {
+	_TranslationsReferenceCopyIdentityPharmMicrobiologyImmunologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Microbiology';
+	@override String get name_ar => 'الميكروبيولوجيا والمناعة';
+}
+
+// Path: reference_copy.identity.pharmaceutical_technology
+class _TranslationsReferenceCopyIdentityPharmaceuticalTechnologyAr extends TranslationsReferenceCopyIdentityPharmaceuticalTechnologyEn {
+	_TranslationsReferenceCopyIdentityPharmaceuticalTechnologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Pharma Tech';
+	@override String get name_ar => 'التكنولوجيا الصيدلية';
+}
+
+// Path: reference_copy.identity.pharmacy_practice
+class _TranslationsReferenceCopyIdentityPharmacyPracticeAr extends TranslationsReferenceCopyIdentityPharmacyPracticeEn {
+	_TranslationsReferenceCopyIdentityPharmacyPracticeAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Pharmacy Practice';
+	@override String get name_ar => 'الممارسة الصيدلية';
+}
+
+// Path: reference_copy.identity.physical_therapy
+class _TranslationsReferenceCopyIdentityPhysicalTherapyAr extends TranslationsReferenceCopyIdentityPhysicalTherapyEn {
+	_TranslationsReferenceCopyIdentityPhysicalTherapyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Physical Therapy';
+	@override String get name_ar => 'العلاج الطبيعي';
+}
+
+// Path: reference_copy.identity.pt_basic_sciences
+class _TranslationsReferenceCopyIdentityPtBasicSciencesAr extends TranslationsReferenceCopyIdentityPtBasicSciencesEn {
+	_TranslationsReferenceCopyIdentityPtBasicSciencesAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Basic Sciences';
+	@override String get name_ar => 'العلوم الأساسية للعلاج الطبيعي';
+}
+
+// Path: reference_copy.identity.biomechanics
+class _TranslationsReferenceCopyIdentityBiomechanicsAr extends TranslationsReferenceCopyIdentityBiomechanicsEn {
+	_TranslationsReferenceCopyIdentityBiomechanicsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Biomechanics';
+	@override String get name_ar => 'الميكانيكا الحيوية';
+}
+
+// Path: reference_copy.identity.pt_internal_medicine
+class _TranslationsReferenceCopyIdentityPtInternalMedicineAr extends TranslationsReferenceCopyIdentityPtInternalMedicineEn {
+	_TranslationsReferenceCopyIdentityPtInternalMedicineAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Internal Med';
+	@override String get name_ar => 'العلاج الطبيعي للباطنة والمسنين';
+}
+
+// Path: reference_copy.identity.pt_womens_health
+class _TranslationsReferenceCopyIdentityPtWomensHealthAr extends TranslationsReferenceCopyIdentityPtWomensHealthEn {
+	_TranslationsReferenceCopyIdentityPtWomensHealthAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Womens Health';
+	@override String get name_ar => 'العلاج الطبيعي لصحة المرأة';
+}
+
+// Path: reference_copy.identity.pt_surgery_dermatology
+class _TranslationsReferenceCopyIdentityPtSurgeryDermatologyAr extends TranslationsReferenceCopyIdentityPtSurgeryDermatologyEn {
+	_TranslationsReferenceCopyIdentityPtSurgeryDermatologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Surgery/Derma';
+	@override String get name_ar => 'العلاج الطبيعي للجراحة والجلدية';
+}
+
+// Path: reference_copy.identity.pt_orthopedics
+class _TranslationsReferenceCopyIdentityPtOrthopedicsAr extends TranslationsReferenceCopyIdentityPtOrthopedicsEn {
+	_TranslationsReferenceCopyIdentityPtOrthopedicsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Orthopedics';
+	@override String get name_ar => 'العلاج الطبيعي للعظام';
+}
+
+// Path: reference_copy.identity.pt_neurology
+class _TranslationsReferenceCopyIdentityPtNeurologyAr extends TranslationsReferenceCopyIdentityPtNeurologyEn {
+	_TranslationsReferenceCopyIdentityPtNeurologyAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Neurology';
+	@override String get name_ar => 'العلاج الطبيعي للجهاز العصبي';
+}
+
+// Path: reference_copy.identity.pt_pediatrics
+class _TranslationsReferenceCopyIdentityPtPediatricsAr extends TranslationsReferenceCopyIdentityPtPediatricsEn {
+	_TranslationsReferenceCopyIdentityPtPediatricsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Pediatrics';
+	@override String get name_ar => 'العلاج الطبيعي للأطفال';
+}
+
+// Path: reference_copy.identity.ai
+class _TranslationsReferenceCopyIdentityAiAr extends TranslationsReferenceCopyIdentityAiEn {
+	_TranslationsReferenceCopyIdentityAiAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Artificial Intelligence';
+	@override String get name_ar => 'الذكاء الاصطناعي';
+}
+
+// Path: reference_copy.identity.ai_biomedical_computing
+class _TranslationsReferenceCopyIdentityAiBiomedicalComputingAr extends TranslationsReferenceCopyIdentityAiBiomedicalComputingEn {
+	_TranslationsReferenceCopyIdentityAiBiomedicalComputingAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Biomedical AI';
+	@override String get name_ar => 'الحوسبة الحيوية الطبية';
+}
+
+// Path: reference_copy.identity.ai_cybersecurity
+class _TranslationsReferenceCopyIdentityAiCybersecurityAr extends TranslationsReferenceCopyIdentityAiCybersecurityEn {
+	_TranslationsReferenceCopyIdentityAiCybersecurityAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Cyber Security';
+	@override String get name_ar => 'الأمن السيبراني الذكي';
+}
+
+// Path: reference_copy.identity.ai_data_science
+class _TranslationsReferenceCopyIdentityAiDataScienceAr extends TranslationsReferenceCopyIdentityAiDataScienceEn {
+	_TranslationsReferenceCopyIdentityAiDataScienceAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Data Science';
+	@override String get name_ar => 'الذكاء الاصطناعي وعلوم البيانات';
+}
+
+// Path: reference_copy.identity.ai_robotics
+class _TranslationsReferenceCopyIdentityAiRoboticsAr extends TranslationsReferenceCopyIdentityAiRoboticsEn {
+	_TranslationsReferenceCopyIdentityAiRoboticsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Robotics';
+	@override String get name_ar => 'الذكاء الاصطناعي للروبوتات';
+}
+
+// Path: reference_copy.identity.ai_smart_systems
+class _TranslationsReferenceCopyIdentityAiSmartSystemsAr extends TranslationsReferenceCopyIdentityAiSmartSystemsEn {
+	_TranslationsReferenceCopyIdentityAiSmartSystemsAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get name_en => 'Smart Systems';
+	@override String get name_ar => 'الأنظمة الذكية';
+}
+
+// Path: reference_copy.colleges.dentistry.about
+class _TranslationsReferenceCopyCollegesDentistryAboutAr extends TranslationsReferenceCopyCollegesDentistryAboutEn {
+	_TranslationsReferenceCopyCollegesDentistryAboutAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get origins_ar => 'تعد الكلية واحدة من المؤسسات الرائدة في تعليم طب الأسنان في المنطقة، تهدف إلى إعداد أطباء أكفاء متميزين علمياً ومهارياً.';
+	@override String get origins_en => 'The faculty is one of the leading institutions in dental education in the region, aiming to prepare scientifically and skillfully distinguished competent doctors.';
+	@override String get vision_ar => 'ريادة تعليم طب الأسنان والبحث العلمي على المستويين المحلي والدولي.';
+	@override String get vision_en => 'Leadership in dental education and scientific research at the local and international levels.';
+	@override String get mission_ar => 'تقديم برامج تعليمية وبحثية متميزة تلبي احتياجات المجتمع وتواكب التطور العالمي.';
+	@override String get mission_en => 'Providing distinguished educational and research programs that meet community needs and keep pace with global developments.';
+	@override List<String> get goals_ar => [
+		'تطوير المهارات السريرية للطلاب',
+		'تشجيع البحث العلمي المبتكر',
+		'خدمة المجتمع المحيط',
+	];
+	@override List<String> get goals_en => [
+		'Develop clinical skills for students',
+		'Encourage innovative scientific research',
+		'Serve the surrounding community',
+	];
+}
+
+// Path: reference_copy.colleges.pharmacy.about
+class _TranslationsReferenceCopyCollegesPharmacyAboutAr extends TranslationsReferenceCopyCollegesPharmacyAboutEn {
+	_TranslationsReferenceCopyCollegesPharmacyAboutAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get origins_ar => 'تسعى الكلية للتميز في مجال العلوم الصيدلية وتخريج صيادلة مؤهلين للمنافسة في سوق العمل.';
+	@override String get origins_en => 'The college strives for excellence in pharmaceutical sciences and graduating pharmacists qualified to compete in the labor market.';
+	@override String get vision_ar => 'أن تكون الكلية مركزاً عالمياً للبحث والتعليم الصيدلي.';
+	@override String get vision_en => 'To be an international center for pharmaceutical research and education.';
+	@override String get mission_ar => 'توفير بيئة تعليمية محفزة للإبداع والابتكار في مجال الدواء.';
+	@override String get mission_en => 'Providing a stimulating educational environment for creativity and innovation in the field of medicine.';
+	@override List<String> get goals_ar => [
+		'تحسين جودة التعليم الصيدلي',
+		'دعم مشاريع البحث الدوائي',
+		'تحقيق المعايير الأكاديمية الدولية',
+	];
+	@override List<String> get goals_en => [
+		'Improve the quality of pharmaceutical education',
+		'Support drug research projects',
+		'Achieve international academic standards',
+	];
+}
+
+// Path: reference_copy.colleges.engineering.about
+class _TranslationsReferenceCopyCollegesEngineeringAboutAr extends TranslationsReferenceCopyCollegesEngineeringAboutEn {
+	_TranslationsReferenceCopyCollegesEngineeringAboutAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get origins_ar => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.';
+	@override String get origins_en => 'Established to be a beacon for engineering sciences and advanced technology.';
+	@override String get vision_ar => 'الريادة في الابتكار والحلول الهندسية المستدامة.';
+	@override String get vision_en => 'Leadership in innovation and sustainable engineering solutions.';
+	@override String get mission_ar => 'تخريج مهندسين قادرين على محاكاة احتياجات الثورة الصناعية الرابعة.';
+	@override String get mission_en => 'Graduating engineers capable of simulating the needs of the fourth industrial revolution.';
+	@override List<String> get goals_ar => [
+		'تعزيز الشراكات الصناعية',
+		'توفير تدريب ميداني متقدم',
+		'التميز في هندسة الذكاء الاصطناعي',
+	];
+	@override List<String> get goals_en => [
+		'Enhance industrial partnerships',
+		'Provide advanced field training',
+		'Excellence in AI Engineering',
+	];
+}
+
+// Path: reference_copy.colleges.pt.about
+class _TranslationsReferenceCopyCollegesPtAboutAr extends TranslationsReferenceCopyCollegesPtAboutEn {
+	_TranslationsReferenceCopyCollegesPtAboutAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get origins_ar => 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.';
+	@override String get origins_en => 'The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.';
+	@override String get vision_ar => 'الوصول للعالمية في خدمات التأهيل والبحث العلمي الحركي.';
+	@override String get vision_en => 'Reach global levels in rehabilitation services and kinetic scientific research.';
+	@override String get mission_ar => 'إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.';
+	@override String get mission_en => 'Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.';
+	@override List<String> get goals_ar => [
+		'تطوير برامج التأهيل الرياضي',
+		'تعزيز دور العيادات الخارجية',
+		'الارتقاء بالبحث العلمي الإكلينيكي',
+	];
+	@override List<String> get goals_en => [
+		'Develop sports rehabilitation programs',
+		'Enhance the role of outpatient clinics',
+		'Raise the level of clinical scientific research',
+	];
+}
+
+// Path: reference_copy.colleges.business.about
+class _TranslationsReferenceCopyCollegesBusinessAboutAr extends TranslationsReferenceCopyCollegesBusinessAboutEn {
+	_TranslationsReferenceCopyCollegesBusinessAboutAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get origins_ar => 'كلية عصرية تهدف لتشكيل قادة المستقبل في عالم المال والأعمال.';
+	@override String get origins_en => 'A modern faculty aiming to shape future leaders in the world of finance and business.';
+	@override String get vision_ar => 'أن نكون الخيار الأول لتعليم الأعمال في مصر.';
+	@override String get vision_en => 'To be the first choice for business education in Egypt.';
+	@override String get mission_ar => 'دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.';
+	@override String get mission_en => 'Integrating theory with practical application through partnerships with the business sector.';
+	@override List<String> get goals_ar => [
+		'دعم ريادة الأعمال',
+		'تطوير المهارات القيادية',
+		'تحقيق التحول الرقمي الإداري',
+	];
+	@override List<String> get goals_en => [
+		'Support entrepreneurship',
+		'Develop leadership skills',
+		'Achieve administrative digital transformation',
+	];
+}
+
+// Path: reference_copy.colleges.arts.about
+class _TranslationsReferenceCopyCollegesArtsAboutAr extends TranslationsReferenceCopyCollegesArtsAboutEn {
+	_TranslationsReferenceCopyCollegesArtsAboutAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get origins_ar => 'أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.';
+	@override String get origins_en => 'The university\'s newest faculty, focused on visual creativity and contemporary design.';
+	@override String get vision_ar => 'مرجع فني رائد يجمع بين الأصالة والحداثة.';
+	@override String get vision_en => 'A leading artistic reference combining authenticity and modernity.';
+	@override String get mission_ar => 'تحفيز الخيال وتوفير مساحات إبداعية للفنانين والمصممين الواعدين.';
+	@override String get mission_en => 'Stimulating imagination and providing creative spaces for promising artists and designers.';
+	@override List<String> get goals_ar => [
+		'تعزيز الذوق الفني العام',
+		'المشاركة في المعارض الدولية',
+		'دمج التكنولوجيا في الفنون الرقمية',
+	];
+	@override List<String> get goals_en => [
+		'Enhance general artistic taste',
+		'Participate in international exhibitions',
+		'Integrate technology into digital arts',
+	];
+}
+
+// Path: reference_copy.colleges.medicine.about
+class _TranslationsReferenceCopyCollegesMedicineAboutAr extends TranslationsReferenceCopyCollegesMedicineAboutEn {
+	_TranslationsReferenceCopyCollegesMedicineAboutAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get origins_ar => 'نبض الجامعة الطبي، تسعى لإعداد أطباء بأعلى المستويات الكلينيكية.';
+	@override String get origins_en => 'The medical pulse of the university, aiming to prepare doctors with the highest clinical levels.';
+	@override String get vision_ar => 'الريادة والتميز في التعليم الطبي والرعاية الصحية بجمهورية مصر العربية.';
+	@override String get vision_en => 'Leadership and excellence in medical education and healthcare in the Arab Republic of Egypt.';
+	@override String get mission_ar => 'تخريج أطباء أكفاء وباحثين متميزين ذو أخلاقيات مهنية عالية.';
+	@override String get mission_en => 'Graduating competent doctors and distinguished researchers with high professional ethics.';
+	@override List<String> get goals_ar => [
+		'توفير تدريب طبي متميز',
+		'تطوير البحث العلمي الطبي',
+		'تحسين جودة حياة المجتمع',
+	];
+	@override List<String> get goals_en => [
+		'Provide distinguished medical training',
+		'Develop medical scientific research',
+		'Improve society\'s quality of life',
+	];
+}
+
+// Path: reference_copy.colleges.health.about
+class _TranslationsReferenceCopyCollegesHealthAboutAr extends TranslationsReferenceCopyCollegesHealthAboutEn {
+	_TranslationsReferenceCopyCollegesHealthAboutAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get origins_ar => 'تجمع بين التكنولوجيا والطب لتوفير كوادر تقنية طبية متخصصة.';
+	@override String get origins_en => 'Combines technology and medicine to provide specialized medical technical cadres.';
+	@override String get vision_ar => 'أن نكون الرواد في تكنولوجيا الرعاية الصحية الذكية.';
+	@override String get vision_en => 'To be the pioneers in smart healthcare technology.';
+	@override String get mission_ar => 'توفير تعليم تقني عالي الجودة يدعم المنظومة الصحية.';
+	@override String get mission_en => 'Providing high-quality technical education that supports the health system.';
+	@override List<String> get goals_ar => [
+		'تحديث المعامل التكنولوجية',
+		'تطوير مهارات التشخيص بالصور',
+		'تعزيز الرعاية التنفسية',
+	];
+	@override List<String> get goals_en => [
+		'Update technological labs',
+		'Develop imaging diagnosis skills',
+		'Enhance respiratory care',
+	];
+}
+
+// Path: reference_copy.colleges.ai.about
+class _TranslationsReferenceCopyCollegesAiAboutAr extends TranslationsReferenceCopyCollegesAiAboutEn {
+	_TranslationsReferenceCopyCollegesAiAboutAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get origins_ar => 'مركز الابتكار الرقمي، ترسم مستقبل التكنولوجيا في المنطقة.';
+	@override String get origins_en => 'The Digital Innovation Hub, mapping the future of technology in the region.';
+	@override String get vision_ar => 'صناعة عقول تبني المستقبل الذكي.';
+	@override String get vision_en => 'Building minds that create the smart future.';
+	@override String get mission_ar => 'تمكين الطلاب من أدوات الذكاء الاصطناعي لحل مشكلات العالم الحقيقي.';
+	@override String get mission_en => 'Empowering students with AI tools to solve real-world problems.';
+	@override List<String> get goals_ar => [
+		'بناء أنظمة ذكية مبتكرة',
+		'تعزيز الأمن السيبراني',
+		'تطوير أبحاث الروبوتات',
+	];
+	@override List<String> get goals_en => [
+		'Build innovative smart systems',
+		'Enhance cybersecurity',
+		'Develop robotics research',
+	];
+}
+
+// Path: reference_copy.colleges.linguistics.about
+class _TranslationsReferenceCopyCollegesLinguisticsAboutAr extends TranslationsReferenceCopyCollegesLinguisticsAboutEn {
+	_TranslationsReferenceCopyCollegesLinguisticsAboutAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get origins_ar => 'جسر التواصل الحضاري، تعنى بدراسة اللغات والترجمة.';
+	@override String get origins_en => 'The bridge of cultural communication, concerned with the study of languages and translation.';
+	@override String get vision_ar => 'التميز في اكتساب اللغات والتبادل الثقافي.';
+	@override String get vision_en => 'Excellence in language acquisition and cultural exchange.';
+	@override String get mission_ar => 'إعداد مترجمين وكوادر لغوية قادرة على المنافسة دولياً.';
+	@override String get mission_en => 'Preparing translators and linguistic cadres capable of competing internationally.';
+	@override List<String> get goals_ar => [
+		'تطوير مختبرات اللغات',
+		'تعزيز مهارات الترجمة الفورية',
+		'دعم تعلم اللغات الأجنبية',
+	];
+	@override List<String> get goals_en => [
+		'Develop language labs',
+		'Enhance simultaneous translation skills',
+		'Support foreign language learning',
+	];
 }
 
 /// The flat map containing all translations for locale <ar>.
@@ -2251,6 +4277,33 @@ extension on TranslationsAr {
 			'navigation.university_finance' => 'الشؤون المالية',
 			'navigation.university_directory' => 'الكليات والأقسام',
 			'navigation.university_scheduling' => 'الجدولة',
+			'navigation.workspace' => 'مساحتي',
+			'navigation.workspaceIntro' => 'خدماتك الجامعية، مرتبة حول دورك.',
+			'navigation.workspaceHint' => 'اختر المساحة التي تريد العمل فيها. تظهر الخدمات وفق صلاحياتك الفعلية.',
+			'navigation.studentSpace' => 'مساحة الطالب',
+			'navigation.teachingSpace' => 'مساحة التدريس',
+			'navigation.advisingSpace' => 'الإرشاد الأكاديمي',
+			'navigation.administrationSpace' => 'الإدارة الأكاديمية',
+			'navigation.registrationSpace' => 'التسجيل الأكاديمي',
+			'navigation.account' => 'الحساب',
+			'navigation.expand' => 'توسيع قائمة التنقل',
+			'navigation.collapse' => 'طي قائمة التنقل',
+			'navigation.quickSearch' => 'انتقل إلى صفحة',
+			'navigation.searchHint' => 'ابحث عن صفحة أو خدمة…',
+			'navigation.communicationIntro' => 'كل طرق التواصل، في مكان واضح.',
+			'navigation.communicationHint' => 'تابع النقاشات والمنتديات المتاحة لحسابك.',
+			'navigation.forums' => 'المنتديات الجامعية',
+			'navigation.openForums' => 'استعراض المنتديات',
+			'navigation.overview' => 'نظرة عامة',
+			'navigation.yourServices' => 'خدماتك المتاحة',
+			'navigation.navigation' => 'التنقل الرئيسي',
+			'navigation.homeIntro' => 'يوم جديد، وفرص أقرب.',
+			'navigation.homeHint' => 'تابع أخبار مجتمعك الجامعي وما يستحق اهتمامك.',
+			'navigation.noServices' => 'لا توجد خدمات متاحة لهذا الحساب حاليًا.',
+			'navigation.backToSection' => 'العودة إلى القسم',
+			'navigation.appearance' => 'المظهر واللغة',
+			'navigation.dean' => 'عميد الكلية',
+			'navigation.departmentHeads' => 'رؤساء الأقسام',
 			'welcome.title' => 'مرحبا بك في حورس',
 			'welcome.subtitle' => 'أنر عالمك باتصالات ذات مغزى.',
 			'welcome.get_started' => 'ابدأ الآن',
@@ -2383,6 +4436,22 @@ extension on TranslationsAr {
 			'auth.recovery.rate_limited' => 'محاولات كثيرة. انتظر قبل المحاولة مجددًا.',
 			'auth.recovery.pending' => 'تحقق من هاتفك الموثق سابقًا إذا طابقت بياناتك.',
 			'auth.recovery.cancel' => 'إلغاء الاستعادة',
+			'auth.experience.hero_eyebrow' => 'جامعة حورس',
+			'auth.experience.hero_title' => 'مرحبا بكم في الجامعة الذكية',
+			'auth.experience.hero_body' => 'سجل الدخول للمتابعة',
+			'auth.experience.welcome_title' => 'بوابة حورس',
+			'auth.experience.welcome_body' => 'مرحبا بكم في الجامعة الذكية',
+			'auth.experience.welcome_back_body' => 'سجل الدخول للمتابعة',
+			'auth.experience.sign_in_title' => 'تسجيل الدخول',
+			'auth.experience.feature_learning' => 'المقررات',
+			'auth.experience.feature_community' => 'الرسائل',
+			'auth.experience.enter_app' => 'ابدأ الآن',
+			'auth.experience.confirm_email_title' => 'تحقق من بريدك',
+			'auth.experience.automatic_preferences' => 'تتبع اللغة والمظهر إعدادات جهازك تلقائيًا.',
+			'auth.experience.greeting' => ({required Object name}) => 'أهلًا، ${name}',
+			'auth.experience.recovery_body' => 'استعد حسابك بالتحقق من هويتك والرمز، ثم تعيين كلمة مرور جديدة.',
+			'auth.experience.recovery_progress' => ({required Object current, required Object total}) => 'الخطوة ${current} من ${total}',
+			'auth.experience.email_domain' => '@horus.edu.eg',
 			'home.tabs.home' => 'الرئيسية',
 			'home.tabs.colleges' => 'الكليات',
 			'home.tabs.student' => 'الطالب',
@@ -2445,6 +4514,15 @@ extension on TranslationsAr {
 			'feed.manualLinkHint' => 'الصق رابطاً',
 			'feed.contentHint' => 'شارك تحديثاً مع مجتمع الجامعة…',
 			'feed.addToPost' => 'إضافة إلى المنشور',
+			'feed.discardPostTitle' => 'هل تريد تجاهل المنشور؟',
+			'feed.discardPostMessage' => 'ستفقد المسودة.',
+			'feed.discardPostAction' => 'تجاهل',
+			'feed.invalidPostLink' => 'أدخل رابطًا صالحًا يبدأ بـ http أو https.',
+			'feed.postUploadFailed' => 'تعذر رفع الوسائط. يرجى المحاولة مجددًا.',
+			'feed.filterPhotos' => 'الصور',
+			'feed.filterVideos' => 'الفيديوهات',
+			'feed.filterLinks' => 'الروابط',
+			'feed.postMediaTooLarge' => 'يجب ألا يتجاوز حجم كل مرفق 15 ميغابايت.',
 			'settings.title' => 'الإعدادات',
 			'settings.sections.account' => 'الحساب',
 			'settings.sections.display' => 'العرض',
@@ -2612,7 +4690,7 @@ extension on TranslationsAr {
 			'academic_progress.title' => 'التقدم الدراسي',
 			'academic_progress.completion' => 'نسبة إنجاز الدرجة العلمية',
 			'academic_progress.total_credits' => 'إجمالي الساعات',
-			'academic_progress.categories.university' => 'متطلبات جامعة حورس',
+			'academic_progress.categories.university' => 'متطلبات الجامعة',
 			'academic_progress.categories.faculty' => 'متطلبات الكلية',
 			'academic_progress.categories.major' => 'متطلبات التخصص',
 			'academic_progress.categories.electives' => 'المواد الاختيارية',
@@ -2683,6 +4761,8 @@ extension on TranslationsAr {
 			'course_workspace.s2_grades.component' => 'المكوّن',
 			'course_workspace.s2_grades.maximum' => 'الدرجة القصوى',
 			'course_workspace.s2_grades.kind' => 'نوع المكوّن',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.s2_grades.standard' => 'عادي',
 			'course_workspace.s2_grades.final_exam' => 'اختبار نهائي',
 			'course_workspace.s2_grades.add_component' => 'إضافة مكوّن',
@@ -2735,13 +4815,14 @@ extension on TranslationsAr {
 			'course_workspace.s2_grades.no_assigned_tas' => 'لا يوجد معيدون مكلفون بهذا المقرر والفصل.',
 			'course_workspace.s2_grades.ta_access_saved' => 'تم تحديث صلاحيات المعيد للمكوّن.',
 			'course_workspace.open_material' => 'فتح الملف',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.download_material' => 'تنزيل الملف',
 			'course_workspace.file_action_failed' => 'تعذر فتح الملف أو تنزيله. حاول مجددًا.',
 			'schedule.title' => 'جدول المحاضرات',
 			'schedule.daily_title' => 'الجدول اليومي',
 			'schedule.no_lectures' => 'لا توجد محاضرات اليوم',
+			'schedule.full_week' => 'الأسبوع كاملًا',
+			'schedule.day_cards' => 'بطاقات الأيام',
+			'schedule.empty_day' => 'لا توجد محاضرات أو سكاشن',
 			'schedule.time' => 'الوقت',
 			'schedule.room' => 'القاعة',
 			'schedule.monday' => 'الاثنين',
@@ -2775,6 +4856,7 @@ extension on TranslationsAr {
 			'exam_schedule.duration' => 'المدة',
 			'exam_schedule.seat' => 'رقم الجلوس',
 			'attendance.title' => 'إحصائيات الحضور',
+			'attendance.page_scope' => 'إحصاءات هذه الصفحة',
 			'attendance.present' => 'حاضر',
 			'attendance.absent' => 'غائب',
 			'attendance.late' => 'متأخر',
@@ -2910,6 +4992,7 @@ extension on TranslationsAr {
 			'roles.names.guest' => 'زائر',
 			'roles.names.parent' => 'ولي الأمر',
 			'roles.names.recruiter' => 'جهة توظيف',
+			'roles.names.assistant_hod' => 'مساعد رئيس القسم',
 			'roles.descriptions.rector' => 'مدير الجامعة مع إشراف أكاديمي كامل',
 			'roles.descriptions.dean' => 'رئيس كلية أو مجمع أكاديمي',
 			'roles.descriptions.department_head' => 'رئيس قسم أكاديمي',
@@ -2930,6 +5013,7 @@ extension on TranslationsAr {
 			'roles.descriptions.guest' => 'زائر مؤقت مع صلاحيات محدودة',
 			'roles.descriptions.parent' => 'يمكنه متابعة تقدم الطالب المرتبط ودرجاته',
 			'roles.descriptions.recruiter' => 'جهة توظيف خارجية',
+			'roles.descriptions.assistant_hod' => 'يساعد رئيس القسم الأكاديمي',
 			'extracted.change_profile_photo' => 'تغيير الصورة الشخصية',
 			'extracted.take_photo' => 'التقاط صورة',
 			'extracted.choose_from_gallery' => 'اختيار من المعرض',
@@ -3162,7 +5246,7 @@ extension on TranslationsAr {
 			'extracted.previous' => 'Previous',
 			'extracted.create_account' => 'Create Account',
 			'extracted.next' => 'Next',
-			'extracted.about_college' => 'About College',
+			'extracted.about_college' => 'عن الكلية',
 			'extracted.origins_roots' => 'Origins & Roots',
 			'extracted.vision_mission' => 'Vision & Mission',
 			'extracted.strategic_goals' => 'Strategic Goals',
@@ -3191,7 +5275,17 @@ extension on TranslationsAr {
 			'extracted.read' => 'مقروء',
 			'extracted.unread' => 'غير مقروء',
 			'extracted.profile_saved_successfully' => 'تم حفظ الملف الشخصي بنجاح.',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.profile_photo_updated' => 'تم تحديث الصورة الشخصية.',
+			'extracted.remove_staff_fullname_from_this_departme' => ({required Object staff_fullName}) => 'هل تريد إزالة ${staff_fullName} من هذا القسم؟',
+			'extracted.delete_role_nameen_this_cannot_be_undone' => ({required Object role_nameEn}) => 'هل تريد حذف "${role_nameEn}"؟ لا يمكن التراجع.',
+			'extracted.unban_user_fullname' => ({required Object user_fullName}) => 'هل تريد إلغاء حظر ${user_fullName}؟',
+			'extracted.verify_user_fullname' => ({required Object user_fullName}) => 'هل تريد توثيق حساب ${user_fullName}؟',
+			'extracted.ban_user_fullname_they_will_lose_system_' => ({required Object user_fullName}) => 'هل تريد حظر ${user_fullName}؟ لن يتمكن من الوصول للنظام.',
+			'extracted.remove_verification_from_user_fullname' => ({required Object user_fullName}) => 'هل تريد إلغاء توثيق حساب ${user_fullName}؟',
+			'extracted.deactivate_user_fullname' => ({required Object user_fullName}) => 'هل تريد تعطيل حساب ${user_fullName}؟',
+			'extracted.permanently_delete_user_fullname_this_ca' => ({required Object user_fullName}) => 'هل أنت متأكد من حذف ${user_fullName} نهائياً؟ لا يمكن التراجع!',
 			'academic.university_requirements' => 'متطلبات الجامعة',
 			'academic.academic_progress' => 'التقدم الأكاديمي',
 			'academic.faculty_requirements' => 'متطلبات الكلية',
@@ -3249,8 +5343,6 @@ extension on TranslationsAr {
 			'academic.schedule_info' => 'جدول',
 			'academic.exam_date' => 'تاريخ الامتحان',
 			'academic.seat' => 'مقعد',
-			_ => null,
-		} ?? switch (path) {
 			'academic.feedback' => 'تعليق',
 			'academic.absent' => 'غائب',
 			'academic.loading' => 'تحميل...',
@@ -3697,10 +5789,654 @@ extension on TranslationsAr {
 			'messaging.load_older' => 'تحميل رسائل أقدم',
 			'messaging.refresh' => 'تحديث الرسائل',
 			'messaging.load_more' => 'تحميل محادثات أخرى',
+			_ => null,
+		} ?? switch (path) {
 			'messaging.unread' => 'غير مقروءة',
 			'messaging.you' => 'أنت',
 			'messaging.info_unavailable' => 'معلومات المحادثة غير متاحة.',
 			'messaging.participant_count' => ({required Object count}) => 'الأعضاء: ${count}',
+			'glass_ui.courses_title' => 'كل مقرر، مساحة لتقدّمك.',
+			'glass_ui.courses_subtitle' => 'المحاضرات والملفات وفريق التدريس والمجموعات، في سياق واحد واضح.',
+			'glass_ui.university_title' => 'الجامعة، أقرب إليك.',
+			'glass_ui.university_subtitle' => 'اكتشف الكليات، وتابع رحلتك الأكاديمية وخدماتك من مكان واحد.',
+			'glass_ui.feed_title' => 'مجتمعك، ومساحة لطموحك.',
+			'glass_ui.feed_subtitle' => 'تابع مستجدات الجامعة، وشارك المعرفة، وابقَ على تواصل.',
+			'glass_ui.weekly' => 'أسبوعي',
+			'glass_ui.daily' => 'يومي',
+			'glass_ui.today' => 'اليوم',
+			'glass_ui.previous_week' => 'الأسبوع السابق',
+			'glass_ui.next_week' => 'الأسبوع التالي',
+			'glass_ui.show_password' => 'إظهار كلمة المرور',
+			'glass_ui.hide_password' => 'إخفاء كلمة المرور',
+			'glass_ui.selected_count' => ({required Object count}) => '${count} محدد',
+			'glass_ui.my_workspace' => 'مساحتي الجامعية',
+			'glass_ui.directory' => 'دليل الجامعة',
+			'glass_ui.administration' => 'مساحة الإدارة',
+			'glass_ui.workspace_subtitle' => 'خدمات دراستك في مكان واحد.',
+			'glass_ui.course_search' => 'ابحث باسم المقرر أو الكود',
+			'glass_ui.no_search_results' => 'لا توجد مقررات تطابق بحثك.',
+			'glass_ui.courses_intro' => 'المقررات المسجلة والمحتوى الأكاديمي، بوضوح.',
+			'ui.welcome.horus' => 'HORUS',
+			'ui.welcome.horus_university_egypt' => 'جامعة حورس — مصر',
+			'ui.welcome.horus_university' => 'جامعة حورس',
+			'ui.style.applying_classic_style' => 'جارٍ تطبيق النمط الكلاسيكي...',
+			'ui.style.applying_glass_style' => 'جارٍ تطبيق النمط الزجاجي...',
+			'ui.language_switch.arabic' => 'جاري التحويل للعربية...',
+			'ui.language_switch.german' => 'Wechsel zu Deutsch...',
+			'ui.language_switch.chinese' => '正在切换到中文...',
+			'ui.language_switch.english' => 'Switching to English...',
+			'ui.languages.english' => 'English',
+			'ui.languages.arabic' => 'العربية',
+			'ui.languages.german' => 'Deutsch',
+			'ui.languages.chinese' => '中文',
+			'ui.digital_id_card_back.encrypted_verification_system' => 'نظام التحقق المشفّر',
+			'ui.schedule_builder.b1_b2_b3' => 'B1, B2, B3',
+			'ui.schedule_builder.schedule_builder_could_not_be_loaded' => 'تعذّر تحميل محرر الجدول.',
+			'ui.schedule_builder.priority_policy_is_unavailable' => 'سياسة أولوية التسجيل غير متاحة.',
+			'ui.schedule_builder.choose_an_available_time_slot' => 'اختر فترة زمنية متاحة.',
+			'ui.schedule_builder.unable_to_verify_this_time_slot' => 'تعذّر التحقق من هذه الفترة الزمنية.',
+			'ui.schedule_builder.the_schedule_item_could_not_be_saved' => 'تعذّر حفظ نشاط الجدول.',
+			'ui.schedule_builder.the_schedule_item_could_not_be_removed' => 'تعذّر حذف نشاط الجدول.',
+			'ui.schedule_builder.choose_a_valid_opening_and_closing_time' => 'اختر وقتي فتح وإغلاق صالحين.',
+			'ui.schedule_builder.registration_window_saved' => 'تم حفظ فترة التسجيل.',
+			'ui.schedule_builder.the_registration_window_could_not_be_saved' => 'تعذّر حفظ فترة التسجيل.',
+			'ui.schedule_builder.gpa_priority_policy_saved' => 'تم حفظ سياسة أولوية المعدل التراكمي.',
+			'ui.schedule_builder.priority_policy_was_not_saved_check_gpa_and_offsets' => 'لم تُحفظ سياسة الأولوية. راجع المعدل والتأخيرات الزمنية.',
+			'ui.schedule_builder.registration_priority_snapshot_published' => 'تم نشر لقطة أولوية التسجيل.',
+			'ui.schedule_builder.the_priority_snapshot_could_not_be_published' => 'تعذّر نشر لقطة الأولوية.',
+			'ui.schedule_builder.the_main_group_could_not_be_created' => 'تعذّر إنشاء المجموعة الرئيسية.',
+			'ui.schedule_builder.timetable' => 'الجدول الدراسي',
+			'ui.schedule_builder.registration_access' => 'إتاحة التسجيل',
+			'ui.schedule_builder.course' => 'المقرر',
+			'ui.schedule_builder.main_group' => 'المجموعة الرئيسية',
+			'ui.schedule_builder.section_sub_section' => 'الشعبة / الشعبة الفرعية',
+			'ui.schedule_builder.all_sections_main_group_meeting' => 'جميع الشعب / لقاء المجموعة الرئيسية',
+			'ui.schedule_builder.day' => 'اليوم',
+			'ui.schedule_builder.activity' => 'النشاط',
+			'ui.schedule_builder.lab' => 'معمل',
+			'ui.schedule_builder.tutorial' => 'حصة تطبيقية',
+			'ui.schedule_builder.none' => 'بدون',
+			'ui.schedule_builder.building_campus' => 'المبنى / الحرم الجامعي',
+			'ui.schedule_builder.room_hall_lab' => 'الغرفة / القاعة / المعمل',
+			'ui.schedule_builder.this_time_slot_is_available' => 'هذه الفترة الزمنية متاحة',
+			'ui.schedule_builder.saving' => 'جارٍ الحفظ…',
+			'ui.schedule_builder.add_timetable_activity' => 'إضافة نشاط للجدول',
+			'ui.schedule_builder.published_timetable' => 'الجدول المنشور',
+			'ui.schedule_builder.registration_window' => 'فترة التسجيل',
+			'ui.schedule_builder.college_wide_window' => 'فترة تسجيل على مستوى الكلية',
+			'ui.schedule_builder.window_for_your_assigned_course' => 'فترة تسجيل مقررك المكلّف به',
+			'ui.schedule_builder.department_window' => 'فترة تسجيل القسم',
+			'ui.schedule_builder.window_scope_course' => 'مقرر نطاق التسجيل',
+			'ui.schedule_builder.applicable_scope' => 'النطاق المشمول',
+			'ui.schedule_builder.choose_opening_time' => 'اختر وقت الفتح',
+			'ui.schedule_builder.choose_closing_time' => 'اختر وقت الإغلاق',
+			'ui.schedule_builder.save_registration_window' => 'حفظ فترة التسجيل',
+			'ui.schedule_builder.college_gpa_priority_bands' => 'شرائح أولوية المعدل التراكمي بالكلية',
+			'ui.schedule_builder.minimum_gpa' => 'الحد الأدنى للمعدل التراكمي',
+			'ui.schedule_builder.opens_after_min' => 'الفتح بعد (دقيقة)',
+			'ui.schedule_builder.save_gpa_policy' => 'حفظ سياسة المعدل التراكمي',
+			'ui.schedule_builder.publish_semester_gpa_snapshot' => 'نشر لقطة المعدل التراكمي للفصل',
+			'ui.schedule_builder.publish_once_at_the_approved_cutoff_before_opening_registration' => 'انشر مرة واحدة عند الموعد المعتمد قبل فتح التسجيل. تبقى اللقطة ثابتة طوال الفترة.',
+			'ui.schedule_builder.create_main_group' => 'إنشاء مجموعة رئيسية',
+			'ui.schedule_builder.group_name' => 'اسم المجموعة',
+			'ui.schedule_builder.group_capacity' => 'سعة المجموعة',
+			'ui.schedule_builder.sections_comma_separated' => 'الشعب (مفصولة بفواصل)',
+			'ui.schedule_builder.section_seats_are_distributed_evenly_any_remainder_is_spread' => 'توزّع المقاعد بالتساوي على الشعب، وتوزّع المقاعد المتبقية بالترتيب.',
+			'ui.schedule_builder.create_group' => 'إنشاء مجموعة',
+			'ui.schedule_builder.all_group' => 'المجموعة كاملة',
+			'ui.schedule_builder.available_time_slot' => 'الفترة الزمنية المتاحة',
+			'ui.course_file_actions.file_launcher_unavailable' => 'فتح الملفات غير متاح.',
+			'ui.registration.registration_could_not_be_loaded_try_again' => 'تعذّر تحميل التسجيل. حاول مجددًا.',
+			'ui.registration.registration_details_could_not_be_refreshed' => 'تعذّر تحديث تفاصيل التسجيل.',
+			'ui.registration.registration_confirmed_and_locked' => 'تم تأكيد التسجيل وقَفله.',
+			'ui.registration.registration_could_not_be_completed_refresh_and_review_your' => 'تعذّر إكمال التسجيل. حدّث الصفحة وراجع اختياراتك.',
+			'ui.registration.registration_schedule_is_not_configured' => 'لم يُضبط جدول التسجيل بعد.',
+			'ui.registration.registration_closed' => 'التسجيل مغلق',
+			'ui.registration.registration_open' => 'التسجيل مفتوح',
+			'ui.registration.your_registration_is_confirmed_and_locked_for_this_semester' => 'تسجيلك مؤكّد ومقفل لهذا الفصل الدراسي.',
+			'ui.registration.choose_courses' => 'اختر المقررات',
+			'ui.registration.one_group_for_all_selected_courses' => 'مجموعة واحدة لجميع المقررات المختارة',
+			'ui.registration.live_timetable_preview' => 'معاينة مباشرة للجدول',
+			'ui.registration.select_courses_to_preview_the_timetable' => 'اختر مقررات لمعاينة الجدول.',
+			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => 'لا يوجد جدول منشور لهذه المجموعة من الاختيارات بعد.',
+			'ui.registration.published_timetable_conflict_registration_is_blocked_contact_academic_affairs' => 'يوجد تعارض في الجدول المنشور. التسجيل متوقف؛ تواصل مع الشؤون الأكاديمية.',
+			'ui.registration.review_registration' => 'مراجعة التسجيل',
+			'ui.registration.confirmation_is_locked_until_the_server_authorized_priority_window' => 'التأكيد مغلق حتى تبدأ فترة الأولوية المعتمدة من الخادم.',
+			'ui.registration.review_before_confirming' => 'راجع قبل التأكيد',
+			'ui.registration.weekly_timetable' => 'الجدول الأسبوعي',
+			'ui.registration.back_to_edit' => 'العودة للتعديل',
+			'ui.registration.confirming' => 'جارٍ التأكيد…',
+			'ui.registration.confirm_and_lock' => 'تأكيد وقفل التسجيل',
+			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'عالج متطلبات الساعات أو السعة أو الجدول قبل التأكيد.',
+			'ui.registration.your_gpa' => 'معدلك التراكمي',
+			'ui.registration.pending_publication' => 'بانتظار النشر',
+			'ui.registration.priority_tier' => 'شريحة الأولوية',
+			'ui.registration.opens' => 'يفتح',
+			'ui.registration.closes' => 'يغلق',
+			'ui.registration.class_activity' => 'حصة',
+			'ui.about.developed_and_led_by_axe_under_gt' => 'تطوير وإدارة Axe تحت مظلة GT',
+			'ui.about.flutter_dart' => 'Flutter / Dart',
+			'ui.about.supabase' => 'Supabase',
+			'ui.about.copyright_2026_gt_all_rights_reserved' => '© 2026 GT. جميع الحقوق محفوظة.',
+			'ui.about.v1_0_0' => 'v1.0.0',
+			'ui.horus_app.horus' => 'Horus',
+			'ui.digital_id_theme_repository.applied_health_sciences' => 'العلوم الصحية التطبيقية',
+			'ui.digital_id_theme_repository.business_admin' => 'إدارة الأعمال',
+			'ui.digital_id_theme_repository.dentistry' => 'طب الأسنان',
+			'ui.digital_id_theme_repository.engineering' => 'الهندسة',
+			'ui.digital_id_theme_repository.fine_arts' => 'الفنون الجميلة',
+			'ui.digital_id_theme_repository.human_medicine' => 'الطب البشري',
+			'ui.digital_id_theme_repository.languages_translation' => 'اللغات والترجمة',
+			'ui.digital_id_theme_repository.pharmacy' => 'الصيدلة',
+			'ui.digital_id_theme_repository.physical_therapy' => 'العلاج الطبيعي',
+			'ui.digital_id_theme_repository.medical_laboratories' => 'المختبرات الطبية',
+			'ui.digital_id_theme_repository.radiology_imaging' => 'الأشعة والتصوير',
+			'ui.digital_id_theme_repository.respiratory_care' => 'الرعاية التنفسية',
+			'ui.digital_id_theme_repository.dental_prosthetics' => 'الاستعاضة الصناعية للأسنان',
+			'ui.digital_id_theme_repository.health_admin' => 'الإدارة الصحية',
+			'ui.digital_id_theme_repository.management' => 'الإدارة',
+			'ui.digital_id_theme_repository.accounting_en' => 'المحاسبة (بالإنجليزية)',
+			'ui.digital_id_theme_repository.business_en' => 'إدارة الأعمال (بالإنجليزية)',
+			'ui.digital_id_theme_repository.basic_dental_sciences' => 'علوم طب الأسنان الأساسية',
+			'ui.digital_id_theme_repository.clinical_sciences' => 'العلوم السريرية',
+			'ui.digital_id_theme_repository.oral_surgery' => 'جراحة الفم',
+			'ui.digital_id_theme_repository.orthodontics' => 'تقويم الأسنان',
+			'ui.digital_id_theme_repository.periodontology' => 'أمراض اللثة',
+			'ui.digital_id_theme_repository.endodontics' => 'علاج الجذور',
+			'ui.digital_id_theme_repository.architecture' => 'الهندسة المعمارية',
+			'ui.digital_id_theme_repository.mechanical_eng' => 'الهندسة الميكانيكية',
+			'ui.digital_id_theme_repository.electrical_eng' => 'الهندسة الكهربائية',
+			'ui.digital_id_theme_repository.ai_engineering' => 'هندسة الذكاء الاصطناعي',
+			'ui.digital_id_theme_repository.interior_design' => 'التصميم الداخلي',
+			'ui.digital_id_theme_repository.furniture_design' => 'تصميم الأثاث',
+			'ui.digital_id_theme_repository.graphic_arts' => 'الفنون الجرافيكية',
+			'ui.digital_id_theme_repository.animation' => 'الرسوم المتحركة',
+			'ui.digital_id_theme_repository.histology' => 'علم الأنسجة',
+			'ui.digital_id_theme_repository.anatomy' => 'علم التشريح',
+			'ui.digital_id_theme_repository.physiology' => 'علم وظائف الأعضاء',
+			'ui.digital_id_theme_repository.microbiology' => 'علم الأحياء الدقيقة',
+			'ui.digital_id_theme_repository.forensic_medicine' => 'الطب الشرعي',
+			'ui.digital_id_theme_repository.public_health' => 'الصحة العامة',
+			'ui.digital_id_theme_repository.english_program' => 'برنامج الإنجليزية',
+			'ui.digital_id_theme_repository.german_program' => 'برنامج الألمانية',
+			'ui.digital_id_theme_repository.chinese_program' => 'برنامج الصينية',
+			'ui.digital_id_theme_repository.french_dept' => 'قسم الفرنسية',
+			'ui.digital_id_theme_repository.translation' => 'الترجمة',
+			'ui.digital_id_theme_repository.pharma_chemistry' => 'الكيمياء الصيدلية',
+			'ui.digital_id_theme_repository.pharmacology' => 'علم الأدوية',
+			'ui.digital_id_theme_repository.pharma_micro' => 'الأحياء الدقيقة الصيدلية',
+			'ui.digital_id_theme_repository.pharma_tech' => 'التكنولوجيا الصيدلية',
+			'ui.digital_id_theme_repository.internal_medicine' => 'الباطنة',
+			'ui.digital_id_theme_repository.women_health' => 'صحة المرأة',
+			'ui.digital_id_theme_repository.surgery_derma' => 'الجراحة والجلدية',
+			'ui.digital_id_theme_repository.orthopedics' => 'جراحة العظام',
+			'ui.digital_id_theme_repository.neurology' => 'طب الأعصاب',
+			'ui.digital_id_theme_repository.pediatrics' => 'طب الأطفال',
+			'ui.digital_id_theme_repository.biomedical_computing' => 'الحوسبة الطبية الحيوية',
+			'ui.digital_id_theme_repository.data_science' => 'علم البيانات',
+			'ui.digital_id_theme_repository.robotics' => 'الروبوتات',
+			'ui.formats.section_seats' => ({required Object value1, required Object value2}) => '${value1} (${value2} مقعدًا)',
+			'ui.formats.duration_minutes' => ({required Object value}) => '${value} دقيقة',
+			'ui.formats.selected_time' => ({required Object value1, required Object value2}) => 'المحدد: ${value1}–${value2}',
+			'ui.formats.opens_at' => ({required Object value}) => 'الفتح: ${value}',
+			'ui.formats.closes_at' => ({required Object value}) => 'الإغلاق: ${value}',
+			'ui.formats.priority_tier' => ({required Object value}) => 'الشريحة ${value}',
+			'ui.formats.unavailable_time' => ({required Object value1, required Object value2}) => 'غير متاح · ${value1}–${value2}',
+			'ui.formats.out_of' => ({required Object value}) => 'من ${value}',
+			'ui.formats.student_count' => ({required Object value}) => '${value} طالبًا',
+			'ui.formats.staff_action' => ({required Object value}) => 'إجراء: ${value}',
+			'ui.formats.invoice_amount' => ({required Object value}) => '${value} ج.م.',
+			'ui.formats.student_identifier' => ({required Object value}) => 'الرقم: ${value}',
+			'ui.formats.balance_amount' => ({required Object value}) => '${value} ج.م.',
+			'ui.formats.priority_opens_in' => ({required Object value}) => 'يفتح التسجيل ذو الأولوية بعد ${value}',
+			'ui.formats.remaining_seats' => ({required Object value}) => '${value} مقعدًا متاحًا',
+			'ui.formats.selected_credits' => ({required Object value1, required Object value2}) => 'الساعات المختارة: ${value1} / ${value2} (الحد الأدنى 9)',
+			'ui.formats.semester_label' => ({required Object value}) => 'الفصل الدراسي: ${value}',
+			'ui.formats.selected_group_section' => ({required Object value1, required Object value2}) => 'المجموعة الرئيسية: ${value1}  •  الشعبة: ${value2}',
+			'ui.formats.allowed_credits' => ({required Object value1, required Object value2}) => 'الساعات المسموحة: 9–${value1}  •  المختارة: ${value2}',
+			'ui.formats.capacity_remaining' => ({required Object value1, required Object value2, required Object value3}) => 'السعة: ${value1}/${value2}  •  المتاح: ${value3} مقعدًا',
+			'ui.formats.course_registration_summary' => ({required Object value1, required Object value2, required Object value3, required Object value4, required Object value5}) => '${value1} — ${value2} (${value3} ساعة) · ${value4}/${value5}',
+			'ui.formats.credit_hours' => ({required Object value}) => '${value} ساعة معتمدة',
+			'ui.formats.prerequisite_required' => ({required Object value1, required Object value2}) => '🔒 متطلب: ${value1} — ${value2}',
+			'ui.formats.professor_name' => ({required Object value}) => 'الأستاذ: ${value}',
+			'ui.formats.teaching_assistant_name' => ({required Object value}) => 'المعيد: ${value}',
+			'ui.formats.system_alert' => ({required Object value}) => 'تنبيه النظام: ${value}',
+			'ui.horus_top_bar.h' => 'H',
+			'ui.privacy.collection.title' => 'المعلومات التي نجمعها',
+			'ui.privacy.collection.content' => 'نجمع معلومات شخصية تشمل الاسم والبريد الإلكتروني ورقم الطالب/الموظف ورقم الهاتف والسجلات الأكاديمية. هذه البيانات ضرورية لتقديم خدمات الجامعة من خلال تطبيق بوابة حورس.',
+			'ui.privacy.usage.title' => 'كيف نستخدم بياناتك',
+			'ui.privacy.usage.content' => 'تُستخدم معلوماتك لـ: إدارة سجلاتك الأكاديمية، تسهيل تسجيل المقررات والقبول، معالجة المعاملات المالية، إرسال إشعارات حول الأحداث الأكاديمية، وتوفير الوصول إلى موارد الجامعة.',
+			'ui.privacy.security.title' => 'أمان البيانات',
+			'ui.privacy.security.content' => 'نطبق معايير أمان عالية تشمل التشفير والمصادقة الآمنة عبر Supabase وأمان مستوى الصفوف على جميع جداول قاعدة البيانات. يتم تخزين بياناتك بشكل آمن ويُقيّد الوصول بناءً على دورك.',
+			'ui.privacy.sharing.title' => 'مشاركة البيانات',
+			'ui.privacy.sharing.content' => 'لا نبيع أو نشارك معلوماتك الشخصية مع أطراف خارجية. قد تتم مشاركة بياناتك مع موظفي الجامعة المخولين (الأساتذة، الإدارة) فقط حسب الضرورة لتقديم الخدمات الأكاديمية.',
+			'ui.privacy.rights.title' => 'حقوقك',
+			'ui.privacy.rights.content' => 'لديك الحق في: عرض بياناتك الشخصية، طلب التصحيحات، تصدير بياناتك، وطلب حذف حسابك. تواصل مع إدارة الجامعة لأي طلبات متعلقة بالبيانات.',
+			'ui.privacy.contact.title' => 'تواصل معنا',
+			'ui.privacy.contact.content' => 'للاستفسارات المتعلقة بالخصوصية، تواصل معنا على: privacy@horus.edu.eg\nجامعة حورس\nالحرية، القاهرة، مصر',
+			'ui.privacy.copyright' => '© 2026 جامعة حورس',
+			'ui.route_recovery.message' => 'يجب فتح هذا الرابط من داخل حورس.',
+			'ui.route_recovery.return_to_horus' => 'العودة إلى حورس',
+			'reference_copy.colleges.dentistry.name_en' => 'Faculty of Oral and Dental Medicine',
+			'reference_copy.colleges.dentistry.name_ar' => 'كلية طب الفم والأسنان',
+			'reference_copy.colleges.dentistry.about.origins_ar' => 'تعد الكلية واحدة من المؤسسات الرائدة في تعليم طب الأسنان في المنطقة، تهدف إلى إعداد أطباء أكفاء متميزين علمياً ومهارياً.',
+			'reference_copy.colleges.dentistry.about.origins_en' => 'The faculty is one of the leading institutions in dental education in the region, aiming to prepare scientifically and skillfully distinguished competent doctors.',
+			'reference_copy.colleges.dentistry.about.vision_ar' => 'ريادة تعليم طب الأسنان والبحث العلمي على المستويين المحلي والدولي.',
+			'reference_copy.colleges.dentistry.about.vision_en' => 'Leadership in dental education and scientific research at the local and international levels.',
+			'reference_copy.colleges.dentistry.about.mission_ar' => 'تقديم برامج تعليمية وبحثية متميزة تلبي احتياجات المجتمع وتواكب التطور العالمي.',
+			'reference_copy.colleges.dentistry.about.mission_en' => 'Providing distinguished educational and research programs that meet community needs and keep pace with global developments.',
+			'reference_copy.colleges.dentistry.about.goals_ar.0' => 'تطوير المهارات السريرية للطلاب',
+			'reference_copy.colleges.dentistry.about.goals_ar.1' => 'تشجيع البحث العلمي المبتكر',
+			'reference_copy.colleges.dentistry.about.goals_ar.2' => 'خدمة المجتمع المحيط',
+			'reference_copy.colleges.dentistry.about.goals_en.0' => 'Develop clinical skills for students',
+			'reference_copy.colleges.dentistry.about.goals_en.1' => 'Encourage innovative scientific research',
+			'reference_copy.colleges.dentistry.about.goals_en.2' => 'Serve the surrounding community',
+			'reference_copy.colleges.dentistry.departments_ar.0' => 'قسم جراحة الفم والوجة والفكين',
+			'reference_copy.colleges.dentistry.departments_ar.1' => 'قسم التقويم وطب أسنان الأطفال',
+			'reference_copy.colleges.dentistry.departments_ar.2' => 'قسم أمراض اللثة وطب الفم',
+			'reference_copy.colleges.dentistry.departments_en.0' => 'Oral and Maxillofacial Surgery',
+			'reference_copy.colleges.dentistry.departments_en.1' => 'Orthodontics and Pediatric Dentistry',
+			'reference_copy.colleges.dentistry.departments_en.2' => 'Periodontics and Oral Medicine',
+			'reference_copy.colleges.pharmacy.name_en' => 'Faculty of Pharmacy',
+			'reference_copy.colleges.pharmacy.name_ar' => 'كلية الصيدلة',
+			'reference_copy.colleges.pharmacy.about.origins_ar' => 'تسعى الكلية للتميز في مجال العلوم الصيدلية وتخريج صيادلة مؤهلين للمنافسة في سوق العمل.',
+			'reference_copy.colleges.pharmacy.about.origins_en' => 'The college strives for excellence in pharmaceutical sciences and graduating pharmacists qualified to compete in the labor market.',
+			'reference_copy.colleges.pharmacy.about.vision_ar' => 'أن تكون الكلية مركزاً عالمياً للبحث والتعليم الصيدلي.',
+			'reference_copy.colleges.pharmacy.about.vision_en' => 'To be an international center for pharmaceutical research and education.',
+			'reference_copy.colleges.pharmacy.about.mission_ar' => 'توفير بيئة تعليمية محفزة للإبداع والابتكار في مجال الدواء.',
+			'reference_copy.colleges.pharmacy.about.mission_en' => 'Providing a stimulating educational environment for creativity and innovation in the field of medicine.',
+			'reference_copy.colleges.pharmacy.about.goals_ar.0' => 'تحسين جودة التعليم الصيدلي',
+			'reference_copy.colleges.pharmacy.about.goals_ar.1' => 'دعم مشاريع البحث الدوائي',
+			'reference_copy.colleges.pharmacy.about.goals_ar.2' => 'تحقيق المعايير الأكاديمية الدولية',
+			'reference_copy.colleges.pharmacy.about.goals_en.0' => 'Improve the quality of pharmaceutical education',
+			'reference_copy.colleges.pharmacy.about.goals_en.1' => 'Support drug research projects',
+			'reference_copy.colleges.pharmacy.about.goals_en.2' => 'Achieve international academic standards',
+			'reference_copy.colleges.pharmacy.departments_ar.0' => 'قسم الكيمياء الصيدلية',
+			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
+			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
+			'reference_copy.colleges.pharmacy.departments_en.0' => 'Pharmaceutical Chemistry',
+			'reference_copy.colleges.pharmacy.departments_en.1' => 'Pharmacognosy',
+			'reference_copy.colleges.pharmacy.departments_en.2' => 'Clinical Pharmacy',
+			'reference_copy.colleges.engineering.name_en' => 'Faculty of Engineering',
+			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
+			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
+			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
+			'reference_copy.colleges.engineering.about.vision_ar' => 'الريادة في الابتكار والحلول الهندسية المستدامة.',
+			'reference_copy.colleges.engineering.about.vision_en' => 'Leadership in innovation and sustainable engineering solutions.',
+			'reference_copy.colleges.engineering.about.mission_ar' => 'تخريج مهندسين قادرين على محاكاة احتياجات الثورة الصناعية الرابعة.',
+			'reference_copy.colleges.engineering.about.mission_en' => 'Graduating engineers capable of simulating the needs of the fourth industrial revolution.',
+			'reference_copy.colleges.engineering.about.goals_ar.0' => 'تعزيز الشراكات الصناعية',
+			'reference_copy.colleges.engineering.about.goals_ar.1' => 'توفير تدريب ميداني متقدم',
+			'reference_copy.colleges.engineering.about.goals_ar.2' => 'التميز في هندسة الذكاء الاصطناعي',
+			'reference_copy.colleges.engineering.about.goals_en.0' => 'Enhance industrial partnerships',
+			'reference_copy.colleges.engineering.about.goals_en.1' => 'Provide advanced field training',
+			'reference_copy.colleges.engineering.about.goals_en.2' => 'Excellence in AI Engineering',
+			'reference_copy.colleges.engineering.departments_ar.0' => 'قسم الهندسة المعمارية',
+			'reference_copy.colleges.engineering.departments_ar.1' => 'قسم الهندسة المدنية',
+			'reference_copy.colleges.engineering.departments_ar.2' => 'قسم هندسة الذكاء الاصطناعي',
+			'reference_copy.colleges.engineering.departments_en.0' => 'Architectural Engineering',
+			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
+			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
+			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
+			'reference_copy.colleges.pt.name_ar' => 'كلية العلاج الطبيعي',
+			'reference_copy.colleges.pt.about.origins_ar' => 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.',
+			'reference_copy.colleges.pt.about.origins_en' => 'The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.',
+			'reference_copy.colleges.pt.about.vision_ar' => 'الوصول للعالمية في خدمات التأهيل والبحث العلمي الحركي.',
+			'reference_copy.colleges.pt.about.vision_en' => 'Reach global levels in rehabilitation services and kinetic scientific research.',
+			'reference_copy.colleges.pt.about.mission_ar' => 'إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.',
+			'reference_copy.colleges.pt.about.mission_en' => 'Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.',
+			'reference_copy.colleges.pt.about.goals_ar.0' => 'تطوير برامج التأهيل الرياضي',
+			'reference_copy.colleges.pt.about.goals_ar.1' => 'تعزيز دور العيادات الخارجية',
+			'reference_copy.colleges.pt.about.goals_ar.2' => 'الارتقاء بالبحث العلمي الإكلينيكي',
+			'reference_copy.colleges.pt.about.goals_en.0' => 'Develop sports rehabilitation programs',
+			'reference_copy.colleges.pt.about.goals_en.1' => 'Enhance the role of outpatient clinics',
+			'reference_copy.colleges.pt.about.goals_en.2' => 'Raise the level of clinical scientific research',
+			'reference_copy.colleges.pt.departments_ar.0' => 'قسم الميكانيكا الحيوية',
+			'reference_copy.colleges.pt.departments_ar.1' => 'قسم العلاج الطبيعي لأمراض العظام',
+			'reference_copy.colleges.pt.departments_ar.2' => 'قسم العلاج الطبيعي للأعصاب',
+			'reference_copy.colleges.pt.departments_en.0' => 'Biomechanics',
+			'reference_copy.colleges.pt.departments_en.1' => 'Orthopedic PT',
+			'reference_copy.colleges.pt.departments_en.2' => 'Neurological PT',
+			'reference_copy.colleges.business.name_en' => 'Faculty of Business Administration',
+			'reference_copy.colleges.business.name_ar' => 'كلية إدارة الأعمال',
+			'reference_copy.colleges.business.about.origins_ar' => 'كلية عصرية تهدف لتشكيل قادة المستقبل في عالم المال والأعمال.',
+			'reference_copy.colleges.business.about.origins_en' => 'A modern faculty aiming to shape future leaders in the world of finance and business.',
+			'reference_copy.colleges.business.about.vision_ar' => 'أن نكون الخيار الأول لتعليم الأعمال في مصر.',
+			'reference_copy.colleges.business.about.vision_en' => 'To be the first choice for business education in Egypt.',
+			'reference_copy.colleges.business.about.mission_ar' => 'دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.',
+			'reference_copy.colleges.business.about.mission_en' => 'Integrating theory with practical application through partnerships with the business sector.',
+			'reference_copy.colleges.business.about.goals_ar.0' => 'دعم ريادة الأعمال',
+			'reference_copy.colleges.business.about.goals_ar.1' => 'تطوير المهارات القيادية',
+			'reference_copy.colleges.business.about.goals_ar.2' => 'تحقيق التحول الرقمي الإداري',
+			'reference_copy.colleges.business.about.goals_en.0' => 'Support entrepreneurship',
+			'reference_copy.colleges.business.about.goals_en.1' => 'Develop leadership skills',
+			'reference_copy.colleges.business.about.goals_en.2' => 'Achieve administrative digital transformation',
+			'reference_copy.colleges.business.departments_ar.0' => 'قسم المحاسبة',
+			'reference_copy.colleges.business.departments_ar.1' => 'قسم إدارة الأعمال',
+			'reference_copy.colleges.business.departments_ar.2' => 'قسم الاقتصاد',
+			'reference_copy.colleges.business.departments_en.0' => 'Accounting',
+			'reference_copy.colleges.business.departments_en.1' => 'Business Management',
+			'reference_copy.colleges.business.departments_en.2' => 'Economics',
+			'reference_copy.colleges.arts.name_en' => 'Faculty of Fine Arts and Design',
+			'reference_copy.colleges.arts.name_ar' => 'كلية الفنون الجميلة والتصميم',
+			'reference_copy.colleges.arts.about.origins_ar' => 'أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.',
+			'reference_copy.colleges.arts.about.origins_en' => 'The university\'s newest faculty, focused on visual creativity and contemporary design.',
+			'reference_copy.colleges.arts.about.vision_ar' => 'مرجع فني رائد يجمع بين الأصالة والحداثة.',
+			'reference_copy.colleges.arts.about.vision_en' => 'A leading artistic reference combining authenticity and modernity.',
+			'reference_copy.colleges.arts.about.mission_ar' => 'تحفيز الخيال وتوفير مساحات إبداعية للفنانين والمصممين الواعدين.',
+			'reference_copy.colleges.arts.about.mission_en' => 'Stimulating imagination and providing creative spaces for promising artists and designers.',
+			'reference_copy.colleges.arts.about.goals_ar.0' => 'تعزيز الذوق الفني العام',
+			'reference_copy.colleges.arts.about.goals_ar.1' => 'المشاركة في المعارض الدولية',
+			'reference_copy.colleges.arts.about.goals_ar.2' => 'دمج التكنولوجيا في الفنون الرقمية',
+			'reference_copy.colleges.arts.about.goals_en.0' => 'Enhance general artistic taste',
+			'reference_copy.colleges.arts.about.goals_en.1' => 'Participate in international exhibitions',
+			'reference_copy.colleges.arts.about.goals_en.2' => 'Integrate technology into digital arts',
+			'reference_copy.colleges.arts.departments_ar.0' => 'برنامج العمارة الداخلية',
+			'reference_copy.colleges.arts.departments_ar.1' => 'برنامج الجرافيك والفنون الرقمية',
+			'reference_copy.colleges.arts.departments_ar.2' => 'برنامج الرسوم المتحركة',
+			'reference_copy.colleges.arts.departments_en.0' => 'Interior Architecture',
+			'reference_copy.colleges.arts.departments_en.1' => 'Graphics and Digital Arts',
+			'reference_copy.colleges.arts.departments_en.2' => 'Animation',
+			'reference_copy.colleges.medicine.name_en' => 'Faculty of Medicine',
+			'reference_copy.colleges.medicine.name_ar' => 'كلية الطب البشري',
+			'reference_copy.colleges.medicine.about.origins_ar' => 'نبض الجامعة الطبي، تسعى لإعداد أطباء بأعلى المستويات الكلينيكية.',
+			'reference_copy.colleges.medicine.about.origins_en' => 'The medical pulse of the university, aiming to prepare doctors with the highest clinical levels.',
+			'reference_copy.colleges.medicine.about.vision_ar' => 'الريادة والتميز في التعليم الطبي والرعاية الصحية بجمهورية مصر العربية.',
+			'reference_copy.colleges.medicine.about.vision_en' => 'Leadership and excellence in medical education and healthcare in the Arab Republic of Egypt.',
+			'reference_copy.colleges.medicine.about.mission_ar' => 'تخريج أطباء أكفاء وباحثين متميزين ذو أخلاقيات مهنية عالية.',
+			'reference_copy.colleges.medicine.about.mission_en' => 'Graduating competent doctors and distinguished researchers with high professional ethics.',
+			'reference_copy.colleges.medicine.about.goals_ar.0' => 'توفير تدريب طبي متميز',
+			'reference_copy.colleges.medicine.about.goals_ar.1' => 'تطوير البحث العلمي الطبي',
+			'reference_copy.colleges.medicine.about.goals_ar.2' => 'تحسين جودة حياة المجتمع',
+			'reference_copy.colleges.medicine.about.goals_en.0' => 'Provide distinguished medical training',
+			'reference_copy.colleges.medicine.about.goals_en.1' => 'Develop medical scientific research',
+			'reference_copy.colleges.medicine.about.goals_en.2' => 'Improve society\'s quality of life',
+			'reference_copy.colleges.medicine.departments_ar.0' => 'قسم التشريح البشري',
+			'reference_copy.colleges.medicine.departments_ar.1' => 'قسم الكيمياء الحيوية',
+			'reference_copy.colleges.medicine.departments_ar.2' => 'قسم علم الأمراض',
+			'reference_copy.colleges.medicine.departments_en.0' => 'Human Anatomy',
+			'reference_copy.colleges.medicine.departments_en.1' => 'Biochemistry',
+			'reference_copy.colleges.medicine.departments_en.2' => 'Pathology',
+			'reference_copy.colleges.health.name_en' => 'Faculty of Applied Health Sciences Technology',
+			'reference_copy.colleges.health.name_ar' => 'كلية تكنولوجيا العلوم الصحية التطبيقية',
+			'reference_copy.colleges.health.about.origins_ar' => 'تجمع بين التكنولوجيا والطب لتوفير كوادر تقنية طبية متخصصة.',
+			'reference_copy.colleges.health.about.origins_en' => 'Combines technology and medicine to provide specialized medical technical cadres.',
+			'reference_copy.colleges.health.about.vision_ar' => 'أن نكون الرواد في تكنولوجيا الرعاية الصحية الذكية.',
+			'reference_copy.colleges.health.about.vision_en' => 'To be the pioneers in smart healthcare technology.',
+			'reference_copy.colleges.health.about.mission_ar' => 'توفير تعليم تقني عالي الجودة يدعم المنظومة الصحية.',
+			'reference_copy.colleges.health.about.mission_en' => 'Providing high-quality technical education that supports the health system.',
+			'reference_copy.colleges.health.about.goals_ar.0' => 'تحديث المعامل التكنولوجية',
+			'reference_copy.colleges.health.about.goals_ar.1' => 'تطوير مهارات التشخيص بالصور',
+			'reference_copy.colleges.health.about.goals_ar.2' => 'تعزيز الرعاية التنفسية',
+			'reference_copy.colleges.health.about.goals_en.0' => 'Update technological labs',
+			'reference_copy.colleges.health.about.goals_en.1' => 'Develop imaging diagnosis skills',
+			'reference_copy.colleges.health.about.goals_en.2' => 'Enhance respiratory care',
+			'reference_copy.colleges.health.departments_ar.0' => 'تكنولوجيا المختبرات الطبية',
+			'reference_copy.colleges.health.departments_ar.1' => 'تكنولوجيا الأشعة والتصوير',
+			'reference_copy.colleges.health.departments_ar.2' => 'تكنولوجيا الرعاية التنفسية',
+			'reference_copy.colleges.health.departments_en.0' => 'Medical Lab Tech',
+			'reference_copy.colleges.health.departments_en.1' => 'Radiology and Imaging',
+			'reference_copy.colleges.health.departments_en.2' => 'Respiratory Care',
+			'reference_copy.colleges.ai.name_en' => 'Faculty of Artificial Intelligence and Informatics',
+			'reference_copy.colleges.ai.name_ar' => 'كلية الذكاء الاصطناعي والمعلوماتية',
+			'reference_copy.colleges.ai.about.origins_ar' => 'مركز الابتكار الرقمي، ترسم مستقبل التكنولوجيا في المنطقة.',
+			'reference_copy.colleges.ai.about.origins_en' => 'The Digital Innovation Hub, mapping the future of technology in the region.',
+			'reference_copy.colleges.ai.about.vision_ar' => 'صناعة عقول تبني المستقبل الذكي.',
+			'reference_copy.colleges.ai.about.vision_en' => 'Building minds that create the smart future.',
+			'reference_copy.colleges.ai.about.mission_ar' => 'تمكين الطلاب من أدوات الذكاء الاصطناعي لحل مشكلات العالم الحقيقي.',
+			'reference_copy.colleges.ai.about.mission_en' => 'Empowering students with AI tools to solve real-world problems.',
+			'reference_copy.colleges.ai.about.goals_ar.0' => 'بناء أنظمة ذكية مبتكرة',
+			'reference_copy.colleges.ai.about.goals_ar.1' => 'تعزيز الأمن السيبراني',
+			'reference_copy.colleges.ai.about.goals_ar.2' => 'تطوير أبحاث الروبوتات',
+			'reference_copy.colleges.ai.about.goals_en.0' => 'Build innovative smart systems',
+			'reference_copy.colleges.ai.about.goals_en.1' => 'Enhance cybersecurity',
+			'reference_copy.colleges.ai.about.goals_en.2' => 'Develop robotics research',
+			'reference_copy.colleges.ai.departments_ar.0' => 'الحوسبة الطبية الحيوية',
+			'reference_copy.colleges.ai.departments_ar.1' => 'الأمن السيبراني',
+			'reference_copy.colleges.ai.departments_ar.2' => 'روبوتات وذكاء اصطناعي',
+			'reference_copy.colleges.ai.departments_en.0' => 'Biomedical Computing',
+			'reference_copy.colleges.ai.departments_en.1' => 'Cybersecurity',
+			'reference_copy.colleges.ai.departments_en.2' => 'Robotics and AI',
+			'reference_copy.colleges.linguistics.name_en' => 'Faculty of Al-Alsun and Translation',
+			'reference_copy.colleges.linguistics.name_ar' => 'كلية الألسن والترجمة',
+			'reference_copy.colleges.linguistics.about.origins_ar' => 'جسر التواصل الحضاري، تعنى بدراسة اللغات والترجمة.',
+			'reference_copy.colleges.linguistics.about.origins_en' => 'The bridge of cultural communication, concerned with the study of languages and translation.',
+			'reference_copy.colleges.linguistics.about.vision_ar' => 'التميز في اكتساب اللغات والتبادل الثقافي.',
+			'reference_copy.colleges.linguistics.about.vision_en' => 'Excellence in language acquisition and cultural exchange.',
+			'reference_copy.colleges.linguistics.about.mission_ar' => 'إعداد مترجمين وكوادر لغوية قادرة على المنافسة دولياً.',
+			'reference_copy.colleges.linguistics.about.mission_en' => 'Preparing translators and linguistic cadres capable of competing internationally.',
+			'reference_copy.colleges.linguistics.about.goals_ar.0' => 'تطوير مختبرات اللغات',
+			'reference_copy.colleges.linguistics.about.goals_ar.1' => 'تعزيز مهارات الترجمة الفورية',
+			'reference_copy.colleges.linguistics.about.goals_ar.2' => 'دعم تعلم اللغات الأجنبية',
+			'reference_copy.colleges.linguistics.about.goals_en.0' => 'Develop language labs',
+			'reference_copy.colleges.linguistics.about.goals_en.1' => 'Enhance simultaneous translation skills',
+			'reference_copy.colleges.linguistics.about.goals_en.2' => 'Support foreign language learning',
+			'reference_copy.colleges.linguistics.departments_ar.0' => 'قسم اللغة الإنجليزية',
+			'reference_copy.colleges.linguistics.departments_ar.1' => 'قسم اللغة الألمانية',
+			'reference_copy.colleges.linguistics.departments_ar.2' => 'قسم اللغة الصينية',
+			'reference_copy.colleges.linguistics.departments_en.0' => 'English Department',
+			'reference_copy.colleges.linguistics.departments_en.1' => 'German Department',
+			'reference_copy.colleges.linguistics.departments_en.2' => 'Chinese Department',
+			'reference_copy.colleges.nursing.name_en' => 'Faculty of Nursing',
+			'reference_copy.colleges.nursing.name_ar' => 'كلية التمريض',
+			'reference_copy.identity.applied_health.name_en' => 'Applied Health',
+			'reference_copy.identity.applied_health.name_ar' => 'العلوم الصحية التطبيقية',
+			'reference_copy.identity.medical_laboratories_technology.name_en' => 'Medical Labs',
+			'reference_copy.identity.medical_laboratories_technology.name_ar' => 'تكنولوجيا المختبرات الطبية',
+			'reference_copy.identity.radiology_and_imaging_technology.name_en' => 'Radiology',
+			'reference_copy.identity.radiology_and_imaging_technology.name_ar' => 'تكنولوجيا الأشعة والتصوير الطبي',
+			'reference_copy.identity.respiratory_care_technology.name_en' => 'Respiratory Care',
+			'reference_copy.identity.respiratory_care_technology.name_ar' => 'تكنولوجيا الرعاية التنفسية',
+			'reference_copy.identity.dental_prosthetics_technology.name_en' => 'Dental Prosthetics',
+			'reference_copy.identity.dental_prosthetics_technology.name_ar' => 'تكنولوجيا الاستعاضة الصناعية للأسنان',
+			'reference_copy.identity.health_administration_and_informatics_technology.name_en' => 'Health Admin',
+			'reference_copy.identity.health_administration_and_informatics_technology.name_ar' => 'تكنولوجيا الإدارة الصحية والمعلوماتية',
+			'reference_copy.identity.business.name_en' => 'Business',
+			'reference_copy.identity.business.name_ar' => 'إدارة الأعمال',
+			'reference_copy.identity.accounting.name_en' => 'Accounting',
+			'reference_copy.identity.accounting.name_ar' => 'المحاسبة',
+			'reference_copy.identity.business_management.name_en' => 'Management',
+			'reference_copy.identity.business_management.name_ar' => 'إدارة الأعمال',
+			'reference_copy.identity.economics.name_en' => 'Economics',
+			'reference_copy.identity.economics.name_ar' => 'الاقتصاد',
+			'reference_copy.identity.marketing.name_en' => 'Marketing',
+			'reference_copy.identity.marketing.name_ar' => 'التسويق',
+			'reference_copy.identity.accounting_english.name_en' => 'Accounting (EN)',
+			'reference_copy.identity.accounting_english.name_ar' => 'برنامج المحاسبة (الإنجليزية)',
+			'reference_copy.identity.business_english.name_en' => 'Business (EN)',
+			'reference_copy.identity.business_english.name_ar' => 'برنامج إدارة الأعمال (الإنجليزية)',
+			'reference_copy.identity.dentistry.name_en' => 'Dentistry',
+			'reference_copy.identity.dentistry.name_ar' => 'طب الأسنان',
+			'reference_copy.identity.basic_dental_sciences.name_en' => 'Basic Dental',
+			'reference_copy.identity.basic_dental_sciences.name_ar' => 'العلوم الأساسية في طب الأسنان',
+			'reference_copy.identity.basic_medical_clinical_sciences.name_en' => 'Clinical Sciences',
+			'reference_copy.identity.basic_medical_clinical_sciences.name_ar' => 'العلوم الطبية والسريرية',
+			'reference_copy.identity.oral_maxillofacial_surgery.name_en' => 'Oral Surgery',
+			'reference_copy.identity.oral_maxillofacial_surgery.name_ar' => 'جراحة الفم والوجه والفكين',
+			'reference_copy.identity.orthodontics_pediatric_dentistry.name_en' => 'Orthodontics',
+			'reference_copy.identity.orthodontics_pediatric_dentistry.name_ar' => 'تقويم الأسنان وطب الأطفال',
+			'reference_copy.identity.periodontology_oral_medicine.name_en' => 'Periodontology',
+			'reference_copy.identity.periodontology_oral_medicine.name_ar' => 'طب أمراض اللثة والفم',
+			'reference_copy.identity.prosthodontics.name_en' => 'Prosthodontics',
+			'reference_copy.identity.prosthodontics.name_ar' => 'الاستعاضة الصناعية',
+			'reference_copy.identity.conservative_endodontics.name_en' => 'Endodontics',
+			'reference_copy.identity.conservative_endodontics.name_ar' => 'العلاج التحفظي وعلاج الجذور',
+			'reference_copy.identity.engineering.name_en' => 'Engineering',
+			'reference_copy.identity.engineering.name_ar' => 'الهندسة',
+			'reference_copy.identity.architectural_engineering.name_en' => 'Architecture',
+			'reference_copy.identity.architectural_engineering.name_ar' => 'الهندسة المعمارية',
+			'reference_copy.identity.basic_sciences_eng.name_en' => 'Basic Sciences',
+			'reference_copy.identity.basic_sciences_eng.name_ar' => 'العلوم الأساسية',
+			'reference_copy.identity.civil_engineering.name_en' => 'Civil Eng',
+			'reference_copy.identity.civil_engineering.name_ar' => 'الهندسة المدنية',
+			'reference_copy.identity.mechanical_engineering.name_en' => 'Mechanical Eng',
+			'reference_copy.identity.mechanical_engineering.name_ar' => 'الهندسة الميكانيكية',
+			'reference_copy.identity.electrical_engineering.name_en' => 'Electrical Eng',
+			'reference_copy.identity.electrical_engineering.name_ar' => 'الهندسة الكهربائية',
+			'reference_copy.identity.artificial_intelligence_engineering.name_en' => 'AI Eng',
+			'reference_copy.identity.artificial_intelligence_engineering.name_ar' => 'هندسة الذكاء الاصطناعي',
+			'reference_copy.identity.fine_arts.name_en' => 'Fine Arts',
+			'reference_copy.identity.fine_arts.name_ar' => 'الفنون الجميلة',
+			'reference_copy.identity.interior_design_architecture.name_en' => 'Interior Design',
+			'reference_copy.identity.interior_design_architecture.name_ar' => 'التصميم الداخلي والعمارة',
+			'reference_copy.identity.furniture_design_production.name_en' => 'Furniture Design',
+			'reference_copy.identity.furniture_design_production.name_ar' => 'تكنولوجيا تصميم وإنتاج الأثاث',
+			'reference_copy.identity.graphic_digital_arts.name_en' => 'Graphic Arts',
+			'reference_copy.identity.graphic_digital_arts.name_ar' => 'الجرافيك والفنون الرقمية',
+			'reference_copy.identity.animation_multimedia.name_en' => 'Animation',
+			'reference_copy.identity.animation_multimedia.name_ar' => 'الرسوم المتحركة والوسائط المتعددة',
+			'reference_copy.identity.medicine.name_en' => 'Medicine',
+			'reference_copy.identity.medicine.name_ar' => 'الطب البشري',
+			'reference_copy.identity.medical_education.name_en' => 'Med Education',
+			'reference_copy.identity.medical_education.name_ar' => 'التعليم الطبي',
+			'reference_copy.identity.histology_cell_biology.name_en' => 'Histology',
+			'reference_copy.identity.histology_cell_biology.name_ar' => 'علم الأنسجة وبيولوجيا الخلية',
+			'reference_copy.identity.human_anatomy_embryology.name_en' => 'Anatomy',
+			'reference_copy.identity.human_anatomy_embryology.name_ar' => 'التشريح البشري وعلم الأجنة',
+			'reference_copy.identity.medical_physiology.name_en' => 'Physiology',
+			'reference_copy.identity.medical_physiology.name_ar' => 'الفسيولوجيا الطبية',
+			'reference_copy.identity.medical_microbiology_immunology.name_en' => 'Microbiology',
+			'reference_copy.identity.medical_microbiology_immunology.name_ar' => 'الميكروبيولوجيا والمناعة',
+			'reference_copy.identity.forensic_medicine_toxicology.name_en' => 'Forensic',
+			'reference_copy.identity.forensic_medicine_toxicology.name_ar' => 'الطب الشرعي والسموم',
+			'reference_copy.identity.community_medicine_public_health.name_en' => 'Public Health',
+			'reference_copy.identity.community_medicine_public_health.name_ar' => 'طب المجتمع والصحة العامة',
+			'reference_copy.identity.biochemistry.name_en' => 'Biochemistry',
+			'reference_copy.identity.biochemistry.name_ar' => 'الكيمياء الحيوية',
+			_ => null,
+		} ?? switch (path) {
+			'reference_copy.identity.pathology.name_en' => 'Pathology',
+			'reference_copy.identity.pathology.name_ar' => 'الباثولوجيا (علم الأمراض)',
+			'reference_copy.identity.linguistics.name_en' => 'Linguistics',
+			'reference_copy.identity.linguistics.name_ar' => 'الألسن والترجمة',
+			'reference_copy.identity.english_program.name_en' => 'English',
+			'reference_copy.identity.english_program.name_ar' => 'برنامج اللغة الإنجليزية',
+			'reference_copy.identity.german_program.name_en' => 'German',
+			'reference_copy.identity.german_program.name_ar' => 'برنامج اللغة الألمانية',
+			'reference_copy.identity.chinese_program.name_en' => 'Chinese',
+			'reference_copy.identity.chinese_program.name_ar' => 'برنامج اللغة الصينية',
+			'reference_copy.identity.french_department.name_en' => 'French',
+			'reference_copy.identity.french_department.name_ar' => 'قسم اللغة الفرنسية',
+			'reference_copy.identity.translation_department.name_en' => 'Translation',
+			'reference_copy.identity.translation_department.name_ar' => 'قسم الترجمة',
+			'reference_copy.identity.pharmacy.name_en' => 'Pharmacy',
+			'reference_copy.identity.pharmacy.name_ar' => 'الصيدلة',
+			'reference_copy.identity.clinical_pharmacy.name_en' => 'Clinical Pharmacy',
+			'reference_copy.identity.clinical_pharmacy.name_ar' => 'الصيدلة الإكلينيكية',
+			'reference_copy.identity.pharmaceutical_chemistry.name_en' => 'Pharma Chem',
+			'reference_copy.identity.pharmaceutical_chemistry.name_ar' => 'الكيمياء الصيدلية',
+			'reference_copy.identity.pharmacology_biochemistry.name_en' => 'Pharmacology',
+			'reference_copy.identity.pharmacology_biochemistry.name_ar' => 'علم الأدوية والكيمياء الحيوية',
+			'reference_copy.identity.pharmacognosy.name_en' => 'Pharmacognosy',
+			'reference_copy.identity.pharmacognosy.name_ar' => 'العقاقير',
+			'reference_copy.identity.pharm_microbiology_immunology.name_en' => 'Microbiology',
+			'reference_copy.identity.pharm_microbiology_immunology.name_ar' => 'الميكروبيولوجيا والمناعة',
+			'reference_copy.identity.pharmaceutical_technology.name_en' => 'Pharma Tech',
+			'reference_copy.identity.pharmaceutical_technology.name_ar' => 'التكنولوجيا الصيدلية',
+			'reference_copy.identity.pharmacy_practice.name_en' => 'Pharmacy Practice',
+			'reference_copy.identity.pharmacy_practice.name_ar' => 'الممارسة الصيدلية',
+			'reference_copy.identity.physical_therapy.name_en' => 'Physical Therapy',
+			'reference_copy.identity.physical_therapy.name_ar' => 'العلاج الطبيعي',
+			'reference_copy.identity.pt_basic_sciences.name_en' => 'Basic Sciences',
+			'reference_copy.identity.pt_basic_sciences.name_ar' => 'العلوم الأساسية للعلاج الطبيعي',
+			'reference_copy.identity.biomechanics.name_en' => 'Biomechanics',
+			'reference_copy.identity.biomechanics.name_ar' => 'الميكانيكا الحيوية',
+			'reference_copy.identity.pt_internal_medicine.name_en' => 'Internal Med',
+			'reference_copy.identity.pt_internal_medicine.name_ar' => 'العلاج الطبيعي للباطنة والمسنين',
+			'reference_copy.identity.pt_womens_health.name_en' => 'Womens Health',
+			'reference_copy.identity.pt_womens_health.name_ar' => 'العلاج الطبيعي لصحة المرأة',
+			'reference_copy.identity.pt_surgery_dermatology.name_en' => 'Surgery/Derma',
+			'reference_copy.identity.pt_surgery_dermatology.name_ar' => 'العلاج الطبيعي للجراحة والجلدية',
+			'reference_copy.identity.pt_orthopedics.name_en' => 'Orthopedics',
+			'reference_copy.identity.pt_orthopedics.name_ar' => 'العلاج الطبيعي للعظام',
+			'reference_copy.identity.pt_neurology.name_en' => 'Neurology',
+			'reference_copy.identity.pt_neurology.name_ar' => 'العلاج الطبيعي للجهاز العصبي',
+			'reference_copy.identity.pt_pediatrics.name_en' => 'Pediatrics',
+			'reference_copy.identity.pt_pediatrics.name_ar' => 'العلاج الطبيعي للأطفال',
+			'reference_copy.identity.ai.name_en' => 'Artificial Intelligence',
+			'reference_copy.identity.ai.name_ar' => 'الذكاء الاصطناعي',
+			'reference_copy.identity.ai_biomedical_computing.name_en' => 'Biomedical AI',
+			'reference_copy.identity.ai_biomedical_computing.name_ar' => 'الحوسبة الحيوية الطبية',
+			'reference_copy.identity.ai_cybersecurity.name_en' => 'Cyber Security',
+			'reference_copy.identity.ai_cybersecurity.name_ar' => 'الأمن السيبراني الذكي',
+			'reference_copy.identity.ai_data_science.name_en' => 'Data Science',
+			'reference_copy.identity.ai_data_science.name_ar' => 'الذكاء الاصطناعي وعلوم البيانات',
+			'reference_copy.identity.ai_robotics.name_en' => 'Robotics',
+			'reference_copy.identity.ai_robotics.name_ar' => 'الذكاء الاصطناعي للروبوتات',
+			'reference_copy.identity.ai_smart_systems.name_en' => 'Smart Systems',
+			'reference_copy.identity.ai_smart_systems.name_ar' => 'الأنظمة الذكية',
+			'academic_catalog.title' => 'الدليل الأكاديمي',
+			'academic_catalog.departments' => 'الأقسام',
+			'academic_catalog.programs' => 'التخصصات والبرامج',
+			'academic_catalog.department' => 'قسم علمي',
+			'academic_catalog.program' => 'برنامج أكاديمي',
+			'academic_catalog.specialization' => 'تخصص',
+			'academic_catalog.track' => 'مسار أكاديمي',
+			'academic_catalog.faculties' => 'الكليات',
+			'academic_catalog.placeholder' => 'صورة توضيحية مؤقتة',
+			'academic_catalog.local_notice' => 'تصفح المعلومات الأكاديمية المنشورة. لا يؤكد الدليل القبول الحالي ولا يغير القيد الدراسي.',
+			'academic_catalog.unconfirmed' => 'تفاصيل لم يتم التحقق منها بعد',
+			'academic_catalog.empty_departments' => 'لا تتوفر معلومات موثقة عن الأقسام حتى الآن.',
+			'academic_catalog.empty_programs' => 'لا تتوفر معلومات موثقة عن التخصصات أو البرامج لهذا الاختيار.',
+			'academic_catalog.no_results' => 'لا توجد نتائج أكاديمية مطابقة.',
+			'academic_catalog.sources' => 'المصادر الأكاديمية',
+			'academic_catalog.faculty_parent' => 'الكلية',
+			'academic_catalog.department_parent' => 'القسم المشرف',
+			'academic_catalog.overview' => 'نظرة عامة',
+			'academic_catalog.curriculum' => 'الخطة والتفاصيل الأكاديمية',
+			'academic_catalog.curriculum_missing' => 'لا تتوفر في دليل التصفح خطة دراسية أو متطلبات مقررات أو تفاصيل تشغيلية تم التحقق منها.',
+			'academic_catalog.documented' => 'موثق في المصدر',
+			'academic_catalog.historical' => 'لائحة تاريخية؛ الإتاحة الحالية غير مؤكدة',
+			'academic_catalog.admissionListed' => 'مدرج في القبول؛ التشغيل غير مؤكد',
+			'academic_catalog.structureUnconfirmed' => 'الهيكل الأكاديمي يحتاج إلى تأكيد',
+			'academic_catalog.view_directory' => 'فتح الدليل',
+			'academic_catalog.faculty_programs' => 'تصفح جميع برامج الكلية',
+			'academic_catalog.source_local' => 'لائحة أكاديمية قدمها المستخدم',
+			'academic_catalog.relationship' => 'الارتباط الأكاديمي',
+			'academic_catalog.notes.nursing_unknown' => 'كلية التمريض مدرجة في قائمة القبول. لم يتم تأكيد أسماء الأقسام أو البرامج أو الحالة التشغيلية.',
+			'academic_catalog.notes.engineering_structure' => 'تختلف تقسيمات الأقسام بين المصادر الرسمية للهندسة. يتبع هذا المجال قائمة الأقسام، ويحتاج تقسيم إعلان التوظيف الأحدث إلى تأكيد.',
+			'academic_catalog.notes.business_offerings' => 'تعرض التخصصات الدراسية المنشورة. لم يتم التحقق بشكل مستقل من القبول أو التشغيل الحالي لكل تخصص.',
+			'academic_catalog.notes.regulation_supervision' => 'إشراف القسم موثق في اللائحة المقدمة لعام 2024، الصفحة 5. لا يؤكد ذلك القبول الحالي.',
+			'academic_catalog.notes.arts_offerings' => 'توثق صفحة الدرجات هذا البرنامج، بينما تعرض الأسئلة الشائعة عددًا أقل من البرامج النشطة. يلزم تأكيد التشغيل الحالي.',
+			'academic_catalog.notes.spanish_offering' => 'تظهر اللغة الإسبانية في خيارات التقديم لعام 2026–2027. لم يتم تأكيد الارتباط بقسم رسمي أو التفاصيل التشغيلية.',
+			'academic_catalog.notes.arabic_department' => 'تظهر العربية كاسم قسم في دليل أعضاء هيئة التدريس. لم يتم تأكيد وضعه كقسم رسمي أو وجود برنامج دراسي له.',
+			'resource_errors.unauthorized' => 'تعذر التحقق من تسجيل الدخول. يرجى تسجيل الدخول مرة أخرى.',
+			'resource_errors.forbidden' => 'ليس لديك إذن لإكمال هذا الإجراء.',
+			'resource_errors.notFound' => 'تعذر العثور على المعلومات المطلوبة.',
+			'resource_errors.validation' => 'بعض المعلومات غير صحيحة. راجعها وحاول مجددًا.',
+			'resource_errors.conflict' => 'يتعارض هذا التغيير مع السجل الحالي. حدّث الصفحة وحاول مجددًا.',
+			'resource_errors.network' => 'حدث خطأ في الشبكة. تحقق من الاتصال وحاول مجددًا.',
+			'resource_errors.rateLimited' => 'طلبات كثيرة جدًا. انتظر قليلًا وحاول مجددًا.',
+			'resource_errors.server' => 'الخدمة غير متاحة مؤقتًا. حاول مجددًا لاحقًا.',
+			'resource_errors.unknown' => 'حدث خطأ. يرجى المحاولة مجددًا.',
+			'resource_errors.invalid_repository' => ({required Object label}) => 'معرّف ${label} في المستودع غير صالح.',
+			'resource_errors.invalid_limit' => 'حد النتائج غير صالح.',
+			'resource_errors.invalid_page' => 'نطاق الصفحة غير صالح.',
+			'resource_errors.record_missing' => 'تعذر العثور على السجل المطلوب.',
+			'resource_errors.invalid_link_duration' => 'مدة رابط الملف غير صالحة.',
+			'resource_errors.course_file_unavailable' => 'ملف المقرر هذا غير متاح.',
+			'resource_errors.upload_failed' => 'تعذر إكمال رفع الملف.',
+			'resource_errors.unknown_name' => 'غير معروف',
+			'resource_errors.identifier_table' => 'الجدول',
+			'resource_errors.identifier_filter_column' => 'عمود التصفية',
+			'resource_errors.identifier_order_column' => 'عمود الترتيب',
+			'resource_errors.identifier_storage_bucket' => 'حاوية التخزين',
+			'registration_failures.registrationClosed' => 'التسجيل مغلق.',
+			'registration_failures.priorityWindowNotOpen' => 'لم يبدأ التسجيل ذي الأولوية بعد.',
+			'registration_failures.prerequisiteMissing' => 'لم يتحقق متطلب سابق مطلوب.',
+			'registration_failures.belowMinimumCredits' => 'اختر 9 ساعات معتمدة على الأقل.',
+			'registration_failures.aboveMaximumCredits' => 'تتجاوز المقررات المختارة الحد المسموح لساعاتك المعتمدة.',
+			'registration_failures.sectionFull' => 'لا توجد أماكن متبقية في هذه الشعبة.',
+			'registration_failures.groupMismatch' => 'المجموعة الرئيسية المختارة لم تعد متاحة.',
+			'registration_failures.sectionMismatch' => 'الشعبة المختارة لم تعد متاحة.',
+			'registration_failures.scheduleConflict' => 'يحتوي الجدول المنشور على تعارض. تواصل مع شؤون الطلاب.',
+			'registration_failures.alreadyRegistered' => 'تم تثبيت تسجيلك لهذا الفصل الدراسي بالفعل.',
+			'registration_failures.courseUnavailable' => 'مقرر واحد أو أكثر من المقررات المختارة غير متاح.',
+			'registration_failures.unauthorized' => 'يرجى تسجيل الدخول مجددًا للمتابعة.',
+			'registration_failures.forbidden' => 'ليس لديك إذن لإكمال التسجيل.',
+			'registration_failures.conflict' => 'تغير التسجيل. حدّث الصفحة وراجع اختيارك.',
+			'registration_failures.network' => 'تحقق من اتصالك وحاول مجددًا.',
+			'registration_failures.unknown' => 'تعذر إكمال التسجيل. حاول مجددًا.',
 			_ => null,
 		};
 	}

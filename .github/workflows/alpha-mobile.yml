@@ -1,0 +1,73 @@
+name: Horus Mobile Alpha
+
+on:
+  push:
+    branches: ['release/*-alpha.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mobile-alpha-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: 3.47.6
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: dart run slang
+      - run: git diff --exit-code -- lib/core/i18n
+      - run: flutter analyze --no-pub
+      - run: dart run custom_lint
+      - run: dart run tool/check_design_resources.dart
+      - run: flutter test --no-pub
+
+  ios-unsigned:
+    name: Build unsigned iOS device application
+    needs: verify
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
+        with:
+          flutter-version: 3.47.6
+          channel: stable
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - name: Build unsigned release for physical iOS devices
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          test -n "$SUPABASE_URL"
+          test -n "$SUPABASE_PUBLISHABLE_KEY"
+          flutter build ios --release --no-codesign --build-name=1.0.0 --build-number=2 \
+            --dart-define="SUPABASE_URL=$SUPABASE_URL" \
+            --dart-define="SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY" \
+            --dart-define="COMMIT_HASH=$GITHUB_SHA" \
+            --dart-define="BUILD_FINGERPRINT=alpha-${GITHUB_RUN_NUMBER}" \
+            --dart-define="APP_VERSION=1.0.0-alpha.1"
+      - name: Package unsigned device app
+        run: |
+          mkdir -p dist
+          ditto -c -k --keepParent build/ios/iphoneos/Runner.app dist/horus-ios-unsigned-v1.0.0-alpha.1.zip
+          shasum -a 256 dist/horus-ios-unsigned-v1.0.0-alpha.1.zip > dist/ios-SHA256SUMS.txt
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: horus-ios-unsigned
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14

@@ -1,12 +1,14 @@
+import 'package:horus/features/academic/academic.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/router/back_navigation.dart';
-import 'package:horus/features/academic/data/repositories/professor_repository.dart';
-import 'package:horus/features/institutional/data/models/institutional_models.dart';
-import 'package:horus/features/profiles/data/models/directory_profile_model.dart';
-import 'package:horus/features/profiles/data/repositories/profile_directory_repository.dart';
+import 'package:horus/features/institutional/institutional.dart';
+import 'package:horus/features/profiles/profiles.dart';
 import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/features/colleges/presentation/catalog/academic_catalog_widgets.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
@@ -27,86 +29,100 @@ class DepartmentDetailScreen extends ConsumerWidget {
     final isArabic = t.$meta.locale.languageCode == 'ar';
     final name = isArabic ? department.nameAr : department.nameEn;
     final description = isArabic
-        ? department.descriptionAr
-        : department.descriptionEn;
+        ? department.descriptionAr ?? department.descriptionEn
+        : department.descriptionEn ?? department.descriptionAr;
     final theme = Theme.of(context);
-
-    return Scaffold(
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 960),
-          child: CustomScrollView(
-            slivers: [
-              SliverAppBar(
-                pinned: true,
-                leading: IconButton(
-                  tooltip: t.shared.back,
-                  onPressed: () => context.backToHorus(),
-                  icon: const Icon(LucideIcons.arrowLeft),
-                ),
-                title: Text(name),
-              ),
-              SliverPadding(
-                padding: const EdgeInsetsDirectional.fromSTEB(24, 16, 24, 32),
-                sliver: SliverList.list(
-                  children: [
-                    Text(
-                      t.extracted.description,
-                      style: theme.textTheme.titleLarge,
-                    ),
-                    const SizedBox(height: 12),
-                    AppCard(
-                      variant: AppCardVariant.academic,
-                      child: Text(
-                        description?.trim().isNotEmpty == true
-                            ? description!
-                            : t.academic.no_data,
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          color: description?.trim().isNotEmpty == true
-                              ? theme.colorScheme.onSurface
-                              : theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
-                    if (department.building != null ||
-                        department.floor != null) ...[
-                      const SizedBox(height: 24),
-                      AppCard(
-                        variant: AppCardVariant.standard,
-                        child: Wrap(
-                          spacing: 28,
-                          runSpacing: 12,
-                          children: [
-                            if (department.building != null)
-                              _DetailValue(
-                                label: t.extracted.building,
-                                value: department.building!,
-                              ),
-                            if (department.floor != null)
-                              _DetailValue(
-                                label: t.schedule.floor,
-                                value: department.floor.toString(),
-                              ),
-                          ],
-                        ),
-                      ),
-                    ],
-                    const SizedBox(height: 24),
-                    Text(
-                      t.colleges.details.head_of_dept,
-                      style: theme.textTheme.titleLarge,
-                    ),
-                    const SizedBox(height: 12),
-                    _DepartmentHeadCard(
-                      headId: department.headId,
-                      color: color,
-                    ),
-                  ],
-                ),
-              ),
-            ],
+    final hasBuilding = department.building?.trim().isNotEmpty == true;
+    final overview = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (description?.trim().isNotEmpty == true) ...[
+          Text(t.extracted.description, style: theme.textTheme.titleLarge),
+          const SizedBox(height: AppSpacing.sm),
+          HorusCard(
+            child: Text(description!, style: theme.textTheme.bodyLarge),
           ),
+        ],
+        if (hasBuilding || department.floor != null) ...[
+          const SizedBox(height: AppSpacing.md),
+          HorusCard(
+            child: Wrap(
+              spacing: AppSpacing.xl,
+              runSpacing: AppSpacing.md,
+              children: [
+                if (hasBuilding)
+                  _DetailValue(
+                    label: t.extracted.building,
+                    value: department.building!,
+                  ),
+                if (department.floor != null)
+                  _DetailValue(
+                    label: t.schedule.floor,
+                    value: department.floor.toString(),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+    final leadership = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          t.colleges.details.head_of_dept,
+          style: theme.textTheme.titleLarge,
         ),
+        const SizedBox(height: AppSpacing.sm),
+        _DepartmentHeadCard(
+          headId: department.headId,
+          color: theme.colorScheme.primary,
+        ),
+      ],
+    );
+    return HorusPageScaffold(
+      appBar: AppBar(
+        title: Text(t.extracted.scientific_departments),
+        leading: BackButton(onPressed: () => context.backToHorus()),
+      ),
+      body: ListView(
+        children: [
+          AcademicCatalogHero(
+            facultyId: department.collegeId,
+            entityId: department.id,
+            preview: true,
+            fallbackIcon: Icons.account_tree_outlined,
+            title: name,
+            subtitle: department.code?.trim().isNotEmpty == true
+                ? department.code!
+                : t.colleges.details.departments,
+          ),
+          const SizedBox(height: AppSpacing.lg),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              if (constraints.maxWidth >= 1000 &&
+                  MediaQuery.textScalerOf(context).scale(16) <= 24) {
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 2, child: overview),
+                    const SizedBox(width: AppSpacing.lg),
+                    if (department.headId != null) Expanded(child: leadership),
+                  ],
+                );
+              }
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  overview,
+                  const SizedBox(height: AppSpacing.lg),
+                  if (department.headId != null) leadership,
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: AppSpacing.lg),
+        ],
       ),
     );
   }
@@ -234,13 +250,13 @@ class _HeadIdentity extends ConsumerWidget {
               child: CircularProgressIndicator(strokeWidth: 2),
             ),
             error: (error, stackTrace) => const SizedBox.shrink(),
-            data: (rating) => Row(
-              mainAxisSize: MainAxisSize.min,
+            data: (rating) => Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Icon(LucideIcons.star, size: 18, color: color),
-                const SizedBox(width: 6),
                 Text('$rating / 5', style: theme.textTheme.bodyMedium),
-                const SizedBox(width: 6),
                 Text(
                   t.academic.rating,
                   style: theme.textTheme.bodySmall?.copyWith(

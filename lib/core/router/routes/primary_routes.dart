@@ -7,6 +7,7 @@ import 'package:horus/features/messaging/presentation/screens/conversation_list_
 import 'package:horus/features/messaging/presentation/screens/conversation_thread_screen.dart';
 import 'package:horus/features/navigation/presentation/screens/domain_landing_screen.dart';
 import 'package:horus/features/university/presentation/screens/university_home_screen.dart';
+import 'package:horus/features/onboarding/presentation/screens/colleges_screen.dart';
 
 final List<StatefulShellBranch> horusPrimaryBranches = [
   StatefulShellBranch(
@@ -92,6 +93,16 @@ final List<StatefulShellBranch> horusPrimaryBranches = [
       GoRoute(
         path: '/more',
         builder: (context, state) => const ProfileMoreLandingScreen(),
+      ),
+    ],
+  ),
+  StatefulShellBranch(
+    restorationScopeId: 'horus-colleges',
+    routes: [
+      GoRoute(
+        path: '/colleges-selection',
+        builder: (_, _) =>
+            const CollegesScreen(isOnboarding: false, showSpotlight: true),
       ),
     ],
   ),

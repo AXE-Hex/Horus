@@ -1,9 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final conversationRepositoryProvider = Provider<ConversationRepository>(
-  (ref) => ConversationRepository(Supabase.instance.client),
+  (ref) => ConversationRepository(ref.watch(supabaseClientProvider)),
 );
 
 class ConversationRepository {
@@ -70,7 +71,15 @@ class ConversationRepository {
     String conversationId, {
     int limit = 50,
     DateTime? before,
+    String? beforeId,
   }) async {
+    if (beforeId != null &&
+        (before == null ||
+            !RegExp(
+              r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+            ).hasMatch(beforeId))) {
+      throw ArgumentError('Invalid message cursor.');
+    }
     if (limit < 1 || limit > 100) {
       throw ArgumentError('Message page is out of range.');
     }
@@ -80,7 +89,12 @@ class ConversationRepository {
         .eq('conversation_id', conversationId)
         .isFilter('deleted_at', null);
     if (before != null) {
-      query = query.lt('created_at', before.toUtc().toIso8601String());
+      final timestamp = before.toUtc().toIso8601String();
+      query = beforeId == null
+          ? query.lt('created_at', timestamp)
+          : query.or(
+              'created_at.lt.$timestamp,and(created_at.eq.$timestamp,id.lt.$beforeId)',
+            );
     }
 
     final response = await query

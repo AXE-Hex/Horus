@@ -1,17 +1,22 @@
+import 'package:horus/features/feed/data/models/post_mapper.dart';
 import 'dart:io';
+import 'dart:typed_data';
+import 'package:horus/core/config/supabase_client.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:horus/features/feed/domain/models/post_model.dart';
 import 'package:path/path.dart' as p;
+import 'package:uuid/uuid.dart';
 
 final postRepositoryProvider = Provider((ref) {
-  return PostRepository(Supabase.instance.client);
+  return PostRepository(ref.watch(supabaseClientProvider));
 });
 
 String postMediaObjectPath({
   required String userId,
   required DateTime timestamp,
   required String extension,
+  String? uniqueSuffix,
 }) {
   final normalizedExtension = extension.toLowerCase();
   final suffix = normalizedExtension.isEmpty
@@ -19,7 +24,10 @@ String postMediaObjectPath({
       : normalizedExtension.startsWith('.')
       ? normalizedExtension
       : '.$normalizedExtension';
-  return '$userId/${timestamp.millisecondsSinceEpoch}$suffix';
+  final uniquePart = uniqueSuffix == null || uniqueSuffix.isEmpty
+      ? ''
+      : '-$uniqueSuffix';
+  return '$userId/${timestamp.millisecondsSinceEpoch}$uniquePart$suffix';
 }
 
 class PostRepository {
@@ -28,7 +36,17 @@ class PostRepository {
 
   PostRepository(this._supabase);
 
-  Future<List<PostModel>> getFeed({int limit = 20, int offset = 0}) async {
+  Future<List<PostModel>> getFeed({int limit = 20, int offset = 0}) =>
+      _getFeed(limit: limit, offset: offset, announcementsOnly: false);
+
+  Future<List<PostModel>> getAnnouncements({int limit = 20, int offset = 0}) =>
+      _getFeed(limit: limit, offset: offset, announcementsOnly: true);
+
+  Future<List<PostModel>> _getFeed({
+    required int limit,
+    required int offset,
+    required bool announcementsOnly,
+  }) async {
     final userId = _supabase.auth.currentUser?.id;
 
     var query = _supabase.from('posts').select('''
@@ -38,6 +56,8 @@ class PostRepository {
           departments(name_en, name_ar),
           post_likes(user_id)
         ''');
+
+    if (announcementsOnly) query = query.eq('type', 'announcement');
 
     final response = await query
         .order('created_at', ascending: false)
@@ -89,7 +109,7 @@ class PostRepository {
         .range(offset, offset + limit - 1);
 
     return (response as List<dynamic>)
-        .map((e) => CommentModel.fromJson(e as Map<String, dynamic>))
+        .map((e) => CommentMapper.fromJson(e as Map<String, dynamic>))
         .toList();
   }
 
@@ -110,7 +130,7 @@ class PostRepository {
         .select('*, profiles(full_name, avatar_url)')
         .single();
 
-    return CommentModel.fromJson(response);
+    return CommentMapper.fromJson(response);
   }
 
   Future<void> deleteComment(String commentId) async {
@@ -157,10 +177,78 @@ class PostRepository {
       userId: userId,
       timestamp: DateTime.now(),
       extension: ext,
+      uniqueSuffix: const Uuid().v4(),
     );
 
     await _supabase.storage.from('post_media').upload(path, file);
 
+    return path;
+  }
+
+  Future<void> deleteUploadedMedia(Iterable<String> paths) async {
+    final userId = _supabase.auth.currentUser?.id;
+    if (userId == null) {
+      throw StateError('Authentication is required to remove post media.');
+    }
+    final ownedPaths = paths
+        .where((path) => path.startsWith('$userId/'))
+        .toSet()
+        .toList(growable: false);
+    if (ownedPaths.isNotEmpty) {
+      await _supabase.storage.from('post_media').remove(ownedPaths);
+    }
+  }
+
+  Future<String> uploadMediaBytes(
+    Uint8List bytes, {
+    required String fileName,
+    String? contentType,
+  }) async {
+    final userId = _supabase.auth.currentUser?.id;
+    if (userId == null) {
+      throw StateError('Authentication is required to upload post media.');
+    }
+    final extension = p.extension(fileName).toLowerCase();
+    final inferredContentType = switch (extension) {
+      '.jpg' || '.jpeg' => 'image/jpeg',
+      '.png' => 'image/png',
+      '.webp' => 'image/webp',
+      '.gif' => 'image/gif',
+      '.mp4' || '.m4v' => 'video/mp4',
+      '.webm' => 'video/webm',
+      '.mov' => 'video/quicktime',
+      _ => null,
+    };
+    const supportedContentTypes = {
+      'image/jpeg',
+      'image/png',
+      'image/webp',
+      'image/gif',
+      'video/mp4',
+      'video/webm',
+      'video/quicktime',
+    };
+    final resolvedContentType =
+        inferredContentType ??
+        (supportedContentTypes.contains(contentType) ? contentType : null);
+    if (resolvedContentType == null) {
+      throw UnsupportedError('The selected post media format is unsupported.');
+    }
+    final path = postMediaObjectPath(
+      userId: userId,
+      timestamp: DateTime.now(),
+      extension: RegExp(r'^\.[a-z0-9]{1,10}$').hasMatch(extension)
+          ? extension
+          : '',
+      uniqueSuffix: const Uuid().v4(),
+    );
+    await _supabase.storage
+        .from('post_media')
+        .uploadBinary(
+          path,
+          bytes,
+          fileOptions: FileOptions(contentType: resolvedContentType),
+        );
     return path;
   }
 
@@ -212,7 +300,7 @@ class PostRepository {
       }
     }
     row['media_urls'] = signedUrls;
-    return PostModel.fromJson(row);
+    return PostMapper.fromJson(row);
   }
 
   String? _postMediaPath(String value) {

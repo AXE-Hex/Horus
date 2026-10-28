@@ -1,3 +1,6 @@
+import 'package:horus/features/academic/presentation/providers/department_projects_provider.dart';
+import 'package:horus/core/theme/horus_theme_extensions.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -14,24 +17,7 @@ import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:horus/features/academic/data/repositories/academic_repository.dart';
-import 'package:horus/features/institutional/data/models/institutional_models.dart';
-
-final departmentProjectsProvider = FutureProvider.autoDispose
-    .family<
-      List<DepartmentProjectModel>,
-      ({String userId, String departmentId})
-    >((ref, identity) async {
-      final auth = ref.watch(authControllerProvider);
-      if (!canAccessRouteForState('/specialization-projects', auth) ||
-          auth.user?.id != identity.userId ||
-          auth.profile?.departmentId != identity.departmentId) {
-        return [];
-      }
-      return await ref
-          .read(academicRepositoryProvider)
-          .getDepartmentProjects(identity.departmentId);
-    });
+import 'package:horus/features/institutional/institutional.dart';
 
 class SpecializationProjectsScreen extends ConsumerWidget {
   const SpecializationProjectsScreen({super.key});
@@ -55,17 +41,20 @@ class SpecializationProjectsScreen extends ConsumerWidget {
             expandedHeight: 120,
             floating: true,
             pinned: true,
-            backgroundColor: Colors.transparent,
+            backgroundColor: AppColors.transparent,
             elevation: 0,
             leading: IconButton(
-              icon: const Icon(LucideIcons.arrowLeft, color: Colors.white),
+              icon: Icon(
+                LucideIcons.arrowLeft,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
               onPressed: () => context.backToHorus(),
             ),
             title: Text(
               t.academic.specialization_projects,
               style: GoogleFonts.outfit(
                 fontWeight: FontWeight.bold,
-                color: Colors.white,
+                color: Theme.of(context).colorScheme.onSurface,
               ),
             ),
             centerTitle: true,
@@ -95,17 +84,20 @@ class SpecializationProjectsScreen extends ConsumerWidget {
           expandedHeight: 120,
           floating: true,
           pinned: true,
-          backgroundColor: Colors.transparent,
+          backgroundColor: AppColors.transparent,
           elevation: 0,
           leading: IconButton(
-            icon: const Icon(LucideIcons.arrowLeft, color: Colors.white),
+            icon: Icon(
+              LucideIcons.arrowLeft,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
             onPressed: () => context.backToHorus(),
           ),
           title: Text(
             t.academic.specialization_projects,
             style: GoogleFonts.outfit(
               fontWeight: FontWeight.bold,
-              color: Colors.white,
+              color: Theme.of(context).colorScheme.onSurface,
             ),
           ),
           centerTitle: true,
@@ -183,11 +175,11 @@ class SpecializationProjectsScreen extends ConsumerWidget {
                             style: GoogleFonts.outfit(
                               fontSize: 18,
                               fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                              color: Theme.of(context).colorScheme.onSurface,
                             ),
                           ),
                         ),
-                        _buildStatusBadge(status, isArabic),
+                        _buildStatusBadge(context, status, isArabic),
                       ],
                     ),
                     const SizedBox(height: 12),
@@ -195,7 +187,7 @@ class SpecializationProjectsScreen extends ConsumerWidget {
                       description ?? '',
                       style: GoogleFonts.inter(
                         fontSize: 14,
-                        color: Colors.white70,
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
                         height: 1.5,
                       ),
                     ),
@@ -205,7 +197,7 @@ class SpecializationProjectsScreen extends ConsumerWidget {
                         Icon(
                           LucideIcons.calendar,
                           size: 16,
-                          color: Colors.white38,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
                         ),
                         const SizedBox(width: 8),
                         Text(
@@ -213,7 +205,9 @@ class SpecializationProjectsScreen extends ConsumerWidget {
                             project.createdAt.toIso8601String(),
                           ).toLocal().toString().split(' ')[0],
                           style: GoogleFonts.shareTechMono(
-                            color: Colors.white38,
+                            color: Theme.of(
+                              context,
+                            ).colorScheme.onSurfaceVariant,
                             fontSize: 12,
                           ),
                         ),
@@ -248,25 +242,25 @@ class SpecializationProjectsScreen extends ConsumerWidget {
     );
   }
 
-  Widget _buildStatusBadge(String status, bool isArabic) {
-    Color color = Colors.blue;
+  Widget _buildStatusBadge(BuildContext context, String status, bool isArabic) {
+    Color color = HorusSemanticColors.of(context).info;
     String text = status;
 
     switch (status) {
       case 'active':
-        color = Colors.greenAccent;
+        color = HorusSemanticColors.of(context).success;
         text = t.extracted.active;
         break;
       case 'completed':
-        color = Colors.blueAccent;
+        color = HorusSemanticColors.of(context).info;
         text = t.extracted.completed;
         break;
       case 'paused':
-        color = Colors.orangeAccent;
+        color = HorusSemanticColors.of(context).warning;
         text = t.extracted.paused;
         break;
       case 'cancelled':
-        color = Colors.redAccent;
+        color = HorusSemanticColors.of(context).danger;
         text = t.extracted.cancelled;
         break;
     }

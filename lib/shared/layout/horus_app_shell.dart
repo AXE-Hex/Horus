@@ -1,11 +1,13 @@
+import 'package:horus/core/theme/app_colors.dart';
+import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:horus/core/theme/app_layout.dart';
-import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/utils/responsive_helper.dart';
 import 'package:horus/core/navigation/horus_primary_destination.dart';
 import 'package:horus/shared/layout/horus_destination.dart';
+import 'package:horus/shared/layout/horus_sidebar.dart';
 
-/// Adaptive five-domain navigation and workspace frame for Horus.
+/// Adaptive navigation and workspace frame; compact routes have their own projection.
 class HorusAppShell extends StatelessWidget {
   const HorusAppShell({
     super.key,
@@ -17,6 +19,12 @@ class HorusAppShell extends StatelessWidget {
     this.appBar,
     this.detailPane,
     this.floatingActionButton,
+    this.utilityDestinations = const [],
+    this.onUtilitySelected,
+    this.utilitySelectedRoute,
+    this.compactDestinations,
+    this.compactSelectedRoute,
+    this.onCompactDestinationSelected,
   }) : primarySelectedDestination = null,
        onPrimaryDestinationSelected = null,
        assert(destinations.length <= 5);
@@ -31,6 +39,12 @@ class HorusAppShell extends StatelessWidget {
     this.appBar,
     this.detailPane,
     this.floatingActionButton,
+    this.utilityDestinations = const [],
+    this.onUtilitySelected,
+    this.utilitySelectedRoute,
+    this.compactDestinations,
+    this.compactSelectedRoute,
+    this.onCompactDestinationSelected,
   }) : destinations = const [],
        selectedIndex = 0,
        onDestinationSelected = null,
@@ -46,12 +60,18 @@ class HorusAppShell extends StatelessWidget {
   final PreferredSizeWidget? appBar;
   final Widget? detailPane;
   final Widget? floatingActionButton;
+  final List<HorusDestination> utilityDestinations;
+  final ValueChanged<String>? onUtilitySelected;
+  final String? utilitySelectedRoute;
+  final List<HorusDestination>? compactDestinations;
+  final String? compactSelectedRoute;
+  final ValueChanged<String>? onCompactDestinationSelected;
 
   @override
   Widget build(BuildContext context) {
     final destinations = primarySelectedDestination == null
         ? this.destinations
-        : HorusPrimaryDestination.values
+        : primaryNavigationOrder
               .map(
                 (destination) => HorusDestination(
                   route: destination.location,
@@ -62,16 +82,30 @@ class HorusAppShell extends StatelessWidget {
                 ),
               )
               .toList(growable: false);
-    final selectedIndex =
-        primarySelectedDestination?.index ?? this.selectedIndex;
+    final selectedIndex = (primarySelectedDestination == null
+        ? this.selectedIndex
+        : primaryNavigationOrder.indexOf(primarySelectedDestination!));
     void onSelected(int index) {
       if (index < 0 || index >= destinations.length) return;
       if (primarySelectedDestination != null) {
-        onPrimaryDestinationSelected?.call(
-          HorusPrimaryDestination.values[index],
-        );
+        onPrimaryDestinationSelected?.call(primaryNavigationOrder[index]);
       } else {
         onDestinationSelected?.call(index);
+      }
+    }
+
+    final adaptiveDestinations = [...destinations, ...utilityDestinations];
+    final utilityIndex = utilityDestinations.indexWhere(
+      (item) => item.route == utilitySelectedRoute,
+    );
+    final adaptiveSelectedIndex = utilityIndex < 0
+        ? selectedIndex
+        : destinations.length + utilityIndex;
+    void onAdaptiveSelected(int index) {
+      if (index < destinations.length) {
+        onSelected(index);
+      } else if (index < adaptiveDestinations.length) {
+        onUtilitySelected?.call(adaptiveDestinations[index].route);
       }
     }
 
@@ -80,19 +114,41 @@ class HorusAppShell extends StatelessWidget {
         final windowClass = ResponsiveHelper.windowClassForWidth(
           constraints.maxWidth,
         );
+        final compactItems = compactDestinations ?? adaptiveDestinations;
+        final compactIndex = compactDestinations == null
+            ? adaptiveSelectedIndex
+            : compactItems.indexWhere(
+                (item) => item.route == compactSelectedRoute,
+              );
+        void onCompactSelected(int index) {
+          if (compactDestinations == null) {
+            onAdaptiveSelected(index);
+          } else {
+            onCompactDestinationSelected?.call(compactItems[index].route);
+          }
+        }
+
+        if (constraints.maxWidth < 900 && constraints.maxHeight < 500) {
+          return _buildCompact(
+            context,
+            compactItems,
+            compactIndex,
+            onCompactSelected,
+          );
+        }
         return switch (windowClass) {
           HorusWindowClass.compact => _buildCompact(
             context,
-            destinations,
-            selectedIndex,
-            onSelected,
+            compactItems,
+            compactIndex,
+            onCompactSelected,
           ),
           HorusWindowClass.medium => _buildRail(
             context,
             constraints.maxWidth,
-            destinations,
-            selectedIndex,
-            onSelected,
+            adaptiveDestinations,
+            adaptiveSelectedIndex,
+            onAdaptiveSelected,
           ),
           HorusWindowClass.expanded => _buildExpanded(
             context,
@@ -122,25 +178,72 @@ class HorusAppShell extends StatelessWidget {
     appBar: appBar,
     body: workspace,
     floatingActionButton: floatingActionButton,
-    bottomNavigationBar: destinations.isEmpty
+    bottomNavigationBar:
+        destinations.isEmpty || MediaQuery.viewInsetsOf(context).bottom > 0
         ? null
-        : SafeArea(
-            top: false,
-            child: NavigationBar(
-              height: AppLayout.navigationHeight,
-              selectedIndex: _safeSelectedIndex(destinations, selectedIndex),
-              onDestinationSelected: onSelected,
-              labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-              destinations: [
-                for (final destination in destinations)
-                  NavigationDestination(
-                    icon: Icon(destination.icon),
-                    selectedIcon: Icon(
-                      destination.selectedIcon ?? destination.icon,
+        : DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border(
+                top: BorderSide(
+                  color: Theme.of(context).colorScheme.outlineVariant,
+                ),
+              ),
+            ),
+            child: SafeArea(
+              top: false,
+              child: destinations.length == 1
+                  ? Material(
+                      color: Theme.of(context).colorScheme.surface,
+                      child: InkWell(
+                        onTap: () => onSelected(0),
+                        child: Semantics(
+                          button: true,
+                          selected: selectedIndex == 0,
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(minHeight: 64),
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Icon(destinations.single.icon),
+                                const SizedBox(width: 8),
+                                Flexible(
+                                  child: Text(destinations.single.label),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                  : NavigationBar(
+                      key: const ValueKey('horus-mobile-navigation'),
+                      animationDuration: Duration.zero,
+                      selectedIndex: _safeSelectedIndex(
+                        destinations,
+                        selectedIndex,
+                      ),
+                      indicatorColor: AppColors.gold500,
+                      backgroundColor: Theme.of(context).colorScheme.surface,
+                      height: MediaQuery.textScalerOf(context).scale(12) > 18
+                          ? 96
+                          : 72,
+                      onDestinationSelected: onSelected,
+                      labelBehavior:
+                          NavigationDestinationLabelBehavior.alwaysShow,
+                      destinations: [
+                        for (final destination in destinations)
+                          NavigationDestination(
+                            key: ValueKey('mobile-nav-${destination.route}'),
+                            icon: Icon(destination.icon, size: 24),
+                            selectedIcon: Icon(
+                              destination.selectedIcon ?? destination.icon,
+                              size: 24,
+                              color: AppColors.navy900,
+                            ),
+                            label: destination.label,
+                          ),
+                      ],
                     ),
-                    label: destination.label,
-                  ),
-              ],
             ),
           ),
   );
@@ -151,37 +254,89 @@ class HorusAppShell extends StatelessWidget {
     List<HorusDestination> destinations,
     int selectedIndex,
     ValueChanged<int> onSelected,
-  ) => Scaffold(
-    appBar: appBar,
-    floatingActionButton: floatingActionButton,
-    body: Row(
-      children: [
-        if (destinations.isNotEmpty)
-          NavigationRail(
-            minWidth: AppLayout.railWidth,
-            labelType: NavigationRailLabelType.selected,
-            selectedIndex: _safeSelectedIndex(destinations, selectedIndex),
-            onDestinationSelected: onSelected,
-            destinations: [
-              for (final destination in destinations)
-                NavigationRailDestination(
-                  icon: Icon(destination.icon),
-                  selectedIcon: Icon(
-                    destination.selectedIcon ?? destination.icon,
+  ) {
+    final profileIndex = destinations.indexWhere(
+      (item) => item.route == '/profile',
+    );
+    final railDestinations = destinations
+        .where((item) => item.route != '/profile')
+        .toList();
+    final selectedProfile = profileIndex >= 0 && selectedIndex == profileIndex;
+    final railIndex = selectedIndex > profileIndex && profileIndex >= 0
+        ? selectedIndex - 1
+        : selectedIndex;
+    return Scaffold(
+      appBar: appBar,
+      floatingActionButton: floatingActionButton,
+      body: Row(
+        children: [
+          if (destinations.isNotEmpty) ...[
+            Material(
+              color: Theme.of(context).colorScheme.surface,
+              child: SafeArea(
+                child: NavigationRail(
+                  scrollable: true,
+                  leading: appBar == null
+                      ? const _HorusShellBrand(compact: true)
+                      : null,
+                  trailingAtBottom: true,
+                  trailing: profileIndex < 0
+                      ? null
+                      : Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: Semantics(
+                            selected: selectedProfile,
+                            child: IconButton(
+                              tooltip: destinations[profileIndex].label,
+                              style: IconButton.styleFrom(
+                                minimumSize: const Size.square(48),
+                                backgroundColor: selectedProfile
+                                    ? AppColors.gold500
+                                    : AppColors.transparent,
+                                foregroundColor: selectedProfile
+                                    ? AppColors.navy900
+                                    : Theme.of(context).colorScheme.onSurface,
+                              ),
+                              onPressed: () => onSelected(profileIndex),
+                              icon: Icon(destinations[profileIndex].icon),
+                            ),
+                          ),
+                        ),
+                  minWidth: 72,
+                  labelType: NavigationRailLabelType.none,
+                  selectedIndex: selectedIndex < 0 || selectedProfile
+                      ? null
+                      : _safeSelectedIndex(railDestinations, railIndex),
+                  onDestinationSelected: (index) => onSelected(
+                    profileIndex >= 0 && index >= profileIndex
+                        ? index + 1
+                        : index,
                   ),
-                  label: Text(destination.label),
+                  destinations: [
+                    for (final destination in railDestinations)
+                      NavigationRailDestination(
+                        icon: Icon(destination.icon),
+                        selectedIcon: Icon(
+                          destination.selectedIcon ?? destination.icon,
+                        ),
+                        label: Text(destination.label),
+                      ),
+                  ],
                 ),
-            ],
-          ),
-        const VerticalDivider(width: 1),
-        Expanded(child: workspace),
-        if (detailPane != null && width >= 900) ...[
-          const VerticalDivider(width: 1),
-          SizedBox(width: AppLayout.detailPanelWidth * 0.72, child: detailPane),
+              ),
+            ),
+            const VerticalDivider(width: 1),
+          ],
+          Expanded(child: workspace),
+          if (detailPane != null && width >= 900)
+            SizedBox(
+              width: AppLayout.detailPanelWidth * .72,
+              child: detailPane,
+            ),
         ],
-      ],
-    ),
-  );
+      ),
+    );
+  }
 
   Widget _buildExpanded(
     BuildContext context,
@@ -194,73 +349,36 @@ class HorusAppShell extends StatelessWidget {
     floatingActionButton: floatingActionButton,
     body: Row(
       children: [
-        if (destinations.isNotEmpty)
-          SizedBox(
-            width: AppLayout.sidebarWidth,
-            child: Material(
-              color: Theme.of(context).colorScheme.surface,
-              child: SafeArea(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsetsDirectional.fromSTEB(
-                        AppSpacing.lg,
-                        AppSpacing.lg,
-                        AppSpacing.lg,
-                        AppSpacing.md,
-                      ),
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          navigationLabel,
-                          style: Theme.of(context).textTheme.titleSmall,
-                        ),
-                      ),
-                    ),
-                    const Divider(height: 1),
-                    Expanded(
-                      child: ListView(
-                        padding: const EdgeInsets.all(AppSpacing.sm),
-                        children: [
-                          for (
-                            var index = 0;
-                            index < destinations.length;
-                            index++
-                          )
-                            Padding(
-                              padding: const EdgeInsets.only(
-                                bottom: AppSpacing.xs,
-                              ),
-                              child: ListTile(
-                                selected:
-                                    index ==
-                                    _safeSelectedIndex(
-                                      destinations,
-                                      selectedIndex,
-                                    ),
-                                selectedTileColor: Theme.of(
-                                  context,
-                                ).colorScheme.secondaryContainer,
-                                leading: Icon(destinations[index].icon),
-                                title: Text(destinations[index].label),
-                                onTap: () => onSelected(index),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
+        if (destinations.isNotEmpty) ...[
+          HorusSidebar(
+            destinations: [...destinations, ...utilityDestinations],
+            selectedIndex:
+                utilityDestinations.any(
+                  (item) => item.route == utilitySelectedRoute,
+                )
+                ? destinations.length +
+                      utilityDestinations.indexWhere(
+                        (item) => item.route == utilitySelectedRoute,
+                      )
+                : selectedIndex,
+            onSelected: (index) {
+              if (index < destinations.length) {
+                onSelected(index);
+              } else {
+                onUtilitySelected?.call(
+                  utilityDestinations[index - destinations.length].route,
+                );
+              }
+            },
+            navigationLabel: navigationLabel,
+            initiallyExpanded: true,
+            showBrand: primarySelectedDestination == null || appBar == null,
           ),
-        const VerticalDivider(width: 1),
-        Expanded(child: workspace),
-        if (showDetail && detailPane != null) ...[
           const VerticalDivider(width: 1),
-          SizedBox(width: AppLayout.detailPanelWidth, child: detailPane),
         ],
+        Expanded(child: workspace),
+        if (showDetail && detailPane != null)
+          SizedBox(width: AppLayout.detailPanelWidth, child: detailPane),
       ],
     ),
   );
@@ -274,4 +392,20 @@ class HorusAppShell extends StatelessWidget {
           selectedIndex >= destinations.length
       ? 0
       : selectedIndex;
+}
+
+class _HorusShellBrand extends StatelessWidget {
+  const _HorusShellBrand({this.compact = false});
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    Theme.of(context).brightness == Brightness.dark
+        ? 'assets/images/Logo_dark.png'
+        : 'assets/images/Logo_light.png',
+    width: compact ? 64 : 148,
+    height: compact ? 52 : 76,
+    fit: BoxFit.contain,
+    semanticLabel: t.ui.welcome.horus_university_egypt,
+  );
 }

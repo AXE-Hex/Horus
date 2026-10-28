@@ -7,7 +7,7 @@ import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/widgets/app_button.dart';
-import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/layout/horus_auth_layout.dart';
 import 'package:horus/shared/widgets/app_text_field.dart';
 
 class GuestRegistrationScreen extends ConsumerStatefulWidget {
@@ -25,6 +25,8 @@ class _GuestRegistrationScreenState
   final _password = TextEditingController();
   final _confirmation = TextEditingController();
   bool _submitting = false;
+  bool _obscure = true;
+  bool _confirmationSent = false;
 
   @override
   void dispose() {
@@ -36,6 +38,7 @@ class _GuestRegistrationScreenState
   }
 
   Future<void> _register() async {
+    if (_submitting) return;
     final localized = t.auth.guest_registration;
     if (_name.text.trim().isEmpty || !isUniversityEmail(_email.text)) {
       _show(localized.validation);
@@ -62,8 +65,10 @@ class _GuestRegistrationScreenState
 
     final auth = ref.read(authControllerProvider);
     if (auth.error == 'confirmation_required') {
-      _show(localized.confirmation_required);
-      setState(() => _submitting = false);
+      setState(() {
+        _submitting = false;
+        _confirmationSent = true;
+      });
       return;
     }
     if (auth.error != null) {
@@ -91,80 +96,94 @@ class _GuestRegistrationScreenState
   @override
   Widget build(BuildContext context) {
     final copy = t.auth.guest_registration;
-    return Scaffold(
-      appBar: AppBar(),
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(AppSpacing.xl),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
-              child: AppCard(
-                padding: const EdgeInsets.all(AppSpacing.xxl),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Text(
-                      copy.title,
-                      style: Theme.of(context).textTheme.headlineSmall,
+    return HorusAuthLayout(
+      title: _confirmationSent
+          ? t.auth.experience.confirm_email_title
+          : copy.title,
+      description: _confirmationSent
+          ? copy.confirmation_required
+          : copy.subtitle,
+      onBack: _submitting ? null : () => context.go('/login'),
+      child: _confirmationSent
+          ? AppButton(
+              text: t.auth.login.submit,
+              onPressed: () => context.go('/login'),
+            )
+          : AutofillGroup(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  AppTextField(
+                    label: copy.full_name,
+                    controller: _name,
+                    enabled: !_submitting,
+                    autofillHints: const [AutofillHints.name],
+                    prefixIcon: const Icon(Icons.person_outline),
+                    textInputAction: TextInputAction.next,
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                  AppTextField(
+                    label: copy.email,
+                    controller: _email,
+                    enabled: !_submitting,
+                    autofillHints: const [AutofillHints.username],
+                    prefixIcon: const Icon(Icons.alternate_email),
+                    textDirection: TextDirection.ltr,
+                    hintText: t.auth.login.email_hint,
+                    keyboardType: TextInputType.emailAddress,
+                    textInputAction: TextInputAction.next,
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                  AppTextField(
+                    label: copy.password,
+                    controller: _password,
+                    enabled: !_submitting,
+                    autofillHints: const [AutofillHints.newPassword],
+                    obscureText: _obscure,
+                    prefixIcon: const Icon(Icons.lock_outline),
+                    textInputAction: TextInputAction.next,
+                    suffixIcon: IconButton(
+                      tooltip: _obscure
+                          ? t.glass_ui.show_password
+                          : t.glass_ui.hide_password,
+                      onPressed: () => setState(() => _obscure = !_obscure),
+                      icon: Icon(
+                        _obscure
+                            ? Icons.visibility_outlined
+                            : Icons.visibility_off_outlined,
+                      ),
                     ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(
-                      copy.subtitle,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
-                    const SizedBox(height: AppSpacing.xxl),
-                    AppTextField(
-                      label: copy.full_name,
-                      controller: _name,
-                      textInputAction: TextInputAction.next,
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    AppTextField(
-                      label: copy.email,
-                      controller: _email,
-                      hintText: t.auth.login.email_hint,
-                      keyboardType: TextInputType.emailAddress,
-                      textInputAction: TextInputAction.next,
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    AppTextField(
-                      label: copy.password,
-                      controller: _password,
-                      obscureText: true,
-                      textInputAction: TextInputAction.next,
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(
-                      t.auth.password_policy.requirements,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: AppSpacing.lg),
-                    AppTextField(
-                      label: copy.confirm_password,
-                      controller: _confirmation,
-                      obscureText: true,
-                      textInputAction: TextInputAction.done,
-                      onFieldSubmitted: (_) => _register(),
-                    ),
-                    const SizedBox(height: AppSpacing.xl),
-                    AppButton(
-                      text: copy.submit,
-                      isLoading: _submitting,
-                      onPressed: _register,
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    TextButton(
-                      onPressed: () => context.go('/login'),
-                      child: Text(copy.already_have_account),
-                    ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    t.auth.password_policy.requirements,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                  AppTextField(
+                    label: copy.confirm_password,
+                    controller: _confirmation,
+                    enabled: !_submitting,
+                    obscureText: _obscure,
+                    autofillHints: const [AutofillHints.newPassword],
+                    prefixIcon: const Icon(Icons.lock_reset_outlined),
+                    textInputAction: TextInputAction.done,
+                    onFieldSubmitted: (_) => _register(),
+                  ),
+                  const SizedBox(height: AppSpacing.xl),
+                  AppButton(
+                    text: copy.submit,
+                    isLoading: _submitting,
+                    onPressed: _submitting ? null : _register,
+                  ),
+                  const SizedBox(height: AppSpacing.md),
+                  TextButton(
+                    onPressed: _submitting ? null : () => context.go('/login'),
+                    child: Text(copy.already_have_account),
+                  ),
+                ],
               ),
             ),
-          ),
-        ),
-      ),
     );
   }
 }

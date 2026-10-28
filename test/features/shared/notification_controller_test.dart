@@ -6,7 +6,7 @@ import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:horus/features/shared/data/notification_action.dart';
-import 'package:horus/features/shared/data/notification_provider.dart';
+import 'package:horus/features/shared/presentation/providers/notification_provider.dart';
 import 'package:horus/features/shared/data/repositories/shared_repository.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show SupabaseClient, AuthClientOptions, User;

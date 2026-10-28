@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/roles.dart';
+import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/features/profiles/data/models/directory_profile_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -54,61 +55,6 @@ class ProfileDirectoryRepository {
 
 final profileDirectoryRepositoryProvider = Provider<ProfileDirectoryRepository>(
   (ref) {
-    return ProfileDirectoryRepository(Supabase.instance.client);
+    return ProfileDirectoryRepository(ref.watch(supabaseClientProvider));
   },
 );
-
-final profileDirectoryProvider =
-    FutureProvider.family<List<DirectoryProfileModel>, ProfileDirectoryFilter>((
-      ref,
-      filter,
-    ) {
-      return ref
-          .watch(profileDirectoryRepositoryProvider)
-          .watchProfiles(
-            category: filter.category,
-            role: filter.role,
-            profileId: filter.profileId,
-            collegeId: filter.collegeId,
-            roles: filter.roles,
-          );
-    });
-
-class ProfileDirectoryFilter {
-  final RoleCategory? category;
-  final UserRole? role;
-  final String? profileId;
-  final String? collegeId;
-  final Set<UserRole>? roles;
-
-  const ProfileDirectoryFilter({
-    this.category,
-    this.role,
-    this.profileId,
-    this.collegeId,
-    this.roles,
-  });
-
-  @override
-  bool operator ==(Object other) {
-    return other is ProfileDirectoryFilter &&
-        other.category == category &&
-        other.role == role &&
-        other.profileId == profileId &&
-        other.collegeId == collegeId &&
-        (roles == null
-            ? other.roles == null
-            : other.roles != null &&
-                  roles!.length == other.roles!.length &&
-                  roles!.containsAll(other.roles!));
-  }
-
-  @override
-  int get hashCode => Object.hash(
-    category,
-    role,
-    profileId,
-    collegeId,
-    roles == null ? null : Object.hashAllUnordered(roles!),
-  );
-}

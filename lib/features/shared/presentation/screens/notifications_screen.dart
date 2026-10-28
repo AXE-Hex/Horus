@@ -6,9 +6,8 @@ import 'package:horus/features/shared/data/notification_action.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
-import 'package:horus/features/shared/data/notification_provider.dart';
+import 'package:horus/features/shared/presentation/providers/notification_provider.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/horus_app_bar.dart';
@@ -38,7 +37,10 @@ class NotificationsScreen extends ConsumerWidget {
           if (page.updateFailed)
             Padding(
               padding: const EdgeInsets.only(bottom: AppSpacing.md),
-              child: Text(t.shared.notifications_update_failed),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(t.shared.notifications_update_failed),
+              ),
             ),
           Expanded(
             child: page.items.isEmpty
@@ -49,7 +51,7 @@ class NotificationsScreen extends ConsumerWidget {
                 : ListView.separated(
                     itemCount: page.items.length + (page.hasMore ? 1 : 0),
                     separatorBuilder: (_, _) =>
-                        const SizedBox(height: AppSpacing.md),
+                        const SizedBox(height: AppSpacing.sm),
                     itemBuilder: (context, index) {
                       if (index == page.items.length) {
                         return page.isLoadingMore
@@ -96,12 +98,11 @@ class NotificationsScreen extends ConsumerWidget {
     );
 
     return HorusPageScaffold(
-      maxContentWidth: AppLayout.readingWidth,
       appBar: HorusAppBar(
         title: Text(t.shared.notifications),
         leading: IconButton(
           tooltip: t.common.back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const BackButtonIcon(),
           onPressed: () => context.backToHorus(),
         ),
         actions: [
@@ -152,10 +153,19 @@ class NotificationsScreen extends ConsumerWidget {
       label: '$title. ${note.isRead ? t.extracted.read : t.extracted.unread}',
       child: HorusCard(
         onTap: onTap,
+        padding: const EdgeInsets.all(AppSpacing.md),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(icon, color: Theme.of(context).colorScheme.primary),
+            CircleAvatar(
+              radius: 20,
+              backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
+              child: Icon(
+                icon,
+                size: 19,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
             const SizedBox(width: AppSpacing.md),
             Expanded(
               child: Column(

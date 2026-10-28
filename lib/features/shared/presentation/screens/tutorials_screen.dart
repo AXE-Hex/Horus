@@ -5,11 +5,11 @@ import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/navigation/horus_primary_destination.dart';
 import 'package:horus/core/router/route_guard.dart';
-import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/horus_app_bar.dart';
+import 'package:horus/shared/utils/directional_icons.dart';
 
 class TutorialsScreen extends ConsumerWidget {
   const TutorialsScreen({super.key});
@@ -36,7 +36,6 @@ class TutorialsScreen extends ConsumerWidget {
             .toList();
 
     return HorusPageScaffold(
-      maxContentWidth: AppLayout.readingWidth,
       appBar: HorusAppBar(title: Text(t.shared.tutorials)),
       body: ListView.separated(
         itemCount: guides.length + 1,
@@ -80,11 +79,7 @@ class _TutorialCard extends ConsumerWidget {
                 style: Theme.of(context).textTheme.titleMedium,
               ),
             ),
-            Icon(
-              Directionality.of(context) == TextDirection.rtl
-                  ? Icons.chevron_left
-                  : Icons.chevron_right,
-            ),
+            Icon(directionalChevron(context, forward: true)),
           ],
         ),
         const SizedBox(height: AppSpacing.sm),

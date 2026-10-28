@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
-import 'package:horus/features/institutional/data/models/institutional_models.dart';
+import 'package:horus/features/institutional/institutional.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
-import 'package:horus/features/shared/data/notification_provider.dart';
+import 'package:horus/features/shared/presentation/providers/notification_provider.dart';
 
 void main() {
   group('audit typed row contracts', () {

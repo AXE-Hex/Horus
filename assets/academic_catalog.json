@@ -1,0 +1,2307 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-10-27",
+  "scope": "frontend-local",
+  "sources": {
+    "medicine": {
+      "title": "Faculty of Medicine — departments",
+      "url": "https://med.horus.edu.eg/departments/"
+    },
+    "admissions": {
+      "title": "Horus University — 2026–2027 admissions faculty listing",
+      "url": "https://digital.horus.edu.eg/ar/admission"
+    },
+    "dentistry": {
+      "title": "Faculty of Dentistry — academic departments",
+      "url": "https://dent.horus.edu.eg/"
+    },
+    "pharmacy": {
+      "title": "Faculty of Pharmacy — scientific departments",
+      "url": "https://pharm.horus.edu.eg/heads-of-scientific-departments/"
+    },
+    "pharmacy-chemistry": {
+      "title": "Pharmaceutical Chemistry — three documented majors",
+      "url": "https://pharm.horus.edu.eg/about-pharmaceutical-chemistry/"
+    },
+    "pharmacy-subspecialties": {
+      "title": "Pharmacology and Biochemistry — departmental subjects",
+      "url": "https://pharm.horus.edu.eg/pharmacology-biochemistry-department-subjects/"
+    },
+    "pharmd": {
+      "title": "Bachelor of Pharmacy — Pharm-D",
+      "url": "https://pharm.horus.edu.eg/pharmacy-pharm-d-program/"
+    },
+    "clinical-pharmd": {
+      "title": "Bachelor of Pharmacy — Pharm-D Clinical",
+      "url": "https://pharm.horus.edu.eg/clinical-pharmd-program/"
+    },
+    "pharmacy-legacy": {
+      "title": "Faculty of Pharmacy — program listings",
+      "url": "https://pharm.horus.edu.eg/ar/home-page-العربية/"
+    },
+    "physical-therapy": {
+      "title": "Faculty of Physical Therapy — scientific departments",
+      "url": "https://phth.horus.edu.eg/"
+    },
+    "engineering": {
+      "title": "Faculty of Engineering — departments and nested fields",
+      "url": "https://eng.horus.edu.eg/embed/"
+    },
+    "engineering-programs": {
+      "title": "Faculty of Engineering — academic programs",
+      "url": "https://eng.horus.edu.eg/"
+    },
+    "engineering-current": {
+      "title": "Faculty of Engineering — 2026–2027 program announcement",
+      "url": "https://eng.horus.edu.eg/ar/engineer_in_motion/the-future-of-engineering-begins-at-horus-universityegypt-ar/"
+    },
+    "engineering-recruitment": {
+      "title": "2026 engineering recruitment — conflicting department grouping",
+      "url": "https://horus.edu.eg/apply-for-job-faculty-of-engineering-20-05-2026/"
+    },
+    "business": {
+      "title": "Faculty of Business — 2024–2025 student program guide",
+      "url": "https://bus.horus.edu.eg/wp-content/uploads/2025/11/Program-Guide.pdf"
+    },
+    "business-majors": {
+      "title": "Faculty of Business — majors of study",
+      "url": "https://bus.horus.edu.eg/"
+    },
+    "business-programs": {
+      "title": "Faculty of Business — academic programs",
+      "url": "https://bus.horus.edu.eg/academic-programs/"
+    },
+    "ai-departments": {
+      "title": "Faculty of AI — departments",
+      "url": "https://ai.horus.edu.eg/departments/"
+    },
+    "ai-regulation": {
+      "title": "User-supplied 2024 AI internal regulation — page 5, Articles 1–2",
+      "url": null,
+      "localFileSha256": "d15638928aff614fa2c90f49338811aacb9e647d66f6db012fc86b500bbc46db"
+    },
+    "ai-programs": {
+      "title": "Faculty of AI — academic program listing",
+      "url": "https://ai.horus.edu.eg/"
+    },
+    "health": {
+      "title": "Applied Health Sciences — degrees, departments and programs",
+      "url": "https://ahst.horus.edu.eg/about-the-faculty-academic-degrees/"
+    },
+    "arts": {
+      "title": "Fine Arts and Design — degrees, departments and programs",
+      "url": "https://fa.horus.edu.eg/about-the-faculty-academic-degrees-departments-and-programs/"
+    },
+    "languages": {
+      "title": "Al-Alsun and Translation — departments and language programmes",
+      "url": "https://at.horus.edu.eg/faculty-dean/"
+    },
+    "admission-programs": {
+      "title": "Horus University — admissions program choices",
+      "url": "https://digital.horus.edu.eg/admission/apply"
+    },
+    "languages-staff": {
+      "title": "Al-Alsun — published staff directory department labels",
+      "url": "https://at.horus.edu.eg/teaching-staff/"
+    },
+    "medicine-degree": {
+      "title": "Faculty of Medicine — academic degree",
+      "url": "https://med.horus.edu.eg/"
+    },
+    "dentistry-regulation": {
+      "title": "Dentistry internal regulation — Articles 2–3, pages 5–6",
+      "url": "https://dent.horus.edu.eg/wp-content/uploads/2025/07/System-of-study.pdf"
+    },
+    "pharmacy-technology": {
+      "title": "Pharmaceutical Technology — department overview",
+      "url": "https://pharm.horus.edu.eg/about-pharmaceutical-technology/"
+    },
+    "dentistry-general-dental-source": {
+      "title": "Dentistry — documented departmental specializations",
+      "url": "https://dent.horus.edu.eg/department-of-general-and-basic-dental-sciences/"
+    },
+    "dentistry-basic-clinical-source": {
+      "title": "Dentistry — documented departmental specializations",
+      "url": "https://dent.horus.edu.eg/department-of-basic-and-clinical-medical-sciences/"
+    },
+    "dentistry-surgery-source": {
+      "title": "Dentistry — documented departmental specializations",
+      "url": "https://dent.horus.edu.eg/wp-content/uploads/2025/07/System-of-study.pdf"
+    },
+    "dentistry-orthodontics-source": {
+      "title": "Dentistry — documented departmental specializations",
+      "url": "https://dent.horus.edu.eg/wp-content/uploads/2025/07/System-of-study.pdf"
+    },
+    "dentistry-periodontology-source": {
+      "title": "Dentistry — documented departmental specializations",
+      "url": "https://dent.horus.edu.eg/wp-content/uploads/2025/07/System-of-study.pdf"
+    },
+    "dentistry-prosthodontics-source": {
+      "title": "Dentistry — documented departmental specializations",
+      "url": "https://dent.horus.edu.eg/wp-content/uploads/2025/07/System-of-study.pdf"
+    },
+    "dentistry-restorative-source": {
+      "title": "Dentistry — documented departmental specializations",
+      "url": "https://dent.horus.edu.eg/wp-content/uploads/2025/07/System-of-study.pdf"
+    },
+    "health-study-system": {
+      "title": "Applied Health Sciences — published study system",
+      "url": "https://ahst.horus.edu.eg/about-the-faculty-study-system/"
+    },
+    "arts-study-system": {
+      "title": "Fine Arts and Design — degree and study-system FAQ",
+      "url": "https://fa.horus.edu.eg/faq/"
+    }
+  },
+  "faculties": [
+    {
+      "id": "medicine",
+      "nameEn": "Faculty of Medicine",
+      "nameAr": "كلية الطب البشري",
+      "sourceIds": [
+        "admissions"
+      ],
+      "note": null
+    },
+    {
+      "id": "dentistry",
+      "nameEn": "Faculty of Oral and Dental Medicine",
+      "nameAr": "كلية طب الفم والأسنان",
+      "sourceIds": [
+        "admissions"
+      ],
+      "note": null
+    },
+    {
+      "id": "pharmacy",
+      "nameEn": "Faculty of Pharmacy",
+      "nameAr": "كلية الصيدلة",
+      "sourceIds": [
+        "admissions"
+      ],
+      "note": null
+    },
+    {
+      "id": "pt",
+      "nameEn": "Faculty of Physical Therapy",
+      "nameAr": "كلية العلاج الطبيعي",
+      "sourceIds": [
+        "admissions"
+      ],
+      "note": null
+    },
+    {
+      "id": "engineering",
+      "nameEn": "Faculty of Engineering",
+      "nameAr": "كلية الهندسة",
+      "sourceIds": [
+        "admissions"
+      ],
+      "note": null
+    },
+    {
+      "id": "business",
+      "nameEn": "Faculty of Business Administration",
+      "nameAr": "كلية إدارة الأعمال",
+      "sourceIds": [
+        "admissions"
+      ],
+      "note": null
+    },
+    {
+      "id": "ai",
+      "nameEn": "Faculty of Artificial Intelligence and Informatics",
+      "nameAr": "كلية الذكاء الاصطناعي والمعلوماتية",
+      "sourceIds": [
+        "admissions"
+      ],
+      "note": null
+    },
+    {
+      "id": "health",
+      "nameEn": "Faculty of Applied Health Sciences Technology",
+      "nameAr": "كلية تكنولوجيا العلوم الصحية التطبيقية",
+      "sourceIds": [
+        "admissions"
+      ],
+      "note": null
+    },
+    {
+      "id": "arts",
+      "nameEn": "Faculty of Fine Arts and Design",
+      "nameAr": "كلية الفنون الجميلة والتصميم",
+      "sourceIds": [
+        "admissions"
+      ],
+      "note": null
+    },
+    {
+      "id": "linguistics",
+      "nameEn": "Faculty of Al-Alsun and Translation",
+      "nameAr": "كلية الألسن والترجمة",
+      "sourceIds": [
+        "admissions"
+      ],
+      "note": null
+    },
+    {
+      "id": "nursing",
+      "nameEn": "Faculty of Nursing",
+      "nameAr": "كلية التمريض",
+      "sourceIds": [
+        "admissions"
+      ],
+      "note": "nursing_unknown"
+    }
+  ],
+  "entries": [
+    {
+      "id": "medicine-anatomy",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Human Anatomy and Embryology",
+      "nameAr": "التشريح الآدمي وعلم الأجنة",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-histology",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Histology and Cell Biology",
+      "nameAr": "الهستولوجيا وبيولوجيا الخلية",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-physiology",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Medical Physiology",
+      "nameAr": "الفسيولوجيا الطبية",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-pharmacology",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Clinical Pharmacology",
+      "nameAr": "الفارماكولوجيا الإكلينيكية",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-biochemistry",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Medical Biochemistry and Molecular Biology",
+      "nameAr": "الكيمياء الحيوية الطبية والبيولوجيا الجزيئية",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-pathology",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Pathology",
+      "nameAr": "الباثولوجيا",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-microbiology",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Medical Microbiology, Immunology and Parasitology",
+      "nameAr": "الميكروبيولوجيا الطبية والمناعة والطفيليات",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-community",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Public Health and Community Medicine",
+      "nameAr": "الصحة العامة وطب المجتمع",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-forensic",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Forensic Medicine and Clinical Toxicology",
+      "nameAr": "الطب الشرعي والسموم الإكلينيكية",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-internal",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "General and Special Internal Medicine",
+      "nameAr": "الأمراض الباطنة العامة والخاصة",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-ophthalmology",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Ophthalmology",
+      "nameAr": "طب وجراحة العيون",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-family",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Family Medicine",
+      "nameAr": "طب الأسرة",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-ent",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Otorhinolaryngology",
+      "nameAr": "الأنف والأذن والحنجرة",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-pediatrics",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Pediatrics and Genetic Diseases",
+      "nameAr": "طب الأطفال والأمراض الوراثية",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-obstetrics",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Obstetrics and Gynecology",
+      "nameAr": "أمراض النساء والتوليد",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-surgery",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "General and Special Surgery",
+      "nameAr": "الجراحة العامة والخاصة",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-education",
+      "facultyId": "medicine",
+      "kind": "department",
+      "nameEn": "Medical Education",
+      "nameAr": "التعليم الطبي",
+      "sourceIds": [
+        "medicine"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "medicine-medical-degree",
+      "facultyId": "medicine",
+      "kind": "program",
+      "nameEn": "Bachelor of Medicine and Surgery",
+      "nameAr": "بكالوريوس الطب والجراحة",
+      "sourceIds": [
+        "medicine-degree"
+      ],
+      "status": "documented",
+      "detailsEn": [
+        "Degree: Bachelor of Medicine and Surgery.",
+        "The published degree uses the credit-hour system."
+      ],
+      "detailsAr": [
+        "الدرجة: بكالوريوس الطب والجراحة.",
+        "تتبع الدرجة المنشورة نظام الساعات المعتمدة."
+      ]
+    },
+    {
+      "id": "dentistry-general-dental",
+      "facultyId": "dentistry",
+      "kind": "department",
+      "nameEn": "General and Basic Dental Sciences",
+      "nameAr": "علوم طب الأسنان العامة والأساسية",
+      "sourceIds": [
+        "dentistry"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-basic-clinical",
+      "facultyId": "dentistry",
+      "kind": "department",
+      "nameEn": "Basic and Clinical Medical Sciences",
+      "nameAr": "العلوم الطبية الأساسية والإكلينيكية",
+      "sourceIds": [
+        "dentistry"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-surgery",
+      "facultyId": "dentistry",
+      "kind": "department",
+      "nameEn": "Oral and Maxillofacial Surgery",
+      "nameAr": "جراحة الفم والوجه والفكين",
+      "sourceIds": [
+        "dentistry"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-orthodontics",
+      "facultyId": "dentistry",
+      "kind": "department",
+      "nameEn": "Orthodontics and Pedodontics",
+      "nameAr": "تقويم الأسنان وطب أسنان الأطفال",
+      "sourceIds": [
+        "dentistry"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-periodontology",
+      "facultyId": "dentistry",
+      "kind": "department",
+      "nameEn": "Periodontology and Oral Medicine",
+      "nameAr": "أمراض اللثة وطب الفم",
+      "sourceIds": [
+        "dentistry"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-prosthodontics",
+      "facultyId": "dentistry",
+      "kind": "department",
+      "nameEn": "Prosthodontics",
+      "nameAr": "الاستعاضة الصناعية للأسنان",
+      "sourceIds": [
+        "dentistry"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-restorative",
+      "facultyId": "dentistry",
+      "kind": "department",
+      "nameEn": "Restorative Dentistry",
+      "nameAr": "العلاج التحفظي للأسنان",
+      "sourceIds": [
+        "dentistry"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-dental-degree",
+      "facultyId": "dentistry",
+      "kind": "program",
+      "nameEn": "Bachelor of Dental Medicine and Surgery",
+      "nameAr": "بكالوريوس طب الفم والأسنان",
+      "sourceIds": [
+        "dentistry-regulation"
+      ],
+      "status": "documented",
+      "detailsEn": [
+        "Degree: Bachelor of Dental Medicine and Surgery (BDS).",
+        "The degree is specified under the credit-hour system in Article 3."
+      ],
+      "detailsAr": [
+        "الدرجة: بكالوريوس طب الفم والأسنان.",
+        "تحدد المادة 3 الدرجة بنظام الساعات المعتمدة."
+      ]
+    },
+    {
+      "id": "pharmacy-chemistry",
+      "facultyId": "pharmacy",
+      "kind": "department",
+      "nameEn": "Pharmaceutical Chemistry",
+      "nameAr": "الكيمياء الصيدلية",
+      "sourceIds": [
+        "pharmacy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pharmacy-pharmacognosy",
+      "facultyId": "pharmacy",
+      "kind": "department",
+      "nameEn": "Pharmacognosy",
+      "nameAr": "العقاقير",
+      "sourceIds": [
+        "pharmacy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pharmacy-practice",
+      "facultyId": "pharmacy",
+      "kind": "department",
+      "nameEn": "Pharmacy Practice",
+      "nameAr": "الممارسة الصيدلية",
+      "sourceIds": [
+        "pharmacy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pharmacy-microbiology",
+      "facultyId": "pharmacy",
+      "kind": "department",
+      "nameEn": "Microbiology and Immunology",
+      "nameAr": "الميكروبيولوجيا والمناعة",
+      "sourceIds": [
+        "pharmacy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pharmacy-pharmacology",
+      "facultyId": "pharmacy",
+      "kind": "department",
+      "nameEn": "Pharmacology and Biochemistry",
+      "nameAr": "الأدوية والكيمياء الحيوية",
+      "sourceIds": [
+        "pharmacy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pharmacy-technology",
+      "facultyId": "pharmacy",
+      "kind": "department",
+      "nameEn": "Pharmaceutical Technology",
+      "nameAr": "التكنولوجيا الصيدلية",
+      "sourceIds": [
+        "pharmacy",
+        "pharmacy-technology"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pharmacy-medicinal",
+      "facultyId": "pharmacy",
+      "kind": "specialization",
+      "nameEn": "Medicinal Chemistry",
+      "nameAr": "الكيمياء الدوائية",
+      "sourceIds": [
+        "pharmacy-chemistry"
+      ],
+      "status": "documented",
+      "parentId": "pharmacy-chemistry"
+    },
+    {
+      "id": "pharmacy-organic",
+      "facultyId": "pharmacy",
+      "kind": "specialization",
+      "nameEn": "Pharmaceutical Organic Chemistry",
+      "nameAr": "الكيمياء العضوية الصيدلية",
+      "sourceIds": [
+        "pharmacy-chemistry"
+      ],
+      "status": "documented",
+      "parentId": "pharmacy-chemistry"
+    },
+    {
+      "id": "pharmacy-analytical",
+      "facultyId": "pharmacy",
+      "kind": "specialization",
+      "nameEn": "Pharmaceutical Analytical Chemistry",
+      "nameAr": "الكيمياء التحليلية الصيدلية",
+      "sourceIds": [
+        "pharmacy-chemistry"
+      ],
+      "status": "documented",
+      "parentId": "pharmacy-chemistry"
+    },
+    {
+      "id": "pharmacy-pharmacology-specialty",
+      "facultyId": "pharmacy",
+      "kind": "specialization",
+      "nameEn": "Pharmacology",
+      "nameAr": "علم الأدوية",
+      "sourceIds": [
+        "pharmacy-subspecialties"
+      ],
+      "status": "documented",
+      "parentId": "pharmacy-pharmacology"
+    },
+    {
+      "id": "pharmacy-biochemistry-specialty",
+      "facultyId": "pharmacy",
+      "kind": "specialization",
+      "nameEn": "Biochemistry",
+      "nameAr": "الكيمياء الحيوية",
+      "sourceIds": [
+        "pharmacy-subspecialties"
+      ],
+      "status": "documented",
+      "parentId": "pharmacy-pharmacology"
+    },
+    {
+      "id": "pharmacy-pharmd",
+      "facultyId": "pharmacy",
+      "kind": "program",
+      "nameEn": "Bachelor of Pharmacy — Pharm-D",
+      "nameAr": "بكالوريوس الصيدلة — فارم دي",
+      "sourceIds": [
+        "pharmd"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pharmacy-clinical-pharmd",
+      "facultyId": "pharmacy",
+      "kind": "program",
+      "nameEn": "Bachelor of Pharmacy — Pharm-D Clinical",
+      "nameAr": "بكالوريوس الصيدلة — فارم دي صيدلة إكلينيكية",
+      "sourceIds": [
+        "clinical-pharmd"
+      ],
+      "status": "documented",
+      "detailsEn": [
+        "Published study structure: five academic years followed by a residency year.",
+        "The program source lists 180 credit hours."
+      ],
+      "detailsAr": [
+        "الهيكل الدراسي المنشور: خمس سنوات أكاديمية تليها سنة تدريب امتياز.",
+        "يذكر مصدر البرنامج 180 ساعة معتمدة."
+      ]
+    },
+    {
+      "id": "pharmacy-legacy-degree",
+      "facultyId": "pharmacy",
+      "kind": "program",
+      "nameEn": "Bachelor of Pharmacy — 2015 Regulations",
+      "nameAr": "بكالوريوس الصيدلة — لائحة 2015",
+      "sourceIds": [
+        "pharmacy-legacy"
+      ],
+      "status": "historical"
+    },
+    {
+      "id": "pt-basic",
+      "facultyId": "pt",
+      "kind": "department",
+      "nameEn": "Basic Science",
+      "nameAr": "العلوم الأساسية",
+      "sourceIds": [
+        "physical-therapy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pt-biomechanics",
+      "facultyId": "pt",
+      "kind": "department",
+      "nameEn": "Biomechanics",
+      "nameAr": "الميكانيكا الحيوية",
+      "sourceIds": [
+        "physical-therapy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pt-internal",
+      "facultyId": "pt",
+      "kind": "department",
+      "nameEn": "Physical Therapy for Internal Medicine and Geriatrics",
+      "nameAr": "العلاج الطبيعي للأمراض الباطنة والمسنين",
+      "sourceIds": [
+        "physical-therapy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pt-surgery",
+      "facultyId": "pt",
+      "kind": "department",
+      "nameEn": "Physical Therapy for Surgery and Integumentary",
+      "nameAr": "العلاج الطبيعي للجراحة والأمراض الجلدية",
+      "sourceIds": [
+        "physical-therapy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pt-women",
+      "facultyId": "pt",
+      "kind": "department",
+      "nameEn": "Physical Therapy for Women’s Health",
+      "nameAr": "العلاج الطبيعي لصحة المرأة",
+      "sourceIds": [
+        "physical-therapy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pt-pediatrics",
+      "facultyId": "pt",
+      "kind": "department",
+      "nameEn": "Pediatric Physical Therapy",
+      "nameAr": "العلاج الطبيعي للأطفال",
+      "sourceIds": [
+        "physical-therapy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pt-neurology",
+      "facultyId": "pt",
+      "kind": "department",
+      "nameEn": "Physical Therapy for Neurology and Neurosurgery",
+      "nameAr": "العلاج الطبيعي للأعصاب وجراحتها",
+      "sourceIds": [
+        "physical-therapy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pt-orthopedics",
+      "facultyId": "pt",
+      "kind": "department",
+      "nameEn": "Physical Therapy for Orthopedic Surgery",
+      "nameAr": "العلاج الطبيعي لجراحة العظام",
+      "sourceIds": [
+        "physical-therapy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "pt-physical-therapy-degree",
+      "facultyId": "pt",
+      "kind": "program",
+      "nameEn": "Bachelor of Physical Therapy",
+      "nameAr": "بكالوريوس العلاج الطبيعي",
+      "sourceIds": [
+        "physical-therapy"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-basic",
+      "facultyId": "engineering",
+      "kind": "department",
+      "nameEn": "Basic Science",
+      "nameAr": "العلوم الأساسية",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-architecture",
+      "facultyId": "engineering",
+      "kind": "department",
+      "nameEn": "Architectural Engineering",
+      "nameAr": "الهندسة المعمارية",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-civil",
+      "facultyId": "engineering",
+      "kind": "department",
+      "nameEn": "Civil Engineering",
+      "nameAr": "الهندسة المدنية",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-mechanical",
+      "facultyId": "engineering",
+      "kind": "department",
+      "nameEn": "Mechanical Engineering",
+      "nameAr": "الهندسة الميكانيكية",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-electrical",
+      "facultyId": "engineering",
+      "kind": "department",
+      "nameEn": "Electrical Engineering",
+      "nameAr": "الهندسة الكهربية",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-biomedical",
+      "facultyId": "engineering",
+      "kind": "department",
+      "nameEn": "Biomedical Engineering",
+      "nameAr": "الهندسة الطبية الحيوية",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-ai-engineering",
+      "facultyId": "engineering",
+      "kind": "department",
+      "nameEn": "Artificial Intelligence Engineering",
+      "nameAr": "هندسة الذكاء الاصطناعي",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-computer",
+      "facultyId": "engineering",
+      "kind": "department",
+      "nameEn": "Computer and Systems Engineering",
+      "nameAr": "هندسة الحاسبات والنظم",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-sustainable",
+      "facultyId": "engineering",
+      "kind": "department",
+      "nameEn": "Sustainable Architectural Engineering",
+      "nameAr": "الهندسة المعمارية المستدامة",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-hydraulics",
+      "facultyId": "engineering",
+      "kind": "specialization",
+      "nameEn": "Irrigation and Hydraulics Engineering",
+      "nameAr": "هندسة الري والهيدروليكا",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented",
+      "parentId": "engineering-civil",
+      "note": "engineering_structure"
+    },
+    {
+      "id": "engineering-structural",
+      "facultyId": "engineering",
+      "kind": "specialization",
+      "nameEn": "Structural Engineering",
+      "nameAr": "الهندسة الإنشائية",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented",
+      "parentId": "engineering-civil",
+      "note": "engineering_structure"
+    },
+    {
+      "id": "engineering-public-works",
+      "facultyId": "engineering",
+      "kind": "specialization",
+      "nameEn": "Public Works Engineering",
+      "nameAr": "هندسة الأشغال العامة",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented",
+      "parentId": "engineering-civil",
+      "note": "engineering_structure"
+    },
+    {
+      "id": "engineering-mechatronics",
+      "facultyId": "engineering",
+      "kind": "specialization",
+      "nameEn": "Mechatronics",
+      "nameAr": "الميكاترونكس",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented",
+      "parentId": "engineering-mechanical",
+      "note": "engineering_structure"
+    },
+    {
+      "id": "engineering-mechanical-power",
+      "facultyId": "engineering",
+      "kind": "specialization",
+      "nameEn": "Mechanical Power Engineering",
+      "nameAr": "هندسة القوى الميكانيكية",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented",
+      "parentId": "engineering-mechanical",
+      "note": "engineering_structure"
+    },
+    {
+      "id": "engineering-manufacturing",
+      "facultyId": "engineering",
+      "kind": "specialization",
+      "nameEn": "Design and Manufacturing Engineering",
+      "nameAr": "هندسة التصميم والتصنيع",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented",
+      "parentId": "engineering-mechanical",
+      "note": "engineering_structure"
+    },
+    {
+      "id": "engineering-communications",
+      "facultyId": "engineering",
+      "kind": "specialization",
+      "nameEn": "Electronics and Communications Engineering",
+      "nameAr": "هندسة الإلكترونيات والاتصالات",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented",
+      "parentId": "engineering-electrical",
+      "note": "engineering_structure"
+    },
+    {
+      "id": "engineering-power",
+      "facultyId": "engineering",
+      "kind": "specialization",
+      "nameEn": "Electrical Power Engineering",
+      "nameAr": "هندسة القوى الكهربية",
+      "sourceIds": [
+        "engineering"
+      ],
+      "status": "documented",
+      "parentId": "engineering-electrical",
+      "note": "engineering_structure"
+    },
+    {
+      "id": "engineering-civil-program",
+      "facultyId": "engineering",
+      "kind": "program",
+      "nameEn": "Civil Engineering",
+      "nameAr": "الهندسة المدنية",
+      "sourceIds": [
+        "engineering-programs"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-mechatronics-program",
+      "facultyId": "engineering",
+      "kind": "program",
+      "nameEn": "Mechatronics Engineering",
+      "nameAr": "هندسة الميكاترونكس",
+      "sourceIds": [
+        "engineering-programs"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-architecture-program",
+      "facultyId": "engineering",
+      "kind": "program",
+      "nameEn": "Architectural Engineering",
+      "nameAr": "الهندسة المعمارية",
+      "sourceIds": [
+        "engineering-programs"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-communications-program",
+      "facultyId": "engineering",
+      "kind": "program",
+      "nameEn": "Electronics and Communications Engineering",
+      "nameAr": "هندسة الإلكترونيات والاتصالات",
+      "sourceIds": [
+        "engineering-programs"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-computer-program",
+      "facultyId": "engineering",
+      "kind": "program",
+      "nameEn": "Computer and Control System Engineering",
+      "nameAr": "هندسة الحاسبات ونظم التحكم",
+      "sourceIds": [
+        "engineering-programs"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-ai-program",
+      "facultyId": "engineering",
+      "kind": "program",
+      "nameEn": "Artificial Intelligence Engineering",
+      "nameAr": "هندسة الذكاء الاصطناعي",
+      "sourceIds": [
+        "engineering-programs"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-biomedical-program",
+      "facultyId": "engineering",
+      "kind": "program",
+      "nameEn": "Biomedical Engineering",
+      "nameAr": "الهندسة الطبية الحيوية",
+      "sourceIds": [
+        "engineering-programs"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-sustainable-program",
+      "facultyId": "engineering",
+      "kind": "program",
+      "nameEn": "Sustainable Architectural Engineering",
+      "nameAr": "الهندسة المعمارية المستدامة",
+      "sourceIds": [
+        "engineering-programs"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "engineering-power-program",
+      "facultyId": "engineering",
+      "kind": "program",
+      "nameEn": "Electrical Power Engineering",
+      "nameAr": "هندسة القوى الكهربية",
+      "sourceIds": [
+        "engineering-current"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "business-management",
+      "facultyId": "business",
+      "kind": "department",
+      "nameEn": "Business Administration",
+      "nameAr": "إدارة الأعمال",
+      "sourceIds": [
+        "business"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "business-accounting",
+      "facultyId": "business",
+      "kind": "department",
+      "nameEn": "Accounting",
+      "nameAr": "المحاسبة",
+      "sourceIds": [
+        "business"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "business-quantitative",
+      "facultyId": "business",
+      "kind": "department",
+      "nameEn": "Quantitative Methods",
+      "nameAr": "الأساليب الكمية",
+      "sourceIds": [
+        "business"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "business-economics",
+      "facultyId": "business",
+      "kind": "department",
+      "nameEn": "Economics",
+      "nameAr": "الاقتصاد",
+      "sourceIds": [
+        "business"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "business-management-track",
+      "facultyId": "business",
+      "kind": "specialization",
+      "nameEn": "Business Administration",
+      "nameAr": "إدارة الأعمال",
+      "sourceIds": [
+        "business",
+        "business-majors"
+      ],
+      "status": "documented",
+      "note": "business_offerings"
+    },
+    {
+      "id": "business-accounting-track",
+      "facultyId": "business",
+      "kind": "specialization",
+      "nameEn": "Accounting",
+      "nameAr": "المحاسبة",
+      "sourceIds": [
+        "business",
+        "business-majors"
+      ],
+      "status": "documented",
+      "note": "business_offerings"
+    },
+    {
+      "id": "business-economics-track",
+      "facultyId": "business",
+      "kind": "specialization",
+      "nameEn": "Economics",
+      "nameAr": "الاقتصاد",
+      "sourceIds": [
+        "business",
+        "business-majors"
+      ],
+      "status": "documented",
+      "note": "business_offerings"
+    },
+    {
+      "id": "business-finance",
+      "facultyId": "business",
+      "kind": "specialization",
+      "nameEn": "Finance and Investment",
+      "nameAr": "التمويل والاستثمار",
+      "sourceIds": [
+        "business",
+        "business-majors"
+      ],
+      "status": "documented",
+      "note": "business_offerings"
+    },
+    {
+      "id": "business-hr",
+      "facultyId": "business",
+      "kind": "specialization",
+      "nameEn": "Human Resources",
+      "nameAr": "الموارد البشرية",
+      "sourceIds": [
+        "business",
+        "business-majors"
+      ],
+      "status": "documented",
+      "note": "business_offerings"
+    },
+    {
+      "id": "business-marketing",
+      "facultyId": "business",
+      "kind": "specialization",
+      "nameEn": "Marketing",
+      "nameAr": "التسويق",
+      "sourceIds": [
+        "business",
+        "business-majors"
+      ],
+      "status": "documented",
+      "note": "business_offerings"
+    },
+    {
+      "id": "business-english-accounting",
+      "facultyId": "business",
+      "kind": "program",
+      "nameEn": "English Accounting Program",
+      "nameAr": "برنامج المحاسبة باللغة الإنجليزية",
+      "sourceIds": [
+        "business-programs"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "business-english-management",
+      "facultyId": "business",
+      "kind": "program",
+      "nameEn": "English Management Program",
+      "nameAr": "برنامج إدارة الأعمال باللغة الإنجليزية",
+      "sourceIds": [
+        "business-programs"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ai-basic",
+      "facultyId": "ai",
+      "kind": "department",
+      "nameEn": "Basic Sciences",
+      "nameAr": "العلوم الأساسية",
+      "sourceIds": [
+        "ai-departments"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ai-computer",
+      "facultyId": "ai",
+      "kind": "department",
+      "nameEn": "Computer Science",
+      "nameAr": "علوم الحاسب",
+      "sourceIds": [
+        "ai-departments"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ai-intelligence",
+      "facultyId": "ai",
+      "kind": "department",
+      "nameEn": "Artificial Intelligence",
+      "nameAr": "الذكاء الاصطناعي",
+      "sourceIds": [
+        "ai-departments"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ai-data",
+      "facultyId": "ai",
+      "kind": "department",
+      "nameEn": "Data Science",
+      "nameAr": "علوم البيانات",
+      "sourceIds": [
+        "ai-departments"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "ai-robotics",
+      "facultyId": "ai",
+      "kind": "program",
+      "nameEn": "Artificial Intelligence for Robotics",
+      "nameAr": "الذكاء الاصطناعي للروبوتات",
+      "sourceIds": [
+        "ai-regulation",
+        "ai-programs"
+      ],
+      "status": "documented",
+      "parentId": "ai-intelligence",
+      "note": "regulation_supervision",
+      "detailsEn": [
+        "Award described in the 2024 regulation: Bachelor of Computers and Artificial Intelligence.",
+        "Department supervision is specified in Article 2, page 5."
+      ],
+      "detailsAr": [
+        "الدرجة الواردة في لائحة 2024: بكالوريوس الحاسبات والذكاء الاصطناعي.",
+        "إشراف القسم محدد في المادة 2، الصفحة 5."
+      ]
+    },
+    {
+      "id": "ai-systems",
+      "facultyId": "ai",
+      "kind": "program",
+      "nameEn": "Intelligent Systems",
+      "nameAr": "النظم الذكية",
+      "sourceIds": [
+        "ai-regulation",
+        "ai-programs"
+      ],
+      "status": "documented",
+      "parentId": "ai-intelligence",
+      "note": "regulation_supervision",
+      "detailsEn": [
+        "Award described in the 2024 regulation: Bachelor of Computers and Artificial Intelligence.",
+        "Department supervision is specified in Article 2, page 5."
+      ],
+      "detailsAr": [
+        "الدرجة الواردة في لائحة 2024: بكالوريوس الحاسبات والذكاء الاصطناعي.",
+        "إشراف القسم محدد في المادة 2، الصفحة 5."
+      ]
+    },
+    {
+      "id": "ai-biomedical",
+      "facultyId": "ai",
+      "kind": "program",
+      "nameEn": "Intelligent Biomedical Computation",
+      "nameAr": "الحوسبة الطبية الحيوية الذكية",
+      "sourceIds": [
+        "ai-regulation",
+        "ai-programs"
+      ],
+      "status": "documented",
+      "parentId": "ai-data",
+      "note": "regulation_supervision",
+      "detailsEn": [
+        "Award described in the 2024 regulation: Bachelor of Computers and Artificial Intelligence.",
+        "Department supervision is specified in Article 2, page 5."
+      ],
+      "detailsAr": [
+        "الدرجة الواردة في لائحة 2024: بكالوريوس الحاسبات والذكاء الاصطناعي.",
+        "إشراف القسم محدد في المادة 2، الصفحة 5."
+      ]
+    },
+    {
+      "id": "ai-data-program",
+      "facultyId": "ai",
+      "kind": "program",
+      "nameEn": "Intelligent Data Science",
+      "nameAr": "الذكاء الاصطناعي وعلوم البيانات",
+      "sourceIds": [
+        "ai-regulation",
+        "ai-programs"
+      ],
+      "status": "documented",
+      "parentId": "ai-data",
+      "note": "regulation_supervision",
+      "detailsEn": [
+        "Award described in the 2024 regulation: Bachelor of Computers and Artificial Intelligence.",
+        "Department supervision is specified in Article 2, page 5."
+      ],
+      "detailsAr": [
+        "الدرجة الواردة في لائحة 2024: بكالوريوس الحاسبات والذكاء الاصطناعي.",
+        "إشراف القسم محدد في المادة 2، الصفحة 5."
+      ]
+    },
+    {
+      "id": "ai-security",
+      "facultyId": "ai",
+      "kind": "program",
+      "nameEn": "Intelligent Cyber-Security",
+      "nameAr": "الأمن السيبراني الذكي",
+      "sourceIds": [
+        "ai-regulation",
+        "ai-programs"
+      ],
+      "status": "documented",
+      "parentId": "ai-computer",
+      "note": "regulation_supervision",
+      "detailsEn": [
+        "Award described in the 2024 regulation: Bachelor of Computers and Artificial Intelligence.",
+        "Department supervision is specified in Article 2, page 5."
+      ],
+      "detailsAr": [
+        "الدرجة الواردة في لائحة 2024: بكالوريوس الحاسبات والذكاء الاصطناعي.",
+        "إشراف القسم محدد في المادة 2، الصفحة 5."
+      ]
+    },
+    {
+      "id": "health-basic",
+      "facultyId": "health",
+      "kind": "department",
+      "nameEn": "Basic Sciences",
+      "nameAr": "العلوم الأساسية",
+      "sourceIds": [
+        "health"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "health-laboratory",
+      "facultyId": "health",
+      "kind": "department",
+      "nameEn": "Medical Laboratory Technology",
+      "nameAr": "تكنولوجيا المختبرات الطبية",
+      "sourceIds": [
+        "health"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "health-radiology",
+      "facultyId": "health",
+      "kind": "department",
+      "nameEn": "Radiology and Medical Imaging Technology",
+      "nameAr": "تكنولوجيا الأشعة والتصوير الطبي",
+      "sourceIds": [
+        "health"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "health-respiratory",
+      "facultyId": "health",
+      "kind": "department",
+      "nameEn": "Respiratory Care Technology",
+      "nameAr": "تكنولوجيا الرعاية التنفسية",
+      "sourceIds": [
+        "health"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "health-dental",
+      "facultyId": "health",
+      "kind": "department",
+      "nameEn": "Dental Prosthetics Technology",
+      "nameAr": "تكنولوجيا صناعة تركيبات الأسنان",
+      "sourceIds": [
+        "health"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "health-informatics",
+      "facultyId": "health",
+      "kind": "department",
+      "nameEn": "Health Information Management and Informatics Technology",
+      "nameAr": "تكنولوجيا إدارة المعلومات الصحية والمعلوماتية",
+      "sourceIds": [
+        "health"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "health-laboratory-program",
+      "facultyId": "health",
+      "kind": "program",
+      "nameEn": "Medical Laboratory Technology",
+      "nameAr": "تكنولوجيا المختبرات الطبية",
+      "sourceIds": [
+        "health",
+        "health-study-system"
+      ],
+      "status": "documented",
+      "detailsEn": [
+        "Published study structure: four levels and eight main semesters.",
+        "128 credit hours: 10 university requirements, 30 faculty requirements and 88 program requirements.",
+        "Specialization begins at the second level under the published faculty criteria."
+      ],
+      "detailsAr": [
+        "الهيكل الدراسي المنشور: أربعة مستويات وثمانية فصول رئيسية.",
+        "128 ساعة معتمدة: 10 لمتطلبات الجامعة و30 للكلية و88 للبرنامج.",
+        "يبدأ التخصص من المستوى الثاني وفق معايير الكلية المنشورة."
+      ]
+    },
+    {
+      "id": "health-radiology-program",
+      "facultyId": "health",
+      "kind": "program",
+      "nameEn": "Radiology and Medical Imaging Technology",
+      "nameAr": "تكنولوجيا الأشعة والتصوير الطبي",
+      "sourceIds": [
+        "health",
+        "health-study-system"
+      ],
+      "status": "documented",
+      "detailsEn": [
+        "Published study structure: four levels and eight main semesters.",
+        "128 credit hours: 10 university requirements, 30 faculty requirements and 88 program requirements.",
+        "Specialization begins at the second level under the published faculty criteria."
+      ],
+      "detailsAr": [
+        "الهيكل الدراسي المنشور: أربعة مستويات وثمانية فصول رئيسية.",
+        "128 ساعة معتمدة: 10 لمتطلبات الجامعة و30 للكلية و88 للبرنامج.",
+        "يبدأ التخصص من المستوى الثاني وفق معايير الكلية المنشورة."
+      ]
+    },
+    {
+      "id": "health-respiratory-program",
+      "facultyId": "health",
+      "kind": "program",
+      "nameEn": "Respiratory Care Technology",
+      "nameAr": "تكنولوجيا الرعاية التنفسية",
+      "sourceIds": [
+        "health",
+        "health-study-system"
+      ],
+      "status": "documented",
+      "detailsEn": [
+        "Published study structure: four levels and eight main semesters.",
+        "128 credit hours: 10 university requirements, 30 faculty requirements and 88 program requirements.",
+        "Specialization begins at the second level under the published faculty criteria."
+      ],
+      "detailsAr": [
+        "الهيكل الدراسي المنشور: أربعة مستويات وثمانية فصول رئيسية.",
+        "128 ساعة معتمدة: 10 لمتطلبات الجامعة و30 للكلية و88 للبرنامج.",
+        "يبدأ التخصص من المستوى الثاني وفق معايير الكلية المنشورة."
+      ]
+    },
+    {
+      "id": "health-dental-program",
+      "facultyId": "health",
+      "kind": "program",
+      "nameEn": "Dental Prosthetics Technology",
+      "nameAr": "تكنولوجيا صناعة تركيبات الأسنان",
+      "sourceIds": [
+        "health",
+        "health-study-system"
+      ],
+      "status": "documented",
+      "detailsEn": [
+        "Published study structure: four levels and eight main semesters.",
+        "128 credit hours: 10 university requirements, 30 faculty requirements and 88 program requirements.",
+        "Specialization begins at the second level under the published faculty criteria."
+      ],
+      "detailsAr": [
+        "الهيكل الدراسي المنشور: أربعة مستويات وثمانية فصول رئيسية.",
+        "128 ساعة معتمدة: 10 لمتطلبات الجامعة و30 للكلية و88 للبرنامج.",
+        "يبدأ التخصص من المستوى الثاني وفق معايير الكلية المنشورة."
+      ]
+    },
+    {
+      "id": "health-informatics-program",
+      "facultyId": "health",
+      "kind": "program",
+      "nameEn": "Health Information Management and Informatics Technology",
+      "nameAr": "تكنولوجيا إدارة المعلومات الصحية والمعلوماتية",
+      "sourceIds": [
+        "health",
+        "health-study-system"
+      ],
+      "status": "documented",
+      "detailsEn": [
+        "Published study structure: four levels and eight main semesters.",
+        "128 credit hours: 10 university requirements, 30 faculty requirements and 88 program requirements.",
+        "Specialization begins at the second level under the published faculty criteria."
+      ],
+      "detailsAr": [
+        "الهيكل الدراسي المنشور: أربعة مستويات وثمانية فصول رئيسية.",
+        "128 ساعة معتمدة: 10 لمتطلبات الجامعة و30 للكلية و88 للبرنامج.",
+        "يبدأ التخصص من المستوى الثاني وفق معايير الكلية المنشورة."
+      ]
+    },
+    {
+      "id": "arts-interior",
+      "facultyId": "arts",
+      "kind": "department",
+      "nameEn": "Interior Architecture and Design",
+      "nameAr": "العمارة والتصميم الداخلي",
+      "sourceIds": [
+        "arts"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "arts-furniture",
+      "facultyId": "arts",
+      "kind": "department",
+      "nameEn": "Furniture Design and Production Technology",
+      "nameAr": "تصميم الأثاث وتكنولوجيا الإنتاج",
+      "sourceIds": [
+        "arts"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "arts-graphics",
+      "facultyId": "arts",
+      "kind": "department",
+      "nameEn": "Graphics and Media Arts",
+      "nameAr": "الجرافيك وفنون الميديا",
+      "sourceIds": [
+        "arts"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "arts-animation",
+      "facultyId": "arts",
+      "kind": "department",
+      "nameEn": "Animation Design and Multimedia",
+      "nameAr": "تصميم الرسوم المتحركة والوسائط المتعددة",
+      "sourceIds": [
+        "arts"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "arts-interior-program",
+      "facultyId": "arts",
+      "kind": "program",
+      "nameEn": "Interior Architecture and Design",
+      "nameAr": "العمارة والتصميم الداخلي",
+      "sourceIds": [
+        "arts",
+        "arts-study-system"
+      ],
+      "status": "documented",
+      "parentId": "arts-interior",
+      "note": "arts_offerings",
+      "detailsEn": [
+        "Published degree: Bachelor of Fine Arts and Design.",
+        "The faculty FAQ describes ten main semesters, 144 degree credit hours and eight university requirement credit hours."
+      ],
+      "detailsAr": [
+        "الدرجة المنشورة: بكالوريوس الفنون الجميلة والتصميم.",
+        "تصف الأسئلة الشائعة للكلية عشرة فصول رئيسية و144 ساعة للدرجة و8 ساعات لمتطلبات الجامعة."
+      ]
+    },
+    {
+      "id": "arts-furniture-program",
+      "facultyId": "arts",
+      "kind": "program",
+      "nameEn": "Furniture Design and Production Technology",
+      "nameAr": "تصميم الأثاث وتكنولوجيا الإنتاج",
+      "sourceIds": [
+        "arts",
+        "arts-study-system"
+      ],
+      "status": "documented",
+      "parentId": "arts-furniture",
+      "note": "arts_offerings",
+      "detailsEn": [
+        "Published degree: Bachelor of Fine Arts and Design.",
+        "The faculty FAQ describes ten main semesters, 144 degree credit hours and eight university requirement credit hours."
+      ],
+      "detailsAr": [
+        "الدرجة المنشورة: بكالوريوس الفنون الجميلة والتصميم.",
+        "تصف الأسئلة الشائعة للكلية عشرة فصول رئيسية و144 ساعة للدرجة و8 ساعات لمتطلبات الجامعة."
+      ]
+    },
+    {
+      "id": "arts-graphics-program",
+      "facultyId": "arts",
+      "kind": "program",
+      "nameEn": "Graphics and Media Arts",
+      "nameAr": "الجرافيك وفنون الميديا",
+      "sourceIds": [
+        "arts",
+        "arts-study-system"
+      ],
+      "status": "documented",
+      "parentId": "arts-graphics",
+      "note": "arts_offerings",
+      "detailsEn": [
+        "Published degree: Bachelor of Fine Arts and Design.",
+        "The faculty FAQ describes ten main semesters, 144 degree credit hours and eight university requirement credit hours."
+      ],
+      "detailsAr": [
+        "الدرجة المنشورة: بكالوريوس الفنون الجميلة والتصميم.",
+        "تصف الأسئلة الشائعة للكلية عشرة فصول رئيسية و144 ساعة للدرجة و8 ساعات لمتطلبات الجامعة."
+      ]
+    },
+    {
+      "id": "arts-animation-program",
+      "facultyId": "arts",
+      "kind": "program",
+      "nameEn": "Animation Design and Multimedia",
+      "nameAr": "تصميم الرسوم المتحركة والوسائط المتعددة",
+      "sourceIds": [
+        "arts",
+        "arts-study-system"
+      ],
+      "status": "documented",
+      "parentId": "arts-animation",
+      "note": "arts_offerings",
+      "detailsEn": [
+        "Published degree: Bachelor of Fine Arts and Design.",
+        "The faculty FAQ describes ten main semesters, 144 degree credit hours and eight university requirement credit hours."
+      ],
+      "detailsAr": [
+        "الدرجة المنشورة: بكالوريوس الفنون الجميلة والتصميم.",
+        "تصف الأسئلة الشائعة للكلية عشرة فصول رئيسية و144 ساعة للدرجة و8 ساعات لمتطلبات الجامعة."
+      ]
+    },
+    {
+      "id": "linguistics-english",
+      "facultyId": "linguistics",
+      "kind": "department",
+      "nameEn": "English Language",
+      "nameAr": "اللغة الإنجليزية",
+      "sourceIds": [
+        "languages"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "linguistics-german",
+      "facultyId": "linguistics",
+      "kind": "department",
+      "nameEn": "German Language",
+      "nameAr": "اللغة الألمانية",
+      "sourceIds": [
+        "languages"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "linguistics-chinese",
+      "facultyId": "linguistics",
+      "kind": "department",
+      "nameEn": "Chinese Language",
+      "nameAr": "اللغة الصينية",
+      "sourceIds": [
+        "languages"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "linguistics-english-program",
+      "facultyId": "linguistics",
+      "kind": "program",
+      "nameEn": "English Language Programme",
+      "nameAr": "اللغة الإنجليزية",
+      "sourceIds": [
+        "languages"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "linguistics-german-program",
+      "facultyId": "linguistics",
+      "kind": "program",
+      "nameEn": "German Language Programme",
+      "nameAr": "اللغة الألمانية",
+      "sourceIds": [
+        "languages"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "linguistics-chinese-program",
+      "facultyId": "linguistics",
+      "kind": "program",
+      "nameEn": "Chinese Language Programme",
+      "nameAr": "اللغة الصينية",
+      "sourceIds": [
+        "languages"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "linguistics-spanish-program",
+      "facultyId": "linguistics",
+      "kind": "program",
+      "nameEn": "Spanish Language",
+      "nameAr": "اللغة الإسبانية",
+      "sourceIds": [
+        "admission-programs"
+      ],
+      "status": "admissionListed",
+      "note": "spanish_offering"
+    },
+    {
+      "id": "linguistics-arabic",
+      "facultyId": "linguistics",
+      "kind": "department",
+      "nameEn": "Arabic Language",
+      "nameAr": "اللغة العربية",
+      "sourceIds": [
+        "languages-staff"
+      ],
+      "status": "structureUnconfirmed",
+      "note": "arabic_department"
+    },
+    {
+      "id": "dentistry-physics-statistics",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Physics and Statistics",
+      "nameAr": "الفيزياء والإحصاء",
+      "parentId": "dentistry-general-dental",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-general-dental-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-general-chemistry",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "General Chemistry",
+      "nameAr": "الكيمياء العامة",
+      "parentId": "dentistry-general-dental",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-general-dental-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-biosciences",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Biosciences",
+      "nameAr": "العلوم الحيوية",
+      "parentId": "dentistry-general-dental",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-general-dental-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-biomaterials",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Dental Biomaterials",
+      "nameAr": "المواد الحيوية لطب الأسنان",
+      "parentId": "dentistry-general-dental",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-general-dental-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-dental-anatomy",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Descriptive Dental Anatomy",
+      "nameAr": "التشريح الوصفي للأسنان",
+      "parentId": "dentistry-general-dental",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-general-dental-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-oral-biology",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Oral Biology",
+      "nameAr": "بيولوجيا الفم",
+      "parentId": "dentistry-general-dental",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-general-dental-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-oral-pathology",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Oral Pathology",
+      "nameAr": "باثولوجيا الفم",
+      "parentId": "dentistry-general-dental",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-general-dental-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-genetics",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Genetics",
+      "nameAr": "علم الوراثة",
+      "parentId": "dentistry-general-dental",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-general-dental-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-introduction",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Introduction to Dentistry",
+      "nameAr": "مقدمة في طب الأسنان",
+      "parentId": "dentistry-general-dental",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-general-dental-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-ethics",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Ethics in Dentistry",
+      "nameAr": "أخلاقيات طب الأسنان",
+      "parentId": "dentistry-general-dental",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-general-dental-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-general-anatomy",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "General Anatomy",
+      "nameAr": "التشريح العام",
+      "parentId": "dentistry-basic-clinical",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-basic-clinical-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-general-histology",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "General Histology",
+      "nameAr": "الهستولوجيا العامة",
+      "parentId": "dentistry-basic-clinical",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-basic-clinical-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-general-pathology",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "General Pathology",
+      "nameAr": "الباثولوجيا العامة",
+      "parentId": "dentistry-basic-clinical",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-basic-clinical-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-general-physiology",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "General Physiology",
+      "nameAr": "الفسيولوجيا العامة",
+      "parentId": "dentistry-basic-clinical",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-basic-clinical-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-biochemistry",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Biochemistry",
+      "nameAr": "الكيمياء الحيوية",
+      "parentId": "dentistry-basic-clinical",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-basic-clinical-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-epidemiology",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Oral Epidemiology and Biostatistics",
+      "nameAr": "وبائيات الأسنان والإحصاء الحيوي",
+      "parentId": "dentistry-basic-clinical",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-basic-clinical-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-microbiology",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Microbiology and Immunology",
+      "nameAr": "الميكروبيولوجيا والمناعة",
+      "parentId": "dentistry-basic-clinical",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-basic-clinical-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-pharmacology",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Pharmacology",
+      "nameAr": "علم الأدوية",
+      "parentId": "dentistry-basic-clinical",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-basic-clinical-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-medicine-dermatology",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "General Medicine and Dermatology",
+      "nameAr": "الأمراض الباطنة والجلدية",
+      "parentId": "dentistry-basic-clinical",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-basic-clinical-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-general-surgery",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "General Surgery, ENT and Ophthalmology",
+      "nameAr": "الجراحة العامة والأنف والأذن والحنجرة والعيون",
+      "parentId": "dentistry-basic-clinical",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-basic-clinical-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-anesthesia",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "General Anesthesia",
+      "nameAr": "التخدير العام",
+      "parentId": "dentistry-basic-clinical",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-basic-clinical-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-terminology",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Medical Terminology",
+      "nameAr": "المصطلحات الطبية",
+      "parentId": "dentistry-basic-clinical",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-basic-clinical-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-oral-surgery",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Oral Surgery and Local Anesthesia",
+      "nameAr": "جراحة الفم والتخدير الموضعي",
+      "parentId": "dentistry-surgery",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-surgery-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-maxillofacial",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Maxillofacial Surgery",
+      "nameAr": "جراحة الفك والوجه",
+      "parentId": "dentistry-surgery",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-surgery-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-orthodontics-specialty",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Orthodontics",
+      "nameAr": "تقويم الأسنان",
+      "parentId": "dentistry-orthodontics",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-orthodontics-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-pedodontics",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Pedodontics",
+      "nameAr": "طب أسنان الأطفال",
+      "parentId": "dentistry-orthodontics",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-orthodontics-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-community",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Public Health and Community Dentistry",
+      "nameAr": "الصحة العامة وطب أسنان المجتمع",
+      "parentId": "dentistry-orthodontics",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-orthodontics-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-periodontology-specialty",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Periodontology",
+      "nameAr": "أمراض اللثة",
+      "parentId": "dentistry-periodontology",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-periodontology-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-oral-medicine",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Oral Medicine",
+      "nameAr": "طب الفم",
+      "parentId": "dentistry-periodontology",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-periodontology-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-diagnosis",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Diagnosis",
+      "nameAr": "التشخيص",
+      "parentId": "dentistry-periodontology",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-periodontology-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-radiology",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Radiology",
+      "nameAr": "الأشعة",
+      "parentId": "dentistry-periodontology",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-periodontology-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-implantology",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Dental Implantology",
+      "nameAr": "زراعة الأسنان",
+      "parentId": "dentistry-periodontology",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-periodontology-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-removable",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Removable Prosthodontics",
+      "nameAr": "الاستعاضة الصناعية السنية المتحركة",
+      "parentId": "dentistry-prosthodontics",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-prosthodontics-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-maxillofacial-prosthodontics",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Maxillofacial Prosthodontics",
+      "nameAr": "الاستعاضة الصناعية للوجه والفك",
+      "parentId": "dentistry-prosthodontics",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-prosthodontics-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-fixed",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Fixed Prosthodontics",
+      "nameAr": "الاستعاضة الصناعية السنية المثبتة",
+      "parentId": "dentistry-prosthodontics",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-prosthodontics-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-operative",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Operative and Restorative Dentistry",
+      "nameAr": "العلاج التحفظي وترميم الأسنان",
+      "parentId": "dentistry-restorative",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-restorative-source"
+      ],
+      "status": "documented"
+    },
+    {
+      "id": "dentistry-endodontics",
+      "facultyId": "dentistry",
+      "kind": "specialization",
+      "nameEn": "Endodontics",
+      "nameAr": "علاج جذور الأسنان",
+      "parentId": "dentistry-restorative",
+      "sourceIds": [
+        "dentistry-regulation",
+        "dentistry-restorative-source"
+      ],
+      "status": "documented"
+    }
+  ]
+}

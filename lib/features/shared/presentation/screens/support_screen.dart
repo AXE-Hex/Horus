@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
@@ -12,7 +11,6 @@ class SupportScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => HorusPageScaffold(
-    maxContentWidth: AppLayout.readingWidth,
     appBar: HorusAppBar(title: Text(t.shared.support)),
     body: ListView(
       children: [

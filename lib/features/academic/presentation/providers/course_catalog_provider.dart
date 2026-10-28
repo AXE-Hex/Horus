@@ -2,8 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/features/academic/data/repositories/academic_repository.dart';
 import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
-import 'package:horus/features/enrollment/data/models/registration_models.dart';
-import 'package:horus/features/enrollment/data/repositories/enrollment_repository.dart';
+import 'package:horus/features/academic/domain/course.dart';
+import 'package:horus/features/enrollment/enrollment.dart';
 
 class CourseCatalogState {
   const CourseCatalogState({
@@ -75,10 +75,8 @@ final courseCatalogProvider = FutureProvider.family<CourseCatalogState, String>(
       if (canManageCourses) {
         final profile = auth.profile;
         if (profile?.departmentId case final departmentId?) {
-          if (auth.hasPermission(RolePermission.manageDepartments)) {
-            final scoped = await academic.getCoursesByDepartment(departmentId);
-            workspaceIds.addAll(scoped.map((course) => course.id));
-          }
+          final scoped = await academic.getCoursesByDepartment(departmentId);
+          workspaceIds.addAll(scoped.map((course) => course.id));
         }
         if (profile?.collegeId case final collegeId?) {
           if (auth.hasPermission(RolePermission.manageDepartments)) {
@@ -129,23 +127,25 @@ final courseCatalogProvider = FutureProvider.family<CourseCatalogState, String>(
         );
       }
     }
-    if (profile?.departmentId case final departmentId?) {
-      if (auth.hasPermission(RolePermission.manageDepartments)) {
-        assignedCourses.addAll(
-          await academic.getCoursesByDepartment(departmentId),
-        );
-      }
+    final managedDepartmentId = profile?.departmentId;
+    if (canManageCourses && managedDepartmentId != null) {
+      assignedCourses.addAll(
+        await academic.getCoursesByDepartment(managedDepartmentId),
+      );
     }
-    if (profile?.collegeId case final collegeId?) {
-      if (auth.hasPermission(RolePermission.manageDepartments)) {
-        final departments = await academic.getDepartments(collegeId: collegeId);
-        for (final department in departments) {
-          final departmentId = department['id'] as String?;
-          if (departmentId != null) {
-            assignedCourses.addAll(
-              await academic.getCoursesByDepartment(departmentId),
-            );
-          }
+    final managedCollegeId = profile?.collegeId;
+    if (canManageCourses &&
+        auth.hasPermission(RolePermission.manageDepartments) &&
+        managedCollegeId != null) {
+      final departments = await academic.getDepartments(
+        collegeId: managedCollegeId,
+      );
+      for (final department in departments) {
+        final departmentId = department['id'] as String?;
+        if (departmentId != null) {
+          assignedCourses.addAll(
+            await academic.getCoursesByDepartment(departmentId),
+          );
         }
       }
     }

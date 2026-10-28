@@ -116,9 +116,26 @@ def route_contract() -> tuple[set[str], dict[str, set[str]]]:
     public_text = public_section[1].split("\n};", 1)[0]
     public_routes = set(re.findall(r"'([^']+)'", public_text))
 
+    composition = (ROOT / "lib/core/router/app_router.dart").read_text()
+    onboarding_filter = composition.split("final authenticatedOnboardingRoutes =", 1)
+    require(len(onboarding_filter) == 2, "Authenticated onboarding composition is missing")
+    filter_text = onboarding_filter[1].split("final profileMoreRoutes =", 1)[0]
+    excluded_onboarding_paths = re.findall(r"route\.path\s*!=\s*'([^']+)'", filter_text)
+    require(
+        excluded_onboarding_paths == ["/colleges-selection"],
+        "Authenticated onboarding exclusions changed; review effective route composition",
+    )
+
     declared: list[str] = []
     for route_file in sorted((ROOT / "lib/core/router/routes").glob("*.dart")):
-        declared.extend(re.findall(r"path:\s*'([^']+)'", route_file.read_text()))
+        paths = re.findall(r"path:\s*'([^']+)'", route_file.read_text())
+        if route_file.name == "onboarding_routes.dart":
+            # The primary Colleges branch replaces this onboarding declaration.
+            # Keep duplicate detection for every route that actually participates.
+            for excluded in excluded_onboarding_paths:
+                require(paths.count(excluded) == 1, "Excluded onboarding declaration changed")
+                paths.remove(excluded)
+        declared.extend(paths)
     require(len(declared) == len(set(declared)), "Duplicate GoRouter path declaration")
     # GoRouter child paths are relative to their parent. Course child routes
     # inherit the /courses capability in requiredCapabilitiesForRoute().

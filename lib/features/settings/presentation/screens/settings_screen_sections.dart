@@ -1,17 +1,6 @@
 part of 'settings_screen.dart';
 
 extension _SettingsScreenSections on _SettingsScreenState {
-  Widget _buildSectionHeader(String title, IconData icon) => Padding(
-    padding: const EdgeInsetsDirectional.only(start: 4, bottom: 8),
-    child: Row(
-      children: [
-        Icon(icon, size: 20, color: Theme.of(context).colorScheme.primary),
-        const SizedBox(width: 10),
-        Text(title, style: Theme.of(context).textTheme.titleMedium),
-      ],
-    ),
-  );
-
   Widget _buildAccountSection(
     BuildContext context,
     bool isArabic,
@@ -28,6 +17,48 @@ extension _SettingsScreenSections on _SettingsScreenState {
           isGlass: false,
           onTap: () => context.push('/profile'),
         ),
+        if (canAccessRouteForState(
+          '/digital-id',
+          ref.watch(authControllerProvider),
+        )) ...[
+          _divider(context),
+          _buildSettingItem(
+            context: context,
+            icon: Icons.badge_outlined,
+            title: t.navigation.digital_id,
+            subtitle: t.navigation.digital_id,
+            isGlass: false,
+            onTap: () {
+              if (canAccessRouteForState(
+                '/digital-id',
+                ref.read(authControllerProvider),
+              )) {
+                context.push('/digital-id');
+              }
+            },
+          ),
+        ],
+        if (canAccessRouteForState(
+          '/sessions',
+          ref.watch(authControllerProvider),
+        )) ...[
+          _divider(context),
+          _buildSettingItem(
+            context: context,
+            icon: Icons.devices_outlined,
+            title: t.shared.sessions_title,
+            subtitle: t.shared.device_management,
+            isGlass: false,
+            onTap: () {
+              if (canAccessRouteForState(
+                '/sessions',
+                ref.read(authControllerProvider),
+              )) {
+                context.push('/sessions');
+              }
+            },
+          ),
+        ],
         _divider(context),
         _buildSettingItem(
           context: context,
@@ -159,7 +190,7 @@ extension _SettingsScreenSections on _SettingsScreenState {
           context: context,
           icon: LucideIcons.bellDot,
           title: t.extracted.test_notification,
-          subtitle: t.extracted.send_a_test_notification,
+          subtitle: t.shared.coming_soon,
           isGlass: false,
           onTap: () => _showTestNotificationMessage(context),
         ),
@@ -171,7 +202,7 @@ extension _SettingsScreenSections on _SettingsScreenState {
     HapticFeedback.lightImpact();
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(t.extracted.test_notification_sent)));
+    ).showSnackBar(SnackBar(content: Text(t.shared.coming_soon)));
   }
 
   Widget _buildLanguageSection(
@@ -206,22 +237,35 @@ extension _SettingsScreenSections on _SettingsScreenState {
           isGlass: false,
           onTap: () => context.push('/support'),
         ),
-        _divider(context),
-        _buildSettingItem(
-          context: context,
-          icon: LucideIcons.contact,
-          title: t.extracted.support_center,
-          subtitle: t.extracted.how_can_we_help_you,
-          isGlass: false,
-          onTap: () => _showSupportDialog(context, isArabic),
-        ),
+        if (canAccessRouteForState(
+          '/tutorials',
+          ref.watch(authControllerProvider),
+        )) ...[
+          _divider(context),
+          _buildSettingItem(
+            context: context,
+            icon: Icons.menu_book_outlined,
+            title: t.tutorials.title,
+            subtitle: t.tutorials.title,
+            isGlass: false,
+            onTap: () {
+              if (canAccessRouteForState(
+                '/tutorials',
+                ref.read(authControllerProvider),
+              )) {
+                context.push('/tutorials');
+              }
+            },
+          ),
+        ],
         _divider(context),
         _buildSettingItem(
           context: context,
           icon: LucideIcons.messageSquare,
           title: t.extracted.send_feedback,
+          subtitle: t.shared.coming_soon,
           isGlass: false,
-          onTap: () => _showFeedbackDialog(context, isArabic, false),
+          onTap: () => _showFeedbackDialog(context),
         ),
       ],
     ),

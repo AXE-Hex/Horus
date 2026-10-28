@@ -2,9 +2,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/constants/colleges_data.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/features/institutional/data/models/institutional_models.dart';
-import 'package:horus/features/institutional/data/repositories/institutional_repository.dart';
-import 'package:horus/features/profiles/data/models/directory_profile_model.dart';
+import 'package:horus/features/institutional/institutional.dart';
+import 'package:horus/features/profiles/profiles.dart';
 
 Map<String, dynamic> legacyCollegeVisualData(StaticCollegeData college) => {
   'id': college.id,
@@ -21,10 +20,8 @@ final legacyCollegeProvider = FutureProvider.family<CollegeModel?, String>((
   ref,
   key,
 ) async {
-  final userId = ref.watch(
-    authControllerProvider.select((auth) => auth.user?.id),
-  );
-  if (userId == null) return null;
+  final auth = ref.watch(authControllerProvider);
+  if (!auth.isReady) return null;
   final colleges = await ref
       .watch(institutionalRepositoryProvider)
       .getColleges();
@@ -42,17 +39,13 @@ final legacyCollegeStaffProvider =
     ) async {
       final college = await ref.watch(legacyCollegeProvider(key).future);
       if (college == null) return const [];
-      return ref
-          .watch(institutionalRepositoryProvider)
-          .getCollegeStaffList(college.id);
+      return ref.watch(collegeStaffListProvider(college.id).future);
     });
 final legacyCollegeStatsProvider =
     FutureProvider.family<Map<String, int>, String>((ref, key) async {
       final college = await ref.watch(legacyCollegeProvider(key).future);
       if (college == null) return const {};
-      return ref
-          .watch(institutionalRepositoryProvider)
-          .getCollegeRealTimeStats(college.id);
+      return ref.watch(collegeRealTimeStatsProvider(college.id).future);
     });
 
 final legacyCollegeDepartmentsProvider =

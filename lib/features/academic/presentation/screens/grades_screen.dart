@@ -1,9 +1,10 @@
+import 'package:horus/features/academic/presentation/providers/academic_summary_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/router/back_navigation.dart';
-import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 import 'package:horus/features/academic/presentation/legacy_academic_view_data.dart';
 import 'package:horus/features/academic/presentation/providers/student_grades_provider.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
@@ -19,111 +20,138 @@ class GradesScreen extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final recordsAsync = ref.watch(studentGradesProvider);
-    final selectedSemester = useState(0);
-
+    final selectedSemester = useState<String?>(null);
     return HorusPageScaffold(
-      maxContentWidth: 960,
-      applyPagePadding: false,
+      appBar: AppBar(
+        title: Text(t.academic.academic_results),
+        leading: BackButton(onPressed: () => context.backToHorus()),
+      ),
       body: recordsAsync.when(
         loading: () => const HorusLoadingState(),
-        error: (error, stackTrace) => HorusErrorState(
+        error: (_, _) => HorusErrorState(
           message: t.academic.error,
           onRetry: () => ref.invalidate(studentGradesProvider),
         ),
         data: (records) {
           if (records.isEmpty) {
-            return CustomScrollView(
-              slivers: [
-                SliverAppBar(
-                  pinned: true,
-                  title: Text(t.academic.academic_results),
-                ),
-                SliverFillRemaining(
-                  child: HorusEmptyState(
-                    icon: LucideIcons.graduationCap,
-                    title: t.academic.no_data,
-                  ),
-                ),
-              ],
+            return HorusEmptyState(
+              icon: LucideIcons.graduationCap,
+              title: t.academic.no_data,
             );
           }
-
           final semesters = records
               .map((grade) => grade.semester)
               .toSet()
               .toList();
-          if (selectedSemester.value >= semesters.length) {
-            selectedSemester.value = 0;
-          }
+          final selected = semesters.contains(selectedSemester.value)
+              ? selectedSemester.value!
+              : semesters.first;
           final current = records.indexed
-              .where(
-                (entry) =>
-                    entry.$2.semester == semesters[selectedSemester.value],
-              )
+              .where((entry) => entry.$2.semester == selected)
               .map((entry) => legacyGradeView(entry.$2, entry.$1))
               .toList();
           final summary = AcademicSummary.fromGrades(records);
           return CustomScrollView(
             slivers: [
-              SliverAppBar(
-                pinned: true,
-                leading: IconButton(
-                  tooltip: t.shared.back,
-                  onPressed: () => context.backToHorus(),
-                  icon: const Icon(LucideIcons.arrowLeft),
+              SliverToBoxAdapter(
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final values = [
+                      (
+                        t.academic.cumulative_gpa,
+                        summary.gpa?.toStringAsFixed(2) ?? '—',
+                      ),
+                      (
+                        t.academic.credits_1,
+                        summary.recordedCredits.toString(),
+                      ),
+                      (t.academic.rank, '—'),
+                    ];
+                    final columns =
+                        constraints.maxWidth >= 700 &&
+                            MediaQuery.textScalerOf(context).scale(16) <= 24
+                        ? 3
+                        : 1;
+                    return Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        for (final value in values)
+                          SizedBox(
+                            width:
+                                (constraints.maxWidth - 12 * (columns - 1)) /
+                                columns,
+                            child: AppCard(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    value.$2,
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .headlineSmall
+                                        ?.copyWith(
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.primary,
+                                        ),
+                                  ),
+                                  Text(
+                                    value.$1,
+                                    style: Theme.of(
+                                      context,
+                                    ).textTheme.bodyMedium,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
                 ),
-                title: Text(t.academic.academic_results),
               ),
               SliverPadding(
-                padding: const EdgeInsetsDirectional.fromSTEB(24, 24, 24, 0),
+                padding: const EdgeInsets.symmetric(vertical: 16),
                 sliver: SliverToBoxAdapter(
-                  child: AppCard(
-                    variant: AppCardVariant.academic,
-                    child: Wrap(
-                      spacing: 32,
-                      runSpacing: 16,
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
                       children: [
-                        _SummaryValue(
-                          label: t.academic.cumulative_gpa,
-                          value: summary.gpa?.toStringAsFixed(2) ?? '—',
-                        ),
-                        _SummaryValue(
-                          label: t.academic.credits_1,
-                          value: summary.recordedCredits.toString(),
-                        ),
-                        _SummaryValue(label: t.academic.rank, value: '—'),
+                        for (final semester in semesters)
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(end: 8),
+                            child: ChoiceChip(
+                              key: ValueKey('grade-semester-$semester'),
+                              label: Text(semester),
+                              selected: selected == semester,
+                              showCheckmark: false,
+                              selectedColor: AppColors.gold500,
+                              labelStyle: Theme.of(context).textTheme.labelLarge
+                                  ?.copyWith(
+                                    color: selected == semester
+                                        ? AppColors.navy900
+                                        : Theme.of(
+                                            context,
+                                          ).colorScheme.onSurface,
+                                  ),
+                              onSelected: (_) =>
+                                  selectedSemester.value = semester,
+                            ),
+                          ),
                       ],
                     ),
                   ),
                 ),
               ),
-              SliverToBoxAdapter(
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(24, 20, 24, 12),
-                  child: Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final (index, semester) in semesters.indexed)
-                        ChoiceChip(
-                          label: Text(semester),
-                          selected: selectedSemester.value == index,
-                          onSelected: (_) => selectedSemester.value = index,
-                        ),
-                    ],
-                  ),
+              SliverList.builder(
+                itemCount: current.length,
+                itemBuilder: (context, index) => Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: _GradeCard(grade: current[index]),
                 ),
               ),
-              SliverPadding(
-                padding: const EdgeInsetsDirectional.fromSTEB(24, 8, 24, 32),
-                sliver: SliverList.builder(
-                  itemCount: current.length,
-                  itemBuilder: (context, index) => Padding(
-                    padding: const EdgeInsets.only(bottom: 12),
-                    child: _GradeCard(grade: current[index]),
-                  ),
-                ),
-              ),
+              const SliverToBoxAdapter(child: SizedBox(height: 24)),
             ],
           );
         },
@@ -132,105 +160,82 @@ class GradesScreen extends HookConsumerWidget {
   }
 }
 
-class _SummaryValue extends StatelessWidget {
-  const _SummaryValue({required this.label, required this.value});
-
-  final String label;
-  final String value;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return SizedBox(
-      width: 150,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(value, style: theme.textTheme.headlineSmall),
-          Text(
-            label,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class _GradeCard extends StatelessWidget {
   const _GradeCard({required this.grade});
-
   final Map<String, dynamic> grade;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final accent = grade['color'] as Color;
     final score = grade['score'] as double?;
     final points = grade['points'] as double?;
     final credits = grade['credits'] as int?;
-    final progress = score == null ? null : (score / 100).clamp(0.0, 1.0);
-
     return AppCard(
       variant: AppCardVariant.academic,
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Row(
-            children: [
-              Icon(grade['icon'] as IconData, color: accent),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      grade['name'] as String,
-                      style: theme.textTheme.titleMedium,
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final identity = Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(LucideIcons.bookOpen, color: theme.colorScheme.primary),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          grade['name'] as String,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        Text(
+                          grade['code'] as String,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
                     ),
-                    Text(
-                      grade['code'] as String,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              Text(
+                  ),
+                ],
+              );
+              final letter = Text(
                 grade['grade'] as String,
                 style: theme.textTheme.titleLarge?.copyWith(
-                  color: accent,
-                  fontWeight: FontWeight.w700,
+                  color: theme.colorScheme.primary,
                 ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 20),
-          Row(
-            children: [
-              Expanded(
-                child: LinearProgressIndicator(
-                  value: progress,
-                  minHeight: 6,
-                  borderRadius: BorderRadius.circular(4),
-                  backgroundColor: theme.colorScheme.surfaceContainerHighest,
-                  color: accent,
-                ),
-              ),
-              const SizedBox(width: 12),
-              Text(
-                score == null ? '—' : '$score%',
-                style: theme.textTheme.labelLarge,
-              ),
-            ],
+              );
+              if (constraints.maxWidth < 500 ||
+                  MediaQuery.textScalerOf(context).scale(16) > 24) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    identity,
+                    const SizedBox(height: 8),
+                    Align(
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: letter,
+                    ),
+                  ],
+                );
+              }
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: identity),
+                  const SizedBox(width: 16),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 120),
+                    child: letter,
+                  ),
+                ],
+              );
+            },
           ),
           const SizedBox(height: 16),
           Wrap(
-            spacing: 24,
-            runSpacing: 8,
+            spacing: 32,
+            runSpacing: 12,
             children: [
               _GradeDetail(
                 label: t.academic.points,
@@ -246,6 +251,16 @@ class _GradeCard extends StatelessWidget {
               ),
             ],
           ),
+          if (score != null) ...[
+            const SizedBox(height: 16),
+            LinearProgressIndicator(
+              value: (score / 100).clamp(0.0, 1.0),
+              semanticsLabel: t.academic.score,
+              semanticsValue: '$score%',
+              minHeight: 4,
+              borderRadius: BorderRadius.circular(4),
+            ),
+          ],
         ],
       ),
     );

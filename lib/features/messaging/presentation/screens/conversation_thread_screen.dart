@@ -7,6 +7,7 @@ import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/core/theme/horus_glass_theme.dart';
 import 'package:horus/core/utils/responsive_helper.dart';
 import 'package:horus/features/messaging/data/repositories/conversation_repository.dart';
 import 'package:horus/features/messaging/presentation/providers/conversation_provider.dart';
@@ -31,6 +32,16 @@ class ConversationThreadScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final auth = ref.watch(authControllerProvider);
+    if (!auth.isReady || !auth.hasPermission(RolePermission.accessForums)) {
+      return Scaffold(
+        appBar: AppBar(leading: const BackButton()),
+        body: HorusEmptyState(
+          icon: Icons.lock_outline,
+          title: t.messaging.unavailable,
+        ),
+      );
+    }
     final conversation = initialConversation == null
         ? ref.watch(conversationProvider(conversationId))
         : AsyncValue.data(initialConversation);
@@ -57,9 +68,10 @@ class ConversationThreadScreen extends ConsumerWidget {
 
         return LayoutBuilder(
           builder: (context, constraints) {
-            final masterDetail =
-                constraints.maxWidth >=
-                ResponsiveHelper.compactBreakpoint + AppSpacing.xxl;
+            final masterDetail = ResponsiveHelper.supportsMessageDetail(
+              context,
+              constraints.maxWidth,
+            );
             final thread = ConversationThreadView(
               key: ValueKey(record.id),
               conversation: record,
@@ -71,10 +83,9 @@ class ConversationThreadScreen extends ConsumerWidget {
 
             if (!masterDetail) return detail;
 
-            final listWidth =
-                constraints.maxWidth >= ResponsiveHelper.mediumBreakpoint
-                ? AppLayout.detailPanelWidth
-                : AppLayout.minimumCardWidth;
+            final listWidth = ResponsiveHelper.messageListWidth(
+              constraints.maxWidth,
+            );
             return Row(
               children: [
                 SizedBox(
@@ -165,6 +176,16 @@ class _ConversationThreadViewState
   bool _sending = false;
   bool _loadingOlder = false;
   bool _hasOlder = true;
+  AuthState? _identity;
+  int _pageGeneration = 0;
+  bool _messagesLoading = false;
+
+  void _resetPages() {
+    _pageGeneration++;
+    _olderMessages.clear();
+    _hasOlder = true;
+    _loadingOlder = false;
+  }
 
   @override
   void initState() {
@@ -179,21 +200,31 @@ class _ConversationThreadViewState
     super.dispose();
   }
 
+  bool _isCurrentIdentity(AuthState identity) =>
+      mounted &&
+      identical(ref.read(authControllerProvider), identity) &&
+      identity.isReady &&
+      identity.hasPermission(RolePermission.accessForums);
+
   Future<void> _markRead() async {
-    if (ref.read(authControllerProvider).user == null) return;
+    final actor = ref.read(authControllerProvider);
+    if (!_isCurrentIdentity(actor)) return;
     try {
       await ref
           .read(conversationRepositoryProvider)
           .markConversationRead(widget.conversation.id);
+      if (!_isCurrentIdentity(actor)) return;
       ref.invalidate(conversationsProvider);
     } catch (_) {
-      if (mounted) _showMessage(t.shared.error);
+      if (_isCurrentIdentity(actor)) _showMessage(t.shared.error);
     }
   }
 
   Future<void> _send() async {
     final content = _messageController.text.trim();
     if (content.isEmpty || _sending) return;
+    final actor = ref.read(authControllerProvider);
+    if (!_isCurrentIdentity(actor)) return;
     setState(() => _sending = true);
     try {
       await ref
@@ -202,20 +233,26 @@ class _ConversationThreadViewState
             conversationId: widget.conversation.id,
             content: content,
           );
+      if (!_isCurrentIdentity(actor)) return;
       _messageController.clear();
       HapticFeedback.selectionClick();
       ref.invalidate(messagesProvider(widget.conversation.id));
       ref.invalidate(conversationsProvider);
     } catch (_) {
       // Keep the draft in the composer so the user can retry.
-      _showMessage(t.messaging.send_failed);
+      if (_isCurrentIdentity(actor)) {
+        _showMessage(t.messaging.send_failed);
+      }
     } finally {
-      if (mounted) setState(() => _sending = false);
+      if (_isCurrentIdentity(actor)) setState(() => _sending = false);
     }
   }
 
   Future<void> _loadOlder(List<MessageRecord> loadedMessages) async {
     if (_loadingOlder || !_hasOlder || loadedMessages.isEmpty) return;
+    final actor = ref.read(authControllerProvider);
+    if (!_isCurrentIdentity(actor)) return;
+    final generation = _pageGeneration;
     setState(() => _loadingOlder = true);
     try {
       final page = await ref
@@ -223,8 +260,9 @@ class _ConversationThreadViewState
           .getMessages(
             widget.conversation.id,
             before: loadedMessages.last.createdAt,
+            beforeId: loadedMessages.last.id,
           );
-      if (!mounted) return;
+      if (!(_isCurrentIdentity(actor) && generation == _pageGeneration)) return;
       setState(() {
         final knownIds = loadedMessages.map((message) => message.id).toSet();
         _olderMessages.addAll(
@@ -233,9 +271,13 @@ class _ConversationThreadViewState
         _hasOlder = page.length == 50;
       });
     } catch (_) {
-      if (mounted) _showMessage(t.shared.error);
+      if (_isCurrentIdentity(actor) && generation == _pageGeneration) {
+        _showMessage(t.shared.error);
+      }
     } finally {
-      if (mounted) setState(() => _loadingOlder = false);
+      if (_isCurrentIdentity(actor) && generation == _pageGeneration) {
+        setState(() => _loadingOlder = false);
+      }
     }
   }
 
@@ -248,15 +290,30 @@ class _ConversationThreadViewState
 
   @override
   Widget build(BuildContext context) {
+    final auth = ref.watch(authControllerProvider);
+    final currentUserId = auth.user?.id;
+    if (!identical(_identity, auth)) {
+      _identity = auth;
+      _resetPages();
+      _messageController.clear();
+      _sending = false;
+      _messagesLoading = false;
+    }
+    if (!auth.isReady || !auth.hasPermission(RolePermission.accessForums)) {
+      return HorusEmptyState(
+        icon: Icons.lock_outline,
+        title: t.messaging.unavailable,
+      );
+    }
     final messagesAsync = ref.watch(messagesProvider(widget.conversation.id));
-    final currentUserId = ref.watch(authControllerProvider).user?.id;
-    final theme = Theme.of(context);
+    if (messagesAsync.isLoading && !_messagesLoading) _resetPages();
+    _messagesLoading = messagesAsync.isLoading;
 
     return Column(
       children: [
         if (widget.embedded)
           Material(
-            color: theme.colorScheme.surface,
+            color: HorusGlassTheme.of(context).surface,
             child: Padding(
               padding: const EdgeInsetsDirectional.fromSTEB(
                 AppSpacing.lg,
@@ -474,7 +531,7 @@ class _MessageComposer extends StatelessWidget {
   Widget build(BuildContext context) => SafeArea(
     top: false,
     child: Material(
-      color: Theme.of(context).colorScheme.surface,
+      color: HorusGlassTheme.of(context).surface,
       child: Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(
           AppSpacing.md,

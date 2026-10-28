@@ -5,7 +5,6 @@ import 'package:horus/core/auth/password_policy.dart';
 import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
@@ -90,7 +89,6 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
 
   @override
   Widget build(BuildContext context) => HorusPageScaffold(
-    maxContentWidth: AppLayout.formWidth,
     appBar: HorusAppBar(
       title: Text(t.settings.change_password),
       leading: BackButton(onPressed: () => context.backToHorus()),

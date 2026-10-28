@@ -1,15 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-const legacyAcademicColors = [
-  Color(0xFF6366F1),
-  Color(0xFFEC4899),
-  Color(0xFF10B981),
-  Color(0xFFF59E0B),
-  Color(0xFF8B5CF6),
-  Color(0xFF06B6D4),
+final legacyAcademicColors = [
+  AppColors.navy700,
+  AppColors.danger,
+  AppColors.navy700,
+  AppColors.gold500,
+  AppColors.navy700,
+  AppColors.navy700,
 ];
 
 Map<String, dynamic> legacyGradeView(GradeRecord grade, int index) => {

@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/theme/theme_provider.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
@@ -40,12 +39,11 @@ class ThemeScreen extends ConsumerWidget {
       (ThemeMode.dark, t.onboarding.dark_mode, Icons.dark_mode_outlined),
     ];
     return HorusPageScaffold(
-      maxContentWidth: AppLayout.formWidth,
       appBar: HorusAppBar(
         title: Text(t.onboarding.choose_app_theme),
         leading: IconButton(
           tooltip: t.common.back,
-          icon: const Icon(Icons.arrow_back),
+          icon: const BackButtonIcon(),
           onPressed: () => context.go('/language-selection'),
         ),
       ),

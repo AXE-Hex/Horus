@@ -1,8 +1,10 @@
+import 'package:horus/features/academic/academic.dart';
+import 'package:horus/core/theme/horus_theme_extensions.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/features/colleges/presentation/legacy_college_data.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/router/route_guard.dart';
-import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 import 'dart:math' as math;
 
 import 'package:horus/core/i18n/strings.g.dart';
@@ -11,8 +13,8 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
-import 'package:horus/features/students/data/digital_id_theme_repository.dart';
-import 'package:horus/features/students/domain/models/digital_id_theme.dart';
+import 'package:horus/features/students/presentation/themes/digital_id_theme_catalog.dart';
+import 'package:horus/features/students/presentation/themes/digital_id_theme.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -72,378 +74,452 @@ class _DigitalIDScreenState extends ConsumerState<DigitalIDScreen> {
     {
       'id': 'applied_health',
       'icon': LucideIcons.stethoscope,
-      'nameEn': 'Applied Health',
-      'nameAr': 'العلوم الصحية التطبيقية',
+      'nameEn': t.reference_copy.identity.applied_health.name_en,
+      'nameAr': t.reference_copy.identity.applied_health.name_ar,
       'departments': [
         {
           'id': 'medical_laboratories_technology',
-          'nameEn': 'Medical Labs',
-          'nameAr': 'تكنولوجيا المختبرات الطبية',
+          'nameEn':
+              t.reference_copy.identity.medical_laboratories_technology.name_en,
+          'nameAr':
+              t.reference_copy.identity.medical_laboratories_technology.name_ar,
         },
         {
           'id': 'radiology_and_imaging_technology',
-          'nameEn': 'Radiology',
-          'nameAr': 'تكنولوجيا الأشعة والتصوير الطبي',
+          'nameEn': t
+              .reference_copy
+              .identity
+              .radiology_and_imaging_technology
+              .name_en,
+          'nameAr': t
+              .reference_copy
+              .identity
+              .radiology_and_imaging_technology
+              .name_ar,
         },
         {
           'id': 'respiratory_care_technology',
-          'nameEn': 'Respiratory Care',
-          'nameAr': 'تكنولوجيا الرعاية التنفسية',
+          'nameEn':
+              t.reference_copy.identity.respiratory_care_technology.name_en,
+          'nameAr':
+              t.reference_copy.identity.respiratory_care_technology.name_ar,
         },
         {
           'id': 'dental_prosthetics_technology',
-          'nameEn': 'Dental Prosthetics',
-          'nameAr': 'تكنولوجيا الاستعاضة الصناعية للأسنان',
+          'nameEn':
+              t.reference_copy.identity.dental_prosthetics_technology.name_en,
+          'nameAr':
+              t.reference_copy.identity.dental_prosthetics_technology.name_ar,
         },
         {
           'id': 'health_administration_and_informatics_technology',
-          'nameEn': 'Health Admin',
-          'nameAr': 'تكنولوجيا الإدارة الصحية والمعلوماتية',
+          'nameEn': t
+              .reference_copy
+              .identity
+              .health_administration_and_informatics_technology
+              .name_en,
+          'nameAr': t
+              .reference_copy
+              .identity
+              .health_administration_and_informatics_technology
+              .name_ar,
         },
       ],
     },
     {
       'id': 'business',
       'icon': LucideIcons.briefcase,
-      'nameEn': 'Business',
-      'nameAr': 'إدارة الأعمال',
+      'nameEn': t.reference_copy.identity.business.name_en,
+      'nameAr': t.reference_copy.identity.business.name_ar,
       'departments': [
-        {'id': 'accounting', 'nameEn': 'Accounting', 'nameAr': 'المحاسبة'},
+        {
+          'id': 'accounting',
+          'nameEn': t.reference_copy.identity.accounting.name_en,
+          'nameAr': t.reference_copy.identity.accounting.name_ar,
+        },
         {
           'id': 'business_management',
-          'nameEn': 'Management',
-          'nameAr': 'إدارة الأعمال',
+          'nameEn': t.reference_copy.identity.business_management.name_en,
+          'nameAr': t.reference_copy.identity.business_management.name_ar,
         },
-        {'id': 'economics', 'nameEn': 'Economics', 'nameAr': 'الاقتصاد'},
-        {'id': 'marketing', 'nameEn': 'Marketing', 'nameAr': 'التسويق'},
+        {
+          'id': 'economics',
+          'nameEn': t.reference_copy.identity.economics.name_en,
+          'nameAr': t.reference_copy.identity.economics.name_ar,
+        },
+        {
+          'id': 'marketing',
+          'nameEn': t.reference_copy.identity.marketing.name_en,
+          'nameAr': t.reference_copy.identity.marketing.name_ar,
+        },
         {
           'id': 'accounting_english',
-          'nameEn': 'Accounting (EN)',
-          'nameAr': 'برنامج المحاسبة (الإنجليزية)',
+          'nameEn': t.reference_copy.identity.accounting_english.name_en,
+          'nameAr': t.reference_copy.identity.accounting_english.name_ar,
         },
         {
           'id': 'business_english',
-          'nameEn': 'Business (EN)',
-          'nameAr': 'برنامج إدارة الأعمال (الإنجليزية)',
+          'nameEn': t.reference_copy.identity.business_english.name_en,
+          'nameAr': t.reference_copy.identity.business_english.name_ar,
         },
       ],
     },
     {
       'id': 'dentistry',
       'icon': LucideIcons.smile,
-      'nameEn': 'Dentistry',
-      'nameAr': 'طب الأسنان',
+      'nameEn': t.reference_copy.identity.dentistry.name_en,
+      'nameAr': t.reference_copy.identity.dentistry.name_ar,
       'departments': [
         {
           'id': 'basic_dental_sciences',
-          'nameEn': 'Basic Dental',
-          'nameAr': 'العلوم الأساسية في طب الأسنان',
+          'nameEn': t.reference_copy.identity.basic_dental_sciences.name_en,
+          'nameAr': t.reference_copy.identity.basic_dental_sciences.name_ar,
         },
         {
           'id': 'basic_medical_clinical_sciences',
-          'nameEn': 'Clinical Sciences',
-          'nameAr': 'العلوم الطبية والسريرية',
+          'nameEn':
+              t.reference_copy.identity.basic_medical_clinical_sciences.name_en,
+          'nameAr':
+              t.reference_copy.identity.basic_medical_clinical_sciences.name_ar,
         },
         {
           'id': 'oral_maxillofacial_surgery',
-          'nameEn': 'Oral Surgery',
-          'nameAr': 'جراحة الفم والوجه والفكين',
+          'nameEn':
+              t.reference_copy.identity.oral_maxillofacial_surgery.name_en,
+          'nameAr':
+              t.reference_copy.identity.oral_maxillofacial_surgery.name_ar,
         },
         {
           'id': 'orthodontics_pediatric_dentistry',
-          'nameEn': 'Orthodontics',
-          'nameAr': 'تقويم الأسنان وطب الأطفال',
+          'nameEn': t
+              .reference_copy
+              .identity
+              .orthodontics_pediatric_dentistry
+              .name_en,
+          'nameAr': t
+              .reference_copy
+              .identity
+              .orthodontics_pediatric_dentistry
+              .name_ar,
         },
         {
           'id': 'periodontology_oral_medicine',
-          'nameEn': 'Periodontology',
-          'nameAr': 'طب أمراض اللثة والفم',
+          'nameEn':
+              t.reference_copy.identity.periodontology_oral_medicine.name_en,
+          'nameAr':
+              t.reference_copy.identity.periodontology_oral_medicine.name_ar,
         },
         {
           'id': 'prosthodontics',
-          'nameEn': 'Prosthodontics',
-          'nameAr': 'الاستعاضة الصناعية',
+          'nameEn': t.reference_copy.identity.prosthodontics.name_en,
+          'nameAr': t.reference_copy.identity.prosthodontics.name_ar,
         },
         {
           'id': 'conservative_endodontics',
-          'nameEn': 'Endodontics',
-          'nameAr': 'العلاج التحفظي وعلاج الجذور',
+          'nameEn': t.reference_copy.identity.conservative_endodontics.name_en,
+          'nameAr': t.reference_copy.identity.conservative_endodontics.name_ar,
         },
       ],
     },
     {
       'id': 'engineering',
       'icon': LucideIcons.wrench,
-      'nameEn': 'Engineering',
-      'nameAr': 'الهندسة',
+      'nameEn': t.reference_copy.identity.engineering.name_en,
+      'nameAr': t.reference_copy.identity.engineering.name_ar,
       'departments': [
         {
           'id': 'architectural_engineering',
-          'nameEn': 'Architecture',
-          'nameAr': 'الهندسة المعمارية',
+          'nameEn': t.reference_copy.identity.architectural_engineering.name_en,
+          'nameAr': t.reference_copy.identity.architectural_engineering.name_ar,
         },
         {
           'id': 'basic_sciences_eng',
-          'nameEn': 'Basic Sciences',
-          'nameAr': 'العلوم الأساسية',
+          'nameEn': t.reference_copy.identity.basic_sciences_eng.name_en,
+          'nameAr': t.reference_copy.identity.basic_sciences_eng.name_ar,
         },
         {
           'id': 'civil_engineering',
-          'nameEn': 'Civil Eng',
-          'nameAr': 'الهندسة المدنية',
+          'nameEn': t.reference_copy.identity.civil_engineering.name_en,
+          'nameAr': t.reference_copy.identity.civil_engineering.name_ar,
         },
         {
           'id': 'mechanical_engineering',
-          'nameEn': 'Mechanical Eng',
-          'nameAr': 'الهندسة الميكانيكية',
+          'nameEn': t.reference_copy.identity.mechanical_engineering.name_en,
+          'nameAr': t.reference_copy.identity.mechanical_engineering.name_ar,
         },
         {
           'id': 'electrical_engineering',
-          'nameEn': 'Electrical Eng',
-          'nameAr': 'الهندسة الكهربائية',
+          'nameEn': t.reference_copy.identity.electrical_engineering.name_en,
+          'nameAr': t.reference_copy.identity.electrical_engineering.name_ar,
         },
         {
           'id': 'artificial_intelligence_engineering',
-          'nameEn': 'AI Eng',
-          'nameAr': 'هندسة الذكاء الاصطناعي',
+          'nameEn': t
+              .reference_copy
+              .identity
+              .artificial_intelligence_engineering
+              .name_en,
+          'nameAr': t
+              .reference_copy
+              .identity
+              .artificial_intelligence_engineering
+              .name_ar,
         },
       ],
     },
     {
       'id': 'fine_arts',
       'icon': LucideIcons.palette,
-      'nameEn': 'Fine Arts',
-      'nameAr': 'الفنون الجميلة',
+      'nameEn': t.reference_copy.identity.fine_arts.name_en,
+      'nameAr': t.reference_copy.identity.fine_arts.name_ar,
       'departments': [
         {
           'id': 'interior_design_architecture',
-          'nameEn': 'Interior Design',
-          'nameAr': 'التصميم الداخلي والعمارة',
+          'nameEn':
+              t.reference_copy.identity.interior_design_architecture.name_en,
+          'nameAr':
+              t.reference_copy.identity.interior_design_architecture.name_ar,
         },
         {
           'id': 'furniture_design_production',
-          'nameEn': 'Furniture Design',
-          'nameAr': 'تكنولوجيا تصميم وإنتاج الأثاث',
+          'nameEn':
+              t.reference_copy.identity.furniture_design_production.name_en,
+          'nameAr':
+              t.reference_copy.identity.furniture_design_production.name_ar,
         },
         {
           'id': 'graphic_digital_arts',
-          'nameEn': 'Graphic Arts',
-          'nameAr': 'الجرافيك والفنون الرقمية',
+          'nameEn': t.reference_copy.identity.graphic_digital_arts.name_en,
+          'nameAr': t.reference_copy.identity.graphic_digital_arts.name_ar,
         },
         {
           'id': 'animation_multimedia',
-          'nameEn': 'Animation',
-          'nameAr': 'الرسوم المتحركة والوسائط المتعددة',
+          'nameEn': t.reference_copy.identity.animation_multimedia.name_en,
+          'nameAr': t.reference_copy.identity.animation_multimedia.name_ar,
         },
       ],
     },
     {
       'id': 'medicine',
       'icon': LucideIcons.heartPulse,
-      'nameEn': 'Medicine',
-      'nameAr': 'الطب البشري',
+      'nameEn': t.reference_copy.identity.medicine.name_en,
+      'nameAr': t.reference_copy.identity.medicine.name_ar,
       'departments': [
         {
           'id': 'medical_education',
-          'nameEn': 'Med Education',
-          'nameAr': 'التعليم الطبي',
+          'nameEn': t.reference_copy.identity.medical_education.name_en,
+          'nameAr': t.reference_copy.identity.medical_education.name_ar,
         },
         {
           'id': 'histology_cell_biology',
-          'nameEn': 'Histology',
-          'nameAr': 'علم الأنسجة وبيولوجيا الخلية',
+          'nameEn': t.reference_copy.identity.histology_cell_biology.name_en,
+          'nameAr': t.reference_copy.identity.histology_cell_biology.name_ar,
         },
         {
           'id': 'human_anatomy_embryology',
-          'nameEn': 'Anatomy',
-          'nameAr': 'التشريح البشري وعلم الأجنة',
+          'nameEn': t.reference_copy.identity.human_anatomy_embryology.name_en,
+          'nameAr': t.reference_copy.identity.human_anatomy_embryology.name_ar,
         },
         {
           'id': 'medical_physiology',
-          'nameEn': 'Physiology',
-          'nameAr': 'الفسيولوجيا الطبية',
+          'nameEn': t.reference_copy.identity.medical_physiology.name_en,
+          'nameAr': t.reference_copy.identity.medical_physiology.name_ar,
         },
         {
           'id': 'medical_microbiology_immunology',
-          'nameEn': 'Microbiology',
-          'nameAr': 'الميكروبيولوجيا والمناعة',
+          'nameEn':
+              t.reference_copy.identity.medical_microbiology_immunology.name_en,
+          'nameAr':
+              t.reference_copy.identity.medical_microbiology_immunology.name_ar,
         },
         {
           'id': 'forensic_medicine_toxicology',
-          'nameEn': 'Forensic',
-          'nameAr': 'الطب الشرعي والسموم',
+          'nameEn':
+              t.reference_copy.identity.forensic_medicine_toxicology.name_en,
+          'nameAr':
+              t.reference_copy.identity.forensic_medicine_toxicology.name_ar,
         },
         {
           'id': 'community_medicine_public_health',
-          'nameEn': 'Public Health',
-          'nameAr': 'طب المجتمع والصحة العامة',
+          'nameEn': t
+              .reference_copy
+              .identity
+              .community_medicine_public_health
+              .name_en,
+          'nameAr': t
+              .reference_copy
+              .identity
+              .community_medicine_public_health
+              .name_ar,
         },
         {
           'id': 'biochemistry',
-          'nameEn': 'Biochemistry',
-          'nameAr': 'الكيمياء الحيوية',
+          'nameEn': t.reference_copy.identity.biochemistry.name_en,
+          'nameAr': t.reference_copy.identity.biochemistry.name_ar,
         },
         {
           'id': 'pathology',
-          'nameEn': 'Pathology',
-          'nameAr': 'الباثولوجيا (علم الأمراض)',
+          'nameEn': t.reference_copy.identity.pathology.name_en,
+          'nameAr': t.reference_copy.identity.pathology.name_ar,
         },
       ],
     },
     {
       'id': 'linguistics',
       'icon': LucideIcons.languages,
-      'nameEn': 'Linguistics',
-      'nameAr': 'الألسن والترجمة',
+      'nameEn': t.reference_copy.identity.linguistics.name_en,
+      'nameAr': t.reference_copy.identity.linguistics.name_ar,
       'departments': [
         {
           'id': 'english_program',
-          'nameEn': 'English',
-          'nameAr': 'برنامج اللغة الإنجليزية',
+          'nameEn': t.reference_copy.identity.english_program.name_en,
+          'nameAr': t.reference_copy.identity.english_program.name_ar,
         },
         {
           'id': 'german_program',
-          'nameEn': 'German',
-          'nameAr': 'برنامج اللغة الألمانية',
+          'nameEn': t.reference_copy.identity.german_program.name_en,
+          'nameAr': t.reference_copy.identity.german_program.name_ar,
         },
         {
           'id': 'chinese_program',
-          'nameEn': 'Chinese',
-          'nameAr': 'برنامج اللغة الصينية',
+          'nameEn': t.reference_copy.identity.chinese_program.name_en,
+          'nameAr': t.reference_copy.identity.chinese_program.name_ar,
         },
         {
           'id': 'french_department',
-          'nameEn': 'French',
-          'nameAr': 'قسم اللغة الفرنسية',
+          'nameEn': t.reference_copy.identity.french_department.name_en,
+          'nameAr': t.reference_copy.identity.french_department.name_ar,
         },
         {
           'id': 'translation_department',
-          'nameEn': 'Translation',
-          'nameAr': 'قسم الترجمة',
+          'nameEn': t.reference_copy.identity.translation_department.name_en,
+          'nameAr': t.reference_copy.identity.translation_department.name_ar,
         },
       ],
     },
     {
       'id': 'pharmacy',
       'icon': LucideIcons.pill,
-      'nameEn': 'Pharmacy',
-      'nameAr': 'الصيدلة',
+      'nameEn': t.reference_copy.identity.pharmacy.name_en,
+      'nameAr': t.reference_copy.identity.pharmacy.name_ar,
       'departments': [
         {
           'id': 'clinical_pharmacy',
-          'nameEn': 'Clinical Pharmacy',
-          'nameAr': 'الصيدلة الإكلينيكية',
+          'nameEn': t.reference_copy.identity.clinical_pharmacy.name_en,
+          'nameAr': t.reference_copy.identity.clinical_pharmacy.name_ar,
         },
         {
           'id': 'pharmaceutical_chemistry',
-          'nameEn': 'Pharma Chem',
-          'nameAr': 'الكيمياء الصيدلية',
+          'nameEn': t.reference_copy.identity.pharmaceutical_chemistry.name_en,
+          'nameAr': t.reference_copy.identity.pharmaceutical_chemistry.name_ar,
         },
         {
           'id': 'pharmacology_biochemistry',
-          'nameEn': 'Pharmacology',
-          'nameAr': 'علم الأدوية والكيمياء الحيوية',
+          'nameEn': t.reference_copy.identity.pharmacology_biochemistry.name_en,
+          'nameAr': t.reference_copy.identity.pharmacology_biochemistry.name_ar,
         },
         {
           'id': 'pharmacognosy',
-          'nameEn': 'Pharmacognosy',
-          'nameAr': 'العقاقير',
+          'nameEn': t.reference_copy.identity.pharmacognosy.name_en,
+          'nameAr': t.reference_copy.identity.pharmacognosy.name_ar,
         },
         {
           'id': 'pharm_microbiology_immunology',
-          'nameEn': 'Microbiology',
-          'nameAr': 'الميكروبيولوجيا والمناعة',
+          'nameEn':
+              t.reference_copy.identity.pharm_microbiology_immunology.name_en,
+          'nameAr':
+              t.reference_copy.identity.pharm_microbiology_immunology.name_ar,
         },
         {
           'id': 'pharmaceutical_technology',
-          'nameEn': 'Pharma Tech',
-          'nameAr': 'التكنولوجيا الصيدلية',
+          'nameEn': t.reference_copy.identity.pharmaceutical_technology.name_en,
+          'nameAr': t.reference_copy.identity.pharmaceutical_technology.name_ar,
         },
         {
           'id': 'pharmacy_practice',
-          'nameEn': 'Pharmacy Practice',
-          'nameAr': 'الممارسة الصيدلية',
+          'nameEn': t.reference_copy.identity.pharmacy_practice.name_en,
+          'nameAr': t.reference_copy.identity.pharmacy_practice.name_ar,
         },
       ],
     },
     {
       'id': 'physical_therapy',
       'icon': LucideIcons.activity,
-      'nameEn': 'Physical Therapy',
-      'nameAr': 'العلاج الطبيعي',
+      'nameEn': t.reference_copy.identity.physical_therapy.name_en,
+      'nameAr': t.reference_copy.identity.physical_therapy.name_ar,
       'departments': [
         {
           'id': 'pt_basic_sciences',
-          'nameEn': 'Basic Sciences',
-          'nameAr': 'العلوم الأساسية للعلاج الطبيعي',
+          'nameEn': t.reference_copy.identity.pt_basic_sciences.name_en,
+          'nameAr': t.reference_copy.identity.pt_basic_sciences.name_ar,
         },
         {
           'id': 'biomechanics',
-          'nameEn': 'Biomechanics',
-          'nameAr': 'الميكانيكا الحيوية',
+          'nameEn': t.reference_copy.identity.biomechanics.name_en,
+          'nameAr': t.reference_copy.identity.biomechanics.name_ar,
         },
         {
           'id': 'pt_internal_medicine',
-          'nameEn': 'Internal Med',
-          'nameAr': 'العلاج الطبيعي للباطنة والمسنين',
+          'nameEn': t.reference_copy.identity.pt_internal_medicine.name_en,
+          'nameAr': t.reference_copy.identity.pt_internal_medicine.name_ar,
         },
         {
           'id': 'pt_womens_health',
-          'nameEn': 'Womens Health',
-          'nameAr': 'العلاج الطبيعي لصحة المرأة',
+          'nameEn': t.reference_copy.identity.pt_womens_health.name_en,
+          'nameAr': t.reference_copy.identity.pt_womens_health.name_ar,
         },
         {
           'id': 'pt_surgery_dermatology',
-          'nameEn': 'Surgery/Derma',
-          'nameAr': 'العلاج الطبيعي للجراحة والجلدية',
+          'nameEn': t.reference_copy.identity.pt_surgery_dermatology.name_en,
+          'nameAr': t.reference_copy.identity.pt_surgery_dermatology.name_ar,
         },
         {
           'id': 'pt_orthopedics',
-          'nameEn': 'Orthopedics',
-          'nameAr': 'العلاج الطبيعي للعظام',
+          'nameEn': t.reference_copy.identity.pt_orthopedics.name_en,
+          'nameAr': t.reference_copy.identity.pt_orthopedics.name_ar,
         },
         {
           'id': 'pt_neurology',
-          'nameEn': 'Neurology',
-          'nameAr': 'العلاج الطبيعي للجهاز العصبي',
+          'nameEn': t.reference_copy.identity.pt_neurology.name_en,
+          'nameAr': t.reference_copy.identity.pt_neurology.name_ar,
         },
         {
           'id': 'pt_pediatrics',
-          'nameEn': 'Pediatrics',
-          'nameAr': 'العلاج الطبيعي للأطفال',
+          'nameEn': t.reference_copy.identity.pt_pediatrics.name_en,
+          'nameAr': t.reference_copy.identity.pt_pediatrics.name_ar,
         },
       ],
     },
     {
       'id': 'ai',
       'icon': LucideIcons.bot,
-      'nameEn': 'Artificial Intelligence',
-      'nameAr': 'الذكاء الاصطناعي',
+      'nameEn': t.reference_copy.identity.ai.name_en,
+      'nameAr': t.reference_copy.identity.ai.name_ar,
       'departments': [
         {
           'id': 'ai_biomedical_computing',
-          'nameEn': 'Biomedical AI',
-          'nameAr': 'الحوسبة الحيوية الطبية',
+          'nameEn': t.reference_copy.identity.ai_biomedical_computing.name_en,
+          'nameAr': t.reference_copy.identity.ai_biomedical_computing.name_ar,
         },
         {
           'id': 'ai_cybersecurity',
-          'nameEn': 'Cyber Security',
-          'nameAr': 'الأمن السيبراني الذكي',
+          'nameEn': t.reference_copy.identity.ai_cybersecurity.name_en,
+          'nameAr': t.reference_copy.identity.ai_cybersecurity.name_ar,
         },
         {
           'id': 'ai_data_science',
-          'nameEn': 'Data Science',
-          'nameAr': 'الذكاء الاصطناعي وعلوم البيانات',
+          'nameEn': t.reference_copy.identity.ai_data_science.name_en,
+          'nameAr': t.reference_copy.identity.ai_data_science.name_ar,
         },
         {
           'id': 'ai_robotics',
-          'nameEn': 'Robotics',
-          'nameAr': 'الذكاء الاصطناعي للروبوتات',
+          'nameEn': t.reference_copy.identity.ai_robotics.name_en,
+          'nameAr': t.reference_copy.identity.ai_robotics.name_ar,
         },
         {
           'id': 'ai_smart_systems',
-          'nameEn': 'Smart Systems',
-          'nameAr': 'الأنظمة الذكية',
+          'nameEn': t.reference_copy.identity.ai_smart_systems.name_en,
+          'nameAr': t.reference_copy.identity.ai_smart_systems.name_ar,
         },
       ],
     },
@@ -472,17 +548,20 @@ class _DigitalIDScreenState extends ConsumerState<DigitalIDScreen> {
 
     return GlassScaffold(
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: AppColors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(LucideIcons.arrowLeft, color: Colors.white),
+          icon: Icon(
+            LucideIcons.arrowLeft,
+            color: Theme.of(context).colorScheme.onSurface,
+          ),
           onPressed: () => context.backToHorus(),
         ),
         title: Text(
           t.students.smart_digital_id,
           style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.outfit())
               .copyWith(
-                color: Colors.white,
+                color: Theme.of(context).colorScheme.onSurface,
                 letterSpacing: 1.5,
                 fontWeight: FontWeight.w900,
               ),
@@ -490,7 +569,10 @@ class _DigitalIDScreenState extends ConsumerState<DigitalIDScreen> {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: const Icon(LucideIcons.share2, color: Colors.white),
+            icon: Icon(
+              LucideIcons.share2,
+              color: Theme.of(context).colorScheme.onSurface,
+            ),
             onPressed: () => _showShareDialog(context),
           ),
         ],
@@ -503,8 +585,8 @@ class _DigitalIDScreenState extends ConsumerState<DigitalIDScreen> {
             center: Alignment.center,
             radius: 1.5,
             colors: [
-              Colors.blueAccent.withValues(alpha: 0.1),
-              Colors.transparent,
+              Theme.of(context).colorScheme.primary.withValues(alpha: 0.06),
+              AppColors.transparent,
             ],
           ),
         ),

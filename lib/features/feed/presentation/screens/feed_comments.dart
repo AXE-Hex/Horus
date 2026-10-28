@@ -11,6 +11,7 @@ class _CommentSheet extends ConsumerStatefulWidget {
 class _CommentSheetState extends ConsumerState<_CommentSheet> {
   final _controller = TextEditingController();
   bool _isSending = false;
+  int _sendGeneration = 0;
 
   @override
   void dispose() {
@@ -22,6 +23,16 @@ class _CommentSheetState extends ConsumerState<_CommentSheet> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final commentsAsync = ref.watch(commentsProvider(widget.post.id));
+    ref.listen(authControllerProvider, (previous, next) {
+      if (previous?.user?.id != next.user?.id) {
+        _sendGeneration++;
+        _controller.clear();
+        setState(() => _isSending = false);
+        if (ModalRoute.of(context)?.isCurrent == true) {
+          Navigator.of(context).pop();
+        }
+      }
+    });
 
     return Container(
       height: MediaQuery.of(context).size.height * 0.85,
@@ -211,26 +222,38 @@ class _CommentSheetState extends ConsumerState<_CommentSheet> {
     );
   }
 
+  bool _canContinueComment(AuthState identity, int generation) =>
+      mounted &&
+      generation == _sendGeneration &&
+      identical(ref.read(authControllerProvider), identity) &&
+      canAccessRouteForState('/feed', identity);
+
   void _sendComment() async {
     final content = _controller.text.trim();
-    if (content.isEmpty) return;
+    if (content.isEmpty || _isSending) return;
+    final identity = ref.read(authControllerProvider);
+    final generation = ++_sendGeneration;
+    if (!_canContinueComment(identity, generation)) return;
     HapticFeedback.lightImpact();
     setState(() => _isSending = true);
     try {
       await ref
           .read(postRepositoryProvider)
           .addComment(widget.post.id, content);
+      if (!_canContinueComment(identity, generation)) return;
       _controller.clear();
       ref.invalidate(commentsProvider(widget.post.id));
       ref.invalidate(feedProvider);
     } catch (_) {
-      if (mounted) {
+      if (mounted && _canContinueComment(identity, generation)) {
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text(t.academic.error)));
       }
     } finally {
-      if (mounted) setState(() => _isSending = false);
+      if (mounted && generation == _sendGeneration) {
+        setState(() => _isSending = false);
+      }
     }
   }
 }

@@ -116,56 +116,21 @@ class _InvoiceCard extends ConsumerWidget {
             const SizedBox(height: AppSpacing.md),
             Align(
               alignment: AlignmentDirectional.centerEnd,
-              child: OutlinedButton.icon(
-                onPressed: () => _showPayDialog(context),
-                icon: const Icon(LucideIcons.creditCard),
-                label: Text(t.enrollment.pay),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(t.shared.coming_soon),
+                  OutlinedButton.icon(
+                    onPressed: null,
+                    icon: const Icon(LucideIcons.creditCard),
+                    label: Text(t.enrollment.pay),
+                  ),
+                ],
               ),
             ),
           ],
         ],
       ),
-    );
-  }
-
-  void _showPayDialog(BuildContext context) {
-    showDialog<void>(
-      context: context,
-      builder: (dialogContext) {
-        final theme = Theme.of(dialogContext);
-        return AlertDialog(
-          title: Text(t.enrollment.payment_title),
-          content: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                _formatAmount(invoice.remainingAmount),
-                style: theme.textTheme.headlineSmall?.copyWith(
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              Text(invoice.description, style: theme.textTheme.bodyMedium),
-            ],
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext),
-              child: Text(t.shared.cancel),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(dialogContext);
-                ScaffoldMessenger.of(
-                  context,
-                ).showSnackBar(SnackBar(content: Text(t.shared.coming_soon)));
-              },
-              child: Text(t.shared.confirm),
-            ),
-          ],
-        );
-      },
     );
   }
 }

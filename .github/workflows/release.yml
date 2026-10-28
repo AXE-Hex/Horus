@@ -2,7 +2,7 @@ name: Horus Release
 
 on:
   push:
-    tags: ['v*.*.*']
+    tags: ['v*.*.*', '!v*-*']
 
 permissions:
   contents: read

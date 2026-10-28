@@ -7,6 +7,7 @@ import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/feed/domain/models/post_model.dart';
 import 'package:horus/features/feed/presentation/providers/feed_provider.dart';
 import 'package:horus/features/feed/presentation/screens/feed_screen.dart';
+import 'package:horus/shared/widgets/horus_feature_banner.dart';
 
 class _EmptyAuthController extends AuthController {
   @override
@@ -45,6 +46,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(FeedScreen), findsOneWidget);
+      expect(find.byType(HorusFeatureBanner), findsOneWidget);
+      expect(find.text(t.auth.login.welcome), findsOneWidget);
+      final banner = tester.widget<HorusFeatureBanner>(
+        find.byType(HorusFeatureBanner),
+      );
+      expect(banner.image, 'assets/images/HUE1.jpg');
+      expect(find.byKey(const ValueKey('feed-create-post')), findsNothing);
       expect(tester.takeException(), isNull);
     });
   }

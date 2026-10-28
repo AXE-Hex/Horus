@@ -1,6 +1,6 @@
+import 'package:horus/features/academic/presentation/providers/academic_summary_provider.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
-import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 
 GradeRecord _grade({
   required String id,

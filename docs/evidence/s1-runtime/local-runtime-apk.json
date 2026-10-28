@@ -1,7 +1,0 @@
-{
-  "package": "com.example.horus.s1closure",
-  "environment": "LOCAL",
-  "active_supabase_url": "http://127.0.0.1:55321",
-  "sha256": "e3827fbc12f4ec0159a23e19ec759603a6ce2740d2bdd9439a2186c5716b9354",
-  "verified_by": "phone startup environment log and local database-backed UI"
-}

@@ -47,9 +47,7 @@ extension _CollegePortalStaffSections on _CollegePortalScreenState {
                     foregroundImage: dean.avatarUrl == null
                         ? null
                         : NetworkImage(dean.avatarUrl!),
-                    child: dean.avatarUrl == null
-                        ? Icon(LucideIcons.userRound, color: color)
-                        : null,
+                    child: Icon(LucideIcons.userRound, color: color),
                   ),
                   const SizedBox(width: 14),
                   Expanded(
@@ -94,15 +92,23 @@ extension _CollegePortalStaffSections on _CollegePortalScreenState {
                 ref.invalidate(legacyCollegeStaffProvider(college.id)),
           ),
           data: (staff) {
-            if (staff.isEmpty) {
+            final dean = staff
+                .where((member) => member.roles.contains(UserRole.dean))
+                .firstOrNull;
+            final remaining = staff
+                .where((member) => member.id != dean?.id)
+                .toList();
+            if (remaining.isEmpty) {
               return HorusEmptyState(
                 icon: LucideIcons.users,
-                title: t.extracted.no_staff_registered_yet,
+                title: staff.isEmpty
+                    ? t.extracted.no_staff_registered_yet
+                    : t.academic.no_data,
               );
             }
             return Column(
               children: [
-                for (final member in staff)
+                for (final member in remaining)
                   Padding(
                     padding: const EdgeInsetsDirectional.only(bottom: 8),
                     child: AppCard(
@@ -114,9 +120,7 @@ extension _CollegePortalStaffSections on _CollegePortalScreenState {
                           foregroundImage: member.avatarUrl == null
                               ? null
                               : NetworkImage(member.avatarUrl!),
-                          child: member.avatarUrl == null
-                              ? const Icon(LucideIcons.userRound)
-                              : null,
+                          child: const Icon(LucideIcons.userRound),
                         ),
                         title: Text(
                           isArabic

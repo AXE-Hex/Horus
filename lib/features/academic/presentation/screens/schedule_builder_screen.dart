@@ -1,3 +1,6 @@
+import 'package:horus/core/theme/horus_theme_extensions.dart';
+import 'package:horus/core/i18n/schedule_labels.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -29,7 +32,9 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
   final _building = TextEditingController();
   final _groupName = TextEditingController();
   final _groupCapacity = TextEditingController(text: '90');
-  final _groupSections = TextEditingController(text: 'B1, B2, B3');
+  final _groupSections = TextEditingController(
+    text: t.ui.schedule_builder.b1_b2_b3,
+  );
   final List<TextEditingController> _bandThresholds = [];
   final List<TextEditingController> _bandOffsets = [];
   String? _semesterId;
@@ -143,7 +148,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         _loading = false;
         _error = error is AppException
             ? error.message
-            : 'Schedule builder could not be loaded.';
+            : t.ui.schedule_builder.schedule_builder_could_not_be_loaded;
       });
     }
   }
@@ -219,7 +224,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         setState(
           () => _error = error is AppException
               ? error.message
-              : 'Priority policy is unavailable.',
+              : t.ui.schedule_builder.priority_policy_is_unavailable,
         );
       }
     }
@@ -266,17 +271,17 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         setState(() {
           _timeSlots = result;
           _conflicts = selected == null
-              ? const ['Choose an available time slot.']
+              ? [t.ui.schedule_builder.choose_an_available_time_slot]
               : _conflictList(selected['conflicts']);
         });
       }
     } catch (error) {
       if (mounted) {
         setState(() {
-          _conflicts = const ['Unable to verify this time slot.'];
+          _conflicts = [t.ui.schedule_builder.unable_to_verify_this_time_slot];
           _error = error is AppException
               ? error.message
-              : 'Unable to verify this time slot.';
+              : t.ui.schedule_builder.unable_to_verify_this_time_slot;
         });
       }
     }
@@ -317,7 +322,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         setState(
           () => _error = error is AppException
               ? error.message
-              : 'The schedule item could not be saved.',
+              : t.ui.schedule_builder.the_schedule_item_could_not_be_saved,
         );
       }
       await _refreshConflicts();
@@ -335,7 +340,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         setState(
           () => _error = error is AppException
               ? error.message
-              : 'The schedule item could not be removed.',
+              : t.ui.schedule_builder.the_schedule_item_could_not_be_removed,
         );
       }
     }
@@ -383,7 +388,10 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         _closesAt == null ||
         _opensAt!.isAfter(_closesAt!) ||
         _opensAt!.isAtSameMomentAs(_closesAt!)) {
-      setState(() => _error = 'Choose a valid opening and closing time.');
+      setState(
+        () => _error =
+            t.ui.schedule_builder.choose_a_valid_opening_and_closing_time,
+      );
       return;
     }
     try {
@@ -410,14 +418,19 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
       if (!mounted) return;
       setState(() => _error = null);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Registration window saved.')),
+        SnackBar(
+          content: Text(t.ui.schedule_builder.registration_window_saved),
+        ),
       );
     } catch (error) {
       if (mounted) {
         setState(
           () => _error = error is AppException
               ? error.message
-              : 'The registration window could not be saved.',
+              : t
+                    .ui
+                    .schedule_builder
+                    .the_registration_window_could_not_be_saved,
         );
       }
     }
@@ -445,14 +458,19 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
       if (!mounted) return;
       setState(() => _error = null);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('GPA priority policy saved.')),
+        SnackBar(
+          content: Text(t.ui.schedule_builder.gpa_priority_policy_saved),
+        ),
       );
     } catch (error) {
       if (mounted) {
         setState(
           () => _error = error is AppException
               ? error.message
-              : 'Priority policy was not saved. Check GPA and offsets.',
+              : t
+                    .ui
+                    .schedule_builder
+                    .priority_policy_was_not_saved_check_gpa_and_offsets,
         );
       }
     }
@@ -470,8 +488,10 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
       if (!mounted) return;
       setState(() => _error = null);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Registration priority snapshot published.'),
+        SnackBar(
+          content: Text(
+            t.ui.schedule_builder.registration_priority_snapshot_published,
+          ),
         ),
       );
     } catch (error) {
@@ -479,7 +499,10 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         setState(
           () => _error = error is AppException
               ? error.message
-              : 'The priority snapshot could not be published.',
+              : t
+                    .ui
+                    .schedule_builder
+                    .the_priority_snapshot_could_not_be_published,
         );
       }
     }
@@ -518,7 +541,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         setState(
           () => _error = error is AppException
               ? error.message
-              : 'The main group could not be created.',
+              : t.ui.schedule_builder.the_main_group_could_not_be_created,
         );
       }
     }
@@ -528,7 +551,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
   Widget build(BuildContext context) {
     final isGlass = ref.watch(styleControllerProvider).value == AppStyle.glass;
     final foreground = isGlass
-        ? Colors.white
+        ? AppColors.white
         : Theme.of(context).colorScheme.onSurface;
     final page = _loading
         ? const Center(child: CircularProgressIndicator())
@@ -548,12 +571,12 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
               ),
               SliverToBoxAdapter(
                 child: Material(
-                  color: Colors.transparent,
+                  color: AppColors.transparent,
                   child: TabBar(
                     controller: _tabs,
-                    tabs: const [
-                      Tab(text: 'Timetable'),
-                      Tab(text: 'Registration access'),
+                    tabs: [
+                      Tab(text: t.ui.schedule_builder.timetable),
+                      Tab(text: t.ui.schedule_builder.registration_access),
                     ],
                   ),
                 ),
@@ -572,7 +595,6 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
     return isGlass
         ? GlassScaffold(body: page)
         : HorusPageScaffold(
-            maxContentWidth: 1440,
             applyPagePadding: false,
             body: page,
           );
@@ -584,7 +606,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
       if (_error != null) _errorCard(_error!),
       if (_isDean && _collegeId != null) _groupCreationCard(isGlass, fg),
       _field(
-        'Course',
+        t.ui.schedule_builder.course,
         isGlass,
         child: DropdownButtonFormField<String>(
           isExpanded: true,
@@ -613,7 +635,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         ),
       ),
       _field(
-        'Main Group',
+        t.ui.schedule_builder.main_group,
         isGlass,
         child: DropdownButtonFormField<String>(
           isExpanded: true,
@@ -643,17 +665,17 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         ),
       ),
       _field(
-        'Section / Sub-section',
+        t.ui.schedule_builder.section_sub_section,
         isGlass,
         child: DropdownButtonFormField<String>(
           isExpanded: true,
           itemHeight: null,
           initialValue: _sectionId ?? '',
           items: [
-            const DropdownMenuItem(
+            DropdownMenuItem(
               value: '',
               child: Text(
-                'All sections / Main Group meeting',
+                t.ui.schedule_builder.all_sections_main_group_meeting,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -662,7 +684,10 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
               (section) => DropdownMenuItem(
                 value: section['id'] as String,
                 child: Text(
-                  '${section['name']} (${section['capacity']} seats)',
+                  t.ui.formats.section_seats(
+                    value1: (section['name']).toString(),
+                    value2: (section['capacity']).toString(),
+                  ),
                 ),
               ),
             ),
@@ -680,14 +705,19 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         children: [
           Expanded(
             child: _field(
-              'Day',
+              t.ui.schedule_builder.day,
               isGlass,
               child: DropdownButtonFormField<String>(
                 isExpanded: true,
                 itemHeight: null,
                 initialValue: _day,
                 items: _days
-                    .map((d) => DropdownMenuItem(value: d, child: Text(d)))
+                    .map(
+                      (d) => DropdownMenuItem(
+                        value: d,
+                        child: Text(scheduleDayLabel(d)),
+                      ),
+                    )
                     .toList(),
                 onChanged: (v) {
                   if (v != null) {
@@ -704,17 +734,29 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
           const SizedBox(width: 10),
           Expanded(
             child: _field(
-              'Activity',
+              t.ui.schedule_builder.activity,
               isGlass,
               child: DropdownButtonFormField<String>(
                 isExpanded: true,
                 itemHeight: null,
                 initialValue: _type,
-                items: const [
-                  DropdownMenuItem(value: 'lecture', child: Text('Lecture')),
-                  DropdownMenuItem(value: 'lab', child: Text('Lab')),
-                  DropdownMenuItem(value: 'tutorial', child: Text('Tutorial')),
-                  DropdownMenuItem(value: 'online', child: Text('Online')),
+                items: [
+                  DropdownMenuItem(
+                    value: 'lecture',
+                    child: Text(t.academic.lecture),
+                  ),
+                  DropdownMenuItem(
+                    value: 'lab',
+                    child: Text(t.ui.schedule_builder.lab),
+                  ),
+                  DropdownMenuItem(
+                    value: 'tutorial',
+                    child: Text(t.ui.schedule_builder.tutorial),
+                  ),
+                  DropdownMenuItem(
+                    value: 'online',
+                    child: Text(t.schedule.status_online),
+                  ),
                 ],
                 onChanged: (v) {
                   if (v != null) setState(() => _type = v);
@@ -728,7 +770,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         children: [
           Expanded(
             child: _field(
-              'Duration',
+              t.academic.duration,
               isGlass,
               child: DropdownButtonFormField<String>(
                 isExpanded: true,
@@ -738,7 +780,11 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
                     .map(
                       (minutes) => DropdownMenuItem(
                         value: '$minutes',
-                        child: Text('$minutes minutes'),
+                        child: Text(
+                          t.ui.formats.duration_minutes(
+                            value: (minutes).toString(),
+                          ),
+                        ),
                       ),
                     )
                     .toList(),
@@ -757,7 +803,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
           const SizedBox(width: 10),
           Expanded(
             child: _field(
-              'Available time slot',
+              t.ui.schedule_builder.available_time_slot,
               isGlass,
               child: DropdownButtonFormField<String>(
                 key: const ValueKey('schedule-time-slot'),
@@ -792,7 +838,9 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
                     child: Text(
                       description,
                       style: TextStyle(
-                        color: available ? null : Colors.redAccent,
+                        color: available
+                            ? null
+                            : HorusSemanticColors.of(context).danger,
                       ),
                     ),
                   );
@@ -814,22 +862,31 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
       if (_timeSlots.isNotEmpty)
         Padding(
           padding: const EdgeInsets.only(top: 2),
-          child: Text('Selected: $_start–$_endTime'),
+          child: Text(
+            t.ui.formats.selected_time(
+              value1: (_start).toString(),
+              value2: (_endTime).toString(),
+            ),
+          ),
         ),
       _field(
-        'Teaching Assistant',
+        t.roles.names.teaching_assistant,
         isGlass,
         child: DropdownButtonFormField<String>(
           isExpanded: true,
           itemHeight: null,
           initialValue: _taId ?? '',
           items: [
-            const DropdownMenuItem(value: '', child: Text('None')),
+            DropdownMenuItem(
+              value: '',
+              child: Text(t.ui.schedule_builder.none),
+            ),
             ..._tas.map(
               (ta) => DropdownMenuItem(
                 value: ta['profile_id'] as String,
                 child: Text(
-                  ta['full_name'] as String? ?? 'Teaching Assistant',
+                  ta['full_name'] as String? ??
+                      t.roles.names.teaching_assistant,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -847,12 +904,16 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
       ),
       TextField(
         controller: _building,
-        decoration: const InputDecoration(labelText: 'Building / campus'),
+        decoration: InputDecoration(
+          labelText: t.ui.schedule_builder.building_campus,
+        ),
         onChanged: (_) => _refreshConflicts(),
       ),
       TextField(
         controller: _room,
-        decoration: const InputDecoration(labelText: 'Room / hall / lab'),
+        decoration: InputDecoration(
+          labelText: t.ui.schedule_builder.room_hall_lab,
+        ),
         onChanged: (_) => _refreshConflicts(),
       ),
       const SizedBox(height: 12),
@@ -860,18 +921,25 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
       if (_conflicts?.isNotEmpty == true) ...[
         for (final conflict in _conflicts!) _conflictCard(conflict),
       ] else if (_conflicts?.isEmpty == true)
-        const ListTile(
-          leading: Icon(LucideIcons.circleCheck, color: Colors.green),
-          title: Text('This time slot is available'),
+        ListTile(
+          leading: Icon(
+            LucideIcons.circleCheck,
+            color: HorusSemanticColors.of(context).success,
+          ),
+          title: Text(t.ui.schedule_builder.this_time_slot_is_available),
         ),
       FilledButton.icon(
         onPressed: _canSave ? _saveSlot : null,
         icon: const Icon(LucideIcons.calendarPlus),
-        label: Text(_saving ? 'Saving…' : 'Add timetable activity'),
+        label: Text(
+          _saving
+              ? t.ui.schedule_builder.saving
+              : t.ui.schedule_builder.add_timetable_activity,
+        ),
       ),
       const SizedBox(height: 22),
       Text(
-        'Published timetable',
+        t.ui.schedule_builder.published_timetable,
         style: GoogleFonts.outfit(
           fontSize: 19,
           fontWeight: FontWeight.bold,
@@ -887,7 +955,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
     children: [
       if (_error != null) _errorCard(_error!),
       Text(
-        'Registration window',
+        t.ui.schedule_builder.registration_window,
         style: GoogleFonts.outfit(
           fontSize: 18,
           fontWeight: FontWeight.bold,
@@ -897,21 +965,24 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
       const SizedBox(height: 6),
       Text(
         _isDean
-            ? 'College-wide window'
+            ? t.ui.schedule_builder.college_wide_window
             : _isProfessor
-            ? 'Window for your assigned course'
-            : 'Department window',
+            ? t.ui.schedule_builder.window_for_your_assigned_course
+            : t.ui.schedule_builder.department_window,
         style: TextStyle(color: fg.withValues(alpha: .7)),
       ),
       _field(
-        'Window scope course',
+        t.ui.schedule_builder.window_scope_course,
         isGlass,
         child: DropdownButtonFormField<String>(
           isExpanded: true,
           itemHeight: null,
           initialValue: _isProfessor ? _courseId : '',
           items: [
-            const DropdownMenuItem(value: '', child: Text('Applicable scope')),
+            DropdownMenuItem(
+              value: '',
+              child: Text(t.ui.schedule_builder.applicable_scope),
+            ),
             ..._courses.map(
               (course) => DropdownMenuItem(
                 value: course['id'] as String,
@@ -929,8 +1000,8 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         icon: const Icon(LucideIcons.clock),
         label: Text(
           _opensAt == null
-              ? 'Choose opening time'
-              : 'Opens: ${_opensAt!.toLocal()}',
+              ? t.ui.schedule_builder.choose_opening_time
+              : t.ui.formats.opens_at(value: (_opensAt!.toLocal()).toString()),
         ),
       ),
       OutlinedButton.icon(
@@ -938,19 +1009,21 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         icon: const Icon(LucideIcons.clock),
         label: Text(
           _closesAt == null
-              ? 'Choose closing time'
-              : 'Closes: ${_closesAt!.toLocal()}',
+              ? t.ui.schedule_builder.choose_closing_time
+              : t.ui.formats.closes_at(
+                  value: (_closesAt!.toLocal()).toString(),
+                ),
         ),
       ),
       FilledButton.icon(
         onPressed: _saveWindow,
         icon: const Icon(LucideIcons.save),
-        label: const Text('Save registration window'),
+        label: Text(t.ui.schedule_builder.save_registration_window),
       ),
       const SizedBox(height: 24),
       if (_isDean && _collegeId != null) ...[
         Text(
-          'College GPA priority bands',
+          t.ui.schedule_builder.college_gpa_priority_bands,
           style: GoogleFonts.outfit(
             fontSize: 18,
             fontWeight: FontWeight.bold,
@@ -963,7 +1036,10 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
             children: [
               SizedBox(
                 width: 72,
-                child: Text('Tier ${i + 1}', style: TextStyle(color: fg)),
+                child: Text(
+                  t.ui.formats.priority_tier(value: (i + 1).toString()),
+                  style: TextStyle(color: fg),
+                ),
               ),
               Expanded(
                 child: TextField(
@@ -971,7 +1047,9 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
                   keyboardType: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  decoration: const InputDecoration(labelText: 'Minimum GPA'),
+                  decoration: InputDecoration(
+                    labelText: t.ui.schedule_builder.minimum_gpa,
+                  ),
                 ),
               ),
               const SizedBox(width: 10),
@@ -979,8 +1057,8 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
                 child: TextField(
                   controller: _bandOffsets[i],
                   keyboardType: TextInputType.number,
-                  decoration: const InputDecoration(
-                    labelText: 'Opens after (min)',
+                  decoration: InputDecoration(
+                    labelText: t.ui.schedule_builder.opens_after_min,
                   ),
                 ),
               ),
@@ -989,16 +1067,19 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         FilledButton.icon(
           onPressed: _saveBands,
           icon: const Icon(LucideIcons.slidersHorizontal),
-          label: const Text('Save GPA policy'),
+          label: Text(t.ui.schedule_builder.save_gpa_policy),
         ),
         const SizedBox(height: 8),
         OutlinedButton.icon(
           onPressed: _publishSnapshot,
           icon: const Icon(LucideIcons.camera),
-          label: const Text('Publish semester GPA snapshot'),
+          label: Text(t.ui.schedule_builder.publish_semester_gpa_snapshot),
         ),
-        const Text(
-          'Publish once at the approved cutoff before opening registration. The snapshot remains fixed for the period.',
+        Text(
+          t
+              .ui
+              .schedule_builder
+              .publish_once_at_the_approved_cutoff_before_opening_registration,
         ),
       ],
     ],
@@ -1014,32 +1095,39 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Create Main Group',
+              t.ui.schedule_builder.create_main_group,
               style: GoogleFonts.outfit(color: fg, fontWeight: FontWeight.bold),
             ),
             TextField(
               controller: _groupName,
-              decoration: const InputDecoration(labelText: 'Group name'),
+              decoration: InputDecoration(
+                labelText: t.ui.schedule_builder.group_name,
+              ),
             ),
             TextField(
               controller: _groupCapacity,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: 'Group capacity'),
+              decoration: InputDecoration(
+                labelText: t.ui.schedule_builder.group_capacity,
+              ),
             ),
             TextField(
               controller: _groupSections,
-              decoration: const InputDecoration(
-                labelText: 'Sections (comma-separated)',
+              decoration: InputDecoration(
+                labelText: t.ui.schedule_builder.sections_comma_separated,
               ),
             ),
             Text(
-              'Section seats are distributed evenly. Any remainder is spread in order.',
+              t
+                  .ui
+                  .schedule_builder
+                  .section_seats_are_distributed_evenly_any_remainder_is_spread,
               style: TextStyle(color: fg.withValues(alpha: .65)),
             ),
             TextButton.icon(
               onPressed: _createGroup,
               icon: const Icon(LucideIcons.plus),
-              label: const Text('Create group'),
+              label: Text(t.ui.schedule_builder.create_group),
             ),
           ],
         ),
@@ -1056,7 +1144,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
           label,
           style: TextStyle(
             color: isGlass
-                ? Colors.white70
+                ? AppColors.onMedia70
                 : Theme.of(context).colorScheme.onSurfaceVariant,
           ),
         ),
@@ -1073,16 +1161,19 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         .where((s) => s['id'] == slot['registration_section_id'])
         .firstOrNull;
     return Card(
-      color: isGlass ? Colors.white.withValues(alpha: .08) : null,
+      color: isGlass ? AppColors.white.withValues(alpha: .08) : null,
       child: ListTile(
         title: Text(
-          '${course['code'] ?? ''} · ${course['name_en'] ?? ''}  ${section == null ? 'All group' : section['name']}',
+          '${course['code'] ?? ''} · ${course['name_en'] ?? ''}  ${section == null ? t.ui.schedule_builder.all_group : section['name']}',
         ),
         subtitle: Text(
-          '${slot['day']}  ${_shortTime(slot['start_time'])}–${_shortTime(slot['end_time'])}  ·  ${slot['schedule_type']}  ·  ${slot['building'] ?? ''} ${slot['room'] ?? ''}',
+          '${scheduleDayLabel(slot['day'])}  ${_shortTime(slot['start_time'])}–${_shortTime(slot['end_time'])}  ·  ${scheduleActivityLabel(slot['schedule_type'])}  ·  ${slot['building'] ?? ''} ${slot['room'] ?? ''}',
         ),
         trailing: IconButton(
-          icon: const Icon(LucideIcons.trash2, color: Colors.redAccent),
+          icon: Icon(
+            LucideIcons.trash2,
+            color: HorusSemanticColors.of(context).danger,
+          ),
           onPressed: () => _deleteSlot(slot['id'] as String),
         ),
       ),
@@ -1099,19 +1190,25 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
   Widget _conflictCard(String reason) => Container(
     margin: const EdgeInsets.only(bottom: 6),
     decoration: BoxDecoration(
-      color: Colors.red.withValues(alpha: .12),
-      border: Border.all(color: Colors.red),
+      color: HorusSemanticColors.of(context).danger.withValues(alpha: .12),
+      border: Border.all(color: HorusSemanticColors.of(context).danger),
       borderRadius: BorderRadius.circular(12),
     ),
     child: ListTile(
-      leading: const Icon(LucideIcons.circleX, color: Colors.redAccent),
+      leading: Icon(
+        LucideIcons.circleX,
+        color: HorusSemanticColors.of(context).danger,
+      ),
       title: Text(
-        'Unavailable · $_start–$_endTime',
-        style: const TextStyle(color: Colors.redAccent),
+        t.ui.formats.unavailable_time(
+          value1: (_start).toString(),
+          value2: (_endTime).toString(),
+        ),
+        style: TextStyle(color: HorusSemanticColors.of(context).danger),
       ),
       subtitle: Text(
         reason.replaceAll(':', ' · '),
-        style: const TextStyle(color: Colors.redAccent),
+        style: TextStyle(color: HorusSemanticColors.of(context).danger),
       ),
     ),
   );
@@ -1120,9 +1217,12 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
     margin: const EdgeInsets.only(bottom: 10),
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
-      color: Colors.red.withValues(alpha: .12),
+      color: HorusSemanticColors.of(context).danger.withValues(alpha: .12),
       borderRadius: BorderRadius.circular(12),
     ),
-    child: Text(message, style: const TextStyle(color: Colors.redAccent)),
+    child: Text(
+      message,
+      style: TextStyle(color: HorusSemanticColors.of(context).danger),
+    ),
   );
 }

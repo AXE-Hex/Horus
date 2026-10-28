@@ -8,15 +8,27 @@ class LinkPreviewWidget extends StatelessWidget {
 
   const LinkPreviewWidget({super.key, required this.url});
 
+  Uri? get _safeUri {
+    final uri = Uri.tryParse(url.trim());
+    if (uri == null ||
+        (uri.scheme != 'http' && uri.scheme != 'https') ||
+        uri.host.isEmpty ||
+        uri.userInfo.isNotEmpty) {
+      return null;
+    }
+    return uri;
+  }
+
   Future<void> _launchUrl() async {
-    final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
+    final uri = _safeUri;
+    if (uri != null && await canLaunchUrl(uri)) {
       await launchUrl(uri, mode: LaunchMode.externalApplication);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    if (_safeUri == null) return const SizedBox.shrink();
     return AnyLinkPreview(
       link: url,
       displayDirection: UIDirection.uiDirectionHorizontal,

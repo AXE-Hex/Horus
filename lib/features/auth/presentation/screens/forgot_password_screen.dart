@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -7,8 +8,7 @@ import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/auth/password_policy.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/features/auth/data/password_recovery_repository.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
+import 'package:horus/shared/layout/horus_auth_layout.dart';
 import 'package:image_picker/image_picker.dart';
 
 class ForgotPasswordScreen extends ConsumerStatefulWidget {
@@ -249,6 +249,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
       focusNode: focusNode,
       keyboardType: keyboard,
       obscureText: obscure,
+      autocorrect: false,
+      enableSuggestions: false,
+      textDirection: TextDirection.ltr,
+      textInputAction: TextInputAction.next,
       enabled: !_busy,
       decoration: InputDecoration(
         labelText: label,
@@ -373,10 +377,10 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Icon(
+            Icon(
               Icons.check_circle_outline,
               size: 64,
-              color: Colors.green,
+              color: HorusSemanticColors.of(context).success,
             ),
             const SizedBox(height: 16),
             Text(
@@ -396,53 +400,64 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   @override
   Widget build(BuildContext context) {
     final copy = t.auth.recovery;
-    return GlassScaffold(
-      resizeToAvoidBottomInset: true,
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(20),
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 520),
-            child: GlassContainer(
-              padding: const EdgeInsets.all(24),
-              borderRadius: BorderRadius.circular(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    copy.intro,
-                    style: Theme.of(context).textTheme.headlineSmall,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 24),
-                  _content(),
-                  if (_error != null)
-                    Padding(
-                      padding: const EdgeInsets.only(top: 12),
-                      child: Text(
-                        _error!,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
-                        ),
-                      ),
-                    ),
-                  if (_step != 4) ...[
-                    const SizedBox(height: 24),
-                    Text(
-                      copy.it_title,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    Text(copy.it_body),
-                    TextButton(
-                      onPressed: _busy ? null : () => context.go('/login'),
-                      child: Text(copy.cancel),
-                    ),
-                  ],
-                ],
+    return HorusAuthLayout(
+      title: copy.intro,
+      description: t.auth.experience.recovery_body,
+      onBack: _busy ? null : () => context.go('/login'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (_step < 4) ...[
+            Text(
+              t.auth.experience.recovery_progress(
+                current: (_step + 1).toString(),
+                total: '4',
+              ),
+              style: Theme.of(context).textTheme.labelLarge,
+            ),
+            const SizedBox(height: 10),
+            ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: (_step + 1) / 4,
+                minHeight: 6,
               ),
             ),
-          ),
-        ),
+            const SizedBox(height: 24),
+          ],
+          _content(),
+          if (_error != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: Semantics(
+                liveRegion: true,
+                child: Text(
+                  _error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
+            ),
+          if (_step != 4) ...[
+            const SizedBox(height: 24),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(
+                copy.it_title,
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: Text(copy.it_body),
+                ),
+              ],
+            ),
+            TextButton(
+              onPressed: _busy ? null : () => context.go('/login'),
+              child: Text(copy.cancel),
+            ),
+          ],
+        ],
       ),
     );
   }

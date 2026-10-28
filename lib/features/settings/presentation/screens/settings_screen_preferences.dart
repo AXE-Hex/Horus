@@ -22,8 +22,8 @@ extension _SettingsScreenPreferences on _SettingsScreenState {
         child: ListView(
           shrinkWrap: true,
           children: [
-            _buildLanguageItem(context, 'English', AppLocale.en),
-            _buildLanguageItem(context, 'العربية', AppLocale.ar),
+            _buildLanguageItem(context, t.ui.languages.english, AppLocale.en),
+            _buildLanguageItem(context, t.ui.languages.arabic, AppLocale.ar),
             _buildLanguageItem(context, t.settings.deutsch, AppLocale.de),
             _buildLanguageItem(context, t.settings.dynamic_val, AppLocale.zh),
           ],
@@ -53,9 +53,9 @@ extension _SettingsScreenPreferences on _SettingsScreenState {
   }
 
   String _getLanguageName(String code) => switch (code) {
-    'ar' => 'العربية',
-    'de' => 'Deutsch',
-    'zh' => '中文',
-    _ => 'English',
+    'ar' => t.ui.languages.arabic,
+    'de' => t.ui.languages.german,
+    'zh' => t.ui.languages.chinese,
+    _ => t.ui.languages.english,
   };
 }

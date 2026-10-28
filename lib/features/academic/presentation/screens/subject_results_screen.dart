@@ -1,146 +1,221 @@
+import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/router/back_navigation.dart';
+import 'package:horus/core/theme/app_colors.dart';
+import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/legacy_academic_view_data.dart';
 import 'package:horus/features/academic/presentation/providers/student_grades_provider.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
-import 'package:horus/core/i18n/strings.g.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:horus/core/theme/style_provider.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 
-part 'subject_scroller.dart';
-part 'subject_layout_switcher.dart';
-part 'subject_immersive_layout.dart';
-part 'subject_analytical_layout.dart';
-part 'subject_minimal_layout.dart';
-part 'subject_result_components.dart';
-
-class SubjectResultsScreen extends HookConsumerWidget {
+/// Recorded results only; component maxima and final S2 semantics are not inferred.
+class SubjectResultsScreen extends ConsumerStatefulWidget {
   const SubjectResultsScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final recordsAsync = ref.watch(studentGradesProvider);
-    if (recordsAsync.isLoading) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-    }
-    if (recordsAsync.hasError) {
-      return Scaffold(body: Center(child: Text(t.academic.error)));
-    }
-    final records = recordsAsync.value ?? [];
-    if (records.isEmpty) {
-      return Scaffold(
-        appBar: AppBar(),
-        body: Center(child: Text(t.academic.no_data)),
-      );
-    }
-    final isArabic = t.$meta.locale.languageCode == 'ar';
-    final appStyle = ref.watch(styleControllerProvider);
-    final isGlass = appStyle.value == AppStyle.glass;
+  ConsumerState<SubjectResultsScreen> createState() =>
+      _SubjectResultsScreenState();
+}
 
-    final selectedSubject = useState(0);
-    final selectedLayout = useState(0);
+class _SubjectResultsScreenState extends ConsumerState<SubjectResultsScreen> {
+  String? _selectedId;
 
-    final subjects = [
-      for (final (index, grade) in records.indexed)
-        legacyGradeView(grade, index),
-    ];
-    if (selectedSubject.value >= subjects.length) selectedSubject.value = 0;
-
-    final currentSubject = subjects[selectedSubject.value];
-
-    final body = CustomScrollView(
-      physics: const BouncingScrollPhysics(),
-      slivers: [
-        GlassSliverAppBar(
-          expandedHeight: 100,
-          floating: true,
-          pinned: true,
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            icon: const Icon(LucideIcons.arrowLeft, color: Colors.white),
-            onPressed: () => context.backToHorus(),
+  @override
+  Widget build(BuildContext context) => HorusPageScaffold(
+    appBar: AppBar(
+      title: Text(t.academic.results_analysis),
+      leading: BackButton(onPressed: () => context.backToHorus()),
+    ),
+    body: ref
+        .watch(studentGradesProvider)
+        .when(
+          loading: () => const HorusLoadingState(),
+          error: (_, _) => HorusErrorState(
+            message: t.academic.error,
+            onRetry: () => ref.invalidate(studentGradesProvider),
           ),
-          title: Text(
-            t.academic.results_analysis,
-            style: GoogleFonts.outfit(
-              fontWeight: FontWeight.w900,
-              fontSize: 22,
-              color: Colors.white,
-            ),
-          ),
-          actions: [
-            _LayoutSwitcher(
-              current: selectedLayout.value,
-              onChanged: (val) => selectedLayout.value = val,
-            ),
-            const SizedBox(width: 8),
-          ],
-        ),
-        SliverToBoxAdapter(
-          child: _SubjectScroller(
-            subjects: subjects,
-            selectedIndex: selectedSubject.value,
-            onChanged: (val) => selectedSubject.value = val,
-            isArabic: isArabic,
-          ),
-        ),
-        SliverPadding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-          sliver: SliverToBoxAdapter(
-            child: AnimatedSwitcher(
-              duration: 400.ms,
-              transitionBuilder: (child, animation) => FadeTransition(
-                opacity: animation,
-                child: ScaleTransition(
-                  scale: animation.drive(Tween(begin: 0.95, end: 1.0)),
-                  child: child,
+          data: (records) {
+            if (records.isEmpty) {
+              return HorusEmptyState(
+                icon: LucideIcons.graduationCap,
+                title: t.academic.no_data,
+              );
+            }
+            final selected = records.firstWhere(
+              (record) => record.id == _selectedId,
+              orElse: () => records.first,
+            );
+            return ListView(
+              children: [
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (final record in records)
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 8),
+                          child: ChoiceChip(
+                            key: ValueKey('subject-${record.id}'),
+                            label: Text(
+                              '${record.course?.code ?? record.courseId} · ${record.semester}',
+                            ),
+                            selected: selected.id == record.id,
+                            showCheckmark: false,
+                            selectedColor: AppColors.gold500,
+                            labelStyle: TextStyle(
+                              color: selected.id == record.id
+                                  ? AppColors.navy900
+                                  : Theme.of(context).colorScheme.onSurface,
+                            ),
+                            onSelected: (_) =>
+                                setState(() => _selectedId = record.id),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
+                const SizedBox(height: 16),
+                _RecordedSubjectDetail(record: selected),
+              ],
+            );
+          },
+        ),
+  );
+}
+
+class _RecordedSubjectDetail extends StatelessWidget {
+  const _RecordedSubjectDetail({required this.record});
+  final GradeRecord record;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final view = legacyGradeView(record, 0);
+    final summary = AppCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(LucideIcons.bookOpen, color: theme.colorScheme.primary),
+          const SizedBox(height: 12),
+          Text(view['name'] as String, style: theme.textTheme.headlineSmall),
+          const SizedBox(height: 4),
+          Text(
+            '${view['code']} · ${record.semester}',
+            style: theme.textTheme.bodyMedium,
+          ),
+          const SizedBox(height: 20),
+          Wrap(
+            spacing: 28,
+            runSpacing: 16,
+            children: [
+              _RecordedValue(
+                label: t.extracted.grade,
+                value: record.gradeLetter ?? '—',
               ),
-              child: _buildLayout(
-                selectedLayout.value,
-                currentSubject,
-                isArabic,
+              _RecordedValue(
+                label: t.academic.points,
+                value: record.gpaPoints?.toString() ?? '—',
               ),
+              _RecordedValue(
+                label: t.academic.credits_1,
+                value: record.course?.creditHours?.toString() ?? '—',
+              ),
+              _RecordedValue(
+                label: t.extracted.total,
+                value: record.total == null ? '—' : '${record.total}%',
+              ),
+            ],
+          ),
+          if (record.total case final total?) ...[
+            const SizedBox(height: 20),
+            LinearProgressIndicator(
+              value: (total / 100).clamp(0, 1),
+              minHeight: 4,
+              color: theme.colorScheme.primary,
+              backgroundColor: theme.colorScheme.surfaceContainerHigh,
+              semanticsLabel: t.extracted.total,
+              semanticsValue: '$total%',
+            ),
+          ],
+        ],
+      ),
+    );
+    final breakdown = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          t.academic.performance_distribution,
+          style: theme.textTheme.titleLarge,
+        ),
+        const SizedBox(height: 12),
+        for (final component in [
+          (t.academic.coursework, record.coursework),
+          (t.academic.midterm_exam, record.midterm),
+          (t.academic.practical_project, record.practical),
+          (t.academic.final_exam, record.finalExam),
+        ]) ...[
+          AppCard(
+            child: Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 20,
+              runSpacing: 8,
+              children: [
+                Text(component.$1, style: theme.textTheme.titleMedium),
+                Text(
+                  component.$2?.toString() ?? '—',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+              ],
             ),
           ),
-        ),
+          const SizedBox(height: 10),
+        ],
       ],
     );
-
-    return isGlass ? GlassScaffold(body: body) : Scaffold(body: body);
+    return LayoutBuilder(
+      builder: (context, constraints) =>
+          constraints.maxWidth >= 1000 &&
+              MediaQuery.textScalerOf(context).scale(16) <= 24
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(child: summary),
+                const SizedBox(width: 20),
+                Expanded(child: breakdown),
+              ],
+            )
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [summary, const SizedBox(height: 20), breakdown],
+            ),
+    );
   }
+}
 
-  Widget _buildLayout(
-    int layoutIndex,
-    Map<String, dynamic> subject,
-    bool isArabic,
-  ) {
-    switch (layoutIndex) {
-      case 1:
-        return _AnalyticalLayout(
-          subject: subject,
-          isArabic: isArabic,
-          key: const ValueKey(1),
-        );
-      case 2:
-        return _MinimalLayout(
-          subject: subject,
-          isArabic: isArabic,
-          key: const ValueKey(2),
-        );
-      default:
-        return _ImmersiveLayout(
-          subject: subject,
-          isArabic: isArabic,
-          key: const ValueKey(0),
-        );
-    }
-  }
+class _RecordedValue extends StatelessWidget {
+  const _RecordedValue({required this.label, required this.value});
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        value,
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+          color: Theme.of(context).colorScheme.primary,
+        ),
+      ),
+      Text(label, style: Theme.of(context).textTheme.bodyMedium),
+    ],
+  );
 }

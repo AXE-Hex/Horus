@@ -4,6 +4,7 @@ class ProfessorProfile {
   final String id;
   final String name;
   final String role;
+  final String? avatarUrl;
   final String department;
   final double generalRating;
   final int totalRatings;
@@ -22,6 +23,7 @@ class ProfessorProfile {
     required this.id,
     required this.name,
     required this.role,
+    this.avatarUrl,
     required this.department,
     required this.generalRating,
     this.totalRatings = 0,

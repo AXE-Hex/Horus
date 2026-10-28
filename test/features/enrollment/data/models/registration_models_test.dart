@@ -1,11 +1,11 @@
+import 'package:horus/features/academic/data/models/course_mapper.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:horus/features/enrollment/data/models/registration_models.dart';
 
 void main() {
   test(
     'maps a course and normalized prerequisite row from the DB contract',
     () {
-      final course = Course.fromJson({
+      final course = CourseMapper.fromJson({
         'id': 'course-1',
         'code': 'CS201',
         'name_en': 'Data Structures',

@@ -4,11 +4,11 @@ import 'package:go_router/go_router.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/router/route_guard.dart';
-import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/app_section_header.dart';
+import 'package:horus/shared/utils/directional_icons.dart';
 
 class ProfileMoreLandingScreen extends ConsumerWidget {
   const ProfileMoreLandingScreen({super.key});
@@ -21,7 +21,6 @@ class ProfileMoreLandingScreen extends ConsumerWidget {
 
     return HorusPageScaffold(
       appBar: AppBar(title: Text(strings.navigation.more)),
-      maxContentWidth: AppLayout.largePageWidth,
       body: _buildMore(context, auth, sections, strings),
     );
   }
@@ -106,9 +105,7 @@ class ProfileMoreLandingScreen extends ConsumerWidget {
             AppSpacing.xxxl,
           ),
           child: ConstrainedBox(
-            constraints: const BoxConstraints(
-              maxWidth: AppLayout.largePageWidth,
-            ),
+            constraints: const BoxConstraints(),
             child: compact
                 ? Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -151,11 +148,7 @@ class ProfileMoreLandingScreen extends ConsumerWidget {
                   ListTile(
                     leading: Icon(entries[index].icon),
                     title: Text(entries[index].label),
-                    trailing: Icon(
-                      Directionality.of(context) == TextDirection.rtl
-                          ? Icons.chevron_left
-                          : Icons.chevron_right,
-                    ),
+                    trailing: Icon(directionalChevron(context, forward: true)),
                     onTap: () => context.push(entries[index].route),
                   ),
                 ],

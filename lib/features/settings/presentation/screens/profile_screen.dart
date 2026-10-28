@@ -1,13 +1,13 @@
+import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:flutter/material.dart';
-import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/error/app_error_mapper.dart';
-import 'package:horus/core/config/supabase_client.dart';
+import 'package:horus/features/profiles/profiles.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -43,7 +43,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   bool _isUploadingAvatar = false;
   String? _loadedUserId;
 
-  File? _selectedImage;
+  XFile? _selectedImage;
+  Uint8List? _selectedImageBytes;
 
   void _updateState(VoidCallback callback) => setState(callback);
 
@@ -64,6 +65,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     if (_loadedUserId == userId) return;
     _loadedUserId = userId;
     _selectedImage = null;
+    _selectedImageBytes = null;
     _isSaving = false;
     _isUploadingAvatar = false;
     final profile = auth.profile;

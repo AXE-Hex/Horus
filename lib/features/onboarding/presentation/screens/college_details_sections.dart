@@ -1,6 +1,6 @@
 part of 'college_details_screen.dart';
 
-extension _CollegeDetailsSections on CollegeDetailsScreen {
+extension _CollegeDetailsSections on _CollegeDetailsScreenState {
   Widget _buildSectionHeader(BuildContext context, String title, Color accent) {
     final theme = Theme.of(context);
     return Row(
@@ -53,6 +53,9 @@ extension _CollegeDetailsSections on CollegeDetailsScreen {
                 radius: 28,
                 backgroundColor: accent.withValues(alpha: 0.12),
                 foregroundColor: accent,
+                foregroundImage: dean.avatarUrl?.trim().isNotEmpty == true
+                    ? NetworkImage(dean.avatarUrl!.trim())
+                    : null,
                 child: const Icon(LucideIcons.userRound),
               ),
               const SizedBox(width: 16),
@@ -97,17 +100,15 @@ extension _CollegeDetailsSections on CollegeDetailsScreen {
             title: t.academic.no_data,
           );
         }
-        return SizedBox(
-          height: 172,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            itemCount: staff.length,
-            separatorBuilder: (context, index) => const SizedBox(width: 12),
-            itemBuilder: (context, index) => SizedBox(
-              width: 184,
-              child: _StaffCard(member: staff[index], accent: accent),
-            ),
-          ),
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final member in staff)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: _StaffCard(member: member, accent: accent),
+              ),
+          ],
         );
       },
     );
@@ -130,7 +131,7 @@ extension _CollegeDetailsSections on CollegeDetailsScreen {
           style: theme.textTheme.titleMedium,
         ),
         subtitle: Text(t.colleges.details.explore_majors),
-        trailing: const Icon(LucideIcons.chevronRight),
+        trailing: Icon(directionalChevron(context, forward: true), size: 16),
         onTap: () async {
           final result = await ref.read(
             legacyCollegeProvider(college['id']?.toString() ?? '').future,
@@ -169,44 +170,45 @@ extension _CollegeDetailsSections on CollegeDetailsScreen {
         value: stats['published_articles'],
         icon: LucideIcons.fileText,
       ),
-    ].where((item) => item.value != null).toList();
+    ].where((item) => _meaningfulStat(item.value)).toList();
     if (statItems.isEmpty) return const SizedBox.shrink();
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        final columns = constraints.maxWidth < 480 ? 1 : 2;
-        return GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: columns,
-            mainAxisSpacing: 8,
-            crossAxisSpacing: 8,
-            childAspectRatio: columns == 1 ? 5 : 2.5,
-          ),
-          itemCount: statItems.length,
-          itemBuilder: (context, index) {
-            final item = statItems[index];
-            return AppCard(
-              variant: AppCardVariant.academic,
-              child: Row(
-                children: [
-                  Icon(item.icon, color: accent),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      t['colleges.details.${item.key}'] as String,
-                      style: Theme.of(context).textTheme.bodyMedium,
-                    ),
+        final enlarged = MediaQuery.textScalerOf(context).scale(16) > 24;
+        final columns = enlarged || constraints.maxWidth < 600
+            ? 1
+            : constraints.maxWidth >= 1000
+            ? 4
+            : 2;
+        final width = (constraints.maxWidth - 8 * (columns - 1)) / columns;
+        return Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final item in statItems)
+              SizedBox(
+                width: width,
+                child: AppCard(
+                  variant: AppCardVariant.academic,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(item.icon, color: accent),
+                      const SizedBox(height: 12),
+                      Text(
+                        item.value.toString(),
+                        style: Theme.of(context).textTheme.headlineSmall,
+                      ),
+                      Text(
+                        t['colleges.details.${item.key}'] as String,
+                        style: Theme.of(context).textTheme.bodyMedium,
+                      ),
+                    ],
                   ),
-                  Text(
-                    item.value.toString(),
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                ],
+                ),
               ),
-            );
-          },
+          ],
         );
       },
     );
@@ -227,21 +229,30 @@ class _StaffCard extends StatelessWidget {
     final theme = Theme.of(context);
     return AppCard(
       variant: AppCardVariant.academic,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+      child: Row(
         children: [
           CircleAvatar(
             backgroundColor: accent.withValues(alpha: 0.12),
             foregroundColor: accent,
+            foregroundImage: member.avatarUrl?.trim().isNotEmpty == true
+                ? NetworkImage(member.avatarUrl!.trim())
+                : null,
             child: const Icon(LucideIcons.userRound),
           ),
-          const SizedBox(height: 12),
-          Text(name, style: theme.textTheme.titleSmall),
-          const SizedBox(height: 4),
-          Text(
-            member.roles.map((role) => role.displayName()).join(' · '),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(name, style: theme.textTheme.titleSmall),
+                const SizedBox(height: 4),
+                Text(
+                  member.roles.map((role) => role.displayName()).join(' · '),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
             ),
           ),
         ],

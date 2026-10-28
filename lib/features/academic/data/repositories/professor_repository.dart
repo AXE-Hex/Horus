@@ -1,119 +1,18 @@
+import 'package:horus/core/i18n/strings.g.dart';
 import 'dart:typed_data';
 import 'package:uuid/uuid.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show FileOptions, PostgrestException;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/data/base_repository.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
-import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:horus/features/shared/data/repositories/shared_repository.dart';
 import 'package:horus/core/error/app_exception.dart';
 
-import 'package:horus/features/academic/data/repositories/academic_repository.dart';
-import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
-
 final professorRepositoryProvider = Provider<ProfessorRepository>((ref) {
   return ProfessorRepository(ref.watch(supabaseClientProvider));
-});
-
-final studentScheduleProvider = FutureProvider<List<StudentScheduleRecord>>((
-  ref,
-) async {
-  final auth = ref.watch(authControllerProvider);
-  if (auth.user == null) return [];
-  final semester = await ref.watch(currentSemesterProvider.future);
-  if (semester == null) return [];
-  return ref
-      .watch(academicRepositoryProvider)
-      .getStudentSchedule(studentId: auth.user!.id, semester: semester.code);
-});
-
-final professorProfileProvider = FutureProvider<ProfessorProfile?>((ref) async {
-  final auth = ref.watch(authControllerProvider);
-  if (auth.user == null) return null;
-  return ref
-      .watch(professorRepositoryProvider)
-      .getFullProfessorProfile(auth.user!.id);
-});
-
-final professorProfileByIdProvider =
-    FutureProvider.family<ProfessorProfile?, String>((ref, id) async {
-      final userId = ref.watch(
-        authControllerProvider.select((auth) => auth.user?.id),
-      );
-      if (userId == null) return null;
-      return ref.watch(professorRepositoryProvider).getFullProfessorProfile(id);
-    });
-
-final availableTAsProvider = FutureProvider<List<TeachingAssistant>>((
-  ref,
-) async {
-  return ref.watch(professorRepositoryProvider).getAvailableTAs();
-});
-
-final professorAverageRatingProvider = FutureProvider.family<double, String>((
-  ref,
-  professorId,
-) async {
-  final details = await ref
-      .watch(professorRepositoryProvider)
-      .getProfessorDetails(professorId);
-  return (details['general_rating'] as num?)?.toDouble() ?? 0.0;
-});
-
-class AcademicSummary {
-  const AcademicSummary({
-    required this.publishedCourseCount,
-    required this.recordedCredits,
-    required this.gpa,
-  });
-
-  final int publishedCourseCount;
-  final int recordedCredits;
-  final double? gpa;
-
-  bool get hasPublishedGrades => publishedCourseCount > 0;
-
-  factory AcademicSummary.fromGrades(List<GradeRecord> grades) {
-    double totalPoints = 0;
-    var totalCredits = 0;
-    var publishedCourses = 0;
-
-    for (final grade in grades) {
-      if (!grade.isPublished) continue;
-      publishedCourses++;
-      final credits = grade.course?.creditHours;
-      final points = grade.gpaPoints;
-      if (credits == null || points == null) continue;
-      totalPoints += points * credits;
-      totalCredits += credits;
-    }
-
-    return AcademicSummary(
-      publishedCourseCount: publishedCourses,
-      recordedCredits: totalCredits,
-      gpa: totalCredits == 0 ? null : totalPoints / totalCredits,
-    );
-  }
-}
-
-final academicSummaryProvider = FutureProvider<AcademicSummary>((ref) async {
-  final auth = ref.watch(authControllerProvider);
-  if (auth.user == null) {
-    return const AcademicSummary(
-      publishedCourseCount: 0,
-      recordedCredits: 0,
-      gpa: null,
-    );
-  }
-
-  final repo = ref.watch(academicRepositoryProvider);
-  final grades = await repo.getStudentGrades(auth.user!.id);
-
-  return AcademicSummary.fromGrades(grades);
 });
 
 class ProfessorRepository extends BaseRepository {
@@ -273,6 +172,7 @@ class ProfessorRepository extends BaseRepository {
       return ProfessorProfile(
         id: profileResponse['id'],
         name: profileResponse['full_name'],
+        avatarUrl: profileResponse['avatar_url'] as String?,
         role: '',
         department: deptName,
         generalRating: genRating,
@@ -318,7 +218,7 @@ class ProfessorRepository extends BaseRepository {
     return (result as List).map((row) {
       return TeachingAssistant(
         id: row['id'] as String,
-        name: row['full_name'] as String? ?? 'Unknown',
+        name: row['full_name'] as String? ?? t.resource_errors.unknown_name,
         email: '',
         role: 'teaching_assistant',
       );
@@ -441,7 +341,7 @@ class ProfessorRepository extends BaseRepository {
       } catch (cleanupError) {
         throw SystemException(
           code: 'COURSE-FILE-CLEANUP',
-          message: 'File upload could not be completed.',
+          message: t.resource_errors.upload_failed,
           cause: (metadata: metadataError, cleanup: cleanupError),
         );
       }

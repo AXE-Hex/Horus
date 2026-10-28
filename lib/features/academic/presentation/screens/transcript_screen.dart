@@ -1,8 +1,10 @@
+import 'package:horus/features/academic/presentation/providers/academic_summary_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/router/back_navigation.dart';
-import 'package:horus/features/academic/data/repositories/professor_repository.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/features/academic/presentation/legacy_academic_view_data.dart';
 import 'package:horus/features/academic/presentation/providers/student_grades_provider.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
@@ -20,66 +22,82 @@ class TranscriptScreen extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final recordsAsync = ref.watch(studentGradesProvider);
-
+    final selectedSemester = useState<String?>(null);
     return HorusPageScaffold(
-      maxContentWidth: 960,
-      applyPagePadding: false,
+      appBar: AppBar(
+        title: Text(t.academic.academic_journey),
+        leading: BackButton(onPressed: () => context.backToHorus()),
+      ),
       body: recordsAsync.when(
         loading: () => const HorusLoadingState(),
-        error: (error, stackTrace) => HorusErrorState(
+        error: (_, _) => HorusErrorState(
           message: t.academic.error,
           onRetry: () => ref.invalidate(studentGradesProvider),
         ),
         data: (records) {
+          if (records.isEmpty) {
+            return HorusEmptyState(
+              icon: LucideIcons.fileText,
+              title: t.academic.no_data,
+            );
+          }
           final semesters = records.map((record) => record.semester).toSet();
+          final selected = semesters.contains(selectedSemester.value)
+              ? selectedSemester.value
+              : null;
+          final summary = AcademicSummary.fromGrades(records);
           return CustomScrollView(
             slivers: [
-              SliverAppBar(
-                pinned: true,
-                leading: IconButton(
-                  tooltip: t.shared.back,
-                  onPressed: () => context.backToHorus(),
-                  icon: const Icon(LucideIcons.arrowLeft),
-                ),
-                title: Text(t.academic.academic_journey),
-              ),
-              if (records.isEmpty)
-                SliverFillRemaining(
-                  child: HorusEmptyState(
-                    icon: LucideIcons.fileText,
-                    title: t.academic.no_data,
-                  ),
-                )
-              else ...[
-                SliverPadding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(24, 24, 24, 8),
-                  sliver: SliverToBoxAdapter(
-                    child: AppCard(
-                      variant: AppCardVariant.academic,
-                      child: Wrap(
-                        spacing: 32,
-                        runSpacing: 16,
-                        children: [
-                          _SummaryValue(
-                            label: t.academic.cumulative_gpa,
-                            value:
-                                AcademicSummary.fromGrades(
-                                  records,
-                                ).gpa?.toStringAsFixed(2) ??
-                                '—',
-                          ),
-                          _SummaryValue(
-                            label: t.academic.credits_1,
-                            value: AcademicSummary.fromGrades(
-                              records,
-                            ).recordedCredits.toString(),
-                          ),
-                        ],
+              SliverToBoxAdapter(
+                child: AppCard(
+                  child: Wrap(
+                    spacing: 40,
+                    runSpacing: 16,
+                    children: [
+                      _SummaryValue(
+                        label: t.academic.cumulative_gpa,
+                        value: summary.gpa?.toStringAsFixed(2) ?? '—',
                       ),
+                      _SummaryValue(
+                        label: t.academic.credits_1,
+                        value: summary.recordedCredits.toString(),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                sliver: SliverToBoxAdapter(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: [
+                        for (final semester in [null, ...semesters])
+                          Padding(
+                            padding: const EdgeInsetsDirectional.only(end: 8),
+                            child: ChoiceChip(
+                              key: ValueKey('transcript-semester-$semester'),
+                              label: Text(semester ?? t.academic.all),
+                              selected: selected == semester,
+                              showCheckmark: false,
+                              selectedColor: AppColors.gold500,
+                              labelStyle: TextStyle(
+                                color: selected == semester
+                                    ? AppColors.navy900
+                                    : Theme.of(context).colorScheme.onSurface,
+                              ),
+                              onSelected: (_) =>
+                                  selectedSemester.value = semester,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
                 ),
-                for (final semester in semesters)
+              ),
+              for (final semester in semesters)
+                if (selected == null || selected == semester)
                   _SemesterSection(
                     semester: semester,
                     summary: AcademicSummary.fromGrades(
@@ -93,8 +111,7 @@ class TranscriptScreen extends HookConsumerWidget {
                           legacyGradeView(record, index),
                     ],
                   ),
-                const SliverToBoxAdapter(child: SizedBox(height: 32)),
-              ],
+              const SliverToBoxAdapter(child: SizedBox(height: 24)),
             ],
           );
         },
@@ -113,11 +130,16 @@ class _SummaryValue extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SizedBox(
-      width: 180,
+      width: 160,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(value, style: theme.textTheme.headlineSmall),
+          Text(
+            value,
+            style: theme.textTheme.headlineSmall?.copyWith(
+              color: theme.colorScheme.primary,
+            ),
+          ),
           Text(
             label,
             style: theme.textTheme.bodyMedium?.copyWith(
@@ -145,7 +167,7 @@ class _SemesterSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SliverPadding(
-      padding: const EdgeInsetsDirectional.fromSTEB(24, 24, 24, 0),
+      padding: const EdgeInsetsDirectional.fromSTEB(0, 0, 0, 16),
       sliver: SliverMainAxisGroup(
         slivers: [
           SliverToBoxAdapter(
@@ -156,7 +178,7 @@ class _SemesterSection extends StatelessWidget {
                 spacing: 20,
                 runSpacing: 8,
                 children: [
-                  Text(semester, style: theme.textTheme.titleLarge),
+                  Text(semester, style: theme.textTheme.titleMedium),
                   _SemesterMeta(
                     label: t.academic.gpa,
                     value: summary.gpa?.toStringAsFixed(2) ?? '—',
@@ -224,36 +246,63 @@ class _TranscriptCourseRow extends StatelessWidget {
     return AppCard(
       variant: AppCardVariant.standard,
       padding: const EdgeInsetsDirectional.fromSTEB(16, 14, 16, 14),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(code, style: theme.textTheme.labelLarge),
-                const SizedBox(height: 4),
-                Text(name, style: theme.textTheme.bodyLarge),
-              ],
-            ),
-          ),
-          const SizedBox(width: 12),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final identity = Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Icon(
+                LucideIcons.bookOpen,
+                color: theme.colorScheme.primary,
+                size: 20,
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(code, style: theme.textTheme.labelLarge),
+                    const SizedBox(height: 4),
+                    Text(name, style: theme.textTheme.bodyLarge),
+                  ],
+                ),
+              ),
+            ],
+          );
+          final recorded = Wrap(
+            spacing: 16,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(
                 grade['grade'] as String? ?? '—',
-                style: theme.textTheme.titleMedium,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                ),
               ),
               if (credits != null)
                 Text(
                   '$credits ${t.academic.credits_1}',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
+                  style: theme.textTheme.bodySmall,
                 ),
             ],
-          ),
-        ],
+          );
+          if (constraints.maxWidth < 500 ||
+              MediaQuery.textScalerOf(context).scale(16) > 24) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [identity, const SizedBox(height: 12), recorded],
+            );
+          }
+          return Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(child: identity),
+              const SizedBox(width: 20),
+              recorded,
+            ],
+          );
+        },
       ),
     );
   }

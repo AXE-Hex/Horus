@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/roles.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_spacing.dart';
-import 'package:horus/features/profiles/data/repositories/profile_directory_repository.dart';
+import 'package:horus/features/profiles/profiles.dart';
 import 'package:horus/features/shared/presentation/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 

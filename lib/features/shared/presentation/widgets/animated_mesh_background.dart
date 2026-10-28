@@ -1,3 +1,5 @@
+import 'package:horus/core/theme/horus_theme_extensions.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -26,15 +28,15 @@ class AnimatedMeshBackground extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: isDark
-            ? Colors.blueAccent.withValues(alpha: 0.2)
-            : Colors.blueAccent.withValues(alpha: 0.15),
+            ? HorusSemanticColors.of(context).info.withValues(alpha: 0.2)
+            : HorusSemanticColors.of(context).info.withValues(alpha: 0.15),
       ),
     );
 
     return Stack(
       children: [
         Container(
-          color: isDark ? const Color(0xFF0F0F13) : const Color(0xFFF8F9FA),
+          color: isDark ? AppColors.navy950 : AppColors.lightBackground,
         ),
 
         Positioned(
@@ -69,15 +71,15 @@ class AnimatedMeshBackground extends StatelessWidget {
         Positioned.fill(
           child: BackdropFilter(
             filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
-            child: Container(color: Colors.transparent),
+            child: Container(color: AppColors.transparent),
           ),
         ),
 
         Positioned.fill(
           child: Container(
             color: isDark
-                ? Colors.black.withValues(alpha: 0.2)
-                : Colors.white.withValues(alpha: 0.1),
+                ? AppColors.navy950.withValues(alpha: 0.2)
+                : AppColors.white.withValues(alpha: 0.1),
           ),
         ),
       ],

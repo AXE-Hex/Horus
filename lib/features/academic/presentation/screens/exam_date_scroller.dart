@@ -15,10 +15,10 @@ class _DateScroller extends StatelessWidget {
   Widget build(BuildContext context) {
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(horizontal: 20),
+      padding: EdgeInsets.zero,
       child: Row(
         children: [
-          _buildDateItem(null, t.academic.all, selectedDate == null),
+          _buildDateItem(context, null, t.academic.all, selectedDate == null),
           ...dates.map((date) {
             final isSelected =
                 selectedDate != null &&
@@ -29,20 +29,44 @@ class _DateScroller extends StatelessWidget {
               'EEE',
               t.$meta.locale.languageCode,
             ).format(date);
-            final dayNum = date.day.toString();
-            return _buildDateItem(date, '$dayName $dayNum', isSelected);
+            final dayNum = DateFormat.MMMd(
+              t.$meta.locale.languageCode,
+            ).format(date);
+            return _buildDateItem(
+              context,
+              date,
+              '$dayName $dayNum',
+              isSelected,
+            );
           }),
         ],
       ),
     );
   }
 
-  Widget _buildDateItem(DateTime? date, String label, bool isSelected) {
+  Widget _buildDateItem(
+    BuildContext context,
+    DateTime? date,
+    String label,
+    bool isSelected,
+  ) {
     return Padding(
       padding: const EdgeInsetsDirectional.only(end: 8),
       child: ChoiceChip(
+        key: ValueKey(
+          date == null
+              ? 'exam-date-all'
+              : 'exam-date-${date.toIso8601String()}',
+        ),
         label: Text(label),
+        showCheckmark: false,
         selected: isSelected,
+        selectedColor: AppColors.gold500,
+        labelStyle: Theme.of(context).textTheme.labelLarge?.copyWith(
+          color: isSelected
+              ? AppColors.navy900
+              : Theme.of(context).colorScheme.onSurface,
+        ),
         onSelected: (_) => onDateSelected(date),
       ),
     );

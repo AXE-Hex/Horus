@@ -1,3 +1,5 @@
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 
 part 'college_catalog.dart';

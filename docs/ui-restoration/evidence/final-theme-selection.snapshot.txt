@@ -1,3 +1,0 @@
-- button [ref=e288]
-- button "Light Mode" [ref=e289]
-- button "Dark Mode" [ref=e290]
