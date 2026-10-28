@@ -15,8 +15,13 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ManageTasScreen extends HookConsumerWidget {
   final ProfessorProfile profile;
+  final String? courseId;
 
-  const ManageTasScreen({super.key, required this.profile});
+  const ManageTasScreen({
+    super.key,
+    required this.profile,
+    this.courseId,
+  });
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -28,8 +33,9 @@ class ManageTasScreen extends HookConsumerWidget {
         title: Text(t.academic.manage_tas),
         leading: BackButton(onPressed: () => context.backToHorus()),
         actions: [
-          profileAsync.when(
-            data: (currentProfile) => IconButton(
+          if (courseId != null)
+            profileAsync.when(
+              data: (currentProfile) => IconButton(
               tooltip: t.academic.add_new_ta,
               icon: const Icon(LucideIcons.userPlus),
               onPressed: () {
@@ -243,6 +249,7 @@ class ManageTasScreen extends HookConsumerWidget {
                                                 )
                                                 .addTA({
                                                   'professor_id': profile.id,
+                                                  'course_id': courseId,
                                                   'profile_id': ta.id,
                                                   'ta_role': ta.role,
                                                   'is_active': true,
