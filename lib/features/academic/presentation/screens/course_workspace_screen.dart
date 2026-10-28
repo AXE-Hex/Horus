@@ -167,51 +167,51 @@ class _CourseWorkspaceContent extends ConsumerWidget {
       ref.watch(authControllerProvider),
     );
     return HorusPageScaffold(
-    maxContentWidth: double.infinity,
-    applyPagePadding: false,
-    appBar: AppBar(
-      leading: _BackButton(onPressed: onBack),
-      title: Builder(
-        builder: (context) {
-          final isArabic = t.$meta.locale.languageCode == 'ar';
-          final name = isArabic && course.nameAr?.trim().isNotEmpty == true
-              ? course.nameAr!
-              : course.name;
-          return Semantics(
-            header: true,
-            label: '${course.code}, $name, ${section.label(context)}',
-            child: Text(
-              '${course.code} · $name',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          );
-        },
+      maxContentWidth: double.infinity,
+      applyPagePadding: false,
+      appBar: AppBar(
+        leading: _BackButton(onPressed: onBack),
+        title: Builder(
+          builder: (context) {
+            final isArabic = t.$meta.locale.languageCode == 'ar';
+            final name = isArabic && course.nameAr?.trim().isNotEmpty == true
+                ? course.nameAr!
+                : course.name;
+            return Semantics(
+              header: true,
+              label: '${course.code}, $name, ${section.label(context)}',
+              child: Text(
+                '${course.code} · $name',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            );
+          },
+        ),
       ),
-    ),
-    body: Column(
-      children: [
-        _CourseSectionNavigation(
-          section: section,
-          visibleSections: availableSections,
-          onSelected: onSectionSelected,
-          expanded: false,
-        ),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.xl),
-            child: availableSections.contains(section)
-                ? _sectionBody(context)
-                : HorusEmptyState(
-                    icon: Icons.lock_outline,
-                    title: section.label(context),
-                    subtitle: t.course_workspace.not_available,
-                  ),
+      body: Column(
+        children: [
+          _CourseSectionNavigation(
+            section: section,
+            visibleSections: availableSections,
+            onSelected: onSectionSelected,
+            expanded: false,
           ),
-        ),
-      ],
-    ),
-  );
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.xl),
+              child: availableSections.contains(section)
+                  ? _sectionBody(context)
+                  : HorusEmptyState(
+                      icon: Icons.lock_outline,
+                      title: section.label(context),
+                      subtitle: t.course_workspace.not_available,
+                    ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 
   Widget _sectionBody(BuildContext context) => switch (section) {
