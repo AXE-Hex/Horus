@@ -116,7 +116,14 @@ class _StaffCourseAttendanceState extends ConsumerState<_StaffCourseAttendance> 
                               )
                             else
                               DropdownButton<String>(
-                                value: student.status,
+                                value: const {
+                                  'present',
+                                  'absent',
+                                  'late',
+                                  'excused',
+                                }.contains(student.status)
+                                    ? student.status
+                                    : null,
                                 hint: Text(t.academic.no_data),
                                 items: [
                                   DropdownMenuItem(
