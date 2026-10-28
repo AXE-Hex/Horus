@@ -65,6 +65,9 @@ class _StaffCourseAttendanceState extends ConsumerState<_StaffCourseAttendance> 
     }
     final query = (courseId: widget.courseId, date: _day);
     final roster = ref.watch(staffCourseAttendanceProvider(query));
+    final dateLabel = DateFormat.yMMMd(
+      Localizations.localeOf(context).toLanguageTag(),
+    ).format(_date);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -73,9 +76,7 @@ class _StaffCourseAttendanceState extends ConsumerState<_StaffCourseAttendance> 
           child: OutlinedButton.icon(
             onPressed: _chooseDate,
             icon: const Icon(Icons.calendar_month_outlined),
-            label: Text(DateFormat.yMMMd(
-              Localizations.localeOf(context).toLanguageTag(),
-            ).format(_date)),
+            label: Text(dateLabel),
           ),
         ),
         const SizedBox(height: AppSpacing.md),
@@ -84,7 +85,8 @@ class _StaffCourseAttendanceState extends ConsumerState<_StaffCourseAttendance> 
             loading: () => const HorusLoadingState(),
             error: (_, _) => HorusErrorState(
               message: t.academic.error,
-              onRetry: () => ref.invalidate(staffCourseAttendanceProvider(query)),
+              onRetry: () =>
+                  ref.invalidate(staffCourseAttendanceProvider(query)),
             ),
             data: (students) => students.isEmpty
                 ? HorusEmptyState(
