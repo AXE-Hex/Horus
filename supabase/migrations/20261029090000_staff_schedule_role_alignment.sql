@@ -69,3 +69,27 @@ ALTER POLICY attendance_insert_teacher ON public.attendance
         AND enrollment.status = 'approved'
     )
   );
+
+-- A direct UPDATE or upsert-conflict path must satisfy the same enrollment
+-- constraint; a hidden Flutter control cannot protect direct PostgREST calls.
+ALTER POLICY attendance_update_teacher ON public.attendance
+  USING (
+    public.has_permission('attendance.manage')
+    AND public.can_teach_course(course_id)
+    AND EXISTS (
+      SELECT 1 FROM public.enrollments enrollment
+      WHERE enrollment.student_id = attendance.student_id
+        AND enrollment.course_id = attendance.course_id
+        AND enrollment.status = 'approved'
+    )
+  )
+  WITH CHECK (
+    public.has_permission('attendance.manage')
+    AND public.can_teach_course(course_id)
+    AND EXISTS (
+      SELECT 1 FROM public.enrollments enrollment
+      WHERE enrollment.student_id = attendance.student_id
+        AND enrollment.course_id = attendance.course_id
+        AND enrollment.status = 'approved'
+    )
+  );
