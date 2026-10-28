@@ -65,6 +65,24 @@ extension CourseWorkspaceSectionX on CourseWorkspaceSection {
 
   static bool contains(String? value) =>
       CourseWorkspaceSection.values.any((section) => section.path == value);
+
+  /// Present each functional course operation once. Server-side course access
+  /// and grading delegation still determine which records can be used.
+  static List<CourseWorkspaceSection> visibleFor(AuthState auth) => [
+    CourseWorkspaceSection.overview,
+    CourseWorkspaceSection.posts,
+    CourseWorkspaceSection.materials,
+    if (auth.hasPermission(RolePermission.enrollCourses))
+      CourseWorkspaceSection.attendance,
+    if (auth.hasPermission(RolePermission.manageGrades) ||
+        auth.hasPermission(RolePermission.manageAttendance))
+      CourseWorkspaceSection.grades,
+    CourseWorkspaceSection.schedule,
+    CourseWorkspaceSection.exams,
+    if (auth.hasPermission(RolePermission.manageGroups) ||
+        auth.hasPermission(RolePermission.manageTAs))
+      CourseWorkspaceSection.people,
+  ];
 }
 
 class CourseWorkspaceScreen extends ConsumerWidget {
@@ -144,7 +162,11 @@ class _CourseWorkspaceContent extends ConsumerWidget {
   final ValueChanged<CourseWorkspaceSection> onSectionSelected;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => HorusPageScaffold(
+  Widget build(BuildContext context, WidgetRef ref) {
+    final availableSections = CourseWorkspaceSectionX.visibleFor(
+      ref.watch(authControllerProvider),
+    );
+    return HorusPageScaffold(
     maxContentWidth: double.infinity,
     applyPagePadding: false,
     appBar: AppBar(
@@ -171,18 +193,26 @@ class _CourseWorkspaceContent extends ConsumerWidget {
       children: [
         _CourseSectionNavigation(
           section: section,
+          visibleSections: availableSections,
           onSelected: onSectionSelected,
           expanded: false,
         ),
         Expanded(
           child: Padding(
             padding: const EdgeInsets.all(AppSpacing.xl),
-            child: _sectionBody(context),
+            child: availableSections.contains(section)
+                ? _sectionBody(context)
+                : HorusEmptyState(
+                    icon: Icons.lock_outline,
+                    title: section.label(context),
+                    subtitle: t.course_workspace.not_available,
+                  ),
           ),
         ),
       ],
     ),
   );
+  }
 
   Widget _sectionBody(BuildContext context) => switch (section) {
     CourseWorkspaceSection.overview => _CourseOverview(course: course),
