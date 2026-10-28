@@ -30,6 +30,22 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+  testWidgets('TA manager preserves a verified course ID from the route', (
+    tester,
+  ) async {
+    const assignedCourseId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    await pumpLink(
+      tester,
+      '/manage-tas?courseId=$assignedCourseId',
+      BackendFixture(),
+    );
+    final manager = tester.widget<ManageTasScreen>(
+      find.byType(ManageTasScreen),
+    );
+    expect(manager.courseId, assignedCourseId);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('professor URL resolves its ID rather than current identity', (
     tester,
   ) async {
