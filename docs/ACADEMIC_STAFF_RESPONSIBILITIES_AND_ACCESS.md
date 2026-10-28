@@ -69,9 +69,13 @@ decisions and features that remain unimplemented.
 - Preserve the existing schedule-manager roles at the server boundary rather
   than unintentionally opening registration-window controls to coordinators.
 - Filter course navigation by available functionality, remove the duplicate
-  Groups destination, and keep unsupported assignment deep links read-only.
+  Groups destination, suppress the unfinished group-management shortcut, and
+  keep unsupported assignment deep links read-only.
+- Require the selected course ID for TA assignment; generic professor-profile
+  management remains read-only for new assignments until course context exists.
+  No existing assignments are migrated and existing uniqueness rules remain.
 - Provide staff-scoped attendance roster editing and prevent attendance
-  creation for pending enrollments.
+  creation or updates for pending enrollments.
 - Do not create or alter production accounts, roles or hosted data.
 
 ## Decisions requiring owner/institutional approval
