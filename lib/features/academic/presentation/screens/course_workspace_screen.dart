@@ -10,6 +10,7 @@ import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/presentation/providers/course_workspace_provider.dart';
 import 'package:horus/features/academic/presentation/screens/course_grades_screen.dart';
 import 'package:horus/features/academic/presentation/providers/student_attendance_provider.dart';
+import 'package:horus/features/academic/data/repositories/staff_attendance_repository.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
@@ -24,6 +25,7 @@ import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
 
 part 'course_workspace_navigation.dart';
+part 'course_workspace_staff_attendance.dart';
 
 enum CourseWorkspaceSection {
   overview,
@@ -72,7 +74,8 @@ extension CourseWorkspaceSectionX on CourseWorkspaceSection {
     CourseWorkspaceSection.overview,
     CourseWorkspaceSection.posts,
     CourseWorkspaceSection.materials,
-    if (auth.hasPermission(RolePermission.enrollCourses))
+    if (auth.hasPermission(RolePermission.enrollCourses) ||
+        auth.hasPermission(RolePermission.manageAttendance))
       CourseWorkspaceSection.attendance,
     if (auth.hasPermission(RolePermission.manageGrades) ||
         auth.hasPermission(RolePermission.manageAttendance))
@@ -498,9 +501,11 @@ class _CourseAttendanceState extends ConsumerState<_CourseAttendance> {
 
   @override
   Widget build(BuildContext context) {
-    if (!ref
-        .watch(authControllerProvider)
-        .hasPermission(RolePermission.enrollCourses)) {
+    final auth = ref.watch(authControllerProvider);
+    if (auth.hasPermission(RolePermission.manageAttendance)) {
+      return _StaffCourseAttendance(courseId: widget.courseId);
+    }
+    if (!auth.hasPermission(RolePermission.enrollCourses)) {
       return HorusEmptyState(
         icon: Icons.event_available_outlined,
         title: t.course_workspace.attendance,
