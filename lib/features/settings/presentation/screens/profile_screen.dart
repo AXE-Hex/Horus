@@ -40,8 +40,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   final _formKey = GlobalKey<FormState>();
 
   bool _isSaving = false;
-  bool _isLoaded = false;
   bool _isUploadingAvatar = false;
+  String? _loadedUserId;
 
   File? _selectedImage;
 
@@ -57,16 +57,31 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     super.dispose();
   }
 
-  void _loadProfile() {
-    if (_isLoaded) return;
-    final auth = ref.read(authControllerProvider);
+  void _syncProfile(AuthState auth) {
+    final userId = auth.hasPermission(RolePermission.editOwnProfile)
+        ? auth.user!.id
+        : null;
+    if (_loadedUserId == userId) return;
+    _loadedUserId = userId;
+    _selectedImage = null;
+    _isSaving = false;
+    _isUploadingAvatar = false;
     final profile = auth.profile;
-    _nameController.text = profile?.fullName ?? '';
-    _phoneController.text = profile?.phone ?? '';
-    _bioController.text = profile?.bio ?? '';
-    _nationalIdController.text = profile?.nationalId ?? '';
-    _emailController.text = auth.user?.email ?? '';
-    _isLoaded = true;
+    _nameController.text = userId == null ? '' : profile?.fullName ?? '';
+    _phoneController.text = userId == null ? '' : profile?.phone ?? '';
+    _bioController.text = userId == null ? '' : profile?.bio ?? '';
+    _nationalIdController.text = userId == null
+        ? ''
+        : profile?.nationalId ?? '';
+    _emailController.text = userId == null ? '' : auth.user?.email ?? '';
+  }
+
+  bool _ownsCurrentProfile(String userId) {
+    final auth = ref.read(authControllerProvider);
+    return mounted &&
+        auth.hasPermission(RolePermission.editOwnProfile) &&
+        auth.user?.id == userId &&
+        _loadedUserId == userId;
   }
 
   @override

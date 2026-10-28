@@ -182,6 +182,7 @@ class _TranslationsAuthAr extends TranslationsAuthEn {
 	@override String get back => 'خلف';
 	@override String get choose_account_recovery_method => 'اختر طريقة استرداد الحساب';
 	@override late final _TranslationsAuthPasswordPolicyAr password_policy = _TranslationsAuthPasswordPolicyAr._(_root);
+	@override late final _TranslationsAuthRecoveryAr recovery = _TranslationsAuthRecoveryAr._(_root);
 }
 
 // Path: home
@@ -1705,6 +1706,49 @@ class _TranslationsAuthPasswordPolicyAr extends TranslationsAuthPasswordPolicyEn
 	@override String get update_failed => 'تعذر تغيير كلمة المرور. حاول مجددًا.';
 }
 
+// Path: auth.recovery
+class _TranslationsAuthRecoveryAr extends TranslationsAuthRecoveryEn {
+	_TranslationsAuthRecoveryAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'استعادة حسابك';
+	@override String get identity => 'بيانات الحساب';
+	@override String get student_id => 'الرقم الجامعي للطالب';
+	@override String get phone => 'رقم الهاتف الموثق (+رمز الدولة)';
+	@override String get email => 'البريد الإلكتروني المسجل بالكامل';
+	@override String get kContinue => 'متابعة';
+	@override String get image => 'البطاقة الجامعية';
+	@override String get image_hint => 'اختر صورة واضحة بصيغة JPEG أو PNG أو WebP (حتى 5 ميغابايت). يمكنك استبدالها قبل المتابعة.';
+	@override String get choose_image => 'اختر صورة';
+	@override String get replace_image => 'استبدل الصورة';
+	@override String get send_code => 'المتابعة إلى التحقق برسالة نصية';
+	@override String get code => 'رمز التحقق عبر الرسائل النصية';
+	@override String get code_hint => 'إذا طابقت بياناتك حسابًا نشطًا به هاتف موثق، سيصل الرمز إلى ذلك الهاتف. وإلا فتواصل مع تقنية المعلومات بالجامعة.';
+	@override String get verify => 'تحقق من الرمز';
+	@override String get resend => 'إعادة إرسال الرمز';
+	@override String get password => 'كلمة المرور الجديدة';
+	@override String get confirm_password => 'تأكيد كلمة المرور الجديدة';
+	@override String get set_password => 'تعيين كلمة المرور';
+	@override String get success_title => 'تم تغيير كلمة المرور';
+	@override String get success_body => 'تم تغيير كلمة مرورك. سجل الدخول بكلمة المرور الجديدة.';
+	@override String get login => 'العودة إلى تسجيل الدخول';
+	@override String get it_title => 'هل تحتاج مساعدة تقنية المعلومات؟';
+	@override String get it_body => 'إذا تعذر تلقي الرمز على هاتفك الموثق سابقًا، زر تقنية المعلومات بالجامعة مع بطاقتك الجامعية.';
+	@override String get invalid_identity => 'أدخل البريد الكامل والرقم الجامعي والهاتف الموثق بالصيغة الدولية.';
+	@override String get invalid_image => 'اختر صورة صالحة لا تتجاوز 5 ميغابايت.';
+	@override String get missing_image => 'اختر صورة بطاقتك الجامعية أولًا.';
+	@override String get invalid_code => 'أدخل الرمز المكون من ستة أرقام.';
+	@override String get password_mismatch => 'كلمتا المرور غير متطابقتين.';
+	@override String get service_error => 'خدمة الاستعادة غير متاحة. حاول لاحقًا أو تواصل مع تقنية المعلومات.';
+	@override String get code_error => 'الرمز غير صحيح أو منتهي الصلاحية. حاول مجددًا أو اطلب رمزًا جديدًا.';
+	@override String get reset_error => 'انتهت صلاحية طلب إعادة التعيين أو استُخدم سابقًا. ابدأ من جديد.';
+	@override String get rate_limited => 'محاولات كثيرة. انتظر قبل المحاولة مجددًا.';
+	@override String get pending => 'تحقق من هاتفك الموثق سابقًا إذا طابقت بياناتك.';
+	@override String get cancel => 'إلغاء الاستعادة';
+}
+
 // Path: home.tabs
 class _TranslationsHomeTabsAr extends TranslationsHomeTabsEn {
 	_TranslationsHomeTabsAr._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -2305,6 +2349,40 @@ extension on TranslationsAr {
 			'auth.password_policy.sign_in_again' => 'سجّل الدخول مجددًا قبل تغيير كلمة المرور.',
 			'auth.password_policy.not_allowed' => 'لا يمكنك تغيير كلمة المرور الآن. تواصل مع دعم الجامعة.',
 			'auth.password_policy.update_failed' => 'تعذر تغيير كلمة المرور. حاول مجددًا.',
+			'auth.recovery.intro' => 'استعادة حسابك',
+			'auth.recovery.identity' => 'بيانات الحساب',
+			'auth.recovery.student_id' => 'الرقم الجامعي للطالب',
+			'auth.recovery.phone' => 'رقم الهاتف الموثق (+رمز الدولة)',
+			'auth.recovery.email' => 'البريد الإلكتروني المسجل بالكامل',
+			'auth.recovery.kContinue' => 'متابعة',
+			'auth.recovery.image' => 'البطاقة الجامعية',
+			'auth.recovery.image_hint' => 'اختر صورة واضحة بصيغة JPEG أو PNG أو WebP (حتى 5 ميغابايت). يمكنك استبدالها قبل المتابعة.',
+			'auth.recovery.choose_image' => 'اختر صورة',
+			'auth.recovery.replace_image' => 'استبدل الصورة',
+			'auth.recovery.send_code' => 'المتابعة إلى التحقق برسالة نصية',
+			'auth.recovery.code' => 'رمز التحقق عبر الرسائل النصية',
+			'auth.recovery.code_hint' => 'إذا طابقت بياناتك حسابًا نشطًا به هاتف موثق، سيصل الرمز إلى ذلك الهاتف. وإلا فتواصل مع تقنية المعلومات بالجامعة.',
+			'auth.recovery.verify' => 'تحقق من الرمز',
+			'auth.recovery.resend' => 'إعادة إرسال الرمز',
+			'auth.recovery.password' => 'كلمة المرور الجديدة',
+			'auth.recovery.confirm_password' => 'تأكيد كلمة المرور الجديدة',
+			'auth.recovery.set_password' => 'تعيين كلمة المرور',
+			'auth.recovery.success_title' => 'تم تغيير كلمة المرور',
+			'auth.recovery.success_body' => 'تم تغيير كلمة مرورك. سجل الدخول بكلمة المرور الجديدة.',
+			'auth.recovery.login' => 'العودة إلى تسجيل الدخول',
+			'auth.recovery.it_title' => 'هل تحتاج مساعدة تقنية المعلومات؟',
+			'auth.recovery.it_body' => 'إذا تعذر تلقي الرمز على هاتفك الموثق سابقًا، زر تقنية المعلومات بالجامعة مع بطاقتك الجامعية.',
+			'auth.recovery.invalid_identity' => 'أدخل البريد الكامل والرقم الجامعي والهاتف الموثق بالصيغة الدولية.',
+			'auth.recovery.invalid_image' => 'اختر صورة صالحة لا تتجاوز 5 ميغابايت.',
+			'auth.recovery.missing_image' => 'اختر صورة بطاقتك الجامعية أولًا.',
+			'auth.recovery.invalid_code' => 'أدخل الرمز المكون من ستة أرقام.',
+			'auth.recovery.password_mismatch' => 'كلمتا المرور غير متطابقتين.',
+			'auth.recovery.service_error' => 'خدمة الاستعادة غير متاحة. حاول لاحقًا أو تواصل مع تقنية المعلومات.',
+			'auth.recovery.code_error' => 'الرمز غير صحيح أو منتهي الصلاحية. حاول مجددًا أو اطلب رمزًا جديدًا.',
+			'auth.recovery.reset_error' => 'انتهت صلاحية طلب إعادة التعيين أو استُخدم سابقًا. ابدأ من جديد.',
+			'auth.recovery.rate_limited' => 'محاولات كثيرة. انتظر قبل المحاولة مجددًا.',
+			'auth.recovery.pending' => 'تحقق من هاتفك الموثق سابقًا إذا طابقت بياناتك.',
+			'auth.recovery.cancel' => 'إلغاء الاستعادة',
 			'home.tabs.home' => 'الرئيسية',
 			'home.tabs.colleges' => 'الكليات',
 			'home.tabs.student' => 'الطالب',
@@ -2657,6 +2735,8 @@ extension on TranslationsAr {
 			'course_workspace.s2_grades.no_assigned_tas' => 'لا يوجد معيدون مكلفون بهذا المقرر والفصل.',
 			'course_workspace.s2_grades.ta_access_saved' => 'تم تحديث صلاحيات المعيد للمكوّن.',
 			'course_workspace.open_material' => 'فتح الملف',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.download_material' => 'تنزيل الملف',
 			'course_workspace.file_action_failed' => 'تعذر فتح الملف أو تنزيله. حاول مجددًا.',
 			'schedule.title' => 'جدول المحاضرات',
@@ -2691,8 +2771,6 @@ extension on TranslationsAr {
 			'schedule.south' => 'جنوب',
 			'schedule.north' => 'شمال',
 			'exam_schedule.title' => 'جدول الامتحانات',
-			_ => null,
-		} ?? switch (path) {
 			'exam_schedule.date' => 'التاريخ',
 			'exam_schedule.duration' => 'المدة',
 			'exam_schedule.seat' => 'رقم الجلوس',
@@ -3171,6 +3249,8 @@ extension on TranslationsAr {
 			'academic.schedule_info' => 'جدول',
 			'academic.exam_date' => 'تاريخ الامتحان',
 			'academic.seat' => 'مقعد',
+			_ => null,
+		} ?? switch (path) {
 			'academic.feedback' => 'تعليق',
 			'academic.absent' => 'غائب',
 			'academic.loading' => 'تحميل...',
@@ -3205,8 +3285,6 @@ extension on TranslationsAr {
 			'academic.advanced_mathematics' => 'الرياضيات المتقدمة',
 			'academic.advisor_assignment' => 'تعيين مستشار',
 			'academic.action_plan' => 'خطة عمل الدرجة',
-			_ => null,
-		} ?? switch (path) {
 			'academic.algorithms' => 'الخوارزميات',
 			'academic.gpa' => 'المعدل التراكمي',
 			'academic.are_you_sure_you_want_to_remov' => 'هل أنت متأكد أنك تريد إزالة TA هذا؟',

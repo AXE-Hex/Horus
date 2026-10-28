@@ -182,6 +182,7 @@ class _TranslationsAuthDe extends TranslationsAuthEn {
 	@override String get back => 'Zurück';
 	@override String get choose_account_recovery_method => 'Wählen Sie die Methode zur Kontowiederherstellung';
 	@override late final _TranslationsAuthPasswordPolicyDe password_policy = _TranslationsAuthPasswordPolicyDe._(_root);
+	@override late final _TranslationsAuthRecoveryDe recovery = _TranslationsAuthRecoveryDe._(_root);
 }
 
 // Path: home
@@ -1633,6 +1634,49 @@ class _TranslationsAuthPasswordPolicyDe extends TranslationsAuthPasswordPolicyEn
 	@override String get update_failed => 'Das Passwort konnte nicht geändert werden. Versuche es erneut.';
 }
 
+// Path: auth.recovery
+class _TranslationsAuthRecoveryDe extends TranslationsAuthRecoveryEn {
+	_TranslationsAuthRecoveryDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => 'Konto wiederherstellen';
+	@override String get identity => 'Kontodaten';
+	@override String get student_id => 'Universitäre Studierendennummer';
+	@override String get phone => 'Bestätigte Telefonnummer (+Ländervorwahl)';
+	@override String get email => 'Vollständige registrierte E-Mail';
+	@override String get kContinue => 'Weiter';
+	@override String get image => 'Universitätsausweis';
+	@override String get image_hint => 'Wähle ein klares JPEG-, PNG- oder WebP-Bild (maximal 5 MB). Du kannst es vor dem Fortfahren ersetzen.';
+	@override String get choose_image => 'Bild auswählen';
+	@override String get replace_image => 'Bild ersetzen';
+	@override String get send_code => 'Zur SMS-Bestätigung';
+	@override String get code => 'SMS-Bestätigungscode';
+	@override String get code_hint => 'Wenn deine Angaben zu einem aktiven Konto mit bestätigter Telefonnummer passen, kommt dort ein Code an. Andernfalls wende dich an die Universitäts-IT.';
+	@override String get verify => 'Code bestätigen';
+	@override String get resend => 'Code erneut senden';
+	@override String get password => 'Neues Passwort';
+	@override String get confirm_password => 'Neues Passwort bestätigen';
+	@override String get set_password => 'Neues Passwort festlegen';
+	@override String get success_title => 'Passwort geändert';
+	@override String get success_body => 'Dein Passwort wurde geändert. Melde dich mit dem neuen Passwort an.';
+	@override String get login => 'Zur Anmeldung';
+	@override String get it_title => 'Hilfe durch die Universitäts-IT?';
+	@override String get it_body => 'Wenn du keinen Code an deine zuvor bestätigte Nummer empfangen kannst, besuche die Universitäts-IT mit deinem Ausweis.';
+	@override String get invalid_identity => 'Gib deine vollständige E-Mail, Studierendennummer und bestätigte Telefonnummer im internationalen Format ein.';
+	@override String get invalid_image => 'Wähle ein gültiges Bild mit höchstens 5 MB.';
+	@override String get missing_image => 'Wähle zuerst ein Bild deines Universitätsausweises.';
+	@override String get invalid_code => 'Gib den sechsstelligen Code ein.';
+	@override String get password_mismatch => 'Die Passwörter stimmen nicht überein.';
+	@override String get service_error => 'Die Wiederherstellung ist nicht verfügbar. Versuche es später oder kontaktiere die Universitäts-IT.';
+	@override String get code_error => 'Der Code ist ungültig oder abgelaufen. Versuche es erneut oder fordere einen neuen an.';
+	@override String get reset_error => 'Diese Anfrage ist abgelaufen oder wurde bereits verwendet. Beginne erneut.';
+	@override String get rate_limited => 'Zu viele Versuche. Warte vor dem nächsten Versuch.';
+	@override String get pending => 'Prüfe deine zuvor bestätigte Telefonnummer, falls deine Angaben übereinstimmen.';
+	@override String get cancel => 'Wiederherstellung abbrechen';
+}
+
 // Path: home.tabs
 class _TranslationsHomeTabsDe extends TranslationsHomeTabsEn {
 	_TranslationsHomeTabsDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -2233,6 +2277,40 @@ extension on TranslationsDe {
 			'auth.password_policy.sign_in_again' => 'Melde dich erneut an, bevor du dein Passwort änderst.',
 			'auth.password_policy.not_allowed' => 'Du kannst dein Passwort derzeit nicht ändern. Wende dich an den Universitätssupport.',
 			'auth.password_policy.update_failed' => 'Das Passwort konnte nicht geändert werden. Versuche es erneut.',
+			'auth.recovery.intro' => 'Konto wiederherstellen',
+			'auth.recovery.identity' => 'Kontodaten',
+			'auth.recovery.student_id' => 'Universitäre Studierendennummer',
+			'auth.recovery.phone' => 'Bestätigte Telefonnummer (+Ländervorwahl)',
+			'auth.recovery.email' => 'Vollständige registrierte E-Mail',
+			'auth.recovery.kContinue' => 'Weiter',
+			'auth.recovery.image' => 'Universitätsausweis',
+			'auth.recovery.image_hint' => 'Wähle ein klares JPEG-, PNG- oder WebP-Bild (maximal 5 MB). Du kannst es vor dem Fortfahren ersetzen.',
+			'auth.recovery.choose_image' => 'Bild auswählen',
+			'auth.recovery.replace_image' => 'Bild ersetzen',
+			'auth.recovery.send_code' => 'Zur SMS-Bestätigung',
+			'auth.recovery.code' => 'SMS-Bestätigungscode',
+			'auth.recovery.code_hint' => 'Wenn deine Angaben zu einem aktiven Konto mit bestätigter Telefonnummer passen, kommt dort ein Code an. Andernfalls wende dich an die Universitäts-IT.',
+			'auth.recovery.verify' => 'Code bestätigen',
+			'auth.recovery.resend' => 'Code erneut senden',
+			'auth.recovery.password' => 'Neues Passwort',
+			'auth.recovery.confirm_password' => 'Neues Passwort bestätigen',
+			'auth.recovery.set_password' => 'Neues Passwort festlegen',
+			'auth.recovery.success_title' => 'Passwort geändert',
+			'auth.recovery.success_body' => 'Dein Passwort wurde geändert. Melde dich mit dem neuen Passwort an.',
+			'auth.recovery.login' => 'Zur Anmeldung',
+			'auth.recovery.it_title' => 'Hilfe durch die Universitäts-IT?',
+			'auth.recovery.it_body' => 'Wenn du keinen Code an deine zuvor bestätigte Nummer empfangen kannst, besuche die Universitäts-IT mit deinem Ausweis.',
+			'auth.recovery.invalid_identity' => 'Gib deine vollständige E-Mail, Studierendennummer und bestätigte Telefonnummer im internationalen Format ein.',
+			'auth.recovery.invalid_image' => 'Wähle ein gültiges Bild mit höchstens 5 MB.',
+			'auth.recovery.missing_image' => 'Wähle zuerst ein Bild deines Universitätsausweises.',
+			'auth.recovery.invalid_code' => 'Gib den sechsstelligen Code ein.',
+			'auth.recovery.password_mismatch' => 'Die Passwörter stimmen nicht überein.',
+			'auth.recovery.service_error' => 'Die Wiederherstellung ist nicht verfügbar. Versuche es später oder kontaktiere die Universitäts-IT.',
+			'auth.recovery.code_error' => 'Der Code ist ungültig oder abgelaufen. Versuche es erneut oder fordere einen neuen an.',
+			'auth.recovery.reset_error' => 'Diese Anfrage ist abgelaufen oder wurde bereits verwendet. Beginne erneut.',
+			'auth.recovery.rate_limited' => 'Zu viele Versuche. Warte vor dem nächsten Versuch.',
+			'auth.recovery.pending' => 'Prüfe deine zuvor bestätigte Telefonnummer, falls deine Angaben übereinstimmen.',
+			'auth.recovery.cancel' => 'Wiederherstellung abbrechen',
 			'home.tabs.home' => 'Startseite',
 			'home.tabs.search' => 'Suche',
 			'home.tabs.notifications' => 'Benachrichtigungen',
@@ -2585,6 +2663,8 @@ extension on TranslationsDe {
 			'attendance.subjects.ethics' => 'Ethik in der IT',
 			'attendance.subjects.calculus' => 'Erweiterte Analysis',
 			'attendance.excused' => 'Entschuldigt',
+			_ => null,
+		} ?? switch (path) {
 			'attendance.unknown' => 'Nicht verfügbar',
 			'registration.title' => 'Kursregistrierung',
 			'registration.submit' => 'Registrierung absenden',
@@ -2619,8 +2699,6 @@ extension on TranslationsDe {
 			'payment.fawry' => 'Fawry / E-Payment',
 			'payment.credit_debit' => 'Kredit-/Debitkarte',
 			'payment.currency' => ({required Object amount}) => '${amount}EGP',
-			_ => null,
-		} ?? switch (path) {
 			'invoices.title' => 'Rechnungen',
 			'invoices.history' => 'Zahlungshistorie',
 			'invoices.unpaid' => 'Unbezahlt',
@@ -3099,6 +3177,8 @@ extension on TranslationsDe {
 			'enrollment.sub' => 'Sub',
 			'enrollment.summaryoverduecount_overdue' => ({required Object count}) => '${count} Überfällig',
 			'enrollment.semester_requestsemester' => ({required Object semester}) => 'Semester: ${semester}',
+			_ => null,
+		} ?? switch (path) {
 			'enrollment.total_invoices' => 'Gesamtrechnungen',
 			'enrollment.selected_schedule_summary' => 'Zusammenfassung des ausgewählten Zeitplans',
 			'enrollment.unassigned_only' => 'Nur nicht zugewiesen',
@@ -3133,8 +3213,6 @@ extension on TranslationsDe {
 			'shared.create_post' => 'Beitrag erstellen',
 			'shared.search_forums' => 'Foren durchsuchen...',
 			'shared.no_posts' => 'Keine Beiträge gefunden',
-			_ => null,
-		} ?? switch (path) {
 			'shared.forums_title' => 'Foren',
 			'shared.transition_title' => 'Laden...',
 			'shared.placeholder_title' => 'Demnächst verfügbar',

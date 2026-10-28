@@ -290,6 +290,7 @@ class TranslationsAuthEn {
 	String get choose_account_recovery_method => 'Choose Account Recovery Method';
 
 	late final TranslationsAuthPasswordPolicyEn password_policy = TranslationsAuthPasswordPolicyEn.internal(_root);
+	late final TranslationsAuthRecoveryEn recovery = TranslationsAuthRecoveryEn.internal(_root);
 }
 
 // Path: home
@@ -4082,6 +4083,117 @@ class TranslationsAuthPasswordPolicyEn {
 	String get update_failed => 'Could not update your password. Please try again.';
 }
 
+// Path: auth.recovery
+class TranslationsAuthRecoveryEn {
+	TranslationsAuthRecoveryEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Recover your account'
+	String get intro => 'Recover your account';
+
+	/// en: 'Account information'
+	String get identity => 'Account information';
+
+	/// en: 'University student ID'
+	String get student_id => 'University student ID';
+
+	/// en: 'Verified phone number (+country code)'
+	String get phone => 'Verified phone number (+country code)';
+
+	/// en: 'Full registered email'
+	String get email => 'Full registered email';
+
+	/// en: 'Continue'
+	String get kContinue => 'Continue';
+
+	/// en: 'University ID card'
+	String get image => 'University ID card';
+
+	/// en: 'Choose a clear JPEG, PNG, or WebP image (up to 5 MB). You may replace it before continuing.'
+	String get image_hint => 'Choose a clear JPEG, PNG, or WebP image (up to 5 MB). You may replace it before continuing.';
+
+	/// en: 'Choose image'
+	String get choose_image => 'Choose image';
+
+	/// en: 'Replace image'
+	String get replace_image => 'Replace image';
+
+	/// en: 'Continue to SMS verification'
+	String get send_code => 'Continue to SMS verification';
+
+	/// en: 'SMS verification code'
+	String get code => 'SMS verification code';
+
+	/// en: 'If your details match an active account with a verified phone, a code will arrive there. Otherwise, contact university IT.'
+	String get code_hint => 'If your details match an active account with a verified phone, a code will arrive there. Otherwise, contact university IT.';
+
+	/// en: 'Verify code'
+	String get verify => 'Verify code';
+
+	/// en: 'Resend code'
+	String get resend => 'Resend code';
+
+	/// en: 'New password'
+	String get password => 'New password';
+
+	/// en: 'Confirm new password'
+	String get confirm_password => 'Confirm new password';
+
+	/// en: 'Set new password'
+	String get set_password => 'Set new password';
+
+	/// en: 'Password changed'
+	String get success_title => 'Password changed';
+
+	/// en: 'Your password has been changed. Sign in with your new password.'
+	String get success_body => 'Your password has been changed. Sign in with your new password.';
+
+	/// en: 'Return to login'
+	String get login => 'Return to login';
+
+	/// en: 'Need university IT help?'
+	String get it_title => 'Need university IT help?';
+
+	/// en: 'If you cannot receive a code at your previously verified phone, visit university IT with your university ID.'
+	String get it_body => 'If you cannot receive a code at your previously verified phone, visit university IT with your university ID.';
+
+	/// en: 'Enter a full email, student ID, and verified phone in international format.'
+	String get invalid_identity => 'Enter a full email, student ID, and verified phone in international format.';
+
+	/// en: 'Choose a valid image no larger than 5 MB.'
+	String get invalid_image => 'Choose a valid image no larger than 5 MB.';
+
+	/// en: 'Choose your university ID image first.'
+	String get missing_image => 'Choose your university ID image first.';
+
+	/// en: 'Enter the six-digit code.'
+	String get invalid_code => 'Enter the six-digit code.';
+
+	/// en: 'The passwords do not match.'
+	String get password_mismatch => 'The passwords do not match.';
+
+	/// en: 'Recovery is unavailable. Please try again later or contact university IT.'
+	String get service_error => 'Recovery is unavailable. Please try again later or contact university IT.';
+
+	/// en: 'The code is invalid or expired. Try again or request a new code.'
+	String get code_error => 'The code is invalid or expired. Try again or request a new code.';
+
+	/// en: 'This reset request has expired or was already used. Start again.'
+	String get reset_error => 'This reset request has expired or was already used. Start again.';
+
+	/// en: 'Too many attempts. Wait before trying again.'
+	String get rate_limited => 'Too many attempts. Wait before trying again.';
+
+	/// en: 'Check your previously verified phone for a code if your details match.'
+	String get pending => 'Check your previously verified phone for a code if your details match.';
+
+	/// en: 'Cancel recovery'
+	String get cancel => 'Cancel recovery';
+}
+
 // Path: home.tabs
 class TranslationsHomeTabsEn {
 	TranslationsHomeTabsEn.internal(this._root);
@@ -5196,6 +5308,40 @@ extension on Translations {
 			'auth.password_policy.sign_in_again' => 'Please sign in again before changing your password.',
 			'auth.password_policy.not_allowed' => 'You cannot change your password right now. Contact university support.',
 			'auth.password_policy.update_failed' => 'Could not update your password. Please try again.',
+			'auth.recovery.intro' => 'Recover your account',
+			'auth.recovery.identity' => 'Account information',
+			'auth.recovery.student_id' => 'University student ID',
+			'auth.recovery.phone' => 'Verified phone number (+country code)',
+			'auth.recovery.email' => 'Full registered email',
+			'auth.recovery.kContinue' => 'Continue',
+			'auth.recovery.image' => 'University ID card',
+			'auth.recovery.image_hint' => 'Choose a clear JPEG, PNG, or WebP image (up to 5 MB). You may replace it before continuing.',
+			'auth.recovery.choose_image' => 'Choose image',
+			'auth.recovery.replace_image' => 'Replace image',
+			'auth.recovery.send_code' => 'Continue to SMS verification',
+			'auth.recovery.code' => 'SMS verification code',
+			'auth.recovery.code_hint' => 'If your details match an active account with a verified phone, a code will arrive there. Otherwise, contact university IT.',
+			'auth.recovery.verify' => 'Verify code',
+			'auth.recovery.resend' => 'Resend code',
+			'auth.recovery.password' => 'New password',
+			'auth.recovery.confirm_password' => 'Confirm new password',
+			'auth.recovery.set_password' => 'Set new password',
+			'auth.recovery.success_title' => 'Password changed',
+			'auth.recovery.success_body' => 'Your password has been changed. Sign in with your new password.',
+			'auth.recovery.login' => 'Return to login',
+			'auth.recovery.it_title' => 'Need university IT help?',
+			'auth.recovery.it_body' => 'If you cannot receive a code at your previously verified phone, visit university IT with your university ID.',
+			'auth.recovery.invalid_identity' => 'Enter a full email, student ID, and verified phone in international format.',
+			'auth.recovery.invalid_image' => 'Choose a valid image no larger than 5 MB.',
+			'auth.recovery.missing_image' => 'Choose your university ID image first.',
+			'auth.recovery.invalid_code' => 'Enter the six-digit code.',
+			'auth.recovery.password_mismatch' => 'The passwords do not match.',
+			'auth.recovery.service_error' => 'Recovery is unavailable. Please try again later or contact university IT.',
+			'auth.recovery.code_error' => 'The code is invalid or expired. Try again or request a new code.',
+			'auth.recovery.reset_error' => 'This reset request has expired or was already used. Start again.',
+			'auth.recovery.rate_limited' => 'Too many attempts. Wait before trying again.',
+			'auth.recovery.pending' => 'Check your previously verified phone for a code if your details match.',
+			'auth.recovery.cancel' => 'Cancel recovery',
 			'home.tabs.home' => 'Home',
 			'home.tabs.colleges' => 'Colleges',
 			'home.tabs.student' => 'Student',
@@ -5548,6 +5694,8 @@ extension on Translations {
 			'course_workspace.s2_grades.ta_access_saved' => 'TA component access updated.',
 			'course_workspace.open_material' => 'Open file',
 			'course_workspace.download_material' => 'Download file',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.file_action_failed' => 'Unable to open or download this file. Please try again.',
 			'schedule.title' => 'Weekly Schedule',
 			'schedule.daily_title' => 'Daily Schedule',
@@ -5582,8 +5730,6 @@ extension on Translations {
 			'schedule.north' => 'North',
 			'exam_schedule.title' => 'Exam Schedule',
 			'exam_schedule.date' => 'Date',
-			_ => null,
-		} ?? switch (path) {
 			'exam_schedule.duration' => 'Duration',
 			'exam_schedule.seat' => 'Seat Number',
 			'attendance.title' => 'Attendance Statistics',
@@ -6062,6 +6208,8 @@ extension on Translations {
 			'enrollment.selected_schedule_summary' => 'Selected Schedule Summary',
 			'enrollment.semester_requestsemester' => ({required Object semester}) => 'Semester: ${semester}',
 			'enrollment.sub' => 'Sub',
+			_ => null,
+		} ?? switch (path) {
 			'enrollment.summaryoverduecount_overdue' => ({required Object count}) => '${count} Overdue',
 			'enrollment.total_invoices' => 'Total Invoices',
 			'enrollment.unassigned_only' => 'Unassigned Only',
@@ -6096,8 +6244,6 @@ extension on Translations {
 			'shared.faq' => 'FAQ',
 			'shared.report_issue' => 'Report an Issue',
 			'shared.tutorials_title' => 'Tutorials & Guides',
-			_ => null,
-		} ?? switch (path) {
 			'shared.forums_title' => 'Forums',
 			'shared.create_post' => 'Create Post',
 			'shared.search_forums' => 'Search forums...',

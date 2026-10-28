@@ -68,6 +68,8 @@ extension _ProfileEditingSections on _ProfileScreenState {
   }
 
   Future<void> _pickFromSource(ImageSource source) async {
+    final userId = _loadedUserId;
+    if (userId == null || !_ownsCurrentProfile(userId)) return;
     try {
       final picker = ImagePicker();
       final picked = await picker.pickImage(
@@ -76,12 +78,12 @@ extension _ProfileEditingSections on _ProfileScreenState {
         maxWidth: 800,
         maxHeight: 800,
       );
-      if (picked != null && mounted) {
+      if (picked != null && _ownsCurrentProfile(userId)) {
         _updateState(() => _selectedImage = File(picked.path));
         await _uploadAvatar();
       }
     } catch (e) {
-      if (mounted) {
+      if (mounted && _ownsCurrentProfile(userId)) {
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text(AppErrorMapper.safeMessage(e))));
@@ -92,31 +94,38 @@ extension _ProfileEditingSections on _ProfileScreenState {
   Future<void> _uploadAvatar() async {
     if (_selectedImage == null) return;
     final auth = ref.read(authControllerProvider);
-    if (auth.user == null) return;
+    final userId = auth.user?.id;
+    if (userId == null || !_ownsCurrentProfile(userId)) return;
+    final selectedImage = _selectedImage!;
 
     _updateState(() => _isUploadingAvatar = true);
     try {
       final supabase = ref.read(supabaseClientProvider);
-      final bytes = await _selectedImage!.readAsBytes();
-      final ext = _selectedImage!.path.split('.').last;
-      final filePath =
-          '${auth.user!.id}/${DateTime.now().millisecondsSinceEpoch}.$ext';
+      final session = supabase.auth.currentSession;
+      if (session?.user.id != userId) return;
+      final bytes = await selectedImage.readAsBytes();
+      if (!_ownsCurrentProfile(userId)) return;
+      final ext = selectedImage.path.split('.').last;
+      final filePath = '$userId/${DateTime.now().millisecondsSinceEpoch}.$ext';
 
       await supabase.storage.from('avatars').uploadBinary(filePath, bytes);
+      if (!_ownsCurrentProfile(userId)) return;
 
       final publicUrl = supabase.storage.from('avatars').getPublicUrl(filePath);
 
-      await supabase.rpc(
-        'update_my_profile',
-        params: {
-          'p_full_name': auth.profile?.fullName ?? '',
-          'p_phone': auth.profile?.phone ?? '',
-          'p_bio': auth.profile?.bio ?? '',
-          'p_avatar_url': publicUrl,
-        },
-      );
+      await supabase
+          .rpc(
+            'update_my_profile',
+            params: {
+              'p_full_name': auth.profile?.fullName ?? '',
+              'p_phone': auth.profile?.phone ?? '',
+              'p_bio': auth.profile?.bio ?? '',
+              'p_avatar_url': publicUrl,
+            },
+          )
+          .setHeader('Authorization', 'Bearer ${session!.accessToken}');
 
-      if (mounted) {
+      if (mounted && _ownsCurrentProfile(userId)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(t.extracted.profile_photo_updated),
@@ -125,7 +134,7 @@ extension _ProfileEditingSections on _ProfileScreenState {
         );
       }
     } catch (e) {
-      if (mounted) {
+      if (mounted && _ownsCurrentProfile(userId)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppErrorMapper.safeMessage(e)),
@@ -134,31 +143,39 @@ extension _ProfileEditingSections on _ProfileScreenState {
         );
       }
     } finally {
-      if (mounted) _updateState(() => _isUploadingAvatar = false);
+      if (_ownsCurrentProfile(userId)) {
+        _updateState(() => _isUploadingAvatar = false);
+      }
     }
   }
 
   Future<void> _saveProfile() async {
+    final auth = ref.read(authControllerProvider);
+    final userId = auth.user?.id;
+    if (userId == null || !_ownsCurrentProfile(userId)) return;
     if (!(_formKey.currentState?.validate() ?? true)) return;
     _updateState(() => _isSaving = true);
     HapticFeedback.mediumImpact();
 
     try {
-      final auth = ref.read(authControllerProvider);
-      if (auth.user == null) return;
+      if (!_ownsCurrentProfile(userId)) return;
 
       final supabase = ref.read(supabaseClientProvider);
-      await supabase.rpc(
-        'update_my_profile',
-        params: {
-          'p_full_name': _nameController.text.trim(),
-          'p_phone': _phoneController.text.trim(),
-          'p_bio': _bioController.text.trim(),
-        },
-      );
+      final session = supabase.auth.currentSession;
+      if (session?.user.id != userId) return;
+      await supabase
+          .rpc(
+            'update_my_profile',
+            params: {
+              'p_full_name': _nameController.text.trim(),
+              'p_phone': _phoneController.text.trim(),
+              'p_bio': _bioController.text.trim(),
+            },
+          )
+          .setHeader('Authorization', 'Bearer ${session!.accessToken}');
 
       HapticFeedback.heavyImpact();
-      if (mounted) {
+      if (mounted && _ownsCurrentProfile(userId)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Row(
@@ -177,7 +194,7 @@ extension _ProfileEditingSections on _ProfileScreenState {
         );
       }
     } catch (e) {
-      if (mounted) {
+      if (mounted && _ownsCurrentProfile(userId)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppErrorMapper.safeMessage(e)),
@@ -187,7 +204,7 @@ extension _ProfileEditingSections on _ProfileScreenState {
         );
       }
     } finally {
-      if (mounted) _updateState(() => _isSaving = false);
+      if (_ownsCurrentProfile(userId)) _updateState(() => _isSaving = false);
     }
   }
 }

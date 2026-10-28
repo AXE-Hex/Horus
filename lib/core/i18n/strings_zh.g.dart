@@ -182,6 +182,7 @@ class _TranslationsAuthZh extends TranslationsAuthEn {
 	@override String get back => '后退';
 	@override String get choose_account_recovery_method => '选择帐户恢复方法';
 	@override late final _TranslationsAuthPasswordPolicyZh password_policy = _TranslationsAuthPasswordPolicyZh._(_root);
+	@override late final _TranslationsAuthRecoveryZh recovery = _TranslationsAuthRecoveryZh._(_root);
 }
 
 // Path: home
@@ -1633,6 +1634,49 @@ class _TranslationsAuthPasswordPolicyZh extends TranslationsAuthPasswordPolicyEn
 	@override String get update_failed => '无法更新密码。请重试。';
 }
 
+// Path: auth.recovery
+class _TranslationsAuthRecoveryZh extends TranslationsAuthRecoveryEn {
+	_TranslationsAuthRecoveryZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get intro => '恢复账户';
+	@override String get identity => '账户信息';
+	@override String get student_id => '大学学号';
+	@override String get phone => '已验证手机号（含国际区号）';
+	@override String get email => '完整的注册邮箱';
+	@override String get kContinue => '继续';
+	@override String get image => '大学学生证';
+	@override String get image_hint => '选择清晰的 JPEG、PNG 或 WebP 图片（不超过 5 MB）。继续前可更换。';
+	@override String get choose_image => '选择图片';
+	@override String get replace_image => '更换图片';
+	@override String get send_code => '继续短信验证';
+	@override String get code => '短信验证码';
+	@override String get code_hint => '如果信息与已验证手机号的有效账户匹配，验证码将发送至该号码。否则请联系大学 IT 部门。';
+	@override String get verify => '验证代码';
+	@override String get resend => '重新发送';
+	@override String get password => '新密码';
+	@override String get confirm_password => '确认新密码';
+	@override String get set_password => '设置新密码';
+	@override String get success_title => '密码已更改';
+	@override String get success_body => '密码已更改。请使用新密码登录。';
+	@override String get login => '返回登录';
+	@override String get it_title => '需要大学 IT 协助？';
+	@override String get it_body => '如果无法在之前验证的手机上接收验证码，请携带学生证前往大学 IT 部门。';
+	@override String get invalid_identity => '请输入完整邮箱、学号和国际格式的已验证手机号。';
+	@override String get invalid_image => '请选择不超过 5 MB 的有效图片。';
+	@override String get missing_image => '请先选择学生证图片。';
+	@override String get invalid_code => '请输入六位验证码。';
+	@override String get password_mismatch => '两次输入的密码不一致。';
+	@override String get service_error => '恢复服务不可用。请稍后重试或联系大学 IT。';
+	@override String get code_error => '验证码无效或已过期。请重试或获取新验证码。';
+	@override String get reset_error => '重置请求已过期或已使用。请重新开始。';
+	@override String get rate_limited => '尝试次数过多，请稍后重试。';
+	@override String get pending => '如果信息匹配，请查看之前验证的手机。';
+	@override String get cancel => '取消恢复';
+}
+
 // Path: home.tabs
 class _TranslationsHomeTabsZh extends TranslationsHomeTabsEn {
 	_TranslationsHomeTabsZh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -2233,6 +2277,40 @@ extension on TranslationsZh {
 			'auth.password_policy.sign_in_again' => '更改密码前请重新登录。',
 			'auth.password_policy.not_allowed' => '目前无法更改密码。请联系大学支持团队。',
 			'auth.password_policy.update_failed' => '无法更新密码。请重试。',
+			'auth.recovery.intro' => '恢复账户',
+			'auth.recovery.identity' => '账户信息',
+			'auth.recovery.student_id' => '大学学号',
+			'auth.recovery.phone' => '已验证手机号（含国际区号）',
+			'auth.recovery.email' => '完整的注册邮箱',
+			'auth.recovery.kContinue' => '继续',
+			'auth.recovery.image' => '大学学生证',
+			'auth.recovery.image_hint' => '选择清晰的 JPEG、PNG 或 WebP 图片（不超过 5 MB）。继续前可更换。',
+			'auth.recovery.choose_image' => '选择图片',
+			'auth.recovery.replace_image' => '更换图片',
+			'auth.recovery.send_code' => '继续短信验证',
+			'auth.recovery.code' => '短信验证码',
+			'auth.recovery.code_hint' => '如果信息与已验证手机号的有效账户匹配，验证码将发送至该号码。否则请联系大学 IT 部门。',
+			'auth.recovery.verify' => '验证代码',
+			'auth.recovery.resend' => '重新发送',
+			'auth.recovery.password' => '新密码',
+			'auth.recovery.confirm_password' => '确认新密码',
+			'auth.recovery.set_password' => '设置新密码',
+			'auth.recovery.success_title' => '密码已更改',
+			'auth.recovery.success_body' => '密码已更改。请使用新密码登录。',
+			'auth.recovery.login' => '返回登录',
+			'auth.recovery.it_title' => '需要大学 IT 协助？',
+			'auth.recovery.it_body' => '如果无法在之前验证的手机上接收验证码，请携带学生证前往大学 IT 部门。',
+			'auth.recovery.invalid_identity' => '请输入完整邮箱、学号和国际格式的已验证手机号。',
+			'auth.recovery.invalid_image' => '请选择不超过 5 MB 的有效图片。',
+			'auth.recovery.missing_image' => '请先选择学生证图片。',
+			'auth.recovery.invalid_code' => '请输入六位验证码。',
+			'auth.recovery.password_mismatch' => '两次输入的密码不一致。',
+			'auth.recovery.service_error' => '恢复服务不可用。请稍后重试或联系大学 IT。',
+			'auth.recovery.code_error' => '验证码无效或已过期。请重试或获取新验证码。',
+			'auth.recovery.reset_error' => '重置请求已过期或已使用。请重新开始。',
+			'auth.recovery.rate_limited' => '尝试次数过多，请稍后重试。',
+			'auth.recovery.pending' => '如果信息匹配，请查看之前验证的手机。',
+			'auth.recovery.cancel' => '取消恢复',
 			'home.tabs.home' => '首页',
 			'home.tabs.search' => '搜索',
 			'home.tabs.notifications' => '通知',
@@ -2585,6 +2663,8 @@ extension on TranslationsZh {
 			'attendance.subjects.calculus' => '高级微积分',
 			'attendance.subjects.ethics' => 'IT 道德',
 			'attendance.excused' => '已请假',
+			_ => null,
+		} ?? switch (path) {
 			'attendance.unknown' => '不可用',
 			'registration.title' => '选课注册',
 			'registration.submit' => '提交注册',
@@ -2619,8 +2699,6 @@ extension on TranslationsZh {
 			'payment.fawry' => '福里/电子支付',
 			'payment.bank_transfer' => '银行转账',
 			'payment.currency' => ({required Object amount}) => '${amount}EGP',
-			_ => null,
-		} ?? switch (path) {
 			'invoices.title' => '账单',
 			'invoices.history' => '支付历史',
 			'invoices.unpaid' => '未付',
@@ -3099,6 +3177,8 @@ extension on TranslationsZh {
 			'enrollment.selected_schedule_summary' => '选定的时间表摘要',
 			'enrollment.semester_requestsemester' => ({required Object semester}) => '学期：${semester}',
 			'enrollment.summaryoverduecount_overdue' => ({required Object count}) => '${count} 逾期',
+			_ => null,
+		} ?? switch (path) {
 			'enrollment.select_your_courses' => '选择您的课程',
 			'enrollment.total_invoices' => '发票总数',
 			'enrollment.sub' => '子',
@@ -3133,8 +3213,6 @@ extension on TranslationsZh {
 			'shared.report_issue' => '报告问题',
 			'shared.create_post' => '创建帖子',
 			'shared.search_forums' => '搜索论坛...',
-			_ => null,
-		} ?? switch (path) {
 			'shared.no_posts' => '没有找到帖子',
 			'shared.placeholder_subtitle' => '此部分正在开发中',
 			'shared.back' => '后退',
