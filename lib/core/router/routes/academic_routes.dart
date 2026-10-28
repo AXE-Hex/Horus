@@ -80,14 +80,16 @@ final List<RouteBase> academicRoutes = [
     path: '/manage-tas',
     builder: (context, state) {
       final profile = routeExtra<ProfessorProfile>(state);
+      final courseId = routeUuidQueryParameter(state, 'courseId');
       if (profile == null) {
         return state.extra != null
             ? const RouteArgumentRecoveryScreen()
-            : const ProfessorRouteResolver(
+            : ProfessorRouteResolver(
                 destination: ProfessorRouteDestination.tas,
+                courseId: courseId,
               );
       }
-      return ManageTasScreen(profile: profile);
+      return ManageTasScreen(profile: profile, courseId: courseId);
     },
   ),
   GoRoute(
