@@ -10,6 +10,7 @@ import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/presentation/providers/course_workspace_provider.dart';
 import 'package:horus/features/academic/presentation/screens/course_grades_screen.dart';
 import 'package:horus/features/academic/presentation/providers/student_attendance_provider.dart';
+import 'package:horus/features/academic/data/repositories/staff_attendance_repository.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
@@ -24,6 +25,7 @@ import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
 
 part 'course_workspace_navigation.dart';
+part 'course_workspace_staff_attendance.dart';
 
 enum CourseWorkspaceSection {
   overview,
@@ -65,6 +67,25 @@ extension CourseWorkspaceSectionX on CourseWorkspaceSection {
 
   static bool contains(String? value) =>
       CourseWorkspaceSection.values.any((section) => section.path == value);
+
+  /// Present each functional course operation once. Server-side course access
+  /// and grading delegation still determine which records can be used.
+  static List<CourseWorkspaceSection> visibleFor(AuthState auth) => [
+    CourseWorkspaceSection.overview,
+    CourseWorkspaceSection.posts,
+    CourseWorkspaceSection.materials,
+    if (auth.hasPermission(RolePermission.enrollCourses) ||
+        auth.hasPermission(RolePermission.manageAttendance))
+      CourseWorkspaceSection.attendance,
+    if (auth.hasPermission(RolePermission.manageGrades) ||
+        auth.hasPermission(RolePermission.manageAttendance))
+      CourseWorkspaceSection.grades,
+    CourseWorkspaceSection.schedule,
+    CourseWorkspaceSection.exams,
+    if (auth.profile?.roles.contains(UserRole.professor) == true &&
+        auth.hasPermission(RolePermission.manageTAs))
+      CourseWorkspaceSection.people,
+  ];
 }
 
 class CourseWorkspaceScreen extends ConsumerWidget {
@@ -144,45 +165,57 @@ class _CourseWorkspaceContent extends ConsumerWidget {
   final ValueChanged<CourseWorkspaceSection> onSectionSelected;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => HorusPageScaffold(
-    maxContentWidth: double.infinity,
-    applyPagePadding: false,
-    appBar: AppBar(
-      leading: _BackButton(onPressed: onBack),
-      title: Builder(
-        builder: (context) {
-          final isArabic = t.$meta.locale.languageCode == 'ar';
-          final name = isArabic && course.nameAr?.trim().isNotEmpty == true
-              ? course.nameAr!
-              : course.name;
-          return Semantics(
-            header: true,
-            label: '${course.code}, $name, ${section.label(context)}',
-            child: Text(
-              '${course.code} · $name',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          );
-        },
+  Widget build(BuildContext context, WidgetRef ref) {
+    final availableSections = CourseWorkspaceSectionX.visibleFor(
+      ref.watch(authControllerProvider),
+    );
+    return HorusPageScaffold(
+      maxContentWidth: double.infinity,
+      applyPagePadding: false,
+      appBar: AppBar(
+        leading: _BackButton(onPressed: onBack),
+        title: Builder(
+          builder: (context) {
+            final isArabic = t.$meta.locale.languageCode == 'ar';
+            final name = isArabic && course.nameAr?.trim().isNotEmpty == true
+                ? course.nameAr!
+                : course.name;
+            return Semantics(
+              header: true,
+              label: '${course.code}, $name, ${section.label(context)}',
+              child: Text(
+                '${course.code} · $name',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            );
+          },
+        ),
       ),
-    ),
-    body: Column(
-      children: [
-        _CourseSectionNavigation(
-          section: section,
-          onSelected: onSectionSelected,
-          expanded: false,
-        ),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.xl),
-            child: _sectionBody(context),
+      body: Column(
+        children: [
+          _CourseSectionNavigation(
+            section: section,
+            visibleSections: availableSections,
+            onSelected: onSectionSelected,
+            expanded: false,
           ),
-        ),
-      ],
-    ),
-  );
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.xl),
+              child: availableSections.contains(section)
+                  ? _sectionBody(context)
+                  : HorusEmptyState(
+                      icon: Icons.lock_outline,
+                      title: section.label(context),
+                      subtitle: t.course_workspace.not_available,
+                    ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _sectionBody(BuildContext context) => switch (section) {
     CourseWorkspaceSection.overview => _CourseOverview(course: course),
@@ -192,7 +225,7 @@ class _CourseWorkspaceContent extends ConsumerWidget {
     CourseWorkspaceSection.schedule => _CourseSchedule(courseId: course.id),
     CourseWorkspaceSection.exams => _CourseExams(courseId: course.id),
     CourseWorkspaceSection.people ||
-    CourseWorkspaceSection.groups => const _CoursePeople(),
+    CourseWorkspaceSection.groups => _CoursePeople(courseId: course.id),
     CourseWorkspaceSection.assignments => HorusEmptyState(
       icon: _sectionIcon(section),
       title: section.label(context),
@@ -468,9 +501,11 @@ class _CourseAttendanceState extends ConsumerState<_CourseAttendance> {
 
   @override
   Widget build(BuildContext context) {
-    if (!ref
-        .watch(authControllerProvider)
-        .hasPermission(RolePermission.enrollCourses)) {
+    final auth = ref.watch(authControllerProvider);
+    if (auth.hasPermission(RolePermission.manageAttendance)) {
+      return _StaffCourseAttendance(courseId: widget.courseId);
+    }
+    if (!auth.hasPermission(RolePermission.enrollCourses)) {
       return HorusEmptyState(
         icon: Icons.event_available_outlined,
         title: t.course_workspace.attendance,
@@ -680,14 +715,17 @@ class _CourseSchedule extends ConsumerWidget {
 }
 
 class _CoursePeople extends ConsumerWidget {
-  const _CoursePeople();
+  const _CoursePeople({required this.courseId});
+
+  final String courseId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authControllerProvider);
-    final canManageGroups = auth.hasPermission(RolePermission.manageGroups);
-    final canManageTAs = auth.hasPermission(RolePermission.manageTAs);
-    if (!canManageGroups && !canManageTAs) {
+    final canManageTAs =
+        auth.profile?.roles.contains(UserRole.professor) == true &&
+        auth.hasPermission(RolePermission.manageTAs);
+    if (!canManageTAs) {
       return HorusEmptyState(
         icon: Icons.people_outline,
         title: t.course_workspace.people,
@@ -708,23 +746,12 @@ class _CoursePeople extends ConsumerWidget {
             )
           : ListView(
               children: [
-                if (canManageGroups)
-                  HorusCard(
-                    onTap: () => context.push('/manage-groups', extra: value),
-                    child: ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.groups_outlined),
-                      title: Text(t.professor.stats.groups),
-                      trailing: Icon(
-                        directionalChevron(context, forward: true),
-                      ),
-                    ),
-                  ),
-                if (canManageGroups && canManageTAs)
-                  const SizedBox(height: AppSpacing.md),
                 if (canManageTAs)
                   HorusCard(
-                    onTap: () => context.push('/manage-tas', extra: value),
+                    onTap: () => context.push(
+                      '/manage-tas?courseId=${Uri.encodeComponent(courseId)}',
+                      extra: value,
+                    ),
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.people_alt_outlined),

@@ -24,16 +24,21 @@ class ProfessorRouteResolver extends ConsumerWidget {
     super.key,
     required this.destination,
     this.professorId,
+    this.courseId,
   });
 
   final ProfessorRouteDestination destination;
   final String? professorId;
+  final String? courseId;
 
   Widget _screen(ProfessorProfile profile) => switch (destination) {
     ProfessorRouteDestination.profile => ProfessorProfileScreen(
       profile: profile,
     ),
-    ProfessorRouteDestination.tas => ManageTasScreen(profile: profile),
+    ProfessorRouteDestination.tas => ManageTasScreen(
+      profile: profile,
+      courseId: courseId,
+    ),
     ProfessorRouteDestination.groups => ManageGroupsScreen(profile: profile),
   };
 

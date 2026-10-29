@@ -7,6 +7,7 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/academic/presentation/providers/course_workspace_provider.dart';
+import 'package:horus/features/academic/data/repositories/staff_attendance_repository.dart';
 import 'package:horus/features/academic/presentation/screens/course_workspace_screen.dart';
 import 'package:horus/features/academic/presentation/providers/course_catalog_provider.dart';
 import 'package:horus/features/academic/presentation/screens/courses_screen.dart';
@@ -22,7 +23,10 @@ class _FixtureAuth extends AuthController {
   AuthState build() => value;
 }
 
-AuthState _auth() {
+AuthState _auth({
+  UserRole role = UserRole.student,
+  Set<String>? permissionCodes,
+}) {
   final user = User(
     id: 'course-workspace-test-user',
     appMetadata: const {},
@@ -36,15 +40,16 @@ AuthState _auth() {
       id: user.id,
       email: 'courses@example.invalid',
       fullName: 'Course Test',
-      roles: const [UserRole.student],
+      roles: [role],
       isActive: true,
       createdAt: DateTime.utc(2026),
       updatedAt: DateTime.utc(2026),
     ),
-    permissionCodes: {
-      RolePermission.viewProfile.code,
-      RolePermission.enrollCourses.code,
-    },
+    permissionCodes: permissionCodes ??
+        {
+          RolePermission.viewProfile.code,
+          RolePermission.enrollCourses.code,
+        },
   );
 }
 
@@ -63,6 +68,8 @@ Future<void> _pumpWorkspace(
   AppLocale locale = AppLocale.en,
   CourseWorkspaceSection section = CourseWorkspaceSection.overview,
   bool courseAllowed = true,
+  UserRole role = UserRole.student,
+  Set<String>? permissionCodes,
 }) async {
   await tester.runAsync(
     () => LocaleSettings.setLocale(locale, listenToDeviceLocale: false),
@@ -96,7 +103,11 @@ Future<void> _pumpWorkspace(
     TranslationProvider(
       child: ProviderScope(
         overrides: [
-          authControllerProvider.overrideWith(() => _FixtureAuth(_auth())),
+          authControllerProvider.overrideWith(
+            () => _FixtureAuth(
+              _auth(role: role, permissionCodes: permissionCodes),
+            ),
+          ),
           courseWorkspaceCourseProvider.overrideWith((ref, courseId) async {
             expect(courseId, 'course-123');
             return courseAllowed ? _course() : null;
@@ -119,6 +130,16 @@ Future<void> _pumpWorkspace(
           courseWorkspaceExamsProvider.overrideWith((ref, courseId) async {
             expect(courseId, 'course-123');
             return const [];
+          }),
+          staffCourseAttendanceProvider.overrideWith((ref, query) async {
+            expect(query.courseId, 'course-123');
+            return const [
+              StaffAttendanceStudent(
+                studentId: 'student-123',
+                name: 'Test Student',
+                status: 'present',
+              ),
+            ];
           }),
         ],
         child: MaterialApp.router(
@@ -143,15 +164,14 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await _pumpWorkspace(tester);
-      final assignments = find.text('Assignments').first;
-      await tester.ensureVisible(assignments);
-      await tester.tap(assignments);
+      expect(find.widgetWithText(ChoiceChip, 'Assignments'), findsNothing);
+      expect(find.widgetWithText(ChoiceChip, 'Groups'), findsNothing);
+      final materials = find.widgetWithText(ChoiceChip, 'Materials');
+      await tester.ensureVisible(materials);
+      await tester.tap(materials);
       await tester.pumpAndSettle();
-      expect(
-        find.text('This course area is not available in the current release.'),
-        findsOneWidget,
-      );
       expect(find.text('BIO101 · Biology'), findsOneWidget);
+      expect(find.text('An introduction to biology.'), findsNothing);
       final overview = find.text('Overview').first;
       await tester.ensureVisible(overview);
       await tester.tap(overview);
@@ -182,7 +202,76 @@ void main() {
     tester,
   ) async {
     await _pumpWorkspace(tester, section: CourseWorkspaceSection.assignments);
-    expect(find.text('Assignments'), findsWidgets);
+    expect(find.widgetWithText(ChoiceChip, 'Assignments'), findsNothing);
+    expect(
+      find.text('This course area is not available in the current release.'),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('teaching staff only see implemented and authorized tools', (
+    tester,
+  ) async {
+    await _pumpWorkspace(
+      tester,
+      role: UserRole.professor,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.manageGrades.code,
+        RolePermission.manageAttendance.code,
+        RolePermission.uploadMaterials.code,
+        RolePermission.manageGroups.code,
+        RolePermission.manageTAs.code,
+      },
+    );
+    expect(find.widgetWithText(ChoiceChip, 'Grades'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'People'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'Groups'), findsNothing);
+    expect(find.widgetWithText(ChoiceChip, 'Assignments'), findsNothing);
+    expect(find.widgetWithText(ChoiceChip, 'Attendance'), findsOneWidget);
+  });
+
+  testWidgets('staff attendance shows the scoped enrolled roster', (
+    tester,
+  ) async {
+    await _pumpWorkspace(
+      tester,
+      role: UserRole.professor,
+      section: CourseWorkspaceSection.attendance,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.manageAttendance.code,
+      },
+    );
+    expect(find.text('Test Student'), findsOneWidget);
+    expect(find.text(t.attendance.present), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('TA does not get group management or automatic grade rights', (
+    tester,
+  ) async {
+    await _pumpWorkspace(
+      tester,
+      role: UserRole.teachingAssistant,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.manageAttendance.code,
+        RolePermission.uploadMaterials.code,
+      },
+    );
+    expect(find.widgetWithText(ChoiceChip, 'People'), findsNothing);
+    expect(find.widgetWithText(ChoiceChip, 'Groups'), findsNothing);
+    // This entry may resolve delegated marks; the server decides per course.
+    expect(find.widgetWithText(ChoiceChip, 'Grades'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'Assignments'), findsNothing);
+  });
+
+  testWidgets('student grade deep-link cannot fetch the staff workspace', (
+    tester,
+  ) async {
+    await _pumpWorkspace(tester, section: CourseWorkspaceSection.grades);
+    expect(find.widgetWithText(ChoiceChip, 'Grades'), findsNothing);
     expect(
       find.text('This course area is not available in the current release.'),
       findsOneWidget,

@@ -171,6 +171,19 @@ bool canAccessRouteForState(String path, AuthState authState) {
         (profile.departmentId?.trim().isNotEmpty ?? false);
   }
   if (shellRootRoutes.contains(path)) return true;
+  // Schedule RPCs currently authorize only an assigned professor, a dean of
+  // the matching college, or a head of the matching department. Do not expose
+  // a dead management screen to other roles holding schedules.manage until
+  // their server-side workflows and scopes are approved.
+  if (path == '/schedule-builder' &&
+      !authState.profile!.roles.any(
+        (role) =>
+            role == UserRole.dean ||
+            role == UserRole.departmentHead ||
+            role == UserRole.professor,
+      )) {
+    return false;
+  }
   final required = requiredCapabilitiesForRoute(path);
   if (required == null || required.isEmpty) return false;
   return required.any(authState.hasPermission);
