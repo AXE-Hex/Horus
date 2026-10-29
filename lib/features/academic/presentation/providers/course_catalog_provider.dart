@@ -57,6 +57,10 @@ final courseCatalogProvider = FutureProvider.family<CourseCatalogState, String>(
           .map((record) => record.courseId)
           .toSet();
       if (canManageGrades) {
+        // The course owner is a valid teaching assignment even when the
+        // current semester has not been configured for the demo environment.
+        final owned = await academic.getCoursesByProfessor(profileId);
+        workspaceIds.addAll(owned.map((course) => course.id));
         final semester = await ref.watch(currentSemesterProvider.future);
         if (semester != null) {
           final assigned = await academic.getCoursesForAssignedProfessor(
@@ -120,6 +124,7 @@ final courseCatalogProvider = FutureProvider.family<CourseCatalogState, String>(
       );
     }
     if (canManageGrades) {
+      assignedCourses.addAll(await academic.getCoursesByProfessor(profileId));
       final semester = await ref.watch(currentSemesterProvider.future);
       if (semester != null) {
         assignedCourses.addAll(
