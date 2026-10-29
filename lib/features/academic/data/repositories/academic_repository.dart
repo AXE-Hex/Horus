@@ -73,6 +73,7 @@ class AcademicRepository extends BaseRepository {
           'id,department_id,code,name_en,name_ar,description,credit_hours,is_active',
         )
         .eq('professor_id', professorId)
+        .eq('is_active', true)
         .order('code');
     return rows.map((row) => CourseMapper.fromJson(row)).toList();
   }
