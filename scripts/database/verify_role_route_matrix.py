@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -35,8 +36,10 @@ def dart_to_snake(value: str) -> str:
 
 def local_query_rows(query: str, label: str) -> list[dict[str, str | None]]:
     cli = ["supabase"] if shutil.which("supabase") else ["npx", "--no-install", "supabase"]
+    workdir = os.environ.get("HORUS_LOCAL_SUPABASE_WORKDIR")
+    location = ["--workdir", workdir] if workdir else []
     result = subprocess.run(
-        [*cli, "db", "query", "--local", "--output-format", "json", "--agent", "no", query],
+        [*cli, *location, "db", "query", "--local", "--output-format", "json", "--agent", "no", query],
         cwd=ROOT,
         capture_output=True,
         text=True,
@@ -100,7 +103,7 @@ def route_contract() -> tuple[set[str], dict[str, set[str]]]:
     permission_codes = dict(
         re.findall(r"RolePermission\.(\w+)\s*=>\s*'([^']+)'", role_ext)
     )
-    require(len(permission_codes) == 30, "Flutter permission enum mapping count changed")
+    require(len(permission_codes) == 31 and permission_codes.get("accessMessaging") == "messaging.access", "Flutter permission enum mapping count changed")
 
     capabilities_section = guard.split("const Map<String, Set<RolePermission>> routeCapabilities = {", 1)
     require(len(capabilities_section) == 2, "Typed route capability map is missing")
@@ -166,7 +169,7 @@ def route_contract() -> tuple[set[str], dict[str, set[str]]]:
 
 
 def main() -> None:
-    auth_source = (ROOT / "lib/core/auth/roles.dart").read_text()
+    auth_source = (ROOT / "lib/core/auth/role_types.dart").read_text()
     db_roles = {
         dart_to_snake(role)
         for role in re.findall(r"\b([A-Za-z][A-Za-z0-9]*)\s*,", enum_body(auth_source, "UserRole"))
@@ -181,7 +184,7 @@ def main() -> None:
     require(db_roles == EXPECTED_ROLES, "Database role codes differ from the expected 21-role contract")
     require(len(db_roles) == 21, "Expected exactly 21 roles")
     require(permission_names == set(permission_codes), "Every RolePermission enum must map to one database code")
-    require(len(permission_codes) == 30, "Expected exactly 30 permission codes")
+    require(len(permission_codes) == 31, "Expected 30 catalog permissions and one caller-bound messaging capability")
 
     rows = local_database_rows()
     grants: dict[str, set[str]] = {role: set() for role in db_roles}
@@ -193,15 +196,18 @@ def main() -> None:
             grants[role].add(row["permission"])
     require(database_roles == db_roles, "Live local role definitions differ from Flutter UserRole")
     database_permissions = local_permission_catalog()
-    require(database_permissions == set(permission_codes.values()), "Live local permission catalog differs from Flutter RolePermission")
+    require(database_permissions == set(permission_codes.values()) - {"messaging.access"}, "Live local permission catalog differs from Flutter RolePermission")
 
     public_routes, capabilities = route_contract()
-    protected_routes = set(capabilities) - {"/access-pending"}
+    # Messaging eligibility is caller/session/context bound, not a role_permissions
+    # row. The mandatory real 21-role Auth/API suite verifies these routes.
+    messaging_routes = {path for path, required in capabilities.items() if "messaging.access" in required}
+    protected_routes = set(capabilities) - {"/access-pending"} - messaging_routes
     matrix_count = 0
     for role, permissions in grants.items():
         allowed = {
             path for path, required in capabilities.items()
-            if required and permissions.intersection(required)
+            if path in protected_routes and required and permissions.intersection(required)
         }
         denied = protected_routes - allowed
         require(not (allowed & denied), f"Route matrix overlap for {role}")
@@ -217,7 +223,8 @@ def main() -> None:
     require(grants["professor"] != grants["lecturer"], "Professor and lecturer grants were merged")
 
     print(f"PASS: {len(db_roles)} roles × {matrix_count // len(db_roles)} protected routes checked")
-    print(f"PASS: {len(permission_codes)} Flutter permission codes match the local database catalog")
+    print(f"PASS: {len(database_permissions)} persisted permissions match the local database catalog")
+    print(f"SEPARATE GATE: {len(messaging_routes)} caller-bound messaging routes require messaging_all_roles_contract_test.dart")
     print(f"PASS: {len(public_routes)} public routes and {len(capabilities)} capability routes cover every GoRouter declaration")
     print("PASS: guest, parent, recruiter, professor, lecturer, and teaching-assistant negative contracts")
 

@@ -13,24 +13,9 @@ concurrency:
 
 jobs:
   verify:
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
-        with:
-          persist-credentials: false
-      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
-        with:
-          flutter-version: 3.47.6
-          channel: stable
-          cache: true
-      - run: flutter pub get --enforce-lockfile
-      - run: dart run slang
-      - run: git diff --exit-code -- lib/core/i18n
-      - run: flutter analyze --no-pub
-      - run: dart run custom_lint
-      - run: dart run tool/check_design_resources.dart
-      - run: flutter test --no-pub
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
 
   ios-unsigned:
     name: Build unsigned iOS device application

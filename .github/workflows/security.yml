@@ -1,10 +1,6 @@
 name: Horus Security
 
 on:
-  pull_request:
-    branches: [main]
-  push:
-    branches: [main]
   workflow_call:
   schedule:
     - cron: '23 5 * * 1'
@@ -20,7 +16,8 @@ concurrency:
 jobs:
   filesystem-security-scan:
     name: Secret and Vulnerability Scan
-    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
@@ -31,6 +28,7 @@ jobs:
       - name: Scan filesystem
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # 0.36.0
         with:
+          version: v0.70.0
           scan-type: fs
           scan-ref: .
           scanners: vuln,secret,misconfig
@@ -47,8 +45,9 @@ jobs:
 
   dependency-review:
     name: Dependency Review
+    timeout-minutes: 10
     if: github.event_name == 'pull_request' && (github.repository_visibility == 'public' || vars.DEPENDENCY_REVIEW_ENABLED == 'true')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
     steps:
