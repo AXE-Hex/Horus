@@ -31,7 +31,6 @@ class GlassScaffold extends ConsumerWidget {
     final theme = Theme.of(context);
     final isDesktop = ResponsiveHelper.isDesktop(context);
 
-
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: appBar,

@@ -63,6 +63,8 @@ enum RolePermission {
   enrollCourses,
   submitRatings,
   accessForums,
+  // Caller-bound RPC capability; the legacy permission catalog stays unchanged.
+  accessMessaging,
   viewMaterials,
 
   viewStudentProgress,

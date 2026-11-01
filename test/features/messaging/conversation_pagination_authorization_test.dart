@@ -15,6 +15,9 @@ import '../feed/support/feed_test_backend.dart';
 // Keep production identity hydration, providers and repository. Only HTTP is
 // synthetic; a held response represents a page issued before scope/refresh.
 class _PaginationBackend extends FeedTestBackend {
+  _PaginationBackend() {
+    grantMessaging = true;
+  }
   bool narrowed = false;
   Completer<void>? pageStarted;
   final offsets = <int>[];

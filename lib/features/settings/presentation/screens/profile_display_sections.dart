@@ -165,6 +165,11 @@ extension _ProfileDisplaySections on _ProfileScreenState {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (auth.hasPermission(RolePermission.accessMessaging))
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: const ChatPresenceSettingsButton(),
+                  ),
                 Center(
                   child: SizedBox(
                     width: 112,
@@ -227,6 +232,8 @@ extension _ProfileDisplaySections on _ProfileScreenState {
                     fontWeight: FontWeight.w700,
                   ),
                 ),
+                if (auth.hasPermission(RolePermission.accessMessaging))
+                  Center(child: ChatPresenceLabel(userId: auth.user!.id)),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
                   auth.role.displayName(),

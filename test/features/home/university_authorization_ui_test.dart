@@ -67,6 +67,8 @@ class _WorkspaceBackend {
           },
         },
       ];
+    } else if (path.endsWith('/can_access_messaging')) {
+      body = false;
     } else if (path.endsWith('/role_permissions')) {
       body = [
         for (final permission in [

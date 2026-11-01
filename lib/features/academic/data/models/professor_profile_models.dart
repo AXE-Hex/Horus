@@ -1,9 +1,11 @@
 import 'package:horus/features/shared/data/models/shared_records.dart';
+import 'package:horus/core/auth/roles.dart';
 
 class ProfessorProfile {
   final String id;
   final String name;
   final String role;
+  final List<UserRole> roles;
   final String? avatarUrl;
   final String department;
   final double generalRating;
@@ -23,6 +25,7 @@ class ProfessorProfile {
     required this.id,
     required this.name,
     required this.role,
+    this.roles = const [],
     this.avatarUrl,
     required this.department,
     required this.generalRating,

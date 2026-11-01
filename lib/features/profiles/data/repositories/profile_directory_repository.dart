@@ -9,6 +9,36 @@ class ProfileDirectoryRepository {
 
   ProfileDirectoryRepository(this._client);
 
+  /// College scope and effective peer grants are enforced by the database.
+  Future<List<DirectoryProfileModel>> searchMessagePeople({
+    String query = '',
+    UserRole? role,
+    String? departmentId,
+    int offset = 0,
+    int limit = 30,
+  }) async {
+    if (offset < 0 || limit < 1 || limit > 100 || query.length > 120) {
+      throw ArgumentError('College directory page is out of range.');
+    }
+    final response = await _client.rpc<List<dynamic>>(
+      'search_college_message_people',
+      params: {
+        'p_query': query.trim(),
+        'p_role': role?.toDbString(),
+        'p_department_id': departmentId,
+        'p_offset': offset,
+        'p_limit': limit,
+      },
+    );
+    return response
+        .map(
+          (row) => DirectoryProfileModel.fromJson(
+            Map<String, dynamic>.from(row as Map),
+          ),
+        )
+        .toList(growable: false);
+  }
+
   Future<List<DirectoryProfileModel>> watchProfiles({
     RoleCategory? category,
     UserRole? role,

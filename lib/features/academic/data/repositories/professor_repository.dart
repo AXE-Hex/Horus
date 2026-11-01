@@ -9,6 +9,7 @@ import 'package:horus/core/data/base_repository.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:horus/features/shared/data/repositories/shared_repository.dart';
+import 'package:horus/features/profiles/data/repositories/profile_directory_repository.dart';
 import 'package:horus/core/error/app_exception.dart';
 
 final professorRepositoryProvider = Provider<ProfessorRepository>((ref) {
@@ -65,6 +66,9 @@ class ProfessorRepository extends BaseRepository {
       } on PostgrestException catch (error) {
         if (error.code != '42501') rethrow;
       }
+      final directory = await ProfileDirectoryRepository(
+        client,
+      ).watchProfiles(profileId: professorId, limit: 1);
       final departmentId = profileResponse['department_id'] as String?;
       final department = departmentId == null
           ? null
@@ -174,6 +178,7 @@ class ProfessorRepository extends BaseRepository {
         name: profileResponse['full_name'],
         avatarUrl: profileResponse['avatar_url'] as String?,
         role: '',
+        roles: directory.firstOrNull?.roles ?? const [],
         department: deptName,
         generalRating: genRating,
         totalRatings: (pDetails?['total_ratings'] as num?)?.toInt() ?? 0,

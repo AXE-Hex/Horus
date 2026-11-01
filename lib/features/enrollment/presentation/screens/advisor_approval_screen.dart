@@ -77,10 +77,7 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
       ],
     );
 
-    return HorusPageScaffold(
-      applyPagePadding: false,
-      body: scaffoldBody,
-    );
+    return HorusPageScaffold(applyPagePadding: false, body: scaffoldBody);
   }
 
   Widget _buildFilterChips() {

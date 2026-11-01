@@ -42,7 +42,7 @@ class _FixtureAuth extends AuthController {
         createdAt: DateTime.utc(2026),
         updatedAt: DateTime.utc(2026),
       ),
-      permissionCodes: const {'forums.access'},
+      permissionCodes: const {'messaging.access'},
     );
   }
 }
@@ -56,6 +56,18 @@ class _FixtureConversationRepository extends ConversationRepository {
           authOptions: const AuthClientOptions(autoRefreshToken: false),
         ),
       );
+
+  // This offline fixture must not open a real SDK channel. Live receipt
+  // subscriptions are covered by the HTTP/WebSocket and local Auth contracts.
+  @override
+  Stream<int> watchReceiptChanges(String conversationId) =>
+      const Stream.empty();
+
+  @override
+  Future<bool?> isContactBlocked(String peerId) async => null;
+
+  @override
+  Future<bool> supportsOutbox() async => false;
 
   String? submittedContent;
   bool failSend = false;
@@ -72,7 +84,11 @@ class _FixtureConversationRepository extends ConversationRepository {
       null;
 
   @override
-  Future<void> markConversationRead(String conversationId) async {}
+  Future<void> markConversationRead(
+    String conversationId, {
+    required String messageId,
+    required DateTime createdAt,
+  }) async {}
 
   @override
   Future<MessageRecord> sendMessage({
@@ -230,7 +246,7 @@ void main() {
           await tester.tap(find.byTooltip(t.messaging.refresh));
         } else {
           (container.read(authControllerProvider.notifier) as _FixtureAuth)
-              .changePermissions({'forums.access', 'profile.read'});
+              .changePermissions({'messaging.access', 'profile.read'});
         }
         if (scenario == 'refresh') {
           await tester.pump();

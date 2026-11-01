@@ -9,16 +9,16 @@ import 'package:horus/features/navigation/presentation/screens/domain_landing_sc
 import 'package:horus/features/university/presentation/screens/university_home_screen.dart';
 import 'package:horus/features/onboarding/presentation/screens/colleges_screen.dart';
 
-final List<StatefulShellBranch> horusPrimaryBranches = [
+List<StatefulShellBranch> createHorusPrimaryBranches() => [
   StatefulShellBranch(
-    navigatorKey: feedNavigatorKey,
+    navigatorKey: GlobalKey<NavigatorState>(debugLabel: 'feed'),
     restorationScopeId: 'horus-feed',
     routes: [
       GoRoute(path: '/feed', builder: (context, state) => const FeedScreen()),
     ],
   ),
   StatefulShellBranch(
-    navigatorKey: messagesNavigatorKey,
+    navigatorKey: GlobalKey<NavigatorState>(debugLabel: 'messages'),
     restorationScopeId: 'horus-messages',
     routes: [
       GoRoute(
@@ -36,7 +36,7 @@ final List<StatefulShellBranch> horusPrimaryBranches = [
     ],
   ),
   StatefulShellBranch(
-    navigatorKey: coursesNavigatorKey,
+    navigatorKey: GlobalKey<NavigatorState>(debugLabel: 'courses'),
     restorationScopeId: 'horus-courses',
     routes: [
       GoRoute(
@@ -77,7 +77,7 @@ final List<StatefulShellBranch> horusPrimaryBranches = [
     ],
   ),
   StatefulShellBranch(
-    navigatorKey: universityNavigatorKey,
+    navigatorKey: GlobalKey<NavigatorState>(debugLabel: 'university'),
     restorationScopeId: 'horus-university',
     routes: [
       GoRoute(
@@ -87,7 +87,7 @@ final List<StatefulShellBranch> horusPrimaryBranches = [
     ],
   ),
   StatefulShellBranch(
-    navigatorKey: moreNavigatorKey,
+    navigatorKey: GlobalKey<NavigatorState>(debugLabel: 'more'),
     restorationScopeId: 'horus-more',
     routes: [
       GoRoute(
@@ -107,11 +107,3 @@ final List<StatefulShellBranch> horusPrimaryBranches = [
     ],
   ),
 ];
-
-final feedNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'feed');
-final messagesNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'messages');
-final coursesNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'courses');
-final universityNavigatorKey = GlobalKey<NavigatorState>(
-  debugLabel: 'university',
-);
-final moreNavigatorKey = GlobalKey<NavigatorState>(debugLabel: 'more');

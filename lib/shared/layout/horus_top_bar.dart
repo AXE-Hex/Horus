@@ -1,3 +1,5 @@
+import 'package:horus/features/shared/presentation/providers/notification_provider.dart';
+import 'horus_header_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -38,6 +40,7 @@ class HorusTopBar extends ConsumerWidget {
     final links = [
       ...primaryDestinations(auth),
       ...serviceDestinations(auth),
+      ...dashboardDestinations(auth),
       ...account,
     ];
     void navigate(String route) {
@@ -84,7 +87,7 @@ class HorusTopBar extends ConsumerWidget {
                       ? () => navigate('/feed')
                       : null,
                   child: SizedBox(
-                    width: compact ? 72 : 120,
+                    width: compact ? (onSection == null ? 72 : 48) : 120,
                     height: 44,
                     child: Image.asset(
                       theme.brightness == Brightness.dark
@@ -245,8 +248,13 @@ class HorusTopBar extends ConsumerWidget {
                       width: 44,
                       height: 44,
                     ),
-                    icon: const Icon(Icons.notifications_none, size: 21),
+                    icon: const _NotificationIcon(),
                   ),
+                HorusHeaderControls(
+                  destinations: links,
+                  compact: !desktop,
+                  onNavigate: navigate,
+                ),
                 if (auth.isAuthenticated &&
                     !canAccessRouteForState('/settings', auth))
                   IconButton(
@@ -305,6 +313,27 @@ class _RouteSearch extends SearchDelegate<String> {
             onTap: () => close(context, item.route),
           ),
       ],
+    );
+  }
+}
+
+class _NotificationIcon extends ConsumerWidget {
+  const _NotificationIcon();
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final unread =
+        ref
+            .watch(notificationControllerProvider)
+            .asData
+            ?.value
+            .items
+            .where((item) => !item.isRead)
+            .length ??
+        0;
+    return Badge(
+      isLabelVisible: unread > 0,
+      label: Text('$unread'),
+      child: const Icon(Icons.notifications_none, size: 21),
     );
   }
 }

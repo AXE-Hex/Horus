@@ -1,3 +1,4 @@
+import 'package:horus/shared/layout/horus_navigation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -333,20 +334,21 @@ class _UniversityWorkspace extends StatelessWidget {
             ),
             if (showTodaySummary) const WorkspaceTodaySummary(),
             const SizedBox(height: AppSpacing.xl),
-            Wrap(
-              spacing: AppSpacing.xl,
-              runSpacing: AppSpacing.xxl,
-              children: [
-                for (final section in sections)
-                  SizedBox(
-                    key: section.title == t.navigation.university_operations
-                        ? const ValueKey('university-operations')
-                        : null,
-                    width: sectionWidth,
-                    child: _UniversitySectionView(section: section),
-                  ),
-              ],
-            ),
+            if (!DashboardNavigationScope.inSidebarOf(context))
+              Wrap(
+                spacing: AppSpacing.xl,
+                runSpacing: AppSpacing.xxl,
+                children: [
+                  for (final section in sections)
+                    SizedBox(
+                      key: section.title == t.navigation.university_operations
+                          ? const ValueKey('university-operations')
+                          : null,
+                      width: sectionWidth,
+                      child: _UniversitySectionView(section: section),
+                    ),
+                ],
+              ),
           ],
         ),
       );

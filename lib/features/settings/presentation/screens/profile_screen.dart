@@ -1,3 +1,4 @@
+import 'package:horus/features/messaging/presentation/widgets/chat_presence_controls.dart';
 import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:flutter/material.dart';
 

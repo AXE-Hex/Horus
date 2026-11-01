@@ -154,6 +154,8 @@ class _TranslationsNavigationZh extends TranslationsNavigationEn {
 	@override String get appearance => '外观和语言';
 	@override String get dean => '学院院长';
 	@override String get departmentHeads => '系主任';
+	@override String get expandDashboard => '展开仪表板';
+	@override String get collapseDashboard => '收起仪表板';
 }
 
 // Path: welcome
@@ -485,6 +487,8 @@ class _TranslationsScheduleZh extends TranslationsScheduleEn {
 	@override String get day_cards => '每日卡片';
 	@override String get empty_day => '没有课程或实践课';
 	@override String get daily_title => '每日日程';
+	@override String get service_unavailable => '课程表暂时不可用，请稍后重试。';
+	@override String get upcoming_exam => '下一场考试';
 }
 
 // Path: exam_schedule
@@ -1597,6 +1601,84 @@ class _TranslationsMessagingZh extends TranslationsMessagingEn {
 	@override String get you => '你';
 	@override String get info_unavailable => '会话信息不可用。';
 	@override String participant_count({required Object count}) => '成员：${count}';
+	@override String get new_message => '新消息';
+	@override String get people_search => '搜索学院成员';
+	@override String get people_role => '角色';
+	@override String get people_all_roles => '所有角色';
+	@override String get people_empty => '没有符合搜索条件的合格学院成员。';
+	@override String get start_failed => '无法开始对话，请重试。';
+	@override String get team_conversation => '教学团队会话';
+	@override String get sent => '已发送';
+	@override String get delivered => '已送达';
+	@override String get edited => '已编辑';
+	@override String get deleted_message => '此消息已删除。';
+	@override String get attachment => '附件';
+	@override String get affiliation_required => 'A verified college affiliation is required to discover new recipients. Existing conversations remain available.';
+	@override String get actions => 'Message actions';
+	@override String get reply => 'Reply';
+	@override String get editing => 'Edit message';
+	@override String get copy => 'Copy text';
+	@override String get copied => 'Message copied';
+	@override String get delete_me => 'Delete for me';
+	@override String get delete_everyone => 'Delete for everyone';
+	@override String get confirm_delete => 'Delete this message?';
+	@override String get delete_window => 'Only your messages from the last 48 hours can be deleted for everyone.';
+	@override String get cancel_action => 'Cancel';
+	@override String get save_edit => 'Save edit';
+	@override String get action_failed => 'The message could not be updated. Refresh and try again.';
+	@override String get react => 'React';
+	@override String get remove_reaction => 'Remove my reaction';
+	@override String get star => 'Star message';
+	@override String get unstar => 'Unstar message';
+	@override String get search_messages => 'Search this conversation';
+	@override String get search_hint => 'Search messages';
+	@override String get search_empty => 'No matching messages.';
+	@override String get quote_unavailable => 'Original message unavailable';
+	@override String get search_next => 'More results';
+	@override String get return_latest => 'Return to latest messages';
+	@override String get pin => 'Pin message';
+	@override String get unpin => 'Unpin message';
+	@override String get forward => 'Forward message';
+	@override String get forwarded => 'Forwarded';
+	@override String get report => 'Report message';
+	@override String get report_privacy => 'Only this message and your explanation are submitted to the restricted HORUS review queue. Other conversation history is not shared.';
+	@override String get report_reason => 'Reason';
+	@override String get report_notes => 'Additional details (optional)';
+	@override String get reason_spam => 'Spam';
+	@override String get reason_harassment => 'Harassment';
+	@override String get reason_inappropriate => 'Inappropriate content';
+	@override String get reason_privacy => 'Privacy concern';
+	@override String get reason_other => 'Other';
+	@override String get block => 'Block contact';
+	@override String get unblock => 'Unblock contact';
+	@override String get block_explanation => 'Blocking prevents new direct messages in both directions. Existing history and shared group conversations remain available.';
+	@override String get contact_updated => 'Contact preference updated.';
+	@override String get contact_privacy => 'Contact privacy';
+	@override String get locked_chat => 'Protected chat';
+	@override String get unlock => 'Unlock';
+	@override String get unlock_reason => 'Authenticate to access your protected HORUS chat.';
+	@override String get unlock_failed => 'Authentication was not completed. Try again.';
+	@override String get chat_lock => 'Device chat lock';
+	@override String get lock_unavailable => 'Device authentication is unavailable or secure storage could not be accessed. This chat has not been newly locked.';
+	@override String get draft_storage_failed => 'The draft could not be stored securely on this device. Keep the chat open or copy your text.';
+	@override String get message_info => 'Message information';
+	@override String get not_acknowledged => 'Not yet acknowledged';
+	@override String get legacy_receipts => 'Per-recipient receipts are unavailable for this earlier message.';
+	@override String get no_receipt_recipients => 'No eligible recipients were recorded when this message was sent.';
+	@override String get former_participant => 'Former participant';
+	@override String get receipt_failed => 'Message acknowledgement could not be synchronized. Retry when connected.';
+	@override String get emoji => '表情符号';
+	@override String get outbox_title => '待发送消息';
+	@override String outbox_count({required Object count}) => '待发送消息：${count}';
+	@override String get outbox_sending => '正在发送…';
+	@override String get outbox_review => '需要处理';
+	@override String get outbox_waiting => '等待发送';
+	@override String get outbox_unavailable => '待发送消息暂不可用，请重试。';
+	@override String get outbox_remove => '移除本地项目';
+	@override String get outbox_remove_notice => '之前的尝试可能已到达服务器。再次发送前请检查会话。';
+	@override String get outbox_empty => '没有待发送消息';
+	@override late final _TranslationsMessagingPresenceZh presence = _TranslationsMessagingPresenceZh._(_root);
+	@override late final _TranslationsMessagingMediaZh media = _TranslationsMessagingMediaZh._(_root);
 }
 
 // Path: glass_ui
@@ -1700,6 +1782,11 @@ class _TranslationsAcademicCatalogZh extends TranslationsAcademicCatalogEn {
 	@override String get source_local => 'User-provided academic regulation';
 	@override String get relationship => 'Academic affiliation';
 	@override late final _TranslationsAcademicCatalogNotesZh notes = _TranslationsAcademicCatalogNotesZh._(_root);
+	@override String get knowledge_areas => '知识领域';
+	@override String get practical_skills => '实践技能';
+	@override String get learning_activities => '学习活动示例';
+	@override String get career_directions => '职业方向';
+	@override String get educational_note => 'HORUS 教育概览。这些主题介绍该学科，并非官方培养方案或就业保证。';
 }
 
 // Path: resource_errors
@@ -2420,6 +2507,72 @@ class _TranslationsSharedTutorialGuidesZh extends TranslationsSharedTutorialGuid
 	@override String get courses => '打开课程并选择一门课程以进入其工作区。通过可用部分查看资料、课表和获准的课程活动。';
 	@override String get university => '打开大学以查找学术、学籍、财务和目录服务。可用服务和操作取决于你的权限。';
 	@override String get more => '打开个人资料 / 更多以查找账户、偏好设置和帮助。在外观中选择系统、浅色或深色，在语言中更改应用语言。';
+}
+
+// Path: messaging.presence
+class _TranslationsMessagingPresenceZh extends TranslationsMessagingPresenceEn {
+	_TranslationsMessagingPresenceZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get online => '在线';
+	@override String get away => '离开';
+	@override String get offline => '离线';
+	@override String get dnd => '勿扰';
+	@override String get invisible => '隐身';
+	@override String get settings => '在线状态与隐私';
+	@override String get show_online => '显示在线状态';
+	@override String get show_last_seen => '显示最后在线时间';
+	@override String get invisible_help => '其他用户无法查看你的活动和最后在线时间。';
+	@override String get dnd_help => '消息和未读数量保持可用。非必要聊天提醒将静音。';
+	@override String get duration => '时长';
+	@override String minutes({required Object count}) => '${count} 分钟';
+	@override String get schedule => '每日勿扰计划';
+	@override String get start => '开始时间';
+	@override String get end => '结束时间';
+	@override String get timezone => '时区（IANA，例如 UTC）';
+	@override String last_seen({required Object time}) => '最后在线：${time}';
+	@override String get clear_schedule => '清除计划';
+}
+
+// Path: messaging.media
+class _TranslationsMessagingMediaZh extends TranslationsMessagingMediaEn {
+	_TranslationsMessagingMediaZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get attach => '添加媒体';
+	@override String get images => '图片';
+	@override String get videos => '视频';
+	@override String get files => '文件和音频';
+	@override String get record_voice => '语音消息';
+	@override String get caption => '说明（可选）';
+	@override String get preview => '附件预览';
+	@override String get preparing => '正在准备…';
+	@override String get limits => '最多10个文件，每个25 MB。浏览器上传中断后可能需要重新选择原始文件。';
+	@override String get selection_error => '无法准备文件。请检查格式及25 MB大小限制，然后重试。';
+	@override String size_label({required Object size}) => '${size} MB';
+	@override String duration({required Object time}) => '${time} 秒';
+	@override String get play => '播放';
+	@override String get pause => '暂停';
+	@override String get resume => '继续';
+	@override String get stop => '停止';
+	@override String get seek => '播放位置';
+	@override String get discard => '丢弃';
+	@override String get start_recording => '开始录音';
+	@override String get microphone_error => '无法使用麦克风或录音功能。请检查权限后重试。';
+	@override String uploading({required Object name}) => '正在上传 ${name}';
+	@override String get processing => '正在验证媒体…';
+	@override String get cancel_upload => '停止上传';
+	@override String get reselect => '选择原始文件';
+	@override String get missing_source => '请选择原始文件以继续，或移除此待处理项目。';
+	@override String get download => '下载';
+	@override String get share => '分享文件';
+	@override String get export_notice => '这会将私人副本导出到HORUS之外，无法撤销对该副本的访问权限。';
+	@override String get not_scanned => '已检查文件类型。尚未配置恶意软件扫描。';
+	@override String get export_failed => '无法导出文件。请检查访问权限后重试。';
 }
 
 // Path: ui.welcome
@@ -4304,6 +4457,8 @@ extension on TranslationsZh {
 			'navigation.appearance' => '外观和语言',
 			'navigation.dean' => '学院院长',
 			'navigation.departmentHeads' => '系主任',
+			'navigation.expandDashboard' => '展开仪表板',
+			'navigation.collapseDashboard' => '收起仪表板',
 			'welcome.title' => '欢迎来到 Horus',
 			'welcome.subtitle' => '用有意义的联系点亮你的世界。',
 			'welcome.get_started' => '开始使用',
@@ -4759,10 +4914,10 @@ extension on TranslationsZh {
 			'course_workspace.open_material' => '打开文件',
 			'course_workspace.download_material' => '下载文件',
 			'course_workspace.file_action_failed' => '无法打开或下载此文件。请重试。',
-			'schedule.title' => '课程表',
-			'schedule.time' => '时间',
 			_ => null,
 		} ?? switch (path) {
+			'schedule.title' => '课程表',
+			'schedule.time' => '时间',
 			'schedule.room' => '教室',
 			'schedule.monday' => '星期一',
 			'schedule.tuesday' => '星期二',
@@ -4795,6 +4950,8 @@ extension on TranslationsZh {
 			'schedule.day_cards' => '每日卡片',
 			'schedule.empty_day' => '没有课程或实践课',
 			'schedule.daily_title' => '每日日程',
+			'schedule.service_unavailable' => '课程表暂时不可用，请稍后重试。',
+			'schedule.upcoming_exam' => '下一场考试',
 			'exam_schedule.title' => '考试安排',
 			'exam_schedule.date' => '日期',
 			'exam_schedule.duration' => '时长',
@@ -5271,12 +5428,12 @@ extension on TranslationsZh {
 			'enrollment.tuition_fee' => '学费',
 			'enrollment.registration_fee' => '注册费',
 			'enrollment.late_fee' => '滞纳金',
+			_ => null,
+		} ?? switch (path) {
 			'enrollment.academic_year' => '学年',
 			'enrollment.submit_request' => '提交请求',
 			'enrollment.total' => '全部的',
 			'enrollment.semester_label' => ({required Object semester}) => '学期${semester}',
-			_ => null,
-		} ?? switch (path) {
 			'enrollment.all' => '全部',
 			'enrollment.academic_advisor' => '学术顾问',
 			'enrollment.request_submitted' => '请求提交成功',
@@ -5785,16 +5942,140 @@ extension on TranslationsZh {
 			'messaging.unavailable' => '此对话不可用，或你已不再是成员。',
 			'messaging.no_messages' => '暂无消息，开始聊天吧。',
 			'messaging.message_hint' => '输入消息',
+			_ => null,
+		} ?? switch (path) {
 			'messaging.send_failed' => '消息发送失败。请检查网络后重试。',
 			'messaging.load_older' => '加载更早的消息',
 			'messaging.refresh' => '刷新消息',
 			'messaging.load_more' => '加载更多对话',
-			_ => null,
-		} ?? switch (path) {
 			'messaging.unread' => '未读',
 			'messaging.you' => '你',
 			'messaging.info_unavailable' => '会话信息不可用。',
 			'messaging.participant_count' => ({required Object count}) => '成员：${count}',
+			'messaging.new_message' => '新消息',
+			'messaging.people_search' => '搜索学院成员',
+			'messaging.people_role' => '角色',
+			'messaging.people_all_roles' => '所有角色',
+			'messaging.people_empty' => '没有符合搜索条件的合格学院成员。',
+			'messaging.start_failed' => '无法开始对话，请重试。',
+			'messaging.team_conversation' => '教学团队会话',
+			'messaging.sent' => '已发送',
+			'messaging.delivered' => '已送达',
+			'messaging.edited' => '已编辑',
+			'messaging.deleted_message' => '此消息已删除。',
+			'messaging.attachment' => '附件',
+			'messaging.affiliation_required' => 'A verified college affiliation is required to discover new recipients. Existing conversations remain available.',
+			'messaging.actions' => 'Message actions',
+			'messaging.reply' => 'Reply',
+			'messaging.editing' => 'Edit message',
+			'messaging.copy' => 'Copy text',
+			'messaging.copied' => 'Message copied',
+			'messaging.delete_me' => 'Delete for me',
+			'messaging.delete_everyone' => 'Delete for everyone',
+			'messaging.confirm_delete' => 'Delete this message?',
+			'messaging.delete_window' => 'Only your messages from the last 48 hours can be deleted for everyone.',
+			'messaging.cancel_action' => 'Cancel',
+			'messaging.save_edit' => 'Save edit',
+			'messaging.action_failed' => 'The message could not be updated. Refresh and try again.',
+			'messaging.react' => 'React',
+			'messaging.remove_reaction' => 'Remove my reaction',
+			'messaging.star' => 'Star message',
+			'messaging.unstar' => 'Unstar message',
+			'messaging.search_messages' => 'Search this conversation',
+			'messaging.search_hint' => 'Search messages',
+			'messaging.search_empty' => 'No matching messages.',
+			'messaging.quote_unavailable' => 'Original message unavailable',
+			'messaging.search_next' => 'More results',
+			'messaging.return_latest' => 'Return to latest messages',
+			'messaging.pin' => 'Pin message',
+			'messaging.unpin' => 'Unpin message',
+			'messaging.forward' => 'Forward message',
+			'messaging.forwarded' => 'Forwarded',
+			'messaging.report' => 'Report message',
+			'messaging.report_privacy' => 'Only this message and your explanation are submitted to the restricted HORUS review queue. Other conversation history is not shared.',
+			'messaging.report_reason' => 'Reason',
+			'messaging.report_notes' => 'Additional details (optional)',
+			'messaging.reason_spam' => 'Spam',
+			'messaging.reason_harassment' => 'Harassment',
+			'messaging.reason_inappropriate' => 'Inappropriate content',
+			'messaging.reason_privacy' => 'Privacy concern',
+			'messaging.reason_other' => 'Other',
+			'messaging.block' => 'Block contact',
+			'messaging.unblock' => 'Unblock contact',
+			'messaging.block_explanation' => 'Blocking prevents new direct messages in both directions. Existing history and shared group conversations remain available.',
+			'messaging.contact_updated' => 'Contact preference updated.',
+			'messaging.contact_privacy' => 'Contact privacy',
+			'messaging.locked_chat' => 'Protected chat',
+			'messaging.unlock' => 'Unlock',
+			'messaging.unlock_reason' => 'Authenticate to access your protected HORUS chat.',
+			'messaging.unlock_failed' => 'Authentication was not completed. Try again.',
+			'messaging.chat_lock' => 'Device chat lock',
+			'messaging.lock_unavailable' => 'Device authentication is unavailable or secure storage could not be accessed. This chat has not been newly locked.',
+			'messaging.draft_storage_failed' => 'The draft could not be stored securely on this device. Keep the chat open or copy your text.',
+			'messaging.message_info' => 'Message information',
+			'messaging.not_acknowledged' => 'Not yet acknowledged',
+			'messaging.legacy_receipts' => 'Per-recipient receipts are unavailable for this earlier message.',
+			'messaging.no_receipt_recipients' => 'No eligible recipients were recorded when this message was sent.',
+			'messaging.former_participant' => 'Former participant',
+			'messaging.receipt_failed' => 'Message acknowledgement could not be synchronized. Retry when connected.',
+			'messaging.emoji' => '表情符号',
+			'messaging.outbox_title' => '待发送消息',
+			'messaging.outbox_count' => ({required Object count}) => '待发送消息：${count}',
+			'messaging.outbox_sending' => '正在发送…',
+			'messaging.outbox_review' => '需要处理',
+			'messaging.outbox_waiting' => '等待发送',
+			'messaging.outbox_unavailable' => '待发送消息暂不可用，请重试。',
+			'messaging.outbox_remove' => '移除本地项目',
+			'messaging.outbox_remove_notice' => '之前的尝试可能已到达服务器。再次发送前请检查会话。',
+			'messaging.outbox_empty' => '没有待发送消息',
+			'messaging.presence.online' => '在线',
+			'messaging.presence.away' => '离开',
+			'messaging.presence.offline' => '离线',
+			'messaging.presence.dnd' => '勿扰',
+			'messaging.presence.invisible' => '隐身',
+			'messaging.presence.settings' => '在线状态与隐私',
+			'messaging.presence.show_online' => '显示在线状态',
+			'messaging.presence.show_last_seen' => '显示最后在线时间',
+			'messaging.presence.invisible_help' => '其他用户无法查看你的活动和最后在线时间。',
+			'messaging.presence.dnd_help' => '消息和未读数量保持可用。非必要聊天提醒将静音。',
+			'messaging.presence.duration' => '时长',
+			'messaging.presence.minutes' => ({required Object count}) => '${count} 分钟',
+			'messaging.presence.schedule' => '每日勿扰计划',
+			'messaging.presence.start' => '开始时间',
+			'messaging.presence.end' => '结束时间',
+			'messaging.presence.timezone' => '时区（IANA，例如 UTC）',
+			'messaging.presence.last_seen' => ({required Object time}) => '最后在线：${time}',
+			'messaging.presence.clear_schedule' => '清除计划',
+			'messaging.media.attach' => '添加媒体',
+			'messaging.media.images' => '图片',
+			'messaging.media.videos' => '视频',
+			'messaging.media.files' => '文件和音频',
+			'messaging.media.record_voice' => '语音消息',
+			'messaging.media.caption' => '说明（可选）',
+			'messaging.media.preview' => '附件预览',
+			'messaging.media.preparing' => '正在准备…',
+			'messaging.media.limits' => '最多10个文件，每个25 MB。浏览器上传中断后可能需要重新选择原始文件。',
+			'messaging.media.selection_error' => '无法准备文件。请检查格式及25 MB大小限制，然后重试。',
+			'messaging.media.size_label' => ({required Object size}) => '${size} MB',
+			'messaging.media.duration' => ({required Object time}) => '${time} 秒',
+			'messaging.media.play' => '播放',
+			'messaging.media.pause' => '暂停',
+			'messaging.media.resume' => '继续',
+			'messaging.media.stop' => '停止',
+			'messaging.media.seek' => '播放位置',
+			'messaging.media.discard' => '丢弃',
+			'messaging.media.start_recording' => '开始录音',
+			'messaging.media.microphone_error' => '无法使用麦克风或录音功能。请检查权限后重试。',
+			'messaging.media.uploading' => ({required Object name}) => '正在上传 ${name}',
+			'messaging.media.processing' => '正在验证媒体…',
+			'messaging.media.cancel_upload' => '停止上传',
+			'messaging.media.reselect' => '选择原始文件',
+			'messaging.media.missing_source' => '请选择原始文件以继续，或移除此待处理项目。',
+			'messaging.media.download' => '下载',
+			'messaging.media.share' => '分享文件',
+			'messaging.media.export_notice' => '这会将私人副本导出到HORUS之外，无法撤销对该副本的访问权限。',
+			'messaging.media.not_scanned' => '已检查文件类型。尚未配置恶意软件扫描。',
+			'messaging.media.export_failed' => '无法导出文件。请检查访问权限后重试。',
 			'glass_ui.courses_title' => '每门课程，都是成长的空间。',
 			'glass_ui.courses_subtitle' => '讲座、资料、教学团队与学习小组，尽在课程空间。',
 			'glass_ui.university_title' => '大学生活，触手可及。',
@@ -6175,6 +6456,8 @@ extension on TranslationsZh {
 			'reference_copy.colleges.health.departments_ar.1' => 'تكنولوجيا الأشعة والتصوير',
 			'reference_copy.colleges.health.departments_ar.2' => 'تكنولوجيا الرعاية التنفسية',
 			'reference_copy.colleges.health.departments_en.0' => 'Medical Lab Tech',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.health.departments_en.1' => 'Radiology and Imaging',
 			'reference_copy.colleges.health.departments_en.2' => 'Respiratory Care',
 			'reference_copy.colleges.ai.name_en' => 'Faculty of Artificial Intelligence and Informatics',
@@ -6303,8 +6586,6 @@ extension on TranslationsZh {
 			'reference_copy.identity.community_medicine_public_health.name_ar' => 'طب المجتمع والصحة العامة',
 			'reference_copy.identity.biochemistry.name_en' => 'Biochemistry',
 			'reference_copy.identity.biochemistry.name_ar' => 'الكيمياء الحيوية',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.identity.pathology.name_en' => 'Pathology',
 			'reference_copy.identity.pathology.name_ar' => 'الباثولوجيا (علم الأمراض)',
 			'reference_copy.identity.linguistics.name_en' => 'Linguistics',
@@ -6400,6 +6681,11 @@ extension on TranslationsZh {
 			'academic_catalog.notes.arts_offerings' => 'The degree page documents this program, while the faculty FAQ lists fewer active programs. Current operation requires confirmation.',
 			'academic_catalog.notes.spanish_offering' => 'Spanish appears in the 2026–2027 application choices. Formal departmental affiliation and operational details are not confirmed.',
 			'academic_catalog.notes.arabic_department' => 'Arabic appears as a staff-directory department label. Its formal department status and any degree program are unconfirmed.',
+			'academic_catalog.knowledge_areas' => '知识领域',
+			'academic_catalog.practical_skills' => '实践技能',
+			'academic_catalog.learning_activities' => '学习活动示例',
+			'academic_catalog.career_directions' => '职业方向',
+			'academic_catalog.educational_note' => 'HORUS 教育概览。这些主题介绍该学科，并非官方培养方案或就业保证。',
 			'resource_errors.unauthorized' => '无法验证您的登录。请重新登录。',
 			'resource_errors.forbidden' => '您没有执行此操作的权限。',
 			'resource_errors.notFound' => '找不到请求的信息。',

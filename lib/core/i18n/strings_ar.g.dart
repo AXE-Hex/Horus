@@ -127,7 +127,7 @@ class _TranslationsNavigationAr extends TranslationsNavigationEn {
 	@override String get university_finance => 'الشؤون المالية';
 	@override String get university_directory => 'الكليات والأقسام';
 	@override String get university_scheduling => 'الجدولة';
-	@override String get workspace => 'مساحتي';
+	@override String get workspace => 'الداش بورد';
 	@override String get workspaceIntro => 'خدماتك الجامعية، مرتبة حول دورك.';
 	@override String get workspaceHint => 'اختر المساحة التي تريد العمل فيها. تظهر الخدمات وفق صلاحياتك الفعلية.';
 	@override String get studentSpace => 'مساحة الطالب';
@@ -154,6 +154,8 @@ class _TranslationsNavigationAr extends TranslationsNavigationEn {
 	@override String get appearance => 'المظهر واللغة';
 	@override String get dean => 'عميد الكلية';
 	@override String get departmentHeads => 'رؤساء الأقسام';
+	@override String get expandDashboard => 'توسيع لوحة التحكم';
+	@override String get collapseDashboard => 'طي لوحة التحكم';
 }
 
 // Path: welcome
@@ -550,6 +552,8 @@ class _TranslationsScheduleAr extends TranslationsScheduleEn {
 	@override String get west => 'غرب';
 	@override String get south => 'جنوب';
 	@override String get north => 'شمال';
+	@override String get service_unavailable => 'خدمة الجدول تحتاج إلى تحديث. تواصل مع دعم الجامعة إذا استمرت المشكلة بعد إعادة المحاولة.';
+	@override String get upcoming_exam => 'الامتحان القادم';
 }
 
 // Path: exam_schedule
@@ -1597,6 +1601,84 @@ class _TranslationsMessagingAr extends TranslationsMessagingEn {
 	@override String get you => 'أنت';
 	@override String get info_unavailable => 'معلومات المحادثة غير متاحة.';
 	@override String participant_count({required Object count}) => 'الأعضاء: ${count}';
+	@override String get new_message => 'رسالة جديدة';
+	@override String get people_search => 'البحث عن أعضاء الكلية';
+	@override String get people_role => 'الدور';
+	@override String get people_all_roles => 'جميع الأدوار';
+	@override String get people_empty => 'لا يوجد أعضاء مؤهلون في الكلية يطابقون البحث.';
+	@override String get start_failed => 'تعذر بدء المحادثة. يرجى المحاولة مرة أخرى.';
+	@override String get team_conversation => 'محادثة فريق التدريس';
+	@override String get sent => 'تم الإرسال';
+	@override String get delivered => 'تم التسليم';
+	@override String get edited => 'معدلة';
+	@override String get deleted_message => 'تم حذف هذه الرسالة.';
+	@override String get attachment => 'مرفق';
+	@override String get affiliation_required => 'يلزم انتساب موثق إلى كلية للعثور على مستلمين جدد. تظل المحادثات الحالية متاحة.';
+	@override String get actions => 'إجراءات الرسالة';
+	@override String get reply => 'رد';
+	@override String get editing => 'تعديل الرسالة';
+	@override String get copy => 'نسخ النص';
+	@override String get copied => 'تم نسخ الرسالة';
+	@override String get delete_me => 'حذف لدي';
+	@override String get delete_everyone => 'حذف لدى الجميع';
+	@override String get confirm_delete => 'هل تريد حذف هذه الرسالة؟';
+	@override String get delete_window => 'يمكن حذف رسائلك لدى الجميع خلال 48 ساعة من إرسالها فقط.';
+	@override String get cancel_action => 'إلغاء';
+	@override String get save_edit => 'حفظ التعديل';
+	@override String get action_failed => 'تعذر تحديث الرسالة. حدّث المحادثة وحاول مجددًا.';
+	@override String get react => 'تفاعل';
+	@override String get remove_reaction => 'إزالة تفاعلي';
+	@override String get star => 'تمييز الرسالة بنجمة';
+	@override String get unstar => 'إزالة النجمة';
+	@override String get search_messages => 'البحث في المحادثة';
+	@override String get search_hint => 'البحث في الرسائل';
+	@override String get search_empty => 'لا توجد رسائل مطابقة.';
+	@override String get quote_unavailable => 'الرسالة الأصلية غير متاحة';
+	@override String get search_next => 'المزيد من النتائج';
+	@override String get return_latest => 'العودة إلى أحدث الرسائل';
+	@override String get pin => 'تثبيت الرسالة';
+	@override String get unpin => 'إلغاء تثبيت الرسالة';
+	@override String get forward => 'إعادة توجيه';
+	@override String get forwarded => 'معاد توجيهها';
+	@override String get report => 'الإبلاغ عن الرسالة';
+	@override String get report_privacy => 'تُرسل هذه الرسالة وتوضيحك فقط إلى قائمة المراجعة المقيّدة في HORUS. لا تتم مشاركة بقية سجل المحادثة.';
+	@override String get report_reason => 'السبب';
+	@override String get report_notes => 'تفاصيل إضافية (اختياري)';
+	@override String get reason_spam => 'رسائل مزعجة';
+	@override String get reason_harassment => 'مضايقة';
+	@override String get reason_inappropriate => 'محتوى غير مناسب';
+	@override String get reason_privacy => 'مشكلة تتعلق بالخصوصية';
+	@override String get reason_other => 'سبب آخر';
+	@override String get block => 'حظر جهة الاتصال';
+	@override String get unblock => 'إلغاء الحظر';
+	@override String get block_explanation => 'يمنع الحظر إرسال رسائل مباشرة جديدة في الاتجاهين. يبقى السجل السابق والمحادثات الجماعية المشتركة متاحين.';
+	@override String get contact_updated => 'تم تحديث تفضيل الاتصال.';
+	@override String get contact_privacy => 'خصوصية الاتصال';
+	@override String get locked_chat => 'محادثة محمية';
+	@override String get unlock => 'فتح القفل';
+	@override String get unlock_reason => 'تحقق من هويتك لفتح محادثتك المحمية في HORUS.';
+	@override String get unlock_failed => 'لم يكتمل التحقق من الهوية. حاول مجددًا.';
+	@override String get chat_lock => 'قفل المحادثة على الجهاز';
+	@override String get lock_unavailable => 'التحقق على الجهاز غير متاح أو تعذر الوصول إلى التخزين الآمن. لم يتم تفعيل قفل جديد لهذه المحادثة.';
+	@override String get draft_storage_failed => 'تعذر حفظ المسودة بشكل آمن على هذا الجهاز. أبقِ المحادثة مفتوحة أو انسخ نصك.';
+	@override String get message_info => 'معلومات الرسالة';
+	@override String get not_acknowledged => 'لم يتم التأكيد بعد';
+	@override String get legacy_receipts => 'إيصالات الاستلام والقراءة لكل مستلم غير متاحة لهذه الرسالة السابقة.';
+	@override String get no_receipt_recipients => 'لم يتم تسجيل مستلمين مؤهلين عند إرسال هذه الرسالة.';
+	@override String get former_participant => 'مشارك سابق';
+	@override String get receipt_failed => 'تعذرت مزامنة تأكيد الرسالة. أعد المحاولة عند الاتصال.';
+	@override String get emoji => 'رموز تعبيرية';
+	@override String get outbox_title => 'الرسائل قيد الإرسال';
+	@override String outbox_count({required Object count}) => 'الرسائل قيد الإرسال: ${count}';
+	@override String get outbox_sending => 'جارٍ الإرسال…';
+	@override String get outbox_review => 'تحتاج إلى مراجعتك';
+	@override String get outbox_waiting => 'في انتظار التسليم';
+	@override String get outbox_unavailable => 'الرسائل المعلقة غير متاحة. أعد المحاولة.';
+	@override String get outbox_remove => 'إزالة النسخة المحلية';
+	@override String get outbox_remove_notice => 'قد تكون محاولة سابقة قد وصلت بالفعل إلى الخادم. تحقق من المحادثة قبل الإرسال مرة أخرى.';
+	@override String get outbox_empty => 'لا توجد رسائل معلقة';
+	@override late final _TranslationsMessagingPresenceAr presence = _TranslationsMessagingPresenceAr._(_root);
+	@override late final _TranslationsMessagingMediaAr media = _TranslationsMessagingMediaAr._(_root);
 }
 
 // Path: glass_ui
@@ -1620,7 +1702,7 @@ class _TranslationsGlassUiAr extends TranslationsGlassUiEn {
 	@override String get show_password => 'إظهار كلمة المرور';
 	@override String get hide_password => 'إخفاء كلمة المرور';
 	@override String selected_count({required Object count}) => '${count} محدد';
-	@override String get my_workspace => 'مساحتي الجامعية';
+	@override String get my_workspace => 'الداش بورد';
 	@override String get directory => 'دليل الجامعة';
 	@override String get administration => 'مساحة الإدارة';
 	@override String get workspace_subtitle => 'خدمات دراستك في مكان واحد.';
@@ -1700,6 +1782,11 @@ class _TranslationsAcademicCatalogAr extends TranslationsAcademicCatalogEn {
 	@override String get source_local => 'لائحة أكاديمية قدمها المستخدم';
 	@override String get relationship => 'الارتباط الأكاديمي';
 	@override late final _TranslationsAcademicCatalogNotesAr notes = _TranslationsAcademicCatalogNotesAr._(_root);
+	@override String get knowledge_areas => 'مجالات المعرفة';
+	@override String get practical_skills => 'المهارات العملية';
+	@override String get learning_activities => 'أمثلة لأنشطة التعلم';
+	@override String get career_directions => 'المسارات المهنية';
+	@override String get educational_note => 'عرض تعليمي من HORUS. تصف هذه الموضوعات المجال العلمي، ولا تمثل خطة دراسية رسمية أو نتيجة مهنية مضمونة.';
 }
 
 // Path: resource_errors
@@ -2420,6 +2507,72 @@ class _TranslationsSharedTutorialGuidesAr extends TranslationsSharedTutorialGuid
 	@override String get courses => 'افتح المقررات واختر مقررًا للدخول إلى مساحة عمله. استخدم الأقسام المتاحة لعرض مواده وجدوله وأنشطة المقرر المسموح بها.';
 	@override String get university => 'افتح الجامعة للوصول إلى خدمات الشؤون الأكاديمية والسجلات والمالية والدليل. تعتمد الخدمات والعمليات المتاحة على صلاحياتك.';
 	@override String get more => 'افتح الملف الشخصي / المزيد للوصول إلى حسابك وتفضيلاتك والمساعدة. اختر النظام أو الفاتح أو الداكن من المظهر، وغيّر لغة التطبيق من اللغة.';
+}
+
+// Path: messaging.presence
+class _TranslationsMessagingPresenceAr extends TranslationsMessagingPresenceEn {
+	_TranslationsMessagingPresenceAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get online => 'متصل';
+	@override String get away => 'بعيد';
+	@override String get offline => 'غير متصل';
+	@override String get dnd => 'عدم الإزعاج';
+	@override String get invisible => 'التخفي';
+	@override String get settings => 'الحضور والخصوصية';
+	@override String get show_online => 'إظهار حالة الاتصال';
+	@override String get show_last_seen => 'إظهار آخر ظهور';
+	@override String get invisible_help => 'يتم إخفاء نشاطك وآخر ظهور عن المستخدمين الآخرين.';
+	@override String get dnd_help => 'تظل الرسائل وأعداد الرسائل غير المقروءة متاحة. تُكتم مقاطعات المحادثة غير الضرورية.';
+	@override String get duration => 'المدة';
+	@override String minutes({required Object count}) => '${count} دقيقة';
+	@override String get schedule => 'جدول عدم الإزعاج اليومي';
+	@override String get start => 'وقت البدء';
+	@override String get end => 'وقت الانتهاء';
+	@override String get timezone => 'المنطقة الزمنية (IANA مثل UTC)';
+	@override String last_seen({required Object time}) => 'آخر ظهور ${time}';
+	@override String get clear_schedule => 'مسح الجدول';
+}
+
+// Path: messaging.media
+class _TranslationsMessagingMediaAr extends TranslationsMessagingMediaEn {
+	_TranslationsMessagingMediaAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get attach => 'إرفاق وسائط';
+	@override String get images => 'صور';
+	@override String get videos => 'فيديو';
+	@override String get files => 'ملفات وصوت';
+	@override String get record_voice => 'رسالة صوتية';
+	@override String get caption => 'وصف اختياري';
+	@override String get preview => 'معاينة المرفقات';
+	@override String get preparing => 'جارٍ التجهيز…';
+	@override String get limits => 'حتى 10 ملفات، بحد أقصى 25 م.ب لكل ملف. قد تحتاج إعادة تحديد الملف الأصلي لاستكمال الرفع بعد إغلاق المتصفح.';
+	@override String get selection_error => 'تعذر تجهيز الملف. تحقق من نوعه وحجمه الذي لا يتجاوز 25 م.ب ثم أعد المحاولة.';
+	@override String size_label({required Object size}) => '${size} م.ب';
+	@override String duration({required Object time}) => '${time} ثانية';
+	@override String get play => 'تشغيل';
+	@override String get pause => 'إيقاف مؤقت';
+	@override String get resume => 'استئناف';
+	@override String get stop => 'إيقاف';
+	@override String get seek => 'موضع التشغيل';
+	@override String get discard => 'تجاهل';
+	@override String get start_recording => 'بدء التسجيل';
+	@override String get microphone_error => 'الميكروفون أو التسجيل غير متاح. تحقق من الإذن وأعد المحاولة.';
+	@override String uploading({required Object name}) => 'جارٍ رفع ${name}';
+	@override String get processing => 'جارٍ التحقق من الوسائط…';
+	@override String get cancel_upload => 'إيقاف الرفع';
+	@override String get reselect => 'تحديد الملف الأصلي';
+	@override String get missing_source => 'حدد الملف الأصلي للاستكمال أو أزل العنصر المعلق.';
+	@override String get download => 'تنزيل';
+	@override String get share => 'مشاركة الملف';
+	@override String get export_notice => 'يتم تصدير نسخة خاصة خارج HORUS، ولا يمكن إلغاء الوصول إلى النسخة المصدرة.';
+	@override String get not_scanned => 'تم التحقق من نوع الملف. فحص البرمجيات الخبيثة غير مهيأ.';
+	@override String get export_failed => 'تعذر تصدير الملف. تحقق من صلاحية الوصول وأعد المحاولة.';
 }
 
 // Path: ui.welcome
@@ -4277,7 +4430,7 @@ extension on TranslationsAr {
 			'navigation.university_finance' => 'الشؤون المالية',
 			'navigation.university_directory' => 'الكليات والأقسام',
 			'navigation.university_scheduling' => 'الجدولة',
-			'navigation.workspace' => 'مساحتي',
+			'navigation.workspace' => 'الداش بورد',
 			'navigation.workspaceIntro' => 'خدماتك الجامعية، مرتبة حول دورك.',
 			'navigation.workspaceHint' => 'اختر المساحة التي تريد العمل فيها. تظهر الخدمات وفق صلاحياتك الفعلية.',
 			'navigation.studentSpace' => 'مساحة الطالب',
@@ -4304,6 +4457,8 @@ extension on TranslationsAr {
 			'navigation.appearance' => 'المظهر واللغة',
 			'navigation.dean' => 'عميد الكلية',
 			'navigation.departmentHeads' => 'رؤساء الأقسام',
+			'navigation.expandDashboard' => 'توسيع لوحة التحكم',
+			'navigation.collapseDashboard' => 'طي لوحة التحكم',
 			'welcome.title' => 'مرحبا بك في حورس',
 			'welcome.subtitle' => 'أنر عالمك باتصالات ذات مغزى.',
 			'welcome.get_started' => 'ابدأ الآن',
@@ -4759,10 +4914,10 @@ extension on TranslationsAr {
 			'course_workspace.s2_grades.published' => 'منشور — التعديل مقفل',
 			'course_workspace.s2_grades.structure' => 'هيكل الدرجات',
 			'course_workspace.s2_grades.component' => 'المكوّن',
-			'course_workspace.s2_grades.maximum' => 'الدرجة القصوى',
-			'course_workspace.s2_grades.kind' => 'نوع المكوّن',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.s2_grades.maximum' => 'الدرجة القصوى',
+			'course_workspace.s2_grades.kind' => 'نوع المكوّن',
 			'course_workspace.s2_grades.standard' => 'عادي',
 			'course_workspace.s2_grades.final_exam' => 'اختبار نهائي',
 			'course_workspace.s2_grades.add_component' => 'إضافة مكوّن',
@@ -4851,6 +5006,8 @@ extension on TranslationsAr {
 			'schedule.west' => 'غرب',
 			'schedule.south' => 'جنوب',
 			'schedule.north' => 'شمال',
+			'schedule.service_unavailable' => 'خدمة الجدول تحتاج إلى تحديث. تواصل مع دعم الجامعة إذا استمرت المشكلة بعد إعادة المحاولة.',
+			'schedule.upcoming_exam' => 'الامتحان القادم',
 			'exam_schedule.title' => 'جدول الامتحانات',
 			'exam_schedule.date' => 'التاريخ',
 			'exam_schedule.duration' => 'المدة',
@@ -5271,12 +5428,12 @@ extension on TranslationsAr {
 			'extracted.write_something' => 'Write something...',
 			'extracted.share_your_thoughts_to_help_improve_the' => 'Share your thoughts to help improve the system',
 			'extracted.system_appearance' => 'النظام',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.mark_all_as_read' => 'تحديد الكل كمقروءة',
 			'extracted.read' => 'مقروء',
 			'extracted.unread' => 'غير مقروء',
 			'extracted.profile_saved_successfully' => 'تم حفظ الملف الشخصي بنجاح.',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.profile_photo_updated' => 'تم تحديث الصورة الشخصية.',
 			'extracted.remove_staff_fullname_from_this_departme' => ({required Object staff_fullName}) => 'هل تريد إزالة ${staff_fullName} من هذا القسم؟',
 			'extracted.delete_role_nameen_this_cannot_be_undone' => ({required Object role_nameEn}) => 'هل تريد حذف "${role_nameEn}"؟ لا يمكن التراجع.',
@@ -5785,16 +5942,140 @@ extension on TranslationsAr {
 			'messaging.unavailable' => 'هذه المحادثة غير متاحة أو لم تعد عضوًا فيها.',
 			'messaging.no_messages' => 'لا توجد رسائل بعد. ابدأ المحادثة.',
 			'messaging.message_hint' => 'اكتب رسالة',
+			_ => null,
+		} ?? switch (path) {
 			'messaging.send_failed' => 'تعذر إرسال الرسالة. تحقق من الاتصال وحاول مجددًا.',
 			'messaging.load_older' => 'تحميل رسائل أقدم',
 			'messaging.refresh' => 'تحديث الرسائل',
 			'messaging.load_more' => 'تحميل محادثات أخرى',
-			_ => null,
-		} ?? switch (path) {
 			'messaging.unread' => 'غير مقروءة',
 			'messaging.you' => 'أنت',
 			'messaging.info_unavailable' => 'معلومات المحادثة غير متاحة.',
 			'messaging.participant_count' => ({required Object count}) => 'الأعضاء: ${count}',
+			'messaging.new_message' => 'رسالة جديدة',
+			'messaging.people_search' => 'البحث عن أعضاء الكلية',
+			'messaging.people_role' => 'الدور',
+			'messaging.people_all_roles' => 'جميع الأدوار',
+			'messaging.people_empty' => 'لا يوجد أعضاء مؤهلون في الكلية يطابقون البحث.',
+			'messaging.start_failed' => 'تعذر بدء المحادثة. يرجى المحاولة مرة أخرى.',
+			'messaging.team_conversation' => 'محادثة فريق التدريس',
+			'messaging.sent' => 'تم الإرسال',
+			'messaging.delivered' => 'تم التسليم',
+			'messaging.edited' => 'معدلة',
+			'messaging.deleted_message' => 'تم حذف هذه الرسالة.',
+			'messaging.attachment' => 'مرفق',
+			'messaging.affiliation_required' => 'يلزم انتساب موثق إلى كلية للعثور على مستلمين جدد. تظل المحادثات الحالية متاحة.',
+			'messaging.actions' => 'إجراءات الرسالة',
+			'messaging.reply' => 'رد',
+			'messaging.editing' => 'تعديل الرسالة',
+			'messaging.copy' => 'نسخ النص',
+			'messaging.copied' => 'تم نسخ الرسالة',
+			'messaging.delete_me' => 'حذف لدي',
+			'messaging.delete_everyone' => 'حذف لدى الجميع',
+			'messaging.confirm_delete' => 'هل تريد حذف هذه الرسالة؟',
+			'messaging.delete_window' => 'يمكن حذف رسائلك لدى الجميع خلال 48 ساعة من إرسالها فقط.',
+			'messaging.cancel_action' => 'إلغاء',
+			'messaging.save_edit' => 'حفظ التعديل',
+			'messaging.action_failed' => 'تعذر تحديث الرسالة. حدّث المحادثة وحاول مجددًا.',
+			'messaging.react' => 'تفاعل',
+			'messaging.remove_reaction' => 'إزالة تفاعلي',
+			'messaging.star' => 'تمييز الرسالة بنجمة',
+			'messaging.unstar' => 'إزالة النجمة',
+			'messaging.search_messages' => 'البحث في المحادثة',
+			'messaging.search_hint' => 'البحث في الرسائل',
+			'messaging.search_empty' => 'لا توجد رسائل مطابقة.',
+			'messaging.quote_unavailable' => 'الرسالة الأصلية غير متاحة',
+			'messaging.search_next' => 'المزيد من النتائج',
+			'messaging.return_latest' => 'العودة إلى أحدث الرسائل',
+			'messaging.pin' => 'تثبيت الرسالة',
+			'messaging.unpin' => 'إلغاء تثبيت الرسالة',
+			'messaging.forward' => 'إعادة توجيه',
+			'messaging.forwarded' => 'معاد توجيهها',
+			'messaging.report' => 'الإبلاغ عن الرسالة',
+			'messaging.report_privacy' => 'تُرسل هذه الرسالة وتوضيحك فقط إلى قائمة المراجعة المقيّدة في HORUS. لا تتم مشاركة بقية سجل المحادثة.',
+			'messaging.report_reason' => 'السبب',
+			'messaging.report_notes' => 'تفاصيل إضافية (اختياري)',
+			'messaging.reason_spam' => 'رسائل مزعجة',
+			'messaging.reason_harassment' => 'مضايقة',
+			'messaging.reason_inappropriate' => 'محتوى غير مناسب',
+			'messaging.reason_privacy' => 'مشكلة تتعلق بالخصوصية',
+			'messaging.reason_other' => 'سبب آخر',
+			'messaging.block' => 'حظر جهة الاتصال',
+			'messaging.unblock' => 'إلغاء الحظر',
+			'messaging.block_explanation' => 'يمنع الحظر إرسال رسائل مباشرة جديدة في الاتجاهين. يبقى السجل السابق والمحادثات الجماعية المشتركة متاحين.',
+			'messaging.contact_updated' => 'تم تحديث تفضيل الاتصال.',
+			'messaging.contact_privacy' => 'خصوصية الاتصال',
+			'messaging.locked_chat' => 'محادثة محمية',
+			'messaging.unlock' => 'فتح القفل',
+			'messaging.unlock_reason' => 'تحقق من هويتك لفتح محادثتك المحمية في HORUS.',
+			'messaging.unlock_failed' => 'لم يكتمل التحقق من الهوية. حاول مجددًا.',
+			'messaging.chat_lock' => 'قفل المحادثة على الجهاز',
+			'messaging.lock_unavailable' => 'التحقق على الجهاز غير متاح أو تعذر الوصول إلى التخزين الآمن. لم يتم تفعيل قفل جديد لهذه المحادثة.',
+			'messaging.draft_storage_failed' => 'تعذر حفظ المسودة بشكل آمن على هذا الجهاز. أبقِ المحادثة مفتوحة أو انسخ نصك.',
+			'messaging.message_info' => 'معلومات الرسالة',
+			'messaging.not_acknowledged' => 'لم يتم التأكيد بعد',
+			'messaging.legacy_receipts' => 'إيصالات الاستلام والقراءة لكل مستلم غير متاحة لهذه الرسالة السابقة.',
+			'messaging.no_receipt_recipients' => 'لم يتم تسجيل مستلمين مؤهلين عند إرسال هذه الرسالة.',
+			'messaging.former_participant' => 'مشارك سابق',
+			'messaging.receipt_failed' => 'تعذرت مزامنة تأكيد الرسالة. أعد المحاولة عند الاتصال.',
+			'messaging.emoji' => 'رموز تعبيرية',
+			'messaging.outbox_title' => 'الرسائل قيد الإرسال',
+			'messaging.outbox_count' => ({required Object count}) => 'الرسائل قيد الإرسال: ${count}',
+			'messaging.outbox_sending' => 'جارٍ الإرسال…',
+			'messaging.outbox_review' => 'تحتاج إلى مراجعتك',
+			'messaging.outbox_waiting' => 'في انتظار التسليم',
+			'messaging.outbox_unavailable' => 'الرسائل المعلقة غير متاحة. أعد المحاولة.',
+			'messaging.outbox_remove' => 'إزالة النسخة المحلية',
+			'messaging.outbox_remove_notice' => 'قد تكون محاولة سابقة قد وصلت بالفعل إلى الخادم. تحقق من المحادثة قبل الإرسال مرة أخرى.',
+			'messaging.outbox_empty' => 'لا توجد رسائل معلقة',
+			'messaging.presence.online' => 'متصل',
+			'messaging.presence.away' => 'بعيد',
+			'messaging.presence.offline' => 'غير متصل',
+			'messaging.presence.dnd' => 'عدم الإزعاج',
+			'messaging.presence.invisible' => 'التخفي',
+			'messaging.presence.settings' => 'الحضور والخصوصية',
+			'messaging.presence.show_online' => 'إظهار حالة الاتصال',
+			'messaging.presence.show_last_seen' => 'إظهار آخر ظهور',
+			'messaging.presence.invisible_help' => 'يتم إخفاء نشاطك وآخر ظهور عن المستخدمين الآخرين.',
+			'messaging.presence.dnd_help' => 'تظل الرسائل وأعداد الرسائل غير المقروءة متاحة. تُكتم مقاطعات المحادثة غير الضرورية.',
+			'messaging.presence.duration' => 'المدة',
+			'messaging.presence.minutes' => ({required Object count}) => '${count} دقيقة',
+			'messaging.presence.schedule' => 'جدول عدم الإزعاج اليومي',
+			'messaging.presence.start' => 'وقت البدء',
+			'messaging.presence.end' => 'وقت الانتهاء',
+			'messaging.presence.timezone' => 'المنطقة الزمنية (IANA مثل UTC)',
+			'messaging.presence.last_seen' => ({required Object time}) => 'آخر ظهور ${time}',
+			'messaging.presence.clear_schedule' => 'مسح الجدول',
+			'messaging.media.attach' => 'إرفاق وسائط',
+			'messaging.media.images' => 'صور',
+			'messaging.media.videos' => 'فيديو',
+			'messaging.media.files' => 'ملفات وصوت',
+			'messaging.media.record_voice' => 'رسالة صوتية',
+			'messaging.media.caption' => 'وصف اختياري',
+			'messaging.media.preview' => 'معاينة المرفقات',
+			'messaging.media.preparing' => 'جارٍ التجهيز…',
+			'messaging.media.limits' => 'حتى 10 ملفات، بحد أقصى 25 م.ب لكل ملف. قد تحتاج إعادة تحديد الملف الأصلي لاستكمال الرفع بعد إغلاق المتصفح.',
+			'messaging.media.selection_error' => 'تعذر تجهيز الملف. تحقق من نوعه وحجمه الذي لا يتجاوز 25 م.ب ثم أعد المحاولة.',
+			'messaging.media.size_label' => ({required Object size}) => '${size} م.ب',
+			'messaging.media.duration' => ({required Object time}) => '${time} ثانية',
+			'messaging.media.play' => 'تشغيل',
+			'messaging.media.pause' => 'إيقاف مؤقت',
+			'messaging.media.resume' => 'استئناف',
+			'messaging.media.stop' => 'إيقاف',
+			'messaging.media.seek' => 'موضع التشغيل',
+			'messaging.media.discard' => 'تجاهل',
+			'messaging.media.start_recording' => 'بدء التسجيل',
+			'messaging.media.microphone_error' => 'الميكروفون أو التسجيل غير متاح. تحقق من الإذن وأعد المحاولة.',
+			'messaging.media.uploading' => ({required Object name}) => 'جارٍ رفع ${name}',
+			'messaging.media.processing' => 'جارٍ التحقق من الوسائط…',
+			'messaging.media.cancel_upload' => 'إيقاف الرفع',
+			'messaging.media.reselect' => 'تحديد الملف الأصلي',
+			'messaging.media.missing_source' => 'حدد الملف الأصلي للاستكمال أو أزل العنصر المعلق.',
+			'messaging.media.download' => 'تنزيل',
+			'messaging.media.share' => 'مشاركة الملف',
+			'messaging.media.export_notice' => 'يتم تصدير نسخة خاصة خارج HORUS، ولا يمكن إلغاء الوصول إلى النسخة المصدرة.',
+			'messaging.media.not_scanned' => 'تم التحقق من نوع الملف. فحص البرمجيات الخبيثة غير مهيأ.',
+			'messaging.media.export_failed' => 'تعذر تصدير الملف. تحقق من صلاحية الوصول وأعد المحاولة.',
 			'glass_ui.courses_title' => 'كل مقرر، مساحة لتقدّمك.',
 			'glass_ui.courses_subtitle' => 'المحاضرات والملفات وفريق التدريس والمجموعات، في سياق واحد واضح.',
 			'glass_ui.university_title' => 'الجامعة، أقرب إليك.',
@@ -5809,7 +6090,7 @@ extension on TranslationsAr {
 			'glass_ui.show_password' => 'إظهار كلمة المرور',
 			'glass_ui.hide_password' => 'إخفاء كلمة المرور',
 			'glass_ui.selected_count' => ({required Object count}) => '${count} محدد',
-			'glass_ui.my_workspace' => 'مساحتي الجامعية',
+			'glass_ui.my_workspace' => 'الداش بورد',
 			'glass_ui.directory' => 'دليل الجامعة',
 			'glass_ui.administration' => 'مساحة الإدارة',
 			'glass_ui.workspace_subtitle' => 'خدمات دراستك في مكان واحد.',
@@ -6175,6 +6456,8 @@ extension on TranslationsAr {
 			'reference_copy.colleges.health.departments_ar.1' => 'تكنولوجيا الأشعة والتصوير',
 			'reference_copy.colleges.health.departments_ar.2' => 'تكنولوجيا الرعاية التنفسية',
 			'reference_copy.colleges.health.departments_en.0' => 'Medical Lab Tech',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.health.departments_en.1' => 'Radiology and Imaging',
 			'reference_copy.colleges.health.departments_en.2' => 'Respiratory Care',
 			'reference_copy.colleges.ai.name_en' => 'Faculty of Artificial Intelligence and Informatics',
@@ -6303,8 +6586,6 @@ extension on TranslationsAr {
 			'reference_copy.identity.community_medicine_public_health.name_ar' => 'طب المجتمع والصحة العامة',
 			'reference_copy.identity.biochemistry.name_en' => 'Biochemistry',
 			'reference_copy.identity.biochemistry.name_ar' => 'الكيمياء الحيوية',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.identity.pathology.name_en' => 'Pathology',
 			'reference_copy.identity.pathology.name_ar' => 'الباثولوجيا (علم الأمراض)',
 			'reference_copy.identity.linguistics.name_en' => 'Linguistics',
@@ -6400,6 +6681,11 @@ extension on TranslationsAr {
 			'academic_catalog.notes.arts_offerings' => 'توثق صفحة الدرجات هذا البرنامج، بينما تعرض الأسئلة الشائعة عددًا أقل من البرامج النشطة. يلزم تأكيد التشغيل الحالي.',
 			'academic_catalog.notes.spanish_offering' => 'تظهر اللغة الإسبانية في خيارات التقديم لعام 2026–2027. لم يتم تأكيد الارتباط بقسم رسمي أو التفاصيل التشغيلية.',
 			'academic_catalog.notes.arabic_department' => 'تظهر العربية كاسم قسم في دليل أعضاء هيئة التدريس. لم يتم تأكيد وضعه كقسم رسمي أو وجود برنامج دراسي له.',
+			'academic_catalog.knowledge_areas' => 'مجالات المعرفة',
+			'academic_catalog.practical_skills' => 'المهارات العملية',
+			'academic_catalog.learning_activities' => 'أمثلة لأنشطة التعلم',
+			'academic_catalog.career_directions' => 'المسارات المهنية',
+			'academic_catalog.educational_note' => 'عرض تعليمي من HORUS. تصف هذه الموضوعات المجال العلمي، ولا تمثل خطة دراسية رسمية أو نتيجة مهنية مضمونة.',
 			'resource_errors.unauthorized' => 'تعذر التحقق من تسجيل الدخول. يرجى تسجيل الدخول مرة أخرى.',
 			'resource_errors.forbidden' => 'ليس لديك إذن لإكمال هذا الإجراء.',
 			'resource_errors.notFound' => 'تعذر العثور على المعلومات المطلوبة.',

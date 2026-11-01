@@ -15,6 +15,29 @@ import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'support/deep_link_fixture.dart';
 
 void main() {
+  testWidgets(
+    'public staff profile opens for a student without management grants',
+    (tester) async {
+      final backend = BackendFixture();
+      await pumpLink(
+        tester,
+        '/professor-profile?professorId=$targetId',
+        backend,
+        scenario: (
+          identity: fixtureAuth(
+            permissions: {'profiles.read', 'forums.access', 'messaging.access'},
+          ),
+          extra: null,
+        ),
+      );
+      expect(find.byType(ProfessorProfileScreen), findsOneWidget);
+      expect(find.text('Linked Professor'), findsOneWidget);
+      expect(find.byType(ManageTasScreen), findsNothing);
+      expect(find.byType(ManageGroupsScreen), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
   for (final route in ['/manage-tas', '/manage-groups']) {
     testWidgets('direct $route loads current manager without extra', (
       tester,
@@ -178,6 +201,8 @@ void main() {
     );
     expect(find.text('Legacy Professor'), findsOneWidget);
     expect(backend.reads, 0);
+    expect(backend.messagingEligibilityChecks, 1);
+    expect(find.text(t.messaging.new_message), findsNothing);
   });
 
   for (final path in [

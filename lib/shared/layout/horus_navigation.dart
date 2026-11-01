@@ -151,3 +151,57 @@ List<HorusDestination> accountDestinations(AuthState auth) => _authorized([
     icon: Icons.info_outline,
   ),
 ], auth);
+
+/// Existing workspace shortcuts projected into navigation, never new grants.
+List<HorusDestination> dashboardDestinations(AuthState auth) {
+  final primary = {
+    ...primaryDestinations(auth).map((item) => item.route),
+    '/schedule',
+    '/settings',
+    '/profile',
+  };
+  final seen = <String>{};
+  return _authorized([
+        ...serviceDestinations(auth),
+        HorusDestination(
+          route: '/attendance',
+          label: t.attendance.title,
+          icon: Icons.fact_check_outlined,
+        ),
+        HorusDestination(
+          route: '/specialization-projects',
+          label: t.academic.specialization_projects,
+          icon: Icons.science_outlined,
+        ),
+        HorusDestination(
+          route: '/action-plan',
+          label: t.academic.action_plan_title,
+          icon: Icons.account_tree_outlined,
+        ),
+        HorusDestination(
+          route: '/subject-result',
+          label: t.academic.subject_results_title,
+          icon: Icons.analytics_outlined,
+        ),
+      ], auth)
+      .where((item) => !primary.contains(item.route) && seen.add(item.route))
+      .toList(growable: false);
+}
+
+/// Workspace shortcut cards remain available when no expanded sidebar owns them.
+class DashboardNavigationScope extends InheritedWidget {
+  const DashboardNavigationScope({
+    super.key,
+    required this.inSidebar,
+    required super.child,
+  });
+  final bool inSidebar;
+  static bool inSidebarOf(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<DashboardNavigationScope>()
+          ?.inSidebar ??
+      false;
+  @override
+  bool updateShouldNotify(DashboardNavigationScope oldWidget) =>
+      oldWidget.inSidebar != inSidebar;
+}

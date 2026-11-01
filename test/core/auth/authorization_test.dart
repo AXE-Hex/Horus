@@ -135,18 +135,22 @@ void main() {
     expect(cleared.phase, AuthPhase.initializing);
   });
 
-  test('role and permission enums cover canonical database codes', () {
-    expect(UserRole.values, hasLength(21));
-    expect(RolePermission.values, hasLength(30));
-    expect(
-      UserRole.values.map((role) => role.toDbString()).toSet(),
-      hasLength(21),
-    );
-    for (final permission in RolePermission.values) {
-      expect(RolePermissionX.tryFromCode(permission.code), permission);
-    }
-    expect(RolePermissionX.tryFromCode('service_role'), isNull);
-  });
+  test(
+    'role and capability parsing covers canonical codes and the messaging RPC',
+    () {
+      expect(UserRole.values, hasLength(21));
+      expect(RolePermission.values, hasLength(31));
+      expect(RolePermission.accessMessaging.code, 'messaging.access');
+      expect(
+        UserRole.values.map((role) => role.toDbString()).toSet(),
+        hasLength(21),
+      );
+      for (final permission in RolePermission.values) {
+        expect(RolePermissionX.tryFromCode(permission.code), permission);
+      }
+      expect(RolePermissionX.tryFromCode('service_role'), isNull);
+    },
+  );
 
   test(
     'permission refresh replaces previous grants and inactive profiles deny',

@@ -36,6 +36,75 @@ AuthState _authenticatedState({
 }
 
 void main() {
+  test(
+    'student public-profile access never grants staff management routes',
+    () {
+      final reader = _authenticatedState(
+        roles: const [UserRole.regularStudent],
+        permissions: {'profiles.read'},
+      );
+      expect(canAccessRouteForState('/professor-profile', reader), isTrue);
+      expect(
+        redirectForAuthState('/professor-profile?professorId=peer', reader),
+        isNull,
+      );
+      for (final path in [
+        '/manage-tas',
+        '/manage-groups',
+        '/schedule-builder',
+      ]) {
+        expect(canAccessRouteForState(path, reader), isFalse);
+      }
+      expect(
+        canAccessRouteForState('/professor-profile', _authenticatedState()),
+        isFalse,
+      );
+    },
+  );
+
+  test('protected deep link survives identity restoration with its query', () {
+    final identity = _authenticatedState(permissions: {'messaging.access'});
+    const requested = '/conversations/thread-id?focus=latest';
+    final waiting = redirectForAuthState(
+      requested,
+      identity.copyWith(isLoading: true),
+    );
+    expect(Uri.parse(waiting!).path, '/splash');
+    expect(Uri.parse(waiting).queryParameters['returnTo'], requested);
+    expect(redirectForAuthState(waiting, identity), requested);
+    expect(
+      redirectForAuthState(waiting, const AuthState()),
+      '/welcome',
+      reason:
+          'An ended session must not retain another account navigation intent.',
+    );
+  });
+
+  test(
+    'restoration rejects external, public and unauthorized return destinations',
+    () {
+      final identity = _authenticatedState(permissions: {'profiles.read'});
+      for (final destination in [
+        'https://example.invalid/private',
+        '//example.invalid/private',
+        '/login',
+        '/splash',
+        '/manage-tas',
+        '/missing-route',
+      ]) {
+        final splash = Uri(
+          path: '/splash',
+          queryParameters: {'returnTo': destination},
+        ).toString();
+        expect(
+          redirectForAuthState(splash, identity),
+          '/feed',
+          reason: destination,
+        );
+      }
+    },
+  );
+
   test('Digital ID requires an active student identity and profile grant', () {
     final student = _authenticatedState(
       permissions: {'profiles.read'},
@@ -368,6 +437,28 @@ void main() {
       );
       expect(canAccessRouteForState('/schedule-builder', manager), isTrue);
     }
+    for (final role in [
+      UserRole.rector,
+      UserRole.assistantHod,
+      UserRole.academicCoordinator,
+      UserRole.teachingAssistant,
+      UserRole.lecturer,
+    ]) {
+      final unavailable = _authenticatedState(
+        roles: [role],
+        permissions: {'schedules.manage'},
+      );
+      expect(
+        canAccessRouteForState('/schedule-builder', unavailable),
+        isFalse,
+        reason: '${role.name} is not authorized by the scheduling RPC',
+      );
+    }
+    final dualRole = _authenticatedState(
+      roles: const [UserRole.dean, UserRole.professor],
+      permissions: {'schedules.manage'},
+    );
+    expect(canAccessRouteForState('/schedule-builder', dualRole), isTrue);
     final student = _authenticatedState(
       roles: const [UserRole.regularStudent],
       permissions: {'courses.enroll'},
@@ -381,23 +472,30 @@ void main() {
     expect(canAccessRoute('/professor-dashboard', const {}), isFalse);
   });
 
-  test('conversation routes require the community permission', () {
-    expect(canAccessRoute('/conversations', {'forums.access'}), isTrue);
-    expect(
-      canAccessRoute('/conversations/11111111-1111-4111-8111-111111111111', {
-        'forums.access',
-      }),
-      isTrue,
-    );
-    expect(
-      canAccessRoute('/conversations/11111111-1111-4111-8111-111111111111', {}),
-      isFalse,
-    );
-    expect(
-      canAccessRoute('/conversations/nested/unmapped', {'forums.access'}),
-      isFalse,
-    );
-  });
+  test(
+    'conversation routes require the server-resolved messaging capability',
+    () {
+      expect(canAccessRoute('/conversations', {'messaging.access'}), isTrue);
+      expect(canAccessRoute('/conversations', {'forums.access'}), isFalse);
+      expect(
+        canAccessRoute('/conversations/11111111-1111-4111-8111-111111111111', {
+          'messaging.access',
+        }),
+        isTrue,
+      );
+      expect(
+        canAccessRoute(
+          '/conversations/11111111-1111-4111-8111-111111111111',
+          {},
+        ),
+        isFalse,
+      );
+      expect(
+        canAccessRoute('/conversations/nested/unmapped', {'messaging.access'}),
+        isFalse,
+      );
+    },
+  );
 
   test('keeps public route declarations explicit', () {
     expect(publicRoutes.contains('/forgot-password'), isTrue);
@@ -419,7 +517,7 @@ void main() {
     () {
       expect(
         redirectForAuthState('/registration', const AuthState(isLoading: true)),
-        '/login',
+        '/splash?returnTo=%2Fregistration',
       );
       expect(
         redirectForAuthState(

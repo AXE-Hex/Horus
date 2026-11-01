@@ -91,9 +91,6 @@ class InvoicesScreen extends ConsumerWidget {
       ],
     );
 
-    return HorusPageScaffold(
-      applyPagePadding: false,
-      body: body,
-    );
+    return HorusPageScaffold(applyPagePadding: false, body: body);
   }
 }

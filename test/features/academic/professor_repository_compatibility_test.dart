@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/features/academic/data/repositories/professor_repository.dart';
+import 'package:horus/core/auth/roles.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -59,6 +60,21 @@ void main() {
                     )
                   : response(request, '[]', 200);
             }
+            if (table == 'profile_directory') {
+              expect(request.url.queryParameters['id'], 'eq.professor-1');
+              return response(
+                request,
+                jsonEncode([
+                  {
+                    'id': 'professor-1',
+                    'full_name': 'Professor',
+                    'role_codes': ['professor', 'academic_coordinator'],
+                    'created_at': '2026-01-01T00:00:00Z',
+                  },
+                ]),
+                200,
+              );
+            }
             return response(request, '[]', 200);
           }),
         );
@@ -68,6 +84,10 @@ void main() {
         ).getFullProfessorProfile('professor-1');
         expect(profile?.id, 'professor-1');
         expect(profile?.name, 'Professor');
+        expect(profile?.roles, [
+          UserRole.professor,
+          UserRole.academicCoordinator,
+        ]);
         expect(profile?.totalRatings, 0);
         expect(
           requests.map((uri) => uri.pathSegments.last),

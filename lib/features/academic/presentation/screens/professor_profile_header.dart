@@ -34,7 +34,11 @@ extension _ProfessorProfileHeader on ProfessorProfileScreen {
                     const SizedBox(height: 6),
                     Text(
                       [
-                        profile.role,
+                        profile.roles.isEmpty
+                            ? profile.role
+                            : profile.roles
+                                  .map((role) => role.displayName())
+                                  .join(' · '),
                         profile.department,
                       ].where((value) => value.trim().isNotEmpty).join(' · '),
                       style: theme.textTheme.bodyMedium,
@@ -67,13 +71,14 @@ extension _ProfessorProfileHeader on ProfessorProfileScreen {
                 ),
               if (profile.officeSymbol.trim().isNotEmpty)
                 Text(profile.officeSymbol, style: theme.textTheme.bodyMedium),
+              if (canMessage) CollegeDirectMessageButton(peerId: profile.id),
               if (canMessage)
                 FilledButton.icon(
                   key: const ValueKey('professor-team-message'),
                   onPressed: () =>
                       context.push('/professor-chat', extra: profile),
                   icon: const Icon(LucideIcons.messageSquare, size: 18),
-                  label: Text(t.professor.message),
+                  label: Text(t.messaging.team_conversation),
                 ),
             ],
           ),

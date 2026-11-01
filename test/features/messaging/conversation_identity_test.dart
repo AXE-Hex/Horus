@@ -30,11 +30,19 @@ AuthState _state(String id, {bool allowed = true}) => AuthState(
     createdAt: DateTime.utc(2026),
     updatedAt: DateTime.utc(2026),
   ),
-  permissionCodes: allowed ? const {'forums.access'} : const {},
+  permissionCodes: allowed ? const {'messaging.access'} : const {},
 );
 
 class _Repository extends ConversationRepository {
   _Repository(super.client);
+  // This identity test holds repository I/O; the separate WebSocket contract
+  // verifies real SDK subscription, refresh and cancellation behavior.
+  @override
+  Stream<int> watchInboxChanges() => const Stream.empty();
+
+  @override
+  Stream<int> watchMessageChanges(String id) => const Stream.empty();
+
   int reads = 0;
   final pending = Completer<List<ConversationRecord>>();
   @override

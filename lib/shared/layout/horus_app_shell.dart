@@ -1,3 +1,4 @@
+import 'horus_navigation.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
@@ -20,9 +21,14 @@ class HorusAppShell extends StatelessWidget {
     this.detailPane,
     this.floatingActionButton,
     this.utilityDestinations = const [],
+    this.dashboardDestinations = const [],
+    this.onDashboardSelected,
+    this.currentRoute,
+    this.profileBuilder,
     this.onUtilitySelected,
     this.utilitySelectedRoute,
     this.compactDestinations,
+    this.visiblePrimaryDestinations = primaryNavigationOrder,
     this.compactSelectedRoute,
     this.onCompactDestinationSelected,
   }) : primarySelectedDestination = null,
@@ -40,9 +46,14 @@ class HorusAppShell extends StatelessWidget {
     this.detailPane,
     this.floatingActionButton,
     this.utilityDestinations = const [],
+    this.dashboardDestinations = const [],
+    this.onDashboardSelected,
+    this.currentRoute,
+    this.profileBuilder,
     this.onUtilitySelected,
     this.utilitySelectedRoute,
     this.compactDestinations,
+    this.visiblePrimaryDestinations = primaryNavigationOrder,
     this.compactSelectedRoute,
     this.onCompactDestinationSelected,
   }) : destinations = const [],
@@ -50,6 +61,7 @@ class HorusAppShell extends StatelessWidget {
        onDestinationSelected = null,
        primarySelectedDestination = selectedDestination;
 
+  final List<HorusPrimaryDestination> visiblePrimaryDestinations;
   final Widget workspace;
   final List<HorusDestination> destinations;
   final int selectedIndex;
@@ -61,6 +73,10 @@ class HorusAppShell extends StatelessWidget {
   final Widget? detailPane;
   final Widget? floatingActionButton;
   final List<HorusDestination> utilityDestinations;
+  final List<HorusDestination> dashboardDestinations;
+  final ValueChanged<String>? onDashboardSelected;
+  final String? currentRoute;
+  final Widget Function(bool expanded)? profileBuilder;
   final ValueChanged<String>? onUtilitySelected;
   final String? utilitySelectedRoute;
   final List<HorusDestination>? compactDestinations;
@@ -71,7 +87,7 @@ class HorusAppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     final destinations = primarySelectedDestination == null
         ? this.destinations
-        : primaryNavigationOrder
+        : visiblePrimaryDestinations
               .map(
                 (destination) => HorusDestination(
                   route: destination.location,
@@ -84,11 +100,11 @@ class HorusAppShell extends StatelessWidget {
               .toList(growable: false);
     final selectedIndex = (primarySelectedDestination == null
         ? this.selectedIndex
-        : primaryNavigationOrder.indexOf(primarySelectedDestination!));
+        : visiblePrimaryDestinations.indexOf(primarySelectedDestination!));
     void onSelected(int index) {
       if (index < 0 || index >= destinations.length) return;
       if (primarySelectedDestination != null) {
-        onPrimaryDestinationSelected?.call(primaryNavigationOrder[index]);
+        onPrimaryDestinationSelected?.call(visiblePrimaryDestinations[index]);
       } else {
         onDestinationSelected?.call(index);
       }
@@ -282,6 +298,8 @@ class HorusAppShell extends StatelessWidget {
                   trailingAtBottom: true,
                   trailing: profileIndex < 0
                       ? null
+                      : profileBuilder != null
+                      ? profileBuilder!(false)
                       : Padding(
                           padding: const EdgeInsets.only(bottom: 12),
                           child: Semantics(
@@ -372,11 +390,20 @@ class HorusAppShell extends StatelessWidget {
             },
             navigationLabel: navigationLabel,
             initiallyExpanded: true,
+            dashboardDestinations: dashboardDestinations,
+            onDashboardSelected: onDashboardSelected,
+            currentRoute: currentRoute,
+            profileBuilder: profileBuilder,
             showBrand: primarySelectedDestination == null || appBar == null,
           ),
           const VerticalDivider(width: 1),
         ],
-        Expanded(child: workspace),
+        Expanded(
+          child: DashboardNavigationScope(
+            inSidebar: dashboardDestinations.isNotEmpty,
+            child: workspace,
+          ),
+        ),
         if (showDetail && detailPane != null)
           SizedBox(width: AppLayout.detailPanelWidth, child: detailPane),
       ],

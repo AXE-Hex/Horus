@@ -61,15 +61,26 @@ AuthState fixtureAuth({String id = selfId, Set<String>? permissions}) =>
             'groups.manage',
             'ratings.submit',
             'forums.access',
+            'messaging.access',
           },
     );
 
 class BackendFixture {
   int reads = 0;
+  int messagingEligibilityChecks = 0;
   bool visible = true;
   bool fail = false;
 
   Future<http.Response> respond(http.Request request) async {
+    if (request.url.path.endsWith('/can_message_college_member')) {
+      messagingEligibilityChecks++;
+      return http.Response(
+        'false',
+        200,
+        request: request,
+        headers: {'content-type': 'application/json'},
+      );
+    }
     reads++;
     if (fail) {
       return http.Response(

@@ -46,11 +46,17 @@ List<RouteBase> _routesOutsidePaths(
 ];
 
 final routerProvider = Provider<GoRouter>((ref) {
+  final identity = ref.watch(
+    authControllerProvider.select((auth) => auth.user?.id),
+  );
+  final primaryBranches = createHorusPrimaryBranches();
   final authNotifier = ValueNotifier<AuthState>(
     ref.read(authControllerProvider),
   );
 
+  String? lastReadyIdentity = authNotifier.value.isReady ? identity : null;
   ref.listen<AuthState>(authControllerProvider, (_, next) {
+    if (next.isReady) lastReadyIdentity = next.user?.id;
     authNotifier.value = next;
   });
 
@@ -99,15 +105,15 @@ final routerProvider = Provider<GoRouter>((ref) {
   final shellRoutes = <RouteBase>[
     StatefulShellRoute.indexedStack(
       builder: (context, state, navigationShell) => navigationShell,
-      restorationScopeId: 'horus-primary-shell',
+      restorationScopeId: 'horus-primary-${identity ?? 'anonymous'}',
       branches: [
         for (final destination in HorusPrimaryDestination.values)
           StatefulShellBranch(
-            navigatorKey: horusPrimaryBranches[destination.index].navigatorKey,
+            navigatorKey: primaryBranches[destination.index].navigatorKey,
             restorationScopeId:
-                horusPrimaryBranches[destination.index].restorationScopeId,
+                primaryBranches[destination.index].restorationScopeId,
             routes: [
-              ...horusPrimaryBranches[destination.index].routes,
+              ...primaryBranches[destination.index].routes,
               ...featureRoutes.whereType<GoRoute>().where(
                 (route) =>
                     primaryDestinationForLocation(route.path) == destination,
@@ -133,8 +139,19 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/splash',
     refreshListenable: authNotifier,
-    redirect: (context, state) =>
-        redirectForAuthState(state.matchedLocation, authNotifier.value),
+    redirect: (context, state) {
+      final auth = authNotifier.value;
+      // Revalidation still clears all grants. Retain only the known route;
+      // the shell's opaque gate hides/blocks its content until authorization returns.
+      if (auth.isLoading &&
+          auth.user?.id == lastReadyIdentity &&
+          lastReadyIdentity != null &&
+          !publicRoutes.contains(state.uri.path) &&
+          requiredCapabilitiesForRoute(state.uri.path) != null) {
+        return null;
+      }
+      return redirectForAuthState(state.uri.toString(), auth);
+    },
     routes: [
       ...authRoutes,
       ShellRoute(

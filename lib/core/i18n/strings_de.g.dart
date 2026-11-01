@@ -154,6 +154,8 @@ class _TranslationsNavigationDe extends TranslationsNavigationEn {
 	@override String get appearance => 'Darstellung und Sprache';
 	@override String get dean => 'Dekan der Fakultät';
 	@override String get departmentHeads => 'Fachbereichsleitungen';
+	@override String get expandDashboard => 'Dashboard erweitern';
+	@override String get collapseDashboard => 'Dashboard reduzieren';
 }
 
 // Path: welcome
@@ -485,6 +487,8 @@ class _TranslationsScheduleDe extends TranslationsScheduleEn {
 	@override String get day_cards => 'Tageskarten';
 	@override String get empty_day => 'Keine Vorlesungen oder Übungen';
 	@override String get daily_title => 'Tagesplan';
+	@override String get service_unavailable => 'Der Stundenplan ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.';
+	@override String get upcoming_exam => 'Nächste Prüfung';
 }
 
 // Path: exam_schedule
@@ -1597,6 +1601,84 @@ class _TranslationsMessagingDe extends TranslationsMessagingEn {
 	@override String get you => 'Du';
 	@override String get info_unavailable => 'Informationen zu dieser Unterhaltung sind nicht verfügbar.';
 	@override String participant_count({required Object count}) => 'Mitglieder: ${count}';
+	@override String get new_message => 'Neue Nachricht';
+	@override String get people_search => 'Hochschulmitglieder suchen';
+	@override String get people_role => 'Rolle';
+	@override String get people_all_roles => 'Alle Rollen';
+	@override String get people_empty => 'Keine berechtigten Mitglieder entsprechen Ihrer Suche.';
+	@override String get start_failed => 'Die Unterhaltung konnte nicht gestartet werden. Bitte versuchen Sie es erneut.';
+	@override String get team_conversation => 'Team-Unterhaltung';
+	@override String get sent => 'Gesendet';
+	@override String get delivered => 'Zugestellt';
+	@override String get edited => 'Bearbeitet';
+	@override String get deleted_message => 'Diese Nachricht wurde gelöscht.';
+	@override String get attachment => 'Anhang';
+	@override String get affiliation_required => 'A verified college affiliation is required to discover new recipients. Existing conversations remain available.';
+	@override String get actions => 'Message actions';
+	@override String get reply => 'Reply';
+	@override String get editing => 'Edit message';
+	@override String get copy => 'Copy text';
+	@override String get copied => 'Message copied';
+	@override String get delete_me => 'Delete for me';
+	@override String get delete_everyone => 'Delete for everyone';
+	@override String get confirm_delete => 'Delete this message?';
+	@override String get delete_window => 'Only your messages from the last 48 hours can be deleted for everyone.';
+	@override String get cancel_action => 'Cancel';
+	@override String get save_edit => 'Save edit';
+	@override String get action_failed => 'The message could not be updated. Refresh and try again.';
+	@override String get react => 'React';
+	@override String get remove_reaction => 'Remove my reaction';
+	@override String get star => 'Star message';
+	@override String get unstar => 'Unstar message';
+	@override String get search_messages => 'Search this conversation';
+	@override String get search_hint => 'Search messages';
+	@override String get search_empty => 'No matching messages.';
+	@override String get quote_unavailable => 'Original message unavailable';
+	@override String get search_next => 'More results';
+	@override String get return_latest => 'Return to latest messages';
+	@override String get pin => 'Pin message';
+	@override String get unpin => 'Unpin message';
+	@override String get forward => 'Forward message';
+	@override String get forwarded => 'Forwarded';
+	@override String get report => 'Report message';
+	@override String get report_privacy => 'Only this message and your explanation are submitted to the restricted HORUS review queue. Other conversation history is not shared.';
+	@override String get report_reason => 'Reason';
+	@override String get report_notes => 'Additional details (optional)';
+	@override String get reason_spam => 'Spam';
+	@override String get reason_harassment => 'Harassment';
+	@override String get reason_inappropriate => 'Inappropriate content';
+	@override String get reason_privacy => 'Privacy concern';
+	@override String get reason_other => 'Other';
+	@override String get block => 'Block contact';
+	@override String get unblock => 'Unblock contact';
+	@override String get block_explanation => 'Blocking prevents new direct messages in both directions. Existing history and shared group conversations remain available.';
+	@override String get contact_updated => 'Contact preference updated.';
+	@override String get contact_privacy => 'Contact privacy';
+	@override String get locked_chat => 'Protected chat';
+	@override String get unlock => 'Unlock';
+	@override String get unlock_reason => 'Authenticate to access your protected HORUS chat.';
+	@override String get unlock_failed => 'Authentication was not completed. Try again.';
+	@override String get chat_lock => 'Device chat lock';
+	@override String get lock_unavailable => 'Device authentication is unavailable or secure storage could not be accessed. This chat has not been newly locked.';
+	@override String get draft_storage_failed => 'The draft could not be stored securely on this device. Keep the chat open or copy your text.';
+	@override String get message_info => 'Message information';
+	@override String get not_acknowledged => 'Not yet acknowledged';
+	@override String get legacy_receipts => 'Per-recipient receipts are unavailable for this earlier message.';
+	@override String get no_receipt_recipients => 'No eligible recipients were recorded when this message was sent.';
+	@override String get former_participant => 'Former participant';
+	@override String get receipt_failed => 'Message acknowledgement could not be synchronized. Retry when connected.';
+	@override String get emoji => 'Emoji';
+	@override String get outbox_title => 'Ausstehende Nachrichten';
+	@override String outbox_count({required Object count}) => 'Ausstehende Nachrichten: ${count}';
+	@override String get outbox_sending => 'Wird gesendet…';
+	@override String get outbox_review => 'Benötigt Ihre Aufmerksamkeit';
+	@override String get outbox_waiting => 'Zur Zustellung vorgemerkt';
+	@override String get outbox_unavailable => 'Ausstehende Nachrichten nicht verfügbar. Erneut versuchen.';
+	@override String get outbox_remove => 'Lokalen Eintrag entfernen';
+	@override String get outbox_remove_notice => 'Ein früherer Versuch könnte den Server bereits erreicht haben. Prüfen Sie den Chat, bevor Sie erneut senden.';
+	@override String get outbox_empty => 'Keine ausstehenden Nachrichten';
+	@override late final _TranslationsMessagingPresenceDe presence = _TranslationsMessagingPresenceDe._(_root);
+	@override late final _TranslationsMessagingMediaDe media = _TranslationsMessagingMediaDe._(_root);
 }
 
 // Path: glass_ui
@@ -1700,6 +1782,11 @@ class _TranslationsAcademicCatalogDe extends TranslationsAcademicCatalogEn {
 	@override String get source_local => 'User-provided academic regulation';
 	@override String get relationship => 'Academic affiliation';
 	@override late final _TranslationsAcademicCatalogNotesDe notes = _TranslationsAcademicCatalogNotesDe._(_root);
+	@override String get knowledge_areas => 'Wissensbereiche';
+	@override String get practical_skills => 'Praktische Fähigkeiten';
+	@override String get learning_activities => 'Beispielhafte Lernaktivitäten';
+	@override String get career_directions => 'Berufliche Richtungen';
+	@override String get educational_note => 'Bildungsüberblick von HORUS. Die Themen beschreiben das Fachgebiet, keinen offiziellen Studienplan oder garantierten Berufserfolg.';
 }
 
 // Path: resource_errors
@@ -2420,6 +2507,72 @@ class _TranslationsSharedTutorialGuidesDe extends TranslationsSharedTutorialGuid
 	@override String get courses => 'Öffne Kurse und wähle einen Kurs, um seinen Arbeitsbereich zu betreten. Die verfügbaren Abschnitte zeigen Materialien, Stundenplan und erlaubte Kursaktivitäten.';
 	@override String get university => 'Öffne Universität für akademische Dienste, Unterlagen, Finanzen und Verzeichnis. Verfügbare Dienste und Vorgänge hängen von deinen Berechtigungen ab.';
 	@override String get more => 'Öffne Profil / Mehr für Konto, Einstellungen und Hilfe. Wähle unter Darstellung System, Hell oder Dunkel und unter Sprache die App-Sprache.';
+}
+
+// Path: messaging.presence
+class _TranslationsMessagingPresenceDe extends TranslationsMessagingPresenceEn {
+	_TranslationsMessagingPresenceDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get online => 'Online';
+	@override String get away => 'Abwesend';
+	@override String get offline => 'Offline';
+	@override String get dnd => 'Nicht stören';
+	@override String get invisible => 'Unsichtbar';
+	@override String get settings => 'Anwesenheit und Datenschutz';
+	@override String get show_online => 'Onlinestatus anzeigen';
+	@override String get show_last_seen => 'Zuletzt online anzeigen';
+	@override String get invisible_help => 'Deine Aktivität und dein letzter Onlinestatus bleiben für andere verborgen.';
+	@override String get dnd_help => 'Nachrichten und ungelesene Zähler bleiben verfügbar. Nicht notwendige Chat-Unterbrechungen werden stummgeschaltet.';
+	@override String get duration => 'Dauer';
+	@override String minutes({required Object count}) => '${count} Minuten';
+	@override String get schedule => 'Täglicher Ruhezeitplan';
+	@override String get start => 'Startzeit';
+	@override String get end => 'Endzeit';
+	@override String get timezone => 'Zeitzone (IANA, zum Beispiel UTC)';
+	@override String last_seen({required Object time}) => 'Zuletzt online: ${time}';
+	@override String get clear_schedule => 'Zeitplan löschen';
+}
+
+// Path: messaging.media
+class _TranslationsMessagingMediaDe extends TranslationsMessagingMediaEn {
+	_TranslationsMessagingMediaDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get attach => 'Medien anhängen';
+	@override String get images => 'Bilder';
+	@override String get videos => 'Video';
+	@override String get files => 'Dateien und Audio';
+	@override String get record_voice => 'Sprachnachricht';
+	@override String get caption => 'Beschriftung (optional)';
+	@override String get preview => 'Anhangvorschau';
+	@override String get preparing => 'Wird vorbereitet…';
+	@override String get limits => 'Bis zu 10 Dateien mit jeweils 25 MB. Nach einer Browserunterbrechung muss möglicherweise die Originaldatei erneut ausgewählt werden.';
+	@override String get selection_error => 'Datei konnte nicht vorbereitet werden. Prüfe Dateityp und 25-MB-Grenze und versuche es erneut.';
+	@override String size_label({required Object size}) => '${size} MB';
+	@override String duration({required Object time}) => '${time} Sekunden';
+	@override String get play => 'Abspielen';
+	@override String get pause => 'Pausieren';
+	@override String get resume => 'Fortsetzen';
+	@override String get stop => 'Stoppen';
+	@override String get seek => 'Wiedergabeposition';
+	@override String get discard => 'Verwerfen';
+	@override String get start_recording => 'Aufnahme starten';
+	@override String get microphone_error => 'Mikrofonzugriff oder Aufnahme nicht verfügbar. Prüfe die Berechtigung und versuche es erneut.';
+	@override String uploading({required Object name}) => '${name} wird hochgeladen';
+	@override String get processing => 'Medien werden geprüft…';
+	@override String get cancel_upload => 'Upload stoppen';
+	@override String get reselect => 'Originaldatei auswählen';
+	@override String get missing_source => 'Wähle die Originaldatei zum Fortsetzen oder entferne diesen ausstehenden Eintrag.';
+	@override String get download => 'Herunterladen';
+	@override String get share => 'Datei teilen';
+	@override String get export_notice => 'Dies exportiert eine private Kopie außerhalb von HORUS. Der Zugriff auf diese Kopie kann nicht widerrufen werden.';
+	@override String get not_scanned => 'Dateityp geprüft. Eine Schadsoftwareprüfung ist nicht eingerichtet.';
+	@override String get export_failed => 'Datei konnte nicht exportiert werden. Prüfe den Zugriff und versuche es erneut.';
 }
 
 // Path: ui.welcome
@@ -4304,6 +4457,8 @@ extension on TranslationsDe {
 			'navigation.appearance' => 'Darstellung und Sprache',
 			'navigation.dean' => 'Dekan der Fakultät',
 			'navigation.departmentHeads' => 'Fachbereichsleitungen',
+			'navigation.expandDashboard' => 'Dashboard erweitern',
+			'navigation.collapseDashboard' => 'Dashboard reduzieren',
 			'welcome.title' => 'Willkommen bei Horus',
 			'welcome.subtitle' => 'Erleuchten Sie Ihre Welt mit bedeutungsvollen Verbindungen.',
 			'welcome.get_started' => 'Loslegen',
@@ -4759,10 +4914,10 @@ extension on TranslationsDe {
 			'course_workspace.open_material' => 'Datei öffnen',
 			'course_workspace.download_material' => 'Datei herunterladen',
 			'course_workspace.file_action_failed' => 'Die Datei konnte nicht geöffnet oder heruntergeladen werden. Versuche es erneut.',
-			'schedule.title' => 'Stundenplan',
-			'schedule.time' => 'Zeit',
 			_ => null,
 		} ?? switch (path) {
+			'schedule.title' => 'Stundenplan',
+			'schedule.time' => 'Zeit',
 			'schedule.room' => 'Raum',
 			'schedule.monday' => 'Montag',
 			'schedule.tuesday' => 'Dienstag',
@@ -4795,6 +4950,8 @@ extension on TranslationsDe {
 			'schedule.day_cards' => 'Tageskarten',
 			'schedule.empty_day' => 'Keine Vorlesungen oder Übungen',
 			'schedule.daily_title' => 'Tagesplan',
+			'schedule.service_unavailable' => 'Der Stundenplan ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.',
+			'schedule.upcoming_exam' => 'Nächste Prüfung',
 			'exam_schedule.title' => 'Prüfungsplan',
 			'exam_schedule.date' => 'Datum',
 			'exam_schedule.duration' => 'Dauer',
@@ -5271,12 +5428,12 @@ extension on TranslationsDe {
 			'enrollment.total' => 'Gesamt',
 			'enrollment.tuition_fee' => 'Studiengebühr',
 			'enrollment.late_fee' => 'Verspätungsgebühr',
+			_ => null,
+		} ?? switch (path) {
 			'enrollment.registration_fee' => 'Anmeldegebühr',
 			'enrollment.semester_label' => ({required Object semester}) => 'Semester${semester}',
 			'enrollment.submit_request' => 'Anfrage senden',
 			'enrollment.request_submitted' => 'Anfrage erfolgreich übermittelt',
-			_ => null,
-		} ?? switch (path) {
 			'enrollment.all' => 'Alle',
 			'enrollment.academic_year' => 'Akademisches Jahr',
 			'enrollment.retry' => 'Wiederholen',
@@ -5785,16 +5942,140 @@ extension on TranslationsDe {
 			'messaging.unavailable' => 'Diese Unterhaltung ist nicht verfügbar oder du bist kein Mitglied mehr.',
 			'messaging.no_messages' => 'Noch keine Nachrichten. Beginne die Unterhaltung.',
 			'messaging.message_hint' => 'Nachricht schreiben',
+			_ => null,
+		} ?? switch (path) {
 			'messaging.send_failed' => 'Die Nachricht konnte nicht gesendet werden. Prüfe die Verbindung und versuche es erneut.',
 			'messaging.load_older' => 'Ältere Nachrichten laden',
 			'messaging.refresh' => 'Nachrichten aktualisieren',
 			'messaging.load_more' => 'Weitere Chats laden',
-			_ => null,
-		} ?? switch (path) {
 			'messaging.unread' => 'Ungelesen',
 			'messaging.you' => 'Du',
 			'messaging.info_unavailable' => 'Informationen zu dieser Unterhaltung sind nicht verfügbar.',
 			'messaging.participant_count' => ({required Object count}) => 'Mitglieder: ${count}',
+			'messaging.new_message' => 'Neue Nachricht',
+			'messaging.people_search' => 'Hochschulmitglieder suchen',
+			'messaging.people_role' => 'Rolle',
+			'messaging.people_all_roles' => 'Alle Rollen',
+			'messaging.people_empty' => 'Keine berechtigten Mitglieder entsprechen Ihrer Suche.',
+			'messaging.start_failed' => 'Die Unterhaltung konnte nicht gestartet werden. Bitte versuchen Sie es erneut.',
+			'messaging.team_conversation' => 'Team-Unterhaltung',
+			'messaging.sent' => 'Gesendet',
+			'messaging.delivered' => 'Zugestellt',
+			'messaging.edited' => 'Bearbeitet',
+			'messaging.deleted_message' => 'Diese Nachricht wurde gelöscht.',
+			'messaging.attachment' => 'Anhang',
+			'messaging.affiliation_required' => 'A verified college affiliation is required to discover new recipients. Existing conversations remain available.',
+			'messaging.actions' => 'Message actions',
+			'messaging.reply' => 'Reply',
+			'messaging.editing' => 'Edit message',
+			'messaging.copy' => 'Copy text',
+			'messaging.copied' => 'Message copied',
+			'messaging.delete_me' => 'Delete for me',
+			'messaging.delete_everyone' => 'Delete for everyone',
+			'messaging.confirm_delete' => 'Delete this message?',
+			'messaging.delete_window' => 'Only your messages from the last 48 hours can be deleted for everyone.',
+			'messaging.cancel_action' => 'Cancel',
+			'messaging.save_edit' => 'Save edit',
+			'messaging.action_failed' => 'The message could not be updated. Refresh and try again.',
+			'messaging.react' => 'React',
+			'messaging.remove_reaction' => 'Remove my reaction',
+			'messaging.star' => 'Star message',
+			'messaging.unstar' => 'Unstar message',
+			'messaging.search_messages' => 'Search this conversation',
+			'messaging.search_hint' => 'Search messages',
+			'messaging.search_empty' => 'No matching messages.',
+			'messaging.quote_unavailable' => 'Original message unavailable',
+			'messaging.search_next' => 'More results',
+			'messaging.return_latest' => 'Return to latest messages',
+			'messaging.pin' => 'Pin message',
+			'messaging.unpin' => 'Unpin message',
+			'messaging.forward' => 'Forward message',
+			'messaging.forwarded' => 'Forwarded',
+			'messaging.report' => 'Report message',
+			'messaging.report_privacy' => 'Only this message and your explanation are submitted to the restricted HORUS review queue. Other conversation history is not shared.',
+			'messaging.report_reason' => 'Reason',
+			'messaging.report_notes' => 'Additional details (optional)',
+			'messaging.reason_spam' => 'Spam',
+			'messaging.reason_harassment' => 'Harassment',
+			'messaging.reason_inappropriate' => 'Inappropriate content',
+			'messaging.reason_privacy' => 'Privacy concern',
+			'messaging.reason_other' => 'Other',
+			'messaging.block' => 'Block contact',
+			'messaging.unblock' => 'Unblock contact',
+			'messaging.block_explanation' => 'Blocking prevents new direct messages in both directions. Existing history and shared group conversations remain available.',
+			'messaging.contact_updated' => 'Contact preference updated.',
+			'messaging.contact_privacy' => 'Contact privacy',
+			'messaging.locked_chat' => 'Protected chat',
+			'messaging.unlock' => 'Unlock',
+			'messaging.unlock_reason' => 'Authenticate to access your protected HORUS chat.',
+			'messaging.unlock_failed' => 'Authentication was not completed. Try again.',
+			'messaging.chat_lock' => 'Device chat lock',
+			'messaging.lock_unavailable' => 'Device authentication is unavailable or secure storage could not be accessed. This chat has not been newly locked.',
+			'messaging.draft_storage_failed' => 'The draft could not be stored securely on this device. Keep the chat open or copy your text.',
+			'messaging.message_info' => 'Message information',
+			'messaging.not_acknowledged' => 'Not yet acknowledged',
+			'messaging.legacy_receipts' => 'Per-recipient receipts are unavailable for this earlier message.',
+			'messaging.no_receipt_recipients' => 'No eligible recipients were recorded when this message was sent.',
+			'messaging.former_participant' => 'Former participant',
+			'messaging.receipt_failed' => 'Message acknowledgement could not be synchronized. Retry when connected.',
+			'messaging.emoji' => 'Emoji',
+			'messaging.outbox_title' => 'Ausstehende Nachrichten',
+			'messaging.outbox_count' => ({required Object count}) => 'Ausstehende Nachrichten: ${count}',
+			'messaging.outbox_sending' => 'Wird gesendet…',
+			'messaging.outbox_review' => 'Benötigt Ihre Aufmerksamkeit',
+			'messaging.outbox_waiting' => 'Zur Zustellung vorgemerkt',
+			'messaging.outbox_unavailable' => 'Ausstehende Nachrichten nicht verfügbar. Erneut versuchen.',
+			'messaging.outbox_remove' => 'Lokalen Eintrag entfernen',
+			'messaging.outbox_remove_notice' => 'Ein früherer Versuch könnte den Server bereits erreicht haben. Prüfen Sie den Chat, bevor Sie erneut senden.',
+			'messaging.outbox_empty' => 'Keine ausstehenden Nachrichten',
+			'messaging.presence.online' => 'Online',
+			'messaging.presence.away' => 'Abwesend',
+			'messaging.presence.offline' => 'Offline',
+			'messaging.presence.dnd' => 'Nicht stören',
+			'messaging.presence.invisible' => 'Unsichtbar',
+			'messaging.presence.settings' => 'Anwesenheit und Datenschutz',
+			'messaging.presence.show_online' => 'Onlinestatus anzeigen',
+			'messaging.presence.show_last_seen' => 'Zuletzt online anzeigen',
+			'messaging.presence.invisible_help' => 'Deine Aktivität und dein letzter Onlinestatus bleiben für andere verborgen.',
+			'messaging.presence.dnd_help' => 'Nachrichten und ungelesene Zähler bleiben verfügbar. Nicht notwendige Chat-Unterbrechungen werden stummgeschaltet.',
+			'messaging.presence.duration' => 'Dauer',
+			'messaging.presence.minutes' => ({required Object count}) => '${count} Minuten',
+			'messaging.presence.schedule' => 'Täglicher Ruhezeitplan',
+			'messaging.presence.start' => 'Startzeit',
+			'messaging.presence.end' => 'Endzeit',
+			'messaging.presence.timezone' => 'Zeitzone (IANA, zum Beispiel UTC)',
+			'messaging.presence.last_seen' => ({required Object time}) => 'Zuletzt online: ${time}',
+			'messaging.presence.clear_schedule' => 'Zeitplan löschen',
+			'messaging.media.attach' => 'Medien anhängen',
+			'messaging.media.images' => 'Bilder',
+			'messaging.media.videos' => 'Video',
+			'messaging.media.files' => 'Dateien und Audio',
+			'messaging.media.record_voice' => 'Sprachnachricht',
+			'messaging.media.caption' => 'Beschriftung (optional)',
+			'messaging.media.preview' => 'Anhangvorschau',
+			'messaging.media.preparing' => 'Wird vorbereitet…',
+			'messaging.media.limits' => 'Bis zu 10 Dateien mit jeweils 25 MB. Nach einer Browserunterbrechung muss möglicherweise die Originaldatei erneut ausgewählt werden.',
+			'messaging.media.selection_error' => 'Datei konnte nicht vorbereitet werden. Prüfe Dateityp und 25-MB-Grenze und versuche es erneut.',
+			'messaging.media.size_label' => ({required Object size}) => '${size} MB',
+			'messaging.media.duration' => ({required Object time}) => '${time} Sekunden',
+			'messaging.media.play' => 'Abspielen',
+			'messaging.media.pause' => 'Pausieren',
+			'messaging.media.resume' => 'Fortsetzen',
+			'messaging.media.stop' => 'Stoppen',
+			'messaging.media.seek' => 'Wiedergabeposition',
+			'messaging.media.discard' => 'Verwerfen',
+			'messaging.media.start_recording' => 'Aufnahme starten',
+			'messaging.media.microphone_error' => 'Mikrofonzugriff oder Aufnahme nicht verfügbar. Prüfe die Berechtigung und versuche es erneut.',
+			'messaging.media.uploading' => ({required Object name}) => '${name} wird hochgeladen',
+			'messaging.media.processing' => 'Medien werden geprüft…',
+			'messaging.media.cancel_upload' => 'Upload stoppen',
+			'messaging.media.reselect' => 'Originaldatei auswählen',
+			'messaging.media.missing_source' => 'Wähle die Originaldatei zum Fortsetzen oder entferne diesen ausstehenden Eintrag.',
+			'messaging.media.download' => 'Herunterladen',
+			'messaging.media.share' => 'Datei teilen',
+			'messaging.media.export_notice' => 'Dies exportiert eine private Kopie außerhalb von HORUS. Der Zugriff auf diese Kopie kann nicht widerrufen werden.',
+			'messaging.media.not_scanned' => 'Dateityp geprüft. Eine Schadsoftwareprüfung ist nicht eingerichtet.',
+			'messaging.media.export_failed' => 'Datei konnte nicht exportiert werden. Prüfe den Zugriff und versuche es erneut.',
 			'glass_ui.courses_title' => 'Jeder Kurs: Raum zum Wachsen.',
 			'glass_ui.courses_subtitle' => 'Vorlesungen, Materialien, Lehrende und Gruppen im gemeinsamen Kontext.',
 			'glass_ui.university_title' => 'Deine Universität, näher.',
@@ -6175,6 +6456,8 @@ extension on TranslationsDe {
 			'reference_copy.colleges.health.departments_ar.1' => 'تكنولوجيا الأشعة والتصوير',
 			'reference_copy.colleges.health.departments_ar.2' => 'تكنولوجيا الرعاية التنفسية',
 			'reference_copy.colleges.health.departments_en.0' => 'Medical Lab Tech',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.health.departments_en.1' => 'Radiology and Imaging',
 			'reference_copy.colleges.health.departments_en.2' => 'Respiratory Care',
 			'reference_copy.colleges.ai.name_en' => 'Faculty of Artificial Intelligence and Informatics',
@@ -6303,8 +6586,6 @@ extension on TranslationsDe {
 			'reference_copy.identity.community_medicine_public_health.name_ar' => 'طب المجتمع والصحة العامة',
 			'reference_copy.identity.biochemistry.name_en' => 'Biochemistry',
 			'reference_copy.identity.biochemistry.name_ar' => 'الكيمياء الحيوية',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.identity.pathology.name_en' => 'Pathology',
 			'reference_copy.identity.pathology.name_ar' => 'الباثولوجيا (علم الأمراض)',
 			'reference_copy.identity.linguistics.name_en' => 'Linguistics',
@@ -6400,6 +6681,11 @@ extension on TranslationsDe {
 			'academic_catalog.notes.arts_offerings' => 'The degree page documents this program, while the faculty FAQ lists fewer active programs. Current operation requires confirmation.',
 			'academic_catalog.notes.spanish_offering' => 'Spanish appears in the 2026–2027 application choices. Formal departmental affiliation and operational details are not confirmed.',
 			'academic_catalog.notes.arabic_department' => 'Arabic appears as a staff-directory department label. Its formal department status and any degree program are unconfirmed.',
+			'academic_catalog.knowledge_areas' => 'Wissensbereiche',
+			'academic_catalog.practical_skills' => 'Praktische Fähigkeiten',
+			'academic_catalog.learning_activities' => 'Beispielhafte Lernaktivitäten',
+			'academic_catalog.career_directions' => 'Berufliche Richtungen',
+			'academic_catalog.educational_note' => 'Bildungsüberblick von HORUS. Die Themen beschreiben das Fachgebiet, keinen offiziellen Studienplan oder garantierten Berufserfolg.',
 			'resource_errors.unauthorized' => 'Ihre Anmeldung konnte nicht überprüft werden. Bitte melden Sie sich erneut an.',
 			'resource_errors.forbidden' => 'Sie haben keine Berechtigung für diese Aktion.',
 			'resource_errors.notFound' => 'Die angeforderten Informationen wurden nicht gefunden.',

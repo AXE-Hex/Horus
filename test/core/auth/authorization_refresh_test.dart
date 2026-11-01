@@ -40,6 +40,7 @@ class _Backend {
   bool activeRole = true;
   bool grant = true;
   bool fail = false;
+  bool missingMessagingRpc = false;
   DateTime? expiresAt;
   Completer<void>? blockRoleRead;
   Completer<void>? blockFirstRoleRead;
@@ -59,6 +60,14 @@ class _Backend {
           'user': _user(_firstUser),
         }),
         200,
+        headers: {'content-type': 'application/json'},
+        request: request,
+      );
+    }
+    if (path.endsWith('/can_access_messaging') && missingMessagingRpc) {
+      return http.Response(
+        jsonEncode({'code': 'PGRST202', 'message': 'Missing compatible RPC'}),
+        404,
         headers: {'content-type': 'application/json'},
         request: request,
       );
@@ -98,6 +107,11 @@ class _Backend {
       body = [
         {'email': '$id@horus.edu.eg', 'is_active': true, 'is_banned': false},
       ];
+    } else if (path.endsWith('/can_access_messaging')) {
+      body =
+          activeRole &&
+          grant &&
+          (expiresAt == null || expiresAt!.isAfter(DateTime.now().toUtc()));
     } else if (path.endsWith('/user_roles')) {
       body =
           activeRole &&
@@ -215,6 +229,38 @@ void main() {
         )).permissionCodes,
         isEmpty,
       );
+    },
+  );
+
+  test(
+    'missing messaging RPC preserves identity while denying only chat',
+    () async {
+      final backend = _Backend()..missingMessagingRpc = true;
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-public-key',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+        httpClient: MockClient(backend.respond),
+      );
+      addTearDown(client.dispose);
+      await _session(client, _firstUser);
+      final container = ProviderContainer(
+        overrides: [supabaseClientProvider.overrideWithValue(client)],
+      );
+      addTearDown(container.dispose);
+      final identity = await _waitFor(container, (state) => state.isReady);
+      expect(identity.hasPermission(RolePermission.viewGrades), isTrue);
+      expect(identity.hasPermission(RolePermission.accessMessaging), isFalse);
+      backend.missingMessagingRpc = false;
+      _resumeApp();
+      expect(
+        container
+            .read(authControllerProvider)
+            .hasPermission(RolePermission.accessMessaging),
+        isFalse,
+      );
+      final restored = await _waitFor(container, (state) => state.isReady);
+      expect(restored.hasPermission(RolePermission.accessMessaging), isTrue);
     },
   );
 

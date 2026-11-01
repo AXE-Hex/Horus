@@ -101,15 +101,16 @@ const Map<String, Set<RolePermission>> routeCapabilities = {
     RolePermission.manageCourses,
   },
   '/professor-profile': {
+    RolePermission.viewProfile,
     RolePermission.manageGrades,
     RolePermission.manageCourses,
   },
   '/manage-tas': {RolePermission.manageTAs},
   '/manage-groups': {RolePermission.manageGroups},
-  '/professor-chat': {RolePermission.accessForums},
+  '/professor-chat': {RolePermission.accessMessaging},
   '/feed': {RolePermission.viewProfile, RolePermission.accessForums},
-  '/conversations': {RolePermission.accessForums},
-  '/conversations/:conversationId': {RolePermission.accessForums},
+  '/conversations': {RolePermission.accessMessaging},
+  '/conversations/:conversationId': {RolePermission.accessMessaging},
   '/create-post': {RolePermission.createPost},
   '/forums': {RolePermission.accessForums},
   '/settings': {RolePermission.editOwnProfile},
@@ -171,6 +172,19 @@ bool canAccessRouteForState(String path, AuthState authState) {
         (profile.departmentId?.trim().isNotEmpty ?? false);
   }
   if (shellRootRoutes.contains(path)) return true;
+  // Schedule RPCs currently authorize only an assigned professor, a dean of
+  // the matching college, or a head of the matching department. Do not expose
+  // a dead management screen to other roles holding schedules.manage until
+  // their server-side workflows and scopes are approved.
+  if (path == '/schedule-builder' &&
+      !authState.profile!.roles.any(
+        (role) =>
+            role == UserRole.dean ||
+            role == UserRole.departmentHead ||
+            role == UserRole.professor,
+      )) {
+    return false;
+  }
   final required = requiredCapabilitiesForRoute(path);
   if (required == null || required.isEmpty) return false;
   return required.any(authState.hasPermission);
@@ -207,15 +221,42 @@ String resolveInitialDestination(AuthState authState) {
   return '/access-pending';
 }
 
-/// Resolves auth transitions without permitting stale/loading identity access.
-/// All data authorization continues to be enforced by Supabase RLS/RPC.
-String? redirectForAuthState(String location, AuthState authState) {
+String? _authorizedReturnLocation(String? value, AuthState authState) {
+  if (value == null) return null;
+  final target = Uri.tryParse(value);
+  if (target == null ||
+      target.hasScheme ||
+      target.hasAuthority ||
+      !target.path.startsWith('/') ||
+      publicRoutes.contains(target.path) ||
+      target.path == '/access-pending' ||
+      !canAccessRouteForState(target.path, authState)) {
+    return null;
+  }
+  return target.toString();
+}
+
+/// Defers protected deep links until identity and capabilities are loaded.
+String? redirectForAuthState(String requestedLocation, AuthState authState) {
+  final request = Uri.parse(requestedLocation);
+  final location = request.path;
   final isPublic = publicRoutes.contains(location);
 
   if (location == '/splash') {
     if (authState.isLoading) return null;
     if (!authState.isAuthenticated) return '/welcome';
-    return resolveInitialDestination(authState);
+    return _authorizedReturnLocation(
+          request.queryParameters['returnTo'],
+          authState,
+        ) ??
+        resolveInitialDestination(authState);
+  }
+
+  if (authState.isLoading && !isPublic) {
+    return Uri(
+      path: '/splash',
+      queryParameters: {'returnTo': request.toString()},
+    ).toString();
   }
 
   if (!authState.isAuthenticated && !isPublic) return '/login';
@@ -229,10 +270,6 @@ String? redirectForAuthState(String location, AuthState authState) {
     if (!authState.isAuthenticated) return '/login';
     if (authState.isLoading || !authState.hasRole) return null;
     return resolveInitialDestination(authState);
-  }
-
-  if (authState.isAuthenticated && authState.isLoading && !isPublic) {
-    return '/splash';
   }
 
   if (authState.isAuthenticated && !isPublic && !authState.hasRole) {

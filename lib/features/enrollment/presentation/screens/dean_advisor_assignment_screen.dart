@@ -138,10 +138,7 @@ class _DeanAdvisorAssignmentScreenState
       ],
     );
 
-    return HorusPageScaffold(
-      applyPagePadding: false,
-      body: scaffoldBody,
-    );
+    return HorusPageScaffold(applyPagePadding: false, body: scaffoldBody);
   }
 
   Widget _buildStudentCard(

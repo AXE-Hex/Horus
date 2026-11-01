@@ -18,6 +18,9 @@ import '../feed/support/feed_test_backend.dart';
 
 // Exercise production AuthController/provider/repository; only HTTP is faked.
 class _InboxBackend extends FeedTestBackend {
+  _InboxBackend() {
+    grantMessaging = true;
+  }
   final paths = <String>[];
   @override
   Future<http.Response> respond(http.Request request) async {

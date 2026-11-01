@@ -8,6 +8,7 @@ import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/core/security/axe_fingerprint.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
+import 'package:horus/features/messaging/presentation/widgets/college_direct_message_button.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';

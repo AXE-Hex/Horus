@@ -13,6 +13,7 @@ const firstFeedUser = '11111111-1111-1111-1111-111111111111';
 const secondFeedUser = '22222222-2222-2222-2222-222222222222';
 
 class FeedTestBackend {
+  bool grantMessaging = false;
   bool grantRead = true;
   bool holdFirstPage = false;
   String? holdPageOwner;
@@ -29,6 +30,15 @@ class FeedTestBackend {
         ? secondFeedUser
         : firstFeedUser;
     final path = request.url.path;
+    if (path.endsWith('/rpc/chat_outbox_supported')) {
+      return http.Response(
+        'false',
+        200,
+        request: request,
+        headers: {'content-type': 'application/json'},
+      );
+    }
+
     Object body;
     var status = 200;
     if (path.endsWith('/profiles')) {
@@ -45,6 +55,8 @@ class FeedTestBackend {
       body = [
         {'email': '$actor@horus.edu.eg', 'is_active': true, 'is_banned': false},
       ];
+    } else if (path.endsWith('/can_access_messaging')) {
+      body = grantMessaging;
     } else if (path.endsWith('/user_roles')) {
       body = [
         {

@@ -326,6 +326,16 @@ class AuthController extends _$AuthController {
     return request;
   }
 
+  Future<bool> _messagingAccess() async {
+    try {
+      return await _client.rpc<bool>('can_access_messaging');
+    } on PostgrestException catch (error) {
+      // Before the compatible migration, chat is unavailable; identity still loads.
+      if (error.code == 'PGRST202') return false;
+      rethrow;
+    }
+  }
+
   Future<void> _fetchProfile(User user, int generation) async {
     try {
       final data = await _client
@@ -374,6 +384,11 @@ class AuthController extends _$AuthController {
           .map((row) => RolePermissionAssignmentRecord.fromJson(row))
           .map((row) => row.permission.code)
           .toSet();
+
+      // Dedicated RPC keeps older clients' closed permission catalog compatible.
+      if (roleCodes.isNotEmpty && await _messagingAccess()) {
+        permissionCodes.add(RolePermission.accessMessaging.code);
+      }
 
       final profile = ProfileModel.fromJson(profileData, roleCodes: roleCodes);
       if (profile.id != user.id) throw const _MissingProfileException();

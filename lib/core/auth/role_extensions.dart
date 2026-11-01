@@ -181,6 +181,7 @@ extension RolePermissionX on RolePermission {
     RolePermission.enrollCourses => 'courses.enroll',
     RolePermission.submitRatings => 'ratings.submit',
     RolePermission.accessForums => 'forums.access',
+    RolePermission.accessMessaging => 'messaging.access',
     RolePermission.viewMaterials => 'materials.read',
     RolePermission.viewStudentProgress => 'students.progress.read',
     RolePermission.viewJobBoard => 'jobs.read',

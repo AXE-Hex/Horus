@@ -54,6 +54,7 @@ AuthState _auth({
     permissionCodes: {
       RolePermission.viewProfile.code,
       RolePermission.accessForums.code,
+      RolePermission.accessMessaging.code,
       RolePermission.enrollCourses.code,
       RolePermission.editOwnProfile.code,
       RolePermission.viewGrades.code,
@@ -184,6 +185,16 @@ GoRouter _router(String initialLocation) => GoRouter(
   ],
 );
 
+final _testRouterProvider = Provider.autoDispose.family<GoRouter, String>((
+  ref,
+  location,
+) {
+  ref.watch(authControllerProvider.select((auth) => auth.user?.id));
+  final router = _router(location);
+  ref.onDispose(router.dispose);
+  return router;
+});
+
 Future<void> _pumpShell(
   WidgetTester tester, {
   String location = '/feed',
@@ -201,8 +212,6 @@ Future<void> _pumpShell(
   addTearDown(tester.view.resetPhysicalSize);
   addTearDown(tester.view.resetDevicePixelRatio);
   LocaleSettings.setLocale(locale);
-  final router = _router(location);
-  addTearDown(router.dispose);
   await tester.pumpWidget(
     TranslationProvider(
       child: ProviderScope(
@@ -211,23 +220,25 @@ Future<void> _pumpShell(
             () => _FixtureAuth(_auth(role: role)),
           ),
         ],
-        child: MaterialApp.router(
-          theme: AppTheme.lightTheme,
-          darkTheme: AppTheme.darkTheme,
-          themeMode: themeMode,
-          routerConfig: router,
-          builder: (context, child) => Directionality(
-            textDirection: locale == AppLocale.ar
-                ? TextDirection.rtl
-                : TextDirection.ltr,
-            child: MediaQuery(
-              data: MediaQuery.of(context).copyWith(
-                textScaler: TextScaler.linear(textScale),
-                padding: EdgeInsets.only(bottom: bottomInset),
-                viewPadding: EdgeInsets.only(bottom: bottomInset),
-                viewInsets: EdgeInsets.only(bottom: keyboardInset),
+        child: Consumer(
+          builder: (context, ref, child) => MaterialApp.router(
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            themeMode: themeMode,
+            routerConfig: ref.watch(_testRouterProvider(location)),
+            builder: (context, child) => Directionality(
+              textDirection: locale == AppLocale.ar
+                  ? TextDirection.rtl
+                  : TextDirection.ltr,
+              child: MediaQuery(
+                data: MediaQuery.of(context).copyWith(
+                  textScaler: TextScaler.linear(textScale),
+                  padding: EdgeInsets.only(bottom: bottomInset),
+                  viewPadding: EdgeInsets.only(bottom: bottomInset),
+                  viewInsets: EdgeInsets.only(bottom: keyboardInset),
+                ),
+                child: child!,
               ),
-              child: child!,
             ),
           ),
         ),
@@ -339,7 +350,10 @@ void main() {
     expect(find.text('Academic Transcript'), findsOneWidget);
     expect(find.text('Operations'), findsNothing);
     expect(find.text('Support'), findsNothing);
-    expect(find.text('Dashboard'), findsNothing);
+    expect(
+      find.widgetWithText(NavigationDestination, 'Dashboard'),
+      findsOneWidget,
+    );
 
     await tester.tap(find.text('Course Registration'));
     await tester.pumpAndSettle();
@@ -384,11 +398,32 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(TabBar), findsNothing);
+    if (find.byType(HorusSidebar).evaluate().isNotEmpty) {
+      // Desktop shortcuts now have one canonical place inside Dashboard.
+      await tester.tap(find.byKey(const ValueKey('dashboard-disclosure')));
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const ValueKey('sidebar-/schedule-builder')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('sidebar-/advisor-approval')),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey('sidebar-/dean-assignment')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('university-operations')), findsNothing);
+    } else {
+      await _ensureWorkspaceSection(tester, 'university-operations');
+      expect(find.text('Operations'), findsOneWidget);
+    }
+    await tester.ensureVisible(find.text('Scheduling'));
     expect(find.text('Scheduling'), findsOneWidget);
-    await _ensureWorkspaceSection(tester, 'university-operations');
-    expect(find.text('Operations'), findsOneWidget);
-    expect(find.text('Scheduling'), findsOneWidget);
+    await tester.ensureVisible(find.text('Registration Requests'));
     expect(find.text('Registration Requests'), findsOneWidget);
+    await tester.ensureVisible(find.text('Advisor assignments'));
     expect(find.text('Advisor assignments'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Registration Requests'));
@@ -405,7 +440,15 @@ void main() {
 
     router.pop();
     await tester.pumpAndSettle();
-    expect(find.text('Operations'), findsOneWidget);
+    if (find.byType(HorusSidebar).evaluate().isNotEmpty) {
+      expect(
+        find.byKey(const ValueKey('sidebar-/dean-assignment')),
+        findsOneWidget,
+      );
+    } else {
+      expect(find.text('Operations'), findsOneWidget);
+    }
+    await tester.ensureVisible(find.text('Advisor assignments'));
     await tester.tap(find.text('Advisor assignments'));
     await tester.pumpAndSettle();
     expect(find.text('Advisor assignment destination'), findsOneWidget);
@@ -427,13 +470,23 @@ void main() {
     ) async {
       await _pumpShell(tester, location: '/university', width: widthCase.$1);
       await _ensureWorkspaceSection(tester, 'university-workspace');
-      expect(find.text('Academic records'), findsOneWidget);
       if (widthCase.$2 != null) {
+        expect(find.text('Academic records'), findsOneWidget);
         expect(find.byType(widthCase.$2!), findsOneWidget);
       } else {
         expect(find.byType(NavigationBar), findsNothing);
         expect(find.byType(NavigationRail), findsNothing);
         expect(find.byType(HorusSidebar), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('dashboard-disclosure')));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(
+          find.byKey(const ValueKey('sidebar-/transcript')),
+        );
+        expect(
+          find.byKey(const ValueKey('sidebar-/transcript')),
+          findsOneWidget,
+        );
+        expect(find.text('Academic records'), findsNothing);
       }
       expect(tester.takeException(), isNull);
     });
@@ -541,7 +594,7 @@ void main() {
         final context = tester.element(find.byType(widthCase.$2));
         expect(primaryNavigationOrder.map((item) => item.label(context)), [
           'Home',
-          'My workspace',
+          'Dashboard',
           'Courses',
           'Colleges',
           'Messages',
@@ -683,7 +736,7 @@ void main() {
   testWidgets(
     'selected workspace button returns a hidden destination to its root',
     (tester) async {
-      await _pumpShell(tester, location: '/conversations/abc');
+      await _pumpShell(tester, location: '/conversations');
       await tester.tap(find.byKey(const ValueKey('mobile-nav-/university')));
       await tester.pumpAndSettle();
       expect(
@@ -732,7 +785,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip(t.navigation.expand));
     await tester.pumpAndSettle();
-    expect(find.text('My workspace'), findsWidgets);
+    expect(find.text('Dashboard'), findsWidgets);
   });
 
   testWidgets('switching primary branches preserves the Feed branch state', (
@@ -765,6 +818,21 @@ void main() {
       tester,
     ) async {
       await _pumpShell(tester, location: entry.$1);
+      if (entry.$1 == '/conversations/abc') {
+        // Compact threads intentionally hide global navigation, while their
+        // underlying Messages branch must remain selected.
+        expect(find.byType(NavigationBar), findsNothing);
+        expect(find.text('Conversation abc'), findsOneWidget);
+        expect(
+          tester
+              .widget<StatefulNavigationShell>(
+                find.byType(StatefulNavigationShell),
+              )
+              .currentIndex,
+          entry.$2,
+        );
+        return;
+      }
       final navigationBar = tester.widget<NavigationBar>(
         find.byType(NavigationBar),
       );
@@ -803,16 +871,20 @@ void main() {
     expect(navigation.selectedIndex, HorusPrimaryDestination.feed.index);
   });
 
-  testWidgets('primary navigation never exposes a dashboard destination', (
-    tester,
-  ) async {
-    await _pumpShell(tester);
-    expect(find.text('Dashboard'), findsNothing);
-    expect(
-      tester.widget<NavigationBar>(find.byType(NavigationBar)).destinations,
-      hasLength(4),
-    );
-  });
+  testWidgets(
+    'primary navigation uses the approved Dashboard destination label',
+    (tester) async {
+      await _pumpShell(tester);
+      expect(
+        find.widgetWithText(NavigationDestination, 'Dashboard'),
+        findsOneWidget,
+      );
+      expect(
+        tester.widget<NavigationBar>(find.byType(NavigationBar)).destinations,
+        hasLength(4),
+      );
+    },
+  );
 
   testWidgets('Arabic RTL shell keeps the four approved destination labels', (
     tester,
@@ -854,13 +926,16 @@ void main() {
     );
   });
 
-  testWidgets('legacy control URL opens University, not a dashboard', (
+  testWidgets('legacy control URL opens the existing Dashboard route', (
     tester,
   ) async {
     await _pumpShell(tester, location: '/control');
     await _ensureWorkspaceSection(tester, 'university-workspace');
     expect(find.text('Academic'), findsOneWidget);
-    expect(find.text('Dashboard'), findsNothing);
+    expect(
+      find.widgetWithText(NavigationDestination, 'Dashboard'),
+      findsOneWidget,
+    );
     expect(
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
       primaryNavigationOrder.indexOf(HorusPrimaryDestination.university),

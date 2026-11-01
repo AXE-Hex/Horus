@@ -8,6 +8,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/config/supabase_client.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show SupabaseClient, AuthClientOptions;
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
@@ -90,6 +95,22 @@ Future<GoRouter> _pump(
   bool dark = true,
   bool messaging = true,
 }) async {
+  final client = (await tester.runAsync(
+    () async => SupabaseClient(
+      'http://127.0.0.1:1',
+      'fixture-key',
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
+      httpClient: MockClient(
+        (request) async => http.Response(
+          'false',
+          200,
+          request: request,
+          headers: {'content-type': 'application/json'},
+        ),
+      ),
+    ),
+  ))!;
+  addTearDown(client.dispose);
   final router = GoRouter(
     routes: [
       GoRoute(
@@ -108,9 +129,10 @@ Future<GoRouter> _pump(
     TranslationProvider(
       child: ProviderScope(
         overrides: [
+          supabaseClientProvider.overrideWithValue(client),
           authControllerProvider.overrideWith(
             () => FixtureAuth(
-              fixtureAuth(permissions: messaging ? {'forums.access'} : {}),
+              fixtureAuth(permissions: messaging ? {'messaging.access'} : {}),
             ),
           ),
         ],
