@@ -25,9 +25,7 @@ class HorusRouterShell extends ConsumerWidget {
     // Do not build protected route content from a stale/partial identity while
     // preserving the current navigation location for state restoration.
     if (auth.isLoading) {
-      return const Scaffold(
-        body: Center(child: CircularProgressIndicator()),
-      );
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
     }
     final shell = child is StatefulNavigationShell
         ? child as StatefulNavigationShell
