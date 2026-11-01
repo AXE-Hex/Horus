@@ -38,6 +38,36 @@ Sources: `chat_media_repository.dart`, `chat_outbox_provider.dart`, `chat_pendin
 
 Actual local Auth/API testing covers all 21 canonical roles. The 18 existing internal roles retain scoped discovery, conversations, presence and private media; direct/team/project content remains subject to actual membership. Guest, parent and recruiter remain denied internal messaging where no institutional relationship contract exists. No new Dean, administrator or universal messaging privilege was assigned. The full per-role outcomes are recorded in private local `media-role-results.json` evidence.
 
+### Verified per-role capabilities
+
+All rows below were exercised with real local Auth/API accounts plus Flutter authorization/route assertions. Browser interaction was exercised for representative student/professor fixtures, not separately for every title. "Allowed" means within the existing college/membership boundary; it never means access to unrelated conversations.
+
+| Canonical role | Messaging route / discovery / own history / Realtime | Presence and private media | Policy boundary |
+|---|---|---|---|
+| `rector` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `dean` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `department_head` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `assistant_hod` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `academic_coordinator` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `professor` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `lecturer` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `teaching_assistant` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `registrar_officer` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `academic_advisor` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `librarian` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `freshman` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `regular_student` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `student` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `class_representative` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `alumni` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `dorm_supervisor` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `security_officer` | Verified scoped allowed | Verified scoped allowed | Active profile, current role, college scope and conversation membership |
+| `guest` | Verified denied | Verified denied | Institutional relationship contract missing; no internal grant |
+| `parent` | Verified denied | Verified denied | Institutional relationship contract missing; no internal grant |
+| `recruiter` | Verified denied | Verified denied | Institutional relationship contract missing; no internal grant |
+
+No university-wide, multi-college or external relationship privilege is inferred from a title. Broader institutional delegation needs its own verified authorization contract.
+
 ## CI and controlled delivery
 
 - Pinned Flutter 3.47.6, Supabase CLI 2.121.0, Deno 2.9.6, Node 24.22.2, Java 17 and Ubuntu 24.04; external actions are SHA-pinned.

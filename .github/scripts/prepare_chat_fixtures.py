@@ -29,7 +29,8 @@ def api(path, body=None, method="POST"):
             payload = response.read()
     except urllib.error.HTTPError as error:
         try:
-            code = json.loads(error.read()).get("code", "unknown")
+            payload = json.loads(error.read())
+            code = payload.get("error_code", payload.get("code", "unknown"))
         except (ValueError, AttributeError):
             code = "unknown"
         print(f"Local fixture API failed: HTTP {error.code}, code {code}, endpoint {path.split('?')[0]}")
@@ -46,7 +47,7 @@ try:
     api("/rest/v1/colleges", [{"id": identifier, "code": f"CI-{run}-{index}", "name_en": f"Fictional CI College {index}", "name_ar": f"Fictional CI College {index}"} for index, identifier in enumerate(colleges)])
     api("/rest/v1/departments", [{"id": identifier, "college_id": colleges[index], "code": f"CI-D-{run}-{index}", "name_en": f"Fictional Department {index}", "name_ar": f"Fictional Department {index}"} for index, identifier in enumerate(departments)])
     for name, role in [("student", "regular_student"), ("professor", "professor"), ("ta", "teaching_assistant"), ("unrelated", "regular_student"), ("guest", "guest")]:
-        credential = {"email": f"ci-{name}-{run}@horus.local", "password": secrets.token_urlsafe(30)}
+        credential = {"email": f"ci-{name}-{run}@horus.local", "password": secrets.token_urlsafe(30) + "Aa9!"}
         user = api("/auth/v1/admin/users", {**credential, "email_confirm": True, "user_metadata": {"full_name": f"CI {name.title()}"}})
         created.append(user["id"])
         index = 1 if name == "unrelated" else 0
