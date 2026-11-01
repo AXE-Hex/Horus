@@ -227,7 +227,10 @@ String? redirectForAuthState(String location, AuthState authState) {
   }
 
   if (authState.isAuthenticated && authState.isLoading && !isPublic) {
-    return '/splash';
+    // Keep a restored route in place while the user's identity is revalidated.
+    // HorusRouterShell renders a blocking loading surface until auth resolves.
+    // Redirecting to /splash here would destroy the restored navigation stack.
+    return null;
   }
 
   if (authState.isAuthenticated && !isPublic && !authState.hasRole) {
