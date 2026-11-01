@@ -86,14 +86,23 @@ final routerProvider = Provider<GoRouter>((ref) {
 
   final shellRoutes = <RouteBase>[
     StatefulShellRoute.indexedStack(
-      builder: (context, state, navigationShell) => navigationShell,
+      pageBuilder: (context, state, navigationShell) => MaterialPage<void>(
+        restorationId: 'horus-primary-shell-page',
+        child: navigationShell,
+      ),
       restorationScopeId: 'horus-primary-shell',
       branches: horusPrimaryBranches,
     ),
     ...authenticatedOnboardingRoutes,
     ShellRoute(
-      builder: (context, state, child) =>
-          ProfileMoreWorkspaceShell(location: state.uri.path, child: child),
+      restorationScopeId: 'horus-profile-more-shell',
+      pageBuilder: (context, state, child) => MaterialPage<void>(
+        restorationId: 'horus-profile-more-page',
+        child: ProfileMoreWorkspaceShell(
+          location: state.uri.path,
+          child: child,
+        ),
+      ),
       routes: profileMoreRoutes,
     ),
     ..._routesOutsidePaths(homeRoutes, _profileMoreRoutePaths),
@@ -109,6 +118,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         const {'/language-selection', '/theme-selection'}.contains(route.path),
   );
   final router = GoRouter(
+    restorationScopeId: 'horus-router',
     initialLocation: '/splash',
     refreshListenable: authNotifier,
     redirect: (context, state) =>
@@ -116,11 +126,14 @@ final routerProvider = Provider<GoRouter>((ref) {
     routes: [
       ...authRoutes,
       ShellRoute(
-        builder: (context, state, child) =>
-            _SettingsOnboardingCompatibilityShell(
-              location: state.uri.path,
-              child: child,
-            ),
+        restorationScopeId: 'horus-settings-onboarding-shell',
+        pageBuilder: (context, state, child) => MaterialPage<void>(
+          restorationId: 'horus-settings-onboarding-page',
+          child: _SettingsOnboardingCompatibilityShell(
+            location: state.uri.path,
+            child: child,
+          ),
+        ),
         routes: signedInSettingsCompatibilityRoutes.toList(growable: false),
       ),
       ...publicOnboardingRoutes.where(
@@ -132,8 +145,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             }.contains(route.path),
       ),
       ShellRoute(
-        builder: (context, state, child) =>
-            HorusRouterShell(location: state.uri.path, child: child),
+        restorationScopeId: 'horus-authenticated-shell',
+        pageBuilder: (context, state, child) => MaterialPage<void>(
+          restorationId: 'horus-authenticated-shell-page',
+          child: HorusRouterShell(location: state.uri.path, child: child),
+        ),
         routes: shellRoutes,
       ),
     ],
