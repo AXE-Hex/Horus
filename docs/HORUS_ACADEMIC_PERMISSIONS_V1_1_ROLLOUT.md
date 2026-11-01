@@ -1,4 +1,4 @@
-# HORUS — Scoped Academic Permissions and App Continuity (Revision 1.1)
+# HORUS — Scoped Academic Permissions and App Continuity (Revision 1.2)
 
 **Status:** Implementation roadmap; NOT a claim that all permissions exist or are deployed. This branch includes a focused navigation-restoration patch. Academic/administrative grants remain pending schema/RPC/RLS implementation and local verification.
 
@@ -53,3 +53,62 @@ Required device verification: switch apps and return; background 2+ minutes; And
 - Passing positive/negative pgTAP, Flutter auth/router, widget and real-device integration checks is mandatory before claiming completion.
 - The separate technical/security administrator app remains entirely out of scope.
 - **Current progress:** navigation-restoration source changes proposed; entire authorization migration and Dean UI remain **NOT IMPLEMENTED**. Do not mark their checklist boxes done until real code/tests prove them.
+
+---
+
+## Revision 1.2 — eight operational modules
+
+**Specification status:** Proposed, NOT implemented. Preserve all 140 nominal labels, 28 domains, original 443 permission keys and 10 previously proposed posts/groups keys. These eight features are separate operational contracts, NOT eight new superroles or automatic grants.
+
+### 1. Permission templates (AUTH-12.01)
+
+Versioned candidate bundles for instructor course delivery, TA section delivery, faculty social posting, approved official announcements, official course group management, department operations, academic advising and student self-service policy. Every template item has a canonical permission key, eligible assignment, bounded resource scope, authority source, approval requirement and maximal term. Templates are proposals, not entitlements. Granting requires verifying recipient eligibility, specific resource, Dean's grantable allowlist and independent approval where necessary. Template changes must not change already-issued grants. Bulk templates must validate each beneficiary independently and never include an unrestricted grant-all option.
+
+### 2. Temporary permissions (AUTH-12.02)
+
+A scoped grant has server-side UTC validity from/start and strictly-before end, explicit authority provenance, beneficiary, exact action and resource, optional parent delegation, purpose, approval and audit trail. Choose bounded periods such as one session, one day, one week or through academic term, only within verified per-key policies. Revocation, expiry, suspension or termination of a required appointment/delegation blocks the NEXT server-side operation even when the UI is offline or realtime has not arrived. Renewal requires a new reviewable decision, not untracked extending of an expired row. Preserve historical grant events.
+
+### 3. Request a permission (AUTH-12.03)
+
+Instructor, TA and other eligible people may request a precise capability or template for faculty/department/course/section with reason and requested duration. The server resolves the competent reviewer from official authority; user-supplied dean/faculty data cannot override that. Request states: Draft, Submitted, Needs Information, Under Review, Approved, Rejected, Withdrawn and Expired. An APPROVED request is NOT a usable permission until an atomic issue transaction checks current eligibility, scope, time, conflicts and source approval and creates an auditable grant. Block self-approval, duplicate open requests, replayed issuance and privilege widening. Notify requesters and reviewers with privacy-safe localized summaries only.
+
+### 4. Audience management (AUTH-12.04)
+
+Distinguish social posts from official announcements, and content authorship from publication rights. Allowed recipient scopes: own profile, selected members, study group, course offering, section, department, faculty, and university-wide ONLY with separately verified institutional authority. Validate each audience resource ancestry and viewer membership on server. A social posts permission cannot become official announcement publishing by setting an announcement type or forged sender name. Official publish approval binds the CONTENT revision, AUDIENCE revision, scope and time window; widening or changing either revision requires new approval. Maintain publication recipient snapshots for audit/delivery without granting permanent future reads. Recheck scheduled delivery and Storage/Realtime permissions.
+
+### 5. Conflict of interest / separation of duties (AUTH-12.05)
+
+A versioned, verified conflict rules registry applies to individual transactions regardless of the user's many titles. Block self-approval of grants, high-risk grade correction, scholarship/refund, independent appeals and other reserved operations. Council chair cannot independently adopt a council resolution; confirm eligibility, quorum, votes and abstentions. If formal academic policy demands independent approval of an official announcement, do not allow its author to approve it. Re-evaluate conflicts at final commit, not only the initial UI preview. Store minimal restricted conflict evidence; denial reasons cannot expose another person's private relationship.
+
+### 6. Business continuity and succession (AUTH-12.06)
+
+Separate office mandate, personal delegation, resource assignment and pending business cases. On Dean, Head, Instructor or TA departure/leave/suspension, show impact, obtain verified acting/successor appointment and issue NEW bounded permissions. Transfer only authorized operational cases and queues; preserve original authorship, decisions, grade history and audit. Never migrate predecessor's personal grants, notes, private messages or sensitive drafts into successor account. An orphaned reserved approval remains blocked until a qualified decision maker exists. Revalidate any queued or scheduled action immediately before execution.
+
+### 7. Permission simulation / Access Preview (AUTH-12.07)
+
+Read-only What-If view of Before/After effective permissions for a beneficiary and precisely scoped resources. Deans can simulate staff within their competent faculty; users can inspect their own permissions. Run the SAME server-side access evaluator with writes disabled; check active assignment, grant/delegation ancestry, timeframe, conflict rules, approval need, audience and real resource ancestry. Return allowed/denied/requires-review/future/conditional with safely redacted explanations. A simulation is NOT a grant/approval/token, and real issuance repeats all checks transactionally so a stale preview cannot escalate.
+
+### 8. Secure unsent drafts (AUTH-12.08)
+
+Draftable screens: ordinary posts, announcements, materials/assignments, projects/tasks, message composers, academic notes and access requests, according to actual existing features. Separate unsent/local draft from submitted/cloud state. Save drafts in an approved encrypted local store or platform secure storage with account+domain+resource+composer+schema isolation; DO NOT write private chat/student cases into plaintext SharedPreferences, logs or notifications. On resume/process recreation, revalidate session and resource membership then offer restore/discard; never auto-send. Keep unsent draft through network failure and clear only after idempotent confirmed server commit. Handle stale attachments, cross-device conflicts, retention limits, quota, encryption errors and account switch/logout cleanup. Cross-device sync requires separate explicit design approval.
+
+### Architecture, UX, testing and rollout
+
+Reuse existing Faculty Access Management within University/Faculty (no new main tab), with Template Library, Requests, Active/Expiring Grants, Approvals, Audience Preview, Conflicts, Handover, Access Simulation, and current-user Drafts under Profile/More. Keep instructor/TA/student journeys accessible from their existing screens. Material 3 adaptive layouts, Slang ar/en, RTL/LTR, light/dark, Back, loading/error/empty and accessible status states. Maintain one authoritative server permission engine enforced by Supabase RLS, RPC, Storage and Realtime; client capability projections only guide UI and must be invalidated when necessary. Follow ongoing BLoC/Cubit migration without duplicating sources of authority.
+
+Candidate server models, after inspecting existing schema: versioned permission_templates/items, scoped permission_grants, permission_requests/decisions, policy-bound audience/publication revisions, conflict rule versions/decisions, acting/handover events and immutable audit records; owner-isolated DraftRepository for client persistence. No hosted Supabase changes, role assignment mutations, production deployment or release before explicit authorization and verified local tests.
+
+**Acceptance checklist** (all pending until implemented and tested):
+- [ ] AUTH-12.01 Template library, eligibility, immutable versions, no auto-grants
+- [ ] AUTH-12.02 Temporary grants, expiry, renew, revoke, delegated ancestry
+- [ ] AUTH-12.03 Requests, independent review, atomic issuance and notifications
+- [ ] AUTH-12.04 Scoped posts, official announcements and revision-bound audience
+- [ ] AUTH-12.05 Protected conflict/SoD policies across grades, access, appeals, finance, councils
+- [ ] AUTH-12.06 Acting appointments, audited handover and predecessor revocation
+- [ ] AUTH-12.07 Read-only simulations using authoritative policy engine
+- [ ] AUTH-12.08 Per-user encrypted draft persistence/recovery and safe cleanup
+- [ ] AUTH-12.09 UI integration / localization / accessibility / responsive behavior
+- [ ] AUTH-12.10 pgTAP/RLS/RPC/Storage/Realtime, Flutter and real-device tests
+- [ ] AUTH-12.11 Controlled migration/backfill, secure rollback and documentation
+
+**Critical end-to-end tests:** Dean grants TA one-week faculty social-post right with no official announcement right; TA requests limited group creation; revoked/expired authority denies direct RPC despite stale UI; approved content cannot be sent to widened audience; author cannot approve own sensitive decision; successor has no predecessor personal rights; student restores own unsent group message after process death but another account never sees it. Only real verified tests may close these items.
