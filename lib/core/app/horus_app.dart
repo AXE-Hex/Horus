@@ -19,6 +19,9 @@ class HorusApp extends ConsumerWidget {
     final locale = TranslationProvider.of(context).locale.flutterLocale;
 
     return MaterialApp.router(
+      // Restore navigation after Android/iOS recreates the app process.
+      // This does not persist sensitive auth state or guarantee OS process survival.
+      restorationScopeId: 'horus-app',
       title: 'Horus',
       theme: AppTheme.lightThemeFor(locale),
       darkTheme: AppTheme.darkThemeFor(locale),

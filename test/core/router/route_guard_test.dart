@@ -442,6 +442,25 @@ void main() {
     },
   );
 
+  test('preserves protected navigation during signed-in identity refresh', () {
+    final ready = _authenticatedState(permissions: {'courses.enroll'});
+    final refreshing = ready.copyWith(isLoading: true);
+    expect(redirectForAuthState('/courses', refreshing), isNull);
+    expect(redirectForAuthState('/courses/course-1', refreshing), isNull);
+    expect(
+      redirectForAuthState(
+        '/courses',
+        AuthState(user: ready.user, isLoading: true),
+      ),
+      isNull,
+    );
+    expect(
+      redirectForAuthState('/courses', ready.copyWith(permissionCodes: {})),
+      '/access-pending',
+    );
+    expect(redirectForAuthState('/courses', const AuthState()), '/login');
+  });
+
   test('public routes do not form redirects for signed-out users', () {
     for (final route in publicRoutes) {
       if (route == '/splash') continue;
