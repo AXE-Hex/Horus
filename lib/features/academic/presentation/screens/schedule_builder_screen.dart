@@ -594,10 +594,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
           );
     return isGlass
         ? GlassScaffold(body: page)
-        : HorusPageScaffold(
-            applyPagePadding: false,
-            body: page,
-          );
+        : HorusPageScaffold(applyPagePadding: false, body: page);
   }
 
   Widget _builderTab(bool isGlass, Color fg) => ListView(

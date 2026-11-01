@@ -146,6 +146,7 @@ jobs:
             --dart-define="HORUS_LOCAL_STATUS_FILE=$HORUS_CI_STATE/status.json" \
             --dart-define="HORUS_LOCAL_CREDENTIALS_FILE=$HORUS_CI_STATE/fixtures/credentials.json" \
             --dart-define="HORUS_MESSAGING_ROLE_RESULTS=$HORUS_CI_STATE/role-results.json" \
+            --dart-define="HORUS_LOCAL_DATABASE_CONTAINER=supabase_db_HorusCI" \
             tool/verification/messaging_all_roles_contract_test.dart \
             tool/verification/messaging_presence_privacy_contract_test.dart \
             tool/verification/messaging_features_contract_test.dart \
@@ -163,6 +164,16 @@ jobs:
             ${{ runner.temp }}/horus-ci/role-results.json
             ${{ runner.temp }}/horus-ci/browser-evidence/
           if-no-files-found: error
+          retention-days: 7
+      - name: Retain sanitized failure evidence
+        if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: local-verification-failure-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/horus-ci/role-results.json
+            ${{ runner.temp }}/horus-ci/browser-evidence/
+          if-no-files-found: warn
           retention-days: 7
       - name: Stop disposable backend
         if: always()

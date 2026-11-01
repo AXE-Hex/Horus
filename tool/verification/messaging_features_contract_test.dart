@@ -1,3 +1,4 @@
+import 'local_messaging_database.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -343,7 +344,7 @@ void main() {
       addTearDown(() async {
         final cleanup = await Process.run('docker', [
           'exec',
-          'supabase_db_HorusRegression',
+          localMessagingDatabaseContainer,
           'psql',
           '-U',
           'postgres',

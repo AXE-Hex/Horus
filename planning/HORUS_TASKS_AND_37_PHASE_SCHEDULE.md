@@ -8593,3 +8593,6 @@ Detailed evidence and operational limitations: `docs/audits/HORUS_PRESENCE_MEDIA
 
 
 Final local delivery-candidate checks: independent replay of the exact staged 49 migrations passed 898 assertions across 23 committed SQL suites, with schema lint clean. The separate 906-assertion/24-suite working-tree replay includes unrelated local staff-scheduling work and is not conflated with the Git delivery inventory. Final changed-component checks: 19 passed; formatting, analysis, custom lint and resource parity pass. Real browser image/virtual-voice/video flows pass with zero runtime exceptions. Actual generated Auth output corrects the discovered stale hash. GitHub delivery remains pending until remote confirmation.
+
+
+GitHub delivery checkpoint: backend commit `cfaab57`, client/platform commit `f914181`, and CI/evidence commit `1384788` were pushed to `feat/messaging-presence-media-ci`; draft PR https://github.com/AXE-Hex/Horus/pull/25 is open against main and mergeable. The first remote run (41344443023) passed Web and Security. It exposed one committed-version formatter issue and two hardcoded test-cleanup container references; these are corrected without changing assertions or unrelated working-tree timetable edits. The corrected gate must pass before merge; follow the PR's current checks for live status. No hosted deployment or merge occurred.

@@ -1,3 +1,4 @@
+import 'local_messaging_database.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/widgets.dart';
@@ -90,7 +91,7 @@ void main() {
           }
           final cleanup = await Process.run('docker', [
             'exec',
-            'supabase_db_HorusRegression',
+            localMessagingDatabaseContainer,
             'psql',
             '-U',
             'postgres',

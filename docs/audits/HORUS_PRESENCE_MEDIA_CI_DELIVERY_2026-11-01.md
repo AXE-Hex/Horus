@@ -2,9 +2,9 @@
 
 ## Status and scope
 
-Local core presence/media implementation is verified; operational configuration and delivery are in progress on `feat/messaging-presence-media-ci`. No hosted Supabase changes or production deployment have been performed. GitHub delivery is not yet complete. The canonical tracker remains `planning/HORUS_TASKS_AND_37_PHASE_SCHEDULE.md`.
+Local core presence/media implementation is verified; operational configuration and delivery are in progress on `feat/messaging-presence-media-ci`. No hosted Supabase changes or production deployment have been performed. The branch is pushed and [draft PR #25](https://github.com/AXE-Hex/Horus/pull/25) is open; remote verification is being corrected and observed. The canonical tracker remains `planning/HORUS_TASKS_AND_37_PHASE_SCHEDULE.md`.
 
-The original dirty checkout was preserved before implementation using a private tracked patch and source hashes. Delivery is being verified independently from a staged-source export so unrelated academic work does not become an implicit compilation dependency. Existing messaging/navigation work required by this feature is included as a dependency; unrelated catalog, timetable and task-package changes remain outside the delivery candidate. Four previously unchanged Dart files received formatter-only corrections required by the CI formatting gate.
+The original dirty checkout was preserved before implementation using a private tracked patch and source hashes. Delivery is being verified independently from a staged-source export so unrelated academic work does not become an implicit compilation dependency. Existing messaging/navigation work required by this feature is included as a dependency; unrelated catalog, timetable and task-package changes remain outside the delivery candidate. Previously unchanged Dart files received formatter-only corrections required by the CI formatting gate.
 
 ## Implemented contracts
 
@@ -89,3 +89,8 @@ A concurrent multi-suite API run failed because the privacy suite temporarily ch
 Recovery is forward-compatible: default presence settings leave Invisible off; legacy text operations remain available when new capabilities are absent. Do not drop privacy tables or reveal previously hidden acknowledgements as a rollback shortcut. Pause new media controls/processing while retaining private objects and ledger history if an operational incident requires containment. Production recovery must be approved and preserve existing conversations, report holds and user data.
 
 References: [OSV batch API](https://google.github.io/osv.dev/post-v1-querybatch/), [OSV ecosystem schema](https://ossf.github.io/osv-schema/). Implementation and verification claims above are based on the checked-out source and recorded local results, not these documentation pages.
+
+
+## GitHub delivery checkpoint
+
+Implementation commits `cfaab57` and `f914181`, followed by CI/evidence commit `1384788`, are on the pushed feature branch. PR #25 is open and mergeable; it remains a draft during verification. Initial remote run 41344443023 passed Web/Security and the backend SQL/Edge/21-role scenarios, but failed formatting and two fixture-cleanup assertions. The committed schedule-builder version is now formatted independently of unrelated local changes, and cleanup selects an allowlisted test database through `HORUS_LOCAL_DATABASE_CONTAINER`. The two affected real integration tests pass locally with their original assertions. Current remote results are authoritative in the PR checks; no merge, hosted migration or production release is claimed.
