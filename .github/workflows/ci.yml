@@ -187,6 +187,10 @@ jobs:
       - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
         with:
           persist-credentials: false
+      - name: Prepare disposable Android runner capacity
+        env:
+          HORUS_RUNNER_ENVIRONMENT: ${{ runner.environment }}
+        run: sudo --preserve-env=GITHUB_ACTIONS,HORUS_RUNNER_ENVIRONMENT python3 .github/scripts/prepare_android_runner.py
       - uses: actions/setup-java@dded0888837ed1f317902acf8a20df0ad188d165
         with:
           distribution: temurin
