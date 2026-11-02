@@ -1,3 +1,6 @@
+import 'package:horus/core/theme/horus_theme_extensions.dart';
+import 'package:horus/core/i18n/schedule_labels.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'dart:async';
 
 import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
@@ -199,7 +202,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
       setState(() {
         _error = error is AppException
             ? error.message
-            : 'Registration could not be loaded. Try again.';
+            : t.ui.registration.registration_could_not_be_loaded_try_again;
         _loading = false;
       });
     }
@@ -236,7 +239,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
       setState(
         () => _error = error is AppException
             ? error.message
-            : 'Registration details could not be refreshed.',
+            : t.ui.registration.registration_details_could_not_be_refreshed,
       );
     }
   }
@@ -275,14 +278,19 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         _reviewing = false;
       });
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Registration confirmed and locked.')),
+        SnackBar(
+          content: Text(t.ui.registration.registration_confirmed_and_locked),
+        ),
       );
     } catch (error) {
       if (!mounted) return;
       setState(() {
         _error = error is AppException
             ? error.message
-            : 'Registration could not be completed. Refresh and review your selection.';
+            : t
+                  .ui
+                  .registration
+                  .registration_could_not_be_completed_refresh_and_review_your;
       });
       await _refreshTimetableAndWindow();
     } finally {
@@ -362,19 +370,21 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   String _windowLabel() {
     final status = _status;
     if (status == null || status.status == 'unconfigured') {
-      return 'Registration schedule is not configured.';
+      return t.ui.registration.registration_schedule_is_not_configured;
     }
     if (status.status == 'closed' ||
         (_estimatedServerNow?.isAfter(
               status.registrationClosesAt ?? DateTime(1),
             ) ??
             false)) {
-      return 'Registration Closed';
+      return t.ui.registration.registration_closed;
     }
     if (!_priorityOpen) {
-      return 'Priority registration opens in ${_remaining(status.priorityOpensAt)}';
+      return t.ui.formats.priority_opens_in(
+        value: (_remaining(status.priorityOpensAt)).toString(),
+      );
     }
-    return 'Registration Open';
+    return t.ui.registration.registration_open;
   }
 
   @override
@@ -397,7 +407,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           sliver: SliverToBoxAdapter(
             child: Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 960),
+                constraints: const BoxConstraints(),
                 child: _loading
                     ? const Padding(
                         padding: EdgeInsets.all(52),
@@ -407,7 +417,10 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                     ? _messageCard(_error!, isGlass, retry: _load)
                     : _registered
                     ? _messageCard(
-                        'Your registration is confirmed and locked for this semester.',
+                        t
+                            .ui
+                            .registration
+                            .your_registration_is_confirmed_and_locked_for_this_semester,
                         isGlass,
                         icon: LucideIcons.lockKeyhole,
                       )
@@ -427,7 +440,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     final status = _status;
     final group = _selectedGroup;
     final section = _selectedSection;
-    final fg = isGlass ? Colors.white : Theme.of(context).colorScheme.onSurface;
+    final fg = isGlass
+        ? AppColors.white
+        : Theme.of(context).colorScheme.onSurface;
     final selectedIdList = _selectedCourseIds.toList(growable: false);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -435,14 +450,19 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         _statusCard(isGlass, fg),
         if (_error != null) _inlineError(_error!, isGlass),
         const SizedBox(height: 16),
-        _sectionTitle('Choose courses', isGlass),
+        _sectionTitle(t.ui.registration.choose_courses, isGlass),
         for (final course in _courses) _courseCard(course, isGlass, isArabic),
         if (_groups.isNotEmpty) ...[
           const SizedBox(height: 14),
-          _sectionTitle('One group for all selected courses', isGlass),
+          _sectionTitle(
+            t.ui.registration.one_group_for_all_selected_courses,
+            isGlass,
+          ),
           DropdownButtonFormField<String>(
             initialValue: _groupId,
-            decoration: const InputDecoration(labelText: 'Main Group'),
+            decoration: InputDecoration(
+              labelText: t.ui.schedule_builder.main_group,
+            ),
             items: _groups
                 .map((g) => DropdownMenuItem(value: g.id, child: Text(g.name)))
                 .toList(),
@@ -451,7 +471,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           const SizedBox(height: 10),
           DropdownButtonFormField<String>(
             initialValue: _sectionId,
-            decoration: const InputDecoration(labelText: 'Section'),
+            decoration: InputDecoration(labelText: t.enrollment.section),
             items: (group?.sections ?? const [])
                 .map(
                   (s) => DropdownMenuItem(
@@ -469,39 +489,50 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           if (section != null) ...[
             const SizedBox(height: 8),
             _line(
-              '$_availableSeats seats remaining',
+              t.ui.formats.remaining_seats(value: (_availableSeats).toString()),
               isGlass,
               icon: LucideIcons.users,
-              color: _availableSeats == 0 ? Colors.redAccent : null,
+              color: _availableSeats == 0
+                  ? HorusSemanticColors.of(context).danger
+                  : null,
             ),
           ],
         ],
         const SizedBox(height: 16),
         _line(
-          'Selected credits: $_selectedCredits / ${status?.maximumCredits ?? '—'} (minimum 9)',
+          t.ui.formats.selected_credits(
+            value1: (_selectedCredits).toString(),
+            value2: (status?.maximumCredits ?? '—').toString(),
+          ),
           isGlass,
           icon: LucideIcons.bookOpen,
         ),
         const SizedBox(height: 16),
-        _sectionTitle('Live timetable preview', isGlass),
+        _sectionTitle(t.ui.registration.live_timetable_preview, isGlass),
         if (_selectedCourseIds.isEmpty)
           _line(
-            'Select courses to preview the timetable.',
+            t.ui.registration.select_courses_to_preview_the_timetable,
             isGlass,
             icon: LucideIcons.calendarDays,
           )
         else if (_timetable.isEmpty)
           _line(
-            'No published timetable is available for this combination yet.',
+            t
+                .ui
+                .registration
+                .no_published_timetable_is_available_for_this_combination_yet,
             isGlass,
             icon: LucideIcons.calendarDays,
-            color: Colors.amber,
+            color: AppColors.gold500,
           )
         else
           ..._timetable.map((row) => _timetableCard(row, isGlass, isArabic)),
         if (_timetableConflict)
           _inlineError(
-            'Published timetable conflict. Registration is blocked; contact academic affairs.',
+            t
+                .ui
+                .registration
+                .published_timetable_conflict_registration_is_blocked_contact_academic_affairs,
             isGlass,
           ),
         const SizedBox(height: 20),
@@ -517,7 +548,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
               ? null
               : () => setState(() => _reviewing = true),
           icon: const Icon(LucideIcons.clipboardCheck),
-          label: const Text('Review registration'),
+          label: Text(t.ui.registration.review_registration),
         ),
         if (selectedIdList.isNotEmpty &&
             status != null &&
@@ -526,7 +557,10 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
-              'Confirmation is locked until the server-authorized priority window opens.',
+              t
+                  .ui
+                  .registration
+                  .confirmation_is_locked_until_the_server_authorized_priority_window,
               textAlign: TextAlign.center,
               style: TextStyle(color: fg.withValues(alpha: .65)),
             ),
@@ -551,40 +585,57 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _sectionTitle('Review before confirming', isGlass),
+        _sectionTitle(t.ui.registration.review_before_confirming, isGlass),
         _statusCard(
           isGlass,
-          isGlass ? Colors.white : Theme.of(context).colorScheme.onSurface,
+          isGlass ? AppColors.white : Theme.of(context).colorScheme.onSurface,
         ),
         _line(
-          'Semester: ${_semesterCode ?? '—'}',
+          t.ui.formats.semester_label(value: (_semesterCode ?? '—').toString()),
           isGlass,
           icon: LucideIcons.calendar,
         ),
         _line(
-          'Main Group: ${group?.name ?? '—'}  •  Section: ${section?.name ?? '—'}',
+          t.ui.formats.selected_group_section(
+            value1: (group?.name ?? '—').toString(),
+            value2: (section?.name ?? '—').toString(),
+          ),
           isGlass,
           icon: LucideIcons.users,
         ),
         _line(
-          'Allowed credits: 9–${status?.maximumCredits ?? '—'}  •  Selected: $_selectedCredits',
+          t.ui.formats.allowed_credits(
+            value1: (status?.maximumCredits ?? '—').toString(),
+            value2: (_selectedCredits).toString(),
+          ),
           isGlass,
           icon: LucideIcons.bookOpen,
         ),
         _line(
-          'Capacity: $_registeredCount/$_sectionCapacity  •  $_availableSeats seats remaining',
+          t.ui.formats.capacity_remaining(
+            value1: (_registeredCount).toString(),
+            value2: (_sectionCapacity).toString(),
+            value3: (_availableSeats).toString(),
+          ),
           isGlass,
           icon: LucideIcons.users,
         ),
         const SizedBox(height: 12),
         for (final course in _selectedCourses)
           _line(
-            '${course.code} — ${isArabic ? (course.nameAr ?? course.name) : course.name} (${course.credits} cr) · ${group?.name}/${section?.name}',
+            t.ui.formats.course_registration_summary(
+              value1: (course.code).toString(),
+              value2: (isArabic ? (course.nameAr ?? course.name) : course.name)
+                  .toString(),
+              value3: (course.credits).toString(),
+              value4: (group?.name).toString(),
+              value5: (section?.name).toString(),
+            ),
             isGlass,
             icon: LucideIcons.bookOpen,
           ),
         const SizedBox(height: 14),
-        _sectionTitle('Weekly timetable', isGlass),
+        _sectionTitle(t.ui.registration.weekly_timetable, isGlass),
         for (final row in _timetable) _timetableCard(row, isGlass, isArabic),
         if (_error != null) _inlineError(_error!, isGlass),
         const SizedBox(height: 18),
@@ -595,7 +646,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                 onPressed: _confirming
                     ? null
                     : () => setState(() => _reviewing = false),
-                child: const Text('Back to edit'),
+                child: Text(t.ui.registration.back_to_edit),
               ),
             ),
             const SizedBox(width: 12),
@@ -609,7 +660,11 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                         child: CircularProgressIndicator(strokeWidth: 2),
                       )
                     : const Icon(LucideIcons.lockKeyhole),
-                label: Text(_confirming ? 'Confirming…' : 'Confirm and lock'),
+                label: Text(
+                  _confirming
+                      ? t.ui.registration.confirming
+                      : t.ui.registration.confirm_and_lock,
+                ),
               ),
             ),
           ],
@@ -619,10 +674,13 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
             padding: const EdgeInsets.only(top: 10),
             child: Text(
               _priorityOpen
-                  ? 'Resolve the credit, capacity, or timetable requirement before confirmation.'
+                  ? t
+                        .ui
+                        .registration
+                        .resolve_the_credit_capacity_or_timetable_requirement_before_confirmation
                   : _windowLabel(),
               textAlign: TextAlign.center,
-              style: const TextStyle(color: Colors.amber),
+              style: const TextStyle(color: AppColors.gold500),
             ),
           ),
       ],
@@ -634,7 +692,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     final open = _priorityOpen;
     final end = status?.registrationClosesAt?.toLocal();
     final start = status?.priorityOpensAt?.toLocal();
-    final stateColor = open ? Colors.greenAccent : Colors.amber;
+    final stateColor = open
+        ? HorusSemanticColors.of(context).success
+        : AppColors.gold500;
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: GlassContainer(
@@ -664,27 +724,29 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
               ),
               const SizedBox(height: 10),
               _compactLine(
-                'Your GPA',
+                t.ui.registration.your_gpa,
                 status?.cumulativeGpa?.toStringAsFixed(2) ??
-                    'Pending publication',
+                    t.ui.registration.pending_publication,
                 foreground,
               ),
               _compactLine(
-                'Priority tier',
+                t.ui.registration.priority_tier,
                 status?.priorityTier == null
                     ? '—'
-                    : 'Tier ${status!.priorityTier}',
+                    : t.ui.formats.priority_tier(
+                        value: (status!.priorityTier).toString(),
+                      ),
                 foreground,
               ),
               _compactLine(
-                'Opens',
+                t.ui.registration.opens,
                 start == null
                     ? '—'
                     : TimeOfDay.fromDateTime(start).format(context),
                 foreground,
               ),
               _compactLine(
-                'Closes',
+                t.ui.registration.closes,
                 end == null ? '—' : TimeOfDay.fromDateTime(end).format(context),
                 foreground,
               ),
@@ -698,13 +760,15 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   Widget _courseCard(Course course, bool isGlass, bool isArabic) {
     final locked = _prerequisiteLocks[course.id] == true;
     final selected = _selectedCourseIds.contains(course.id);
-    final fg = isGlass ? Colors.white : Theme.of(context).colorScheme.onSurface;
+    final fg = isGlass
+        ? AppColors.white
+        : Theme.of(context).colorScheme.onSurface;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: GlassContainer(
         borderRadius: BorderRadius.circular(16),
         child: Material(
-          color: Colors.transparent,
+          color: AppColors.transparent,
           child: CheckboxListTile(
             value: selected,
             onChanged: locked || _registered
@@ -718,24 +782,28 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${course.credits} credit hours',
+                  t.ui.formats.credit_hours(value: (course.credits).toString()),
                   style: TextStyle(color: fg.withValues(alpha: .7)),
                 ),
                 if (locked)
                   ...(_missingPrerequisites[course.id] ?? []).map(
                     (p) => Text(
-                      '🔒 Required: ${p.code} — ${isArabic ? (p.nameAr ?? p.nameEn) : p.nameEn}',
-                      style: const TextStyle(color: Colors.amber),
+                      t.ui.formats.prerequisite_required(
+                        value1: (p.code).toString(),
+                        value2: (isArabic ? (p.nameAr ?? p.nameEn) : p.nameEn)
+                            .toString(),
+                      ),
+                      style: const TextStyle(color: AppColors.gold500),
                     ),
                   ),
               ],
             ),
             secondary: Icon(
               locked ? LucideIcons.lockKeyhole : LucideIcons.bookOpen,
-              color: locked ? Colors.amber : fg,
+              color: locked ? AppColors.gold500 : fg,
             ),
             activeColor: isGlass
-                ? Colors.white
+                ? AppColors.white
                 : Theme.of(context).colorScheme.primary,
           ),
         ),
@@ -768,14 +836,18 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         borderRadius: BorderRadius.circular(14),
         child: ListTile(
           leading: const Icon(LucideIcons.calendarClock),
-          title: Text('$name · ${row['schedule_type'] ?? 'class'}'),
+          title: Text('$name · ${scheduleActivityLabel(row['schedule_type'])}'),
           subtitle: Text(
             [
-              '${row['day'] ?? ''}  ${_time(row['start_time'])}–${_time(row['end_time'])}',
+              '${scheduleDayLabel(row['day'])}  ${_time(row['start_time'])}–${_time(row['end_time'])}',
               if ((professor['full_name'] as String?)?.isNotEmpty == true)
-                'Professor: ${professor['full_name']}',
+                t.ui.formats.professor_name(
+                  value: (professor['full_name']).toString(),
+                ),
               if ((ta['full_name'] as String?)?.isNotEmpty == true)
-                'TA: ${ta['full_name']}',
+                t.ui.formats.teaching_assistant_name(
+                  value: (ta['full_name']).toString(),
+                ),
               if (room.isNotEmpty) room,
             ].join('\n'),
           ),
@@ -813,7 +885,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
       style: GoogleFonts.outfit(
         fontSize: 18,
         fontWeight: FontWeight.bold,
-        color: isGlass ? Colors.white : Theme.of(context).colorScheme.onSurface,
+        color: isGlass
+            ? AppColors.white
+            : Theme.of(context).colorScheme.onSurface,
       ),
     ),
   );
@@ -832,7 +906,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                 color:
                     color ??
                     (isGlass
-                        ? Colors.white
+                        ? AppColors.white
                         : Theme.of(context).colorScheme.onSurface),
               ),
             ),
@@ -844,11 +918,16 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     margin: const EdgeInsets.only(bottom: 12),
     padding: const EdgeInsets.all(12),
     decoration: BoxDecoration(
-      color: Colors.red.withValues(alpha: .12),
+      color: HorusSemanticColors.of(context).danger.withValues(alpha: .12),
       borderRadius: BorderRadius.circular(12),
-      border: Border.all(color: Colors.redAccent.withValues(alpha: .45)),
+      border: Border.all(
+        color: HorusSemanticColors.of(context).danger.withValues(alpha: .45),
+      ),
     ),
-    child: Text(text, style: const TextStyle(color: Colors.redAccent)),
+    child: Text(
+      text,
+      style: TextStyle(color: HorusSemanticColors.of(context).danger),
+    ),
   );
 
   Widget _messageCard(
@@ -866,7 +945,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
           const SizedBox(height: 14),
           Text(text, textAlign: TextAlign.center),
           if (retry != null)
-            TextButton(onPressed: retry, child: const Text('Retry')),
+            TextButton(onPressed: retry, child: Text(t.students.retry)),
         ],
       ),
     ),

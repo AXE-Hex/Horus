@@ -3,6 +3,7 @@ import 'package:horus/features/students/presentation/screens/digital_id_screen.d
 
 import 'package:horus/features/colleges/presentation/screens/college_portal_screen.dart';
 import 'package:horus/core/constants/colleges_data.dart';
+import 'package:horus/features/colleges/presentation/catalog/academic_catalog_screens.dart';
 import 'package:horus/core/router/route_arguments.dart';
 
 final List<RouteBase> homeRoutes = [
@@ -28,6 +29,20 @@ final List<RouteBase> homeRoutes = [
 
       if (college == null) {
         return const RouteArgumentRecoveryScreen();
+      }
+      final programId = state.uri.queryParameters['programKey'];
+      if (programId != null) {
+        return AcademicEntryRouteScreen(
+          college: college,
+          entryId: programId,
+          department: false,
+        );
+      }
+      if (state.uri.queryParameters['view'] == 'programs') {
+        return AcademicProgramsScreen(
+          college: college,
+          departmentId: state.uri.queryParameters['departmentKey'],
+        );
       }
       return CollegePortalScreen(college: college);
     },

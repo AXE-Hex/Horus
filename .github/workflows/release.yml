@@ -2,80 +2,85 @@ name: Horus Release
 
 on:
   push:
-    tags: ['v*.*.*']
+    tags: ['v*.*.*', '!v*-*']
+  workflow_dispatch:
+    inputs:
+      approve_delivery:
+        description: 'Explicitly approve publishing this verified tag to GitHub Releases'
+        type: boolean
+        default: false
+        required: true
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: release-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   verify:
-    name: Verify before release
+    name: Verify release source
     uses: ./.github/workflows/ci.yml
     permissions:
       contents: read
 
-  security:
-    name: Security scan before release
-    uses: ./.github/workflows/security.yml
-    permissions:
-      contents: read
+  delivery-authorization:
+    name: Validate protected delivery prerequisites
+    if: github.event_name == 'workflow_dispatch' && inputs.approve_delivery
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require explicit opt-in, a stable main-branch tag and environment reviewers
+        env:
+          DELIVERY_ENABLED: ${{ vars.PRODUCTION_DELIVERY_ENABLED }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$DELIVERY_ENABLED" = true
+          test "$GITHUB_REF_TYPE" = tag
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          git merge-base --is-ancestor HEAD origin/main
+          gh api "repos/$GITHUB_REPOSITORY/environments/production" > "$RUNNER_TEMP/production-environment.json"
+          python3 - <<'PYTHON'
+          import json, os
+          from pathlib import Path
+          environment = json.loads((Path(os.environ['RUNNER_TEMP']) / 'production-environment.json').read_text())
+          if not any(rule.get('type') == 'required_reviewers' and rule.get('reviewers') for rule in environment.get('protection_rules', [])):
+              raise SystemExit('Production environment must have configured required reviewers before delivery is enabled.')
+          PYTHON
 
   publish-web-artifact:
-    name: Package Web Release
-    needs: [verify, security]
-    runs-on: ubuntu-latest
+    name: Publish approved Web release
+    needs: [verify, delivery-authorization]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
     environment: production
     permissions:
       contents: write
     steps:
-      - name: Checkout tagged source
-        uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8 # v6.0.1
+      - uses: actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8
         with:
           persist-credentials: false
-
-      - name: Install Flutter
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2
         with:
           flutter-version: 3.47.6
           channel: stable
           cache: true
-
-      - name: Restore dependencies and regenerate tracked output
-        run: |
-          flutter pub get --enforce-lockfile
-          dart run build_runner build
-          dart run slang
-
-      - name: Verify generated output is current
-        run: |
-          git diff --exit-code -- lib
-          test -z "$(git ls-files --others --exclude-standard -- lib)"
-
-      - name: Validate public Supabase build configuration
+      - run: flutter pub get --enforce-lockfile
+      - name: Validate public configuration and build
         env:
-          SUPABASE_URL: https://reyvrbvdgojpnbecvzwn.supabase.co
-          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || vars.SUPABASE_ANON_KEY }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
         run: |
-          test -n "$SUPABASE_URL" || { echo "Missing production environment variable SUPABASE_URL" >&2; exit 1; }
-          test -n "$SUPABASE_PUBLISHABLE_KEY" || { echo "Missing production environment variable SUPABASE_PUBLISHABLE_KEY" >&2; exit 1; }
-
-      - name: Build Flutter Web release
-        env:
-          SUPABASE_URL: https://reyvrbvdgojpnbecvzwn.supabase.co
-          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || vars.SUPABASE_ANON_KEY }}
-        run: |
-          flutter build web --release \
-            --dart-define="SUPABASE_URL=$SUPABASE_URL" \
-            --dart-define="SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY"
-
-      - name: Package Web release
-        run: tar -C build/web -czf "horus-web-${GITHUB_REF_NAME}.tar.gz" .
-
-      - name: Publish GitHub Release asset
+          dart run tool/verification/validate_client_config.dart
+          flutter build web --release --dart-define="SUPABASE_URL=$SUPABASE_URL" --dart-define="SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY"
+          tar -C build/web -czf "horus-web-${GITHUB_REF_NAME}.tar.gz" .
+          sha256sum "horus-web-${GITHUB_REF_NAME}.tar.gz" > SHA256SUMS.txt
+      - name: Publish approved GitHub Release asset
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "horus-web-${GITHUB_REF_NAME}.tar.gz" --verify-tag --generate-notes
+        run: gh release create "$GITHUB_REF_NAME" "horus-web-${GITHUB_REF_NAME}.tar.gz" SHA256SUMS.txt --verify-tag --generate-notes

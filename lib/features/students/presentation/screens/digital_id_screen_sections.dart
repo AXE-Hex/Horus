@@ -33,19 +33,23 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? Colors.blueAccent.withValues(alpha: 0.2)
-                        : Colors.white.withValues(alpha: 0.05),
+                        ? HorusSemanticColors.of(
+                            context,
+                          ).info.withValues(alpha: 0.2)
+                        : AppColors.white.withValues(alpha: 0.05),
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
                       color: isSelected
-                          ? Colors.blueAccent
-                          : Colors.white.withValues(alpha: 0.1),
+                          ? HorusSemanticColors.of(context).info
+                          : AppColors.white.withValues(alpha: 0.1),
                       width: 1.5,
                     ),
                     boxShadow: isSelected
                         ? [
                             BoxShadow(
-                              color: Colors.blueAccent.withValues(alpha: 0.3),
+                              color: HorusSemanticColors.of(
+                                context,
+                              ).info.withValues(alpha: 0.3),
                               blurRadius: 15,
                               spreadRadius: -5,
                             ),
@@ -56,7 +60,9 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                     children: [
                       Icon(
                         college['icon'] as IconData,
-                        color: isSelected ? Colors.white : Colors.white38,
+                        color: isSelected
+                            ? AppColors.white
+                            : AppColors.onMedia38,
                         size: 18,
                       ),
                       const SizedBox(width: 10),
@@ -70,8 +76,8 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                                     : GoogleFonts.outfit())
                                 .copyWith(
                                   color: isSelected
-                                      ? Colors.white
-                                      : Colors.white38,
+                                      ? AppColors.white
+                                      : AppColors.onMedia38,
                                   fontWeight: isSelected
                                       ? FontWeight.w900
                                       : FontWeight.w600,
@@ -121,13 +127,13 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
                   color: isSelected
-                      ? Colors.white.withValues(alpha: 0.1)
-                      : Colors.transparent,
+                      ? AppColors.white.withValues(alpha: 0.1)
+                      : AppColors.transparent,
                   borderRadius: BorderRadius.circular(15),
                   border: Border.all(
                     color: isSelected
-                        ? Colors.white.withValues(alpha: 0.3)
-                        : Colors.white.withValues(alpha: 0.05),
+                        ? AppColors.white.withValues(alpha: 0.3)
+                        : AppColors.white.withValues(alpha: 0.05),
                   ),
                 ),
                 child: Center(
@@ -140,7 +146,9 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                                 ? GoogleFonts.tajawal()
                                 : GoogleFonts.outfit())
                             .copyWith(
-                              color: isSelected ? Colors.white : Colors.white24,
+                              color: isSelected
+                                  ? AppColors.white
+                                  : AppColors.onMedia24,
                               fontSize: 12,
                               fontWeight: isSelected
                                   ? FontWeight.bold
@@ -160,12 +168,14 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.05),
+        color: AppColors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(50),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        border: Border.all(color: AppColors.white.withValues(alpha: 0.1)),
         boxShadow: [
           BoxShadow(
-            color: Colors.greenAccent.withValues(alpha: 0.1),
+            color: HorusSemanticColors.of(
+              context,
+            ).success.withValues(alpha: 0.1),
             blurRadius: 30,
             spreadRadius: -10,
           ),
@@ -177,12 +187,12 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
           Container(
                 width: 8,
                 height: 8,
-                decoration: const BoxDecoration(
-                  color: Colors.greenAccent,
+                decoration: BoxDecoration(
+                  color: HorusSemanticColors.of(context).success,
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.greenAccent,
+                      color: HorusSemanticColors.of(context).success,
                       blurRadius: 10,
                       spreadRadius: 2,
                     ),
@@ -202,7 +212,7 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
               t.students.identity_active_secure,
               style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.outfit())
                   .copyWith(
-                    color: Colors.white,
+                    color: AppColors.white,
                     fontSize: 12,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 2.0,
@@ -210,9 +220,9 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
             ),
           ),
           const SizedBox(width: 12),
-          const Icon(
+          Icon(
             LucideIcons.shieldCheck,
-            color: Colors.greenAccent,
+            color: HorusSemanticColors.of(context).success,
             size: 18,
           ),
         ],
@@ -234,25 +244,25 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
         _buildActionCard(
           LucideIcons.nfc,
           t.students.nfc_pass,
-          Colors.blueAccent,
+          HorusSemanticColors.of(context).info,
           isArabic,
         ),
         _buildActionCard(
           LucideIcons.download,
           t.students.offline_copy,
-          Colors.purpleAccent,
+          AppColors.gold500,
           isArabic,
         ),
         _buildActionCard(
           LucideIcons.history,
           t.students.access_logs,
-          Colors.orangeAccent,
+          HorusSemanticColors.of(context).warning,
           isArabic,
         ),
         _buildActionCard(
           LucideIcons.settings,
           t.students.settings,
-          Colors.tealAccent,
+          HorusSemanticColors.of(context).info,
           isArabic,
         ),
       ],
@@ -272,7 +282,7 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
-        colors: [color.withValues(alpha: 0.1), Colors.transparent],
+        colors: [color.withValues(alpha: 0.1), AppColors.transparent],
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -283,7 +293,7 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
             label,
             style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.outfit())
                 .copyWith(
-                  color: Colors.white,
+                  color: AppColors.white,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
@@ -301,7 +311,7 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
     final isArabic = t.$meta.locale.languageCode == 'ar';
     showModalBottomSheet(
       context: context,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.transparent,
       builder: (context) => GlassContainer(
         borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
         padding: const EdgeInsets.all(32),
@@ -312,7 +322,7 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
               width: 40,
               height: 4,
               decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.2),
+                color: AppColors.white.withValues(alpha: 0.2),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -323,7 +333,7 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                   .copyWith(
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: AppColors.white,
                   ),
             ),
             const SizedBox(height: 40),
@@ -333,17 +343,17 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                 _ShareOption(
                   icon: LucideIcons.download,
                   label: t.students.download,
-                  color: Colors.blueAccent,
+                  color: HorusSemanticColors.of(context).info,
                 ),
                 _ShareOption(
                   icon: LucideIcons.copy,
                   label: t.students.copy,
-                  color: Colors.orangeAccent,
+                  color: HorusSemanticColors.of(context).warning,
                 ),
                 _ShareOption(
                   icon: LucideIcons.send,
                   label: t.students.send,
-                  color: Colors.greenAccent,
+                  color: HorusSemanticColors.of(context).success,
                 ),
               ],
             ),

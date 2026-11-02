@@ -145,7 +145,7 @@ class _ContentField extends StatelessWidget {
       focusNode: focusNode,
       maxLines: null,
       minLines: 5,
-      autofocus: true,
+      autofocus: false,
       onChanged: onChanged,
       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
         fontSize: 17,
@@ -160,8 +160,8 @@ class _ContentField extends StatelessWidget {
         hintStyle: Theme.of(context).textTheme.bodyMedium?.copyWith(
           fontSize: 17,
           color: isDark
-              ? AppColors.white.withValues(alpha: 0.24)
-              : AppColors.neutral900.withValues(alpha: 0.26),
+              ? AppColors.white.withValues(alpha: 0.55)
+              : AppColors.neutral900.withValues(alpha: 0.55),
         ),
       ),
     );
@@ -208,7 +208,7 @@ class _LinkField extends StatelessWidget {
 
 // ─── Media Preview ────────────────────────────────────────────────────────────
 class _MediaPreview extends StatelessWidget {
-  final List<File> media;
+  final List<_SelectedPostMedia> media;
   final ValueChanged<int> onRemove;
 
   const _MediaPreview({required this.media, required this.onRemove});
@@ -229,11 +229,7 @@ class _MediaPreview extends StatelessWidget {
         itemCount: media.length,
         separatorBuilder: (_, _) => const SizedBox(width: 10),
         itemBuilder: (context, i) {
-          final isVideo = [
-            '.mp4',
-            '.mov',
-            '.avi',
-          ].any((ext) => media[i].path.toLowerCase().endsWith(ext));
+          final isVideo = media[i].isVideo;
           return SizedBox(
             width: 170,
             child: Stack(
@@ -242,40 +238,60 @@ class _MediaPreview extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(AppRadius.card),
                   child: isVideo
-                      ? Container(
-                          color: AppColors.neutral900.withValues(alpha: 0.45),
-                          child: const Center(
-                            child: Icon(
-                              LucideIcons.playCircle,
-                              size: 44,
-                              color: AppColors.white,
+                      ? Material(
+                          color: AppColors.neutral900.withValues(alpha: 0.65),
+                          child: InkWell(
+                            onTap: () => showDialog<void>(
+                              context: context,
+                              builder: (_) =>
+                                  _LocalVideoPreview(file: media[i].file),
+                            ),
+                            child: const Center(
+                              child: Icon(
+                                LucideIcons.playCircle,
+                                size: 44,
+                                color: AppColors.white,
+                              ),
                             ),
                           ),
                         )
-                      : Image.file(
-                          media[i],
-                          fit: BoxFit.cover,
-                          width: 170,
-                          height: double.infinity,
+                      : GestureDetector(
+                          onTap: () => showDialog<void>(
+                            context: context,
+                            builder: (context) => Dialog.fullscreen(
+                              child: Stack(
+                                children: [
+                                  Center(
+                                    child: InteractiveViewer(
+                                      child: _SelectedImage(media: media[i]),
+                                    ),
+                                  ),
+                                  PositionedDirectional(
+                                    top: AppSpacing.md,
+                                    end: AppSpacing.md,
+                                    child: IconButton(
+                                      tooltip: t.common.close,
+                                      onPressed: () => Navigator.pop(context),
+                                      icon: const Icon(Icons.close),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                          child: _SelectedImage(
+                            media: media[i],
+                            thumbnail: true,
+                          ),
                         ),
                 ),
-                Positioned(
+                PositionedDirectional(
                   top: 8,
-                  right: 8,
-                  child: GestureDetector(
-                    onTap: () => onRemove(i),
-                    child: Container(
-                      padding: const EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        color: AppColors.neutral900.withValues(alpha: 0.54),
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(
-                        Icons.close_rounded,
-                        color: AppColors.white,
-                        size: 16,
-                      ),
-                    ),
+                  end: 8,
+                  child: IconButton.filled(
+                    tooltip: t.common.close,
+                    onPressed: () => onRemove(i),
+                    icon: const Icon(Icons.close_rounded, size: 18),
                   ),
                 ),
               ],
@@ -292,3 +308,109 @@ class _MediaPreview extends StatelessWidget {
 }
 
 // ─── Toolbar ──────────────────────────────────────────────────────────────────
+
+class _SelectedImage extends StatelessWidget {
+  const _SelectedImage({required this.media, this.thumbnail = false});
+
+  final _SelectedPostMedia media;
+  final bool thumbnail;
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<Uint8List>(
+    future: media.bytes,
+    builder: (context, snapshot) {
+      if (snapshot.hasError) {
+        return const Center(child: Icon(Icons.broken_image_outlined));
+      }
+      final bytes = snapshot.data;
+      if (bytes == null) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      return Image.memory(
+        bytes,
+        fit: thumbnail ? BoxFit.cover : BoxFit.contain,
+        width: thumbnail ? 170 : null,
+        height: thumbnail ? double.infinity : null,
+        errorBuilder: (context, error, stackTrace) =>
+            const Center(child: Icon(Icons.broken_image_outlined)),
+      );
+    },
+  );
+}
+
+class _LocalVideoPreview extends StatefulWidget {
+  const _LocalVideoPreview({required this.file});
+  final XFile file;
+
+  @override
+  State<_LocalVideoPreview> createState() => _LocalVideoPreviewState();
+}
+
+class _LocalVideoPreviewState extends State<_LocalVideoPreview> {
+  VideoPlayerController? _player;
+  ChewieController? _controls;
+  bool _failed = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    try {
+      final player = kIsWeb
+          ? VideoPlayerController.networkUrl(Uri.parse(widget.file.path))
+          : VideoPlayerController.file(File(widget.file.path));
+      _player = player;
+      await player.initialize();
+      if (!mounted || !identical(_player, player)) return;
+      _controls = ChewieController(
+        videoPlayerController: player,
+        aspectRatio: player.value.aspectRatio > 0
+            ? player.value.aspectRatio
+            : 16 / 9,
+        autoPlay: false,
+        allowMuting: true,
+        allowFullScreen: true,
+      );
+      setState(() {});
+    } catch (_) {
+      if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controls?.dispose();
+    _player?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Dialog.fullscreen(
+    child: Stack(
+      children: [
+        Center(
+          child: _failed
+              ? Text(t.feed.mediaUnavailable)
+              : _controls == null
+              ? const CircularProgressIndicator()
+              : AspectRatio(
+                  aspectRatio: _controls!.aspectRatio ?? 16 / 9,
+                  child: Chewie(controller: _controls!),
+                ),
+        ),
+        PositionedDirectional(
+          top: AppSpacing.md,
+          end: AppSpacing.md,
+          child: IconButton(
+            tooltip: t.common.close,
+            onPressed: () => Navigator.pop(context),
+            icon: const Icon(Icons.close),
+          ),
+        ),
+      ],
+    ),
+  );
+}

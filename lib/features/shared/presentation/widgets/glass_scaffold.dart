@@ -31,21 +31,11 @@ class GlassScaffold extends ConsumerWidget {
     final theme = Theme.of(context);
     final isDesktop = ResponsiveHelper.isDesktop(context);
 
-    Widget content = body;
-    if (maxWidth && isDesktop) {
-      content = Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 1200),
-          child: content,
-        ),
-      );
-    }
-
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
       appBar: appBar,
       drawer: drawer,
-      body: content,
+      body: body,
       bottomNavigationBar: isDesktop ? null : bottomNavigationBar,
       floatingActionButton: floatingActionButton,
       resizeToAvoidBottomInset: resizeToAvoidBottomInset,

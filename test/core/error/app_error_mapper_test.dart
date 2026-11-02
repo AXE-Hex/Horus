@@ -3,9 +3,36 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/core/error/app_exception.dart';
+import 'package:horus/core/i18n/strings.g.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 void main() {
+  test(
+    'mapped errors use the selected locale without exposing details',
+    () async {
+      addTearDown(() => LocaleSettings.setLocale(AppLocale.en));
+      const error = PostgrestException(
+        message: 'private SQL details',
+        code: '42501',
+      );
+
+      await LocaleSettings.setLocale(AppLocale.en);
+      final english = AppErrorMapper.map(error);
+      expect(
+        english.message,
+        'You do not have permission to complete this action.',
+      );
+
+      await LocaleSettings.setLocale(AppLocale.ar);
+      final arabic = AppErrorMapper.map(error);
+      expect(arabic.message, isNot(english.message));
+      expect(arabic.message, isNot(contains('private SQL details')));
+      expect(arabic.kind, english.kind);
+      expect(arabic.code, english.code);
+      expect(arabic.cause, same(error));
+    },
+  );
+
   test(
     'normalizes authorization and missing-row errors without raw details',
     () {
@@ -26,6 +53,28 @@ void main() {
         ).kind,
         AppErrorKind.notFound,
       );
+    },
+  );
+
+  test(
+    'constant exceptions localize defaults and preserve custom messages',
+    () async {
+      addTearDown(() => LocaleSettings.setLocale(AppLocale.en));
+      const network = NetworkException(code: 'TEST');
+      const system = SystemException(code: 'TEST');
+      const custom = SystemException(code: 'CUSTOM', message: 'Custom message');
+      await LocaleSettings.setLocale(AppLocale.en);
+      final englishNetwork = network.message;
+      final englishSystem = system.message;
+      expect(
+        englishNetwork,
+        'A network error occurred. Check your connection and try again.',
+      );
+      expect(englishSystem, 'Something went wrong. Please try again.');
+      await LocaleSettings.setLocale(AppLocale.ar);
+      expect(network.message, isNot(englishNetwork));
+      expect(system.message, isNot(englishSystem));
+      expect(custom.message, 'Custom message');
     },
   );
 

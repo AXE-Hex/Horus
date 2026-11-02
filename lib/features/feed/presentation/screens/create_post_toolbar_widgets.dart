@@ -2,6 +2,7 @@ part of 'create_post_screen.dart';
 
 class _Toolbar extends StatelessWidget {
   final bool isDark;
+  final bool enabled;
   final PostType currentType;
   final int selectedCount;
   final bool canPostAnnouncement;
@@ -12,6 +13,7 @@ class _Toolbar extends StatelessWidget {
 
   const _Toolbar({
     required this.isDark,
+    required this.enabled,
     required this.currentType,
     required this.selectedCount,
     required this.canPostAnnouncement,
@@ -24,65 +26,63 @@ class _Toolbar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(
-        bottom: MediaQuery.of(context).viewInsets.bottom > 0
-            ? MediaQuery.of(context).viewInsets.bottom
-            : MediaQuery.of(context).padding.bottom,
-        left: AppSpacing.md,
-        right: AppSpacing.md,
-        top: AppSpacing.itemSpacing,
+      margin: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+        vertical: AppSpacing.xs,
       ),
       decoration: BoxDecoration(
         color: isDark ? _kSurface : AppColors.white,
-        border: Border(
-          top: BorderSide(
-            color: isDark
-                ? AppColors.white.withValues(alpha: 0.10)
-                : _kBorderLight,
-          ),
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        border: Border.all(
+          color: isDark
+              ? AppColors.white.withValues(alpha: 0.18)
+              : _kBorderLight,
         ),
       ),
-      child: Row(
+      child: Wrap(
+        spacing: AppSpacing.xs,
+        runSpacing: AppSpacing.xs,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(
             t.feed.addToPost,
             style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontSize: 12,
               color: isDark
-                  ? AppColors.white.withValues(alpha: 0.38)
-                  : AppColors.neutral900.withValues(alpha: 0.38),
+                  ? AppColors.white.withValues(alpha: 0.70)
+                  : AppColors.neutral900.withValues(alpha: 0.65),
             ),
           ),
           const SizedBox(width: 4),
           _ToolBtn(
             icon: LucideIcons.image,
-            color: AppColors.success,
-            onTap: onPickImage,
+            label: t.feed.addImage,
+            color: isDark ? AppColors.gold500 : AppColors.navy600,
+            onTap: enabled ? onPickImage : null,
             badge: selectedCount > 0 ? '$selectedCount' : null,
           ),
           _ToolBtn(
             icon: LucideIcons.video,
-            color: AppColors.danger,
-            onTap: onPickVideo,
+            label: t.feed.addVideo,
+            color: isDark ? AppColors.gold500 : AppColors.navy600,
+            onTap: enabled ? onPickVideo : null,
           ),
           _ToolBtn(
             icon: LucideIcons.link,
-            color: AppColors.info,
-            onTap: onToggleLink,
+            label: t.feed.manualLinkHint,
+            color: isDark ? AppColors.gold500 : AppColors.navy600,
+            onTap: enabled ? onToggleLink : null,
             isActive: currentType == PostType.link,
           ),
           if (canPostAnnouncement)
             _ToolBtn(
               icon: LucideIcons.megaphone,
+              label: t.feed.officialAnnouncement,
               color: AppColors.gold500,
-              onTap: onToggleAnnouncement,
+              onTap: enabled ? onToggleAnnouncement : null,
               isActive: currentType == PostType.announcement,
             ),
-          const Spacer(),
-          Text(
-            t.extracted.whats_on_your_mind.isNotEmpty ? '' : '',
-            style: const TextStyle(fontSize: 0),
-          ),
         ],
       ),
     );
@@ -91,13 +91,15 @@ class _Toolbar extends StatelessWidget {
 
 class _ToolBtn extends StatelessWidget {
   final IconData icon;
+  final String label;
   final Color color;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final String? badge;
   final bool isActive;
 
   const _ToolBtn({
     required this.icon,
+    required this.label,
     required this.color,
     required this.onTap,
     this.badge,
@@ -112,11 +114,16 @@ class _ToolBtn extends StatelessWidget {
         clipBehavior: Clip.none,
         children: [
           IconButton(
+            tooltip: label,
             onPressed: onTap,
             icon: Icon(
               icon,
               size: 22,
-              color: isActive ? color : color.withValues(alpha: 0.6),
+              color: onTap == null
+                  ? Theme.of(
+                      context,
+                    ).colorScheme.onSurface.withValues(alpha: 0.38)
+                  : color,
             ),
             style: isActive
                 ? IconButton.styleFrom(
@@ -125,9 +132,9 @@ class _ToolBtn extends StatelessWidget {
                 : null,
           ),
           if (badge != null)
-            Positioned(
+            PositionedDirectional(
               top: 4,
-              right: 4,
+              end: 4,
               child: Container(
                 width: 16,
                 height: 16,

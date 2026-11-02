@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -40,7 +41,7 @@ class PremiumSuccessOverlay extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Material(
-      color: Colors.black54,
+      color: AppColors.scrim54,
       child: Center(
         child: GlassContainer(
           width: 300,
@@ -84,7 +85,7 @@ class PremiumSuccessOverlay extends StatelessWidget {
                 style: GoogleFonts.outfit(
                   fontSize: 22,
                   fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                  color: AppColors.white,
                 ),
               ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.2, end: 0),
 
@@ -93,7 +94,10 @@ class PremiumSuccessOverlay extends StatelessWidget {
               Text(
                 message,
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(fontSize: 14, color: Colors.white70),
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  color: AppColors.onMedia70,
+                ),
               ).animate().fadeIn(delay: 400.ms).slideY(begin: 0.2, end: 0),
             ],
           ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/theme/app_theme.dart';
+import 'package:horus/core/theme/horus_glass_theme.dart';
 import 'package:horus/core/theme/horus_theme_extensions.dart';
 
 void main() {
@@ -13,16 +14,52 @@ void main() {
 
     expect(light.useMaterial3, isTrue);
     expect(light.scaffoldBackgroundColor, AppColors.lightBackground);
-    expect(light.cardTheme.color, AppColors.white);
+    expect(
+      light.extension<HorusGlassTheme>()?.background,
+      AppColors.lightBackground,
+    );
+    expect(light.cardTheme.color, light.extension<HorusGlassTheme>()?.surface);
     expect(dark.useMaterial3, isTrue);
     expect(dark.scaffoldBackgroundColor, AppColors.darkBackground);
-    expect(dark.colorScheme.surface, AppColors.navy900);
-    expect(dark.colorScheme.secondary, AppColors.navy300);
+    expect(
+      dark.extension<HorusGlassTheme>()?.background,
+      AppColors.darkBackground,
+    );
+    expect(dark.colorScheme.surface, AppColors.darkSurface);
+    expect(dark.colorScheme.secondary, AppColors.gold400);
     expect(light.extension<HorusSemanticColors>()?.danger, isNotNull);
     expect(dark.extension<HorusSemanticColors>()?.danger, isNotNull);
     expect(light.tabBarTheme.indicatorColor, light.colorScheme.primary);
     expect(dark.tabBarTheme.indicatorColor, dark.colorScheme.primary);
   });
+
+  test(
+    'selected bottom navigation label remains readable outside the indicator',
+    () {
+      for (final theme in [AppTheme.lightTheme, AppTheme.darkTheme]) {
+        final label = theme.navigationBarTheme.labelTextStyle!.resolve({
+          WidgetState.selected,
+        })!.color!;
+        expect(
+          _contrast(label, theme.navigationBarTheme.backgroundColor!),
+          greaterThanOrEqualTo(4.5),
+        );
+        final icon = theme.navigationBarTheme.iconTheme!.resolve({
+          WidgetState.selected,
+        })!.color!;
+        expect(
+          _contrast(
+            icon,
+            Color.alphaBlend(
+              theme.navigationBarTheme.indicatorColor!,
+              theme.navigationBarTheme.backgroundColor!,
+            ),
+          ),
+          greaterThanOrEqualTo(4.5),
+        );
+      }
+    },
+  );
 
   test('locale selects Arabic and English typography families', () {
     expect(

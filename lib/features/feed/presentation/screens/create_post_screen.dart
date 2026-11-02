@@ -1,10 +1,13 @@
-import 'package:horus/core/router/back_navigation.dart';
 import 'dart:io';
 
+import 'package:horus/core/router/back_navigation.dart';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:chewie/chewie.dart';
+import 'package:video_player/video_player.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/theme/app_colors.dart';
-import 'package:horus/core/theme/app_layout.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,13 +18,12 @@ import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/features/feed/data/repositories/post_repository.dart';
 import 'package:horus/features/feed/domain/models/post_model.dart';
-import 'package:horus/features/institutional/data/models/institutional_models.dart';
-import 'package:horus/features/institutional/data/repositories/institutional_repository.dart';
+import 'package:horus/features/feed/domain/post_link.dart';
+import 'package:horus/features/institutional/institutional.dart';
 import 'package:horus/features/feed/presentation/providers/feed_provider.dart';
 import 'package:horus/features/feed/presentation/widgets/link_preview_widget.dart';
 import 'package:horus/features/shared/presentation/widgets/premium_success_overlay.dart';
 import 'package:horus/shared/layout/horus_page_body.dart';
-import 'package:horus/shared/widgets/app_button.dart';
 
 part 'create_post_author_widgets.dart';
 part 'create_post_content_widgets.dart';
@@ -55,7 +57,9 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
   late PostType _currentType;
   bool _postAsCollege = false;
   bool _isLoading = false;
-  final List<File> _selectedMedia = [];
+  bool _allowExit = false;
+  int _submitGeneration = 0;
+  final List<_SelectedPostMedia> _selectedMedia = [];
   final ImagePicker _picker = ImagePicker();
 
   @override
@@ -71,6 +75,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
     _contentController.addListener(() {
       setState(() {});
     });
+    _linkController.addListener(() => setState(() {}));
     _loadInitialData();
   }
 
@@ -114,18 +119,30 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
   }
 
   Future<void> _pickMedia(bool isVideo) async {
+    if (_isLoading) return;
+    final identity = ref.read(authControllerProvider);
+    final generation = _submitGeneration;
+    if (!_canContinuePost(identity, generation, false)) return;
     try {
       if (isVideo) {
         final XFile? video = await _picker.pickVideo(
           source: ImageSource.gallery,
           maxDuration: const Duration(minutes: 5),
         );
-        if (video != null) setState(() => _selectedMedia.add(File(video.path)));
+        if (!_canContinuePost(identity, generation, false)) return;
+        if (video != null) {
+          setState(
+            () => _selectedMedia.add(_SelectedPostMedia(video, isVideo: true)),
+          );
+        }
       } else {
         final List<XFile> images = await _picker.pickMultiImage(limit: 10);
+        if (!_canContinuePost(identity, generation, false)) return;
         if (images.isNotEmpty) {
           setState(
-            () => _selectedMedia.addAll(images.map((x) => File(x.path))),
+            () => _selectedMedia.addAll(
+              images.map((x) => _SelectedPostMedia(x, isVideo: false)),
+            ),
           );
         }
       }
@@ -138,228 +155,365 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
     }
   }
 
+  bool _canContinuePost(
+    AuthState identity,
+    int generation,
+    bool announcement,
+  ) =>
+      mounted &&
+      generation == _submitGeneration &&
+      identical(ref.read(authControllerProvider), identity) &&
+      identity.isReady &&
+      identity.hasPermission(RolePermission.createPost) &&
+      (!announcement ||
+          identity.hasPermission(RolePermission.createAnnouncements));
+
   Future<void> _submitPost() async {
     final content = _contentController.text.trim();
-    if (content.isEmpty) return;
+    if ((content.isEmpty &&
+            _selectedMedia.isEmpty &&
+            !(_currentType == PostType.link &&
+                _linkController.text.trim().isNotEmpty)) ||
+        _isLoading) {
+      return;
+    }
+    final identity = ref.read(authControllerProvider);
+    final generation = ++_submitGeneration;
+    final asCollege = _postAsCollege;
+    final type = _currentType;
+    final announcement = asCollege || type == PostType.announcement;
+    if (!mounted || !_canContinuePost(identity, generation, announcement)) {
+      return;
+    }
+    final media = [..._selectedMedia];
+    final rawLink =
+        _detectedLink ??
+        (type == PostType.link ? _linkController.text.trim() : null);
+    final link = rawLink == null || rawLink.isEmpty
+        ? null
+        : normalizePostLink(rawLink);
+    if (rawLink != null && rawLink.isNotEmpty && link == null) {
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text(t.feed.invalidPostLink)));
+      return;
+    }
+    final selectedCollege = _selectedCollegeId;
+    final selectedDepartment = _selectedDepartmentId;
     HapticFeedback.mediumImpact();
     setState(() => _isLoading = true);
-
+    var uploading = false;
+    var postCreated = false;
+    PostRepository? mediaRepository;
+    final uploadedUrls = <String>[];
     try {
       final repository = ref.read(postRepositoryProvider);
-      final userId = ref.read(authControllerProvider).user!.id;
-
-      List<String> uploadedUrls = [];
-      for (var file in _selectedMedia) {
-        final url = await repository.uploadMedia(file);
-        if (url != null) uploadedUrls.add(url);
+      mediaRepository = repository;
+      for (final file in media) {
+        if (!mounted || !_canContinuePost(identity, generation, announcement)) {
+          return;
+        }
+        uploading = true;
+        final size = await file.file.length();
+        if (!mounted || !_canContinuePost(identity, generation, announcement)) {
+          return;
+        }
+        if (size > 15 * 1024 * 1024) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(t.feed.postMediaTooLarge)));
+          return;
+        }
+        final bytes = await file.bytes;
+        if (!mounted || !_canContinuePost(identity, generation, announcement)) {
+          return;
+        }
+        final url = await repository.uploadMediaBytes(
+          bytes,
+          fileName: file.file.name,
+          contentType: file.file.mimeType,
+        );
+        if (!mounted || !_canContinuePost(identity, generation, announcement)) {
+          return;
+        }
+        uploadedUrls.add(url);
+        uploading = false;
       }
-
-      String? collegeId;
-      if (_postAsCollege) {
+      var collegeId = selectedCollege;
+      if (asCollege) {
         final college = await ref
             .read(institutionalRepositoryProvider)
-            .getCollegeForDean(userId);
+            .getCollegeForDean(identity.user!.id);
+        if (!mounted || !_canContinuePost(identity, generation, announcement)) {
+          return;
+        }
         collegeId = college?.id;
-      } else {
-        collegeId = _selectedCollegeId;
       }
-
+      if (!mounted || !_canContinuePost(identity, generation, announcement)) {
+        return;
+      }
       final post = await repository.createPost(
         content: content,
-        type: _currentType,
+        type: type,
         mediaUrls: uploadedUrls,
-        linkUrl:
-            _detectedLink ??
-            (_currentType == PostType.link
-                ? _linkController.text.trim()
-                : null),
+        linkUrl: link,
         collegeId: collegeId,
-        departmentId: _selectedDepartmentId,
+        departmentId: selectedDepartment,
       );
-
-      ref.read(feedProvider.notifier).addPost(post);
-
-      if (mounted) {
-        PremiumSuccessOverlay.show(
-          context,
-          title: t.extracted.posted_successfully,
-          message: t.extracted.your_post_is_now_live_on_the_feed,
-        );
-        context.backToHorus();
+      postCreated = true;
+      if (!mounted || !_canContinuePost(identity, generation, announcement)) {
+        return;
       }
-    } catch (e) {
-      if (mounted) {
+      await ref.read(feedProvider.notifier).addPost(post);
+      if (!mounted || !_canContinuePost(identity, generation, announcement)) {
+        return;
+      }
+      PremiumSuccessOverlay.show(
+        context,
+        title: t.extracted.posted_successfully,
+        message: t.extracted.your_post_is_now_live_on_the_feed,
+      );
+      setState(() => _allowExit = true);
+      await WidgetsBinding.instance.endOfFrame;
+      if (mounted) context.backToHorus();
+    } catch (_) {
+      if (mounted && _canContinuePost(identity, generation, announcement)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(t.academic.error),
+            content: Text(
+              uploading ? t.feed.postUploadFailed : t.academic.error,
+            ),
             backgroundColor: AppColors.danger,
           ),
         );
       }
     } finally {
-      if (mounted) setState(() => _isLoading = false);
+      if (!postCreated && uploadedUrls.isNotEmpty && mediaRepository != null) {
+        try {
+          await mediaRepository.deleteUploadedMedia(uploadedUrls);
+        } catch (_) {
+          // Keep the original publishing error visible if cleanup also fails.
+        }
+      }
+      if (mounted && generation == _submitGeneration) {
+        setState(() => _isLoading = false);
+      }
     }
+  }
+
+  bool get _hasDraft =>
+      _contentController.text.trim().isNotEmpty ||
+      _linkController.text.trim().isNotEmpty ||
+      _selectedMedia.isNotEmpty;
+
+  Future<void> _requestExit() async {
+    if (_isLoading) return;
+    if (_hasDraft) {
+      final discard = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          title: Text(t.feed.discardPostTitle),
+          content: Text(t.feed.discardPostMessage),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(t.common.cancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(t.feed.discardPostAction),
+            ),
+          ],
+        ),
+      );
+      if (discard != true || !mounted) return;
+    }
+    setState(() => _allowExit = true);
+    await WidgetsBinding.instance.endOfFrame;
+    if (mounted) context.backToHorus();
   }
 
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final authState = ref.watch(authControllerProvider);
+    ref.listen(authControllerProvider, (previous, next) {
+      if (previous?.user?.id != next.user?.id) {
+        _submitGeneration++;
+        _contentController.clear();
+        _linkController.clear();
+        setState(() {
+          _selectedMedia.clear();
+          _selectedCollegeId = null;
+          _selectedDepartmentId = null;
+          _departments = [];
+          _detectedLink = null;
+          _postAsCollege = false;
+          _currentType = PostType.text;
+          _isLoading = false;
+        });
+      }
+    });
     final canPostAsCollege = authState.hasPermission(
       RolePermission.createAnnouncements,
     );
     final isArabic = t.$meta.locale.languageCode == 'ar';
-    final isEmpty = _contentController.text.trim().isEmpty;
+    final isEmpty =
+        _contentController.text.trim().isEmpty &&
+        _selectedMedia.isEmpty &&
+        !(_currentType == PostType.link &&
+            _linkController.text.trim().isNotEmpty);
 
-    return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.surface,
-      appBar: _buildAppBar(isDark, isEmpty),
-      body: Column(
-        children: [
-          Expanded(
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              child: HorusPageBody(
-                maxWidth: AppLayout.readingWidth,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    // ── Type selector banner ─────────────────────────────────
-                    if (_currentType == PostType.announcement)
-                      const _AnnouncementBanner(),
+    return PopScope(
+      canPop: _allowExit || (!_hasDraft && !_isLoading),
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop) _requestExit();
+      },
+      child: Scaffold(
+        backgroundColor: Theme.of(context).colorScheme.surface,
+        appBar: _buildAppBar(isDark, isEmpty),
+        body: Column(
+          children: [
+            if (_isLoading) const LinearProgressIndicator(minHeight: 2),
+            Expanded(
+              child: SingleChildScrollView(
+                physics: const BouncingScrollPhysics(),
+                child: LayoutBuilder(
+                  builder: (context, constraints) => HorusPageBody(
+                    maxWidth: constraints.maxWidth >= 1100
+                        ? 960
+                        : double.infinity,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        // ── Type selector banner ─────────────────────────────────
+                        if (_currentType == PostType.announcement)
+                          const _AnnouncementBanner(),
 
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppSpacing.lg,
-                        AppSpacing.lg,
-                        AppSpacing.lg,
-                        0,
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          // ── Author Header ──────────────────────────────────
-                          _AuthorHeader(
-                            authState: authState,
-                            canPostAsCollege: canPostAsCollege,
-                            postAsCollege: _postAsCollege,
-                            isDark: isDark,
-                            onToggleCollege: () => setState(
-                              () => _postAsCollege = !_postAsCollege,
-                            ),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppSpacing.lg,
+                            AppSpacing.lg,
+                            AppSpacing.lg,
+                            0,
                           ),
-
-                          const SizedBox(height: 16),
-
-                          // ── Mentions ────────────────────────────────────────
-                          if (!_postAsCollege && _colleges.isNotEmpty)
-                            _MentionsRow(
-                              colleges: _colleges,
-                              departments: _departments,
-                              selectedCollegeId: _selectedCollegeId,
-                              selectedDepartmentId: _selectedDepartmentId,
-                              isDark: isDark,
-                              isArabic: isArabic,
-                              onCollegeChanged: (val) {
-                                if (val != null) {
-                                  setState(() {
-                                    _selectedCollegeId = val;
-                                    _selectedDepartmentId = null;
-                                    _departments = [];
-                                  });
-                                  _loadDepartments(val);
-                                }
-                              },
-                              onDeptChanged: (val) =>
-                                  setState(() => _selectedDepartmentId = val),
-                            ),
-
-                          const SizedBox(height: 12),
-
-                          // ── Content Field ───────────────────────────────────
-                          _ContentField(
-                            controller: _contentController,
-                            focusNode: _focusNode,
-                            isDark: isDark,
-                            onChanged: (text) {
-                              final urlRegExp = RegExp(
-                                r'(https?:\/\/(?:www\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,}|www\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,})',
-                              );
-                              final match = urlRegExp.firstMatch(text);
-                              if (match != null) {
-                                var link = text.substring(
-                                  match.start,
-                                  match.end,
-                                );
-                                if (!link.startsWith('http')) {
-                                  link = 'https://$link';
-                                }
-                                if (_detectedLink != link) {
-                                  setState(() => _detectedLink = link);
-                                }
-                              } else if (_detectedLink != null) {
-                                setState(() => _detectedLink = null);
-                              }
-                            },
-                          ),
-
-                          const SizedBox(height: 12),
-
-                          // ── Link Preview ────────────────────────────────────
-                          if (_detectedLink != null)
-                            Padding(
-                              padding: const EdgeInsets.only(
-                                bottom: AppSpacing.md,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              // ── Author Header ──────────────────────────────────
+                              _AuthorHeader(
+                                authState: authState,
+                                canPostAsCollege: canPostAsCollege,
+                                postAsCollege: _postAsCollege,
+                                isDark: isDark,
+                                onToggleCollege: () => setState(
+                                  () => _postAsCollege = !_postAsCollege,
+                                ),
                               ),
-                              child: LinkPreviewWidget(url: _detectedLink!),
-                            ).animate().fadeIn().slideY(begin: 0.1, end: 0),
 
-                          // ── Manual Link Field ───────────────────────────────
-                          if (_currentType == PostType.link &&
-                              _detectedLink == null)
-                            _LinkField(
-                              controller: _linkController,
-                              isDark: isDark,
-                            ).animate().fadeIn().slideY(begin: 0.08, end: 0),
-                        ],
-                      ),
+                              const SizedBox(height: 16),
+
+                              // ── Mentions ────────────────────────────────────────
+                              if (!_postAsCollege && _colleges.isNotEmpty)
+                                _MentionsRow(
+                                  colleges: _colleges,
+                                  departments: _departments,
+                                  selectedCollegeId: _selectedCollegeId,
+                                  selectedDepartmentId: _selectedDepartmentId,
+                                  isDark: isDark,
+                                  isArabic: isArabic,
+                                  onCollegeChanged: (val) {
+                                    if (val != null) {
+                                      setState(() {
+                                        _selectedCollegeId = val;
+                                        _selectedDepartmentId = null;
+                                        _departments = [];
+                                      });
+                                      _loadDepartments(val);
+                                    }
+                                  },
+                                  onDeptChanged: (val) => setState(
+                                    () => _selectedDepartmentId = val,
+                                  ),
+                                ),
+
+                              const SizedBox(height: 12),
+
+                              // ── Content Field ───────────────────────────────────
+                              _ContentField(
+                                controller: _contentController,
+                                focusNode: _focusNode,
+                                isDark: isDark,
+                                onChanged: (text) {
+                                  final link = extractPostLink(text);
+                                  if (_detectedLink != link) {
+                                    setState(() => _detectedLink = link);
+                                  }
+                                },
+                              ),
+
+                              const SizedBox(height: 12),
+
+                              // ── Link Preview ────────────────────────────────────
+                              if (_detectedLink != null)
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    bottom: AppSpacing.md,
+                                  ),
+                                  child: LinkPreviewWidget(url: _detectedLink!),
+                                ).animate().fadeIn().slideY(begin: 0.1, end: 0),
+
+                              // ── Manual Link Field ───────────────────────────────
+                              if (_currentType == PostType.link &&
+                                  _detectedLink == null)
+                                _LinkField(
+                                  controller: _linkController,
+                                  isDark: isDark,
+                                ).animate().fadeIn().slideY(
+                                  begin: 0.08,
+                                  end: 0,
+                                ),
+                            ],
+                          ),
+                        ),
+
+                        // ── Media Preview ──────────────────────────────────────────
+                        if (_selectedMedia.isNotEmpty)
+                          _MediaPreview(
+                            media: _selectedMedia,
+                            onRemove: (i) =>
+                                setState(() => _selectedMedia.removeAt(i)),
+                          ).animate().fadeIn().slideY(begin: 0.06, end: 0),
+
+                        _Toolbar(
+                          isDark: isDark,
+                          enabled: !_isLoading,
+                          currentType: _currentType,
+                          selectedCount: _selectedMedia.length,
+                          canPostAnnouncement: canPostAsCollege,
+                          onPickImage: () => _pickMedia(false),
+                          onPickVideo: () => _pickMedia(true),
+                          onToggleLink: () => setState(
+                            () => _currentType = _currentType == PostType.link
+                                ? PostType.text
+                                : PostType.link,
+                          ),
+                          onToggleAnnouncement: () => setState(
+                            () => _currentType =
+                                _currentType == PostType.announcement
+                                ? PostType.text
+                                : PostType.announcement,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpacing.lg),
+                      ],
                     ),
-
-                    // ── Media Preview ──────────────────────────────────────────
-                    if (_selectedMedia.isNotEmpty)
-                      _MediaPreview(
-                        media: _selectedMedia,
-                        onRemove: (i) =>
-                            setState(() => _selectedMedia.removeAt(i)),
-                      ).animate().fadeIn().slideY(begin: 0.06, end: 0),
-
-                    const SizedBox(height: 80),
-                  ],
+                  ),
                 ),
               ),
             ),
-          ),
-
-          // ── Bottom Toolbar ─────────────────────────────────────────────────
-          _Toolbar(
-            isDark: isDark,
-            currentType: _currentType,
-            selectedCount: _selectedMedia.length,
-            canPostAnnouncement: canPostAsCollege,
-            onPickImage: () => _pickMedia(false),
-            onPickVideo: () => _pickMedia(true),
-            onToggleLink: () => setState(
-              () => _currentType = _currentType == PostType.link
-                  ? PostType.text
-                  : PostType.link,
-            ),
-            onToggleAnnouncement: () => setState(
-              () => _currentType = _currentType == PostType.announcement
-                  ? PostType.text
-                  : PostType.announcement,
-            ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -371,7 +525,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
       scrolledUnderElevation: 0.5,
       shadowColor: AppColors.neutral900.withValues(alpha: 0.12),
       leading: IconButton(
-        onPressed: () => context.backToHorus(),
+        onPressed: _requestExit,
         tooltip: t.common.close,
         icon: Icon(
           LucideIcons.x,
@@ -393,11 +547,26 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
       actions: [
         Padding(
           padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
-          child: HorusButton(
-            text: t.extracted.post,
+          child: FilledButton(
             onPressed: (isEmpty || _isLoading) ? null : _submitPost,
-            isLoading: _isLoading,
-            expandToFill: false,
+            style: FilledButton.styleFrom(
+              backgroundColor: AppColors.gold500,
+              foregroundColor: AppColors.navy950,
+              disabledBackgroundColor: Theme.of(
+                context,
+              ).colorScheme.surfaceContainerHighest,
+              disabledForegroundColor: Theme.of(
+                context,
+              ).colorScheme.onSurfaceVariant,
+              minimumSize: const Size(48, 44),
+            ),
+            child: _isLoading
+                ? const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : Text(t.extracted.post),
           ),
         ),
       ],
@@ -406,3 +575,18 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
 }
 
 // ─── Announcement Banner ──────────────────────────────────────────────────────
+
+class _SelectedPostMedia {
+  _SelectedPostMedia(this.file, {required this.isVideo});
+
+  final XFile file;
+  final bool isVideo;
+  late final Future<Uint8List> bytes = _readBytes();
+
+  Future<Uint8List> _readBytes() async {
+    if (await file.length() > 15 * 1024 * 1024) {
+      throw StateError('Post media exceeds the storage size limit.');
+    }
+    return file.readAsBytes();
+  }
+}

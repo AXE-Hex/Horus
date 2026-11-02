@@ -19,7 +19,6 @@ class PaymentScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return HorusPageScaffold(
-      maxContentWidth: 760,
       applyPagePadding: false,
       body: summary.when(
         loading: () => const HorusLoadingState(),
@@ -47,7 +46,11 @@ class PaymentScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '${value.totalBalance.toStringAsFixed(2)} EGP',
+                        t.ui.formats.balance_amount(
+                          value: (value.totalBalance.toStringAsFixed(
+                            2,
+                          )).toString(),
+                        ),
                         style: theme.textTheme.headlineMedium,
                       ),
                       const SizedBox(height: 4),

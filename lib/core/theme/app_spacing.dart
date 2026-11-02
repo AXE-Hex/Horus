@@ -51,5 +51,8 @@ class AppBorders {
 
   static const gold = BorderSide(color: AppColors.gold500, width: 1.0);
 
-  static const goldSubtle = BorderSide(color: Color(0x40D4AF37), width: 1.0);
+  static const goldSubtle = BorderSide(
+    color: AppColors.navy900Alpha40,
+    width: 1.0,
+  );
 }

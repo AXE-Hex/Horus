@@ -1,3 +1,0 @@
-- button [ref=e98]
-- heading "Academic Results" [level=2, ref=e99]
-- button "Spring 2026" [ref=e100]

@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import '../../core/theme/app_layout.dart';
 
@@ -38,7 +39,7 @@ class HorusIconButton extends StatelessWidget {
           minimumSize: const Size.square(AppLayout.minimumTouchTarget),
           backgroundColor: selected
               ? theme.colorScheme.secondaryContainer
-              : Colors.transparent,
+              : AppColors.transparent,
           foregroundColor: selected
               ? theme.colorScheme.onSecondaryContainer
               : theme.colorScheme.onSurfaceVariant,

@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/navigation/horus_router_shell.dart';
+import 'package:horus/core/navigation/horus_primary_destination.dart';
+import 'package:horus/core/navigation/route_domain_map.dart';
 import 'package:horus/core/router/route_guard.dart';
 
 import 'package:horus/core/router/routes/auth_routes.dart';
@@ -14,7 +16,6 @@ import 'package:horus/core/router/routes/settings_routes.dart';
 import 'package:horus/core/router/routes/shared_routes.dart';
 import 'package:horus/core/router/routes/feed_routes.dart';
 import 'package:horus/core/router/routes/primary_routes.dart';
-import 'package:horus/features/settings/presentation/widgets/profile_more_workspace_shell.dart';
 
 const _profileMoreRoutePaths = {
   '/about',
@@ -45,11 +46,17 @@ List<RouteBase> _routesOutsidePaths(
 ];
 
 final routerProvider = Provider<GoRouter>((ref) {
+  final identity = ref.watch(
+    authControllerProvider.select((auth) => auth.user?.id),
+  );
+  final primaryBranches = createHorusPrimaryBranches();
   final authNotifier = ValueNotifier<AuthState>(
     ref.read(authControllerProvider),
   );
 
+  String? lastReadyIdentity = authNotifier.value.isReady ? identity : null;
   ref.listen<AuthState>(authControllerProvider, (_, next) {
+    if (next.isReady) lastReadyIdentity = next.user?.id;
     authNotifier.value = next;
   });
 
@@ -73,7 +80,9 @@ final routerProvider = Provider<GoRouter>((ref) {
   final authenticatedOnboardingRoutes = onboardingRoutes
       .where(
         (route) =>
-            route is! GoRoute || !publicOnboardingPaths.contains(route.path),
+            route is! GoRoute ||
+            (!publicOnboardingPaths.contains(route.path) &&
+                route.path != '/colleges-selection'),
       )
       .toList(growable: false);
 
@@ -84,24 +93,43 @@ final routerProvider = Provider<GoRouter>((ref) {
     ..._routesForPaths(academicRoutes, _profileMoreRoutePaths),
   ];
 
-  final shellRoutes = <RouteBase>[
-    StatefulShellRoute.indexedStack(
-      builder: (context, state, navigationShell) => navigationShell,
-      restorationScopeId: 'horus-primary-shell',
-      branches: horusPrimaryBranches,
-    ),
+  final featureRoutes = <RouteBase>[
     ...authenticatedOnboardingRoutes,
-    ShellRoute(
-      builder: (context, state, child) =>
-          ProfileMoreWorkspaceShell(location: state.uri.path, child: child),
-      routes: profileMoreRoutes,
-    ),
     ..._routesOutsidePaths(homeRoutes, _profileMoreRoutePaths),
     ..._routesOutsidePaths(academicRoutes, _profileMoreRoutePaths),
     ...enrollmentRoutes,
     ..._routesOutsidePaths(settingsRoutes, _profileMoreRoutePaths),
     ..._routesOutsidePaths(sharedRoutes, _profileMoreRoutePaths),
     ...feedRoutes,
+  ];
+  final shellRoutes = <RouteBase>[
+    StatefulShellRoute.indexedStack(
+      builder: (context, state, navigationShell) => navigationShell,
+      restorationScopeId: 'horus-primary-${identity ?? 'anonymous'}',
+      branches: [
+        for (final destination in HorusPrimaryDestination.values)
+          StatefulShellBranch(
+            navigatorKey: primaryBranches[destination.index].navigatorKey,
+            restorationScopeId:
+                primaryBranches[destination.index].restorationScopeId,
+            routes: [
+              ...primaryBranches[destination.index].routes,
+              ...featureRoutes.whereType<GoRoute>().where(
+                (route) =>
+                    primaryDestinationForLocation(route.path) == destination,
+              ),
+              if (destination == HorusPrimaryDestination.more)
+                ShellRoute(
+                  builder: (context, state, child) => child,
+                  routes: profileMoreRoutes,
+                ),
+            ],
+          ),
+      ],
+    ),
+    ...featureRoutes.whereType<GoRoute>().where(
+      (route) => primaryDestinationForLocation(route.path) == null,
+    ),
   ];
   final signedInSettingsCompatibilityRoutes = onboardingRoutes.where(
     (route) =>
@@ -111,8 +139,19 @@ final routerProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: '/splash',
     refreshListenable: authNotifier,
-    redirect: (context, state) =>
-        redirectForAuthState(state.matchedLocation, authNotifier.value),
+    redirect: (context, state) {
+      final auth = authNotifier.value;
+      // Revalidation still clears all grants. Retain only the known route;
+      // the shell's opaque gate hides/blocks its content until authorization returns.
+      if (auth.isLoading &&
+          auth.user?.id == lastReadyIdentity &&
+          lastReadyIdentity != null &&
+          !publicRoutes.contains(state.uri.path) &&
+          requiredCapabilitiesForRoute(state.uri.path) != null) {
+        return null;
+      }
+      return redirectForAuthState(state.uri.toString(), auth);
+    },
     routes: [
       ...authRoutes,
       ShellRoute(

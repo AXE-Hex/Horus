@@ -138,11 +138,7 @@ class _DeanAdvisorAssignmentScreenState
       ],
     );
 
-    return HorusPageScaffold(
-      maxContentWidth: 960,
-      applyPagePadding: false,
-      body: scaffoldBody,
-    );
+    return HorusPageScaffold(applyPagePadding: false, body: scaffoldBody);
   }
 
   Widget _buildStudentCard(
@@ -190,7 +186,9 @@ class _DeanAdvisorAssignmentScreenState
                       ),
                       if (studentIdNum.isNotEmpty)
                         Text(
-                          'ID: $studentIdNum',
+                          t.ui.formats.student_identifier(
+                            value: (studentIdNum).toString(),
+                          ),
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                     ],

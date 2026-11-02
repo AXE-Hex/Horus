@@ -4,6 +4,7 @@ import 'package:horus/features/feed/data/repositories/post_repository.dart';
 import 'package:horus/features/feed/domain/models/post_model.dart';
 import 'package:horus/features/feed/presentation/providers/feed_provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../support/feed_test_backend.dart';
 
 class _PagedPostRepository extends PostRepository {
   _PagedPostRepository(this.pages)
@@ -23,9 +24,9 @@ class _PagedPostRepository extends PostRepository {
   }
 }
 
-PostModel _post(String id) => PostModel(
+PostModel _post(String id, {String? authorId}) => PostModel(
   id: id,
-  authorId: 'author-$id',
+  authorId: authorId ?? 'author-$id',
   content: 'Post $id',
   mediaUrls: const [],
   type: PostType.text,
@@ -35,7 +36,15 @@ PostModel _post(String id) => PostModel(
   commentsCount: 0,
 );
 
+Future<ProviderContainer> _containerFor(_PagedPostRepository repository) async {
+  final client = FeedTestBackend().createClient();
+  addTearDown(client.dispose);
+  addTearDown(repository.supabase.dispose);
+  return feedTestContainer(client, repository: repository);
+}
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   test(
     'feed loads bounded pages and deduplicates posts across pages',
     () async {
@@ -47,9 +56,7 @@ void main() {
         0: firstPage,
         feedPageSize: [_post('post-0'), _post('post-next')],
       });
-      final container = ProviderContainer(
-        overrides: [postRepositoryProvider.overrideWithValue(repository)],
-      );
+      final container = await _containerFor(repository);
       addTearDown(container.dispose);
 
       await container.read(feedProvider.future);
@@ -75,9 +82,7 @@ void main() {
       0: firstPage,
       feedPageSize: [_post('post-next')],
     })..failingOffsets.add(feedPageSize);
-    final container = ProviderContainer(
-      overrides: [postRepositoryProvider.overrideWithValue(repository)],
-    );
+    final container = await _containerFor(repository);
     addTearDown(container.dispose);
 
     await container.read(feedProvider.future);
@@ -100,9 +105,7 @@ void main() {
       0: List.generate(feedPageSize, (index) => _post('post-$index')),
       feedPageSize: [_post('post-next')],
     });
-    final container = ProviderContainer(
-      overrides: [postRepositoryProvider.overrideWithValue(repository)],
-    );
+    final container = await _containerFor(repository);
     addTearDown(container.dispose);
 
     await container.read(feedProvider.future);
@@ -124,14 +127,12 @@ void main() {
       0: List.generate(feedPageSize, (index) => _post('post-$index')),
       feedPageSize + 1: [_post('next-post')],
     });
-    final container = ProviderContainer(
-      overrides: [postRepositoryProvider.overrideWithValue(repository)],
-    );
+    final container = await _containerFor(repository);
     addTearDown(container.dispose);
 
     await container.read(feedProvider.future);
     final notifier = container.read(feedProvider.notifier);
-    await notifier.addPost(_post('created-post'));
+    await notifier.addPost(_post('created-post', authorId: firstFeedUser));
     await notifier.loadMore();
 
     expect(repository.requests.last, (feedPageSize, feedPageSize + 1));

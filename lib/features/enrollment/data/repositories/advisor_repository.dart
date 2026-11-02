@@ -1,6 +1,6 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/config/supabase_client.dart';
+import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/core/data/db_row.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -37,9 +37,8 @@ class AdvisorRepository {
         return list.where((r) => r.status.name == statusFilter).toList();
       }
       return list;
-    } catch (e) {
-      debugPrint('getAdvisorRequests error: $e');
-      return [];
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }
   }
 
@@ -78,9 +77,8 @@ class AdvisorRepository {
       return (response as List)
           .map((row) => AdvisorStudent.fromJson(Map<String, dynamic>.from(row)))
           .toList();
-    } catch (e) {
-      debugPrint('getAdvisorStudents error: $e');
-      return [];
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }
   }
 
@@ -94,9 +92,8 @@ class AdvisorRepository {
       return (response as List)
           .map((j) => AdvisorInfo.fromJson(Map<String, dynamic>.from(j)))
           .toList();
-    } catch (e) {
-      debugPrint('getCollegeAdvisors error: $e');
-      return [];
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }
   }
 
@@ -116,9 +113,8 @@ class AdvisorRepository {
       return (response as List)
           .map((row) => AdvisorStudent.fromJson(Map<String, dynamic>.from(row)))
           .toList();
-    } catch (e) {
-      debugPrint('getCollegeStudents error: $e');
-      return [];
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }
   }
 
@@ -157,72 +153,9 @@ class AdvisorRepository {
           .single();
 
       return AdvisorInfo.fromJson(Map<String, dynamic>.from(advisor));
-    } catch (e) {
-      debugPrint('getMyAdvisor error: $e');
-      return null;
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }
-  }
-
-  Future<RegistrationRequest> submitRegistrationRequest({
-    required String semester,
-    required List<RegistrationCourseSelection> courses,
-  }) async {
-    final profileRows = await _supabase.rpc('get_my_profile_private');
-    final profile = DbRow(
-      (profileRows as List).single,
-      context: 'private profile',
-    );
-
-    final advisorId = profile.optionalString('advisor_id');
-
-    await _supabase
-        .from('registration_requests')
-        .delete()
-        .eq('student_id', _currentUserId)
-        .eq('semester', semester)
-        .eq('status', 'pending');
-
-    final requestData = await _supabase
-        .from('registration_requests')
-        .insert({
-          'student_id': _currentUserId,
-          'advisor_id': advisorId,
-          'semester': semester,
-          'status': 'pending',
-          'submitted_at': DateTime.now().toIso8601String(),
-        })
-        .select('id')
-        .single();
-
-    final requestId = DbRow(
-      requestData,
-      context: 'registration_requests',
-    ).requiredString('id');
-
-    if (courses.isNotEmpty) {
-      await _supabase
-          .from('registration_request_courses')
-          .insert(
-            courses
-                .map(
-                  (course) => {
-                    'request_id': requestId,
-                    'course_id': course.courseId,
-                    'section_name': course.sectionName,
-                    'sub_section_name': course.subSectionName,
-                  },
-                )
-                .toList(),
-          );
-    }
-
-    final full = await _supabase
-        .from('registration_requests')
-        .select('*, registration_request_courses(*, courses(*))')
-        .eq('id', requestId)
-        .single();
-
-    return RegistrationRequest.fromJson(full);
   }
 
   Future<RegistrationRequest?> getMyRegistrationRequest(String semester) async {
@@ -240,9 +173,8 @@ class AdvisorRepository {
 
       if (response == null) return null;
       return RegistrationRequest.fromJson(response);
-    } catch (e) {
-      debugPrint('getMyRegistrationRequest error: $e');
-      return null;
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }
   }
 
@@ -254,8 +186,8 @@ class AdvisorRepository {
           .eq('advisor_id', _currentUserId)
           .eq('status', 'pending');
       return (response as List).length;
-    } catch (e) {
-      return 0;
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }
   }
 }

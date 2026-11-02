@@ -27,7 +27,7 @@ class HorusIdentityCard extends StatelessWidget {
         border: Border.all(color: AppColors.gold400.withValues(alpha: .4)),
       ),
       child: DefaultTextStyle.merge(
-        style: const TextStyle(color: Colors.white),
+        style: const TextStyle(color: AppColors.white),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
@@ -43,7 +43,7 @@ class HorusIdentityCard extends StatelessWidget {
               name,
               style: Theme.of(
                 context,
-              ).textTheme.headlineSmall?.copyWith(color: Colors.white),
+              ).textTheme.headlineSmall?.copyWith(color: AppColors.white),
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(
@@ -52,18 +52,18 @@ class HorusIdentityCard extends StatelessWidget {
             ),
             const Padding(
               padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
-              child: Divider(color: Colors.white24),
+              child: Divider(color: AppColors.onMedia24),
             ),
             Text(
               t.students.student_id,
-              style: const TextStyle(color: Colors.white70),
+              style: const TextStyle(color: AppColors.onMedia70),
             ),
             const SizedBox(height: AppSpacing.xs),
             SelectableText(
               profile.studentId ?? '—',
               style: Theme.of(
                 context,
-              ).textTheme.titleLarge?.copyWith(color: Colors.white),
+              ).textTheme.titleLarge?.copyWith(color: AppColors.white),
             ),
           ],
         ),

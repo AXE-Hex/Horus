@@ -33,7 +33,6 @@ class _SubmitRatingScreenState extends State<SubmitRatingScreen> {
     final name = widget.staffMember['name']?.toString() ?? '—';
 
     return HorusPageScaffold(
-      maxContentWidth: 760,
       applyPagePadding: false,
       appBar: HorusAppBar(
         title: Text(t.academic.feedback),

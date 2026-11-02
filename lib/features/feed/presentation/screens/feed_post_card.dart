@@ -2,7 +2,7 @@ part of 'feed_screen.dart';
 
 class _PostCard extends ConsumerStatefulWidget {
   final PostModel post;
-  const _PostCard({required this.post});
+  const _PostCard({super.key, required this.post});
 
   @override
   ConsumerState<_PostCard> createState() => _PostCardState();
@@ -24,6 +24,25 @@ class _PostCardState extends ConsumerState<_PostCard>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _expanded =
+        PageStorage.maybeOf(
+          context,
+        )?.readState(context, identifier: 'feed-expanded-${widget.post.id}') ==
+        true;
+  }
+
+  void _toggleExpanded() {
+    setState(() => _expanded = !_expanded);
+    PageStorage.maybeOf(context)?.writeState(
+      context,
+      _expanded,
+      identifier: 'feed-expanded-${widget.post.id}',
+    );
+  }
+
+  @override
   void dispose() {
     _likeAnim.dispose();
     super.dispose();
@@ -36,7 +55,6 @@ class _PostCardState extends ConsumerState<_PostCard>
     final authState = ref.watch(authControllerProvider);
     final isAuthor = authState.user?.id == widget.post.authorId;
     final isCollegePost = widget.post.collegeId != null;
-    final isAnnouncement = widget.post.type == PostType.announcement;
 
     final senderName = isCollegePost
         ? (isArabic ? widget.post.collegeNameAr : widget.post.collegeNameEn) ??
@@ -55,19 +73,7 @@ class _PostCardState extends ConsumerState<_PostCard>
         ? '${content.substring(0, 280)}…'
         : content;
 
-    String? extractedLink = widget.post.linkUrl;
-    if (extractedLink == null) {
-      final urlRegExp = RegExp(
-        r'(https?:\/\/(?:www\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,}|www\.[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-Z0-9]\.[^\s]{2,})',
-      );
-      final match = urlRegExp.firstMatch(content);
-      if (match != null) {
-        extractedLink = content.substring(match.start, match.end);
-        if (!extractedLink.startsWith('http')) {
-          extractedLink = 'https://$extractedLink';
-        }
-      }
-    }
+    final extractedLink = widget.post.linkUrl ?? extractPostLink(content);
 
     return HorusCard(
       margin: const EdgeInsetsDirectional.only(bottom: AppSpacing.sm),
@@ -75,42 +81,6 @@ class _PostCardState extends ConsumerState<_PostCard>
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ── Announcement Banner ──────────────────────────────────────────
-          if (isAnnouncement)
-            Container(
-              width: double.infinity,
-              padding: const EdgeInsets.symmetric(
-                horizontal: AppSpacing.lg,
-                vertical: 6,
-              ),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    _kGold.withValues(alpha: 0.15),
-                    _kGold.withValues(alpha: 0.05),
-                  ],
-                ),
-                border: Border(
-                  bottom: BorderSide(color: _kGold.withValues(alpha: 0.25)),
-                ),
-              ),
-              child: Row(
-                children: [
-                  Icon(LucideIcons.megaphone, color: _kGold, size: 14),
-                  const SizedBox(width: 6),
-                  Text(
-                    t.feed.officialAnnouncement,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: _kGold,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
           // ── Author Header ────────────────────────────────────────────────
           Padding(
             padding: const EdgeInsets.fromLTRB(
@@ -125,7 +95,7 @@ class _PostCardState extends ConsumerState<_PostCard>
                 _AvatarWidget(
                   avatarUrl: widget.post.authorAvatarUrl,
                   name: senderName,
-                  radius: 22,
+                  radius: 18,
                   isOrg: isCollegePost,
                 ),
                 const SizedBox(width: 12),
@@ -141,7 +111,7 @@ class _PostCardState extends ConsumerState<_PostCard>
                               style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(
                                     fontWeight: FontWeight.w700,
-                                    fontSize: 15,
+                                    fontSize: 13,
                                     color: isDark
                                         ? AppColors.white
                                         : AppColors.darkBackground,
@@ -190,9 +160,9 @@ class _PostCardState extends ConsumerState<_PostCard>
                             style: Theme.of(context).textTheme.bodyMedium
                                 ?.copyWith(
                                   color: isDark
-                                      ? AppColors.white.withValues(alpha: 0.38)
+                                      ? AppColors.white.withValues(alpha: 0.68)
                                       : AppColors.neutral900.withValues(
-                                          alpha: 0.38,
+                                          alpha: 0.68,
                                         ),
                                   fontSize: 11,
                                 ),
@@ -216,8 +186,8 @@ class _PostCardState extends ConsumerState<_PostCard>
                       LucideIcons.moreHorizontal,
                       size: 18,
                       color: isDark
-                          ? AppColors.white.withValues(alpha: 0.38)
-                          : AppColors.neutral900.withValues(alpha: 0.38),
+                          ? AppColors.white.withValues(alpha: 0.68)
+                          : AppColors.neutral900.withValues(alpha: 0.68),
                     ),
                   ),
               ],
@@ -239,8 +209,8 @@ class _PostCardState extends ConsumerState<_PostCard>
                   Text(
                     displayContent,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      fontSize: 15,
-                      height: 1.55,
+                      fontSize: 13,
+                      height: 1.45,
                       color: isDark
                           ? AppColors.white.withValues(alpha: 0.87)
                           : AppColors.neutral800,
@@ -249,13 +219,13 @@ class _PostCardState extends ConsumerState<_PostCard>
                   if (isLong) ...[
                     const SizedBox(height: 4),
                     GestureDetector(
-                      onTap: () => setState(() => _expanded = !_expanded),
+                      onTap: _toggleExpanded,
                       child: Text(
                         _expanded ? t.feed.showLess : t.feed.showMore,
                         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
-                          color: _kPrimary,
+                          color: Theme.of(context).colorScheme.primary,
                         ),
                       ),
                     ),
@@ -265,24 +235,34 @@ class _PostCardState extends ConsumerState<_PostCard>
             ),
 
           // ── Link Preview ─────────────────────────────────────────────────
-          if (extractedLink != null && widget.post.mediaUrls.isEmpty)
+          // ── Media ────────────────────────────────────────────────────────
+          if (widget.post.mediaUrls.isNotEmpty)
+            const SizedBox(height: AppSpacing.xs),
+          if (widget.post.mediaUrls.isNotEmpty)
+            LayoutBuilder(
+              builder: (context, constraints) => MediaGrid(
+                mediaUrls: widget.post.mediaUrls,
+                mosaic: true,
+                aspectRatio: widget.post.mediaUrls.any(isVideoMediaUrl)
+                    ? 16 / 9
+                    : widget.post.mediaUrls.length > 1
+                    ? (constraints.maxWidth / 480).clamp(1.6, 3.2)
+                    : constraints.maxWidth >= 600
+                    ? 5
+                    : 2,
+                imageFit: BoxFit.cover,
+              ),
+            ),
+
+          if (extractedLink != null)
             Padding(
-              padding: const EdgeInsets.fromLTRB(
+              padding: const EdgeInsetsDirectional.fromSTEB(
                 AppSpacing.lg,
-                0,
+                AppSpacing.md,
                 AppSpacing.lg,
                 AppSpacing.md,
               ),
               child: LinkPreviewWidget(url: extractedLink),
-            ),
-
-          // ── Media ────────────────────────────────────────────────────────
-          if (widget.post.mediaUrls.isNotEmpty)
-            ClipRRect(
-              child: MediaGrid(
-                mediaUrls: widget.post.mediaUrls,
-                borderRadius: 0,
-              ),
             ),
 
           // ── Stats Bar ────────────────────────────────────────────────────
@@ -317,9 +297,9 @@ class _PostCardState extends ConsumerState<_PostCard>
                               ?.copyWith(
                                 fontSize: 12,
                                 color: isDark
-                                    ? AppColors.white.withValues(alpha: 0.38)
+                                    ? AppColors.white.withValues(alpha: 0.68)
                                     : AppColors.neutral900.withValues(
-                                        alpha: 0.38,
+                                        alpha: 0.68,
                                       ),
                               ),
                         ),
@@ -332,8 +312,8 @@ class _PostCardState extends ConsumerState<_PostCard>
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                         fontSize: 12,
                         color: isDark
-                            ? AppColors.white.withValues(alpha: 0.38)
-                            : AppColors.neutral900.withValues(alpha: 0.38),
+                            ? AppColors.white.withValues(alpha: 0.68)
+                            : AppColors.neutral900.withValues(alpha: 0.68),
                       ),
                     ),
                 ],
@@ -466,8 +446,8 @@ class _ActionButton extends StatelessWidget {
     final c =
         color ??
         (isDark
-            ? AppColors.white.withValues(alpha: 0.54)
-            : AppColors.neutral900.withValues(alpha: 0.45));
+            ? AppColors.white.withValues(alpha: 0.80)
+            : AppColors.neutral900.withValues(alpha: 0.80));
     return Tooltip(
       message: tooltip ?? label,
       child: Semantics(
@@ -483,30 +463,47 @@ class _ActionButton extends StatelessWidget {
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (isLoading)
-                    SizedBox(
-                      width: 16,
-                      height: 16,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 1.5,
-                        color: c,
-                      ),
-                    )
-                  else
-                    Icon(icon, size: 18, color: c),
-                  const SizedBox(width: 6),
-                  Text(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final stacked =
+                      constraints.maxWidth < 120 &&
+                      MediaQuery.textScalerOf(context).scale(13) > 19.5;
+                  final symbol = isLoading
+                      ? SizedBox(
+                          width: 16,
+                          height: 16,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 1.5,
+                            color: c,
+                          ),
+                        )
+                      : Icon(icon, size: 18, color: c);
+                  final caption = Text(
                     label,
+                    textAlign: TextAlign.center,
+                    maxLines: stacked ? 2 : 1,
+                    overflow: TextOverflow.ellipsis,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: c,
                     ),
-                  ),
-                ],
+                  );
+                  if (stacked) {
+                    return Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [symbol, const SizedBox(height: 4), caption],
+                    );
+                  }
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      symbol,
+                      const SizedBox(width: 6),
+                      Flexible(child: caption),
+                    ],
+                  );
+                },
               ),
             ),
           ),

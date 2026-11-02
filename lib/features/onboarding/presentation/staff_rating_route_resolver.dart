@@ -5,20 +5,15 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/router/route_arguments.dart';
 import 'package:horus/core/router/route_data_screen.dart';
 import 'package:horus/core/router/route_guard.dart';
-import 'package:horus/features/profiles/data/models/directory_profile_model.dart';
-import 'package:horus/features/profiles/data/repositories/profile_directory_repository.dart';
+import 'package:horus/features/profiles/profiles.dart';
 import 'package:horus/features/onboarding/presentation/screens/staff_rating_detail_screen.dart';
 import 'package:horus/features/onboarding/presentation/screens/submit_rating_screen.dart';
 
 final staffRatingRouteProvider = FutureProvider.autoDispose
     .family<DirectoryProfileModel?, String>((ref, staffId) async {
-      final userId = ref.watch(
-        authControllerProvider.select((auth) => auth.user?.id),
-      );
-      if (userId == null) return null;
-      final staff = await ref
-          .watch(profileDirectoryRepositoryProvider)
-          .watchProfiles(
+      final staff = await ref.watch(
+        profileDirectoryProvider(
+          ProfileDirectoryFilter(
             profileId: staffId,
             roles: const {
               UserRole.professor,
@@ -28,7 +23,9 @@ final staffRatingRouteProvider = FutureProvider.autoDispose
               UserRole.departmentHead,
               UserRole.assistantHod,
             },
-          );
+          ),
+        ).future,
+      );
       return staff.firstOrNull;
     });
 

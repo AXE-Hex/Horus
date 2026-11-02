@@ -1,7 +1,7 @@
 name: horus
 description: "A new Flutter project."
 publish_to: "none"
-version: 1.0.0+1
+version: 1.0.0-alpha.1+2
 
 environment:
   sdk: ^3.10.7
@@ -23,6 +23,9 @@ dependencies:
 
   # Backend
   supabase_flutter: ^2.0.2
+  http: ^1.6.0
+  crypto: 3.0.7
+  path_provider: 2.1.5
 
   # Localization
   slang: ^4.0.0
@@ -50,9 +53,12 @@ dependencies:
   any_link_preview: ^3.0.3
   url_launcher: ^6.3.2
   photo_view: ^0.15.0
+  record: 7.1.2
+  local_auth: 3.0.2
+  flutter_secure_storage: 10.3.4
 
 dev_dependencies:
-  http: ^1.6.0
+  analyzer: ^8.4.0
   flutter_test:
     sdk: flutter
   integration_test:
@@ -67,8 +73,18 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/academic_catalog.json
     - assets/translations/
     - assets/images/
+    - assets/images/programs/AI/
+    - assets/images/programs/AI/Departments/
+    - assets/images/programs/FAD/Departments/
+    - assets/images/programs/FAD/Programs/
+    - assets/images/programs/ALS/Departments/
+    - assets/images/programs/ALS/Programs/
+    - assets/images/programs/BUS/Departments/
+    - assets/images/programs/BUS/Specializations/
+    - assets/images/programs/ENG/
     - assets/fonts/
   fonts:
     - family: Cairo

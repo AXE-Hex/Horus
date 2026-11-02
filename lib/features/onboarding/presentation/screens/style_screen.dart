@@ -1,3 +1,5 @@
+import 'package:horus/core/theme/horus_theme_extensions.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -58,15 +60,15 @@ class _StyleScreenState extends ConsumerState<StyleScreen> {
                     child: Container(
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: Colors.white.withValues(alpha: 0.1),
+                        color: AppColors.white.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.2),
+                          color: AppColors.white.withValues(alpha: 0.2),
                         ),
                       ),
                       child: const Icon(
                         LucideIcons.arrowLeft,
-                        color: Colors.white,
+                        color: AppColors.white,
                         size: 24,
                       ),
                     ),
@@ -76,7 +78,10 @@ class _StyleScreenState extends ConsumerState<StyleScreen> {
 
                   ShaderMask(
                     shaderCallback: (bounds) => LinearGradient(
-                      colors: [isDark ? Colors.white : Colors.black87, primary],
+                      colors: [
+                        isDark ? AppColors.white : AppColors.scrim87,
+                        primary,
+                      ],
                       begin: Alignment.topLeft,
                       end: Alignment.bottomRight,
                     ).createShader(bounds),
@@ -85,7 +90,7 @@ class _StyleScreenState extends ConsumerState<StyleScreen> {
                       style: GoogleFonts.outfit(
                         fontSize: 48,
                         fontWeight: FontWeight.w900,
-                        color: Colors.white,
+                        color: AppColors.white,
                         height: 1.1,
                         letterSpacing: -1,
                       ),
@@ -117,7 +122,7 @@ class _StyleScreenState extends ConsumerState<StyleScreen> {
                       HapticFeedback.selectionClick();
                       await _selectStyle(
                         AppStyle.classic,
-                        'Applying Classic Style...',
+                        t.ui.style.applying_classic_style,
                       );
                     },
                   ).animate().fadeIn(delay: 600.ms).slideX(begin: 0.2, end: 0),
@@ -134,7 +139,7 @@ class _StyleScreenState extends ConsumerState<StyleScreen> {
                       HapticFeedback.selectionClick();
                       await _selectStyle(
                         AppStyle.glass,
-                        'Applying Glass Style...',
+                        t.ui.style.applying_glass_style,
                       );
                     },
                   ).animate().fadeIn(delay: 800.ms).slideX(begin: 0.2, end: 0),
@@ -145,7 +150,7 @@ class _StyleScreenState extends ConsumerState<StyleScreen> {
                     child: Text(
                       t.onboarding.almost_there_just_one_more_ste,
                       style: GoogleFonts.inter(
-                        color: Colors.white.withValues(alpha: 0.5),
+                        color: AppColors.white.withValues(alpha: 0.5),
                         fontSize: 14,
                         letterSpacing: 1,
                         fontWeight: FontWeight.w500,
@@ -234,7 +239,7 @@ class _StyleCardState extends State<_StyleCard>
           border: Border.all(
             color: widget.isActive
                 ? primary.withValues(alpha: 0.5)
-                : Colors.white.withValues(alpha: 0.1),
+                : AppColors.white.withValues(alpha: 0.1),
             width: widget.isActive ? 2 : 1.5,
           ),
           gradient: LinearGradient(
@@ -247,12 +252,14 @@ class _StyleCardState extends State<_StyleCard>
                   ]
                 : widget.isPremium
                 ? [
-                    Colors.blueAccent.withValues(alpha: 0.15),
-                    Colors.purpleAccent.withValues(alpha: 0.08),
+                    HorusSemanticColors.of(
+                      context,
+                    ).info.withValues(alpha: 0.15),
+                    AppColors.gold500.withValues(alpha: 0.08),
                   ]
                 : [
-                    Colors.white.withValues(alpha: 0.08),
-                    Colors.white.withValues(alpha: 0.03),
+                    AppColors.white.withValues(alpha: 0.08),
+                    AppColors.white.withValues(alpha: 0.03),
                   ],
           ),
           child: Padding(
@@ -264,7 +271,7 @@ class _StyleCardState extends State<_StyleCard>
                   decoration: BoxDecoration(
                     color: widget.isActive
                         ? primary.withValues(alpha: 0.2)
-                        : Colors.white.withValues(alpha: 0.05),
+                        : AppColors.white.withValues(alpha: 0.05),
                     shape: BoxShape.circle,
                     boxShadow: widget.isActive
                         ? [
@@ -289,8 +296,8 @@ class _StyleCardState extends State<_StyleCard>
                           widget.icon,
                           size: 28,
                           color: widget.isActive
-                              ? Colors.white
-                              : Colors.white.withValues(alpha: 0.5),
+                              ? AppColors.white
+                              : AppColors.white.withValues(alpha: 0.5),
                         ),
                 ),
                 const SizedBox(width: 20),
@@ -305,7 +312,7 @@ class _StyleCardState extends State<_StyleCard>
                             style: GoogleFonts.outfit(
                               fontSize: 22,
                               fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                              color: AppColors.white,
                               letterSpacing: 0.5,
                             ),
                           ),
@@ -317,10 +324,12 @@ class _StyleCardState extends State<_StyleCard>
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: Colors.amber.withValues(alpha: 0.2),
+                                color: AppColors.gold500.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(12),
                                 border: Border.all(
-                                  color: Colors.amber.withValues(alpha: 0.4),
+                                  color: AppColors.gold500.withValues(
+                                    alpha: 0.4,
+                                  ),
                                 ),
                               ),
                               child: Text(
@@ -328,7 +337,7 @@ class _StyleCardState extends State<_StyleCard>
                                 style: GoogleFonts.outfit(
                                   fontSize: 10,
                                   fontWeight: FontWeight.w900,
-                                  color: Colors.amber,
+                                  color: AppColors.gold500,
                                   letterSpacing: 1,
                                 ),
                               ),
@@ -341,7 +350,7 @@ class _StyleCardState extends State<_StyleCard>
                         widget.description,
                         style: GoogleFonts.inter(
                           fontSize: 14,
-                          color: Colors.white.withValues(alpha: 0.6),
+                          color: AppColors.white.withValues(alpha: 0.6),
                           height: 1.4,
                           fontWeight: FontWeight.w400,
                         ),
@@ -350,9 +359,14 @@ class _StyleCardState extends State<_StyleCard>
                   ),
                 ),
                 if (widget.isActive && !_isLoading)
-                  const Icon(LucideIcons.check, color: Colors.white, size: 24)
-                      .animate()
-                      .scale(curve: Curves.easeOutBack, duration: 400.ms),
+                  const Icon(
+                    LucideIcons.check,
+                    color: AppColors.white,
+                    size: 24,
+                  ).animate().scale(
+                    curve: Curves.easeOutBack,
+                    duration: 400.ms,
+                  ),
               ],
             ),
           ),

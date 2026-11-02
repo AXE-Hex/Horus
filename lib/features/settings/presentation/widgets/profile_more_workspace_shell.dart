@@ -71,8 +71,11 @@ class ProfileMoreWorkspaceShell extends ConsumerWidget {
 
     return LayoutBuilder(
       builder: (context, constraints) {
-        if (constraints.maxWidth < 600) return child;
-        final width = constraints.maxWidth >= 1024 ? 280.0 : 232.0;
+        if (constraints.maxWidth < 960 ||
+            MediaQuery.textScalerOf(context).scale(16) > 24) {
+          return child;
+        }
+        final width = (constraints.maxWidth * .22).clamp(240.0, 300.0);
         return Row(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -216,7 +219,7 @@ class _ProfileMoreContextPane extends StatelessWidget {
           const SizedBox(height: AppSpacing.lg),
           TextButton.icon(
             onPressed: () => context.go('/more'),
-            icon: const Icon(Icons.arrow_back),
+            icon: const BackButtonIcon(),
             label: Text(t.navigation.more),
           ),
         ],

@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/features/institutional/data/models/institutional_models.dart';
-import 'package:horus/features/profiles/data/models/directory_profile_model.dart';
+import 'package:horus/features/profiles/profiles.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class InstitutionalRepository {
@@ -123,33 +123,5 @@ class InstitutionalRepository {
 final institutionalRepositoryProvider = Provider<InstitutionalRepository>((
   ref,
 ) {
-  return InstitutionalRepository(Supabase.instance.client);
+  return InstitutionalRepository(ref.watch(supabaseClientProvider));
 });
-
-final departmentByIdProvider = FutureProvider.autoDispose
-    .family<DepartmentModel?, String>((ref, departmentId) async {
-      final userId = ref.watch(
-        authControllerProvider.select((auth) => auth.user?.id),
-      );
-      if (userId == null) return null;
-      return ref
-          .watch(institutionalRepositoryProvider)
-          .getDepartmentById(departmentId);
-    });
-
-final collegeRealTimeStatsProvider =
-    FutureProvider.family<Map<String, int>, String>((ref, collegeId) async {
-      return ref
-          .watch(institutionalRepositoryProvider)
-          .getCollegeRealTimeStats(collegeId);
-    });
-
-final collegeStaffListProvider =
-    FutureProvider.family<List<DirectoryProfileModel>, String>((
-      ref,
-      collegeId,
-    ) async {
-      return ref
-          .watch(institutionalRepositoryProvider)
-          .getCollegeStaffList(collegeId);
-    });

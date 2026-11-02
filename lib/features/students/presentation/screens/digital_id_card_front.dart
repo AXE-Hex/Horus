@@ -15,7 +15,7 @@ class _FrontCard extends StatelessWidget {
               '0',
         ) ??
         0;
-    final theme = DigitalIDThemeRepository.getTheme(
+    final theme = DigitalIDThemeCatalog.getTheme(
       collegeId: studentData['college']?.toString() ?? '',
       specializationId: studentData['specialization']?.toString(),
     );
@@ -38,7 +38,7 @@ class _FrontCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(32),
         blur: 40,
         border: Border.all(
-          color: Colors.white.withValues(alpha: 0.2),
+          color: AppColors.white.withValues(alpha: 0.2),
           width: 1.5,
         ),
         gradient: LinearGradient(
@@ -46,7 +46,7 @@ class _FrontCard extends StatelessWidget {
           end: Alignment.bottomRight,
           colors: [
             theme.primaryColor.withValues(alpha: 0.4),
-            const Color(0xFF0F172A).withValues(alpha: 0.8),
+            AppColors.navy950.withValues(alpha: 0.8),
           ],
         ),
         child: Stack(
@@ -69,19 +69,19 @@ class _FrontCard extends StatelessWidget {
             begin: Alignment(tilt.dx - 1, tilt.dy - 1),
             end: Alignment(tilt.dx + 1, tilt.dy + 1),
             colors: [
-              Colors.transparent,
-              Colors.white.withValues(
+              AppColors.transparent,
+              AppColors.white.withValues(
                 alpha: theme.designStyle == DigitalIDDesignStyle.cyber
                     ? 0.15
                     : 0.05,
               ),
               theme.secondaryColor.withValues(alpha: 0.15),
-              Colors.white.withValues(
+              AppColors.white.withValues(
                 alpha: theme.designStyle == DigitalIDDesignStyle.cyber
                     ? 0.15
                     : 0.05,
               ),
-              Colors.transparent,
+              AppColors.transparent,
             ],
             stops: const [0.0, 0.4, 0.5, 0.6, 1.0],
           ),
@@ -125,7 +125,7 @@ class _FrontCard extends StatelessWidget {
             return Container(
               margin: const EdgeInsets.all(2),
               decoration: BoxDecoration(
-                border: Border.all(color: Colors.white, width: 0.2),
+                border: Border.all(color: AppColors.white, width: 0.2),
                 shape: theme.designStyle == DigitalIDDesignStyle.elegant
                     ? BoxShape.circle
                     : BoxShape.rectangle,
@@ -175,7 +175,7 @@ class _FrontCard extends StatelessWidget {
                                   ? GoogleFonts.tajawal()
                                   : GoogleFonts.outfit())
                               .copyWith(
-                                color: Colors.white,
+                                color: AppColors.white,
                                 fontSize: 24,
                                 fontWeight: FontWeight.w900,
                                 height: 1.1,
@@ -212,9 +212,9 @@ class _FrontCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.05),
+        color: AppColors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+        border: Border.all(color: AppColors.white.withValues(alpha: 0.1)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -239,7 +239,7 @@ class _FrontCard extends StatelessWidget {
   Widget _buildBrand(bool isArabic, String collegeName) {
     return Row(
       children: [
-        const Icon(LucideIcons.graduationCap, color: Colors.white, size: 24),
+        const Icon(LucideIcons.graduationCap, color: AppColors.white, size: 24),
         const SizedBox(width: 12),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -248,7 +248,7 @@ class _FrontCard extends StatelessWidget {
               t.students.horus_university_1,
               style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.cinzel())
                   .copyWith(
-                    color: Colors.white,
+                    color: AppColors.white,
                     fontWeight: FontWeight.w900,
                     fontSize: 12,
                     letterSpacing: isArabic ? 0 : 2,
@@ -258,7 +258,7 @@ class _FrontCard extends StatelessWidget {
               collegeName.toUpperCase(),
               style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.outfit())
                   .copyWith(
-                    color: Colors.white.withValues(alpha: 0.5),
+                    color: AppColors.white.withValues(alpha: 0.5),
                     fontSize: 10,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 1.5,
@@ -274,7 +274,7 @@ class _FrontCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.05),
+        color: AppColors.white.withValues(alpha: 0.05),
         shape: BoxShape.circle,
         border: Border.all(color: theme.secondaryColor.withValues(alpha: 0.3)),
       ),
@@ -299,12 +299,12 @@ class _FrontCard extends StatelessWidget {
       ),
       child: CircleAvatar(
         radius: 40,
-        backgroundColor: const Color(0xFF0F172A),
+        backgroundColor: AppColors.navy950,
         child: Icon(
           theme.designStyle == DigitalIDDesignStyle.cyber
               ? LucideIcons.userCheck
               : LucideIcons.user,
-          color: Colors.white,
+          color: AppColors.white,
           size: 40,
         ),
       ),
@@ -338,11 +338,11 @@ class _FrontCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.05),
+        color: AppColors.white.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(
           theme.designStyle == DigitalIDDesignStyle.cyber ? 8 : 16,
         ),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
+        border: Border.all(color: AppColors.white.withValues(alpha: 0.05)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -370,7 +370,7 @@ class _FrontCard extends StatelessWidget {
             t.students.active,
             isArabic,
             theme: theme,
-            color: Colors.greenAccent,
+            color: AppColors.gold500,
           ),
         ],
       ),
@@ -395,7 +395,7 @@ class _FrontCard extends StatelessWidget {
               label,
               style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.outfit())
                   .copyWith(
-                    color: Colors.white38,
+                    color: AppColors.onMedia38,
                     fontSize: 8,
                     fontWeight: FontWeight.bold,
                   ),
@@ -405,13 +405,13 @@ class _FrontCard extends StatelessWidget {
               value,
               style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.outfit())
                   .copyWith(
-                    color: color ?? Colors.white,
+                    color: color ?? AppColors.white,
                     fontSize: 13,
                     fontWeight: FontWeight.w900,
                     shadows: theme.designStyle == DigitalIDDesignStyle.cyber
                         ? [
                             Shadow(
-                              color: (color ?? Colors.white).withValues(
+                              color: (color ?? AppColors.white).withValues(
                                 alpha: 0.5,
                               ),
                               blurRadius: 5,

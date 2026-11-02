@@ -1,13 +1,14 @@
+import 'package:horus/features/messaging/presentation/widgets/chat_presence_controls.dart';
+import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:flutter/material.dart';
-import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/error/app_error_mapper.dart';
-import 'package:horus/core/config/supabase_client.dart';
+import 'package:horus/features/profiles/profiles.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -40,10 +41,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   final _formKey = GlobalKey<FormState>();
 
   bool _isSaving = false;
-  bool _isLoaded = false;
   bool _isUploadingAvatar = false;
+  String? _loadedUserId;
 
-  File? _selectedImage;
+  XFile? _selectedImage;
+  Uint8List? _selectedImageBytes;
 
   void _updateState(VoidCallback callback) => setState(callback);
 
@@ -57,16 +59,32 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     super.dispose();
   }
 
-  void _loadProfile() {
-    if (_isLoaded) return;
-    final auth = ref.read(authControllerProvider);
+  void _syncProfile(AuthState auth) {
+    final userId = auth.hasPermission(RolePermission.editOwnProfile)
+        ? auth.user!.id
+        : null;
+    if (_loadedUserId == userId) return;
+    _loadedUserId = userId;
+    _selectedImage = null;
+    _selectedImageBytes = null;
+    _isSaving = false;
+    _isUploadingAvatar = false;
     final profile = auth.profile;
-    _nameController.text = profile?.fullName ?? '';
-    _phoneController.text = profile?.phone ?? '';
-    _bioController.text = profile?.bio ?? '';
-    _nationalIdController.text = profile?.nationalId ?? '';
-    _emailController.text = auth.user?.email ?? '';
-    _isLoaded = true;
+    _nameController.text = userId == null ? '' : profile?.fullName ?? '';
+    _phoneController.text = userId == null ? '' : profile?.phone ?? '';
+    _bioController.text = userId == null ? '' : profile?.bio ?? '';
+    _nationalIdController.text = userId == null
+        ? ''
+        : profile?.nationalId ?? '';
+    _emailController.text = userId == null ? '' : auth.user?.email ?? '';
+  }
+
+  bool _ownsCurrentProfile(String userId) {
+    final auth = ref.read(authControllerProvider);
+    return mounted &&
+        auth.hasPermission(RolePermission.editOwnProfile) &&
+        auth.user?.id == userId &&
+        _loadedUserId == userId;
   }
 
   @override

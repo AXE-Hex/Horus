@@ -14,7 +14,7 @@ import 'package:horus/core/router/routes/home_routes.dart';
 import 'package:horus/core/router/routes/onboarding_routes.dart';
 import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/academic/data/repositories/professor_repository.dart';
-import 'package:horus/features/institutional/data/repositories/institutional_repository.dart';
+import 'package:horus/features/institutional/institutional.dart';
 import 'package:horus/features/profiles/data/repositories/profile_directory_repository.dart';
 import 'package:horus/features/messaging/data/repositories/conversation_repository.dart';
 import 'package:http/http.dart' as http;
@@ -61,15 +61,26 @@ AuthState fixtureAuth({String id = selfId, Set<String>? permissions}) =>
             'groups.manage',
             'ratings.submit',
             'forums.access',
+            'messaging.access',
           },
     );
 
 class BackendFixture {
   int reads = 0;
+  int messagingEligibilityChecks = 0;
   bool visible = true;
   bool fail = false;
 
   Future<http.Response> respond(http.Request request) async {
+    if (request.url.path.endsWith('/can_message_college_member')) {
+      messagingEligibilityChecks++;
+      return http.Response(
+        'false',
+        200,
+        request: request,
+        headers: {'content-type': 'application/json'},
+      );
+    }
     reads++;
     if (fail) {
       return http.Response(
@@ -227,6 +238,10 @@ Future<({GoRouter router, FixtureAuth auth})> pumpLink(
       GoRoute(
         path: '/university',
         builder: (_, _) => const Scaffold(body: Text('University destination')),
+      ),
+      GoRoute(
+        path: '/colleges-selection',
+        builder: (_, _) => const Scaffold(body: Text('Colleges destination')),
       ),
       GoRoute(
         path: '/more',

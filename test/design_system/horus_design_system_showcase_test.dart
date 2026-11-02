@@ -5,6 +5,7 @@ import 'package:horus/shared/widgets/horus_status_chip.dart';
 import 'package:horus/shared/widgets/app_button.dart';
 import 'package:horus/shared/widgets/horus_icon_button.dart';
 import 'package:horus/core/theme/app_animations.dart';
+import 'package:horus/core/i18n/strings.g.dart';
 import 'horus_design_system_showcase.dart';
 
 void main() {
@@ -48,7 +49,10 @@ void main() {
       } else if (width < 1024) {
         expect(find.byType(NavigationRail), findsOneWidget);
       } else {
-        expect(find.text('Horus'), findsOneWidget);
+        expect(
+          find.bySemanticsLabel(t.ui.welcome.horus_university_egypt),
+          findsOneWidget,
+        );
       }
       if (width >= 1440) {
         expect(find.text('Context panel'), findsOneWidget);

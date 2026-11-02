@@ -1,3 +1,4 @@
+import 'package:horus/core/i18n/strings.g.dart';
 import 'dart:typed_data';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -15,7 +16,15 @@ class BaseRepository {
     if (!_identifier.hasMatch(value)) {
       throw ValidationException(
         code: 'REPOSITORY-IDENTIFIER',
-        message: 'Invalid repository $label.',
+        message: t.resource_errors.invalid_repository(
+          label: switch (label) {
+            'table' => t.resource_errors.identifier_table,
+            'filter column' => t.resource_errors.identifier_filter_column,
+            'order column' => t.resource_errors.identifier_order_column,
+            'storage bucket' => t.resource_errors.identifier_storage_bucket,
+            _ => label,
+          },
+        ),
       );
     }
     return value;
@@ -53,9 +62,9 @@ class BaseRepository {
         ? null
         : _safeIdentifier(orderBy, 'order column');
     if (limit != null && (limit < 1 || limit > 1000)) {
-      throw const ValidationException(
+      throw ValidationException(
         code: 'REPOSITORY-LIMIT',
-        message: 'Invalid result limit.',
+        message: t.resource_errors.invalid_limit,
       );
     }
     final List<dynamic> rows;
@@ -79,9 +88,9 @@ class BaseRepository {
     bool ascending = true,
   }) => _guard(() async {
     if (offset < 0 || limit < 1 || limit > 1000) {
-      throw const ValidationException(
+      throw ValidationException(
         code: 'REPOSITORY-PAGE',
-        message: 'Invalid page range.',
+        message: t.resource_errors.invalid_page,
       );
     }
     final query = client.from(_safeIdentifier(table, 'table')).select();
@@ -182,10 +191,10 @@ class BaseRepository {
         .eq('id', id)
         .select('id');
     if (rows.isEmpty) {
-      throw const MappedAppException(
+      throw MappedAppException(
         kind: AppErrorKind.notFound,
         code: 'REPOSITORY-NOT-FOUND',
-        message: 'The requested record could not be found.',
+        message: t.resource_errors.record_missing,
       );
     }
   });
@@ -197,10 +206,10 @@ class BaseRepository {
         .eq('id', id)
         .select('id');
     if (rows.isEmpty) {
-      throw const MappedAppException(
+      throw MappedAppException(
         kind: AppErrorKind.notFound,
         code: 'REPOSITORY-NOT-FOUND',
-        message: 'The requested record could not be found.',
+        message: t.resource_errors.record_missing,
       );
     }
   });
@@ -269,9 +278,9 @@ class BaseRepository {
     int expiresIn = 3600,
   }) => _guard(() async {
     if (expiresIn < 1 || expiresIn > 604800) {
-      throw const ValidationException(
+      throw ValidationException(
         code: 'REPOSITORY-URL-EXPIRY',
-        message: 'Invalid file link duration.',
+        message: t.resource_errors.invalid_link_duration,
       );
     }
     return client.storage

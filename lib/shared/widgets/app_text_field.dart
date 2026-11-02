@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_spacing.dart';
 
 class AppTextField extends StatelessWidget {
+  final Iterable<String>? autofillHints;
+  final TextDirection? textDirection;
   final String? label;
   final String? hintText;
   final TextEditingController? controller;
@@ -22,6 +24,8 @@ class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
     this.label,
+    this.autofillHints,
+    this.textDirection,
     this.hintText,
     this.controller,
     this.focusNode,
@@ -48,28 +52,38 @@ class AppTextField extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (label != null) ...[
-          Text(label!, style: theme.textTheme.labelLarge),
+          ExcludeSemantics(
+            child: Text(label!, style: theme.textTheme.labelLarge),
+          ),
           const SizedBox(height: AppSpacing.sm),
         ],
-        TextFormField(
-          controller: controller,
-          focusNode: focusNode,
-          obscureText: obscureText,
-          readOnly: readOnly,
-          maxLines: maxLines,
-          validator: validator,
-          keyboardType: keyboardType,
-          textInputAction: textInputAction,
-          onChanged: onChanged,
-          onFieldSubmitted: onFieldSubmitted,
-          enabled: enabled,
-          style: theme.textTheme.bodyLarge,
-          decoration: InputDecoration(
-            hintText: hintText,
-            prefixIcon: prefixIcon,
-            suffixIcon: suffixIcon,
-            suffixText: suffixText,
-            suffixStyle: theme.textTheme.bodyMedium,
+        Semantics(
+          label: label,
+          child: TextFormField(
+            controller: controller,
+            autofillHints: autofillHints,
+            textDirection: textDirection,
+            autocorrect:
+                !obscureText && keyboardType != TextInputType.emailAddress,
+            enableSuggestions: !obscureText,
+            focusNode: focusNode,
+            obscureText: obscureText,
+            readOnly: readOnly,
+            maxLines: maxLines,
+            validator: validator,
+            keyboardType: keyboardType,
+            textInputAction: textInputAction,
+            onChanged: onChanged,
+            onFieldSubmitted: onFieldSubmitted,
+            enabled: enabled,
+            style: theme.textTheme.bodyLarge,
+            decoration: InputDecoration(
+              hintText: hintText,
+              prefixIcon: prefixIcon,
+              suffixIcon: suffixIcon,
+              suffixText: suffixText,
+              suffixStyle: theme.textTheme.bodyMedium,
+            ),
           ),
         ),
       ],

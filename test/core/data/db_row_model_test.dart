@@ -1,7 +1,8 @@
+import 'package:horus/features/feed/data/models/post_mapper.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/features/enrollment/data/models/invoice_models.dart';
 import 'package:horus/features/feed/domain/models/post_model.dart';
-import 'package:horus/features/institutional/data/models/institutional_models.dart';
+import 'package:horus/features/institutional/institutional.dart';
 
 void main() {
   group('database row mapping', () {
@@ -43,7 +44,7 @@ void main() {
     test(
       'maps nested post relations and safely defaults unknown post type',
       () {
-        final post = PostModel.fromJson({
+        final post = PostMapper.fromJson({
           'id': 'post-1',
           'author_id': 'author-1',
           'content': 'Hello',
@@ -73,7 +74,7 @@ void main() {
       'rejects malformed nested comment relation and malformed list data',
       () {
         expect(
-          () => CommentModel.fromJson({
+          () => CommentMapper.fromJson({
             'id': 'comment-1',
             'post_id': 'post-1',
             'author_id': 'author-1',
@@ -85,7 +86,7 @@ void main() {
           throwsFormatException,
         );
         expect(
-          () => PostModel.fromJson({
+          () => PostMapper.fromJson({
             'id': 'post-1',
             'author_id': 'author-1',
             'content': 'Hello',

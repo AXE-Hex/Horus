@@ -1,236 +1,115 @@
 part of 'professor_profile_screen.dart';
 
 extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
-  Widget _buildGroupsSection(
-    BuildContext context,
-    bool isGlass,
-    Color color,
-    bool isArabic,
-  ) {
+  Widget _buildGroups(BuildContext context) {
     if (profile.groups.isEmpty) return const SizedBox.shrink();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final theme = Theme.of(context);
+    return _ProfessorSection(
+      title: t.professor.stats.groups,
       children: [
-        _buildSectionTitle(t.professor.stats.groups, isGlass, context),
-        const SizedBox(height: 12),
-        ...profile.groups.map((group) {
-          final block = ListTile(
-            leading: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                color: color.withValues(alpha: 0.1),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              child: Icon(LucideIcons.users, color: color, size: 20),
-            ),
-            title: Text(
-              group.name,
-              style: GoogleFonts.outfit(
-                fontWeight: FontWeight.bold,
-                color: isGlass ? Colors.white : null,
-              ),
-            ),
-            subtitle: Text(
-              '${group.studentCount} students',
-              style: GoogleFonts.inter(
-                fontSize: 12,
-                color: isGlass ? Colors.white60 : Colors.grey,
-              ),
-            ),
-            trailing: group.isJoined
-                ? const Icon(LucideIcons.checkCircle2, color: Colors.green)
-                : OutlinedButton(
-                    onPressed: () {
-                      HapticFeedback.selectionClick();
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text('${t.academic.joined} ${group.name}'),
-                          duration: const Duration(seconds: 1),
-                        ),
-                      );
-                    },
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: isGlass ? Colors.white : color,
-                      side: BorderSide(color: isGlass ? Colors.white30 : color),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(8),
+        for (final group in profile.groups)
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(group.name, style: theme.textTheme.titleMedium),
+                if (group.description.trim().isNotEmpty) ...[
+                  const SizedBox(height: 6),
+                  Text(group.description, style: theme.textTheme.bodyMedium),
+                ],
+                const SizedBox(height: 10),
+                Wrap(
+                  spacing: 12,
+                  runSpacing: 8,
+                  children: [
+                    Text(
+                      t.ui.formats.student_count(
+                        value: group.studentCount.toString(),
                       ),
                     ),
-                    child: Text(t.professor.join),
-                  ),
-          );
-
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: isGlass
-                ? GlassContainer(padding: EdgeInsets.zero, child: block)
-                : Card(child: block),
-          );
-        }),
+                    if (group.isJoined)
+                      Text(
+                        t.academic.joined,
+                        style: TextStyle(color: theme.colorScheme.primary),
+                      ),
+                  ],
+                ),
+              ],
+            ),
+          ),
       ],
-    ).animate().fadeIn();
+    );
   }
 
-  Widget _buildSharedFilesSection(
-    BuildContext context,
-    bool isGlass,
-    Color color,
-    bool isArabic,
-  ) {
+  Widget _buildSharedFiles(BuildContext context) {
     if (profile.sharedFiles.isEmpty) return const SizedBox.shrink();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final theme = Theme.of(context);
+    return _ProfessorSection(
+      title: t.professor.profile.shared_resources,
       children: [
-        _buildSectionTitle(
-          t.professor.profile.shared_resources,
-          isGlass,
-          context,
-        ),
-        const SizedBox(height: 12),
-        ...profile.sharedFiles.map((file) {
-          final block = ListTile(
-            leading: Icon(
-              file.fileType == SharedFileType.pdf
-                  ? LucideIcons.fileText
-                  : LucideIcons.file,
-              color: file.fileType == SharedFileType.pdf
-                  ? Colors.redAccent
-                  : Colors.blueAccent,
-            ),
-            title: Text(
-              file.title,
-              style: GoogleFonts.outfit(
-                fontWeight: FontWeight.w600,
-                fontSize: 14,
-                color: isGlass ? Colors.white : null,
-              ),
-            ),
-            subtitle: Text(
-              '${file.fileType.name.toUpperCase()} • ${file.sizeLabel}',
-              style: GoogleFonts.inter(
-                fontSize: 11,
-                color: isGlass ? Colors.white60 : Colors.grey,
-              ),
-            ),
-            trailing: file.courseId == null
-                ? null
-                : CourseFileActions(courseId: file.courseId!, fileId: file.id),
-          );
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: isGlass
-                ? GlassContainer(padding: EdgeInsets.zero, child: block)
-                : Card(child: block),
-          );
-        }),
-      ],
-    ).animate().fadeIn();
-  }
-
-  Widget _buildOfficeHoursSection(
-    BuildContext context,
-    bool isGlass,
-    Color color,
-    bool isArabic,
-  ) {
-    if (profile.officeHours.isEmpty) return const SizedBox.shrink();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _buildSectionTitle(t.professor.profile.office_hours, isGlass, context),
-        const SizedBox(height: 12),
-        ...profile.officeHours.map((oh) {
-          final block = Padding(
-            padding: const EdgeInsets.all(16),
+        for (final file in profile.sharedFiles)
+          AppCard(
             child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                Icon(
+                  file.fileType == SharedFileType.pdf
+                      ? LucideIcons.fileText
+                      : LucideIcons.file,
+                  color: theme.colorScheme.primary,
+                ),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      Text(file.title, style: theme.textTheme.titleMedium),
+                      const SizedBox(height: 6),
                       Text(
-                        oh.dayOfWeek,
-                        style: GoogleFonts.outfit(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                          color: isGlass ? Colors.white : null,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        oh.timeRange,
-                        style: GoogleFonts.inter(
-                          fontSize: 13,
-                          color: color,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Icon(
-                            LucideIcons.mapPin,
-                            size: 12,
-                            color: isGlass ? Colors.white60 : Colors.grey,
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            oh.location,
-                            style: GoogleFonts.inter(
-                              fontSize: 12,
-                              color: isGlass ? Colors.white60 : Colors.grey,
-                            ),
-                          ),
-                        ],
+                        '${file.fileType.name.toUpperCase()} · ${file.fileSizeBytes == null ? '—' : file.sizeLabel}',
+                        style: theme.textTheme.bodySmall,
                       ),
                     ],
                   ),
                 ),
-                if (oh.isWalkIn)
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: Colors.green.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      t.professor.walk_in,
-                      style: GoogleFonts.inter(
-                        fontSize: 11,
-                        color: Colors.green,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
+                if (file.courseId case final courseId?)
+                  CourseFileActions(courseId: courseId, fileId: file.id),
               ],
             ),
-          );
-
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: isGlass
-                ? GlassContainer(padding: EdgeInsets.zero, child: block)
-                : Card(child: block),
-          );
-        }),
+          ),
       ],
-    ).animate().fadeIn();
+    );
   }
 
-  Widget _buildSectionTitle(String title, bool isGlass, BuildContext context) {
-    return Text(
-      title,
-      style: GoogleFonts.outfit(
-        fontSize: 18,
-        fontWeight: FontWeight.bold,
-        color: isGlass ? Colors.white : Theme.of(context).primaryColor,
-      ),
+  Widget _buildOfficeHours(BuildContext context) {
+    if (profile.officeHours.isEmpty) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    return _ProfessorSection(
+      title: t.professor.profile.office_hours,
+      children: [
+        for (final hours in profile.officeHours)
+          AppCard(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(hours.dayOfWeek, style: theme.textTheme.titleMedium),
+                const SizedBox(height: 6),
+                Text(
+                  hours.timeRange,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.primary,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(hours.location, style: theme.textTheme.bodyMedium),
+                if (hours.isWalkIn) ...[
+                  const SizedBox(height: 8),
+                  Text(t.professor.walk_in, style: theme.textTheme.labelLarge),
+                ],
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

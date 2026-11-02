@@ -73,3 +73,7 @@ audit_report.txt
 .gitleaksignore.local
 *.tmp
 *.temp
+
+# Generated local verification output and extracted handoffs
+/outputs/
+/.handoff/

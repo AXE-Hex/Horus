@@ -2,17 +2,28 @@ part of 'profile_screen.dart';
 
 extension _ProfileDisplaySections on _ProfileScreenState {
   Widget _buildProfileScreen(BuildContext context) {
-    _loadProfile();
     final auth = ref.watch(authControllerProvider);
+    _syncProfile(auth);
+    if (!auth.hasPermission(RolePermission.editOwnProfile)) {
+      return HorusPageScaffold(
+        appBar: HorusAppBar(title: Text(t.navigation.view_profile)),
+        body: Center(
+          child: Text(
+            auth.isLoading
+                ? t.extracted.loading_profile
+                : t.auth.access_pending.body,
+          ),
+        ),
+      );
+    }
     final profile = auth.profile;
-    final avatarProvider = _selectedImage != null
-        ? FileImage(_selectedImage!) as ImageProvider
+    final avatarProvider = _selectedImageBytes != null
+        ? MemoryImage(_selectedImageBytes!) as ImageProvider
         : profile?.avatarUrl?.isNotEmpty == true
         ? NetworkImage(profile!.avatarUrl!)
         : null;
 
     return HorusPageScaffold(
-      maxContentWidth: AppLayout.readingWidth,
       appBar: HorusAppBar(
         title: Text(t.navigation.view_profile),
         actions: [
@@ -33,60 +44,7 @@ extension _ProfileDisplaySections on _ProfileScreenState {
         child: ListView(
           padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.xxxl),
           children: [
-            HorusCard(
-              variant: AppCardVariant.academic,
-              child: Row(
-                children: [
-                  Stack(
-                    alignment: AlignmentDirectional.bottomEnd,
-                    children: [
-                      CircleAvatar(
-                        radius: 40,
-                        foregroundImage: avatarProvider,
-                        child: avatarProvider == null
-                            ? const Icon(Icons.person_outline, size: 38)
-                            : null,
-                      ),
-                      if (_isUploadingAvatar)
-                        const Positioned.fill(
-                          child: Center(child: CircularProgressIndicator()),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(width: AppSpacing.lg),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          profile?.fullName ?? t.extracted.user,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                        const SizedBox(height: AppSpacing.xs),
-                        Text(
-                          auth.role.displayName(),
-                          style: Theme.of(context).textTheme.bodyMedium
-                              ?.copyWith(
-                                color: Theme.of(
-                                  context,
-                                ).colorScheme.onSurfaceVariant,
-                              ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  HorusIconButton(
-                    icon: Icons.photo_camera_outlined,
-                    label: t.extracted.change_profile_photo,
-                    onPressed: _isUploadingAvatar
-                        ? null
-                        : () => _pickImage(context),
-                  ),
-                ],
-              ),
-            ),
+            _profileIdentityHeader(context, auth, avatarProvider),
             const SizedBox(height: AppSpacing.xl),
             HorusSectionHeader(title: t.extracted.personal_info),
             const SizedBox(height: AppSpacing.sm),
@@ -168,6 +126,136 @@ extension _ProfileDisplaySections on _ProfileScreenState {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _profileIdentityHeader(
+    BuildContext context,
+    AuthState auth,
+    ImageProvider? avatarProvider,
+  ) {
+    final theme = Theme.of(context);
+    final name = auth.profile?.fullName.trim() ?? '';
+    final studentId = auth.profile?.studentId;
+    return HorusCard(
+      padding: EdgeInsets.zero,
+      child: Stack(
+        children: [
+          PositionedDirectional(
+            top: 0,
+            start: 0,
+            end: 0,
+            child: Container(
+              height: 76,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: AlignmentDirectional.topStart,
+                  end: AlignmentDirectional.bottomEnd,
+                  colors: [
+                    AppColors.gold500.withValues(alpha: .22),
+                    AppColors.gold900.withValues(alpha: .08),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.xxl),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (auth.hasPermission(RolePermission.accessMessaging))
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: const ChatPresenceSettingsButton(),
+                  ),
+                Center(
+                  child: SizedBox(
+                    width: 112,
+                    height: 100,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      children: [
+                        CircleAvatar(
+                          key: const ValueKey('profile-reference-avatar'),
+                          radius: 42,
+                          backgroundColor: AppColors.gold500,
+                          foregroundColor: AppColors.navy900,
+                          foregroundImage: avatarProvider,
+                          child: avatarProvider == null
+                              ? name.isEmpty
+                                    ? const Icon(Icons.person_outline, size: 38)
+                                    : Text(
+                                        name.characters.first.toUpperCase(),
+                                        style: theme.textTheme.titleLarge
+                                            ?.copyWith(
+                                              color: AppColors.navy900,
+                                              fontSize: 32,
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                      )
+                              : null,
+                        ),
+                        if (_isUploadingAvatar)
+                          const Positioned.fill(
+                            child: Center(child: CircularProgressIndicator()),
+                          ),
+                        PositionedDirectional(
+                          bottom: 0,
+                          end: 0,
+                          child: Material(
+                            color: theme.colorScheme.surface,
+                            shape: CircleBorder(
+                              side: BorderSide(
+                                color: theme.colorScheme.outlineVariant,
+                              ),
+                            ),
+                            child: HorusIconButton(
+                              icon: Icons.photo_camera_outlined,
+                              label: t.extracted.change_profile_photo,
+                              onPressed: _isUploadingAvatar
+                                  ? null
+                                  : () => _pickImage(context),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.lg),
+                Text(
+                  name.isEmpty ? t.extracted.user : name,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                if (auth.hasPermission(RolePermission.accessMessaging))
+                  Center(child: ChatPresenceLabel(userId: auth.user!.id)),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  auth.role.displayName(),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                if (studentId?.trim().isNotEmpty == true) ...[
+                  const SizedBox(height: AppSpacing.sm),
+                  Text(
+                    t.ui.formats.student_identifier(value: studentId!),
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

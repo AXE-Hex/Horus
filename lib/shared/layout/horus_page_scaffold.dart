@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../core/theme/app_layout.dart';
 import '../../core/theme/app_spacing.dart';
 
-/// Page frame for standalone domain destinations with a consistent readable
-/// width. Existing pages can migrate incrementally.
+/// Fluid workspace frame. Reading and form screens opt into an explicit bound.
 class HorusPageScaffold extends StatelessWidget {
   const HorusPageScaffold({
     super.key,
@@ -12,7 +10,7 @@ class HorusPageScaffold extends StatelessWidget {
     this.appBar,
     this.bottomNavigationBar,
     this.floatingActionButton,
-    this.maxContentWidth = AppLayout.pageWidth,
+    this.maxContentWidth = double.infinity,
     this.applyPagePadding = true,
   });
 
@@ -29,7 +27,8 @@ class HorusPageScaffold extends StatelessWidget {
     bottomNavigationBar: bottomNavigationBar,
     floatingActionButton: floatingActionButton,
     body: LayoutBuilder(
-      builder: (context, constraints) => Center(
+      builder: (context, constraints) => Align(
+        alignment: Alignment.topCenter,
         child: ConstrainedBox(
           constraints: BoxConstraints(maxWidth: maxContentWidth),
           child: SizedBox(

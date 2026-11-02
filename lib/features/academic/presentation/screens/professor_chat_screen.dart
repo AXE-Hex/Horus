@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:horus/features/messaging/presentation/widgets/chat_presentation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/router/back_navigation.dart';
@@ -30,7 +31,13 @@ class ProfessorChatScreen extends ConsumerWidget {
     return teamConversation.when(
       skipLoadingOnRefresh: false,
       skipLoadingOnReload: false,
-      loading: () => const Scaffold(body: HorusLoadingState()),
+      loading: () => Scaffold(
+        appBar: AppBar(
+          leading: const ChatBackButton(),
+          title: Text(t.messaging.title),
+        ),
+        body: const HorusLoadingState(),
+      ),
       error: (_, _) => Scaffold(
         appBar: AppBar(leading: BackButton(onPressed: context.backToHorus)),
         body: HorusErrorState(

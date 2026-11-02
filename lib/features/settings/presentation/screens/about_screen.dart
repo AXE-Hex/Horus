@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
@@ -11,7 +10,6 @@ class AboutScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => HorusPageScaffold(
-    maxContentWidth: AppLayout.readingWidth,
     appBar: HorusAppBar(title: Text(t.settings.about_app)),
     body: ListView(
       children: [
@@ -33,7 +31,10 @@ class AboutScreen extends StatelessWidget {
           ),
         ),
         Center(
-          child: Text('v1.0.0', style: Theme.of(context).textTheme.bodySmall),
+          child: Text(
+            t.ui.about.v1_0_0,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         ),
         const SizedBox(height: AppSpacing.xl),
         HorusCard(
@@ -50,21 +51,21 @@ class AboutScreen extends StatelessWidget {
                 context,
                 Icons.groups_outlined,
                 t.settings.developer,
-                'Developed and led by Axe under GT',
+                t.ui.about.developed_and_led_by_axe_under_gt,
               ),
               const Divider(height: AppSpacing.xxl),
               _infoRow(
                 context,
                 Icons.smartphone_outlined,
                 t.settings.platform,
-                'Flutter / Dart',
+                t.ui.about.flutter_dart,
               ),
               const Divider(height: AppSpacing.xxl),
               _infoRow(
                 context,
                 Icons.storage_outlined,
                 t.settings.backend,
-                'Supabase',
+                t.ui.about.supabase,
               ),
             ],
           ),
@@ -78,7 +79,7 @@ class AboutScreen extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.lg),
         Text(
-          '© 2026 GT. All rights reserved.',
+          t.ui.about.copyright_2026_gt_all_rights_reserved,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodySmall,
         ),

@@ -1,3 +1,4 @@
+import 'package:horus/features/academic/presentation/providers/professor_provider.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,7 +7,7 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/data/repositories/academic_repository.dart';
 import 'package:horus/features/academic/data/repositories/professor_repository.dart';
-import 'package:horus/features/enrollment/data/models/registration_models.dart';
+import 'package:horus/features/academic/domain/course.dart';
 import 'package:horus/shared/widgets/app_button.dart';
 import 'package:horus/shared/widgets/app_text_field.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';

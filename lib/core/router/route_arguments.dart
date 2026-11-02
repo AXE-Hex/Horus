@@ -1,3 +1,4 @@
+import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -46,11 +47,11 @@ class RouteArgumentRecoveryScreen extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('This link needs to be opened from Horus.'),
+            Text(t.ui.route_recovery.message),
             const SizedBox(height: 16),
             FilledButton(
               onPressed: () => context.go('/splash'),
-              child: const Text('Return to Horus'),
+              child: Text(t.ui.route_recovery.return_to_horus),
             ),
           ],
         ),

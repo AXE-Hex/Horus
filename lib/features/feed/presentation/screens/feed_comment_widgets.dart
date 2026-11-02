@@ -36,7 +36,7 @@ class _CommentItem extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      comment.authorName ?? 'User',
+                      comment.authorName ?? t.extracted.user,
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w700,
                         fontSize: 13,
@@ -84,12 +84,14 @@ class _AvatarWidget extends StatelessWidget {
   final String? name;
   final double radius;
   final bool isOrg;
+  final bool highlighted;
 
   const _AvatarWidget({
     required this.avatarUrl,
     required this.name,
     required this.radius,
     this.isOrg = false,
+    this.highlighted = false,
   });
 
   @override
@@ -106,7 +108,9 @@ class _AvatarWidget extends StatelessWidget {
 
     return CircleAvatar(
       radius: radius,
-      backgroundColor: isOrg
+      backgroundColor: highlighted
+          ? AppColors.gold500
+          : isOrg
           ? _kPrimary.withValues(alpha: 0.15)
           : Theme.of(context).colorScheme.secondaryContainer,
       foregroundImage: avatarUrl != null ? NetworkImage(avatarUrl!) : null,
@@ -115,7 +119,9 @@ class _AvatarWidget extends StatelessWidget {
         style: Theme.of(context).textTheme.labelLarge?.copyWith(
           fontSize: radius * 0.7,
           fontWeight: FontWeight.bold,
-          color: Theme.of(context).colorScheme.onSecondaryContainer,
+          color: highlighted
+              ? AppColors.navy900
+              : Theme.of(context).colorScheme.onSecondaryContainer,
         ),
       ),
     );

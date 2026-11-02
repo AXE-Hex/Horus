@@ -1,3 +1,14 @@
+
+## Current local implementation plan — 2026-10-26
+
+The owner authorized local setup and the start of the 37-phase implementation plan. Existing content below includes historical product/build snapshots; verify source and tests before treating those snapshots as current. No commit, push, deployment or hosted Supabase change is authorized.
+
+- [Task entry point](TASK.md) and [sole live Markdown task register](planning/HORUS_TASKS_AND_37_PHASE_SCHEDULE.md).
+- [Detailed 37-phase plan](planning/HORUS_DETAILED_37_PHASE_MASTER_PLAN_EN.md) and [source-preserving integration record](docs/audits/HORUS_HANDOFF_INTEGRATION_2026-10-26.md).
+- [Product goals](PROJECT_GOALS.md), [engineering contract](AGENTS.md) and [safe archival policy](docs/DOCUMENTATION_RETENTION_POLICY.md).
+
+Current source distinguishes historical five-domain ownership, six router branch identities and five visible primary destinations: Home / My Workspace / Courses / Colleges / Messages. Account/settings/notifications are utilities. This documentation integration does not change routes or application behavior.
+
 <!--
   HORUS README
   Product entry point for the Horus University Operating Platform.

@@ -1,50 +1,11 @@
+import 'package:horus/features/academic/domain/course.dart';
+import 'package:horus/features/academic/data/models/course_mapper.dart';
+export 'package:horus/features/academic/domain/course.dart'
+    show Course, CoursePrerequisite;
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/features/enrollment/domain/registration_rules.dart';
 import 'package:horus/core/data/db_row.dart';
 import 'package:horus/core/error/app_exception.dart';
-
-class Course {
-  final String id;
-  final String code;
-  final String name;
-  final String? nameAr;
-  final String? description;
-  final int credits;
-  final String departmentId;
-  final List<CoursePrerequisite> prerequisites;
-  final bool isActive;
-
-  Course({
-    required this.id,
-    required this.code,
-    required this.name,
-    this.nameAr,
-    this.description,
-    required this.credits,
-    required this.departmentId,
-    this.prerequisites = const [],
-    this.isActive = true,
-  });
-
-  factory Course.fromJson(Map<String, dynamic> json) {
-    final row = DbRow(json, context: 'courses');
-    return Course(
-      id: row.requiredString('id'),
-      code: row.requiredString('code'),
-      name: row.requiredString('name_en'),
-      nameAr: row.optionalString('name_ar'),
-      description: row.optionalString('description'),
-      credits: row.requiredInt('credit_hours'),
-      departmentId: row.requiredString('department_id'),
-      prerequisites: row
-          .rowsOrEmpty('course_prerequisites')
-          .map(
-            (prerequisite) => CoursePrerequisite.fromJson(prerequisite.values),
-          )
-          .toList(),
-      isActive: row.boolOr('is_active', true),
-    );
-  }
-}
 
 class RegistrationGroupChoice {
   const RegistrationGroupChoice({
@@ -126,7 +87,8 @@ class RegistrationWindowStatus {
   final DateTime? registrationClosesAt;
 
   bool get canConfirm => status == 'open';
-  int get maximumCredits => (cumulativeGpa ?? 0) < 2 ? 12 : 18;
+  int get maximumCredits =>
+      RegistrationRules.maximumCreditsForGpa(cumulativeGpa);
 
   factory RegistrationWindowStatus.fromJson(Map<String, dynamic> json) {
     DateTime? date(String key) {
@@ -178,39 +140,6 @@ class RegistrationAppException extends AppException {
 
   final RegistrationFailure failure;
   final DateTime? opensAt;
-}
-
-class CoursePrerequisite {
-  final String courseId;
-  final String code;
-  final String nameEn;
-  final String? nameAr;
-  final double minimumGrade;
-
-  const CoursePrerequisite({
-    required this.courseId,
-    required this.code,
-    required this.nameEn,
-    this.nameAr,
-    required this.minimumGrade,
-  });
-
-  factory CoursePrerequisite.fromJson(Map<String, dynamic> json) {
-    final row = DbRow(json, context: 'course_prerequisites');
-    final course = row.optionalRow('prerequisite_course');
-    if (course == null) {
-      throw const FormatException(
-        'course_prerequisites.prerequisite_course is required',
-      );
-    }
-    return CoursePrerequisite(
-      courseId: course.requiredString('id'),
-      code: course.requiredString('code'),
-      nameEn: course.requiredString('name_en'),
-      nameAr: course.optionalString('name_ar'),
-      minimumGrade: row.requiredDouble('minimum_grade'),
-    );
-  }
 }
 
 class CourseSection {
@@ -404,7 +333,7 @@ class StudentCourseRegistration {
       sectionName: row.optionalString('section_name'),
       subSectionName: row.optionalString('sub_section_name'),
       registeredAt: row.requiredDateTime('registered_at'),
-      course: course == null ? null : Course.fromJson(course.values),
+      course: course == null ? null : CourseMapper.fromJson(course.values),
     );
   }
 }
@@ -475,7 +404,9 @@ class RegistrationRequestCourse {
       courseId: row.requiredString('course_id'),
       sectionName: row.optionalString('section_name'),
       subSectionName: row.optionalString('sub_section_name'),
-      course: courseRow == null ? null : Course.fromJson(courseRow.values),
+      course: courseRow == null
+          ? null
+          : CourseMapper.fromJson(courseRow.values),
     );
   }
 }
@@ -605,7 +536,9 @@ class EnrollmentRecord {
       approvedAt: row.optionalDateTime('approved_at'),
       createdAt: row.requiredDateTime('created_at'),
       updatedAt: row.requiredDateTime('updated_at'),
-      course: courseRow == null ? null : Course.fromJson(courseRow.values),
+      course: courseRow == null
+          ? null
+          : CourseMapper.fromJson(courseRow.values),
     );
   }
 }

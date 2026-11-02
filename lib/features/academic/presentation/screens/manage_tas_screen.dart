@@ -1,15 +1,14 @@
+import 'package:horus/features/academic/presentation/providers/professor_provider.dart';
+import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:horus/core/router/back_navigation.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_app_bar.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
-import 'package:google_fonts/google_fonts.dart';
-import 'package:horus/core/theme/style_provider.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
 import 'package:horus/features/shared/presentation/widgets/horus_empty_state.dart';
 import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -22,131 +21,59 @@ class ManageTasScreen extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profileAsync = ref.watch(professorProfileProvider);
-    final appStyle = ref.watch(styleControllerProvider);
-    final isGlass = appStyle.value == AppStyle.glass;
-    final isArabic = t.$meta.locale.languageCode == 'ar';
-    final color = const Color(0xFF6366F1);
+    final color = Theme.of(context).colorScheme.primary;
 
-    return profileAsync.when(
-      data: (currentProfile) {
-        final tas = currentProfile?.teachingAssistants ?? [];
-
-        final content = CustomScrollView(
-          physics: const BouncingScrollPhysics(),
-          slivers: [
-            _buildAppBar(
-              context,
-              isGlass,
-              color,
-              isArabic,
-              ref,
-              tas,
-              currentProfile,
+    return HorusPageScaffold(
+      appBar: AppBar(
+        title: Text(t.academic.manage_tas),
+        leading: BackButton(onPressed: () => context.backToHorus()),
+        actions: [
+          profileAsync.when(
+            data: (currentProfile) => IconButton(
+              tooltip: t.academic.add_new_ta,
+              icon: const Icon(LucideIcons.userPlus),
+              onPressed: () {
+                HapticFeedback.lightImpact();
+                _showAddTaBottomSheet(
+                  context,
+                  color,
+                  currentProfile?.teachingAssistants ?? [],
+                  currentProfile,
+                );
+              },
             ),
-            SliverPadding(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
-              sliver: tas.isEmpty
-                  ? _buildEmptyState(isGlass, isArabic)
-                  : SliverList(
-                      delegate: SliverChildBuilderDelegate((context, index) {
-                        final ta = tas[index];
-                        return _TACard(
-                              ta: ta,
-                              index: index,
-                              isGlass: isGlass,
-                              isArabic: isArabic,
-                              color: color,
-                              onDelete: () => _handleDelete(
-                                context,
-                                ref,
-                                ta,
-                                currentProfile,
-                              ),
-                            )
-                            .animate()
-                            .fadeIn(delay: (50 * index).ms)
-                            .slideX(begin: isArabic ? -0.1 : 0.1);
-                      }, childCount: tas.length),
-                    ),
-            ),
-          ],
-        );
-
-        return isGlass ? GlassScaffold(body: content) : Scaffold(body: content);
-      },
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (err, stack) => Center(child: Text(t.academic.error)),
-    );
-  }
-
-  Widget _buildAppBar(
-    BuildContext context,
-    bool isGlass,
-    Color color,
-    bool isArabic,
-    WidgetRef ref,
-    List<TeachingAssistant> currentTAs,
-    ProfessorProfile? profile,
-  ) {
-    return GlassSliverAppBar(
-      expandedHeight: 140,
-      pinned: true,
-      backgroundColor: isGlass ? Colors.transparent : null,
-      elevation: 0,
-      leading: IconButton(
-        icon: Icon(
-          isArabic ? LucideIcons.chevronRight : LucideIcons.chevronLeft,
-          color: Colors.white,
-        ),
-        onPressed: () => context.backToHorus(),
-      ),
-      actions: [
-        IconButton(
-          icon: Container(
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-              color: color.withValues(alpha: 0.1),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(LucideIcons.userPlus, color: color, size: 20),
+            loading: () => const SizedBox.shrink(),
+            error: (_, _) => const SizedBox.shrink(),
           ),
-          onPressed: () {
-            HapticFeedback.lightImpact();
-            _showAddTaBottomSheet(
-              context,
-              ref,
-              isGlass,
-              color,
-              isArabic,
-              currentTAs,
-              profile,
+        ],
+      ),
+      body: profileAsync.when(
+        loading: () => const Center(child: CircularProgressIndicator()),
+        error: (_, _) => HorusErrorState(
+          message: t.academic.error,
+          onRetry: () => ref.invalidate(professorProfileProvider),
+        ),
+        data: (currentProfile) {
+          final tas = currentProfile?.teachingAssistants ?? [];
+          if (tas.isEmpty) {
+            return HorusEmptyState(
+              icon: LucideIcons.users,
+              title: t.academic.no_tas_assigned_yet,
+              subtitle: t.academic.start_by_adding_the_first_ta_f,
             );
-          },
-        ).animate().scale(delay: 400.ms),
-      ],
-      flexibleSpace: FlexibleSpaceBar(
-        titlePadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-        title: Text(
-          t.academic.manage_tas,
-          style: GoogleFonts.outfit(
-            fontSize: 24,
-            fontWeight: FontWeight.w900,
-            color: Colors.white,
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildEmptyState(bool isGlass, bool isArabic) {
-    return SliverFillRemaining(
-      hasScrollBody: false,
-      child: HorusEmptyState(
-        icon: LucideIcons.users,
-        title: t.academic.no_tas_assigned_yet,
-        subtitle: t.academic.start_by_adding_the_first_ta_f,
-        iconSize: 80,
-        pulseIcon: true,
+          }
+          return ListView.builder(
+            itemCount: tas.length,
+            itemBuilder: (context, index) {
+              final ta = tas[index];
+              return _TACard(
+                ta: ta,
+                color: color,
+                onDelete: () => _handleDelete(context, ref, ta, currentProfile),
+              );
+            },
+          );
+        },
       ),
     );
   }
@@ -166,26 +93,30 @@ class ManageTasScreen extends HookConsumerWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
         title: Text(
           t.academic.confirm_removal,
-          style: GoogleFonts.outfit(
-            color: Colors.white,
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            color: Theme.of(context).colorScheme.onSurface,
             fontWeight: FontWeight.bold,
           ),
         ),
         content: Text(
           t.academic.are_you_sure_you_want_to_remov,
-          style: GoogleFonts.outfit(color: Colors.white70),
+          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+            color: Theme.of(context).colorScheme.onSurfaceVariant,
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
             child: Text(
               t.academic.cancel,
-              style: const TextStyle(color: Colors.white38),
+              style: TextStyle(
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
+              ),
             ),
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.redAccent,
+              backgroundColor: HorusSemanticColors.of(context).danger,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
@@ -193,7 +124,7 @@ class ManageTasScreen extends HookConsumerWidget {
             onPressed: () => Navigator.pop(context, true),
             child: Text(
               t.academic.remove,
-              style: const TextStyle(fontWeight: FontWeight.bold),
+              style: TextStyle(fontWeight: FontWeight.bold),
             ),
           ),
         ],
@@ -201,12 +132,21 @@ class ManageTasScreen extends HookConsumerWidget {
     );
 
     if (confirmed == true && profile != null) {
-      await ref.read(professorRepositoryProvider).removeTA(ta.id);
+      try {
+        await ref.read(professorRepositoryProvider).removeTA(ta.id);
+      } catch (_) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(t.academic.error)));
+        }
+        return;
+      }
       if (!context.mounted) return;
       ref.invalidate(professorProfileProvider);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          backgroundColor: Colors.redAccent,
+          backgroundColor: HorusSemanticColors.of(context).danger,
           content: Text(t.academic.removed_successfully),
         ),
       );
@@ -215,111 +155,88 @@ class ManageTasScreen extends HookConsumerWidget {
 
   void _showAddTaBottomSheet(
     BuildContext context,
-    WidgetRef parentRef,
-    bool isGlass,
     Color color,
-    bool isArabic,
     List<TeachingAssistant> currentTAs,
     ProfessorProfile? profile,
   ) {
-    showModalBottomSheet(
+    showModalBottomSheet<void>(
       context: context,
-      backgroundColor: Colors.transparent,
       isScrollControlled: true,
       builder: (context) => Consumer(
         builder: (context, ref, child) {
           final taAsync = ref.watch(availableTAsProvider);
-
-          return GlassContainer(
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-            child: Container(
-              height: MediaQuery.of(context).size.height * 0.7,
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Center(
-                    child: Container(
-                      width: 40,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: Colors.white24,
-                        borderRadius: BorderRadius.circular(2),
-                      ),
+          return SizedBox(
+            height: MediaQuery.sizeOf(context).height * .9,
+            child: CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          t.academic.add_new_ta,
+                          style: Theme.of(context).textTheme.titleLarge,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(t.academic.select_a_ta_from_the_list_to_a),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 24),
-                  Text(
-                    t.academic.add_new_ta,
-                    style: GoogleFonts.outfit(
-                      fontSize: 24,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
+                ),
+                taAsync.when(
+                  loading: () => const SliverToBoxAdapter(
+                    child: Center(child: CircularProgressIndicator()),
+                  ),
+                  error: (_, _) => SliverToBoxAdapter(
+                    child: HorusErrorState(
+                      message: t.academic.error,
+                      onRetry: () => ref.invalidate(availableTAsProvider),
                     ),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    t.academic.select_a_ta_from_the_list_to_a,
-                    style: GoogleFonts.outfit(
-                      fontSize: 14,
-                      color: Colors.white38,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-                  Expanded(
-                    child: taAsync.when(
-                      data: (tas) {
-                        final availableTAs = tas
-                            .where(
-                              (ta) => !currentTAs.any((c) => c.id == ta.id),
-                            )
-                            .toList();
-
-                        if (availableTAs.isEmpty) {
-                          return Center(
-                            child: Text(
-                              t.academic.no_available_tas_currently,
-                              style: const TextStyle(color: Colors.white38),
-                            ),
-                          );
-                        }
-                        return ListView.builder(
-                          physics: const BouncingScrollPhysics(),
-                          itemCount: availableTAs.length,
-                          itemBuilder: (context, index) {
-                            final ta = availableTAs[index];
-                            return Padding(
-                                  padding: const EdgeInsets.only(bottom: 12),
-                                  child: GlassContainer(
-                                    padding: const EdgeInsets.all(12),
-                                    child: ListTile(
-                                      leading: CircleAvatar(
-                                        backgroundColor: color.withValues(
-                                          alpha: 0.1,
-                                        ),
-                                        child: Icon(
-                                          LucideIcons.userPlus,
-                                          color: color,
-                                          size: 20,
-                                        ),
-                                      ),
-                                      title: Text(
-                                        ta.name,
-                                        style: GoogleFonts.outfit(
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                      subtitle: Text(
-                                        ta.email,
-                                        style: GoogleFonts.inter(
-                                          fontSize: 12,
-                                          color: Colors.white38,
-                                        ),
-                                      ),
-                                      trailing: ElevatedButton(
-                                        onPressed: () async {
-                                          if (profile != null) {
+                  data: (tas) {
+                    final available = tas
+                        .where(
+                          (ta) => !currentTAs.any(
+                            (assigned) => assigned.id == ta.id,
+                          ),
+                        )
+                        .toList();
+                    if (available.isEmpty) {
+                      return SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.all(20),
+                          child: Text(t.academic.no_available_tas_currently),
+                        ),
+                      );
+                    }
+                    return SliverPadding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      sliver: SliverList(
+                        delegate: SliverChildBuilderDelegate((context, index) {
+                          final ta = available[index];
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: AppCard(
+                              padding: EdgeInsets.zero,
+                              child: ListTile(
+                                leading: CircleAvatar(
+                                  backgroundColor: color.withValues(alpha: .15),
+                                  child: Icon(
+                                    LucideIcons.userPlus,
+                                    color: color,
+                                  ),
+                                ),
+                                title: Text(ta.name),
+                                subtitle: Text(ta.email),
+                                trailing: TextButton(
+                                  onPressed: profile == null
+                                      ? null
+                                      : () async {
+                                          final messenger =
+                                              ScaffoldMessenger.of(context);
+                                          try {
                                             await ref
                                                 .read(
                                                   professorRepositoryProvider,
@@ -330,50 +247,42 @@ class ManageTasScreen extends HookConsumerWidget {
                                                   'ta_role': ta.role,
                                                   'is_active': true,
                                                 });
-                                            if (!context.mounted) return;
-                                            ref.invalidate(
-                                              professorProfileProvider,
-                                            );
-                                            Navigator.pop(context);
-                                            ScaffoldMessenger.of(
-                                              context,
-                                            ).showSnackBar(
-                                              SnackBar(
-                                                backgroundColor: color,
-                                                content: Text(
-                                                  t.academic.added_successfully,
+                                          } catch (_) {
+                                            if (context.mounted) {
+                                              messenger.showSnackBar(
+                                                SnackBar(
+                                                  content: Text(
+                                                    t.academic.error,
+                                                  ),
                                                 ),
-                                              ),
-                                            );
+                                              );
+                                            }
+                                            return;
                                           }
-                                        },
-                                        style: ElevatedButton.styleFrom(
-                                          backgroundColor: color,
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius: BorderRadius.circular(
-                                              12,
+                                          if (!context.mounted) return;
+                                          ref.invalidate(
+                                            professorProfileProvider,
+                                          );
+                                          Navigator.pop(context);
+                                          messenger.showSnackBar(
+                                            SnackBar(
+                                              content: Text(
+                                                t.academic.added_successfully,
+                                              ),
                                             ),
-                                          ),
-                                        ),
-                                        child: Text(t.academic.add),
-                                      ),
-                                    ),
-                                  ),
-                                )
-                                .animate()
-                                .fadeIn(delay: (50 * index).ms)
-                                .slideY(begin: 0.1, end: 0);
-                          },
-                        );
-                      },
-                      loading: () =>
-                          const Center(child: CircularProgressIndicator()),
-                      error: (err, stack) =>
-                          Center(child: Text(t.academic.error)),
-                    ),
-                  ),
-                ],
-              ),
+                                          );
+                                        },
+                                  child: Text(t.academic.add),
+                                ),
+                              ),
+                            ),
+                          );
+                        }, childCount: available.length),
+                      ),
+                    );
+                  },
+                ),
+              ],
             ),
           );
         },
@@ -384,110 +293,40 @@ class ManageTasScreen extends HookConsumerWidget {
 
 class _TACard extends StatelessWidget {
   final TeachingAssistant ta;
-  final int index;
-  final bool isGlass;
-  final bool isArabic;
   final Color color;
   final VoidCallback onDelete;
 
   const _TACard({
     required this.ta,
-    required this.index,
-    required this.isGlass,
-    required this.isArabic,
     required this.color,
     required this.onDelete,
   });
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 16),
-      child: GlassContainer(
-        borderRadius: BorderRadius.circular(24),
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Stack(
-              children: [
-                Container(
-                  width: 64,
-                  height: 64,
-                  decoration: BoxDecoration(
-                    color: color.withValues(alpha: 0.1),
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Center(
-                    child: Icon(LucideIcons.user, color: color, size: 32),
-                  ),
-                ),
-                Positioned(
-                  right: -2,
-                  bottom: -2,
-                  child: Container(
-                    width: 14,
-                    height: 14,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF10B981),
-                      shape: BoxShape.circle,
-                      border: Border.all(color: Colors.transparent, width: 2),
-                    ),
-                  ),
-                ),
-              ],
+      padding: const EdgeInsets.only(bottom: 8),
+      child: AppCard(
+        padding: EdgeInsets.zero,
+        child: ListTile(
+          leading: CircleAvatar(
+            backgroundColor: color.withValues(alpha: .15),
+            child: Icon(LucideIcons.user, color: color),
+          ),
+          title: Text(ta.name, style: theme.textTheme.titleSmall),
+          subtitle: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [Text(ta.role), Text(ta.email)],
+          ),
+          trailing: IconButton(
+            tooltip: t.academic.remove,
+            icon: Icon(
+              LucideIcons.trash2,
+              color: HorusSemanticColors.of(context).danger,
             ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    ta.name,
-                    style: GoogleFonts.outfit(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 2,
-                    ),
-                    decoration: BoxDecoration(
-                      color: color.withValues(alpha: 0.1),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Text(
-                      ta.role,
-                      style: GoogleFonts.shareTechMono(
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold,
-                        color: color,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    ta.email,
-                    style: GoogleFonts.inter(
-                      fontSize: 12,
-                      color: Colors.white38,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            IconButton(
-              icon: const Icon(
-                LucideIcons.trash2,
-                color: Colors.redAccent,
-                size: 20,
-              ),
-              onPressed: onDelete,
-            ),
-          ],
+            onPressed: onDelete,
+          ),
         ),
       ),
     );

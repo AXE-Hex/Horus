@@ -23,7 +23,9 @@ class _InvoicesList extends ConsumerWidget {
             child: HorusEmptyState(
               icon: LucideIcons.receipt,
               title: t.enrollment.no_invoices_found,
-              subtitle: t.enrollment.your_account_is_clearnno_invoi,
+              subtitle: ref.watch(invoiceFilterProvider) == null
+                  ? t.enrollment.your_account_is_clearnno_invoi
+                  : null,
             ),
           );
         }

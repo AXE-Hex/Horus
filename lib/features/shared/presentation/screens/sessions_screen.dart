@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
-import 'package:horus/features/shared/data/shared_data_providers.dart';
+import 'package:horus/features/shared/presentation/providers/shared_data_providers.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/horus_app_bar.dart';
@@ -89,7 +88,6 @@ class SessionsScreen extends ConsumerWidget {
     );
 
     return HorusPageScaffold(
-      maxContentWidth: AppLayout.readingWidth,
       appBar: HorusAppBar(title: Text(t.shared.active_sessions)),
       body: content,
     );

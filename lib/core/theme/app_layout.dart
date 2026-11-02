@@ -1,5 +1,15 @@
-/// Shared workspace metrics. Large desktops use the same expanded composition.
+/// Shared dimensions; reading/form bounds are independent of workspace width.
 abstract final class AppLayout {
+  static int columnsFor(
+    double availableWidth, {
+    double minimumWidth = 320,
+    double gap = 16,
+    int maximumColumns = 6,
+  }) => ((availableWidth + gap) / (minimumWidth + gap)).floor().clamp(
+    1,
+    maximumColumns,
+  );
+
   static const formWidth = 480.0;
   static const readingWidth = 760.0;
   static const pageWidth = 1200.0;

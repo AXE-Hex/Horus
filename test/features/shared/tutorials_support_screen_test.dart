@@ -120,7 +120,7 @@ void main() {
       );
       expect(find.text(t.shared.tutorial_guides.intro), findsOneWidget);
       expect(find.byIcon(Icons.play_circle_outline), findsNothing);
-      await tester.tap(find.text(t.navigation.feed));
+      await tester.tap(find.text(t.home.home));
       await tester.pumpAndSettle();
       expect(find.text('Destination /feed'), findsOneWidget);
       router.go('/support');
@@ -139,10 +139,10 @@ void main() {
       locale: AppLocale.en,
       theme: ThemeMode.light,
     ));
-    expect(find.text(t.navigation.feed), findsNothing);
+    expect(find.text(t.home.home), findsNothing);
     expect(find.text(t.navigation.messages), findsNothing);
     expect(find.text(t.navigation.courses), findsOneWidget);
-    expect(find.text(t.navigation.university), findsOneWidget);
+    expect(find.text(t.navigation.workspace), findsOneWidget);
   });
 
   testWidgets('guides do not offer a domain while identity is unavailable', (
@@ -154,6 +154,6 @@ void main() {
       theme: ThemeMode.light,
     ));
     expect(find.byIcon(Icons.chevron_right), findsNothing);
-    expect(find.text(t.navigation.university), findsNothing);
+    expect(find.text(t.navigation.workspace), findsNothing);
   });
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:horus/core/i18n/strings.g.dart';
 
 import 'app_exception.dart';
 
@@ -110,22 +111,6 @@ abstract final class AppErrorMapper {
     cause: cause,
   );
 
-  static String _message(AppErrorKind kind) => switch (kind) {
-    AppErrorKind.unauthorized =>
-      'Your sign-in could not be verified. Please sign in again.',
-    AppErrorKind.forbidden =>
-      'You do not have permission to complete this action.',
-    AppErrorKind.notFound => 'The requested information could not be found.',
-    AppErrorKind.validation =>
-      'Some information is invalid. Review it and try again.',
-    AppErrorKind.conflict =>
-      'This change conflicts with the current record. Refresh and try again.',
-    AppErrorKind.network =>
-      'A network error occurred. Check your connection and try again.',
-    AppErrorKind.rateLimited =>
-      'Too many requests. Wait a moment and try again.',
-    AppErrorKind.server =>
-      'The service is temporarily unavailable. Try again later.',
-    AppErrorKind.unknown => 'Something went wrong. Please try again.',
-  };
+  static String _message(AppErrorKind kind) =>
+      t['resource_errors.${kind.name}'];
 }

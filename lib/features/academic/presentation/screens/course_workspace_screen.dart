@@ -1,25 +1,29 @@
+import 'package:horus/features/academic/presentation/providers/professor_provider.dart';
+import 'package:horus/core/i18n/schedule_labels.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
-import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/presentation/providers/course_workspace_provider.dart';
 import 'package:horus/features/academic/presentation/screens/course_grades_screen.dart';
-import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 import 'package:horus/features/academic/presentation/providers/student_attendance_provider.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
-import 'package:horus/features/enrollment/data/models/registration_models.dart';
+import 'package:horus/features/academic/domain/course.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/utils/directional_icons.dart';
 import 'package:horus/shared/widgets/app_card.dart';
+import 'package:horus/shared/widgets/horus_feature_banner.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
+
+part 'course_workspace_navigation.dart';
 
 enum CourseWorkspaceSection {
   overview,
@@ -78,12 +82,10 @@ class CourseWorkspaceScreen extends ConsumerWidget {
     final course = ref.watch(courseWorkspaceCourseProvider(courseId));
     return course.when(
       loading: () => HorusPageScaffold(
-        maxContentWidth: AppLayout.readingWidth,
         appBar: AppBar(title: Text(t.navigation.courses)),
         body: const HorusLoadingState(),
       ),
       error: (_, _) => HorusPageScaffold(
-        maxContentWidth: AppLayout.readingWidth,
         appBar: AppBar(title: Text(t.navigation.courses)),
         body: HorusErrorState(
           message: t.academic.error,
@@ -94,7 +96,6 @@ class CourseWorkspaceScreen extends ConsumerWidget {
       data: (record) {
         if (record == null) {
           return HorusPageScaffold(
-            maxContentWidth: AppLayout.readingWidth,
             appBar: AppBar(
               leading: _BackButton(onPressed: () => _goBack(context)),
               title: Text(t.navigation.courses),
@@ -144,7 +145,7 @@ class _CourseWorkspaceContent extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => HorusPageScaffold(
-    maxContentWidth: AppLayout.pageWidth,
+    maxContentWidth: double.infinity,
     applyPagePadding: false,
     appBar: AppBar(
       leading: _BackButton(onPressed: onBack),
@@ -168,44 +169,14 @@ class _CourseWorkspaceContent extends ConsumerWidget {
     ),
     body: Column(
       children: [
-        Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(
-            AppSpacing.xl,
-            AppSpacing.md,
-            AppSpacing.xl,
-            AppSpacing.sm,
-          ),
-          child: Semantics(
-            label: '${course.code}, ${section.label(context)}',
-            child: DropdownButtonFormField<CourseWorkspaceSection>(
-              key: ValueKey(section),
-              initialValue: section,
-              isExpanded: true,
-              decoration: InputDecoration(
-                labelText: section.label(context),
-                prefixIcon: const Icon(Icons.school_outlined),
-              ),
-              items: [
-                for (final item in CourseWorkspaceSection.values)
-                  DropdownMenuItem(
-                    value: item,
-                    child: Text(item.label(context)),
-                  ),
-              ],
-              onChanged: (value) {
-                if (value != null) onSectionSelected(value);
-              },
-            ),
-          ),
+        _CourseSectionNavigation(
+          section: section,
+          onSelected: onSectionSelected,
+          expanded: false,
         ),
         Expanded(
           child: Padding(
-            padding: const EdgeInsetsDirectional.fromSTEB(
-              AppSpacing.xl,
-              AppSpacing.sm,
-              AppSpacing.xl,
-              AppSpacing.xl,
-            ),
+            padding: const EdgeInsets.all(AppSpacing.xl),
             child: _sectionBody(context),
           ),
         ),
@@ -256,6 +227,8 @@ class _CourseOverview extends ConsumerWidget {
         : null;
     return ListView(
       children: [
+        HorusFeatureBanner(title: name, subtitle: course.code),
+        const SizedBox(height: AppSpacing.md),
         HorusCard(
           variant: AppCardVariant.academic,
           child: Column(
@@ -263,8 +236,6 @@ class _CourseOverview extends ConsumerWidget {
             children: [
               Text(course.code, style: Theme.of(context).textTheme.labelLarge),
               const SizedBox(height: AppSpacing.sm),
-              Text(name, style: Theme.of(context).textTheme.headlineSmall),
-              const SizedBox(height: AppSpacing.lg),
               Text(
                 '${course.credits} ${t.academic.credits}',
                 style: Theme.of(context).textTheme.bodyLarge,
@@ -592,7 +563,7 @@ class _CourseAttendanceState extends ConsumerState<_CourseAttendance> {
                       onPressed: _page > 0
                           ? () => setState(() => _page--)
                           : null,
-                      icon: const Icon(Icons.chevron_left),
+                      icon: Icon(directionalChevron(context, forward: false)),
                     ),
                     Text('${_page + 1}'),
                     IconButton(
@@ -602,7 +573,7 @@ class _CourseAttendanceState extends ConsumerState<_CourseAttendance> {
                       onPressed: items.length == attendancePageSize
                           ? () => setState(() => _page++)
                           : null,
-                      icon: const Icon(Icons.chevron_right),
+                      icon: Icon(directionalChevron(context, forward: true)),
                     ),
                   ],
                 ),
@@ -684,7 +655,7 @@ class _CourseSchedule extends ConsumerWidget {
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.schedule_outlined),
                     title: Text(
-                      '${_dayLabel(item['day'])} · ${_formatTime(context, item['start_time'])}–${_formatTime(context, item['end_time'])}',
+                      '${scheduleDayLabel(item['day'])} · ${_formatTime(context, item['start_time'])}–${_formatTime(context, item['end_time'])}',
                     ),
                     subtitle: details.isEmpty ? null : Text(details),
                   ),
@@ -693,17 +664,6 @@ class _CourseSchedule extends ConsumerWidget {
             ),
     );
   }
-
-  String _dayLabel(Object? value) => switch (value?.toString().toLowerCase()) {
-    'monday' => t.schedule.monday,
-    'tuesday' => t.schedule.tuesday,
-    'wednesday' => t.schedule.wednesday,
-    'thursday' => t.schedule.thursday,
-    'friday' => t.schedule.friday,
-    'saturday' => t.schedule.saturday,
-    'sunday' => t.schedule.sunday,
-    _ => t.academic.no_data,
-  };
 
   String _formatTime(BuildContext context, Object? value) {
     final parts = value?.toString().split(':') ?? const [];
@@ -755,7 +715,9 @@ class _CoursePeople extends ConsumerWidget {
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.groups_outlined),
                       title: Text(t.professor.stats.groups),
-                      trailing: const Icon(Icons.chevron_right),
+                      trailing: Icon(
+                        directionalChevron(context, forward: true),
+                      ),
                     ),
                   ),
                 if (canManageGroups && canManageTAs)
@@ -767,7 +729,9 @@ class _CoursePeople extends ConsumerWidget {
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.people_alt_outlined),
                       title: Text(t.academic.manage_tas),
-                      trailing: const Icon(Icons.chevron_right),
+                      trailing: Icon(
+                        directionalChevron(context, forward: true),
+                      ),
                     ),
                   ),
                 const SizedBox(height: AppSpacing.md),
@@ -857,6 +821,6 @@ class _BackButton extends StatelessWidget {
   Widget build(BuildContext context) => IconButton(
     tooltip: MaterialLocalizations.of(context).backButtonTooltip,
     onPressed: onPressed,
-    icon: const Icon(Icons.arrow_back),
+    icon: const BackButtonIcon(),
   );
 }

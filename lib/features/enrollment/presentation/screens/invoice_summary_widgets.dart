@@ -183,5 +183,6 @@ class _MiniStat extends StatelessWidget {
   );
 }
 
-String _formatAmount(double amount) =>
-    '${NumberFormat('#,##0', 'en').format(amount)} EGP';
+String _formatAmount(double amount) => t.ui.formats.invoice_amount(
+  value: (NumberFormat('#,##0', 'en').format(amount)).toString(),
+);

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/features/enrollment/data/repositories/registration_repository.dart';
+import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -85,6 +86,8 @@ void main() {
   test(
     'full-section RPC errors become safe typed registration failures',
     () async {
+      await LocaleSettings.setLocale(AppLocale.en);
+      addTearDown(() => LocaleSettings.setLocale(AppLocale.en));
       final client = SupabaseClient(
         'http://localhost:54321',
         'test-public-key',
@@ -127,6 +130,34 @@ void main() {
               .having(
                 (error) => error.message,
                 'does not expose the database detail',
+                isNot(contains('private-row-id')),
+              ),
+        ),
+      );
+
+      await LocaleSettings.setLocale(AppLocale.ar);
+      await expectLater(
+        RegistrationRepository(client).confirmStudentRegistration(
+          semesterId: 'semester-1',
+          groupId: 'group-1',
+          sectionId: 'section-1',
+          courseIds: ['course-1', 'course-2', 'course-3'],
+        ),
+        throwsA(
+          isA<RegistrationAppException>()
+              .having(
+                (error) => error.failure,
+                'failure',
+                RegistrationFailure.sectionFull,
+              )
+              .having(
+                (error) => error.message,
+                'Arabic message',
+                isNot('This section has no remaining seats.'),
+              )
+              .having(
+                (error) => error.message,
+                'no database details',
                 isNot(contains('private-row-id')),
               ),
         ),

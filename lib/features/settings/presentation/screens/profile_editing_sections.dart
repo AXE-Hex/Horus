@@ -39,10 +39,13 @@ extension _ProfileEditingSections on _ProfileScreenState {
                 ctx,
                 icon: LucideIcons.trash2,
                 label: t.extracted.remove_photo,
-                color: Colors.redAccent,
+                color: HorusSemanticColors.of(context).danger,
                 onTap: () {
                   Navigator.pop(ctx);
-                  _updateState(() => _selectedImage = null);
+                  _updateState(() {
+                    _selectedImage = null;
+                    _selectedImageBytes = null;
+                  });
                 },
               ),
             ],
@@ -68,6 +71,8 @@ extension _ProfileEditingSections on _ProfileScreenState {
   }
 
   Future<void> _pickFromSource(ImageSource source) async {
+    final userId = _loadedUserId;
+    if (userId == null || !_ownsCurrentProfile(userId)) return;
     try {
       final picker = ImagePicker();
       final picked = await picker.pickImage(
@@ -76,12 +81,17 @@ extension _ProfileEditingSections on _ProfileScreenState {
         maxWidth: 800,
         maxHeight: 800,
       );
-      if (picked != null && mounted) {
-        _updateState(() => _selectedImage = File(picked.path));
+      if (picked != null && _ownsCurrentProfile(userId)) {
+        final bytes = await picked.readAsBytes();
+        if (!_ownsCurrentProfile(userId)) return;
+        _updateState(() {
+          _selectedImage = picked;
+          _selectedImageBytes = bytes;
+        });
         await _uploadAvatar();
       }
     } catch (e) {
-      if (mounted) {
+      if (mounted && _ownsCurrentProfile(userId)) {
         ScaffoldMessenger.of(
           context,
         ).showSnackBar(SnackBar(content: Text(AppErrorMapper.safeMessage(e))));
@@ -90,33 +100,34 @@ extension _ProfileEditingSections on _ProfileScreenState {
   }
 
   Future<void> _uploadAvatar() async {
-    if (_selectedImage == null) return;
+    if (_selectedImage == null || _selectedImageBytes == null) return;
     final auth = ref.read(authControllerProvider);
-    if (auth.user == null) return;
+    final userId = auth.user?.id;
+    if (userId == null || !_ownsCurrentProfile(userId)) return;
+    final selectedImage = _selectedImage!;
+    final bytes = _selectedImageBytes!;
 
     _updateState(() => _isUploadingAvatar = true);
     try {
-      final supabase = ref.read(supabaseClientProvider);
-      final bytes = await _selectedImage!.readAsBytes();
-      final ext = _selectedImage!.path.split('.').last;
-      final filePath =
-          '${auth.user!.id}/${DateTime.now().millisecondsSinceEpoch}.$ext';
+      final repository = ref.read(profileRepositoryProvider);
+      final publicUrl = await repository.uploadAvatar(
+        userId,
+        bytes: bytes,
+        fileName: selectedImage.name,
+      );
+      if (!_ownsCurrentProfile(userId)) return;
 
-      await supabase.storage.from('avatars').uploadBinary(filePath, bytes);
-
-      final publicUrl = supabase.storage.from('avatars').getPublicUrl(filePath);
-
-      await supabase.rpc(
-        'update_my_profile',
-        params: {
-          'p_full_name': auth.profile?.fullName ?? '',
-          'p_phone': auth.profile?.phone ?? '',
-          'p_bio': auth.profile?.bio ?? '',
-          'p_avatar_url': publicUrl,
-        },
+      await repository.updateOwnProfile(
+        userId,
+        ProfileChanges(
+          fullName: auth.profile?.fullName ?? '',
+          phone: auth.profile?.phone ?? '',
+          bio: auth.profile?.bio ?? '',
+          avatarUrl: publicUrl,
+        ),
       );
 
-      if (mounted) {
+      if (mounted && _ownsCurrentProfile(userId)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(t.extracted.profile_photo_updated),
@@ -125,7 +136,7 @@ extension _ProfileEditingSections on _ProfileScreenState {
         );
       }
     } catch (e) {
-      if (mounted) {
+      if (mounted && _ownsCurrentProfile(userId)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppErrorMapper.safeMessage(e)),
@@ -134,31 +145,36 @@ extension _ProfileEditingSections on _ProfileScreenState {
         );
       }
     } finally {
-      if (mounted) _updateState(() => _isUploadingAvatar = false);
+      if (_ownsCurrentProfile(userId)) {
+        _updateState(() => _isUploadingAvatar = false);
+      }
     }
   }
 
   Future<void> _saveProfile() async {
+    final auth = ref.read(authControllerProvider);
+    final userId = auth.user?.id;
+    if (userId == null || !_ownsCurrentProfile(userId)) return;
     if (!(_formKey.currentState?.validate() ?? true)) return;
     _updateState(() => _isSaving = true);
     HapticFeedback.mediumImpact();
 
     try {
-      final auth = ref.read(authControllerProvider);
-      if (auth.user == null) return;
+      if (!_ownsCurrentProfile(userId)) return;
 
-      final supabase = ref.read(supabaseClientProvider);
-      await supabase.rpc(
-        'update_my_profile',
-        params: {
-          'p_full_name': _nameController.text.trim(),
-          'p_phone': _phoneController.text.trim(),
-          'p_bio': _bioController.text.trim(),
-        },
-      );
+      await ref
+          .read(profileRepositoryProvider)
+          .updateOwnProfile(
+            userId,
+            ProfileChanges(
+              fullName: _nameController.text.trim(),
+              phone: _phoneController.text.trim(),
+              bio: _bioController.text.trim(),
+            ),
+          );
 
       HapticFeedback.heavyImpact();
-      if (mounted) {
+      if (mounted && _ownsCurrentProfile(userId)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Row(
@@ -177,7 +193,7 @@ extension _ProfileEditingSections on _ProfileScreenState {
         );
       }
     } catch (e) {
-      if (mounted) {
+      if (mounted && _ownsCurrentProfile(userId)) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(AppErrorMapper.safeMessage(e)),
@@ -187,7 +203,7 @@ extension _ProfileEditingSections on _ProfileScreenState {
         );
       }
     } finally {
-      if (mounted) _updateState(() => _isSaving = false);
+      if (_ownsCurrentProfile(userId)) _updateState(() => _isSaving = false);
     }
   }
 }

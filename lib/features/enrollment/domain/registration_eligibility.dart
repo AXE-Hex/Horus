@@ -1,4 +1,4 @@
-import 'package:horus/features/enrollment/data/models/registration_models.dart';
+import 'package:horus/features/academic/domain/course.dart';
 
 /// Pure prerequisite decision used after the repository loads published grades.
 /// A missing or insufficient grade keeps the course locked.

@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/roles.dart';
+import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/features/profiles/data/models/directory_profile_model.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -7,6 +8,36 @@ class ProfileDirectoryRepository {
   final SupabaseClient _client;
 
   ProfileDirectoryRepository(this._client);
+
+  /// College scope and effective peer grants are enforced by the database.
+  Future<List<DirectoryProfileModel>> searchMessagePeople({
+    String query = '',
+    UserRole? role,
+    String? departmentId,
+    int offset = 0,
+    int limit = 30,
+  }) async {
+    if (offset < 0 || limit < 1 || limit > 100 || query.length > 120) {
+      throw ArgumentError('College directory page is out of range.');
+    }
+    final response = await _client.rpc<List<dynamic>>(
+      'search_college_message_people',
+      params: {
+        'p_query': query.trim(),
+        'p_role': role?.toDbString(),
+        'p_department_id': departmentId,
+        'p_offset': offset,
+        'p_limit': limit,
+      },
+    );
+    return response
+        .map(
+          (row) => DirectoryProfileModel.fromJson(
+            Map<String, dynamic>.from(row as Map),
+          ),
+        )
+        .toList(growable: false);
+  }
 
   Future<List<DirectoryProfileModel>> watchProfiles({
     RoleCategory? category,
@@ -54,61 +85,6 @@ class ProfileDirectoryRepository {
 
 final profileDirectoryRepositoryProvider = Provider<ProfileDirectoryRepository>(
   (ref) {
-    return ProfileDirectoryRepository(Supabase.instance.client);
+    return ProfileDirectoryRepository(ref.watch(supabaseClientProvider));
   },
 );
-
-final profileDirectoryProvider =
-    FutureProvider.family<List<DirectoryProfileModel>, ProfileDirectoryFilter>((
-      ref,
-      filter,
-    ) {
-      return ref
-          .watch(profileDirectoryRepositoryProvider)
-          .watchProfiles(
-            category: filter.category,
-            role: filter.role,
-            profileId: filter.profileId,
-            collegeId: filter.collegeId,
-            roles: filter.roles,
-          );
-    });
-
-class ProfileDirectoryFilter {
-  final RoleCategory? category;
-  final UserRole? role;
-  final String? profileId;
-  final String? collegeId;
-  final Set<UserRole>? roles;
-
-  const ProfileDirectoryFilter({
-    this.category,
-    this.role,
-    this.profileId,
-    this.collegeId,
-    this.roles,
-  });
-
-  @override
-  bool operator ==(Object other) {
-    return other is ProfileDirectoryFilter &&
-        other.category == category &&
-        other.role == role &&
-        other.profileId == profileId &&
-        other.collegeId == collegeId &&
-        (roles == null
-            ? other.roles == null
-            : other.roles != null &&
-                  roles!.length == other.roles!.length &&
-                  roles!.containsAll(other.roles!));
-  }
-
-  @override
-  int get hashCode => Object.hash(
-    category,
-    role,
-    profileId,
-    collegeId,
-    roles == null ? null : Object.hashAllUnordered(roles!),
-  );
-}

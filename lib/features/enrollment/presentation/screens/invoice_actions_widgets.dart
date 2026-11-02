@@ -11,10 +11,13 @@ class _QuickActionsRow extends ConsumerWidget {
         label: t.enrollment.pay,
         onTap: () => context.push('/payment'),
       ),
-      _InvoiceQuickAction(
-        icon: LucideIcons.fileDown,
-        label: t.enrollment.download,
-        onTap: () => _showDownloadSnack(context),
+      Tooltip(
+        message: t.shared.coming_soon,
+        child: _InvoiceQuickAction(
+          icon: LucideIcons.fileDown,
+          label: t.enrollment.download,
+          onTap: null,
+        ),
       ),
       _InvoiceQuickAction(
         icon: LucideIcons.history,
@@ -43,15 +46,6 @@ class _QuickActionsRow extends ConsumerWidget {
       },
     );
   }
-
-  void _showDownloadSnack(BuildContext context) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(t.enrollment.preparing_pdf_statement),
-        behavior: SnackBarBehavior.floating,
-      ),
-    );
-  }
 }
 
 class _InvoiceQuickAction extends StatelessWidget {
@@ -63,7 +57,7 @@ class _InvoiceQuickAction extends StatelessWidget {
 
   final IconData icon;
   final String label;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) => OutlinedButton.icon(

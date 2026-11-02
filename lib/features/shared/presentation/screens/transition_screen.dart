@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
@@ -140,7 +141,7 @@ class _TransitionScreenState extends ConsumerState<TransitionScreen> {
                   Container(
                         padding: const EdgeInsets.all(24),
                         decoration: BoxDecoration(
-                          color: Colors.white.withValues(alpha: 0.1),
+                          color: AppColors.white.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
@@ -152,7 +153,7 @@ class _TransitionScreenState extends ConsumerState<TransitionScreen> {
                             ),
                           ],
                           border: Border.all(
-                            color: Colors.white.withValues(alpha: 0.2),
+                            color: AppColors.white.withValues(alpha: 0.2),
                             width: 1.5,
                           ),
                         ),

@@ -1,3 +1,5 @@
+import 'package:horus/core/i18n/strings.g.dart';
+
 enum AppErrorKind {
   unauthorized,
   forbidden,
@@ -13,7 +15,9 @@ enum AppErrorKind {
 abstract class AppException implements Exception {
   final AppErrorKind kind;
   final String code;
-  final String message;
+  final String? _message;
+
+  String get message => _message ?? t['resource_errors.${kind.name}'];
 
   /// Technical cause is retained for diagnostics only and must not be rendered.
   final Object? cause;
@@ -21,9 +25,9 @@ abstract class AppException implements Exception {
   const AppException({
     required this.kind,
     required this.code,
-    required this.message,
+    String? message,
     this.cause,
-  });
+  }) : _message = message;
 
   @override
   String toString() => 'AppException(${kind.name}, $code)';
@@ -38,12 +42,8 @@ class SecurityException extends AppException {
 }
 
 class NetworkException extends AppException {
-  const NetworkException({
-    required String code,
-    super.message =
-        'A network error occurred. Check your connection and try again.',
-    super.cause,
-  }) : super(kind: AppErrorKind.network, code: 'NET-$code');
+  const NetworkException({required String code, super.message, super.cause})
+    : super(kind: AppErrorKind.network, code: 'NET-$code');
 }
 
 class ValidationException extends AppException {
@@ -55,11 +55,8 @@ class ValidationException extends AppException {
 }
 
 class SystemException extends AppException {
-  const SystemException({
-    required String code,
-    super.message = 'Something went wrong. Please try again.',
-    super.cause,
-  }) : super(kind: AppErrorKind.unknown, code: 'SYS-$code');
+  const SystemException({required String code, super.message, super.cause})
+    : super(kind: AppErrorKind.unknown, code: 'SYS-$code');
 }
 
 class MappedAppException extends AppException {

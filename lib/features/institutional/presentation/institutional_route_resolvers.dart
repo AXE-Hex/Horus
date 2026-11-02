@@ -7,7 +7,7 @@ import 'package:horus/core/router/route_data_screen.dart';
 import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/features/colleges/presentation/legacy_college_data.dart';
 import 'package:horus/features/institutional/data/models/institutional_models.dart';
-import 'package:horus/features/institutional/data/repositories/institutional_repository.dart';
+import 'package:horus/features/institutional/presentation/providers/institutional_provider.dart';
 import 'package:horus/features/onboarding/presentation/screens/college_departments_screen.dart';
 import 'package:horus/features/onboarding/presentation/screens/department_detail_screen.dart';
 import 'package:horus/features/onboarding/presentation/screens/college_details_screen.dart';
