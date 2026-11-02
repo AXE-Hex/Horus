@@ -77,3 +77,36 @@ audit_report.txt
 # Generated local verification output and extracted handoffs
 /outputs/
 /.handoff/
+
+# Local-only AI, documentation, reports and development tooling
+# These files may exist locally, but are not part of the shipped app.
+**/AGENTS.md
+**/CLAUDE.md
+**/GEMINI.md
+**/.codex/
+**/.claude/
+**/.cursor/
+**/.windsurf/
+**/.vscode/
+**/.idea/
+.github/
+.githooks/
+docs/
+planning/
+notes/
+reports/
+report/
+prompts/
+ai-notes/
+ai-reports/
+*.md
+*.markdown
+*.mdown
+*.rst
+*.code-workspace
+*report*.pdf
+*REPORT*.pdf
+*report*.docx
+*REPORT*.docx
+cleanup_horus_docs.sh
+sonar-project.properties
