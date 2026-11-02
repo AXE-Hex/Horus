@@ -6,7 +6,7 @@ class EnvConfig {
   // ── Supabase Configuration ──────────────────────────────────────────────
   static const String supabaseUrl = String.fromEnvironment(
     'SUPABASE_URL',
-    defaultValue: 'https://reyvrbvdgojpnbecvzwn.supabase.co',
+    defaultValue: '',
   );
 
   static const String supabasePublishableKey = String.fromEnvironment(
@@ -49,6 +49,11 @@ class EnvConfig {
   static const bool enableOfflineCache = false;
 
   // ── Validation ─────────────────────────────────────────────────────────
+  /// Display-only build: never initializes Supabase or contacts a database.
+  /// Both values must be absent; partially configured builds still fail fast.
+  static bool get isUiOnlyPreview =>
+      supabaseUrl.trim().isEmpty && supabasePublishableKey.trim().isEmpty;
+
   static bool get isDevelopment => isLocalSupabaseUrl(supabaseUrl);
 
   static bool isLocalSupabaseUrl(String value) {

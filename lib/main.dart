@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/i18n/locale_preferences.dart';
 import 'package:horus/core/app/horus_app.dart';
+import 'package:horus/core/app/horus_offline_preview_app.dart';
 import 'package:horus/core/config/env_config.dart';
 
 import 'package:horus/core/config/build_config.dart';
@@ -15,6 +16,14 @@ import 'core/security/branding_verifier.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   GoogleFonts.config.allowRuntimeFetching = false;
+
+  // Without backend configuration, display a UI-only sign-in preview.
+  // No Supabase client is initialized and no network authentication is attempted.
+  if (EnvConfig.isUiOnlyPreview) {
+    await LocalePreferences.initialize();
+    runApp(TranslationProvider(child: const HorusOfflinePreviewApp()));
+    return;
+  }
 
   EnvConfig.validate();
 
