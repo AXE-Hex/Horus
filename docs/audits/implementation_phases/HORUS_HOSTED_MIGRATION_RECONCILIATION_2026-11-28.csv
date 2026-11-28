@@ -1,0 +1,108 @@
+hosted_version,hosted_name,local_file,classification,deployment_gate
+20260930223630,001_reset,001_reset.sql,HOSTED_FOUNDATION_RESET_RECORD,Never replay a reset against hosted data
+20260930224555,003_types,003_types.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20260930224601,002_extensions,002_extensions.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20260930224741,003_types_completion,003_types.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20260930224803,004_identity,004_identity.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20260930224810,005_institution,005_institution.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20260930224813,006_academic,006_academic.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20260930224816,007_registration,007_registration.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20260930224819,008_grading,008_grading.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20260930224822,009_social,009_social.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20260930224824,010_messaging,010_messaging.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20260930224827,011_financial,011_financial.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20260930224830,012_exams,012_exams.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20260930224833,013_library,013_library.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20260930224836,014_system,014_system.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20260930224838,015_functions_triggers_rls,015_functions_triggers_rls.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20260930224844,20260928152302_database_contract_repair,20260928152302_database_contract_repair.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20260930224846,20260928160000_rbac_profile_security,20260928160000_rbac_profile_security.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20260930224851,20260928170000_rls_database_authorization,20260928170000_rls_database_authorization.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20260930224854,20260928180000_storage_access,20260928180000_storage_access.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20260930224858,20260928222244_close_audit_authorization_findings,20260928222244_close_audit_authorization_findings.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20260930224900,20260929192617_secure_guest_signup_and_permissions,20260929192617_secure_guest_signup_and_permissions.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20260930224903,20260929205234_complete_database_hardening,20260929205234_complete_database_hardening.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20260930224906,20260929205453_require_academic_permissions_for_owned_records,20260929205453_require_academic_permissions_for_owned_records.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261024153132,grant_authenticated_profiles_select,,HOSTED_ONLY,Reconcile historical operation and subsequent changes
+20261026120249,restore_private_profile_select_boundary,20261026114228_restore_private_profile_select_boundary.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261029170309,timetable_client_contract_compatibility,20261029170309_timetable_client_contract_compatibility.sql,MATCHING_LABEL_DIFFERENT_SOURCE,Compare DDL and resulting schema; no automatic equivalence or replay
+20261029214331,scoped_messaging_all_internal_roles,20261029214331_scoped_messaging_all_internal_roles.sql,SAME_SOURCE_SAME_VERSION,Already represented; never replay by version gap
+20261102084541,20261030081744_messaging_message_actions,20261030081744_messaging_message_actions.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261102084556,20261030082752_messaging_pins_and_forwarding,20261030082752_messaging_pins_and_forwarding.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261102084603,20261030083632_messaging_blocking_and_reports,20261030083632_messaging_blocking_and_reports.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261102084609,20261101013551_messaging_recipient_receipts,20261101013551_messaging_recipient_receipts.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261102084614,20261101083947_messaging_durable_outbox,20261101083947_messaging_durable_outbox.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261102084622,20261101142303_messaging_private_presence,20261101142303_messaging_private_presence.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261102084639,20261101144000_messaging_private_attachments,20261101144000_messaging_private_attachments.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261102084642,20261101144349_messaging_attachment_cleanup_claim,20261101144349_messaging_attachment_cleanup_claim.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261102084656,20261101150522_messaging_media_orphan_retention,20261101150522_messaging_media_orphan_retention.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261102084700,20261101152854_messaging_media_batch_reads,20261101152854_messaging_media_batch_reads.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261102084704,20261101164116_messaging_invisible_activity_boundary,20261101164116_messaging_invisible_activity_boundary.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261102084707,20261101164216_messaging_invisible_read_cutoff_rpc,20261101164216_messaging_invisible_read_cutoff_rpc.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261102084709,20261101193411_messaging_media_forward_boundary,20261101193411_messaging_media_forward_boundary.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+20261102084713,20261101193945_messaging_attachment_metadata_session_guard,20261101193945_messaging_attachment_metadata_session_guard.sql,SAME_SOURCE_DIFFERENT_VERSION,Already represented; never replay by version gap
+,,20261001221538_s1_student_registration_and_schedule_builder.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261003192709_s2_1_grading_foundation.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261003225939_s2_2_grade_entry.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261004043811_s2_r1_canonical_grading_authorization.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261008215629_restrict_department_project_reads.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261009065901_password_recovery.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261028123530_allow_video_post_media.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261029090000_staff_schedule_role_alignment.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261029120000_college_direct_messaging.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261029130000_publish_partitioned_message_changes.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261029140000_trusted_conversation_read_receipts.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261110062933_h13_private_authority_foundation.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261110064024_h13_inactive_source_catalogs.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261110065858_h13_nominal_rank_components.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261110073150_h13_nominal_title_dimensions.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261110074255_h13_private_academic_ancestry.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261110120722_h13_authority_source_restrictions.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261110121205_h13_authority_source_scope_identity.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261110122435_h13_authority_decision_requirements.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261110123206_h13_independent_person_attribute_claims.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261110124412_h13_pending_reviewer_requests.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261110201258_h13_scoped_relationship_claims.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261110220935_h13_canonical_registration_term_scope.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261110221112_h13_live_student_membership.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261110221538_h13_own_reviewer_request_api.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261111074030_h13_independent_source_review.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261111074314_h13_source_reviewer_revocation.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261111074719_h13_source_review_transaction_fence.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261111074847_h13_exact_source_review_prerequisite.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261111075844_h13_versioned_permission_definitions.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261111080046_h13_permission_request_draft_lifecycle.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261111080942_h13_template_and_legacy_catalog_reconciliation.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261111081311_h13_permission_request_independent_assessment.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261111081627_h13_permission_request_revision_fence.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261122130000_registration_request_review_integrity.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261122130100_course_attendance_audit.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261122130200_advisor_assignment_audit.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261122130300_h13_scoped_grant_proposals.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261122130400_h13_grant_decision_intake.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261122130500_h13_authority_source_write_fence.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261122130600_h13_permission_assessment_reviewer_scope.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261122130700_s2_require_nonempty_grade_submission.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261122224003_h13_session_attendance_roster.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261122224444_h13_session_attendance_marks.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261122230404_h13_own_session_attendance.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261122231911_h13_private_course_assignment_drafts.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261122232857_h13_grant_current_assessor_fence.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261122233312_h13_candidate_access_preflight.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261123054731_h13_live_source_reviewer_scope.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261123115503_h13_source_review_dependency_fence.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261123120718_h13_permission_resource_write_fence.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261124150734_h13_current_permission_revision_fence.sql,LOCAL_ONLY_H13,Review compatibility and authority fences; no activation
+,,20261124154005_s1_registration_gpa_provenance.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261124155425_assigned_advisor_action_plan.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261124161015_assigned_advisor_action_plan_notes.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261125155853_academic_private_draft_folders.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261126051921_academic_verified_draft_uploads.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261126053032_academic_draft_rename.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261126054345_academic_draft_moves.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261126155412_academic_draft_file_copy.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261126192409_academic_draft_folder_copy.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261126194629_academic_draft_archive.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261126202248_academic_draft_video_staging.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261127003454_academic_draft_video_discard.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261128041437_academic_draft_video_cleanup_sweep.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
