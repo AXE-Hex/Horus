@@ -138,7 +138,10 @@ class _PostCardState extends ConsumerState<_PostCard>
                         ],
                       ),
                       const SizedBox(height: 2),
-                      Row(
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 2,
+                        crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           if (subLabel != null) ...[
                             _RoleChip(
@@ -146,14 +149,12 @@ class _PostCardState extends ConsumerState<_PostCard>
                               color: _kPrimary,
                               isDark: isDark,
                             ),
-                            const SizedBox(width: 6),
                           ] else if (widget.post.authorRole != null) ...[
                             _RoleChip(
                               label: _roleLabel(widget.post.authorRole!),
                               color: _roleColor(widget.post.authorRole!),
                               isDark: isDark,
                             ),
-                            const SizedBox(width: 6),
                           ],
                           Text(
                             timeago.format(widget.post.createdAt),
