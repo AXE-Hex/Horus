@@ -10,6 +10,7 @@ import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/messaging/presentation/screens/conversation_thread_screen.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:http/http.dart' as http;
+import 'support/realtime_test_cleanup.dart';
 
 import '../feed/support/feed_test_backend.dart';
 
@@ -163,8 +164,11 @@ void main() {
             backend.pendingHistory.complete();
           }
           await tester.pumpWidget(const SizedBox());
-          container.dispose();
-          await tester.runAsync(() => client.dispose());
+          await tester.runAsync(() async {
+            container.dispose();
+            await client.dispose();
+          });
+          await finishRealtimeTestCleanup(tester, client);
         }
       },
     );

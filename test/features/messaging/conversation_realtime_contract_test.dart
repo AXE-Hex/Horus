@@ -11,6 +11,15 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide AuthState;
 
+// Phoenix 2.0.0 text frames used by the installed Realtime SDK.
+String encodeFrame(Map<String, dynamic> frame) => jsonEncode([
+  frame['join_ref'],
+  frame['ref'],
+  frame['topic'],
+  frame['event'],
+  frame['payload'],
+]);
+
 const _thread = 'b8300000-0000-4000-8000-000000000003';
 
 class _Identity extends AuthController {
@@ -61,7 +70,15 @@ void main() {
         final socket = await WebSocketTransformer.upgrade(request);
         sockets.add(socket);
         socket.listen((raw) {
-          final frame = jsonDecode(raw as String) as Map<String, dynamic>;
+          final wire = jsonDecode(raw as String) as List<dynamic>;
+          expect(wire, hasLength(5));
+          final frame = <String, dynamic>{
+            'join_ref': wire[0],
+            'ref': wire[1],
+            'topic': wire[2],
+            'event': wire[3],
+            'payload': wire[4],
+          };
           if (frame['event'] == 'phx_join') joins.add(frame);
           if (frame['event'] == 'phx_leave') leaves++;
           if (frame['event'] == 'phx_join' ||
@@ -69,7 +86,7 @@ void main() {
               frame['event'] == 'heartbeat') {
             final filters = (frame['payload'] as Map)['config'] as Map?;
             socket.add(
-              jsonEncode({
+              encodeFrame({
                 'topic': frame['topic'],
                 'event': 'phx_reply',
                 'ref': frame['ref'],
@@ -183,7 +200,7 @@ void main() {
       final join = joinFor('conversations');
       final receiptJoin = joinFor('message_receipt_signals');
       void systemEvent(String status) => sockets.single.add(
-        jsonEncode({
+        encodeFrame({
           'topic': join['topic'],
           'event': 'system',
           'join_ref': join['join_ref'],
@@ -193,7 +210,7 @@ void main() {
       );
       systemEvent('ok');
       sockets.single.add(
-        jsonEncode({
+        encodeFrame({
           'topic': receiptJoin['topic'],
           'event': 'system',
           'join_ref': receiptJoin['join_ref'],
@@ -212,7 +229,7 @@ void main() {
       expect(receiptFilters.single['event'], 'UPDATE');
       revision = 1;
       sockets.single.add(
-        jsonEncode({
+        encodeFrame({
           'topic': join['topic'],
           'event': 'postgres_changes',
           'join_ref': join['join_ref'],
@@ -260,7 +277,7 @@ void main() {
       final metadataReadsBeforeReceipt = metadataReads;
       receiptRead = true;
       sockets.single.add(
-        jsonEncode({
+        encodeFrame({
           'topic': receiptJoin['topic'],
           'event': 'postgres_changes',
           'join_ref': receiptJoin['join_ref'],

@@ -21,6 +21,7 @@ import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:horus/features/messaging/presentation/widgets/chat_presentation.dart';
 import 'package:horus/shared/layout/horus_app_shell.dart';
 import 'package:http/http.dart' as http;
+import 'support/realtime_test_cleanup.dart';
 
 import '../feed/support/feed_test_backend.dart';
 
@@ -290,8 +291,11 @@ void main() {
             } finally {
               await tester.pumpWidget(const SizedBox());
               subscription.close();
-              container.dispose();
-              await tester.runAsync(() => client.dispose());
+              await tester.runAsync(() async {
+                container.dispose();
+                await client.dispose();
+              });
+              await finishRealtimeTestCleanup(tester, client);
             }
           },
         );
@@ -376,8 +380,11 @@ void main() {
       } finally {
         await tester.pumpWidget(const SizedBox());
         subscription.close();
-        container.dispose();
-        await tester.runAsync(() => client.dispose());
+        await tester.runAsync(() async {
+          container.dispose();
+          await client.dispose();
+        });
+        await finishRealtimeTestCleanup(tester, client);
       }
     });
   }
@@ -460,8 +467,11 @@ void main() {
         if (!gate.isCompleted) gate.complete(null);
         await tester.pumpWidget(const SizedBox());
         router.dispose();
-        container.dispose();
-        await tester.runAsync(() => client.dispose());
+        await tester.runAsync(() async {
+          container.dispose();
+          await client.dispose();
+        });
+        await finishRealtimeTestCleanup(tester, client);
       }
     });
   }
@@ -501,8 +511,11 @@ void main() {
         expect(tester.takeException(), isNull);
       } finally {
         await tester.pumpWidget(const SizedBox());
-        container.dispose();
-        await tester.runAsync(() => client.dispose());
+        await tester.runAsync(() async {
+          container.dispose();
+          await client.dispose();
+        });
+        await finishRealtimeTestCleanup(tester, client);
       }
     },
   );

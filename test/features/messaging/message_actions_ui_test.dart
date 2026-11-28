@@ -10,6 +10,7 @@ import 'package:horus/features/messaging/presentation/screens/conversation_threa
 import 'package:horus/features/messaging/presentation/providers/conversation_provider.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:http/http.dart' as http;
+import 'support/realtime_test_cleanup.dart';
 
 import '../feed/support/feed_test_backend.dart';
 
@@ -283,8 +284,11 @@ void main() {
         expect(tester.takeException(), isNull);
       } finally {
         await tester.pumpWidget(const SizedBox());
-        container.dispose();
-        await tester.runAsync(client.dispose);
+        await tester.runAsync(() async {
+          container.dispose();
+          await client.dispose();
+        });
+        await finishRealtimeTestCleanup(tester, client);
       }
     });
   }
@@ -362,8 +366,11 @@ void main() {
             AppLifecycleState.resumed,
           );
           await tester.pumpWidget(const SizedBox());
-          container.dispose();
-          await tester.runAsync(client.dispose);
+          await tester.runAsync(() async {
+            container.dispose();
+            await client.dispose();
+          });
+          await finishRealtimeTestCleanup(tester, client);
         }
       },
     );
@@ -418,8 +425,11 @@ void main() {
         expect(tester.takeException(), isNull);
       } finally {
         await tester.pumpWidget(const SizedBox());
-        container.dispose();
-        await tester.runAsync(client.dispose);
+        await tester.runAsync(() async {
+          container.dispose();
+          await client.dispose();
+        });
+        await finishRealtimeTestCleanup(tester, client);
       }
     },
   );
@@ -464,8 +474,11 @@ void main() {
         expect(tester.takeException(), isNull);
       } finally {
         await tester.pumpWidget(const SizedBox());
-        container.dispose();
-        await tester.runAsync(client.dispose);
+        await tester.runAsync(() async {
+          container.dispose();
+          await client.dispose();
+        });
+        await finishRealtimeTestCleanup(tester, client);
       }
     },
   );
@@ -525,8 +538,11 @@ void main() {
           expect(tester.takeException(), isNull);
         } finally {
           await tester.pumpWidget(const SizedBox());
-          container.dispose();
-          await tester.runAsync(client.dispose);
+          await tester.runAsync(() async {
+            container.dispose();
+            await client.dispose();
+          });
+          await finishRealtimeTestCleanup(tester, client);
         }
       },
     );
@@ -568,8 +584,11 @@ void main() {
         expect(tester.takeException(), isNull);
       } finally {
         await tester.pumpWidget(const SizedBox.shrink());
-        container.dispose();
-        await tester.runAsync(client.dispose);
+        await tester.runAsync(() async {
+          container.dispose();
+          await client.dispose();
+        });
+        await finishRealtimeTestCleanup(tester, client);
       }
     },
   );
