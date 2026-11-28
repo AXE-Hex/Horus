@@ -40,3 +40,11 @@
 - لا تثبت هذه الحزمة وجود عارض داخل Android أو iOS أو Linux، أو عمله على جميع متصفحات Web. لا تزال معاينة الأجهزة الأصلية وتسليم قاعدة البيانات المستضافة مستقلين.
 
 [لقطة الهاتف](../evidence/AFM-PDF-WEB-PREVIEW-001/pdf-private-preview-320-ar-dark-page-2.png) · [لقطة الجهاز اللوحي](../evidence/AFM-PDF-WEB-PREVIEW-001/pdf-private-preview-768-en-dark-page-1.png) · [لقطة سطح المكتب](../evidence/AFM-PDF-WEB-PREVIEW-001/pdf-private-preview-1440-en-light-page-2.png) · [دليل التحقق](../evidence/AFM-PDF-WEB-PREVIEW-001/chromium-verification.txt).
+
+**تحقق GitHub.** نجح التشغيل `46193114338` على `d469a2e1fac7f4bb79f1d99ba677540790e37754`، بما فيه Flutter والتكامل مع المتصفح والخادم وبناء Web وAndroid والتحقق من المستودع وفحص الأمان والبوابة النهائية. كان بناء Android لهذا الالتزام لمسار التنزيل القائم. [تشغيل GitHub](https://github.com/AXE-Hex/Horus/actions/runs/46193114338).
+
+## AFM-PDF-NATIVE-ANDROID-001 — مرشح Android قيد التحقق
+
+أُعدّ مرشح محلي لفتح PDF على Android باستخدام `PdfRenderer` داخل خدمة معزولة لا تستقبل بيانات اعتماد. ينقل التطبيق الملف عبر واصفات خاصة بدون اسم على القرص، وتُحفظ نتيجة الصفحة في الذاكرة داخل Flutter. يعلن المرشح إمكانية البحث النصي على Android API 35 فأحدث ويفصل إنهاء المستند عن واجهة العرض. يوصي مرجع Android بعزل معالجة المستندات غير الموثوقة. [مرجع PdfRenderer](https://developer.android.com/reference/android/graphics/pdf/PdfRenderer).
+
+نجح تجميع ملفي Kotlin أمام Android SDK 36 وFlutter embedding، ونجحت 13 حالة Flutter مركزة والتحليل في المرشح المعزول. رفض Gradle المحلي تجميع APK لأن Java المتاحة تفتقد `JAVA_COMPILER`. لا يظهر جهاز عبر ADB، وتعطل المحاكي البرمجي السابق قبل إقلاع Android. بقي المرشح خارج الالتزام والفرع البعيد إلى حين اختبار التشغيل الحقيقي. يظل عرض iOS الداخلي قيد العمل.
