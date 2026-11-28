@@ -8,6 +8,7 @@ import 'package:horus/core/data/db_row.dart';
 import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final academicDraftFolderRepositoryProvider =
@@ -284,6 +285,79 @@ class AcademicDraftFolderRepository {
   }
 
   Future<Uri> previewUrl(String fileId) => _fileUrl(fileId);
+
+  Future<Uint8List> previewPdf(
+    String fileId, {
+    required http.Client transport,
+    required bool Function() isCurrent,
+  }) async {
+    try {
+      final url = await _fileUrl(fileId);
+      if (!isCurrent()) {
+        throw SecurityException(
+          code: 'DRAFT-PDF-SCOPE',
+          message: t.resource_errors.forbidden,
+        );
+      }
+      final storage = Uri.parse(_client.storage.url);
+      if (url.origin != storage.origin ||
+          url.userInfo.isNotEmpty ||
+          !url.path.startsWith('${storage.path}/object/sign/$_bucket/')) {
+        throw ValidationException(
+          code: 'DRAFT-PDF-ORIGIN',
+          message: t.course_workspace.pdf_preview_error,
+        );
+      }
+
+      final deadline = Completer<void>();
+      final timer = Timer(const Duration(seconds: 30), deadline.complete);
+      try {
+        final request = http.AbortableRequest(
+          'GET',
+          url,
+          abortTrigger: deadline.future,
+        )..followRedirects = false;
+        final response = await transport.send(request);
+        if (response.statusCode != 200 ||
+            response.headers['content-type']?.split(';').first !=
+                'application/pdf' ||
+            (response.contentLength ?? 0) > maxBufferedUploadBytes) {
+          throw ValidationException(
+            code: 'DRAFT-PDF-RESPONSE',
+            message: t.course_workspace.pdf_preview_error,
+          );
+        }
+        final bytes = BytesBuilder(copy: false);
+        await for (final chunk in response.stream) {
+          if (chunk.length > maxBufferedUploadBytes - bytes.length ||
+              !isCurrent()) {
+            throw ValidationException(
+              code: 'DRAFT-PDF-RESPONSE',
+              message: t.course_workspace.pdf_preview_error,
+            );
+          }
+          bytes.add(chunk);
+        }
+        final data = bytes.takeBytes();
+        if (data.length < 5 ||
+            data[0] != 0x25 ||
+            data[1] != 0x50 ||
+            data[2] != 0x44 ||
+            data[3] != 0x46 ||
+            data[4] != 0x2d) {
+          throw ValidationException(
+            code: 'DRAFT-PDF-CONTENT',
+            message: t.course_workspace.pdf_preview_error,
+          );
+        }
+        return data;
+      } finally {
+        timer.cancel();
+      }
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
 
   Future<Uri> downloadPdfUrl(String fileId) async {
     final url = await _fileUrl(fileId);

@@ -1127,6 +1127,39 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Preview image'
 	String get preview_image => 'Preview image';
 
+	/// en: 'Preview PDF'
+	String get preview_pdf => 'Preview PDF';
+
+	/// en: 'The PDF could not be opened.'
+	String get pdf_preview_error => 'The PDF could not be opened.';
+
+	/// en: 'Go to page'
+	String get pdf_go_to_page => 'Go to page';
+
+	/// en: 'Search in PDF'
+	String get pdf_search => 'Search in PDF';
+
+	/// en: 'Page $current of $total'
+	String pdf_page_count({required Object current, required Object total}) => 'Page ${current} of ${total}';
+
+	/// en: 'Zoom in'
+	String get pdf_zoom_in => 'Zoom in';
+
+	/// en: 'Zoom out'
+	String get pdf_zoom_out => 'Zoom out';
+
+	/// en: 'Fit to page'
+	String get pdf_fit_page => 'Fit to page';
+
+	/// en: 'Fit to width'
+	String get pdf_fit_width => 'Fit to width';
+
+	/// en: 'No matches in this PDF.'
+	String get pdf_no_match => 'No matches in this PDF.';
+
+	/// en: 'Enter a valid value.'
+	String get pdf_invalid_input => 'Enter a valid value.';
+
 	/// en: 'Preview video'
 	String get preview_video => 'Preview video';
 
@@ -9584,6 +9617,17 @@ extension on Translations {
 			'course_workspace.draft_image_format_error' => 'Select a valid PNG or JPEG image.',
 			'course_workspace.folder_save_failed' => 'Unable to create the folder. Check the name and try again.',
 			'course_workspace.preview_image' => 'Preview image',
+			'course_workspace.preview_pdf' => 'Preview PDF',
+			'course_workspace.pdf_preview_error' => 'The PDF could not be opened.',
+			'course_workspace.pdf_go_to_page' => 'Go to page',
+			'course_workspace.pdf_search' => 'Search in PDF',
+			'course_workspace.pdf_page_count' => ({required Object current, required Object total}) => 'Page ${current} of ${total}',
+			'course_workspace.pdf_zoom_in' => 'Zoom in',
+			'course_workspace.pdf_zoom_out' => 'Zoom out',
+			'course_workspace.pdf_fit_page' => 'Fit to page',
+			'course_workspace.pdf_fit_width' => 'Fit to width',
+			'course_workspace.pdf_no_match' => 'No matches in this PDF.',
+			'course_workspace.pdf_invalid_input' => 'Enter a valid value.',
 			'course_workspace.preview_video' => 'Preview video',
 			'course_workspace.video_volume' => 'Video volume',
 			'course_workspace.video_exit_fullscreen' => 'Exit full screen',
@@ -10062,6 +10106,8 @@ extension on Translations {
 			'academic.summer_2024' => 'Summer 2024',
 			'academic.ta_team_chat' => 'TA Team Chat',
 			'academic.total_students' => 'Total Students',
+			_ => null,
+		} ?? switch (path) {
 			'academic.track_project_i' => 'Track Project I',
 			'academic.type_a_message' => 'Type a message...',
 			'academic.upload' => 'Upload',
@@ -10073,8 +10119,6 @@ extension on Translations {
 			'academic.reviews_unavailable' => 'Reviews unavailable',
 			'academic.reviews_unavailable_description' => 'Staff reviews are not currently enabled. No review has been submitted.',
 			'academic.select_file' => 'Select a file',
-			_ => null,
-		} ?? switch (path) {
 			'academic.upload_file_size_error' => 'Select a nonempty file of at most 50 MB.',
 			'enrollment.registration_title' => 'Course Registration',
 			'enrollment.invoices_title' => 'Financial Invoices',
@@ -10576,6 +10620,8 @@ extension on Translations {
 			'extracted.manage_attendance' => 'Manage Attendance',
 			'extracted.manage_tas' => 'Manage TAs',
 			'extracted.loading_profile' => 'Loading Profile...',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.manage_groups' => 'Manage Groups',
 			'extracted.upload_materials' => 'Upload Materials',
 			'extracted.professor_chat' => 'Professor Chat',
@@ -10587,8 +10633,6 @@ extension on Translations {
 			'extracted.academic_advising' => 'Academic Advising',
 			'extracted.manage_library' => 'Manage Library',
 			'extracted.student_records' => 'Student Records',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.manage_users' => 'Manage Users',
 			'extracted.manage_colleges' => 'Manage Colleges',
 			'extracted.manage_departments' => 'Manage Departments',
@@ -11090,6 +11134,8 @@ extension on Translations {
 			'reference_copy.colleges.pt.about.goals_en.2' => 'Raise the level of clinical scientific research',
 			'reference_copy.colleges.pt.departments_ar.0' => 'قسم الميكانيكا الحيوية',
 			'reference_copy.colleges.pt.departments_ar.1' => 'قسم العلاج الطبيعي لأمراض العظام',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pt.departments_ar.2' => 'قسم العلاج الطبيعي للأعصاب',
 			'reference_copy.colleges.pt.departments_en.0' => 'Biomechanics',
 			'reference_copy.colleges.pt.departments_en.1' => 'Orthopedic PT',
@@ -11101,8 +11147,6 @@ extension on Translations {
 			'reference_copy.colleges.business.about.vision_ar' => 'أن نكون الخيار الأول لتعليم الأعمال في مصر.',
 			'reference_copy.colleges.business.about.vision_en' => 'To be the first choice for business education in Egypt.',
 			'reference_copy.colleges.business.about.mission_ar' => 'دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.business.about.mission_en' => 'Integrating theory with practical application through partnerships with the business sector.',
 			'reference_copy.colleges.business.about.goals_ar.0' => 'دعم ريادة الأعمال',
 			'reference_copy.colleges.business.about.goals_ar.1' => 'تطوير المهارات القيادية',

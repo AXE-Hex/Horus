@@ -473,6 +473,17 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get draft_image_format_error => '请选择有效的 PNG 或 JPEG 图片。';
 	@override String get folder_save_failed => '无法创建文件夹。请检查名称后重试。';
 	@override String get preview_image => '预览图片';
+	@override String get preview_pdf => '预览 PDF';
+	@override String get pdf_preview_error => '无法打开此 PDF。';
+	@override String get pdf_go_to_page => '前往页面';
+	@override String get pdf_search => '在 PDF 中搜索';
+	@override String pdf_page_count({required Object current, required Object total}) => '第 ${current} 页，共 ${total} 页';
+	@override String get pdf_zoom_in => '放大';
+	@override String get pdf_zoom_out => '缩小';
+	@override String get pdf_fit_page => '适应页面';
+	@override String get pdf_fit_width => '适应宽度';
+	@override String get pdf_no_match => '此 PDF 中未找到匹配内容。';
+	@override String get pdf_invalid_input => '请输入有效的值。';
 	@override String get preview_video => '预览视频';
 	@override String get video_volume => '视频音量';
 	@override String get video_exit_fullscreen => '退出全屏';
@@ -4962,6 +4973,17 @@ extension on TranslationsZh {
 			'course_workspace.draft_image_format_error' => '请选择有效的 PNG 或 JPEG 图片。',
 			'course_workspace.folder_save_failed' => '无法创建文件夹。请检查名称后重试。',
 			'course_workspace.preview_image' => '预览图片',
+			'course_workspace.preview_pdf' => '预览 PDF',
+			'course_workspace.pdf_preview_error' => '无法打开此 PDF。',
+			'course_workspace.pdf_go_to_page' => '前往页面',
+			'course_workspace.pdf_search' => '在 PDF 中搜索',
+			'course_workspace.pdf_page_count' => ({required Object current, required Object total}) => '第 ${current} 页，共 ${total} 页',
+			'course_workspace.pdf_zoom_in' => '放大',
+			'course_workspace.pdf_zoom_out' => '缩小',
+			'course_workspace.pdf_fit_page' => '适应页面',
+			'course_workspace.pdf_fit_width' => '适应宽度',
+			'course_workspace.pdf_no_match' => '此 PDF 中未找到匹配内容。',
+			'course_workspace.pdf_invalid_input' => '请输入有效的值。',
 			'course_workspace.preview_video' => '预览视频',
 			'course_workspace.video_volume' => '视频音量',
 			'course_workspace.video_exit_fullscreen' => '退出全屏',
@@ -4984,6 +5006,8 @@ extension on TranslationsZh {
 			'course_workspace.upload_material' => '上传资料',
 			'course_workspace.legacy_scope_notice' => '这些现有管理页面使用您的教学档案范围，尚未按此课程筛选记录。',
 			'course_workspace.registered_section' => '我已注册的小组和班级',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.exam_midterm' => '期中考试',
 			'course_workspace.exam_final' => '期末考试',
 			'course_workspace.exam_quiz' => '测验',
@@ -4995,8 +5019,6 @@ extension on TranslationsZh {
 			'course_workspace.s2_grades.permission_denied' => '您无权访问此评分上下文。',
 			'course_workspace.s2_grades.load_error' => '无法加载成绩，请重试。',
 			'course_workspace.s2_grades.draft' => '草稿',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.s2_grades.submitted' => '已提交 — 编辑已锁定',
 			'course_workspace.s2_grades.returned' => '已退回 — 可编辑',
 			'course_workspace.s2_grades.published' => '已发布 — 编辑已锁定',
@@ -5498,6 +5520,8 @@ extension on TranslationsZh {
 			'academic.students' => '学生',
 			'academic.start_by_adding_the_first_ta_f' => '首先为您的课程添加第一个助教',
 			'academic.ta_team_chat' => '助教团队聊天',
+			_ => null,
+		} ?? switch (path) {
 			'academic.total_students' => '学生总数',
 			'academic.upload_files' => '上传文件',
 			'academic.upload_new_file' => '上传新文件',
@@ -5509,8 +5533,6 @@ extension on TranslationsZh {
 			'academic.reviews_unavailable' => '评价暂不可用',
 			'academic.reviews_unavailable_description' => '教职员工评价功能暂未启用，未提交任何评价。',
 			'academic.select_file' => '选择文件',
-			_ => null,
-		} ?? switch (path) {
 			'academic.upload_file_size_error' => '请选择不超过50 MB的非空文件。',
 			'enrollment.registration_title' => '课程注册',
 			'enrollment.invoices_title' => '财务发票',
@@ -6012,6 +6034,8 @@ extension on TranslationsZh {
 			'extracted.permanently_delete_userfullname_this_cannot_be_undone' => ({required Object user_fullName}) => '永久删除${user_fullName}？这无法撤销！',
 			'extracted.deactivate_userfullname' => ({required Object user_fullName}) => '停用${user_fullName}',
 			'extracted.mmm_dd_yyyy' => 'MMM dd, yyyy',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.no_projects_available_yet' => 'No projects available yet',
 			'extracted.details' => 'Details',
 			'extracted.completed' => 'Completed',
@@ -6023,8 +6047,6 @@ extension on TranslationsZh {
 			'extracted.permissions_2' => 'Permissions',
 			'extracted.academic_leadership' => 'Academic Leadership',
 			'extracted.manage_grades' => 'Manage Grades',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.manage_attendance' => 'Manage Attendance',
 			'extracted.manage_tas' => 'Manage TAs',
 			'extracted.loading_profile' => 'Loading Profile...',
@@ -6526,6 +6548,8 @@ extension on TranslationsZh {
 			'reference_copy.colleges.pt.about.goals_en.2' => 'Raise the level of clinical scientific research',
 			'reference_copy.colleges.pt.departments_ar.0' => 'قسم الميكانيكا الحيوية',
 			'reference_copy.colleges.pt.departments_ar.1' => 'قسم العلاج الطبيعي لأمراض العظام',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pt.departments_ar.2' => 'قسم العلاج الطبيعي للأعصاب',
 			'reference_copy.colleges.pt.departments_en.0' => 'Biomechanics',
 			'reference_copy.colleges.pt.departments_en.1' => 'Orthopedic PT',
@@ -6537,8 +6561,6 @@ extension on TranslationsZh {
 			'reference_copy.colleges.business.about.vision_ar' => 'أن نكون الخيار الأول لتعليم الأعمال في مصر.',
 			'reference_copy.colleges.business.about.vision_en' => 'To be the first choice for business education in Egypt.',
 			'reference_copy.colleges.business.about.mission_ar' => 'دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.business.about.mission_en' => 'Integrating theory with practical application through partnerships with the business sector.',
 			'reference_copy.colleges.business.about.goals_ar.0' => 'دعم ريادة الأعمال',
 			'reference_copy.colleges.business.about.goals_ar.1' => 'تطوير المهارات القيادية',

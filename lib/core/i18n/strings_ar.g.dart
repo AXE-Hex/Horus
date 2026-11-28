@@ -538,6 +538,17 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get draft_image_format_error => 'اختر صورة PNG أو JPEG صالحة.';
 	@override String get folder_save_failed => 'تعذر إنشاء المجلد. تحقق من الاسم وحاول مجددًا.';
 	@override String get preview_image => 'معاينة الصورة';
+	@override String get preview_pdf => 'معاينة ملف PDF';
+	@override String get pdf_preview_error => 'تعذّر فتح ملف PDF.';
+	@override String get pdf_go_to_page => 'الانتقال إلى صفحة';
+	@override String get pdf_search => 'البحث في ملف PDF';
+	@override String pdf_page_count({required Object current, required Object total}) => 'صفحة ${current} من ${total}';
+	@override String get pdf_zoom_in => 'تكبير';
+	@override String get pdf_zoom_out => 'تصغير';
+	@override String get pdf_fit_page => 'ملاءمة الصفحة';
+	@override String get pdf_fit_width => 'ملاءمة العرض';
+	@override String get pdf_no_match => 'لا توجد نتائج مطابقة في ملف PDF.';
+	@override String get pdf_invalid_input => 'أدخل قيمة صالحة.';
 	@override String get preview_video => 'معاينة الفيديو';
 	@override String get video_volume => 'مستوى صوت الفيديو';
 	@override String get video_exit_fullscreen => 'الخروج من ملء الشاشة';
@@ -5020,6 +5031,17 @@ extension on TranslationsAr {
 			'course_workspace.draft_image_format_error' => 'اختر صورة PNG أو JPEG صالحة.',
 			'course_workspace.folder_save_failed' => 'تعذر إنشاء المجلد. تحقق من الاسم وحاول مجددًا.',
 			'course_workspace.preview_image' => 'معاينة الصورة',
+			'course_workspace.preview_pdf' => 'معاينة ملف PDF',
+			'course_workspace.pdf_preview_error' => 'تعذّر فتح ملف PDF.',
+			'course_workspace.pdf_go_to_page' => 'الانتقال إلى صفحة',
+			'course_workspace.pdf_search' => 'البحث في ملف PDF',
+			'course_workspace.pdf_page_count' => ({required Object current, required Object total}) => 'صفحة ${current} من ${total}',
+			'course_workspace.pdf_zoom_in' => 'تكبير',
+			'course_workspace.pdf_zoom_out' => 'تصغير',
+			'course_workspace.pdf_fit_page' => 'ملاءمة الصفحة',
+			'course_workspace.pdf_fit_width' => 'ملاءمة العرض',
+			'course_workspace.pdf_no_match' => 'لا توجد نتائج مطابقة في ملف PDF.',
+			'course_workspace.pdf_invalid_input' => 'أدخل قيمة صالحة.',
 			'course_workspace.preview_video' => 'معاينة الفيديو',
 			'course_workspace.video_volume' => 'مستوى صوت الفيديو',
 			'course_workspace.video_exit_fullscreen' => 'الخروج من ملء الشاشة',
@@ -5498,6 +5520,8 @@ extension on TranslationsAr {
 			'extracted.department_is_required' => 'القسم مطلوب',
 			'extracted.out_of_max' => ({required Object max}) => 'من ${max}',
 			'extracted.exceeding' => 'متفوق',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.top_5' => 'أفضل 5%',
 			'extracted.total' => 'المجموع',
 			'extracted.grade' => 'التقدير',
@@ -5509,8 +5533,6 @@ extension on TranslationsAr {
 			'extracted.cancelled' => 'Cancelled',
 			'extracted.faculty_members' => 'Faculty Members',
 			'extracted.please_assign_an_assistant_head_for_the' => 'Please assign an assistant head for the department',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.roles' => 'Roles',
 			'extracted.permissions_2' => 'Permissions',
 			'extracted.academic_leadership' => 'Academic Leadership',
@@ -6012,6 +6034,8 @@ extension on TranslationsAr {
 			'students.credits' => 'الاعتمادات',
 			'students.verified' => 'تم التحقق منه',
 			'students.download_id' => 'تحميل معرف',
+			_ => null,
+		} ?? switch (path) {
 			'students.share_id' => 'معرف المشاركة',
 			'students.qr_code' => 'رمز الاستجابة السريعة',
 			'students.scan_to_verify' => 'مسح للتحقق',
@@ -6023,8 +6047,6 @@ extension on TranslationsAr {
 			'students.neon_pulse_theme' => 'نبض النيون',
 			'students.enrollment_section' => 'التسجيل',
 			'students.utilities_section' => 'المرافق',
-			_ => null,
-		} ?? switch (path) {
 			'students.aurora_theme' => 'أورورا',
 			'students.progress' => 'التقدم الأكاديمي',
 			'students.academic_section' => 'أكاديمي',
@@ -6526,6 +6548,8 @@ extension on TranslationsAr {
 			'reference_copy.colleges.pt.about.goals_en.2' => 'Raise the level of clinical scientific research',
 			'reference_copy.colleges.pt.departments_ar.0' => 'قسم الميكانيكا الحيوية',
 			'reference_copy.colleges.pt.departments_ar.1' => 'قسم العلاج الطبيعي لأمراض العظام',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pt.departments_ar.2' => 'قسم العلاج الطبيعي للأعصاب',
 			'reference_copy.colleges.pt.departments_en.0' => 'Biomechanics',
 			'reference_copy.colleges.pt.departments_en.1' => 'Orthopedic PT',
@@ -6537,8 +6561,6 @@ extension on TranslationsAr {
 			'reference_copy.colleges.business.about.vision_ar' => 'أن نكون الخيار الأول لتعليم الأعمال في مصر.',
 			'reference_copy.colleges.business.about.vision_en' => 'To be the first choice for business education in Egypt.',
 			'reference_copy.colleges.business.about.mission_ar' => 'دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.business.about.mission_en' => 'Integrating theory with practical application through partnerships with the business sector.',
 			'reference_copy.colleges.business.about.goals_ar.0' => 'دعم ريادة الأعمال',
 			'reference_copy.colleges.business.about.goals_ar.1' => 'تطوير المهارات القيادية',

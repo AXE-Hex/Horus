@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -14,6 +15,7 @@ import 'package:horus/features/academic/presentation/widgets/academic_draft_dest
 import 'package:horus/features/academic/presentation/widgets/academic_draft_name_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_image_preview.dart';
+import 'package:horus/features/academic/presentation/widgets/course_draft_pdf_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_video_preview.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
@@ -157,8 +159,8 @@ class _CourseDraftFilesDialogState
     ref.invalidate(_filesProvider(_page));
   }
 
-  Future<void> _downloadPdf(AcademicDraftFile file) async {
-    if (!_ownsScope || _saving) return;
+  Future<bool> _downloadPdf(AcademicDraftFile file) async {
+    if (!_ownsScope || _saving) return false;
     setState(() {
       _saving = true;
       _saveError = null;
@@ -167,18 +169,36 @@ class _CourseDraftFilesDialogState
       final url = await ref
           .read(academicDraftFolderRepositoryProvider)
           .downloadPdfUrl(file.id);
-      if (!_ownsScope) return;
+      if (!_ownsScope) return false;
       final opened = await launchUrl(url, mode: LaunchMode.externalApplication);
       if (!opened && _ownsScope) {
         setState(() => _saveError = t.course_workspace.file_action_failed);
       }
+      return opened;
     } catch (_) {
       if (_ownsScope) {
         setState(() => _saveError = t.course_workspace.file_action_failed);
       }
+      return false;
     } finally {
       if (mounted) setState(() => _saving = false);
     }
+  }
+
+  Future<void> _openPdf(AcademicDraftFile file) async {
+    if (!_ownsScope || _saving) return;
+    if (!kIsWeb) {
+      await _downloadPdf(file);
+      return;
+    }
+    await showHorusDialog<void>(
+      context: context,
+      builder: (_) => CourseDraftPdfPreview(
+        file: file,
+        scope: widget.scope,
+        onDownload: () => _downloadPdf(file),
+      ),
+    );
   }
 
   Future<void> _rename(AcademicDraftFile file) async {
@@ -492,7 +512,11 @@ class _CourseDraftFilesDialogState
                     }),
                     title: Text(file.title),
                     subtitle: pdf
-                        ? Text(t.course_workspace.download_material)
+                        ? Text(
+                            kIsWeb
+                                ? t.course_workspace.preview_pdf
+                                : t.course_workspace.download_material,
+                          )
                         : null,
                     trailing: PopupMenuButton<_DraftFileAction>(
                       enabled: !_saving,
@@ -518,7 +542,7 @@ class _CourseDraftFilesDialogState
                       ],
                     ),
                     onTap: pdf
-                        ? (_saving ? null : () => _downloadPdf(file))
+                        ? (_saving ? null : () => _openPdf(file))
                         : () => showHorusDialog<void>(
                             context: context,
                             builder: (_) => file.mime == 'video/mp4'

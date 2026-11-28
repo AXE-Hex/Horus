@@ -1,0 +1,5 @@
+Flutter Web release and isolated Supabase, synthetic two-page PDF.
+768×1024 English/dark: opened private PDF, navigated both pages, entered a page number,
+toggled fit, changed zoom, found text on the second page, and downloaded identical bytes.
+320×760 Arabic/dark and 1440×900 English/light: rendered both pages, changed fit, and closed.
+The application fetched renderer modules from its own origin.
