@@ -106,3 +106,6 @@ hosted_version,hosted_name,local_file,classification,deployment_gate
 ,,20261126202248_academic_draft_video_staging.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
 ,,20261127003454_academic_draft_video_discard.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
 ,,20261128041437_academic_draft_video_cleanup_sweep.sql,LOCAL_ONLY,"Review dependencies, actual schema effects, backup and hosted-baseline upgrade"
+,,20261128133745_academic_private_pdf_drafts.sql,LOCAL_ONLY,"Private draft foundation absent on host; verify recovery and rehearse ordered upgrade"
+,,20261128141318_academic_draft_file_search.sql,LOCAL_ONLY,"Private draft tables and owner guard absent on host; verify recovery and rehearse ordered upgrade"
+,,20261128145500_academic_draft_search_sort_options.sql,LOCAL_ONLY,"Requires private draft tables, owner guard and initial search RPC; verify recovery and rehearse ordered upgrade"
