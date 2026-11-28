@@ -127,6 +127,7 @@ async function writeImage(config: Config, id: string, image: VerifiedImage, requ
       ...headers, "content-type": image.mime, "x-upsert": "false", "cache-control": "no-store",
     },
     body: image.bytes,
+    redirect: "error",
     signal: AbortSignal.timeout(20000),
   });
   await upload.body?.cancel();
@@ -134,7 +135,7 @@ async function writeImage(config: Config, id: string, image: VerifiedImage, requ
 
   // A retry or concurrent request may have created the same immutable object.
   const existing = await requestFetch(`${path}/authenticated/${object}`, {
-    headers, signal: AbortSignal.timeout(12000),
+    headers, redirect: "error", signal: AbortSignal.timeout(12000),
   });
   if (!existing.ok) {
     await existing.body?.cancel();

@@ -2,6 +2,7 @@
 """Run scheduled academic video sweeps using a cleanup-only credential."""
 
 import argparse
+import base64
 import json
 import os
 from pathlib import Path
@@ -28,8 +29,15 @@ def read_credentials(path: Path) -> tuple[str, str]:
     settings = json.loads(raw)
     public_key = settings["public_key"]
     cleanup_token = settings["cleanup_token"]
-    if not re.fullmatch(r"[a-zA-Z0-9_.-]{1,4096}", public_key):
-        raise ValueError("Invalid public key.")
+    if len(public_key) > 4096 or not re.fullmatch(
+        r"[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+){2}", public_key
+    ):
+        raise ValueError("Expected the legacy anon JWT used by the gateway.")
+    payload = public_key.split(".")[1]
+    claims = json.loads(base64.urlsafe_b64decode(payload + "=" * (-len(payload) % 4)))
+    # Configuration check only. The gateway and worker authenticate the request.
+    if not isinstance(claims, dict) or claims.get("role") != "anon":
+        raise ValueError("The scheduler does not accept privileged JWTs.")
     if not re.fullmatch(r"[a-f0-9]{64}", cleanup_token):
         raise ValueError("Invalid cleanup token.")
     return public_key, cleanup_token

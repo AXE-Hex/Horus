@@ -140,6 +140,10 @@ jobs:
           deno fmt --check supabase/functions/chat-media
           deno check supabase/functions/chat-media/index.ts
           deno test --allow-env=HORUS_LOCAL_STATUS_FILE,HORUS_LOCAL_CREDENTIALS_FILE --allow-read="$HORUS_CI_STATE" --allow-net=127.0.0.1:57321 supabase/functions/chat-media/content_test.ts supabase/functions/chat-media/integration_test.ts
+      - name: Academic draft Edge type and runtime checks
+        run: |
+          deno check --node-modules-dir=none supabase/functions/academic-draft-upload/index.ts
+          deno test --node-modules-dir=none supabase/functions/academic-draft-upload/
       - name: Actual 21-role, message, presence and resumable-media API contracts
         run: |
           flutter test --no-pub --concurrency=1 --reporter expanded \

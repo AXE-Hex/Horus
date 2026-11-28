@@ -1,3 +1,4 @@
+import base64
 import json
 from pathlib import Path
 import subprocess
@@ -9,6 +10,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 
 RUNNER = Path(__file__).with_name("run_academic_video_cleanup.py")
+
+
+def synthetic_public_key(role: str) -> str:
+    claims = json.dumps({"role": role}).encode()
+    payload = base64.urlsafe_b64encode(claims).decode().rstrip("=")
+    return f"header.{payload}.local-signature"
 
 
 class SchedulerTest(unittest.TestCase):
@@ -43,8 +50,9 @@ class SchedulerTest(unittest.TestCase):
         self.credentials = Path(directory) / "worker.json"
         self.credentials.touch(mode=0o600)
         self.token = "a" * 64
+        self.public_key = synthetic_public_key("anon")
         self.credentials.write_text(json.dumps({
-            "public_key": "synthetic-public-key",
+            "public_key": self.public_key,
             "cleanup_token": self.token,
         }))
 
@@ -62,7 +70,7 @@ class SchedulerTest(unittest.TestCase):
         self.assertNotIn(self.token, result.stdout + result.stderr)
         self.assertEqual(self.events, [(
             "/functions/v1/academic-draft-upload",
-            "Bearer synthetic-public-key",
+            f"Bearer {self.public_key}",
             "cleanup-video",
             self.token,
         )] * 2)
@@ -80,4 +88,15 @@ class SchedulerTest(unittest.TestCase):
     def test_hosted_origin_is_rejected_without_explicit_selection(self):
         self.origin = "https://reyvrbvdgojpnbecvzwn.supabase.co"
         self.assertEqual(self.run_worker().returncode, 2)
+        self.assertEqual(self.events, [])
+
+    def test_service_role_jwt_never_leaves_the_scheduler(self):
+        privileged = synthetic_public_key("service_role")
+        self.credentials.write_text(json.dumps({
+            "public_key": privileged,
+            "cleanup_token": self.token,
+        }))
+        result = self.run_worker()
+        self.assertEqual(result.returncode, 1)
+        self.assertNotIn(privileged, result.stdout + result.stderr)
         self.assertEqual(self.events, [])

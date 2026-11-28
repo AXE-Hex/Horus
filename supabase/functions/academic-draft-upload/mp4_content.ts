@@ -17,7 +17,7 @@ const ascii = new TextDecoder("ascii");
 export class InvalidDraftVideo extends Error {}
 
 class VideoReader {
-  private chunk = new Uint8Array(0);
+  private chunk: Uint8Array = new Uint8Array(0);
   private offset = 0;
   private readonly hash = createHash("sha256");
   private readonly reader: ReadableStreamDefaultReader<Uint8Array>;
