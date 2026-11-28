@@ -1,0 +1,10 @@
+POST HTTP 201 offset -
+HEAD HTTP 200 offset -
+PATCH HTTP 204 offset 0
+DELETE HTTP 204 offset -
+HEAD HTTP 404 offset -
+POST HTTP 201 offset -
+HEAD HTTP 200 offset -
+PATCH HTTP 204 offset 0
+PATCH HTTP 204 offset 6291456
+PATCH HTTP 204 offset 12582912

@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
@@ -352,6 +353,118 @@ void main() {
         await action;
         expect(calls, ['terminate', 'discard']);
         expect(await repository.pending(scope), isNull);
+      }
+    });
+  }
+  for (final condition in ['missing', 'already staged', 'permission denied']) {
+    test('expired checkpoint recovery when the video is $condition', () async {
+      const id = '33333333-3333-3333-3333-333333333333';
+      final target = (
+        courseId: '11111111-1111-1111-1111-111111111111',
+        folderId: '44444444-4444-4444-4444-444444444444',
+        fileId: id,
+        title: 'Recorded lecture',
+      );
+      final origin = Uri.parse('http://localhost:54321');
+      final bytes = Uint8List.fromList([1, 2, 3]);
+      final checkpoint = DraftVideoCheckpoint(
+        target: target,
+        byteCount: bytes.length,
+        digest: sha256.convert(bytes).toString(),
+        location: origin.resolve('$uploadPath/expired-transfer'),
+        expiresAt: DateTime.now().add(const Duration(hours: 1)),
+      );
+      final actions = <String>[];
+      final client = clientFor((request) async {
+        if (request.url.path.endsWith('/reserve_academic_draft_upload')) {
+          actions.add('reserve');
+          return response(request, false);
+        }
+        expect(request.headers['x-horus-upload-action'], 'finish-video');
+        actions.add('verify');
+        if (condition == 'missing' && !actions.contains('patch new')) {
+          return http.Response(
+            '{"code":"upload_incomplete"}',
+            409,
+            request: request,
+            headers: {'content-type': 'application/json'},
+          );
+        }
+        return response(request, {'id': id});
+      });
+      await client.auth.setInitialSession(
+        jsonEncode({
+          'access_token': 'synthetic-token',
+          'token_type': 'bearer',
+          'user': {
+            'id': owner,
+            'aud': 'authenticated',
+            'created_at': '2026-01-01T00:00:00Z',
+          },
+        }),
+      );
+      final transport = MockClient((request) async {
+        final old = request.url == checkpoint.location;
+        if (request.method == 'POST') {
+          actions.add('start new');
+          return http.Response(
+            '',
+            201,
+            headers: {'location': '$uploadPath/new-transfer'},
+          );
+        }
+        if (request.method == 'HEAD') {
+          actions.add(old ? 'head old' : 'head new');
+          if (old) {
+            return http.Response(
+              '',
+              condition == 'permission denied' ? 403 : 410,
+            );
+          }
+          return http.Response('', 200, headers: {'upload-offset': '0'});
+        }
+        expect(request.method, 'PATCH');
+        expect(request.url.path, '$uploadPath/new-transfer');
+        expect(request.bodyBytes, bytes);
+        actions.add('patch new');
+        return http.Response('', 204, headers: {'upload-offset': '3'});
+      });
+      addTearDown(transport.close);
+      final repository = AcademicDraftVideoRepository(
+        client,
+        transport,
+        origin: origin,
+        publicKey: 'test-public-key',
+      );
+      final operation = repository.upload(
+        AcademicDraftVideoUpload(
+          target: target,
+          file: _BoundedSource(bytes),
+          byteCount: bytes.length,
+          owner: owner,
+          resume: checkpoint,
+        ),
+        pause: Completer<void>(),
+        ownsScope: () => true,
+        onProgress: (_) {},
+        onFinalizing: () {},
+      );
+      if (condition == 'permission denied') {
+        await expectLater(operation, throwsA(isA<http.ClientException>()));
+        expect(actions, ['reserve', 'head old']);
+      } else {
+        await operation;
+        expect(actions, [
+          'reserve',
+          'head old',
+          'verify',
+          if (condition == 'missing') ...[
+            'start new',
+            'head new',
+            'patch new',
+            'verify',
+          ],
+        ]);
       }
     });
   }

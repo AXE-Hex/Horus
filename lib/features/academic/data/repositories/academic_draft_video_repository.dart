@@ -138,7 +138,17 @@ class AcademicDraftVideoRepository {
       return;
     }
     if (!upload._transferred) {
-      await _transfer(upload, pause.future, checkScope, onProgress);
+      final finalized = await _transfer(
+        upload,
+        pause.future,
+        checkScope,
+        onProgress,
+      );
+      checkScope();
+      if (finalized) {
+        await _clearCheckpoint(upload);
+        return;
+      }
       upload._transferred = true;
     }
     checkScope();
@@ -169,21 +179,50 @@ class AcademicDraftVideoRepository {
     return bytes.takeBytes();
   }
 
-  Future<void> _transfer(
+  // Returns true if Storage already held all bytes and the draft was finalized.
+  Future<bool> _transfer(
     AcademicDraftVideoUpload upload,
     Future<void> pause,
     void Function() checkScope,
     void Function(double?) onProgress,
   ) async {
-    if (upload._location == null) {
-      final expiresAt = DateTime.now().toUtc().add(const Duration(hours: 23));
+    Future<Uri> begin() async {
       final location = await _begin(upload, pause, checkScope);
       checkScope();
+      final expiresAt = DateTime.now().toUtc().add(const Duration(hours: 23));
       await _saveCheckpoint(upload, location, expiresAt);
       upload._location = location;
+      return location;
     }
-    final location = upload._location!;
-    var offset = _offset(await _request('HEAD', location, pause, checkScope));
+
+    final existing = upload._location;
+    var location = existing ?? await begin();
+    var probe = await _request(
+      'HEAD',
+      location,
+      pause,
+      checkScope,
+      allowMissing: existing != null,
+    );
+    if (probe.statusCode == 404 || probe.statusCode == 410) {
+      // The last chunk may have committed before the previous process stopped.
+      // Let the server verify any staged bytes before restarting the transfer.
+      try {
+        await _complete(upload.target, pause, action: 'finish-video');
+        checkScope();
+        return true;
+      } on FunctionException catch (error) {
+        if (error.status != 409 ||
+            error.details is! Map ||
+            (error.details as Map)['code'] != 'upload_incomplete') {
+          rethrow;
+        }
+      }
+      checkScope();
+      location = await begin();
+      probe = await _request('HEAD', location, pause, checkScope);
+    }
+    var offset = _offset(probe);
     if (offset < 0 ||
         offset > upload.byteCount ||
         (offset != upload.byteCount && offset % _chunkSize != 0)) {
@@ -213,6 +252,7 @@ class AcademicDraftVideoRepository {
       offset = acknowledged;
       onProgress(offset / upload.byteCount);
     }
+    return false;
   }
 
   Future<Uri> _begin(
@@ -303,6 +343,7 @@ class AcademicDraftVideoRepository {
     Map<String, String> headers = const {},
     Uint8List? bytes,
     Duration deadline = const Duration(seconds: 45),
+    bool allowMissing = false,
   }) async {
     checkScope();
     final session = _client.auth.currentSession;
@@ -328,7 +369,8 @@ class AcademicDraftVideoRepository {
         await _transport.send(request),
       );
       checkScope();
-      if (![200, 201, 204].contains(response.statusCode)) {
+      if (![200, 201, 204].contains(response.statusCode) &&
+          !(allowMissing && [404, 410].contains(response.statusCode))) {
         throw http.ClientException(
           'Academic video transfer failed: ${response.statusCode}',
         );
