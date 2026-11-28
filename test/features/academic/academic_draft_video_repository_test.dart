@@ -266,14 +266,93 @@ void main() {
         }),
       );
       await setActor(owner);
-      await repository.discard(upload);
+      await repository.discard(upload, ownsScope: () => true);
       expect(calls, 1);
       await setActor('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
       expect(
-        () => repository.discard(upload),
+        () => repository.discard(upload, ownsScope: () => true),
         throwsA(isA<DraftVideoPaused>()),
       );
       expect(calls, 1);
     },
   );
+  for (final mode in ['terminated', 'expired', 'scope changed']) {
+    test('restored discard handles a transfer that is $mode', () async {
+      const scope = (
+        owner: owner,
+        authority: 'synthetic-course-staff',
+        courseId: '11111111-1111-1111-1111-111111111111',
+        folderId: '44444444-4444-4444-4444-444444444444',
+      );
+      const fileId = '33333333-3333-3333-3333-333333333333';
+      final origin = Uri.parse('http://localhost:54321');
+      final location = origin.resolve('$uploadPath/owned-transfer');
+      final checkpoint = DraftVideoCheckpoint(
+        target: (
+          courseId: scope.courseId,
+          folderId: scope.folderId,
+          fileId: fileId,
+          title: 'Pending video',
+        ),
+        byteCount: chunkBytes + 10,
+        digest: 'a' * 64,
+        location: location,
+        expiresAt: DateTime.now().add(const Duration(hours: 1)),
+      );
+      FlutterSecureStorage.setMockInitialValues({});
+      final checkpoints = AcademicDraftVideoCheckpoints(origin);
+      await checkpoints.save(scope, checkpoint);
+      final calls = <String>[];
+      var hasScope = true;
+      final client = clientFor((request) async {
+        expect(request.headers['x-horus-upload-action'], 'discard-video');
+        calls.add('discard');
+        return response(request, {'id': fileId});
+      });
+      await client.auth.setInitialSession(
+        jsonEncode({
+          'access_token': 'synthetic-token',
+          'token_type': 'bearer',
+          'user': {
+            'id': owner,
+            'aud': 'authenticated',
+            'created_at': '2026-01-01T00:00:00Z',
+          },
+        }),
+      );
+      final transport = MockClient((request) async {
+        expect(request.method, 'DELETE');
+        expect(request.url, location);
+        expect(request.headers['authorization'], 'Bearer synthetic-token');
+        expect(request.headers['tus-resumable'], '1.0.0');
+        expect(request.followRedirects, isFalse);
+        expect(request.bodyBytes, isEmpty);
+        calls.add('terminate');
+        if (mode == 'scope changed') hasScope = false;
+        return http.Response('', mode == 'expired' ? 404 : 204);
+      });
+      addTearDown(transport.close);
+      final repository = AcademicDraftVideoRepository(
+        client,
+        transport,
+        origin: origin,
+        publicKey: 'test-public-key',
+        checkpoints: checkpoints,
+      );
+      final action = repository.discardPending(
+        scope,
+        checkpoint,
+        ownsScope: () => hasScope,
+      );
+      if (mode == 'scope changed') {
+        await expectLater(action, throwsA(isA<DraftVideoPaused>()));
+        expect(calls, ['terminate']);
+        expect((await repository.pending(scope))?.target.fileId, fileId);
+      } else {
+        await action;
+        expect(calls, ['terminate', 'discard']);
+        expect(await repository.pending(scope), isNull);
+      }
+    });
+  }
 }

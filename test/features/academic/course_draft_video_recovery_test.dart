@@ -61,6 +61,7 @@ class _Server {
   final discarded = <String>[];
   final committedOffsets = <int>[];
   int begins = 0;
+  int terminations = 0;
   int offset = 0;
   bool waitingForPause = false;
 
@@ -81,6 +82,7 @@ class _Server {
         expect(offset, chunkBytes + 9);
         finalized.add(id);
       case 'discard-video':
+        expect(terminations, 1);
         discarded.add(id);
       default:
         fail('Unexpected upload action');
@@ -96,6 +98,12 @@ class _Server {
     expect(request.url.path, '$uploadPath/id');
     if (request.method == 'HEAD') {
       return http.Response('', 200, headers: {'upload-offset': '$offset'});
+    }
+    if (request.method == 'DELETE') {
+      expect(request.bodyBytes, isEmpty);
+      expect(request.headers['tus-resumable'], '1.0.0');
+      terminations++;
+      return http.Response('', 204);
     }
     expect(request.method, 'PATCH');
     expect(request.headers['upload-offset'], '$offset');

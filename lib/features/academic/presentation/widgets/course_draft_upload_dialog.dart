@@ -324,9 +324,13 @@ class _CourseDraftUploadDialogState
     try {
       final repository = ref.read(academicDraftVideoRepositoryProvider);
       if (upload != null) {
-        await repository.discard(upload);
+        await repository.discard(upload, ownsScope: () => _ownsScope);
       } else {
-        await repository.discardPending(scope!, checkpoint!);
+        await repository.discardPending(
+          scope!,
+          checkpoint!,
+          ownsScope: () => _ownsScope,
+        );
       }
       discarded = true;
     } catch (error) {

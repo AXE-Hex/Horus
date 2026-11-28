@@ -302,12 +302,13 @@ class AcademicDraftVideoRepository {
     void Function() checkScope, {
     Map<String, String> headers = const {},
     Uint8List? bytes,
+    Duration deadline = const Duration(seconds: 45),
   }) async {
     checkScope();
     final session = _client.auth.currentSession;
     if (session == null) throw const DraftVideoPaused();
     final timeout = Completer<void>();
-    final timer = Timer(const Duration(seconds: 45), timeout.complete);
+    final timer = Timer(deadline, timeout.complete);
     final request =
         http.AbortableRequest(
             method,
@@ -338,28 +339,69 @@ class AcademicDraftVideoRepository {
     }
   }
 
-  Future<void> discard(AcademicDraftVideoUpload upload) =>
-      _discard(upload.target, upload.owner, upload.checkpointScope);
+  Future<void> discard(
+    AcademicDraftVideoUpload upload, {
+    required bool Function() ownsScope,
+  }) => _discard(
+    upload.target,
+    upload.owner,
+    upload.checkpointScope,
+    location: upload._transferred ? null : upload._location,
+    ownsScope: ownsScope,
+  );
 
   Future<void> discardPending(
     DraftVideoCheckpointScope scope,
-    DraftVideoCheckpoint checkpoint,
-  ) async {
-    if ((await pending(scope))?.target != checkpoint.target) {
+    DraftVideoCheckpoint checkpoint, {
+    required bool Function() ownsScope,
+  }) async {
+    final current = await pending(scope);
+    if (current == null ||
+        current.target != checkpoint.target ||
+        current.location != checkpoint.location) {
       throw const DraftVideoPaused();
     }
-    await _discard(checkpoint.target, scope.owner, scope);
+    await _discard(
+      current.target,
+      scope.owner,
+      scope,
+      location: current.location,
+      ownsScope: ownsScope,
+    );
   }
 
   Future<void> _discard(
     AcademicDraftVideoTarget target,
     String owner,
-    DraftVideoCheckpointScope? scope,
-  ) async {
-    if (_client.auth.currentUser?.id != owner) {
-      throw const DraftVideoPaused();
+    DraftVideoCheckpointScope? scope, {
+    required Uri? location,
+    required bool Function() ownsScope,
+  }) async {
+    void checkScope() {
+      if (!ownsScope() || _client.auth.currentUser?.id != owner) {
+        throw const DraftVideoPaused();
+      }
     }
-    await _complete(target, Completer<void>().future, action: 'discard-video');
+
+    checkScope();
+    final idle = Completer<void>().future;
+    if (location != null && _isUploadLocation(location)) {
+      try {
+        // Storage authorizes termination against the still-open reservation.
+        await _request(
+          'DELETE',
+          location,
+          idle,
+          checkScope,
+          deadline: const Duration(seconds: 8),
+        );
+      } on http.ClientException {
+        // A missing, finished, or unavailable transfer may still have a
+        // draft reservation. Leave transport expiration to Storage.
+      }
+    }
+    checkScope();
+    await _complete(target, idle, action: 'discard-video');
     if (scope != null &&
         scope.owner == owner &&
         scope.courseId == target.courseId &&
