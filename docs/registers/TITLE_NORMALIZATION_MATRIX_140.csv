@@ -1,0 +1,141 @@
+code,arabic,english,source_model_type,target_dimension_candidate,is_official,activation,auto_grants,eligibility_source,scope_authority,evidence_id,test_id
+BT01,رئيس مجلس الأمناء,Board of Trustees Chair,Council appointment,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-BT01
+BT02,نائب رئيس مجلس الأمناء,Board of Trustees Vice Chair,Council appointment,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-BT02
+BT03,عضو مجلس الأمناء,Board of Trustees Member,Council membership,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-BT03
+BT04,أمين مجلس الأمناء,Board of Trustees Secretary,Council office,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-BT04
+LD01,رئيس الجامعة,University President,Executive appointment,official_appointment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-LD01
+LD02,نائب رئيس الجامعة,University Vice President,Executive appointment,official_appointment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-LD02
+LD03,نائب رئيس الجامعة لشؤون التعليم والطلاب,VP for Education and Student Affairs,Executive appointment/portfolio,official_appointment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-LD03
+LD04,نائب رئيس الجامعة للدراسات العليا والبحوث,VP for Postgraduate Studies and Research,Executive appointment/portfolio,official_appointment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-LD04
+LD05,نائب رئيس الجامعة لخدمة المجتمع وتنمية البيئة,VP for Community Service and Environmental Development,Executive appointment/portfolio,official_appointment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-LD05
+LD06,عميد الكلية,Faculty Dean,Faculty appointment,official_appointment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-LD06
+LD07,وكيل الكلية لشؤون التعليم والطلاب,Vice Dean for Education and Student Affairs,Faculty appointment/portfolio,official_appointment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-LD07
+LD08,وكيل الكلية للدراسات العليا والبحوث,Vice Dean for Postgraduate Studies and Research,Faculty appointment/portfolio,official_appointment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-LD08
+LD09,وكيل الكلية لخدمة المجتمع وتنمية البيئة,Vice Dean for Community Service and Environmental Development,Faculty appointment/portfolio,official_appointment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-LD09
+LD10,رئيس القسم الأكاديمي,Head of Department,Department appointment,official_appointment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-LD10
+LD11,نائب رئيس القسم,Deputy Head of Department,Department appointment (if official),official_appointment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-LD11
+LD12,مدير البرنامج الأكاديمي,Academic Program Director,Program appointment,official_appointment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-LD12
+LD13,منسق البرنامج الأكاديمي,Academic Program Coordinator,Program assignment,official_appointment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-LD13
+AR01,أستاذ,Professor,Academic rank,rank_or_employment_attribute,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AR01
+AR02,أستاذ مساعد,Associate Professor,Academic rank,rank_or_employment_attribute,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AR02
+AR03,مدرس,Lecturer,Academic rank,rank_or_employment_attribute,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AR03
+AR04,مدرس مساعد,Assistant Lecturer,Academic rank,rank_or_employment_attribute,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AR04
+AR05,معيد,Demonstrator / Teaching Assistant,Academic rank,rank_or_employment_attribute,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AR05
+AR06,أستاذ متفرغ,Emeritus Professor,Rank plus employment status,rank_or_employment_attribute,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AR06
+AR07,أستاذ مساعد متفرغ,Emeritus Associate Professor,Rank plus employment status,rank_or_employment_attribute,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AR07
+AR08,مدرس متفرغ,Emeritus Lecturer,Rank plus employment status,rank_or_employment_attribute,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AR08
+AS01,المرشد الأكاديمي,Academic Advisor,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS01
+AS02,منسق المقرر,Course Coordinator,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS02
+AS03,مسؤول المقرر,Course Lead,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS03
+AS04,محاضر المقرر,Course Lecturer,Teaching assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS04
+AS05,مشرف السكشن,Section Supervisor,Teaching assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS05
+AS06,مدرس السكشن,Section Instructor,Teaching assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS06
+AS07,منسق التدريب العملي,Practical Training Coordinator,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS07
+AS08,منسق التدريب الميداني,Field Training Coordinator,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS08
+AS09,مشرف التدريب,Training Supervisor,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS09
+AS10,مشرف مشروع التخرج,Graduation Project Supervisor,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS10
+AS11,منسق مشاريع التخرج,Graduation Projects Coordinator,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS11
+AS12,مشرف البحث العلمي,Research Supervisor,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS12
+AS13,منسق الجداول الدراسية,Timetable Coordinator,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS13
+AS14,مسؤول الامتحانات,Examinations Officer,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS14
+AS15,رئيس الكنترول,Examination Control Head,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS15
+AS16,عضو الكنترول,Examination Control Member,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS16
+AS17,مراقب الامتحانات,Exam Invigilator,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS17
+AS18,المصحح,Examiner / Grader,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS18
+AS19,الممتحن الخارجي,External Examiner,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS19
+AS20,منسق التقييم الأكاديمي,Assessment Coordinator,Academic assignment,functional_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AS20
+AD01,أمين عام الجامعة,University Secretary-General,Administrative appointment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD01
+AD02,أمين الكلية,Faculty Secretary,Administrative appointment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD02
+AD03,مدير الإدارة العامة للكلية,Faculty Administrative Director,Administrative appointment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD03
+AD04,مدير شؤون الطلاب,Student Affairs Director,Administrative appointment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD04
+AD05,مسؤول شؤون الطلاب,Student Affairs Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD05
+AD06,مدير التسجيل الأكاديمي,Academic Registrar,Administrative appointment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD06
+AD07,مسؤول القبول والتسجيل,Admissions and Registration Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD07
+AD08,مسؤول السجلات الأكاديمية,Academic Records Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD08
+AD09,مسؤول الدراسات العليا,Postgraduate Affairs Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD09
+AD10,مسؤول الخريجين,Alumni Affairs Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD10
+AD11,مسؤول شؤون أعضاء هيئة التدريس,Faculty Affairs Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD11
+AD12,مدير الموارد البشرية,Human Resources Manager,Administrative appointment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD12
+AD13,مسؤول الموارد البشرية,Human Resources Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD13
+AD14,المدير المالي,Finance Manager,Administrative appointment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD14
+AD15,مسؤول الحسابات,Accountant,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD15
+AD16,مسؤول المصروفات الدراسية,Tuition Fees Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD16
+AD17,مسؤول الجداول والقاعات,Scheduling and Rooms Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD17
+AD18,مسؤول السكن الجامعي,Student Housing Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD18
+AD19,مسؤول الأنشطة الطلابية,Student Activities Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD19
+AD20,مسؤول رعاية الطلاب,Student Welfare Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD20
+AD21,مسؤول المكتبة,Library Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD21
+AD22,مدير وحدة الجودة,Quality Assurance Unit Director,Administrative appointment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD22
+AD23,مسؤول الجودة والاعتماد,Quality Assurance Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD23
+AD24,مسؤول الشكاوى والتظلمات,Complaints and Appeals Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD24
+AD25,مسؤول العلاقات الدولية,International Relations Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD25
+AD26,مسؤول التدريب والتوظيف,Career Services Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD26
+AD27,مسؤول المشتريات,Procurement Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD27
+AD28,مسؤول الشؤون القانونية,Legal Affairs Officer,Administrative assignment,admin_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-AD28
+ST01,طالب,Student,Student membership,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST01
+ST02,طالب بكالوريوس,Undergraduate Student,Academic phase,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST02
+ST03,طالب دراسات عليا,Postgraduate Student,Academic phase,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST03
+ST04,طالب دبلوم دراسات عليا,Postgraduate Diploma Student,Program phase,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST04
+ST05,طالب ماجستير,Master's Student,Program phase,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST05
+ST06,طالب دكتوراه,Doctoral Student,Program phase,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST06
+ST07,طالب زائر,Visiting Student,Enrollment type,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST07
+ST08,طالب تبادل,Exchange Student,Enrollment type,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST08
+ST09,خريج,Alumnus / Alumna,Academic status,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST09
+ST10,طالب مستجد,Newly Enrolled Student,Academic status,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST10
+ST11,طالب مؤجل القيد,Deferred Student,Academic status,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST11
+ST12,طالب موقوف القيد,Suspended Student,Academic status,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST12
+ST13,ممثل الدفعة,Class Representative,Student assignment,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST13
+ST14,رئيس اتحاد الطلاب,Student Union President,Student appointment,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST14
+ST15,نائب رئيس اتحاد الطلاب,Student Union Vice President,Student appointment,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST15
+ST16,عضو اتحاد الطلاب,Student Union Member,Student membership,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST16
+ST17,قائد فريق المشروع,Project Team Leader,Project membership,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST17
+ST18,عضو فريق المشروع,Project Team Member,Project membership,student_status_or_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-ST18
+CM01,رئيس مجلس الكلية,Faculty Council Chair,Council membership,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-CM01
+CM02,عضو مجلس الكلية,Faculty Council Member,Council membership,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-CM02
+CM03,أمين مجلس الكلية,Faculty Council Secretary,Council office,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-CM03
+CM04,رئيس مجلس القسم,Department Council Chair,Council membership,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-CM04
+CM05,عضو مجلس القسم,Department Council Member,Council membership,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-CM05
+CM06,رئيس لجنة الامتحانات,Examination Committee Chair,Committee membership,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-CM06
+CM07,عضو لجنة الامتحانات,Examination Committee Member,Committee membership,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-CM07
+CM08,عضو لجنة الجودة,Quality Committee Member,Committee membership,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-CM08
+CM09,عضو لجنة التظلمات,Appeals Committee Member,Committee membership,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-CM09
+CM10,عضو لجنة شؤون الطلاب,Student Affairs Committee Member,Committee membership,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-CM10
+CM11,عضو لجنة الدراسات العليا,Postgraduate Studies Committee Member,Committee membership,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-CM11
+CM12,عضو لجنة البحث العلمي,Research Committee Member,Committee membership,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-CM12
+CM13,عضو لجنة التأديب,Disciplinary Committee Member,Committee membership,council_membership,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-CM13
+SP01,مشرف التدريب السريري,Clinical Training Supervisor,Specialized assignment,clinical_or_lab_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-SP01
+SP02,منسق التدريب السريري,Clinical Training Coordinator,Specialized assignment,clinical_or_lab_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-SP02
+SP03,مشرف سنة الامتياز,Internship Supervisor,Specialized assignment,clinical_or_lab_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-SP03
+SP04,منسق سنة الامتياز,Internship Coordinator,Specialized assignment,clinical_or_lab_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-SP04
+SP05,مشرف المختبر,Laboratory Supervisor,Specialized assignment,clinical_or_lab_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-SP05
+SP06,فني المختبر,Laboratory Technician,Specialized employment function,clinical_or_lab_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-SP06
+SP07,مشرف العيادات التعليمية,Teaching Clinics Supervisor,Specialized assignment,clinical_or_lab_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-SP07
+SP08,منسق التدريب بالمستشفيات,Hospital Training Coordinator,Specialized assignment,clinical_or_lab_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-SP08
+EX01,رئيس مجلس الجامعة,University Council Chair,Council appointment,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX01
+EX02,عضو مجلس الجامعة,University Council Member,Council membership,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX02
+EX03,أمين مجلس الجامعة,University Council Secretary,Council office,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX03
+EX04,رئيس لجنة التعليم والطلاب بالجامعة,University Education and Student Affairs Committee Chair,Committee membership,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX04
+EX05,عضو لجنة التعليم والطلاب بالجامعة,University Education and Student Affairs Committee Member,Committee membership,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX05
+EX06,رئيس لجنة الدراسات العليا والبحوث بالجامعة,University Postgraduate Studies and Research Committee Chair,Committee membership,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX06
+EX07,عضو لجنة الدراسات العليا والبحوث بالجامعة,University Postgraduate Studies and Research Committee Member,Committee membership,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX07
+EX08,رئيس لجنة خدمة المجتمع وتنمية البيئة بالجامعة,University Community Service Committee Chair,Committee membership,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX08
+EX09,عضو لجنة خدمة المجتمع وتنمية البيئة بالجامعة,University Community Service Committee Member,Committee membership,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX09
+EX10,مدير وحدة القياس والتقويم المركزية,Central Assessment and Evaluation Unit Director,Academic administration,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX10
+EX11,نائب مدير وحدة القياس والتقويم المركزية,Deputy Central Assessment and Evaluation Unit Director,Academic administration,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX11
+EX12,منسق القياس والتقويم بالكلية,Faculty Assessment and Evaluation Coordinator,Academic assignment,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX12
+EX13,مسؤول بنك الأسئلة,Question Bank Custodian,Sensitive academic assignment,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX13
+EX14,مدير وحدة الإرشاد الأكاديمي,Academic Advising Unit Director,Academic administration,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX14
+EX15,منسق وحدة الإرشاد الأكاديمي,Academic Advising Unit Coordinator,Academic assignment,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX15
+EX16,مسؤول مخرجات التعلم والتقييم,Learning Outcomes and Evaluation Officer,Quality assignment,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX16
+EX17,مدير مكتب العميد,Dean's Office Director,Administrative appointment,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX17
+EX18,سكرتير مكتب العميد,Dean's Office Secretary,Administrative assignment,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX18
+EX19,مسؤول المنح والمساعدات الدراسية,Scholarships and Financial Aid Officer,Administrative assignment,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX19
+EX20,مسؤول المعادلات الأكاديمية,Academic Equivalency Officer,Administrative assignment,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX20
+EX21,مسؤول التحويلات,Transfer Applications Officer,Administrative assignment,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX21
+EX22,مسؤول استخراج الإفادات والشهادات,Certificates and Statements Officer,Administrative assignment,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX22
+EX23,مسؤول إخلاء الطرف,Clearance Officer,Administrative assignment,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX23
+EX24,مسؤول أرشفة السجلات الأكاديمية,Academic Records Archivist,Administrative assignment,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX24
+EX25,رئيس لجنة التظلمات,Appeals Committee Chair,Committee membership,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX25
+EX26,عضو لجنة مراجعة النتائج,Results Review Committee Member,Committee membership,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX26
+EX27,عضو لجنة أخلاقيات البحث العلمي,Research Ethics Committee Member,Committee membership,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX27
+EX28,عضو لجنة معادلة المقررات,Course Equivalency Committee Member,Committee membership,institution_specific_assignment,UNVERIFIED,DISABLED_UNTIL_SOURCE_APPROVAL,NEVER,VERIFIED_ASSIGNMENT_ONLY,REQUIRED,,TITLE-EX28

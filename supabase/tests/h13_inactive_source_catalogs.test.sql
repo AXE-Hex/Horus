@@ -1,0 +1,36 @@
+BEGIN;
+CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
+SELECT extensions.no_plan();
+SELECT extensions.is((SELECT count(*)::integer FROM academic_authz.permission_catalog),443,'all 443 baseline definitions retained');
+SELECT extensions.is((SELECT count(DISTINCT domain)::integer FROM academic_authz.permission_catalog),28,'all 28 domains retained');
+SELECT extensions.ok((SELECT bool_and(activation='DISABLED_UNTIL_RECONCILED' AND authority_source_status='NOT_VERIFIED' AND NOT delegable AND NOT allow_ancestor_scopes AND max_grant_seconds=0 AND default_decision='DENY') FROM academic_authz.permission_catalog),'no source definition activates or grants privileges');
+SELECT extensions.is((SELECT count(*)::integer FROM academic_authz.title_catalog),140,'all 140 bilingual nominal labels retained');
+SELECT extensions.ok((SELECT bool_and(NOT is_official AND NOT auto_grants AND activation='DISABLED_UNTIL_SOURCE_APPROVAL') FROM academic_authz.title_catalog),'nominal labels remain unverified non-entitlements');
+SELECT extensions.is((SELECT count(*)::integer FROM academic_authz.permission_key_candidates),10,'exactly ten separately inactive additional keys');
+SELECT extensions.is((SELECT count(*)::integer FROM academic_authz.resource_role_candidates),48,'exactly 48 resource-local role candidates');
+SELECT extensions.ok((SELECT bool_and(status='PROPOSED_UNAPPROVED' AND role_kind='RESOURCE_SCOPED_ASSIGNMENT_NOT_ACADEMIC_RANK') FROM academic_authz.resource_role_candidates),'resource-local candidates never become academic ranks');
+SELECT extensions.is((SELECT count(*)::integer FROM academic_authz.catalog_imports),8,'source hashes retained for every original register');
+SELECT extensions.is((SELECT count(*)::integer FROM academic_authz.permission_catalog p JOIN academic_authz.permission_key_candidates c USING(permission_key)),0,'ten candidates are not silently promoted into baseline keys');
+SELECT extensions.is((SELECT count(*)::integer FROM public.permissions),30,'legacy thirty permissions remain intact');
+SELECT extensions.is((SELECT count(*)::integer FROM public.role_definitions),21,'legacy twenty-one role definitions remain intact');
+SELECT extensions.is((SELECT count(*)::integer FROM academic_authz.authority_source_versions),0,'catalog import invents no institutional authority');
+SELECT extensions.ok((SELECT bool_and(relrowsecurity AND relforcerowsecurity) FROM pg_class WHERE oid IN ('academic_authz.catalog_imports'::regclass,'academic_authz.permission_catalog'::regclass,'academic_authz.title_catalog'::regclass,'academic_authz.permission_key_candidates'::regclass,'academic_authz.resource_role_candidates'::regclass)), 'all five catalog relations force RLS');
+
+SELECT extensions.throws_ok($sql$UPDATE academic_authz.permission_catalog SET delegable=true WHERE permission_key='grades.approve'$sql$,'42501',NULL,'baseline snapshots cannot be edited into delegable rights');
+SELECT extensions.throws_ok($sql$UPDATE academic_authz.title_catalog SET auto_grants=true WHERE code='LD06'$sql$,'42501',NULL,'Dean label cannot be changed into automatic grants');
+SELECT extensions.throws_ok($sql$DELETE FROM academic_authz.permission_key_candidates WHERE permission_key='posts.create'$sql$,'42501',NULL,'candidate provenance cannot be silently removed');
+SELECT extensions.throws_ok($sql$INSERT INTO academic_authz.permission_catalog(permission_key,domain,operation_description,risk_hint,resource_scope_candidate,source_path,activation) VALUES ('forged.active','Forged','Forged','P5','faculty','docs/registers/PERMISSION_POLICY_MATRIX_443.csv','ACTIVE')$sql$,'23514',NULL,'even a new row cannot be inserted as an active policy');
+
+SET LOCAL ROLE anon;
+SELECT extensions.throws_ok('SELECT * FROM academic_authz.permission_catalog','42501',NULL,'anonymous cannot enumerate private policy definitions');
+RESET ROLE;
+SET LOCAL ROLE authenticated;
+SELECT extensions.throws_ok('SELECT * FROM academic_authz.title_catalog','42501',NULL,'authenticated title does not permit private catalog reads');
+SELECT extensions.throws_ok($sql$UPDATE academic_authz.permission_catalog SET delegable=true$sql$,'42501',NULL,'authenticated cannot widen canonical definitions');
+SELECT extensions.throws_ok($sql$INSERT INTO academic_authz.resource_role_candidates DEFAULT VALUES$sql$,'42501',NULL,'authenticated cannot create a local role policy');
+RESET ROLE;
+SET LOCAL ROLE service_role;
+SELECT extensions.throws_ok('SELECT * FROM academic_authz.permission_catalog','42501',NULL,'service credentials have no implicit private catalog exposure');
+RESET ROLE;
+SELECT * FROM extensions.finish();
+ROLLBACK;

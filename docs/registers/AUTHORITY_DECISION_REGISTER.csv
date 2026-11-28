@@ -1,0 +1,22 @@
+id,subject,required_evidence,proposed_safe_contract,default_until_verified,competent_reviewer,evidence_link,status
+DEC-001,Academic authority bootstrap,University verified competent authority,No appointment auto-issues grants,DENY high-risk grants until signed authority record exists,Academic Governance,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-002,Dean delegation pool,Faculty-specific approved authority registry,Grant only explicit delegable keys within verified faculty,DENY undefined keys or university scope,University Governance,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-003,Department Head grants,Bounded prior authority from valid grant chain,No title inheritance,DENY in absence of delegation,Faculty Dean,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-004,Final-grade approval,Independent verified academic decision body,"Entry, verify, approve, publish separated",BLOCK reserved final approval,Examination Administration,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-005,Council decisions,"Valid membership, agenda, quorum and voting",Chair does not equal council,BLOCK without recorded quorum/vote,University Governance,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-006,Question bank release,Named verified exam authority,No assignment implies secret bank access,DENY all unverified access,Examination Administration,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-007,Scholarships/refunds,Qualified finance authority + limits,Independence from own cases,DENY adjustment approvals,University Finance,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-008,Cross-faculty staff,Separate verified assignments,Distinct faculty-scoped records,DENY cross-faculty leakage,Human Resources,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-009,Student self-service,Authenticated ownership and enrollment,No role title grants; membership predicate,DENY foreign records,Registrar,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-010,Announcement signing,Verified faculty publishing mandate,Content and audience approval tied to revisions,DENY official publishing,Faculty Governance,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-011,Social post audience,"Named membership, allowed publication scope",Separate from official announcement approval,DENY escalation of audience,Communications Office,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-012,Grant expiration,UTC server-time validity and grant ancestry,No open-ended grants by default,DENY when elapsed or parent inactive,Academic Governance,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-013,Exceptional conflict overrides,Independent formal documented legal path,Hard conflicts cannot be delegated away,DENY without formal exception,Compliance / Governance,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-014,Acting appointments,Documented competent authority,Predecessor access not transferred,BLOCK reserved cases pending substitute,University Governance,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-015,Private drafts,Account-bound encrypted local storage,No plaintext SharedPreferences for sensitive data,DISABLE persistence if secure store unavailable,Product Privacy Owner,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-016,Draft retention,Per-domain consent/retention policy,Local sensitive drafts cleared on logout by default,DISCARD local sensitive drafts on logout,Product Privacy Owner,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-017,Technical administration boundary,Dedicated separate application,No platform/system/security administrator duties here,EXCLUDED,Product Owner,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-018,Unknown title / label,Verified institutional chart + official glossary,Can render proposed label but not activate appointment,DISABLED,Academic Governance,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-019,Risk P1/P2 provisional cases,Review resource classification and view scope,126 original classifications need resolution,DISABLED until review,Data Owner,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-020,Client state management,Existing Riverpod with planned BLoC migration,One authoritative repository; no contradictory projections,PRESERVE current functioning until migrated,Engineering Lead,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
+DEC-021,Release and production migration,Explicit user/institution release sign-off,Local shadow mode; gradual controlled rollout,NO HOSTED CHANGES,Product Owner,,OPEN_REQUIRES_EXTERNAL_VERIFICATION
