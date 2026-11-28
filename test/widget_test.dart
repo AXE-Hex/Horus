@@ -14,7 +14,7 @@ void main() {
 
     await Supabase.initialize(
       url: 'http://localhost',
-      anonKey: 'test_anon_key',
+      publishableKey: 'test_anon_key',
     );
   });
 

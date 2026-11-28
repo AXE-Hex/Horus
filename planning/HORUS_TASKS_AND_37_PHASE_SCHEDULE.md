@@ -8618,3 +8618,9 @@ Remote verification checkpoint: run 41346205023 passed Repository Validation, We
 | Task ID | Status | Scope and evidence |
 | --- | --- | --- |
 | QA-02-CHAT-VIDEO-PICKER-001 | IN_PROGRESS | The full GitHub run failed waiting for the picker. The exact source replayed in real Chromium: the stable, enabled Video action opened the native file chooser and the selected MP4 played. Full remote integration rerun pending. [Case](../docs/audits/academic_roles/cases/QA-02-CHAT-VIDEO-PICKER-001.md) |
+
+### Verified SDK delivery prerequisite, 2026-11-28
+
+| Task ID | Status | Scope and evidence |
+| --- | --- | --- |
+| ARCH-MODULE-AUTH-SDK-SESSION-RACE-001 | VERIFIED_DONE | Owner-approved Supabase Flutter 2.18.3 and GoTrue 2.27.3 passed 22 focused checks and the real isolated Auth identity-ownership contract on the branch candidate. Local and remote release states are tracked separately. [Case](../docs/audits/academic_roles/cases/AUTH-SDK-DELIVERY.md) |

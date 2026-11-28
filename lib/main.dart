@@ -35,7 +35,7 @@ void main() async {
   // Disable SDK request logging so auth request payloads cannot reach logs.
   await Supabase.initialize(
     url: EnvConfig.supabaseUrl,
-    anonKey: EnvConfig.supabasePublishableKey,
+    publishableKey: EnvConfig.supabasePublishableKey,
     debug: false,
   );
 

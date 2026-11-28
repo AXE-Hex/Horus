@@ -151,6 +151,7 @@ jobs:
             --dart-define="HORUS_LOCAL_CREDENTIALS_FILE=$HORUS_CI_STATE/fixtures/credentials.json" \
             --dart-define="HORUS_MESSAGING_ROLE_RESULTS=$HORUS_CI_STATE/role-results.json" \
             --dart-define="HORUS_LOCAL_DATABASE_CONTAINER=supabase_db_HorusCI" \
+            tool/verification/auth_sdk_session_contract_test.dart \
             tool/verification/messaging_all_roles_contract_test.dart \
             tool/verification/messaging_presence_privacy_contract_test.dart \
             tool/verification/messaging_features_contract_test.dart \
