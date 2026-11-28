@@ -8598,3 +8598,10 @@ Final local delivery-candidate checks: independent replay of the exact staged 49
 GitHub delivery checkpoint: backend commit `cfaab57`, client/platform commit `f914181`, and CI/evidence commit `1384788` were pushed to `feat/messaging-presence-media-ci`; draft PR https://github.com/AXE-Hex/Horus/pull/25 is open against main and mergeable. The first remote run (41344443023) passed Web and Security. It exposed one committed-version formatter issue and two hardcoded test-cleanup container references; these are corrected without changing assertions or unrelated working-tree timetable edits. The corrected gate must pass before merge; follow the PR's current checks for live status. No hosted deployment or merge occurred.
 
 Remote verification checkpoint: run 41346205023 passed Repository Validation, Web Build, Security and the full Flutter coverage gate. Android failed with confirmed runner disk exhaustion; a hosted-runner-only capacity preparation script refuses workstation execution and preserves required SDKs/project files. Browser image/voice upload succeeds, but video-picker interaction remains unreliable. Additional local voice-playback verification also remains failing; its assertions are retained. These browser/media changes remain uncommitted until verified. PR #25 remains draft; no completion, merge or deployment is claimed.
+
+
+### Phase 04 — scheduled video cleanup delivery, 2026-11-28
+
+| Task ID | Status | Scope and evidence |
+| --- | --- | --- |
+| AFM-VIDEO-SCHEDULE-001 | IN_PROGRESS | Scheduled cleanup passed three Python tests and two local two-pass runs with actual PostgreSQL and Storage. The source candidate passed 64 clean migrations, 37 SQL suites (1,203 assertions), and 22 Deno tests. GitHub confirmed H13 prerequisites at `0810ad3` and the backend at `2281a5a`. Hosted deployment and scheduling await a recoverable backup and a rehearsal against the hosted baseline. Native restart and incomplete TUS chunk cleanup remain open. [Case](../docs/audits/academic_roles/cases/AFM-VIDEO-SCHEDULE-001.md) |
