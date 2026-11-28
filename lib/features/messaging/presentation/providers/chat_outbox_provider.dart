@@ -57,6 +57,9 @@ final chatOutboxProvider =
       retry: (_, _) => null,
     );
 
+final chatOutboxRetryTimerProvider =
+    Provider<Timer Function(Duration, void Function())>((ref) => Timer.new);
+
 /// Durable explicit send intent only; no draft is ever promoted automatically.
 class ChatOutboxController extends AsyncNotifier<ChatOutboxState> {
   static const maxPending = 100;
@@ -463,12 +466,18 @@ class ChatOutboxController extends AsyncNotifier<ChatOutboxState> {
             );
           });
           if (!_current(generation, actor)) break;
-          if (retryable && _foreground) {
+          // Retain terminal failures for explicit retry without starving other
+          // authorized sends already queued behind the failed intent.
+          if (!retryable) continue;
+          if (_foreground) {
             final delay = (2 << (attempted.attempts - 1)).clamp(2, 30);
             _retryTimer?.cancel();
-            _retryTimer = Timer(Duration(seconds: delay), () {
-              if (_current(generation, actor)) unawaited(flush());
-            });
+            _retryTimer = ref.read(chatOutboxRetryTimerProvider)(
+              Duration(seconds: delay),
+              () {
+                if (_current(generation, actor)) unawaited(flush());
+              },
+            );
           }
           break;
         } finally {

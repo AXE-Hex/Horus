@@ -2,6 +2,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/messaging/presentation/widgets/chat_outbox_panel.dart';
@@ -18,6 +20,7 @@ class _QueueBackend extends FeedTestBackend {
     grantMessaging = true;
   }
   bool offline = true;
+  final deniedConversations = <String>{};
   Completer<void>? hold;
   final sends = <Map<String, dynamic>>[];
   @override
@@ -35,6 +38,14 @@ class _QueueBackend extends FeedTestBackend {
       sends.add(body);
       if (offline) throw http.ClientException('Synthetic offline transport');
       if (hold != null) await hold!.future;
+      if (deniedConversations.contains(body['p_conversation_id'])) {
+        return http.Response(
+          jsonEncode({'code': '42501', 'message': 'Access denied'}),
+          403,
+          request: request,
+          headers: {'content-type': 'application/json'},
+        );
+      }
       return http.Response(
         jsonEncode({
           'id': body['p_operation_id'],
@@ -54,6 +65,48 @@ class _QueueBackend extends FeedTestBackend {
   }
 }
 
+class _ScheduledRetry implements Timer {
+  _ScheduledRetry(this.deadline, this.callback);
+
+  final Duration deadline;
+  final void Function() callback;
+  bool _cancelled = false;
+  int _tick = 0;
+
+  @override
+  bool get isActive => !_cancelled && _tick == 0;
+
+  @override
+  int get tick => _tick;
+
+  @override
+  void cancel() => _cancelled = true;
+
+  void fire() {
+    if (!isActive) return;
+    _tick++;
+    callback();
+  }
+}
+
+class _RetryClock {
+  Duration elapsed = Duration.zero;
+  final scheduled = <_ScheduledRetry>[];
+
+  Timer schedule(Duration delay, void Function() callback) {
+    final retry = _ScheduledRetry(elapsed + delay, callback);
+    scheduled.add(retry);
+    return retry;
+  }
+
+  void advance(Duration duration) {
+    elapsed += duration;
+    for (final retry in scheduled.toList()) {
+      if (retry.deadline <= elapsed) retry.fire();
+    }
+  }
+}
+
 Future<void> _until(bool Function() ready) async {
   final limit = DateTime.now().add(const Duration(seconds: 5));
   while (!ready()) {
@@ -69,6 +122,57 @@ ProviderSubscription<AsyncValue<ChatOutboxState>> _listen(
 ) => container.listen(chatOutboxProvider, (_, _) {});
 
 void main() {
+  test(
+    'terminally denied pending send does not block a different authorized conversation',
+    () async {
+      final backend = _QueueBackend()
+        ..offline = false
+        ..hold = Completer<void>();
+      backend.deniedConversations.add('revoked-conversation');
+      final client = backend.createClient();
+      final container = await feedTestContainer(client);
+      final subscription = _listen(container);
+      try {
+        await container.read(chatOutboxProvider.future);
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        final controller = container.read(chatOutboxProvider.notifier);
+        await controller.enqueue(
+          conversationId: 'revoked-conversation',
+          content: 'Retain denied intent',
+        );
+        await _until(() => backend.sends.length == 1);
+        await controller.enqueue(
+          conversationId: 'authorized-conversation',
+          content: 'Deliver authorized intent',
+        );
+        backend.hold!.complete();
+        await _until(
+          () =>
+              backend.sends.length == 2 &&
+              container
+                      .read(chatOutboxProvider)
+                      .requireValue
+                      .sendingOperation ==
+                  null,
+        );
+        final remaining = container
+            .read(chatOutboxProvider)
+            .requireValue
+            .entries;
+        expect(remaining, hasLength(1));
+        expect(remaining.single.conversationId, 'revoked-conversation');
+        expect(remaining.single.needsRetry, isTrue);
+        expect(
+          backend.sends.last['p_conversation_id'],
+          'authorized-conversation',
+        );
+      } finally {
+        subscription.close();
+        container.dispose();
+        await client.dispose();
+      }
+    },
+  );
   test(
     'offline explicit send survives recreation with the same operation; drafts are not sent',
     () async {
@@ -324,47 +428,73 @@ void main() {
     () async {
       final backend = _QueueBackend();
       final client = backend.createClient();
-      final container = await feedTestContainer(client);
+      final clock = _RetryClock();
+      final container = ProviderContainer(
+        overrides: [
+          supabaseClientProvider.overrideWithValue(client),
+          chatOutboxRetryTimerProvider.overrideWithValue(clock.schedule),
+        ],
+      );
+      await recoverFeedUser(client, firstFeedUser);
+      await waitForFeedIdentity(container, firstFeedUser);
+      expect(container.read(authControllerProvider).isReady, isTrue);
       final subscription = _listen(container);
       try {
         await container.read(chatOutboxProvider.future);
-        await Future<void>.delayed(const Duration(milliseconds: 20));
-        await container
-            .read(chatOutboxProvider.notifier)
-            .enqueue(conversationId: 'conversation', content: 'Bounded retry');
-        final deadline = DateTime.now().add(const Duration(seconds: 40));
-        while (container
-                .read(chatOutboxProvider)
-                .requireValue
-                .entries
-                .single
-                .needsRetry ==
-            false) {
-          if (DateTime.now().isAfter(deadline)) {
-            fail('Retry budget did not finish');
+        final controller = container.read(chatOutboxProvider.notifier);
+        await controller.enqueue(
+          conversationId: 'conversation',
+          content: 'Bounded retry',
+        );
+        await _until(() => clock.scheduled.length == 1);
+        expect(backend.sends, hasLength(1));
+
+        var deadline = Duration.zero;
+        for (final (index, seconds) in [2, 4, 8, 16].indexed) {
+          final delay = Duration(seconds: seconds);
+          deadline += delay;
+          expect(clock.scheduled[index].deadline, deadline);
+          clock.advance(delay - const Duration(milliseconds: 1));
+          expect(backend.sends, hasLength(index + 1));
+          clock.advance(const Duration(milliseconds: 1));
+          if (index < 3) {
+            await _until(() => clock.scheduled.length == index + 2);
+          } else {
+            await _until(
+              () => container
+                  .read(chatOutboxProvider)
+                  .requireValue
+                  .entries
+                  .single
+                  .needsRetry,
+            );
           }
-          await Future<void>.delayed(const Duration(milliseconds: 20));
+          expect(backend.sends, hasLength(index + 2));
         }
-        expect(backend.sends, hasLength(5));
-        await Future<void>.delayed(const Duration(minutes: 2));
-        expect(backend.sends, hasLength(5));
-        backend.offline = false;
+
         final pending = container
             .read(chatOutboxProvider)
             .requireValue
             .entries
             .single;
-        await container.read(chatOutboxProvider.notifier).retry(pending);
+        expect(pending.needsRetry, isTrue);
+        expect(pending.attempts, 5);
+        expect(clock.scheduled.where((retry) => retry.isActive), isEmpty);
+        clock.advance(const Duration(minutes: 2));
+        expect(backend.sends, hasLength(5));
+
+        backend.offline = false;
+        await controller.retry(pending);
         await _until(
           () => container.read(chatOutboxProvider).requireValue.entries.isEmpty,
         );
         expect(backend.sends, hasLength(6));
+        expect(backend.sends.last['p_operation_id'], pending.operationId);
       } finally {
         subscription.close();
         container.dispose();
         await client.dispose();
       }
     },
-    timeout: const Timeout(Duration(minutes: 3)),
   );
 }
