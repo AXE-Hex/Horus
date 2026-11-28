@@ -1,0 +1,279 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:file_selector/file_selector.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:horus/features/academic/data/repositories/academic_draft_video_checkpoints.dart'
+    show AcademicDraftVideoCheckpoints;
+import 'package:horus/features/academic/data/repositories/academic_draft_video_repository.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
+import 'course_file_repository_test.dart' show clientFor, response;
+
+const chunkBytes = 6 * 1024 * 1024;
+const owner = '22222222-2222-2222-2222-222222222222';
+const uploadPath = '/storage/v1/upload/resumable';
+
+class _BoundedSource extends XFile {
+  _BoundedSource(super.bytes) : super.fromData(name: 'lecture.mp4');
+
+  @override
+  Stream<Uint8List> openRead([int? start, int? end]) {
+    expect(start, isNotNull);
+    expect(end, isNotNull);
+    expect(end! - start!, lessThanOrEqualTo(chunkBytes));
+    return super.openRead(start, end);
+  }
+
+  @override
+  Future<Uint8List> readAsBytes() async =>
+      fail('Course video upload must never read the entire file');
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  for (final scenario in ['pause', 'lost acknowledgement', 'process restart']) {
+    test('video resumes the same upload after $scenario', () async {
+      final droppedResponse = scenario == 'lost acknowledgement';
+      final restart = scenario == 'process restart';
+      const id = '33333333-3333-3333-3333-333333333333';
+      const scope = (
+        owner: owner,
+        authority: 'synthetic-course-staff',
+        courseId: '11111111-1111-1111-1111-111111111111',
+        folderId: '44444444-4444-4444-4444-444444444444',
+      );
+      final bytes = Uint8List(chunkBytes + 17);
+      final upload = AcademicDraftVideoUpload(
+        target: (
+          courseId: '11111111-1111-1111-1111-111111111111',
+          folderId: '44444444-4444-4444-4444-444444444444',
+          fileId: id,
+          title: 'Lecture',
+        ),
+        file: _BoundedSource(bytes),
+        byteCount: bytes.length,
+        owner: owner,
+        checkpointScope: scope,
+      );
+      var reservations = 0;
+      var verified = 0;
+      final client = clientFor((request) async {
+        if (request.url.path.endsWith('/reserve_academic_draft_upload')) {
+          reservations++;
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          expect(body['p_file_id'], id);
+          expect(body['p_mime_type'], 'video/mp4');
+          expect(body['p_byte_count'], bytes.length);
+          return response(request, false);
+        }
+        expect(request.url.path, '/functions/v1/academic-draft-upload');
+        expect(request.headers['x-horus-upload-action'], 'finish-video');
+        verified++;
+        return response(request, {'id': id});
+      });
+      await client.auth.setInitialSession(
+        jsonEncode({
+          'access_token': 'synthetic-token',
+          'token_type': 'bearer',
+          'user': {
+            'id': owner,
+            'app_metadata': {},
+            'user_metadata': {},
+            'aud': 'authenticated',
+            'created_at': '2026-01-01T00:00:00Z',
+          },
+        }),
+      );
+      var starts = 0;
+      var offset = 0;
+      final sentOffsets = <int>[];
+      final transport = MockClient((request) async {
+        expect(request.headers['authorization'], 'Bearer synthetic-token');
+        expect(request.headers['tus-resumable'], '1.0.0');
+        if (request.method == 'POST') {
+          starts++;
+          expect(request.url.path, uploadPath);
+          return http.Response(
+            '',
+            201,
+            headers: {'location': '$uploadPath/fixture'},
+          );
+        }
+        if (request.method == 'HEAD') {
+          return http.Response('', 200, headers: {'upload-offset': '$offset'});
+        }
+        expect(request.method, 'PATCH');
+        expect(request.url.path, '$uploadPath/fixture');
+        expect(request.headers['upload-offset'], '$offset');
+        sentOffsets.add(offset);
+        expect(request.bodyBytes.length, offset == 0 ? chunkBytes : 17);
+        offset += request.bodyBytes.length;
+        if (droppedResponse && offset == chunkBytes) {
+          // Storage committed the bytes but the response never arrived.
+          throw http.ClientException('Synthetic connection loss');
+        }
+        return http.Response('', 204, headers: {'upload-offset': '$offset'});
+      });
+      addTearDown(transport.close);
+      FlutterSecureStorage.setMockInitialValues({});
+      final origin = Uri.parse('http://localhost:54321');
+      AcademicDraftVideoRepository createRepository() =>
+          AcademicDraftVideoRepository(
+            client,
+            transport,
+            origin: origin,
+            publicKey: 'test-public-key',
+            checkpoints: restart ? AcademicDraftVideoCheckpoints(origin) : null,
+          );
+      final repository = createRepository();
+      final paused = Completer<void>();
+      await expectLater(
+        repository.upload(
+          upload,
+          pause: paused,
+          ownsScope: () => true,
+          onProgress: (progress) {
+            if (!droppedResponse && progress != null && progress > 0) {
+              paused.complete();
+            }
+          },
+          onFinalizing: () => fail('Pausing may not finalize'),
+        ),
+        droppedResponse
+            ? throwsA(isA<http.ClientException>())
+            : throwsA(isA<DraftVideoPaused>()),
+      );
+      expect(sentOffsets, [0]);
+      expect(verified, 0);
+      final resumedRepository = restart ? createRepository() : repository;
+      var resumedUpload = upload;
+      if (restart) {
+        final restored = await resumedRepository.pending(scope);
+        expect(restored?.target, upload.target);
+        expect(
+          await resumedRepository.pending((
+            owner: 'different-account',
+            authority: scope.authority,
+            courseId: scope.courseId,
+            folderId: scope.folderId,
+          )),
+          isNull,
+        );
+        expect(
+          await resumedRepository.pending((
+            owner: owner,
+            authority: 'changed-grants',
+            courseId: scope.courseId,
+            folderId: scope.folderId,
+          )),
+          isNull,
+        );
+        AcademicDraftVideoUpload reselect(Uint8List source) =>
+            AcademicDraftVideoUpload(
+              target: restored!.target,
+              file: _BoundedSource(source),
+              byteCount: source.length,
+              owner: owner,
+              checkpointScope: scope,
+              resume: restored,
+            );
+        final different = Uint8List.fromList(bytes)..[0] = 1;
+        await expectLater(
+          resumedRepository.upload(
+            reselect(different),
+            pause: Completer<void>(),
+            ownsScope: () => true,
+            onProgress: (_) => fail('Changed file must not be transferred'),
+            onFinalizing: () => fail('Changed file must not finalize'),
+          ),
+          throwsA(isA<DraftVideoSourceChanged>()),
+        );
+        expect(reservations, 1);
+        expect(sentOffsets, [0]);
+        resumedUpload = reselect(bytes);
+      }
+      await resumedRepository.upload(
+        resumedUpload,
+        pause: Completer<void>(),
+        ownsScope: () => true,
+        onProgress: (_) {},
+        onFinalizing: () => expect(offset, bytes.length),
+      );
+      expect(starts, 1);
+      expect(reservations, 2);
+      expect(sentOffsets, [0, chunkBytes]);
+      expect(verified, 1);
+      expect(await resumedRepository.pending(scope), isNull);
+    });
+  }
+
+  test(
+    'permanent discard sends only the exact authenticated draft action',
+    () async {
+      final upload = AcademicDraftVideoUpload(
+        target: (
+          courseId: '11111111-1111-1111-1111-111111111111',
+          folderId: '44444444-4444-4444-4444-444444444444',
+          fileId: '33333333-3333-3333-3333-333333333333',
+          title: 'Pending video',
+        ),
+        file: _BoundedSource(Uint8List(1)),
+        byteCount: 1,
+        owner: owner,
+      );
+      var calls = 0;
+      final client = clientFor((request) async {
+        calls++;
+        expect(request.method, 'POST');
+        expect(request.url.path, '/functions/v1/academic-draft-upload');
+        expect(request.headers['x-horus-upload-action'], 'discard-video');
+        final payload = jsonDecode(
+          Uri.decodeComponent(request.headers['x-horus-upload']!),
+        );
+        expect(payload, {
+          'courseId': upload.target.courseId,
+          'folderId': upload.target.folderId,
+          'fileId': upload.target.fileId,
+          'title': upload.target.title,
+        });
+        return response(request, {'id': upload.target.fileId});
+      });
+      final transport = MockClient(
+        (_) async => fail('Discard may not transfer file bytes'),
+      );
+      addTearDown(transport.close);
+      final repository = AcademicDraftVideoRepository(
+        client,
+        transport,
+        origin: Uri.parse('http://localhost:54321'),
+        publicKey: 'test-public-key',
+      );
+      Future<void> setActor(String actor) => client.auth.setInitialSession(
+        jsonEncode({
+          'access_token': 'synthetic-token',
+          'token_type': 'bearer',
+          'user': {
+            'id': actor,
+            'app_metadata': {},
+            'user_metadata': {},
+            'aud': 'authenticated',
+            'created_at': '2026-01-01T00:00:00Z',
+          },
+        }),
+      );
+      await setActor(owner);
+      await repository.discard(upload);
+      expect(calls, 1);
+      await setActor('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa');
+      expect(
+        () => repository.discard(upload),
+        throwsA(isA<DraftVideoPaused>()),
+      );
+      expect(calls, 1);
+    },
+  );
+}

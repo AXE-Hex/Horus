@@ -15,11 +15,36 @@ class CourseFileRepository {
 
   final SupabaseClient _client;
 
-  /// Re-read through RLS before signing; never trust a cached record's path.
   Future<Uri> accessUrl({
     required String courseId,
     required String fileId,
     bool download = false,
+  }) => _authorizedUrl(courseId: courseId, fileId: fileId, download: download);
+
+  Future<Uri> imagePreviewUrl({
+    required String courseId,
+    required String fileId,
+  }) => _authorizedUrl(
+    courseId: courseId,
+    fileId: fileId,
+    expectedType: SharedFileType.image,
+  );
+
+  Future<Uri> videoPreviewUrl({
+    required String courseId,
+    required String fileId,
+  }) => _authorizedUrl(
+    courseId: courseId,
+    fileId: fileId,
+    expectedType: SharedFileType.video,
+  );
+
+  /// Re-read through RLS before signing; never trust a cached record's path.
+  Future<Uri> _authorizedUrl({
+    required String courseId,
+    required String fileId,
+    bool download = false,
+    SharedFileType? expectedType,
   }) async {
     try {
       final row = await _client
@@ -43,6 +68,10 @@ class CourseFileRepository {
       if (file.id != fileId ||
           file.courseId != courseId ||
           file.deletedAt != null ||
+          (expectedType != null &&
+              (file.fileType != expectedType ||
+                  SharedFileUpload.courseFileFormat(parts.last)?.type !=
+                      expectedType)) ||
           parts.length != 4 ||
           file.path !=
               SharedFileUpload.buildCourseFilePath(

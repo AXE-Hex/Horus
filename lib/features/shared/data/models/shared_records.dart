@@ -90,6 +90,41 @@ class SharedFileUpload {
   final int? fileSizeBytes;
   final bool isPublic;
 
+  static const _courseFileFormats = <String, ({String mimeType, SharedFileType type})>{
+    'pdf': (mimeType: 'application/pdf', type: SharedFileType.pdf),
+    'doc': (mimeType: 'application/msword', type: SharedFileType.other),
+    'docx': (
+      mimeType:
+          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      type: SharedFileType.docx,
+    ),
+    'pptx': (
+      mimeType:
+          'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+      type: SharedFileType.pptx,
+    ),
+    'xlsx': (
+      mimeType:
+          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      type: SharedFileType.xlsx,
+    ),
+    'txt': (mimeType: 'text/plain', type: SharedFileType.other),
+    'jpg': (mimeType: 'image/jpeg', type: SharedFileType.image),
+    'jpeg': (mimeType: 'image/jpeg', type: SharedFileType.image),
+    'png': (mimeType: 'image/png', type: SharedFileType.image),
+    'webp': (mimeType: 'image/webp', type: SharedFileType.image),
+    'mp4': (mimeType: 'video/mp4', type: SharedFileType.video),
+    'webm': (mimeType: 'video/webm', type: SharedFileType.video),
+  };
+
+  static ({String mimeType, SharedFileType type})? courseFileFormat(
+    String fileName,
+  ) {
+    final separator = fileName.lastIndexOf('.');
+    if (separator == -1) return null;
+    return _courseFileFormats[fileName.substring(separator + 1).toLowerCase()];
+  }
+
   static String buildCourseFilePath({
     required String courseId,
     required String uploaderId,

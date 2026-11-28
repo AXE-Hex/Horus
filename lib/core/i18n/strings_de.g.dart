@@ -415,6 +415,54 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
+	@override String get draft_folders => 'Entwurfsordner';
+	@override String get new_folder => 'Neuer Ordner';
+	@override String get folder_name => 'Ordnername';
+	@override String get no_draft_folders => 'Hier sind keine Entwurfsordner vorhanden.';
+	@override String get draft_files => 'Entwurfsdateien';
+	@override String get no_draft_files => 'Dieser Ordner enthält keine Dateien.';
+	@override String get rename_draft => 'Umbenennen';
+	@override String get draft_move => 'Verschieben';
+	@override String get draft_move_destination => 'Ziel auswählen';
+	@override String get draft_move_here => 'Hierher verschieben';
+	@override String get draft_copy => 'Kopieren';
+	@override String get draft_copy_here => 'Hierher kopieren';
+	@override String get draft_copy_folder => 'Ordner kopieren';
+	@override String get draft_archive => 'Archiv';
+	@override String get draft_select_items => 'Einträge auswählen';
+	@override String get draft_cancel_selection => 'Auswahl aufheben';
+	@override String get draft_show_archive => 'Archiv anzeigen';
+	@override String get draft_show_active => 'Aktive Einträge anzeigen';
+	@override String get draft_archive_selected => 'Auswahl archivieren';
+	@override String get draft_restore_selected => 'Auswahl wiederherstellen';
+	@override String get draft_archive_empty => 'Hier gibt es keine archivierten Einträge.';
+	@override String get draft_folder_copy_into_source => 'Wählen Sie ein Ziel außerhalb dieses Ordners.';
+	@override String get draft_folder_copy_limit => 'Kopieren Sie höchstens 200 Ordner und 1.000 Dateien gleichzeitig. Wählen Sie einen kleineren Ordner.';
+	@override String get draft_move_cycle => 'Ein Ordner kann nicht in sich selbst oder einen seiner Unterordner verschoben werden.';
+	@override String get upload_draft_video => 'Videoentwurf hochladen';
+	@override String get choose_draft_video => 'MP4-Video auswählen';
+	@override String get draft_video_size_error => 'Wähle ein Video mit höchstens 50 MiB aus.';
+	@override String get draft_video_format_error => 'Wähle ein gültiges MP4-Video mit H.264-Kodierung aus.';
+	@override String get draft_video_discard => 'Upload verwerfen';
+	@override String get draft_video_discard_confirm => 'Diesen ausstehenden Video-Upload dauerhaft verwerfen?';
+	@override String get draft_video_pause => 'Upload pausieren';
+	@override String get draft_video_resume => 'Upload fortsetzen';
+	@override String get draft_video_reselect => 'Ursprüngliche MP4-Datei erneut wählen';
+	@override String get draft_video_source_changed => 'Diese Datei unterscheidet sich vom ursprünglichen Video. Wähle die ursprüngliche Datei, um den Upload fortzusetzen.';
+	@override String get draft_video_verifying => 'Video wird geprüft…';
+	@override String get upload_draft_pdf => 'PDF-Entwurf hochladen';
+	@override String get choose_draft_pdf => 'PDF auswählen';
+	@override String get draft_pdf_size_error => 'Wählen Sie eine PDF-Datei mit Inhalt und maximal 5 MB.';
+	@override String get draft_pdf_format_error => 'Wählen Sie ein gültiges PDF-Dokument.';
+	@override String get upload_draft_image => 'Entwurfsbild hochladen';
+	@override String get choose_draft_image => 'PNG oder JPEG auswählen';
+	@override String get draft_image_size_error => 'Wählen Sie ein Bild mit Inhalt und maximal 5 MB.';
+	@override String get draft_image_format_error => 'Wählen Sie ein gültiges PNG- oder JPEG-Bild.';
+	@override String get folder_save_failed => 'Der Ordner konnte nicht erstellt werden. Prüfen Sie den Namen und versuchen Sie es erneut.';
+	@override String get preview_image => 'Bildvorschau';
+	@override String get preview_video => 'Video ansehen';
+	@override String get video_volume => 'Videolautstärke';
+	@override String get video_exit_fullscreen => 'Vollbild verlassen';
 	@override String get overview => 'Übersicht';
 	@override String get posts => 'Beiträge und Ankündigungen';
 	@override String get materials => 'Materialien und Dateien';
@@ -1588,6 +1636,7 @@ class _TranslationsMessagingDe extends TranslationsMessagingEn {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
+	@override late final _TranslationsMessagingWorkspaceDe workspace = _TranslationsMessagingWorkspaceDe._(_root);
 	@override String get title => 'Chats';
 	@override String get no_conversations => 'Deine Unterhaltungen werden hier angezeigt.';
 	@override String get unavailable => 'Diese Unterhaltung ist nicht verfügbar oder du bist kein Mitglied mehr.';
@@ -2509,6 +2558,16 @@ class _TranslationsSharedTutorialGuidesDe extends TranslationsSharedTutorialGuid
 	@override String get more => 'Öffne Profil / Mehr für Konto, Einstellungen und Hilfe. Wähle unter Darstellung System, Hell oder Dunkel und unter Sprache die App-Sprache.';
 }
 
+// Path: messaging.workspace
+class _TranslationsMessagingWorkspaceDe extends TranslationsMessagingWorkspaceEn {
+	_TranslationsMessagingWorkspaceDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get playback_speed => 'Wiedergabegeschwindigkeit';
+}
+
 // Path: messaging.presence
 class _TranslationsMessagingPresenceDe extends TranslationsMessagingPresenceEn {
 	_TranslationsMessagingPresenceDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -2543,6 +2602,13 @@ class _TranslationsMessagingMediaDe extends TranslationsMessagingMediaEn {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
+	@override String get playback_unsupported => 'Dieses Gerät hat keinen kompatiblen Decoder für diese Medien.';
+	@override String get playback_timeout => 'Die Medien wurden nicht bereit. Verbindung prüfen und erneut versuchen.';
+	@override String get playback_error => 'Diese Medien konnten nicht dekodiert oder abgespielt werden. Erneut versuchen oder ein unterstütztes Videoformat wählen.';
+	@override String get buffering => 'Video wird gepuffert…';
+	@override String get mute => 'Stummschalten';
+	@override String get unmute => 'Ton einschalten';
+	@override String get fullscreen => 'Vollbild';
 	@override String get attach => 'Medien anhängen';
 	@override String get images => 'Bilder';
 	@override String get videos => 'Video';
@@ -2840,6 +2906,8 @@ class _TranslationsUiFormatsDe extends TranslationsUiFormatsEn {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
+	@override String file_size_bytes({required Object value}) => '${value} B';
+	@override String file_size_kibibytes({required Object value}) => '${value} KiB';
 	@override String section_seats({required Object value1, required Object value2}) => '${value1} (${value2} Plätze)';
 	@override String duration_minutes({required Object value}) => '${value} Minuten';
 	@override String selected_time({required Object value1, required Object value2}) => 'Ausgewählt: ${value1}–${value2}';
@@ -4823,6 +4891,54 @@ extension on TranslationsDe {
 			'courses.available' => 'Verfügbar',
 			'courses.instructor' => 'Dozent',
 			'courses.schedule' => 'Zeitplan',
+			'course_workspace.draft_folders' => 'Entwurfsordner',
+			'course_workspace.new_folder' => 'Neuer Ordner',
+			'course_workspace.folder_name' => 'Ordnername',
+			'course_workspace.no_draft_folders' => 'Hier sind keine Entwurfsordner vorhanden.',
+			'course_workspace.draft_files' => 'Entwurfsdateien',
+			'course_workspace.no_draft_files' => 'Dieser Ordner enthält keine Dateien.',
+			'course_workspace.rename_draft' => 'Umbenennen',
+			'course_workspace.draft_move' => 'Verschieben',
+			'course_workspace.draft_move_destination' => 'Ziel auswählen',
+			'course_workspace.draft_move_here' => 'Hierher verschieben',
+			'course_workspace.draft_copy' => 'Kopieren',
+			'course_workspace.draft_copy_here' => 'Hierher kopieren',
+			'course_workspace.draft_copy_folder' => 'Ordner kopieren',
+			'course_workspace.draft_archive' => 'Archiv',
+			'course_workspace.draft_select_items' => 'Einträge auswählen',
+			'course_workspace.draft_cancel_selection' => 'Auswahl aufheben',
+			'course_workspace.draft_show_archive' => 'Archiv anzeigen',
+			'course_workspace.draft_show_active' => 'Aktive Einträge anzeigen',
+			'course_workspace.draft_archive_selected' => 'Auswahl archivieren',
+			'course_workspace.draft_restore_selected' => 'Auswahl wiederherstellen',
+			'course_workspace.draft_archive_empty' => 'Hier gibt es keine archivierten Einträge.',
+			'course_workspace.draft_folder_copy_into_source' => 'Wählen Sie ein Ziel außerhalb dieses Ordners.',
+			'course_workspace.draft_folder_copy_limit' => 'Kopieren Sie höchstens 200 Ordner und 1.000 Dateien gleichzeitig. Wählen Sie einen kleineren Ordner.',
+			'course_workspace.draft_move_cycle' => 'Ein Ordner kann nicht in sich selbst oder einen seiner Unterordner verschoben werden.',
+			'course_workspace.upload_draft_video' => 'Videoentwurf hochladen',
+			'course_workspace.choose_draft_video' => 'MP4-Video auswählen',
+			'course_workspace.draft_video_size_error' => 'Wähle ein Video mit höchstens 50 MiB aus.',
+			'course_workspace.draft_video_format_error' => 'Wähle ein gültiges MP4-Video mit H.264-Kodierung aus.',
+			'course_workspace.draft_video_discard' => 'Upload verwerfen',
+			'course_workspace.draft_video_discard_confirm' => 'Diesen ausstehenden Video-Upload dauerhaft verwerfen?',
+			'course_workspace.draft_video_pause' => 'Upload pausieren',
+			'course_workspace.draft_video_resume' => 'Upload fortsetzen',
+			'course_workspace.draft_video_reselect' => 'Ursprüngliche MP4-Datei erneut wählen',
+			'course_workspace.draft_video_source_changed' => 'Diese Datei unterscheidet sich vom ursprünglichen Video. Wähle die ursprüngliche Datei, um den Upload fortzusetzen.',
+			'course_workspace.draft_video_verifying' => 'Video wird geprüft…',
+			'course_workspace.upload_draft_pdf' => 'PDF-Entwurf hochladen',
+			'course_workspace.choose_draft_pdf' => 'PDF auswählen',
+			'course_workspace.draft_pdf_size_error' => 'Wählen Sie eine PDF-Datei mit Inhalt und maximal 5 MB.',
+			'course_workspace.draft_pdf_format_error' => 'Wählen Sie ein gültiges PDF-Dokument.',
+			'course_workspace.upload_draft_image' => 'Entwurfsbild hochladen',
+			'course_workspace.choose_draft_image' => 'PNG oder JPEG auswählen',
+			'course_workspace.draft_image_size_error' => 'Wählen Sie ein Bild mit Inhalt und maximal 5 MB.',
+			'course_workspace.draft_image_format_error' => 'Wählen Sie ein gültiges PNG- oder JPEG-Bild.',
+			'course_workspace.folder_save_failed' => 'Der Ordner konnte nicht erstellt werden. Prüfen Sie den Namen und versuchen Sie es erneut.',
+			'course_workspace.preview_image' => 'Bildvorschau',
+			'course_workspace.preview_video' => 'Video ansehen',
+			'course_workspace.video_volume' => 'Videolautstärke',
+			'course_workspace.video_exit_fullscreen' => 'Vollbild verlassen',
 			'course_workspace.overview' => 'Übersicht',
 			'course_workspace.posts' => 'Beiträge und Ankündigungen',
 			'course_workspace.materials' => 'Materialien und Dateien',
@@ -4866,6 +4982,8 @@ extension on TranslationsDe {
 			'course_workspace.s2_grades.update_component' => 'Komponente speichern',
 			'course_workspace.s2_grades.delete_component' => 'Komponente löschen',
 			'course_workspace.s2_grades.component_en' => 'Komponentenname (Englisch)',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.s2_grades.component_ar' => 'Komponentenname (Arabisch)',
 			'course_workspace.s2_grades.component_key' => 'Komponentenschlüssel',
 			'course_workspace.s2_grades.order' => 'Anzeigereihenfolge',
@@ -4914,8 +5032,6 @@ extension on TranslationsDe {
 			'course_workspace.open_material' => 'Datei öffnen',
 			'course_workspace.download_material' => 'Datei herunterladen',
 			'course_workspace.file_action_failed' => 'Die Datei konnte nicht geöffnet oder heruntergeladen werden. Versuche es erneut.',
-			_ => null,
-		} ?? switch (path) {
 			'schedule.title' => 'Stundenplan',
 			'schedule.time' => 'Zeit',
 			'schedule.room' => 'Raum',
@@ -5380,6 +5496,8 @@ extension on TranslationsDe {
 			'enrollment.approved' => 'Genehmigt',
 			'enrollment.student_name' => 'Name des Studenten',
 			'enrollment.rejected' => 'Abgelehnt',
+			_ => null,
+		} ?? switch (path) {
 			'enrollment.student_id' => 'Studentenausweis',
 			'enrollment.department' => 'Abteilung',
 			'enrollment.college' => 'Hochschule',
@@ -5428,8 +5546,6 @@ extension on TranslationsDe {
 			'enrollment.total' => 'Gesamt',
 			'enrollment.tuition_fee' => 'Studiengebühr',
 			'enrollment.late_fee' => 'Verspätungsgebühr',
-			_ => null,
-		} ?? switch (path) {
 			'enrollment.registration_fee' => 'Anmeldegebühr',
 			'enrollment.semester_label' => ({required Object semester}) => 'Semester${semester}',
 			'enrollment.submit_request' => 'Anfrage senden',
@@ -5894,6 +6010,8 @@ extension on TranslationsDe {
 			'extracted.manage_enrollments' => 'Manage Enrollments',
 			'extracted.academic_advising' => 'Academic Advising',
 			'extracted.manage_library' => 'Manage Library',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.student_records' => 'Student Records',
 			'extracted.manage_users' => 'Manage Users',
 			'extracted.manage_colleges' => 'Manage Colleges',
@@ -5937,13 +6055,12 @@ extension on TranslationsDe {
 			'extracted.edit_post' => 'Edit Post',
 			'extracted.write_something' => 'Write something...',
 			'extracted.share_your_thoughts_to_help_improve_the' => 'Share your thoughts to help improve the system',
+			'messaging.workspace.playback_speed' => 'Wiedergabegeschwindigkeit',
 			'messaging.title' => 'Chats',
 			'messaging.no_conversations' => 'Deine Unterhaltungen werden hier angezeigt.',
 			'messaging.unavailable' => 'Diese Unterhaltung ist nicht verfügbar oder du bist kein Mitglied mehr.',
 			'messaging.no_messages' => 'Noch keine Nachrichten. Beginne die Unterhaltung.',
 			'messaging.message_hint' => 'Nachricht schreiben',
-			_ => null,
-		} ?? switch (path) {
 			'messaging.send_failed' => 'Die Nachricht konnte nicht gesendet werden. Prüfe die Verbindung und versuche es erneut.',
 			'messaging.load_older' => 'Ältere Nachrichten laden',
 			'messaging.refresh' => 'Nachrichten aktualisieren',
@@ -6046,6 +6163,13 @@ extension on TranslationsDe {
 			'messaging.presence.timezone' => 'Zeitzone (IANA, zum Beispiel UTC)',
 			'messaging.presence.last_seen' => ({required Object time}) => 'Zuletzt online: ${time}',
 			'messaging.presence.clear_schedule' => 'Zeitplan löschen',
+			'messaging.media.playback_unsupported' => 'Dieses Gerät hat keinen kompatiblen Decoder für diese Medien.',
+			'messaging.media.playback_timeout' => 'Die Medien wurden nicht bereit. Verbindung prüfen und erneut versuchen.',
+			'messaging.media.playback_error' => 'Diese Medien konnten nicht dekodiert oder abgespielt werden. Erneut versuchen oder ein unterstütztes Videoformat wählen.',
+			'messaging.media.buffering' => 'Video wird gepuffert…',
+			'messaging.media.mute' => 'Stummschalten',
+			'messaging.media.unmute' => 'Ton einschalten',
+			'messaging.media.fullscreen' => 'Vollbild',
 			'messaging.media.attach' => 'Medien anhängen',
 			'messaging.media.images' => 'Bilder',
 			'messaging.media.videos' => 'Video',
@@ -6256,6 +6380,8 @@ extension on TranslationsDe {
 			'ui.digital_id_theme_repository.biomedical_computing' => 'Biomedizinische Informatik',
 			'ui.digital_id_theme_repository.data_science' => 'Datenwissenschaft',
 			'ui.digital_id_theme_repository.robotics' => 'Robotik',
+			'ui.formats.file_size_bytes' => ({required Object value}) => '${value} B',
+			'ui.formats.file_size_kibibytes' => ({required Object value}) => '${value} KiB',
 			'ui.formats.section_seats' => ({required Object value1, required Object value2}) => '${value1} (${value2} Plätze)',
 			'ui.formats.duration_minutes' => ({required Object value}) => '${value} Minuten',
 			'ui.formats.selected_time' => ({required Object value1, required Object value2}) => 'Ausgewählt: ${value1}–${value2}',
@@ -6398,6 +6524,8 @@ extension on TranslationsDe {
 			'reference_copy.colleges.business.departments_en.0' => 'Accounting',
 			'reference_copy.colleges.business.departments_en.1' => 'Business Management',
 			'reference_copy.colleges.business.departments_en.2' => 'Economics',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.arts.name_en' => 'Faculty of Fine Arts and Design',
 			'reference_copy.colleges.arts.name_ar' => 'كلية الفنون الجميلة والتصميم',
 			'reference_copy.colleges.arts.about.origins_ar' => 'أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.',
@@ -6456,8 +6584,6 @@ extension on TranslationsDe {
 			'reference_copy.colleges.health.departments_ar.1' => 'تكنولوجيا الأشعة والتصوير',
 			'reference_copy.colleges.health.departments_ar.2' => 'تكنولوجيا الرعاية التنفسية',
 			'reference_copy.colleges.health.departments_en.0' => 'Medical Lab Tech',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.health.departments_en.1' => 'Radiology and Imaging',
 			'reference_copy.colleges.health.departments_en.2' => 'Respiratory Care',
 			'reference_copy.colleges.ai.name_en' => 'Faculty of Artificial Intelligence and Informatics',

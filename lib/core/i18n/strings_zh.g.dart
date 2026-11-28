@@ -415,6 +415,54 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
+	@override String get draft_folders => '草稿文件夹';
+	@override String get new_folder => '新建文件夹';
+	@override String get folder_name => '文件夹名称';
+	@override String get no_draft_folders => '此处没有草稿文件夹。';
+	@override String get draft_files => '草稿文件';
+	@override String get no_draft_files => '此文件夹中没有文件。';
+	@override String get rename_draft => '重命名';
+	@override String get draft_move => '移动';
+	@override String get draft_move_destination => '选择目标位置';
+	@override String get draft_move_here => '移动到这里';
+	@override String get draft_copy => '复制';
+	@override String get draft_copy_here => '复制到这里';
+	@override String get draft_copy_folder => '复制文件夹';
+	@override String get draft_archive => '归档';
+	@override String get draft_select_items => '选择项目';
+	@override String get draft_cancel_selection => '取消选择';
+	@override String get draft_show_archive => '显示归档';
+	@override String get draft_show_active => '显示未归档项目';
+	@override String get draft_archive_selected => '归档所选项目';
+	@override String get draft_restore_selected => '恢复所选项目';
+	@override String get draft_archive_empty => '此处没有归档项目。';
+	@override String get draft_folder_copy_into_source => '请选择此文件夹之外的位置。';
+	@override String get draft_folder_copy_limit => '每次最多复制 200 个文件夹和 1,000 个文件。请选择更小的文件夹。';
+	@override String get draft_move_cycle => '文件夹不能移动到自身或其子文件夹中。';
+	@override String get upload_draft_video => '上传视频草稿';
+	@override String get choose_draft_video => '选择 MP4 视频';
+	@override String get draft_video_size_error => '请选择不超过 50 MiB 的视频。';
+	@override String get draft_video_format_error => '请选择使用 H.264 编码的有效 MP4 视频。';
+	@override String get draft_video_discard => '丢弃上传';
+	@override String get draft_video_discard_confirm => '要永久丢弃此待处理的视频上传吗？';
+	@override String get draft_video_pause => '暂停上传';
+	@override String get draft_video_resume => '继续上传';
+	@override String get draft_video_reselect => '重新选择原始 MP4 文件';
+	@override String get draft_video_source_changed => '此文件与原始视频不同。请选择原始文件以继续上传。';
+	@override String get draft_video_verifying => '正在验证视频…';
+	@override String get upload_draft_pdf => '上传 PDF 草稿';
+	@override String get choose_draft_pdf => '选择 PDF';
+	@override String get draft_pdf_size_error => '请选择不超过 5 MB 的非空 PDF 文件。';
+	@override String get draft_pdf_format_error => '请选择有效的 PDF 文档。';
+	@override String get upload_draft_image => '上传草稿图片';
+	@override String get choose_draft_image => '选择 PNG 或 JPEG';
+	@override String get draft_image_size_error => '请选择不超过 5 MB 的非空图片。';
+	@override String get draft_image_format_error => '请选择有效的 PNG 或 JPEG 图片。';
+	@override String get folder_save_failed => '无法创建文件夹。请检查名称后重试。';
+	@override String get preview_image => '预览图片';
+	@override String get preview_video => '预览视频';
+	@override String get video_volume => '视频音量';
+	@override String get video_exit_fullscreen => '退出全屏';
 	@override String get overview => '概览';
 	@override String get posts => '帖子与公告';
 	@override String get materials => '资料与文件';
@@ -1588,6 +1636,7 @@ class _TranslationsMessagingZh extends TranslationsMessagingEn {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
+	@override late final _TranslationsMessagingWorkspaceZh workspace = _TranslationsMessagingWorkspaceZh._(_root);
 	@override String get title => '聊天';
 	@override String get no_conversations => '你的对话会显示在这里。';
 	@override String get unavailable => '此对话不可用，或你已不再是成员。';
@@ -2509,6 +2558,16 @@ class _TranslationsSharedTutorialGuidesZh extends TranslationsSharedTutorialGuid
 	@override String get more => '打开个人资料 / 更多以查找账户、偏好设置和帮助。在外观中选择系统、浅色或深色，在语言中更改应用语言。';
 }
 
+// Path: messaging.workspace
+class _TranslationsMessagingWorkspaceZh extends TranslationsMessagingWorkspaceEn {
+	_TranslationsMessagingWorkspaceZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get playback_speed => '播放速度';
+}
+
 // Path: messaging.presence
 class _TranslationsMessagingPresenceZh extends TranslationsMessagingPresenceEn {
 	_TranslationsMessagingPresenceZh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -2543,6 +2602,13 @@ class _TranslationsMessagingMediaZh extends TranslationsMessagingMediaEn {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
+	@override String get playback_unsupported => '此设备没有适用于该媒体的兼容解码器。';
+	@override String get playback_timeout => '媒体未能就绪。请检查网络连接后重试。';
+	@override String get playback_error => '无法解码或播放此媒体。请重试或选择受支持的视频格式。';
+	@override String get buffering => '正在缓冲视频…';
+	@override String get mute => '静音';
+	@override String get unmute => '取消静音';
+	@override String get fullscreen => '全屏';
 	@override String get attach => '添加媒体';
 	@override String get images => '图片';
 	@override String get videos => '视频';
@@ -2840,6 +2906,8 @@ class _TranslationsUiFormatsZh extends TranslationsUiFormatsEn {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
+	@override String file_size_bytes({required Object value}) => '${value} 字节';
+	@override String file_size_kibibytes({required Object value}) => '${value} KiB';
 	@override String section_seats({required Object value1, required Object value2}) => '${value1}（${value2} 个名额）';
 	@override String duration_minutes({required Object value}) => '${value} 分钟';
 	@override String selected_time({required Object value1, required Object value2}) => '已选：${value1}–${value2}';
@@ -4823,6 +4891,54 @@ extension on TranslationsZh {
 			'courses.available' => '可选',
 			'courses.instructor' => '讲师',
 			'courses.schedule' => '安排',
+			'course_workspace.draft_folders' => '草稿文件夹',
+			'course_workspace.new_folder' => '新建文件夹',
+			'course_workspace.folder_name' => '文件夹名称',
+			'course_workspace.no_draft_folders' => '此处没有草稿文件夹。',
+			'course_workspace.draft_files' => '草稿文件',
+			'course_workspace.no_draft_files' => '此文件夹中没有文件。',
+			'course_workspace.rename_draft' => '重命名',
+			'course_workspace.draft_move' => '移动',
+			'course_workspace.draft_move_destination' => '选择目标位置',
+			'course_workspace.draft_move_here' => '移动到这里',
+			'course_workspace.draft_copy' => '复制',
+			'course_workspace.draft_copy_here' => '复制到这里',
+			'course_workspace.draft_copy_folder' => '复制文件夹',
+			'course_workspace.draft_archive' => '归档',
+			'course_workspace.draft_select_items' => '选择项目',
+			'course_workspace.draft_cancel_selection' => '取消选择',
+			'course_workspace.draft_show_archive' => '显示归档',
+			'course_workspace.draft_show_active' => '显示未归档项目',
+			'course_workspace.draft_archive_selected' => '归档所选项目',
+			'course_workspace.draft_restore_selected' => '恢复所选项目',
+			'course_workspace.draft_archive_empty' => '此处没有归档项目。',
+			'course_workspace.draft_folder_copy_into_source' => '请选择此文件夹之外的位置。',
+			'course_workspace.draft_folder_copy_limit' => '每次最多复制 200 个文件夹和 1,000 个文件。请选择更小的文件夹。',
+			'course_workspace.draft_move_cycle' => '文件夹不能移动到自身或其子文件夹中。',
+			'course_workspace.upload_draft_video' => '上传视频草稿',
+			'course_workspace.choose_draft_video' => '选择 MP4 视频',
+			'course_workspace.draft_video_size_error' => '请选择不超过 50 MiB 的视频。',
+			'course_workspace.draft_video_format_error' => '请选择使用 H.264 编码的有效 MP4 视频。',
+			'course_workspace.draft_video_discard' => '丢弃上传',
+			'course_workspace.draft_video_discard_confirm' => '要永久丢弃此待处理的视频上传吗？',
+			'course_workspace.draft_video_pause' => '暂停上传',
+			'course_workspace.draft_video_resume' => '继续上传',
+			'course_workspace.draft_video_reselect' => '重新选择原始 MP4 文件',
+			'course_workspace.draft_video_source_changed' => '此文件与原始视频不同。请选择原始文件以继续上传。',
+			'course_workspace.draft_video_verifying' => '正在验证视频…',
+			'course_workspace.upload_draft_pdf' => '上传 PDF 草稿',
+			'course_workspace.choose_draft_pdf' => '选择 PDF',
+			'course_workspace.draft_pdf_size_error' => '请选择不超过 5 MB 的非空 PDF 文件。',
+			'course_workspace.draft_pdf_format_error' => '请选择有效的 PDF 文档。',
+			'course_workspace.upload_draft_image' => '上传草稿图片',
+			'course_workspace.choose_draft_image' => '选择 PNG 或 JPEG',
+			'course_workspace.draft_image_size_error' => '请选择不超过 5 MB 的非空图片。',
+			'course_workspace.draft_image_format_error' => '请选择有效的 PNG 或 JPEG 图片。',
+			'course_workspace.folder_save_failed' => '无法创建文件夹。请检查名称后重试。',
+			'course_workspace.preview_image' => '预览图片',
+			'course_workspace.preview_video' => '预览视频',
+			'course_workspace.video_volume' => '视频音量',
+			'course_workspace.video_exit_fullscreen' => '退出全屏',
 			'course_workspace.overview' => '概览',
 			'course_workspace.posts' => '帖子与公告',
 			'course_workspace.materials' => '资料与文件',
@@ -4866,6 +4982,8 @@ extension on TranslationsZh {
 			'course_workspace.s2_grades.update_component' => '保存项目',
 			'course_workspace.s2_grades.delete_component' => '删除项目',
 			'course_workspace.s2_grades.component_en' => '项目名称（英文）',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.s2_grades.component_ar' => '项目名称（阿拉伯文）',
 			'course_workspace.s2_grades.component_key' => '项目键',
 			'course_workspace.s2_grades.order' => '显示顺序',
@@ -4914,8 +5032,6 @@ extension on TranslationsZh {
 			'course_workspace.open_material' => '打开文件',
 			'course_workspace.download_material' => '下载文件',
 			'course_workspace.file_action_failed' => '无法打开或下载此文件。请重试。',
-			_ => null,
-		} ?? switch (path) {
 			'schedule.title' => '课程表',
 			'schedule.time' => '时间',
 			'schedule.room' => '教室',
@@ -5380,6 +5496,8 @@ extension on TranslationsZh {
 			'enrollment.approved' => '得到正式认可的',
 			'enrollment.rejected' => '被拒绝',
 			'enrollment.student_name' => '学生姓名',
+			_ => null,
+		} ?? switch (path) {
 			'enrollment.student_id' => '学生证',
 			'enrollment.college' => '大学',
 			'enrollment.department' => '部门',
@@ -5428,8 +5546,6 @@ extension on TranslationsZh {
 			'enrollment.tuition_fee' => '学费',
 			'enrollment.registration_fee' => '注册费',
 			'enrollment.late_fee' => '滞纳金',
-			_ => null,
-		} ?? switch (path) {
 			'enrollment.academic_year' => '学年',
 			'enrollment.submit_request' => '提交请求',
 			'enrollment.total' => '全部的',
@@ -5894,6 +6010,8 @@ extension on TranslationsZh {
 			'extracted.manage_enrollments' => 'Manage Enrollments',
 			'extracted.academic_advising' => 'Academic Advising',
 			'extracted.manage_library' => 'Manage Library',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.student_records' => 'Student Records',
 			'extracted.manage_users' => 'Manage Users',
 			'extracted.manage_colleges' => 'Manage Colleges',
@@ -5937,13 +6055,12 @@ extension on TranslationsZh {
 			'extracted.edit_post' => 'Edit Post',
 			'extracted.write_something' => 'Write something...',
 			'extracted.share_your_thoughts_to_help_improve_the' => 'Share your thoughts to help improve the system',
+			'messaging.workspace.playback_speed' => '播放速度',
 			'messaging.title' => '聊天',
 			'messaging.no_conversations' => '你的对话会显示在这里。',
 			'messaging.unavailable' => '此对话不可用，或你已不再是成员。',
 			'messaging.no_messages' => '暂无消息，开始聊天吧。',
 			'messaging.message_hint' => '输入消息',
-			_ => null,
-		} ?? switch (path) {
 			'messaging.send_failed' => '消息发送失败。请检查网络后重试。',
 			'messaging.load_older' => '加载更早的消息',
 			'messaging.refresh' => '刷新消息',
@@ -6046,6 +6163,13 @@ extension on TranslationsZh {
 			'messaging.presence.timezone' => '时区（IANA，例如 UTC）',
 			'messaging.presence.last_seen' => ({required Object time}) => '最后在线：${time}',
 			'messaging.presence.clear_schedule' => '清除计划',
+			'messaging.media.playback_unsupported' => '此设备没有适用于该媒体的兼容解码器。',
+			'messaging.media.playback_timeout' => '媒体未能就绪。请检查网络连接后重试。',
+			'messaging.media.playback_error' => '无法解码或播放此媒体。请重试或选择受支持的视频格式。',
+			'messaging.media.buffering' => '正在缓冲视频…',
+			'messaging.media.mute' => '静音',
+			'messaging.media.unmute' => '取消静音',
+			'messaging.media.fullscreen' => '全屏',
 			'messaging.media.attach' => '添加媒体',
 			'messaging.media.images' => '图片',
 			'messaging.media.videos' => '视频',
@@ -6256,6 +6380,8 @@ extension on TranslationsZh {
 			'ui.digital_id_theme_repository.biomedical_computing' => '生物医学计算',
 			'ui.digital_id_theme_repository.data_science' => '数据科学',
 			'ui.digital_id_theme_repository.robotics' => '机器人学',
+			'ui.formats.file_size_bytes' => ({required Object value}) => '${value} 字节',
+			'ui.formats.file_size_kibibytes' => ({required Object value}) => '${value} KiB',
 			'ui.formats.section_seats' => ({required Object value1, required Object value2}) => '${value1}（${value2} 个名额）',
 			'ui.formats.duration_minutes' => ({required Object value}) => '${value} 分钟',
 			'ui.formats.selected_time' => ({required Object value1, required Object value2}) => '已选：${value1}–${value2}',
@@ -6398,6 +6524,8 @@ extension on TranslationsZh {
 			'reference_copy.colleges.business.departments_en.0' => 'Accounting',
 			'reference_copy.colleges.business.departments_en.1' => 'Business Management',
 			'reference_copy.colleges.business.departments_en.2' => 'Economics',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.arts.name_en' => 'Faculty of Fine Arts and Design',
 			'reference_copy.colleges.arts.name_ar' => 'كلية الفنون الجميلة والتصميم',
 			'reference_copy.colleges.arts.about.origins_ar' => 'أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.',
@@ -6456,8 +6584,6 @@ extension on TranslationsZh {
 			'reference_copy.colleges.health.departments_ar.1' => 'تكنولوجيا الأشعة والتصوير',
 			'reference_copy.colleges.health.departments_ar.2' => 'تكنولوجيا الرعاية التنفسية',
 			'reference_copy.colleges.health.departments_en.0' => 'Medical Lab Tech',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.health.departments_en.1' => 'Radiology and Imaging',
 			'reference_copy.colleges.health.departments_en.2' => 'Respiratory Care',
 			'reference_copy.colleges.ai.name_en' => 'Faculty of Artificial Intelligence and Informatics',

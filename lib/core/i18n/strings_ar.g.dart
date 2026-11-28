@@ -480,6 +480,54 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override String get draft_folders => 'مجلدات المسودات';
+	@override String get new_folder => 'مجلد جديد';
+	@override String get folder_name => 'اسم المجلد';
+	@override String get no_draft_folders => 'لا توجد مجلدات مسودات هنا.';
+	@override String get draft_files => 'ملفات المسودة';
+	@override String get no_draft_files => 'لا توجد ملفات في هذا المجلد.';
+	@override String get rename_draft => 'إعادة تسمية';
+	@override String get draft_move => 'نقل';
+	@override String get draft_move_destination => 'اختر الوجهة';
+	@override String get draft_move_here => 'نقل إلى هنا';
+	@override String get draft_copy => 'نسخ';
+	@override String get draft_copy_here => 'نسخ إلى هنا';
+	@override String get draft_copy_folder => 'نسخ المجلد';
+	@override String get draft_archive => 'الأرشيف';
+	@override String get draft_select_items => 'تحديد العناصر';
+	@override String get draft_cancel_selection => 'إلغاء التحديد';
+	@override String get draft_show_archive => 'عرض الأرشيف';
+	@override String get draft_show_active => 'عرض العناصر النشطة';
+	@override String get draft_archive_selected => 'أرشفة المحدد';
+	@override String get draft_restore_selected => 'استعادة المحدد';
+	@override String get draft_archive_empty => 'لا توجد عناصر مؤرشفة هنا.';
+	@override String get draft_folder_copy_into_source => 'اختر وجهة خارج هذا المجلد.';
+	@override String get draft_folder_copy_limit => 'يمكن نسخ 200 مجلد و1,000 ملف في المرة الواحدة. اختر مجلدًا أصغر.';
+	@override String get draft_move_cycle => 'لا يمكن نقل مجلد إلى نفسه أو إلى أحد مجلداته الفرعية.';
+	@override String get upload_draft_video => 'رفع مسودة فيديو';
+	@override String get choose_draft_video => 'اختر فيديو بصيغة MP4';
+	@override String get draft_video_size_error => 'اختر فيديو لا يزيد حجمه عن 50 ميبيبايت.';
+	@override String get draft_video_format_error => 'اختر فيديو MP4 سليمًا بترميز H.264.';
+	@override String get draft_video_discard => 'إلغاء الرفع نهائيًا';
+	@override String get draft_video_discard_confirm => 'هل تريد إلغاء رفع الفيديو المعلّق نهائيًا؟';
+	@override String get draft_video_pause => 'إيقاف الرفع مؤقتًا';
+	@override String get draft_video_resume => 'استئناف الرفع';
+	@override String get draft_video_reselect => 'اختر ملف MP4 الأصلي مرة أخرى';
+	@override String get draft_video_source_changed => 'يختلف هذا الملف عن الفيديو الأصلي. اختر الملف الأصلي لاستئناف الرفع.';
+	@override String get draft_video_verifying => 'جارٍ التحقق من الفيديو…';
+	@override String get upload_draft_pdf => 'رفع PDF للمسودة';
+	@override String get choose_draft_pdf => 'اختر مستند PDF';
+	@override String get draft_pdf_size_error => 'اختر مستند PDF غير فارغ بحجم لا يتجاوز 5 ميغابايت.';
+	@override String get draft_pdf_format_error => 'اختر مستند PDF صالحًا.';
+	@override String get upload_draft_image => 'رفع صورة للمسودة';
+	@override String get choose_draft_image => 'اختر صورة PNG أو JPEG';
+	@override String get draft_image_size_error => 'اختر صورة غير فارغة بحجم لا يتجاوز 5 ميغابايت.';
+	@override String get draft_image_format_error => 'اختر صورة PNG أو JPEG صالحة.';
+	@override String get folder_save_failed => 'تعذر إنشاء المجلد. تحقق من الاسم وحاول مجددًا.';
+	@override String get preview_image => 'معاينة الصورة';
+	@override String get preview_video => 'معاينة الفيديو';
+	@override String get video_volume => 'مستوى صوت الفيديو';
+	@override String get video_exit_fullscreen => 'الخروج من ملء الشاشة';
 	@override String get overview => 'نظرة عامة';
 	@override String get posts => 'المنشورات والإعلانات';
 	@override String get materials => 'المواد والملفات';
@@ -1588,6 +1636,7 @@ class _TranslationsMessagingAr extends TranslationsMessagingEn {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override late final _TranslationsMessagingWorkspaceAr workspace = _TranslationsMessagingWorkspaceAr._(_root);
 	@override String get title => 'المحادثات';
 	@override String get no_conversations => 'ستظهر محادثاتك هنا.';
 	@override String get unavailable => 'هذه المحادثة غير متاحة أو لم تعد عضوًا فيها.';
@@ -2509,6 +2558,16 @@ class _TranslationsSharedTutorialGuidesAr extends TranslationsSharedTutorialGuid
 	@override String get more => 'افتح الملف الشخصي / المزيد للوصول إلى حسابك وتفضيلاتك والمساعدة. اختر النظام أو الفاتح أو الداكن من المظهر، وغيّر لغة التطبيق من اللغة.';
 }
 
+// Path: messaging.workspace
+class _TranslationsMessagingWorkspaceAr extends TranslationsMessagingWorkspaceEn {
+	_TranslationsMessagingWorkspaceAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get playback_speed => 'سرعة التشغيل';
+}
+
 // Path: messaging.presence
 class _TranslationsMessagingPresenceAr extends TranslationsMessagingPresenceEn {
 	_TranslationsMessagingPresenceAr._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -2543,6 +2602,13 @@ class _TranslationsMessagingMediaAr extends TranslationsMessagingMediaEn {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override String get playback_unsupported => 'لا يتوفر على هذا الجهاز برنامج فك ترميز متوافق مع هذه الوسائط.';
+	@override String get playback_timeout => 'لم تصبح الوسائط جاهزة. تحقق من الاتصال ثم أعد المحاولة.';
+	@override String get playback_error => 'تعذر فك ترميز الوسائط أو تشغيلها. أعد المحاولة أو اختر تنسيق فيديو مدعومًا.';
+	@override String get buffering => 'جارٍ تحميل الفيديو…';
+	@override String get mute => 'كتم الصوت';
+	@override String get unmute => 'تشغيل الصوت';
+	@override String get fullscreen => 'ملء الشاشة';
 	@override String get attach => 'إرفاق وسائط';
 	@override String get images => 'صور';
 	@override String get videos => 'فيديو';
@@ -2840,6 +2906,8 @@ class _TranslationsUiFormatsAr extends TranslationsUiFormatsEn {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override String file_size_bytes({required Object value}) => '${value} بايت';
+	@override String file_size_kibibytes({required Object value}) => '${value} كيبيبايت';
 	@override String section_seats({required Object value1, required Object value2}) => '${value1} (${value2} مقعدًا)';
 	@override String duration_minutes({required Object value}) => '${value} دقيقة';
 	@override String selected_time({required Object value1, required Object value2}) => 'المحدد: ${value1}–${value2}';
@@ -4879,6 +4947,56 @@ extension on TranslationsAr {
 			'courses.available' => 'المتاحة',
 			'courses.instructor' => 'المحاضر',
 			'courses.schedule' => 'الموعد',
+			'course_workspace.draft_folders' => 'مجلدات المسودات',
+			'course_workspace.new_folder' => 'مجلد جديد',
+			'course_workspace.folder_name' => 'اسم المجلد',
+			'course_workspace.no_draft_folders' => 'لا توجد مجلدات مسودات هنا.',
+			'course_workspace.draft_files' => 'ملفات المسودة',
+			'course_workspace.no_draft_files' => 'لا توجد ملفات في هذا المجلد.',
+			'course_workspace.rename_draft' => 'إعادة تسمية',
+			'course_workspace.draft_move' => 'نقل',
+			'course_workspace.draft_move_destination' => 'اختر الوجهة',
+			'course_workspace.draft_move_here' => 'نقل إلى هنا',
+			'course_workspace.draft_copy' => 'نسخ',
+			'course_workspace.draft_copy_here' => 'نسخ إلى هنا',
+			'course_workspace.draft_copy_folder' => 'نسخ المجلد',
+			'course_workspace.draft_archive' => 'الأرشيف',
+			'course_workspace.draft_select_items' => 'تحديد العناصر',
+			'course_workspace.draft_cancel_selection' => 'إلغاء التحديد',
+			'course_workspace.draft_show_archive' => 'عرض الأرشيف',
+			'course_workspace.draft_show_active' => 'عرض العناصر النشطة',
+			'course_workspace.draft_archive_selected' => 'أرشفة المحدد',
+			'course_workspace.draft_restore_selected' => 'استعادة المحدد',
+			'course_workspace.draft_archive_empty' => 'لا توجد عناصر مؤرشفة هنا.',
+			'course_workspace.draft_folder_copy_into_source' => 'اختر وجهة خارج هذا المجلد.',
+			'course_workspace.draft_folder_copy_limit' => 'يمكن نسخ 200 مجلد و1,000 ملف في المرة الواحدة. اختر مجلدًا أصغر.',
+			'course_workspace.draft_move_cycle' => 'لا يمكن نقل مجلد إلى نفسه أو إلى أحد مجلداته الفرعية.',
+			'course_workspace.upload_draft_video' => 'رفع مسودة فيديو',
+			'course_workspace.choose_draft_video' => 'اختر فيديو بصيغة MP4',
+			'course_workspace.draft_video_size_error' => 'اختر فيديو لا يزيد حجمه عن 50 ميبيبايت.',
+			'course_workspace.draft_video_format_error' => 'اختر فيديو MP4 سليمًا بترميز H.264.',
+			'course_workspace.draft_video_discard' => 'إلغاء الرفع نهائيًا',
+			'course_workspace.draft_video_discard_confirm' => 'هل تريد إلغاء رفع الفيديو المعلّق نهائيًا؟',
+			'course_workspace.draft_video_pause' => 'إيقاف الرفع مؤقتًا',
+			'course_workspace.draft_video_resume' => 'استئناف الرفع',
+			'course_workspace.draft_video_reselect' => 'اختر ملف MP4 الأصلي مرة أخرى',
+			'course_workspace.draft_video_source_changed' => 'يختلف هذا الملف عن الفيديو الأصلي. اختر الملف الأصلي لاستئناف الرفع.',
+			'course_workspace.draft_video_verifying' => 'جارٍ التحقق من الفيديو…',
+			_ => null,
+		} ?? switch (path) {
+			'course_workspace.upload_draft_pdf' => 'رفع PDF للمسودة',
+			'course_workspace.choose_draft_pdf' => 'اختر مستند PDF',
+			'course_workspace.draft_pdf_size_error' => 'اختر مستند PDF غير فارغ بحجم لا يتجاوز 5 ميغابايت.',
+			'course_workspace.draft_pdf_format_error' => 'اختر مستند PDF صالحًا.',
+			'course_workspace.upload_draft_image' => 'رفع صورة للمسودة',
+			'course_workspace.choose_draft_image' => 'اختر صورة PNG أو JPEG',
+			'course_workspace.draft_image_size_error' => 'اختر صورة غير فارغة بحجم لا يتجاوز 5 ميغابايت.',
+			'course_workspace.draft_image_format_error' => 'اختر صورة PNG أو JPEG صالحة.',
+			'course_workspace.folder_save_failed' => 'تعذر إنشاء المجلد. تحقق من الاسم وحاول مجددًا.',
+			'course_workspace.preview_image' => 'معاينة الصورة',
+			'course_workspace.preview_video' => 'معاينة الفيديو',
+			'course_workspace.video_volume' => 'مستوى صوت الفيديو',
+			'course_workspace.video_exit_fullscreen' => 'الخروج من ملء الشاشة',
 			'course_workspace.overview' => 'نظرة عامة',
 			'course_workspace.posts' => 'المنشورات والإعلانات',
 			'course_workspace.materials' => 'المواد والملفات',
@@ -4914,8 +5032,6 @@ extension on TranslationsAr {
 			'course_workspace.s2_grades.published' => 'منشور — التعديل مقفل',
 			'course_workspace.s2_grades.structure' => 'هيكل الدرجات',
 			'course_workspace.s2_grades.component' => 'المكوّن',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.s2_grades.maximum' => 'الدرجة القصوى',
 			'course_workspace.s2_grades.kind' => 'نوع المكوّن',
 			'course_workspace.s2_grades.standard' => 'عادي',
@@ -5380,6 +5496,8 @@ extension on TranslationsAr {
 			'extracted.manage_courses' => 'Manage Courses',
 			'extracted.manage_schedules' => 'Manage Schedules',
 			'extracted.approve_enrollments' => 'Approve Enrollments',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.announcements' => 'Announcements',
 			'extracted.manage_enrollments' => 'Manage Enrollments',
 			'extracted.academic_advising' => 'Academic Advising',
@@ -5428,8 +5546,6 @@ extension on TranslationsAr {
 			'extracted.write_something' => 'Write something...',
 			'extracted.share_your_thoughts_to_help_improve_the' => 'Share your thoughts to help improve the system',
 			'extracted.system_appearance' => 'النظام',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.mark_all_as_read' => 'تحديد الكل كمقروءة',
 			'extracted.read' => 'مقروء',
 			'extracted.unread' => 'غير مقروء',
@@ -5894,6 +6010,8 @@ extension on TranslationsAr {
 			'students.registration' => 'تسجيل',
 			'students.subject_results' => 'نتائج الموضوع',
 			'students.invoices' => 'الفواتير',
+			_ => null,
+		} ?? switch (path) {
 			'students.payment' => 'قسط',
 			'students.tutorials' => 'دروس',
 			'students.security' => 'حماية',
@@ -5937,13 +6055,12 @@ extension on TranslationsAr {
 			'students.smart_digital_id' => 'الهوية الرقمية الذكية',
 			'students.id_unavailable' => 'بيانات الهوية الرقمية غير متاحة لهذا الحساب.',
 			'students.utilities' => 'المرافق',
+			'messaging.workspace.playback_speed' => 'سرعة التشغيل',
 			'messaging.title' => 'المحادثات',
 			'messaging.no_conversations' => 'ستظهر محادثاتك هنا.',
 			'messaging.unavailable' => 'هذه المحادثة غير متاحة أو لم تعد عضوًا فيها.',
 			'messaging.no_messages' => 'لا توجد رسائل بعد. ابدأ المحادثة.',
 			'messaging.message_hint' => 'اكتب رسالة',
-			_ => null,
-		} ?? switch (path) {
 			'messaging.send_failed' => 'تعذر إرسال الرسالة. تحقق من الاتصال وحاول مجددًا.',
 			'messaging.load_older' => 'تحميل رسائل أقدم',
 			'messaging.refresh' => 'تحديث الرسائل',
@@ -6046,6 +6163,13 @@ extension on TranslationsAr {
 			'messaging.presence.timezone' => 'المنطقة الزمنية (IANA مثل UTC)',
 			'messaging.presence.last_seen' => ({required Object time}) => 'آخر ظهور ${time}',
 			'messaging.presence.clear_schedule' => 'مسح الجدول',
+			'messaging.media.playback_unsupported' => 'لا يتوفر على هذا الجهاز برنامج فك ترميز متوافق مع هذه الوسائط.',
+			'messaging.media.playback_timeout' => 'لم تصبح الوسائط جاهزة. تحقق من الاتصال ثم أعد المحاولة.',
+			'messaging.media.playback_error' => 'تعذر فك ترميز الوسائط أو تشغيلها. أعد المحاولة أو اختر تنسيق فيديو مدعومًا.',
+			'messaging.media.buffering' => 'جارٍ تحميل الفيديو…',
+			'messaging.media.mute' => 'كتم الصوت',
+			'messaging.media.unmute' => 'تشغيل الصوت',
+			'messaging.media.fullscreen' => 'ملء الشاشة',
 			'messaging.media.attach' => 'إرفاق وسائط',
 			'messaging.media.images' => 'صور',
 			'messaging.media.videos' => 'فيديو',
@@ -6256,6 +6380,8 @@ extension on TranslationsAr {
 			'ui.digital_id_theme_repository.biomedical_computing' => 'الحوسبة الطبية الحيوية',
 			'ui.digital_id_theme_repository.data_science' => 'علم البيانات',
 			'ui.digital_id_theme_repository.robotics' => 'الروبوتات',
+			'ui.formats.file_size_bytes' => ({required Object value}) => '${value} بايت',
+			'ui.formats.file_size_kibibytes' => ({required Object value}) => '${value} كيبيبايت',
 			'ui.formats.section_seats' => ({required Object value1, required Object value2}) => '${value1} (${value2} مقعدًا)',
 			'ui.formats.duration_minutes' => ({required Object value}) => '${value} دقيقة',
 			'ui.formats.selected_time' => ({required Object value1, required Object value2}) => 'المحدد: ${value1}–${value2}',
@@ -6398,6 +6524,8 @@ extension on TranslationsAr {
 			'reference_copy.colleges.business.departments_en.0' => 'Accounting',
 			'reference_copy.colleges.business.departments_en.1' => 'Business Management',
 			'reference_copy.colleges.business.departments_en.2' => 'Economics',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.arts.name_en' => 'Faculty of Fine Arts and Design',
 			'reference_copy.colleges.arts.name_ar' => 'كلية الفنون الجميلة والتصميم',
 			'reference_copy.colleges.arts.about.origins_ar' => 'أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.',
@@ -6456,8 +6584,6 @@ extension on TranslationsAr {
 			'reference_copy.colleges.health.departments_ar.1' => 'تكنولوجيا الأشعة والتصوير',
 			'reference_copy.colleges.health.departments_ar.2' => 'تكنولوجيا الرعاية التنفسية',
 			'reference_copy.colleges.health.departments_en.0' => 'Medical Lab Tech',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.health.departments_en.1' => 'Radiology and Imaging',
 			'reference_copy.colleges.health.departments_en.2' => 'Respiratory Care',
 			'reference_copy.colleges.ai.name_en' => 'Faculty of Artificial Intelligence and Informatics',
