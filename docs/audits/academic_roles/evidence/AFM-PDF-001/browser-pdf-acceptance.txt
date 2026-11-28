@@ -1,0 +1,2 @@
+PASS: Chromium used the compact upload menu and file chooser to upload one private PDF.
+PASS: Clicking the PDF row downloaded the original bytes with no browser runtime exceptions.

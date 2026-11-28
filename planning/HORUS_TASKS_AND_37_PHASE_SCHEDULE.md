@@ -8606,3 +8606,9 @@ Remote verification checkpoint: run 41346205023 passed Repository Validation, We
 | --- | --- | --- |
 | AFM-VIDEO-SCHEDULE-001 | IN_PROGRESS | Scheduled cleanup passed three Python tests and two local two-pass runs with actual PostgreSQL and Storage. The source candidate passed 64 clean migrations, 37 SQL suites (1,203 assertions), and 22 Deno tests. Follow-up hardening passed Deno type checks, 23 Edge tests, four scheduler tests, Actionlint and another real two-pass cleanup. GitHub confirmed H13 prerequisites at `0810ad3` and the backend at `2281a5a`. Hosted deployment and scheduling await a recoverable backup and a rehearsal against the hosted baseline. Native restart and incomplete TUS chunk cleanup remain open. [Case](../docs/audits/academic_roles/cases/AFM-VIDEO-SCHEDULE-001.md) |
 | QA-02-FEED-HEADER-001 | IN_PROGRESS | GitHub CI showed an 8.6 px overflow in the author metadata at 320 px, Arabic, 200% text. The scoped fix preserves the author metadata and passes all five regressions against the GitHub source candidate. Remote re-run pending. [Case](../docs/audits/academic_roles/cases/QA-02-FEED-HEADER-001.md) |
+
+### Phase 05 — private academic PDF verification, 2026-11-28
+
+| Task ID | Status | Scope and evidence |
+| --- | --- | --- |
+| AFM-PDF-PRIVATE-UPLOAD-001 | IN_PROGRESS | 65 clean migrations, 37 suites with 1,207 SQL assertions, 27 Deno tests and real isolated Auth/Storage and Chromium checks. Flutter source remains local; hosted deployment and an iOS 13-compatible viewer remain open. [Case](../docs/audits/academic_roles/cases/AFM-PDF-001.md) |

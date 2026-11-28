@@ -1,12 +1,12 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT extensions.plan(17);
+SELECT extensions.plan(21);
 
 SELECT extensions.ok(
   (SELECT NOT public AND file_size_limit = 52428800
-    AND allowed_mime_types = ARRAY['image/png', 'image/jpeg', 'video/mp4']
+    AND allowed_mime_types = ARRAY['image/png', 'image/jpeg', 'video/mp4', 'application/pdf']
    FROM storage.buckets WHERE id = 'academic_drafts'),
-  'verified draft images and videos share a private, constrained bucket'
+  'verified draft images, videos and PDFs share a private, constrained bucket'
 );
 SELECT extensions.ok(
   NOT has_table_privilege('authenticated', 'private.academic_draft_files', 'SELECT')
@@ -26,6 +26,21 @@ SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-00000000
 SELECT set_config('test.root',public.create_academic_draft_folder(current_setting('test.course')::uuid,NULL,'Verification root')::text,true);
 SELECT set_config('test.folder',public.create_academic_draft_folder(current_setting('test.course')::uuid,current_setting('test.root')::uuid,'Week 01')::text,true);
 
+SELECT set_config('test.pdf','f1440000-0000-4000-8000-000000000012',true);
+SELECT extensions.throws_ok($sql$SELECT public.reserve_academic_draft_upload(
+ current_setting('test.course')::uuid,current_setting('test.folder')::uuid,current_setting('test.pdf')::uuid,
+ 'Oversize PDF','application/pdf',5242881,repeat('a',64))$sql$,
+ '23514',NULL,'PDFs cannot reserve bytes above the document limit');
+SELECT extensions.throws_ok($sql$SELECT public.reserve_academic_draft_upload(
+ current_setting('test.course')::uuid,current_setting('test.folder')::uuid,current_setting('test.pdf')::uuid,
+ 'Unsupported document','text/html',200,repeat('a',64))$sql$,
+ '23514',NULL,'other document formats remain outside the private draft allowlist');
+SELECT extensions.is(public.reserve_academic_draft_upload(
+ current_setting('test.course')::uuid,current_setting('test.folder')::uuid,current_setting('test.pdf')::uuid,
+ 'Handout','application/pdf',5242880,repeat('a',64)),false,'an owned folder accepts a PDF at the document byte limit');
+SELECT extensions.throws_ok($sql$INSERT INTO storage.objects (bucket_id,name,metadata)
+ VALUES ('academic_drafts',current_setting('test.pdf'),'{"size":5242880,"mimetype":"application/pdf"}')$sql$,
+ '42501',NULL,'a PDF owner still cannot bypass Edge byte verification');
 SELECT extensions.is(public.reserve_academic_draft_upload(current_setting('test.course')::uuid,
  current_setting('test.folder')::uuid,current_setting('test.file')::uuid,'Diagram','image/png',84,repeat('a',64)),
  false,'assigned TA can reserve an upload in the selected folder');

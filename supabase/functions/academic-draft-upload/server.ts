@@ -1,4 +1,5 @@
 import { validJpeg, validPng } from "../_shared/image_content.ts";
+import { validPdfContainer } from "./pdf_content.ts";
 import { UploadFailure } from "./upload_failure.ts";
 import { discardDraftVideo, finishDraftVideo } from "./video_upload.ts";
 import { sweepDraftVideos } from "./video_cleanup.ts";
@@ -21,8 +22,8 @@ type Config = {
   cleanupToken?: string;
 };
 type Upload = { courseId: string; folderId: string; fileId: string; title: string };
-type Mime = "image/png" | "image/jpeg";
-type VerifiedImage = { mime: Mime; bytes: Uint8Array<ArrayBuffer>; sha256: string };
+type Mime = "image/png" | "image/jpeg" | "application/pdf";
+type VerifiedContent = { mime: Mime; bytes: Uint8Array<ArrayBuffer>; sha256: string };
 
 function readUpload(request: Request): Upload {
   const encoded = request.headers.get("x-horus-upload") ?? "";
@@ -73,17 +74,26 @@ async function digest(bytes: Uint8Array<ArrayBuffer>) {
   return Array.from(hash, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-async function inspectImage(request: Request): Promise<VerifiedImage> {
+async function inspectContent(request: Request): Promise<VerifiedContent> {
   const mime = request.headers.get("content-type");
-  if (mime !== "image/png" && mime !== "image/jpeg") {
+  if (
+    mime !== "image/png" && mime !== "image/jpeg" && mime !== "application/pdf"
+  ) {
     throw new UploadFailure(415, "image_format_unsupported");
   }
   if (Number(request.headers.get("content-length")) > maxBytes) {
     throw new UploadFailure(413, "upload_too_large");
   }
   const bytes = await readBounded(request.body);
-  if (!(mime === "image/png" ? validPng(bytes) : validJpeg(bytes))) {
-    throw new UploadFailure(422, "invalid_image");
+  const valid = mime === "application/pdf"
+    ? validPdfContainer(bytes)
+    : mime === "image/png"
+    ? validPng(bytes)
+    : validJpeg(bytes);
+  if (!valid) {
+    throw new UploadFailure(
+      422, mime === "application/pdf" ? "invalid_pdf" : "invalid_image",
+    );
   }
   return { mime, bytes, sha256: await digest(bytes) };
 }
@@ -117,16 +127,16 @@ function makeRpcClient(
   };
 }
 
-async function writeImage(config: Config, id: string, image: VerifiedImage, requestFetch: typeof fetch) {
+async function writeContent(config: Config, id: string, content: VerifiedContent, requestFetch: typeof fetch) {
   const headers = { apikey: config.serviceKey, authorization: `Bearer ${config.serviceKey}` };
   const path = `${config.url}/storage/v1/object`;
   const object = `academic_drafts/${id}`;
   const upload = await requestFetch(`${path}/${object}`, {
     method: "POST",
     headers: {
-      ...headers, "content-type": image.mime, "x-upsert": "false", "cache-control": "no-store",
+      ...headers, "content-type": content.mime, "x-upsert": "false", "cache-control": "no-store",
     },
-    body: image.bytes,
+    body: content.bytes,
     redirect: "error",
     signal: AbortSignal.timeout(20000),
   });
@@ -141,7 +151,7 @@ async function writeImage(config: Config, id: string, image: VerifiedImage, requ
     await existing.body?.cancel();
     throw new UploadFailure(503, "upload_unavailable");
   }
-  if (await digest(await readBounded(existing.body)) !== image.sha256) {
+  if (await digest(await readBounded(existing.body)) !== content.sha256) {
     throw new UploadFailure(409, "upload_conflict");
   }
 }
@@ -204,15 +214,15 @@ export function createAcademicDraftUploadHandler(config: Config, requestFetch = 
         return Response.json({ id: upload.fileId }, { headers: cors });
       }
       await rpc("authorize_academic_draft_upload", folder);
-      const image = await inspectImage(request);
+      const content = await inspectContent(request);
       const reservation = await rpc("reserve_academic_draft_upload", {
-        ...file, p_title: upload.title, p_mime_type: image.mime,
-        p_byte_count: image.bytes.byteLength, p_sha256: image.sha256,
+        ...file, p_title: upload.title, p_mime_type: content.mime,
+        p_byte_count: content.bytes.byteLength, p_sha256: content.sha256,
       });
       const ready: unknown = await reservation.json();
       if (typeof ready !== "boolean") throw new UploadFailure(503, "upload_unavailable");
       if (!ready) {
-        await writeImage(config, upload.fileId, image, requestFetch);
+        await writeContent(config, upload.fileId, content, requestFetch);
         await rpc("finish_academic_draft_upload", file);
       }
       return Response.json({ id: upload.fileId }, { headers: cors });

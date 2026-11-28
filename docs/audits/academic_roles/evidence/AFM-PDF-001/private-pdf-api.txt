@@ -1,0 +1,2 @@
+PASS: anonymous upload and incomplete PDF refused
+PASS: assigned owner uploads once, retries idempotently and reads exact PDF bytes; anonymous download denied
