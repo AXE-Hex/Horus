@@ -1,0 +1,3 @@
+PASS: public credential alone cannot trigger a sweep
+PASS: first scheduled pass removed expired staging bytes
+PASS: next scheduled pass found a late final object and preserved the ready file

@@ -1,0 +1,9 @@
+# H13 verifies these source registers by their original byte checksums.
+docs/registers/AUTHORITY_DECISION_REGISTER.csv -text whitespace=cr-at-eol
+docs/registers/HORUS_AUTHORIZATION_UI_PERMISSION_COVERAGE_443_PLUS_CANDIDATES.csv -text whitespace=cr-at-eol
+docs/registers/HORUS_RESOURCE_LOCAL_ROLES_48_CANDIDATES.csv -text whitespace=cr-at-eol
+docs/registers/LEGACY_PERMISSION_CROSSWALK_30.csv -text whitespace=cr-at-eol
+docs/registers/PERMISSION_POLICY_MATRIX_443.csv -text whitespace=cr-at-eol
+docs/registers/PERMISSION_TEMPLATE_PROPOSALS.csv -text whitespace=cr-at-eol
+docs/registers/PERMISSION_TEST_REQUIREMENTS_1772.csv -text whitespace=cr-at-eol
+docs/registers/TITLE_NORMALIZATION_MATRIX_140.csv -text whitespace=cr-at-eol
