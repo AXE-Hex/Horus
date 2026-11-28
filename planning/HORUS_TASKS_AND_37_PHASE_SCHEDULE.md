@@ -8612,3 +8612,9 @@ Remote verification checkpoint: run 41346205023 passed Repository Validation, We
 | Task ID | Status | Scope and evidence |
 | --- | --- | --- |
 | AFM-PDF-PRIVATE-UPLOAD-001 | IN_PROGRESS | 65 clean migrations, 37 suites with 1,207 SQL assertions, 27 Deno tests and real isolated Auth/Storage and Chromium checks. Flutter source remains local; hosted deployment and an iOS 13-compatible viewer remain open. [Case](../docs/audits/academic_roles/cases/AFM-PDF-001.md) |
+
+### GitHub verification — browser video picker, 2026-11-28
+
+| Task ID | Status | Scope and evidence |
+| --- | --- | --- |
+| QA-02-CHAT-VIDEO-PICKER-001 | IN_PROGRESS | The full GitHub run failed waiting for the picker. The exact source replayed in real Chromium: the stable, enabled Video action opened the native file chooser and the selected MP4 played. Full remote integration rerun pending. [Case](../docs/audits/academic_roles/cases/QA-02-CHAT-VIDEO-PICKER-001.md) |

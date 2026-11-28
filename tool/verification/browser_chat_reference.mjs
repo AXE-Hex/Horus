@@ -20,7 +20,16 @@ class CDP{
  static async connect(url){const s=new WebSocket(url);await new Promise((r,j)=>{s.onopen=r;s.onerror=j;});return new CDP(s);}
  send(method,params={}){return new Promise((resolve,reject)=>{const id=++this.id;const timer=setTimeout(()=>{this.pending.delete(id);reject(Error('Browser command timed out: '+method));},15000);this.pending.set(id,{resolve:r=>{clearTimeout(timer);resolve(r);},reject:e=>{clearTimeout(timer);reject(e);}});this.socket.send(JSON.stringify({id,method,params}));});}
  async evaluate(expression){const r=await this.send('Runtime.evaluate',{expression,returnByValue:true});if(r.exceptionDetails)throw Error('Browser evaluation failed');return r.result.value;}
- async clickText(text){let p;await waitFor(async()=>{p=await this.evaluate(`(()=>{const els=[...document.querySelectorAll('[role="button"],[role="menuitem"]')];const e=els.find(e=>(e.getAttribute('aria-label')||e.innerText||'').trim()===${JSON.stringify(text)})||els.find(e=>(e.getAttribute('aria-label')||e.innerText||'').includes(${JSON.stringify(text)}));if(!e)return null;const r=e.getBoundingClientRect();return{x:r.x+r.width/2,y:r.y+r.height/2};})()`);return p!==null;},'interactive control '+text);await this.clickPoint(p);}
+ async clickText(text,{exact=false}={}){
+  let previous;
+  await waitFor(async()=>{
+   const next=await this.evaluate(`(()=>{const els=[...document.querySelectorAll('[role="button"],[role="menuitem"],[role="tab"],[role="checkbox"]')].filter(e=>e.getAttribute('aria-disabled')!=='true');const e=els.find(e=>(e.getAttribute('aria-label')||e.innerText||'').trim()===${JSON.stringify(text)})||(!${exact}&&els.find(e=>(e.getAttribute('aria-label')||e.innerText||'').includes(${JSON.stringify(text)})));if(!e)return null;const r=e.getBoundingClientRect();const x=r.x+r.width/2,y=r.y+r.height/2;return r.width>0&&r.height>0&&x>0&&x<innerWidth&&y>0&&y<innerHeight?{x,y}:null;})()`);
+   const stable=next&&previous&&Math.abs(next.x-previous.x)<1&&Math.abs(next.y-previous.y)<1;
+   previous=next; return !!stable;
+  },'stable enabled control '+text);
+  await this.clickPoint(previous);
+ }
+
  async clickPoint(p){for(const type of ['mousePressed','mouseReleased'])await this.send('Input.dispatchMouseEvent',{type,...p,button:'left',buttons:type==='mousePressed'?1:0,clickCount:1,pointerType:'mouse'});}
  async init(session,url){await this.send('Page.enable');await this.send('Runtime.enable');await this.send('Page.addScriptToEvaluateOnNewDocument',{source:`if(location.origin===${JSON.stringify(origin)}){localStorage.setItem('sb-127-auth-token',${JSON.stringify(JSON.stringify(session))});localStorage.setItem('flutter.theme_mode',${JSON.stringify(JSON.stringify('dark'))});localStorage.setItem('flutter.app_locale',${JSON.stringify(JSON.stringify('en'))});}`});await this.send('Page.navigate',{url});try {await waitFor(async()=>{await this.evaluate("document.querySelector('flt-semantics-placeholder')?.click()");return await this.evaluate("!!document.querySelector('flt-semantics')");},'Flutter semantics ready');}catch(error){await this.capture('startup-diagnostic');console.log('Startup diagnostic',await this.evaluate("JSON.stringify({url:location.href,ready:document.readyState,flutter:!!document.querySelector('flutter-view'),placeholder:!!document.querySelector('flt-semantics-placeholder'),text:document.body.innerText.slice(0,180)})"));throw error;}}
  async waitText(text){await waitFor(async()=>await this.evaluate(`document.body.innerText.includes(${JSON.stringify(text)})||[...document.querySelectorAll('[aria-label]')].some(e=>(e.getAttribute('aria-label')||'').includes(${JSON.stringify(text)}))`),text);}
@@ -130,9 +139,10 @@ try{
  await mediaRecipient.capture('chat-virtual-voice-sent-mobile');
  console.log('Virtual microphone record → pause/resume → stop/preview → private send: PASS (not a physical device)');
  await mediaRecipient.clickText('Attach media');
+ await mediaRecipient.waitText('Attachment preview');
  await mediaRecipient.send('Page.setInterceptFileChooserDialog',{enabled:true});
  mediaRecipient.events=[];
- await mediaRecipient.clickText('Video');
+ await mediaRecipient.clickText('Video',{exact:true});
  let videoChooser;
  await waitFor(async()=>{videoChooser=mediaRecipient.events.find(e=>e.method==='Page.fileChooserOpened');return !!videoChooser;},'actual video picker');
  await mediaRecipient.send('DOM.setFileInputFiles',{files:[process.env.HORUS_BROWSER_VIDEO_FILE],backendNodeId:videoChooser.params.backendNodeId});
