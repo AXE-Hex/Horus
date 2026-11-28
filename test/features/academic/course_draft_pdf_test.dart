@@ -6,12 +6,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_files_dialog.dart';
+import 'package:horus/features/academic/presentation/widgets/course_draft_folders_dialog.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
@@ -52,8 +54,10 @@ class _PdfActor extends AuthController {
 
 Future<_PdfActor> _openFolder(
   WidgetTester tester,
-  Future<http.Response> Function(http.Request) handler,
-) async {
+  Future<http.Response> Function(http.Request) handler, {
+  bool findFolders = false,
+  double textScale = 1,
+}) async {
   final client = (await tester.runAsync(
     () async => SupabaseClient(
       'http://localhost:54321',
@@ -74,6 +78,15 @@ Future<_PdfActor> _openFolder(
           ),
         ],
         child: MaterialApp(
+          locale: LocaleSettings.currentLocale.flutterLocale,
+          supportedLocales: AppLocaleUtils.supportedLocales,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(
+              context,
+            ).copyWith(textScaler: TextScaler.linear(textScale)),
+            child: child!,
+          ),
           home: Scaffold(
             body: Consumer(
               builder: (context, ref, _) => TextButton(
@@ -81,11 +94,16 @@ Future<_PdfActor> _openFolder(
                   final scope = ref.read(authenticatedUiScopeProvider);
                   showDialog<void>(
                     context: context,
-                    builder: (_) => CourseDraftFilesDialog(
-                      courseId: 'test-course',
-                      folder: _folder,
-                      scope: scope,
-                    ),
+                    builder: (_) => findFolders
+                        ? CourseDraftFoldersDialog(
+                            courseId: 'test-course',
+                            scope: scope,
+                          )
+                        : CourseDraftFilesDialog(
+                            courseId: 'test-course',
+                            folder: _folder,
+                            scope: scope,
+                          ),
                   );
                 },
                 child: const Text('Open test folder'),
@@ -178,6 +196,210 @@ void main() {
     expect(uploads, hasLength(1));
     expect(find.text(t.course_workspace.download_material), findsOneWidget);
   });
+
+  testWidgets(
+    'PDF draft search sorts within its folder and resets on account change',
+    (tester) async {
+      await LocaleSettings.setLocale(AppLocale.en);
+      final criteria = <Map<String, dynamic>>[];
+      final actor = await _openFolder(tester, (request) async {
+        if (request.url.path.endsWith('/list_academic_draft_files')) {
+          return response(request, [
+            {
+              'id': 'old',
+              'title': 'Other draft',
+              'mime_type': 'application/pdf',
+            },
+          ]);
+        }
+        expect(request.url.path, '/rest/v1/rpc/search_academic_draft_files');
+        final query = jsonDecode(request.body) as Map<String, dynamic>;
+        expect(query['p_folder_id'], _folder.id);
+        expect(query['p_course_id'], 'test-course');
+        expect(query['p_offset'], 0);
+        expect(query['p_limit'], AcademicDraftFolderRepository.pageSize);
+        expect(query['p_archived'], false);
+        criteria.add(query);
+        return response(request, [
+          {
+            'id': 'draft-lecture',
+            'title': _title,
+            'mime_type': 'application/pdf',
+          },
+        ]);
+      });
+      await _waitFor(tester, find.text('Other draft'));
+      await tester.tap(find.byTooltip(t.course_workspace.draft_search_files));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), ' lecture ');
+      await tester.pump(const Duration(milliseconds: 300));
+      await _waitFor(tester, find.text(_title));
+      expect(criteria.single['p_query'], 'lecture');
+      expect(criteria.single['p_sort'], 'recent');
+
+      await tester.tap(find.byTooltip(t.course_workspace.draft_sort_files));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.course_workspace.draft_sort_title));
+      await _waitFor(tester, find.text(_title));
+      expect(criteria.last['p_sort'], 'title');
+      expect(criteria, hasLength(2));
+
+      await tester.enterText(find.byType(TextField), 'not yet applied');
+      actor.changeAccount();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
+      expect(criteria, hasLength(2));
+      expect(find.text(_title), findsNothing);
+      expect(find.byType(TextField), findsNothing);
+    },
+  );
+
+  testWidgets('draft search retries and ignores a superseded result', (
+    tester,
+  ) async {
+    LocaleSettings.setLocaleSync(AppLocale.en);
+    final stale = Completer<http.Response>();
+    http.Request? staleRequest;
+    var currentRequests = 0;
+    await _openFolder(tester, (request) async {
+      if (request.url.path.endsWith('/list_academic_draft_files')) {
+        return response(request, [
+          {
+            'id': 'initial',
+            'title': 'Initial draft',
+            'mime_type': 'application/pdf',
+          },
+        ]);
+      }
+      final query = jsonDecode(request.body) as Map<String, dynamic>;
+      if (query['p_query'] == 'older') {
+        staleRequest = request;
+        return stale.future;
+      }
+      expect(query['p_query'], 'current');
+      currentRequests++;
+      if (currentRequests == 1) {
+        return http.Response(
+          '{"code":"XX000","message":"Fixture failure"}',
+          500,
+          request: request,
+          headers: {'content-type': 'application/json'},
+        );
+      }
+      return response(request, [
+        {
+          'id': 'current',
+          'title': 'Current draft',
+          'mime_type': 'application/pdf',
+        },
+      ]);
+    });
+    await _waitFor(tester, find.text('Initial draft'));
+    await tester.tap(find.byTooltip(t.course_workspace.draft_search_files));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'older');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pump();
+    expect(staleRequest, isNotNull);
+    expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), 'current');
+    await tester.pump(const Duration(milliseconds: 300));
+    final retry = find.text(t.shared.retry);
+    await _waitFor(tester, retry);
+    await tester.tap(retry);
+    await _waitFor(tester, find.text('Current draft'));
+    expect(currentRequests, 2);
+
+    stale.complete(
+      response(staleRequest!, [
+        {
+          'id': 'stale',
+          'title': 'Superseded draft',
+          'mime_type': 'application/pdf',
+        },
+      ]),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Current draft'), findsOneWidget);
+    expect(find.text('Superseded draft'), findsNothing);
+  });
+
+  testWidgets(
+    'nested folder search remains usable in Arabic at 320 px and 200 percent',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 760);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.ar));
+      final received = <Map<String, dynamic>>[];
+      const parentName = 'مجلد عينات البحث';
+      const childName = 'نتيجة في مجلد فرعي';
+      final actor = await _openFolder(
+        tester,
+        (request) async {
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          if (request.url.path.endsWith('/search_academic_draft_folders')) {
+            received.add(body);
+            expect(body['p_course_id'], 'test-course');
+            expect(body['p_parent_id'], 'root-draft');
+            expect(body['p_offset'], 0);
+            expect(body['p_archived'], false);
+            return response(
+              request,
+              body['p_query'] == 'لا يوجد'
+                  ? []
+                  : [
+                      {'id': 'nested-draft', 'name': childName},
+                    ],
+            );
+          }
+          expect(request.url.path, endsWith('/list_academic_draft_folders'));
+          return response(request, [
+            if (body['p_parent_id'] == null)
+              {'id': 'root-draft', 'name': parentName}
+            else
+              {'id': 'nested-draft', 'name': childName},
+          ]);
+        },
+        findFolders: true,
+        textScale: 2,
+      );
+      await _waitFor(tester, find.widgetWithText(ListTile, parentName));
+      final row = find.widgetWithText(ListTile, parentName);
+      expect(Directionality.of(tester.element(row)), TextDirection.rtl);
+      await tester.tap(row);
+      await _waitFor(tester, find.text(childName));
+      await tester.tap(find.byTooltip(t.course_workspace.draft_search_folders));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'لا يوجد');
+      await tester.pump(const Duration(milliseconds: 300));
+      await _waitFor(
+        tester,
+        find.text(t.course_workspace.draft_folder_search_empty),
+      );
+      expect(received.single['p_sort'], 'title');
+
+      await tester.enterText(find.byType(TextField), 'نتيجة');
+      await tester.pump(const Duration(milliseconds: 300));
+      await _waitFor(tester, find.text(childName));
+      await tester.tap(find.byTooltip(t.course_workspace.draft_sort_files));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.course_workspace.draft_sort_created));
+      await _waitFor(tester, find.text(childName));
+      expect(received.last['p_sort'], 'created');
+      expect(received.last['p_query'], 'نتيجة');
+
+      await tester.enterText(find.byType(TextField), 'pending');
+      actor.changeAccount();
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
+      expect(received, hasLength(3));
+      expect(find.text(childName), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   for (final switchAccount in [false, true]) {
     testWidgets(

@@ -450,6 +450,19 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get draft_video_reselect => '重新选择原始 MP4 文件';
 	@override String get draft_video_source_changed => '此文件与原始视频不同。请选择原始文件以继续上传。';
 	@override String get draft_video_verifying => '正在验证视频…';
+	@override String get draft_search_files => '查找草稿文件';
+	@override String get draft_close_search => '关闭搜索与排序';
+	@override String get draft_clear_search => '清除搜索';
+	@override String get draft_sort_files => '排序草稿项目';
+	@override String get draft_sort_recent => '最近更新';
+	@override String get draft_sort_title => '标题';
+	@override String get draft_search_empty => '没有匹配的草稿文件';
+	@override String get draft_search_folders => '查找草稿文件夹';
+	@override String get draft_folder_search_empty => '没有匹配的草稿文件夹';
+	@override String get draft_sort_created => '创建日期';
+	@override String get draft_sort_modified => '修改日期';
+	@override String get draft_sort_size => '文件大小';
+	@override String get draft_sort_type => '文件类型';
 	@override String get upload_draft_pdf => '上传 PDF 草稿';
 	@override String get choose_draft_pdf => '选择 PDF';
 	@override String get draft_pdf_size_error => '请选择不超过 5 MB 的非空 PDF 文件。';
@@ -4926,6 +4939,19 @@ extension on TranslationsZh {
 			'course_workspace.draft_video_reselect' => '重新选择原始 MP4 文件',
 			'course_workspace.draft_video_source_changed' => '此文件与原始视频不同。请选择原始文件以继续上传。',
 			'course_workspace.draft_video_verifying' => '正在验证视频…',
+			'course_workspace.draft_search_files' => '查找草稿文件',
+			'course_workspace.draft_close_search' => '关闭搜索与排序',
+			'course_workspace.draft_clear_search' => '清除搜索',
+			'course_workspace.draft_sort_files' => '排序草稿项目',
+			'course_workspace.draft_sort_recent' => '最近更新',
+			'course_workspace.draft_sort_title' => '标题',
+			'course_workspace.draft_search_empty' => '没有匹配的草稿文件',
+			'course_workspace.draft_search_folders' => '查找草稿文件夹',
+			'course_workspace.draft_folder_search_empty' => '没有匹配的草稿文件夹',
+			'course_workspace.draft_sort_created' => '创建日期',
+			'course_workspace.draft_sort_modified' => '修改日期',
+			'course_workspace.draft_sort_size' => '文件大小',
+			'course_workspace.draft_sort_type' => '文件类型',
 			'course_workspace.upload_draft_pdf' => '上传 PDF 草稿',
 			'course_workspace.choose_draft_pdf' => '选择 PDF',
 			'course_workspace.draft_pdf_size_error' => '请选择不超过 5 MB 的非空 PDF 文件。',
@@ -4969,6 +4995,8 @@ extension on TranslationsZh {
 			'course_workspace.s2_grades.permission_denied' => '您无权访问此评分上下文。',
 			'course_workspace.s2_grades.load_error' => '无法加载成绩，请重试。',
 			'course_workspace.s2_grades.draft' => '草稿',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.s2_grades.submitted' => '已提交 — 编辑已锁定',
 			'course_workspace.s2_grades.returned' => '已退回 — 可编辑',
 			'course_workspace.s2_grades.published' => '已发布 — 编辑已锁定',
@@ -4982,8 +5010,6 @@ extension on TranslationsZh {
 			'course_workspace.s2_grades.update_component' => '保存项目',
 			'course_workspace.s2_grades.delete_component' => '删除项目',
 			'course_workspace.s2_grades.component_en' => '项目名称（英文）',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.s2_grades.component_ar' => '项目名称（阿拉伯文）',
 			'course_workspace.s2_grades.component_key' => '项目键',
 			'course_workspace.s2_grades.order' => '显示顺序',
@@ -5483,6 +5509,8 @@ extension on TranslationsZh {
 			'academic.reviews_unavailable' => '评价暂不可用',
 			'academic.reviews_unavailable_description' => '教职员工评价功能暂未启用，未提交任何评价。',
 			'academic.select_file' => '选择文件',
+			_ => null,
+		} ?? switch (path) {
 			'academic.upload_file_size_error' => '请选择不超过50 MB的非空文件。',
 			'enrollment.registration_title' => '课程注册',
 			'enrollment.invoices_title' => '财务发票',
@@ -5496,8 +5524,6 @@ extension on TranslationsZh {
 			'enrollment.approved' => '得到正式认可的',
 			'enrollment.rejected' => '被拒绝',
 			'enrollment.student_name' => '学生姓名',
-			_ => null,
-		} ?? switch (path) {
 			'enrollment.student_id' => '学生证',
 			'enrollment.college' => '大学',
 			'enrollment.department' => '部门',
@@ -5997,6 +6023,8 @@ extension on TranslationsZh {
 			'extracted.permissions_2' => 'Permissions',
 			'extracted.academic_leadership' => 'Academic Leadership',
 			'extracted.manage_grades' => 'Manage Grades',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.manage_attendance' => 'Manage Attendance',
 			'extracted.manage_tas' => 'Manage TAs',
 			'extracted.loading_profile' => 'Loading Profile...',
@@ -6010,8 +6038,6 @@ extension on TranslationsZh {
 			'extracted.manage_enrollments' => 'Manage Enrollments',
 			'extracted.academic_advising' => 'Academic Advising',
 			'extracted.manage_library' => 'Manage Library',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.student_records' => 'Student Records',
 			'extracted.manage_users' => 'Manage Users',
 			'extracted.manage_colleges' => 'Manage Colleges',
@@ -6511,6 +6537,8 @@ extension on TranslationsZh {
 			'reference_copy.colleges.business.about.vision_ar' => 'أن نكون الخيار الأول لتعليم الأعمال في مصر.',
 			'reference_copy.colleges.business.about.vision_en' => 'To be the first choice for business education in Egypt.',
 			'reference_copy.colleges.business.about.mission_ar' => 'دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.business.about.mission_en' => 'Integrating theory with practical application through partnerships with the business sector.',
 			'reference_copy.colleges.business.about.goals_ar.0' => 'دعم ريادة الأعمال',
 			'reference_copy.colleges.business.about.goals_ar.1' => 'تطوير المهارات القيادية',
@@ -6524,8 +6552,6 @@ extension on TranslationsZh {
 			'reference_copy.colleges.business.departments_en.0' => 'Accounting',
 			'reference_copy.colleges.business.departments_en.1' => 'Business Management',
 			'reference_copy.colleges.business.departments_en.2' => 'Economics',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.arts.name_en' => 'Faculty of Fine Arts and Design',
 			'reference_copy.colleges.arts.name_ar' => 'كلية الفنون الجميلة والتصميم',
 			'reference_copy.colleges.arts.about.origins_ar' => 'أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.',

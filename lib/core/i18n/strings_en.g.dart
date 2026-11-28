@@ -1058,6 +1058,45 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Verifying the video…'
 	String get draft_video_verifying => 'Verifying the video…';
 
+	/// en: 'Find draft files'
+	String get draft_search_files => 'Find draft files';
+
+	/// en: 'Close search and sort'
+	String get draft_close_search => 'Close search and sort';
+
+	/// en: 'Clear search'
+	String get draft_clear_search => 'Clear search';
+
+	/// en: 'Sort draft items'
+	String get draft_sort_files => 'Sort draft items';
+
+	/// en: 'Most recent'
+	String get draft_sort_recent => 'Most recent';
+
+	/// en: 'Title'
+	String get draft_sort_title => 'Title';
+
+	/// en: 'No matching draft files'
+	String get draft_search_empty => 'No matching draft files';
+
+	/// en: 'Find draft folders'
+	String get draft_search_folders => 'Find draft folders';
+
+	/// en: 'No matching draft folders'
+	String get draft_folder_search_empty => 'No matching draft folders';
+
+	/// en: 'Creation date'
+	String get draft_sort_created => 'Creation date';
+
+	/// en: 'Modification date'
+	String get draft_sort_modified => 'Modification date';
+
+	/// en: 'File size'
+	String get draft_sort_size => 'File size';
+
+	/// en: 'File type'
+	String get draft_sort_type => 'File type';
+
 	/// en: 'Upload draft PDF'
 	String get upload_draft_pdf => 'Upload draft PDF';
 
@@ -9522,6 +9561,19 @@ extension on Translations {
 			'course_workspace.draft_video_verifying' => 'Verifying the video…',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.draft_search_files' => 'Find draft files',
+			'course_workspace.draft_close_search' => 'Close search and sort',
+			'course_workspace.draft_clear_search' => 'Clear search',
+			'course_workspace.draft_sort_files' => 'Sort draft items',
+			'course_workspace.draft_sort_recent' => 'Most recent',
+			'course_workspace.draft_sort_title' => 'Title',
+			'course_workspace.draft_search_empty' => 'No matching draft files',
+			'course_workspace.draft_search_folders' => 'Find draft folders',
+			'course_workspace.draft_folder_search_empty' => 'No matching draft folders',
+			'course_workspace.draft_sort_created' => 'Creation date',
+			'course_workspace.draft_sort_modified' => 'Modification date',
+			'course_workspace.draft_sort_size' => 'File size',
+			'course_workspace.draft_sort_type' => 'File type',
 			'course_workspace.upload_draft_pdf' => 'Upload draft PDF',
 			'course_workspace.choose_draft_pdf' => 'Choose a PDF',
 			'course_workspace.draft_pdf_size_error' => 'Select a nonempty PDF of at most 5 MB.',
@@ -10021,6 +10073,8 @@ extension on Translations {
 			'academic.reviews_unavailable' => 'Reviews unavailable',
 			'academic.reviews_unavailable_description' => 'Staff reviews are not currently enabled. No review has been submitted.',
 			'academic.select_file' => 'Select a file',
+			_ => null,
+		} ?? switch (path) {
 			'academic.upload_file_size_error' => 'Select a nonempty file of at most 50 MB.',
 			'enrollment.registration_title' => 'Course Registration',
 			'enrollment.invoices_title' => 'Financial Invoices',
@@ -10034,8 +10088,6 @@ extension on Translations {
 			'enrollment.approved' => 'Approved',
 			'enrollment.rejected' => 'Rejected',
 			'enrollment.student_name' => 'Student Name',
-			_ => null,
-		} ?? switch (path) {
 			'enrollment.student_id' => 'Student ID',
 			'enrollment.college' => 'College',
 			'enrollment.department' => 'Department',
@@ -10535,6 +10587,8 @@ extension on Translations {
 			'extracted.academic_advising' => 'Academic Advising',
 			'extracted.manage_library' => 'Manage Library',
 			'extracted.student_records' => 'Student Records',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.manage_users' => 'Manage Users',
 			'extracted.manage_colleges' => 'Manage Colleges',
 			'extracted.manage_departments' => 'Manage Departments',
@@ -10548,8 +10602,6 @@ extension on Translations {
 			'extracted.academic_affiliation' => 'Academic Affiliation',
 			'extracted.gender' => 'Gender',
 			'extracted.male' => 'Male',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.female' => 'Female',
 			'extracted.enter_prefix_only' => 'Enter prefix only (e.g., ahmed123)',
 			'extracted.previous' => 'Previous',
@@ -11049,6 +11101,8 @@ extension on Translations {
 			'reference_copy.colleges.business.about.vision_ar' => 'أن نكون الخيار الأول لتعليم الأعمال في مصر.',
 			'reference_copy.colleges.business.about.vision_en' => 'To be the first choice for business education in Egypt.',
 			'reference_copy.colleges.business.about.mission_ar' => 'دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.business.about.mission_en' => 'Integrating theory with practical application through partnerships with the business sector.',
 			'reference_copy.colleges.business.about.goals_ar.0' => 'دعم ريادة الأعمال',
 			'reference_copy.colleges.business.about.goals_ar.1' => 'تطوير المهارات القيادية',
@@ -11062,8 +11116,6 @@ extension on Translations {
 			'reference_copy.colleges.business.departments_en.0' => 'Accounting',
 			'reference_copy.colleges.business.departments_en.1' => 'Business Management',
 			'reference_copy.colleges.business.departments_en.2' => 'Economics',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.arts.name_en' => 'Faculty of Fine Arts and Design',
 			'reference_copy.colleges.arts.name_ar' => 'كلية الفنون الجميلة والتصميم',
 			'reference_copy.colleges.arts.about.origins_ar' => 'أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.',

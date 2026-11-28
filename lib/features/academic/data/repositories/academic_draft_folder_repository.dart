@@ -19,6 +19,8 @@ typedef AcademicDraftFolder = ({String id, String name});
 
 typedef AcademicDraftFile = ({String id, String title, String? mime});
 
+enum AcademicDraftSort { recent, title, created, modified, size, type }
+
 typedef AcademicDraftFileUpload = ({
   String courseId,
   String folderId,
@@ -57,10 +59,16 @@ class AcademicDraftFolderRepository {
     required String folderId,
     required int offset,
     bool archived = false,
+    String query = '',
+    AcademicDraftSort sort = AcademicDraftSort.recent,
   }) async {
+    final filter = query.trim();
+    final filtered = filter.isNotEmpty || sort != AcademicDraftSort.recent;
     try {
       final rows = await _client.rpc<List<dynamic>>(
-        archived
+        filtered
+            ? 'search_academic_draft_files'
+            : archived
             ? 'list_archived_academic_draft_files'
             : 'list_academic_draft_files',
         params: {
@@ -68,6 +76,11 @@ class AcademicDraftFolderRepository {
           'p_folder_id': folderId,
           'p_offset': offset,
           'p_limit': pageSize,
+          if (filtered) ...{
+            'p_query': filter,
+            'p_archived': archived,
+            'p_sort': sort.name,
+          },
         },
       );
       return rows
@@ -327,10 +340,16 @@ class AcademicDraftFolderRepository {
     required String? parentId,
     required int offset,
     bool archived = false,
+    String query = '',
+    AcademicDraftSort sort = AcademicDraftSort.title,
   }) async {
+    final filter = query.trim();
+    final filtered = filter.isNotEmpty || sort != AcademicDraftSort.title;
     try {
       final rows = await _client.rpc<List<dynamic>>(
-        archived
+        filtered
+            ? 'search_academic_draft_folders'
+            : archived
             ? 'list_archived_academic_draft_folders'
             : 'list_academic_draft_folders',
         params: {
@@ -338,6 +357,11 @@ class AcademicDraftFolderRepository {
           'p_parent_id': parentId,
           'p_offset': offset,
           'p_limit': pageSize,
+          if (filtered) ...{
+            'p_query': filter,
+            'p_archived': archived,
+            'p_sort': sort.name,
+          },
         },
       );
       return rows

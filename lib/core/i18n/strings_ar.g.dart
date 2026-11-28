@@ -515,6 +515,19 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get draft_video_reselect => 'اختر ملف MP4 الأصلي مرة أخرى';
 	@override String get draft_video_source_changed => 'يختلف هذا الملف عن الفيديو الأصلي. اختر الملف الأصلي لاستئناف الرفع.';
 	@override String get draft_video_verifying => 'جارٍ التحقق من الفيديو…';
+	@override String get draft_search_files => 'ابحث في ملفات المسودة';
+	@override String get draft_close_search => 'إغلاق البحث والترتيب';
+	@override String get draft_clear_search => 'مسح البحث';
+	@override String get draft_sort_files => 'ترتيب عناصر المسودة';
+	@override String get draft_sort_recent => 'الأحدث';
+	@override String get draft_sort_title => 'العنوان';
+	@override String get draft_search_empty => 'لا توجد ملفات مسودة مطابقة';
+	@override String get draft_search_folders => 'ابحث في مجلدات المسودة';
+	@override String get draft_folder_search_empty => 'لا توجد مجلدات مسودة مطابقة';
+	@override String get draft_sort_created => 'تاريخ الإنشاء';
+	@override String get draft_sort_modified => 'تاريخ التعديل';
+	@override String get draft_sort_size => 'حجم الملف';
+	@override String get draft_sort_type => 'نوع الملف';
 	@override String get upload_draft_pdf => 'رفع PDF للمسودة';
 	@override String get choose_draft_pdf => 'اختر مستند PDF';
 	@override String get draft_pdf_size_error => 'اختر مستند PDF غير فارغ بحجم لا يتجاوز 5 ميغابايت.';
@@ -4984,6 +4997,19 @@ extension on TranslationsAr {
 			'course_workspace.draft_video_verifying' => 'جارٍ التحقق من الفيديو…',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.draft_search_files' => 'ابحث في ملفات المسودة',
+			'course_workspace.draft_close_search' => 'إغلاق البحث والترتيب',
+			'course_workspace.draft_clear_search' => 'مسح البحث',
+			'course_workspace.draft_sort_files' => 'ترتيب عناصر المسودة',
+			'course_workspace.draft_sort_recent' => 'الأحدث',
+			'course_workspace.draft_sort_title' => 'العنوان',
+			'course_workspace.draft_search_empty' => 'لا توجد ملفات مسودة مطابقة',
+			'course_workspace.draft_search_folders' => 'ابحث في مجلدات المسودة',
+			'course_workspace.draft_folder_search_empty' => 'لا توجد مجلدات مسودة مطابقة',
+			'course_workspace.draft_sort_created' => 'تاريخ الإنشاء',
+			'course_workspace.draft_sort_modified' => 'تاريخ التعديل',
+			'course_workspace.draft_sort_size' => 'حجم الملف',
+			'course_workspace.draft_sort_type' => 'نوع الملف',
 			'course_workspace.upload_draft_pdf' => 'رفع PDF للمسودة',
 			'course_workspace.choose_draft_pdf' => 'اختر مستند PDF',
 			'course_workspace.draft_pdf_size_error' => 'اختر مستند PDF غير فارغ بحجم لا يتجاوز 5 ميغابايت.',
@@ -5483,6 +5509,8 @@ extension on TranslationsAr {
 			'extracted.cancelled' => 'Cancelled',
 			'extracted.faculty_members' => 'Faculty Members',
 			'extracted.please_assign_an_assistant_head_for_the' => 'Please assign an assistant head for the department',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.roles' => 'Roles',
 			'extracted.permissions_2' => 'Permissions',
 			'extracted.academic_leadership' => 'Academic Leadership',
@@ -5496,8 +5524,6 @@ extension on TranslationsAr {
 			'extracted.manage_courses' => 'Manage Courses',
 			'extracted.manage_schedules' => 'Manage Schedules',
 			'extracted.approve_enrollments' => 'Approve Enrollments',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.announcements' => 'Announcements',
 			'extracted.manage_enrollments' => 'Manage Enrollments',
 			'extracted.academic_advising' => 'Academic Advising',
@@ -5997,6 +6023,8 @@ extension on TranslationsAr {
 			'students.neon_pulse_theme' => 'نبض النيون',
 			'students.enrollment_section' => 'التسجيل',
 			'students.utilities_section' => 'المرافق',
+			_ => null,
+		} ?? switch (path) {
 			'students.aurora_theme' => 'أورورا',
 			'students.progress' => 'التقدم الأكاديمي',
 			'students.academic_section' => 'أكاديمي',
@@ -6010,8 +6038,6 @@ extension on TranslationsAr {
 			'students.registration' => 'تسجيل',
 			'students.subject_results' => 'نتائج الموضوع',
 			'students.invoices' => 'الفواتير',
-			_ => null,
-		} ?? switch (path) {
 			'students.payment' => 'قسط',
 			'students.tutorials' => 'دروس',
 			'students.security' => 'حماية',
@@ -6511,6 +6537,8 @@ extension on TranslationsAr {
 			'reference_copy.colleges.business.about.vision_ar' => 'أن نكون الخيار الأول لتعليم الأعمال في مصر.',
 			'reference_copy.colleges.business.about.vision_en' => 'To be the first choice for business education in Egypt.',
 			'reference_copy.colleges.business.about.mission_ar' => 'دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.business.about.mission_en' => 'Integrating theory with practical application through partnerships with the business sector.',
 			'reference_copy.colleges.business.about.goals_ar.0' => 'دعم ريادة الأعمال',
 			'reference_copy.colleges.business.about.goals_ar.1' => 'تطوير المهارات القيادية',
@@ -6524,8 +6552,6 @@ extension on TranslationsAr {
 			'reference_copy.colleges.business.departments_en.0' => 'Accounting',
 			'reference_copy.colleges.business.departments_en.1' => 'Business Management',
 			'reference_copy.colleges.business.departments_en.2' => 'Economics',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.arts.name_en' => 'Faculty of Fine Arts and Design',
 			'reference_copy.colleges.arts.name_ar' => 'كلية الفنون الجميلة والتصميم',
 			'reference_copy.colleges.arts.about.origins_ar' => 'أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.',

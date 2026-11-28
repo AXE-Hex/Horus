@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -10,6 +12,7 @@ import 'package:horus/features/academic/presentation/providers/academic_draft_fo
 import 'package:horus/features/academic/presentation/widgets/academic_draft_archive_controls.dart';
 import 'package:horus/features/academic/presentation/widgets/academic_draft_destination_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/academic_draft_name_dialog.dart';
+import 'package:horus/features/academic/presentation/widgets/academic_draft_search.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_files_dialog.dart';
 import 'package:horus/shared/utils/directional_icons.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';
@@ -43,12 +46,55 @@ class _CourseDraftFoldersDialogState
   bool _saving = false;
   String? _saveError;
   AcademicDraftFolderCopy? _pendingCopy;
+  final _search = TextEditingController();
+  Timer? _searchDelay;
+  bool _showFilters = false;
+  String _query = '';
+  AcademicDraftSort _sort = AcademicDraftSort.title;
+
+  @override
+  void dispose() {
+    _searchDelay?.cancel();
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _setListCriteria(String query, AcademicDraftSort sort) {
+    if (!_ownsScope || (_query == query && _sort == sort)) return;
+    setState(() {
+      _query = query;
+      _sort = sort;
+      _offset = 0;
+      _selection.reset();
+      _saveError = null;
+    });
+  }
+
+  void _toggleFilters() {
+    _clearSearch();
+    _setListCriteria('', AcademicDraftSort.title);
+    setState(() => _showFilters = !_showFilters);
+  }
+
+  void _clearSearch() {
+    _searchDelay?.cancel();
+    _search.clear();
+  }
+
+  void _queryChanged(String value) {
+    _searchDelay?.cancel();
+    _searchDelay = Timer(const Duration(milliseconds: 250), () {
+      _setListCriteria(value.trim(), _sort);
+    });
+  }
 
   AcademicDraftFolderPage get _page => (
     courseId: widget.courseId,
     parentId: _path.lastOrNull?.id,
     offset: _offset,
     archived: _selection.archived,
+    query: _query,
+    sort: _sort,
     scope: widget.scope,
   );
 
@@ -117,6 +163,8 @@ class _CourseDraftFoldersDialogState
             parentId: parentId,
             offset: 0,
             archived: false,
+            query: '',
+            sort: AcademicDraftSort.title,
             scope: page.scope,
           )),
         );
@@ -255,6 +303,8 @@ class _CourseDraftFoldersDialogState
 
   void _goToDepth(int depth) {
     setState(() {
+      _clearSearch();
+      _query = '';
       _path.removeRange(depth, _path.length);
       _selection.reset();
       _offset = 0;
@@ -319,6 +369,15 @@ class _CourseDraftFoldersDialogState
             : labels.draft_folders,
         selection: _selection,
         onToggleArchive: allowed && !_saving ? _toggleArchive : null,
+        additionalAction: allowed
+            ? IconButton(
+                tooltip: _showFilters
+                    ? labels.draft_close_search
+                    : labels.draft_search_folders,
+                onPressed: _saving ? null : _toggleFilters,
+                icon: Icon(_showFilters ? Icons.search_off : Icons.search),
+              )
+            : null,
         onToggleSelection:
             allowed &&
                 !_saving &&
@@ -330,7 +389,7 @@ class _CourseDraftFoldersDialogState
       ),
       content: SizedBox(
         width: 620,
-        height: MediaQuery.sizeOf(context).height * .46,
+        height: MediaQuery.sizeOf(context).height * (_showFilters ? .66 : .46),
         child: folders == null
             ? Text(t.resource_errors.forbidden)
             : _folderBody(context, folders),
@@ -452,13 +511,27 @@ class _CourseDraftFoldersDialogState
           ],
         ),
       ),
+      if (_showFilters) ...[
+        AcademicDraftSearch(
+          controller: _search,
+          sort: _sort,
+          folder: true,
+          enabled: !_saving,
+          onChanged: _queryChanged,
+          onSort: (sort) {
+            _searchDelay?.cancel();
+            _setListCriteria(_search.text.trim(), sort);
+          },
+        ),
+        const SizedBox(height: AppSpacing.sm),
+      ],
       if (_saving) const LinearProgressIndicator(),
       if (!_selection.selecting && _path.lastOrNull != null)
         _folderActions(_path.last),
       Expanded(
         child: folders.when(
           skipLoadingOnRefresh: false,
-          loading: () => const HorusLoadingState(),
+          loading: () => const HorusLoadingState(inline: true),
           error: (error, _) => HorusErrorState(
             message:
                 error is AppException && error.kind == AppErrorKind.forbidden
@@ -469,7 +542,9 @@ class _CourseDraftFoldersDialogState
           data: (rows) => rows.isEmpty && _saveError == null
               ? HorusEmptyState(
                   icon: Icons.folder_open_outlined,
-                  title: _selection.archived
+                  title: _query.isNotEmpty
+                      ? t.course_workspace.draft_folder_search_empty
+                      : _selection.archived
                       ? t.course_workspace.draft_archive_empty
                       : t.course_workspace.no_draft_folders,
                 )
@@ -507,6 +582,8 @@ class _CourseDraftFoldersDialogState
                       onTap: _saving
                           ? null
                           : () => setState(() {
+                              _clearSearch();
+                              _query = '';
                               _path.add(folder);
                               _offset = 0;
                               _saveError = null;

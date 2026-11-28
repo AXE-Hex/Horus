@@ -8,6 +8,8 @@ typedef AcademicDraftFolderPage = ({
   String? parentId,
   int offset,
   bool archived,
+  String query,
+  AcademicDraftSort sort,
   AuthenticatedUiScope scope,
 });
 
@@ -26,5 +28,7 @@ final academicDraftFoldersProvider = FutureProvider.autoDispose
             parentId: page.parentId,
             offset: page.offset,
             archived: page.archived,
+            query: page.query,
+            sort: page.sort,
           );
     }, retry: (attempt, error) => null);

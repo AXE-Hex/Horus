@@ -8612,6 +8612,8 @@ Remote verification checkpoint: run 41346205023 passed Repository Validation, We
 | Task ID | Status | Scope and evidence |
 | --- | --- | --- |
 | AFM-PDF-PRIVATE-UPLOAD-001 | IN_PROGRESS | 65 clean migrations, 37 suites with 1,207 SQL assertions, 27 Deno tests and real isolated Auth/Storage and Chromium checks. The isolated Flutter source bundle passed 21 focused tests, Web build and byte-identical download in Chromium. Native execution, hosted deployment and an iOS 13-compatible viewer remain open. [Case](../docs/audits/academic_roles/cases/AFM-PDF-001.md) |
+| AFM-DRAFT-SEARCH-001 | IN_PROGRESS | Private file and nested-folder search, sorting, retry and account isolation verified in Chromium and local tests. Hosted delivery and native acceptance remain open. [Case](../docs/audits/academic_roles/cases/AFM-DRAFT-SEARCH-001.md) |
+| QA-02-REALTIME-CI-001 | IN_PROGRESS | 44 focused and 810 full Flutter checks passed. The private branch contains `4ba0702`; GitHub rerun verification is pending. [Case](../docs/audits/academic_roles/cases/QA-02-REALTIME-CI-001.md) |
 
 ### GitHub verification — browser video picker, 2026-11-28
 

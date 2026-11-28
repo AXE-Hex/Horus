@@ -49,6 +49,8 @@ class _AcademicDraftDestinationDialogState
     parentId: _path.lastOrNull?.id,
     offset: _offset,
     archived: false,
+    query: '',
+    sort: AcademicDraftSort.title,
     scope: widget.target.scope,
   );
 

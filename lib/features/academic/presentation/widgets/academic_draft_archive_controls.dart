@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/utils/responsive_helper.dart';
 
 /// Selection applies to the current list page.
 class AcademicDraftArchiveSelection {
@@ -44,17 +45,19 @@ class AcademicDraftArchiveHeader extends StatelessWidget {
     required this.selection,
     this.onToggleArchive,
     this.onToggleSelection,
+    this.additionalAction,
   });
 
   final String title;
   final AcademicDraftArchiveSelection selection;
   final VoidCallback? onToggleArchive;
   final VoidCallback? onToggleSelection;
+  final Widget? additionalAction;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(child: Text(title)),
+  Widget build(BuildContext context) {
+    final actions = [
+      ?additionalAction,
       if (onToggleSelection != null)
         IconButton(
           onPressed: onToggleSelection,
@@ -77,8 +80,25 @@ class AcademicDraftArchiveHeader extends StatelessWidget {
                 : Icons.inventory_2_outlined,
           ),
         ),
-    ],
-  );
+    ];
+    if (additionalAction != null &&
+        (ResponsiveHelper.isCompact(context) ||
+            MediaQuery.textScalerOf(context).scale(16) >= 24)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(title),
+          Wrap(alignment: WrapAlignment.end, children: actions),
+        ],
+      );
+    }
+    return Row(
+      children: [
+        Expanded(child: Text(title)),
+        ...actions,
+      ],
+    );
+  }
 }
 
 class AcademicDraftArchiveAction extends StatelessWidget {

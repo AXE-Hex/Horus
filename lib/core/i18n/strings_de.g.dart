@@ -450,6 +450,19 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get draft_video_reselect => 'Ursprüngliche MP4-Datei erneut wählen';
 	@override String get draft_video_source_changed => 'Diese Datei unterscheidet sich vom ursprünglichen Video. Wähle die ursprüngliche Datei, um den Upload fortzusetzen.';
 	@override String get draft_video_verifying => 'Video wird geprüft…';
+	@override String get draft_search_files => 'Entwurfsdateien suchen';
+	@override String get draft_close_search => 'Suche und Sortierung schließen';
+	@override String get draft_clear_search => 'Suche leeren';
+	@override String get draft_sort_files => 'Entwürfe sortieren';
+	@override String get draft_sort_recent => 'Neueste zuerst';
+	@override String get draft_sort_title => 'Titel';
+	@override String get draft_search_empty => 'Keine passenden Entwurfsdateien';
+	@override String get draft_search_folders => 'Entwurfsordner suchen';
+	@override String get draft_folder_search_empty => 'Keine passenden Entwurfsordner';
+	@override String get draft_sort_created => 'Erstellungsdatum';
+	@override String get draft_sort_modified => 'Änderungsdatum';
+	@override String get draft_sort_size => 'Dateigröße';
+	@override String get draft_sort_type => 'Dateityp';
 	@override String get upload_draft_pdf => 'PDF-Entwurf hochladen';
 	@override String get choose_draft_pdf => 'PDF auswählen';
 	@override String get draft_pdf_size_error => 'Wählen Sie eine PDF-Datei mit Inhalt und maximal 5 MB.';
@@ -4926,6 +4939,19 @@ extension on TranslationsDe {
 			'course_workspace.draft_video_reselect' => 'Ursprüngliche MP4-Datei erneut wählen',
 			'course_workspace.draft_video_source_changed' => 'Diese Datei unterscheidet sich vom ursprünglichen Video. Wähle die ursprüngliche Datei, um den Upload fortzusetzen.',
 			'course_workspace.draft_video_verifying' => 'Video wird geprüft…',
+			'course_workspace.draft_search_files' => 'Entwurfsdateien suchen',
+			'course_workspace.draft_close_search' => 'Suche und Sortierung schließen',
+			'course_workspace.draft_clear_search' => 'Suche leeren',
+			'course_workspace.draft_sort_files' => 'Entwürfe sortieren',
+			'course_workspace.draft_sort_recent' => 'Neueste zuerst',
+			'course_workspace.draft_sort_title' => 'Titel',
+			'course_workspace.draft_search_empty' => 'Keine passenden Entwurfsdateien',
+			'course_workspace.draft_search_folders' => 'Entwurfsordner suchen',
+			'course_workspace.draft_folder_search_empty' => 'Keine passenden Entwurfsordner',
+			'course_workspace.draft_sort_created' => 'Erstellungsdatum',
+			'course_workspace.draft_sort_modified' => 'Änderungsdatum',
+			'course_workspace.draft_sort_size' => 'Dateigröße',
+			'course_workspace.draft_sort_type' => 'Dateityp',
 			'course_workspace.upload_draft_pdf' => 'PDF-Entwurf hochladen',
 			'course_workspace.choose_draft_pdf' => 'PDF auswählen',
 			'course_workspace.draft_pdf_size_error' => 'Wählen Sie eine PDF-Datei mit Inhalt und maximal 5 MB.',
@@ -4969,6 +4995,8 @@ extension on TranslationsDe {
 			'course_workspace.s2_grades.permission_denied' => 'Sie haben keinen Zugriff auf diesen Bewertungskontext.',
 			'course_workspace.s2_grades.load_error' => 'Noten konnten nicht geladen werden. Bitte erneut versuchen.',
 			'course_workspace.s2_grades.draft' => 'Entwurf',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.s2_grades.submitted' => 'Eingereicht — Bearbeitung gesperrt',
 			'course_workspace.s2_grades.returned' => 'Zurückgegeben — Bearbeitung möglich',
 			'course_workspace.s2_grades.published' => 'Veröffentlicht — Bearbeitung gesperrt',
@@ -4982,8 +5010,6 @@ extension on TranslationsDe {
 			'course_workspace.s2_grades.update_component' => 'Komponente speichern',
 			'course_workspace.s2_grades.delete_component' => 'Komponente löschen',
 			'course_workspace.s2_grades.component_en' => 'Komponentenname (Englisch)',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.s2_grades.component_ar' => 'Komponentenname (Arabisch)',
 			'course_workspace.s2_grades.component_key' => 'Komponentenschlüssel',
 			'course_workspace.s2_grades.order' => 'Anzeigereihenfolge',
@@ -5483,6 +5509,8 @@ extension on TranslationsDe {
 			'academic.reviews_unavailable' => 'Bewertungen nicht verfügbar',
 			'academic.reviews_unavailable_description' => 'Bewertungen von Lehrkräften sind derzeit nicht aktiviert. Es wurde keine Bewertung eingereicht.',
 			'academic.select_file' => 'Datei auswählen',
+			_ => null,
+		} ?? switch (path) {
 			'academic.upload_file_size_error' => 'Wählen Sie eine nicht leere Datei mit höchstens 50 MB.',
 			'enrollment.registration_title' => 'Kursanmeldung',
 			'enrollment.advisor' => 'Akademischer Berater',
@@ -5496,8 +5524,6 @@ extension on TranslationsDe {
 			'enrollment.approved' => 'Genehmigt',
 			'enrollment.student_name' => 'Name des Studenten',
 			'enrollment.rejected' => 'Abgelehnt',
-			_ => null,
-		} ?? switch (path) {
 			'enrollment.student_id' => 'Studentenausweis',
 			'enrollment.department' => 'Abteilung',
 			'enrollment.college' => 'Hochschule',
@@ -5997,6 +6023,8 @@ extension on TranslationsDe {
 			'extracted.permissions_2' => 'Permissions',
 			'extracted.academic_leadership' => 'Academic Leadership',
 			'extracted.manage_grades' => 'Manage Grades',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.manage_attendance' => 'Manage Attendance',
 			'extracted.manage_tas' => 'Manage TAs',
 			'extracted.loading_profile' => 'Loading Profile...',
@@ -6010,8 +6038,6 @@ extension on TranslationsDe {
 			'extracted.manage_enrollments' => 'Manage Enrollments',
 			'extracted.academic_advising' => 'Academic Advising',
 			'extracted.manage_library' => 'Manage Library',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.student_records' => 'Student Records',
 			'extracted.manage_users' => 'Manage Users',
 			'extracted.manage_colleges' => 'Manage Colleges',
@@ -6511,6 +6537,8 @@ extension on TranslationsDe {
 			'reference_copy.colleges.business.about.vision_ar' => 'أن نكون الخيار الأول لتعليم الأعمال في مصر.',
 			'reference_copy.colleges.business.about.vision_en' => 'To be the first choice for business education in Egypt.',
 			'reference_copy.colleges.business.about.mission_ar' => 'دمج النظرية بالتطبيق العملي من خلال شراكات مع قطاع الأعمال.',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.business.about.mission_en' => 'Integrating theory with practical application through partnerships with the business sector.',
 			'reference_copy.colleges.business.about.goals_ar.0' => 'دعم ريادة الأعمال',
 			'reference_copy.colleges.business.about.goals_ar.1' => 'تطوير المهارات القيادية',
@@ -6524,8 +6552,6 @@ extension on TranslationsDe {
 			'reference_copy.colleges.business.departments_en.0' => 'Accounting',
 			'reference_copy.colleges.business.departments_en.1' => 'Business Management',
 			'reference_copy.colleges.business.departments_en.2' => 'Economics',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.arts.name_en' => 'Faculty of Fine Arts and Design',
 			'reference_copy.colleges.arts.name_ar' => 'كلية الفنون الجميلة والتصميم',
 			'reference_copy.colleges.arts.about.origins_ar' => 'أحدث كليات الجامعة، تعنى بالإبداع البصري والتصميم المعاصر.',

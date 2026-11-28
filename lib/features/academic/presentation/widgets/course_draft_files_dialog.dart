@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -7,6 +9,7 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
 import 'package:horus/features/academic/presentation/widgets/academic_draft_archive_controls.dart';
+import 'package:horus/features/academic/presentation/widgets/academic_draft_search.dart';
 import 'package:horus/features/academic/presentation/widgets/academic_draft_destination_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/academic_draft_name_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
@@ -26,6 +29,8 @@ typedef _FilePage = ({
   String folderId,
   int offset,
   bool archived,
+  String query,
+  AcademicDraftSort sort,
   AuthenticatedUiScope scope,
 });
 
@@ -44,6 +49,8 @@ final _filesProvider = FutureProvider.autoDispose
             folderId: page.folderId,
             offset: page.offset,
             archived: page.archived,
+            query: page.query,
+            sort: page.sort,
           );
     }, retry: (attempt, error) => null);
 
@@ -71,6 +78,45 @@ class _CourseDraftFilesDialogState
   bool _saving = false;
   String? _saveError;
   AcademicDraftFileCopy? _pendingCopy;
+  final _search = TextEditingController();
+  Timer? _searchDelay;
+  bool _showFilters = false;
+  String _query = '';
+  AcademicDraftSort _sort = AcademicDraftSort.recent;
+
+  @override
+  void dispose() {
+    _searchDelay?.cancel();
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _setListCriteria(String query, AcademicDraftSort sort) {
+    if (!_ownsScope || (_query == query && _sort == sort)) return;
+    setState(() {
+      _query = query;
+      _sort = sort;
+      _offset = 0;
+      _selection.reset();
+      _saveError = null;
+    });
+  }
+
+  void _toggleFilters() {
+    _searchDelay?.cancel();
+    if (_showFilters) {
+      _search.clear();
+      _setListCriteria('', AcademicDraftSort.recent);
+    }
+    setState(() => _showFilters = !_showFilters);
+  }
+
+  void _queryChanged(String value) {
+    _searchDelay?.cancel();
+    _searchDelay = Timer(const Duration(milliseconds: 250), () {
+      if (_ownsScope) _setListCriteria(value.trim(), _sort);
+    });
+  }
 
   bool get _ownsScope =>
       mounted &&
@@ -84,6 +130,8 @@ class _CourseDraftFilesDialogState
     folderId: widget.folder.id,
     offset: _offset,
     archived: _selection.archived,
+    query: _query,
+    sort: _sort,
     scope: widget.scope,
   );
 
@@ -288,6 +336,15 @@ class _CourseDraftFilesDialogState
             : t.course_workspace.draft_files,
         selection: _selection,
         onToggleArchive: allowed && !_saving ? _toggleArchive : null,
+        additionalAction: allowed
+            ? IconButton(
+                tooltip: _showFilters
+                    ? t.course_workspace.draft_close_search
+                    : t.course_workspace.draft_search_files,
+                onPressed: _saving ? null : _toggleFilters,
+                icon: Icon(_showFilters ? Icons.search_off : Icons.search),
+              )
+            : null,
         onToggleSelection:
             allowed &&
                 !_saving &&
@@ -299,18 +356,28 @@ class _CourseDraftFilesDialogState
       ),
       content: SizedBox(
         width: 560,
-        height: MediaQuery.sizeOf(context).height * .43,
-        child:
-            files?.when(
-              skipLoadingOnRefresh: false,
-              loading: () => const HorusLoadingState(),
-              error: (_, _) => HorusErrorState(
-                message: t.course_workspace.file_action_failed,
-                onRetry: () => ref.invalidate(_filesProvider(_page)),
-              ),
-              data: _buildFiles,
-            ) ??
-            Text(t.resource_errors.forbidden),
+        height: MediaQuery.sizeOf(context).height * (_showFilters ? .66 : .43),
+        child: Column(
+          children: [
+            if (allowed && _showFilters) ...[
+              _filterControls(),
+              const SizedBox(height: AppSpacing.sm),
+            ],
+            Expanded(
+              child:
+                  files?.when(
+                    skipLoadingOnRefresh: false,
+                    loading: () => const HorusLoadingState(inline: true),
+                    error: (_, _) => HorusErrorState(
+                      message: t.course_workspace.file_action_failed,
+                      onRetry: () => ref.invalidate(_filesProvider(_page)),
+                    ),
+                    data: _buildFiles,
+                  ) ??
+                  Text(t.resource_errors.forbidden),
+            ),
+          ],
+        ),
       ),
       actions: [
         TextButton(
@@ -368,6 +435,18 @@ class _CourseDraftFilesDialogState
     );
   }
 
+  Widget _filterControls() => AcademicDraftSearch(
+    controller: _search,
+    sort: _sort,
+    folder: false,
+    enabled: !_saving,
+    onChanged: _queryChanged,
+    onSort: (sort) {
+      _searchDelay?.cancel();
+      _setListCriteria(_search.text.trim(), sort);
+    },
+  );
+
   Widget _buildFiles(List<AcademicDraftFile> rows) => Column(
     children: [
       if (_saving) const LinearProgressIndicator(),
@@ -375,7 +454,9 @@ class _CourseDraftFilesDialogState
         child: rows.isEmpty && _saveError == null
             ? HorusEmptyState(
                 icon: Icons.image_outlined,
-                title: _selection.archived
+                title: _query.isNotEmpty
+                    ? t.course_workspace.draft_search_empty
+                    : _selection.archived
                     ? t.course_workspace.draft_archive_empty
                     : t.course_workspace.no_draft_files,
               )

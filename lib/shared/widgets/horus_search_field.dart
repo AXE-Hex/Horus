@@ -14,7 +14,9 @@ class HorusSearchField extends StatelessWidget {
     required this.clearLabel,
     this.onChanged,
     this.focusNode,
+    this.maxLength,
     this.enabled = true,
+    this.showSearchIcon = true,
   });
 
   final TextEditingController controller;
@@ -23,7 +25,9 @@ class HorusSearchField extends StatelessWidget {
   final String clearLabel;
   final ValueChanged<String>? onChanged;
   final FocusNode? focusNode;
+  final int? maxLength;
   final bool enabled;
+  final bool showSearchIcon;
 
   @override
   Widget build(BuildContext context) =>
@@ -34,12 +38,14 @@ class HorusSearchField extends StatelessWidget {
           focusNode: focusNode,
           enabled: enabled,
           onChanged: onChanged,
+          maxLength: maxLength,
           textInputAction: TextInputAction.search,
           style: Theme.of(context).textTheme.bodyLarge,
           decoration: InputDecoration(
             labelText: label,
+            counterText: maxLength == null ? null : '',
             hintText: hintText,
-            prefixIcon: const Icon(Icons.search),
+            prefixIcon: showSearchIcon ? const Icon(Icons.search) : null,
             suffixIcon: value.text.isEmpty
                 ? null
                 : IconButton(
