@@ -368,7 +368,7 @@ class _CourseDraftFilesDialogState
             .watch(authControllerProvider)
             .hasPermission(RolePermission.uploadMaterials);
     final files = allowed ? ref.watch(_filesProvider(_page)) : null;
-    final compactUploadMenu =
+    final compact =
         MediaQuery.sizeOf(context).width < 500 ||
         MediaQuery.textScalerOf(context).scale(16) >= 24;
     final showAlternateUploads =
@@ -420,7 +420,7 @@ class _CourseDraftFilesDialogState
                       message: t.course_workspace.file_action_failed,
                       onRetry: () => ref.invalidate(_filesProvider(_page)),
                     ),
-                    data: _buildFiles,
+                    data: (rows) => _buildFiles(rows, compact: compact),
                   ) ??
                   Text(t.resource_errors.forbidden),
             ),
@@ -446,7 +446,7 @@ class _CourseDraftFilesDialogState
             label: Text(t.course_workspace.upload_draft_image),
           ),
         if (showAlternateUploads)
-          if (compactUploadMenu)
+          if (compact)
             PopupMenuButton<CourseDraftUploadKind>(
               enabled: !_saving,
               tooltip: t.academic.upload,
@@ -506,7 +506,10 @@ class _CourseDraftFilesDialogState
     },
   );
 
-  Widget _buildFiles(List<AcademicDraftFile> rows) => Column(
+  Widget _buildFiles(
+    List<AcademicDraftFile> rows, {
+    required bool compact,
+  }) => Column(
     children: [
       if (_saving) const LinearProgressIndicator(),
       Expanded(
@@ -532,6 +535,7 @@ class _CourseDraftFilesDialogState
                   final file = rows[index - (error == null ? 0 : 1)];
                   if (_selection.selecting) {
                     return CheckboxListTile(
+                      contentPadding: compact ? EdgeInsets.zero : null,
                       title: Text(file.title),
                       value: _selection.contains(file.id),
                       onChanged: _saving
@@ -545,6 +549,9 @@ class _CourseDraftFilesDialogState
                   final pdf = file.mime == 'application/pdf';
                   final text = AcademicDraftTextFormat.fromMime(file.mime);
                   return ListTile(
+                    contentPadding: compact ? EdgeInsets.zero : null,
+                    horizontalTitleGap: compact ? AppSpacing.sm : null,
+                    minLeadingWidth: compact ? 0 : null,
                     leading: Icon(switch (file.mime) {
                       'video/mp4' => Icons.video_file_outlined,
                       'application/pdf' => Icons.picture_as_pdf_outlined,
@@ -564,6 +571,13 @@ class _CourseDraftFilesDialogState
                     trailing: PopupMenuButton<_DraftFileAction>(
                       enabled: !_saving,
                       tooltip: t.navigation.more,
+                      style: compact
+                          ? const ButtonStyle(
+                              minimumSize: WidgetStatePropertyAll(
+                                Size.square(kMinInteractiveDimension),
+                              ),
+                            )
+                          : null,
                       onSelected: (action) => switch (action) {
                         _DraftFileAction.rename => _rename(file),
                         _DraftFileAction.move => _move(file),

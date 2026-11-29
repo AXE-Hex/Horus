@@ -498,6 +498,44 @@ void main() {
     );
   }
 
+  for (final (locale, scale) in [(AppLocale.ar, 1.0), (AppLocale.en, 2.0)]) {
+    testWidgets(
+      'draft file titles and menus fit a 320 px dialog in ${locale.name} at ${scale}x',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 760);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.runAsync(() => LocaleSettings.setLocale(locale));
+        addTearDown(() => LocaleSettings.setLocale(AppLocale.en));
+        const title = 'Laboratory image for the weekly seminar.webp';
+        await _openFolder(tester, (request) async {
+          expect(request.url.path, endsWith('/list_academic_draft_files'));
+          return response(request, [
+            {'id': 'image-1', 'title': title, 'mime_type': 'image/webp'},
+          ]);
+        }, textScale: scale);
+
+        final titleText = find.text(title);
+        await _waitFor(tester, titleText);
+        expect(tester.getSize(titleText).width, greaterThanOrEqualTo(100));
+        final fileMenu = find.descendant(
+          of: find.ancestor(of: titleText, matching: find.byType(ListTile)),
+          matching: find.byTooltip(t.navigation.more),
+        );
+        expect(
+          tester.getSize(fileMenu).shortestSide,
+          greaterThanOrEqualTo(kMinInteractiveDimension),
+        );
+        await tester.ensureVisible(fileMenu);
+        await tester.tap(fileMenu);
+        await tester.pumpAndSettle();
+        expect(find.text(t.course_workspace.download_material), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets(
     'private text remains readable at 320 px and closes on account change',
     (tester) async {
