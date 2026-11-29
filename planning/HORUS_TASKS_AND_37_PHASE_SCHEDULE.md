@@ -8621,6 +8621,7 @@ Remote verification checkpoint: run 41346205023 passed Repository Validation, We
 | AFM-VIDEO-TUS-RECOVERY-001 | VERIFIED_DONE | Storage discarded an unavailable partial transfer on an isolated fixture. After reloading, Chromium verified one replacement at byte zero and one ready private video. 819 Flutter tests passed. Native restart and automatic S3 expiry are separate. [Case](../docs/audits/academic_roles/cases/AFM-VIDEO-TUS-RECOVERY-001.md) |
 | AFM-DRAFT-SEARCH-001 | IN_PROGRESS | Private file and nested-folder search, sorting, retry and account isolation verified in Chromium and local tests. GitHub run `46158501833` passed. Hosted delivery and native acceptance remain open. [Case](../docs/audits/academic_roles/cases/AFM-DRAFT-SEARCH-001.md) |
 | QA-02-REALTIME-CI-001 | VERIFIED_DONE | 44 focused and 810 full Flutter checks passed. The private branch contains `4ba0702`. Run `46158501833` verified the fix and the full GitHub gate. [Case](../docs/audits/academic_roles/cases/QA-02-REALTIME-CI-001.md) |
+| QA-02-STARTUP-DEEP-LINK-001 | IN_PROGRESS | Chromium reproduced the redirect to Feed with a 5.2-second profile delay and then retained the authorized conversation. 93 route and Auth tests passed. Remote verification follows. [Case](../docs/audits/academic_roles/cases/QA-02-STARTUP-DEEP-LINK-001.md) |
 
 ### GitHub verification — browser video picker, 2026-11-28
 

@@ -1,49 +1,15 @@
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
-import 'package:horus/core/auth/auth_provider.dart';
-import 'package:horus/core/router/route_guard.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:horus/features/shared/presentation/widgets/animated_mesh_background.dart';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-
-class SplashScreen extends ConsumerStatefulWidget {
+class SplashScreen extends StatelessWidget {
   const SplashScreen({super.key});
 
   @override
-  ConsumerState<SplashScreen> createState() => _SplashScreenState();
-}
-
-class _SplashScreenState extends ConsumerState<SplashScreen> {
-  bool _animationFinished = false;
-
-  void _continueWhenReady() {
-    if (!mounted || !_animationFinished) return;
-    final auth = ref.read(authControllerProvider);
-    if (!auth.isLoading) {
-      context.go(
-        auth.isAuthenticated ? resolveInitialDestination(auth) : '/welcome',
-      );
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    Future.delayed(const Duration(milliseconds: 3500), () {
-      _animationFinished = true;
-      _continueWhenReady();
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
-    ref.listen(authControllerProvider, (_, next) {
-      if (!next.isLoading) _continueWhenReady();
-    });
     return Scaffold(
       body: Stack(
         children: [
