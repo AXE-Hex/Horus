@@ -540,9 +540,9 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get draft_pdf_size_error => 'اختر مستند PDF غير فارغ بحجم لا يتجاوز 5 ميغابايت.';
 	@override String get draft_pdf_format_error => 'اختر مستند PDF صالحًا.';
 	@override String get upload_draft_image => 'رفع صورة للمسودة';
-	@override String get choose_draft_image => 'اختر صورة PNG أو JPEG';
+	@override String get choose_draft_image => 'اختر PNG أو JPEG أو WebP ثابتة';
 	@override String get draft_image_size_error => 'اختر صورة غير فارغة بحجم لا يتجاوز 5 ميغابايت.';
-	@override String get draft_image_format_error => 'اختر صورة PNG أو JPEG صالحة.';
+	@override String get draft_image_format_error => 'اختر صورة PNG أو JPEG أو WebP ثابتة صالحة.';
 	@override String get folder_save_failed => 'تعذر إنشاء المجلد. تحقق من الاسم وحاول مجددًا.';
 	@override String get preview_image => 'معاينة الصورة';
 	@override String get preview_pdf => 'معاينة ملف PDF';
@@ -5040,9 +5040,9 @@ extension on TranslationsAr {
 			'course_workspace.draft_pdf_size_error' => 'اختر مستند PDF غير فارغ بحجم لا يتجاوز 5 ميغابايت.',
 			'course_workspace.draft_pdf_format_error' => 'اختر مستند PDF صالحًا.',
 			'course_workspace.upload_draft_image' => 'رفع صورة للمسودة',
-			'course_workspace.choose_draft_image' => 'اختر صورة PNG أو JPEG',
+			'course_workspace.choose_draft_image' => 'اختر PNG أو JPEG أو WebP ثابتة',
 			'course_workspace.draft_image_size_error' => 'اختر صورة غير فارغة بحجم لا يتجاوز 5 ميغابايت.',
-			'course_workspace.draft_image_format_error' => 'اختر صورة PNG أو JPEG صالحة.',
+			'course_workspace.draft_image_format_error' => 'اختر صورة PNG أو JPEG أو WebP ثابتة صالحة.',
 			'course_workspace.folder_save_failed' => 'تعذر إنشاء المجلد. تحقق من الاسم وحاول مجددًا.',
 			'course_workspace.preview_image' => 'معاينة الصورة',
 			'course_workspace.preview_pdf' => 'معاينة ملف PDF',

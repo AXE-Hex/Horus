@@ -92,3 +92,92 @@ export function validJpeg(bytes: Uint8Array): boolean {
   }
   return false;
 }
+
+// RIFF and bitstream headers are checked before private Storage receives a still WebP.
+export function validStaticWebp(bytes: Uint8Array): boolean {
+  if (bytes.length < 26) return false;
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const fourCC = (offset: number) =>
+    String.fromCharCode(...bytes.subarray(offset, offset + 4));
+  if (
+    fourCC(0) !== "RIFF" || fourCC(8) !== "WEBP" ||
+    view.getUint32(4, true) !== bytes.length - 8
+  ) return false;
+  let canvas: { width: number; height: number } | undefined;
+  let image: { width: number; height: number } | undefined;
+  const seen = new Set<string>();
+  let flags = 0;
+  for (let cursor = 12; cursor < bytes.length;) {
+    if (cursor + 8 > bytes.length) return false;
+    const chunk = fourCC(cursor);
+    const length = view.getUint32(cursor + 4, true);
+    const data = cursor + 8;
+    const end = data + length;
+    const next = end + (length % 2);
+    if (
+      seen.has(chunk) || next > bytes.length ||
+      (next !== end && bytes[end] !== 0)
+    ) return false;
+    seen.add(chunk);
+    if (chunk === "VP8X") {
+      if (cursor !== 12 || length !== 10) return false;
+      flags = bytes[data];
+      if (
+        (flags & 0xc3) !== 0 || bytes[data + 1] !== 0 ||
+        bytes[data + 2] !== 0 || bytes[data + 3] !== 0
+      ) return false;
+      const readDimension = (offset: number) =>
+        1 + bytes[offset] + (bytes[offset + 1] << 8) +
+        (bytes[offset + 2] << 16);
+      canvas = {
+        width: readDimension(data + 4),
+        height: readDimension(data + 7),
+      };
+      if (!pixelsAllowed(canvas.width, canvas.height)) return false;
+    } else if (chunk === "VP8L") {
+      if (image || seen.has("ALPH") || length <= 5 || bytes[data] !== 0x2f) {
+        return false;
+      }
+      const bits = view.getUint32(data + 1, true);
+      if ((bits >>> 29) !== 0) return false;
+      image = {
+        width: (bits & 0x3fff) + 1,
+        height: ((bits >>> 14) & 0x3fff) + 1,
+      };
+    } else if (chunk === "VP8 ") {
+      if (
+        image || length <= 10 || (bytes[data] & 1) !== 0 ||
+        bytes[data + 3] !== 0x9d || bytes[data + 4] !== 0x01 ||
+        bytes[data + 5] !== 0x2a
+      ) return false;
+      const frame = bytes[data] | (bytes[data + 1] << 8) |
+        (bytes[data + 2] << 16);
+      if ((frame >>> 5) === 0 || (frame >>> 5) > length - 10) return false;
+      image = {
+        width: view.getUint16(data + 6, true) & 0x3fff,
+        height: view.getUint16(data + 8, true) & 0x3fff,
+      };
+    } else if (chunk === "ALPH") {
+      if (!canvas || image || length < 2 || (flags & 0x10) === 0) return false;
+    } else if (chunk === "ICCP" || chunk === "EXIF" || chunk === "XMP ") {
+      if (!canvas || length === 0 || (chunk === "ICCP" && image)) return false;
+    } else {
+      return false;
+    }
+    cursor = next;
+  }
+  if (!image || !pixelsAllowed(image.width, image.height)) return false;
+  if (!canvas) return seen.size === 1;
+  if (canvas.width !== image.width || canvas.height !== image.height) {
+    return false;
+  }
+  for (
+    const [chunk, mask] of [["ICCP", 0x20], ["EXIF", 0x08], [
+      "XMP ",
+      0x04,
+    ]] as const
+  ) {
+    if (seen.has(chunk) !== ((flags & mask) !== 0)) return false;
+  }
+  return seen.has("VP8L") || seen.has("ALPH") === ((flags & 0x10) !== 0);
+}

@@ -161,7 +161,9 @@ class _CourseDraftUploadDialogState
     if (_text && mime == null) {
       return t.course_workspace.draft_text_format_error;
     }
-    if (!_pdf && !_text && mime != 'image/png' && mime != 'image/jpeg') {
+    if (!_pdf &&
+        !_text &&
+        !AcademicDraftFolderRepository.imageExtensions.containsKey(mime)) {
       return t.course_workspace.draft_image_format_error;
     }
     return _validSize(length) ? null : _smallFileSizeError;

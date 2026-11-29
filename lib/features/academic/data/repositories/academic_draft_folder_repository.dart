@@ -54,6 +54,11 @@ class AcademicDraftFolderRepository {
 
   static const pageSize = 50;
   static const maxBufferedUploadBytes = 5 * 1024 * 1024;
+  static const imageExtensions = {
+    'image/png': 'png',
+    'image/jpeg': 'jpg',
+    'image/webp': 'webp',
+  };
   static const _bucket = 'academic_drafts';
 
   Future<List<AcademicDraftFile>> listFiles({
@@ -404,6 +409,12 @@ class AcademicDraftFolderRepository {
 
   Future<Uri> downloadTextUrl(String fileId, AcademicDraftTextFormat format) =>
       _downloadUrl(fileId, format.extension);
+
+  Future<Uri> downloadImageUrl(String fileId, String mime) {
+    final extension = imageExtensions[mime];
+    if (extension == null) throw ArgumentError.value(mime, 'mime');
+    return _downloadUrl(fileId, extension);
+  }
 
   Future<Uri> _downloadUrl(String fileId, String extension) async {
     final url = await _fileUrl(fileId);

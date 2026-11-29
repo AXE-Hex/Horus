@@ -475,9 +475,9 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get draft_pdf_size_error => 'Wählen Sie eine PDF-Datei mit Inhalt und maximal 5 MB.';
 	@override String get draft_pdf_format_error => 'Wählen Sie ein gültiges PDF-Dokument.';
 	@override String get upload_draft_image => 'Entwurfsbild hochladen';
-	@override String get choose_draft_image => 'PNG oder JPEG auswählen';
+	@override String get choose_draft_image => 'PNG, JPEG oder statisches WebP auswählen';
 	@override String get draft_image_size_error => 'Wählen Sie ein Bild mit Inhalt und maximal 5 MB.';
-	@override String get draft_image_format_error => 'Wählen Sie ein gültiges PNG- oder JPEG-Bild.';
+	@override String get draft_image_format_error => 'Wählen Sie ein gültiges PNG-, JPEG- oder statisches WebP-Bild aus.';
 	@override String get folder_save_failed => 'Der Ordner konnte nicht erstellt werden. Prüfen Sie den Namen und versuchen Sie es erneut.';
 	@override String get preview_image => 'Bildvorschau';
 	@override String get preview_pdf => 'PDF-Vorschau';
@@ -4982,9 +4982,9 @@ extension on TranslationsDe {
 			'course_workspace.draft_pdf_size_error' => 'Wählen Sie eine PDF-Datei mit Inhalt und maximal 5 MB.',
 			'course_workspace.draft_pdf_format_error' => 'Wählen Sie ein gültiges PDF-Dokument.',
 			'course_workspace.upload_draft_image' => 'Entwurfsbild hochladen',
-			'course_workspace.choose_draft_image' => 'PNG oder JPEG auswählen',
+			'course_workspace.choose_draft_image' => 'PNG, JPEG oder statisches WebP auswählen',
 			'course_workspace.draft_image_size_error' => 'Wählen Sie ein Bild mit Inhalt und maximal 5 MB.',
-			'course_workspace.draft_image_format_error' => 'Wählen Sie ein gültiges PNG- oder JPEG-Bild.',
+			'course_workspace.draft_image_format_error' => 'Wählen Sie ein gültiges PNG-, JPEG- oder statisches WebP-Bild aus.',
 			'course_workspace.folder_save_failed' => 'Der Ordner konnte nicht erstellt werden. Prüfen Sie den Namen und versuchen Sie es erneut.',
 			'course_workspace.preview_image' => 'Bildvorschau',
 			'course_workspace.preview_pdf' => 'PDF-Vorschau',

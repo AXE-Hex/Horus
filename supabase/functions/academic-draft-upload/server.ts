@@ -1,4 +1,4 @@
-import { validJpeg, validPng } from "../_shared/image_content.ts";
+import { validJpeg, validPng, validStaticWebp } from "../_shared/image_content.ts";
 import { validPdfContainer } from "./pdf_content.ts";
 import { maxTextBytes, validTextContent } from "./text_content.ts";
 import { UploadFailure } from "./upload_failure.ts";
@@ -24,7 +24,7 @@ type Config = {
 };
 type Upload = { courseId: string; folderId: string; fileId: string; title: string };
 type TextMime = "text/plain" | "text/csv" | "text/markdown";
-type Mime = "image/png" | "image/jpeg" | "application/pdf" | TextMime;
+type Mime = "image/png" | "image/jpeg" | "image/webp" | "application/pdf" | TextMime;
 
 function isTextMime(value: string | null): value is TextMime {
   return value === "text/plain" || value === "text/csv" || value === "text/markdown";
@@ -84,7 +84,8 @@ async function inspectContent(request: Request): Promise<VerifiedContent> {
   const mime = request.headers.get("content-type");
   const text = isTextMime(mime);
   if (
-    !text && mime !== "image/png" && mime !== "image/jpeg" && mime !== "application/pdf"
+    !text && mime !== "image/png" && mime !== "image/jpeg" &&
+    mime !== "image/webp" && mime !== "application/pdf"
   ) {
     throw new UploadFailure(415, "image_format_unsupported");
   }
@@ -99,6 +100,8 @@ async function inspectContent(request: Request): Promise<VerifiedContent> {
     ? validPdfContainer(bytes)
     : mime === "image/png"
     ? validPng(bytes)
+    : mime === "image/webp"
+    ? validStaticWebp(bytes)
     : validJpeg(bytes);
   if (!valid) {
     throw new UploadFailure(

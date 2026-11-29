@@ -475,9 +475,9 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get draft_pdf_size_error => '请选择不超过 5 MB 的非空 PDF 文件。';
 	@override String get draft_pdf_format_error => '请选择有效的 PDF 文档。';
 	@override String get upload_draft_image => '上传草稿图片';
-	@override String get choose_draft_image => '选择 PNG 或 JPEG';
+	@override String get choose_draft_image => '选择 PNG、JPEG 或静态 WebP';
 	@override String get draft_image_size_error => '请选择不超过 5 MB 的非空图片。';
-	@override String get draft_image_format_error => '请选择有效的 PNG 或 JPEG 图片。';
+	@override String get draft_image_format_error => '请选择有效的 PNG、JPEG 或静态 WebP 图像。';
 	@override String get folder_save_failed => '无法创建文件夹。请检查名称后重试。';
 	@override String get preview_image => '预览图片';
 	@override String get preview_pdf => '预览 PDF';
@@ -4982,9 +4982,9 @@ extension on TranslationsZh {
 			'course_workspace.draft_pdf_size_error' => '请选择不超过 5 MB 的非空 PDF 文件。',
 			'course_workspace.draft_pdf_format_error' => '请选择有效的 PDF 文档。',
 			'course_workspace.upload_draft_image' => '上传草稿图片',
-			'course_workspace.choose_draft_image' => '选择 PNG 或 JPEG',
+			'course_workspace.choose_draft_image' => '选择 PNG、JPEG 或静态 WebP',
 			'course_workspace.draft_image_size_error' => '请选择不超过 5 MB 的非空图片。',
-			'course_workspace.draft_image_format_error' => '请选择有效的 PNG 或 JPEG 图片。',
+			'course_workspace.draft_image_format_error' => '请选择有效的 PNG、JPEG 或静态 WebP 图像。',
 			'course_workspace.folder_save_failed' => '无法创建文件夹。请检查名称后重试。',
 			'course_workspace.preview_image' => '预览图片',
 			'course_workspace.preview_pdf' => '预览 PDF',

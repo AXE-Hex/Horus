@@ -1133,14 +1133,14 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Upload draft image'
 	String get upload_draft_image => 'Upload draft image';
 
-	/// en: 'Choose PNG or JPEG'
-	String get choose_draft_image => 'Choose PNG or JPEG';
+	/// en: 'Choose PNG, JPEG or still WebP'
+	String get choose_draft_image => 'Choose PNG, JPEG or still WebP';
 
 	/// en: 'Select a nonempty image of at most 5 MB.'
 	String get draft_image_size_error => 'Select a nonempty image of at most 5 MB.';
 
-	/// en: 'Select a valid PNG or JPEG image.'
-	String get draft_image_format_error => 'Select a valid PNG or JPEG image.';
+	/// en: 'Select a valid PNG, JPEG or still WebP image.'
+	String get draft_image_format_error => 'Select a valid PNG, JPEG or still WebP image.';
 
 	/// en: 'Unable to create the folder. Check the name and try again.'
 	String get folder_save_failed => 'Unable to create the folder. Check the name and try again.';
@@ -9640,9 +9640,9 @@ extension on Translations {
 			'course_workspace.draft_pdf_size_error' => 'Select a nonempty PDF of at most 5 MB.',
 			'course_workspace.draft_pdf_format_error' => 'Choose a valid PDF document.',
 			'course_workspace.upload_draft_image' => 'Upload draft image',
-			'course_workspace.choose_draft_image' => 'Choose PNG or JPEG',
+			'course_workspace.choose_draft_image' => 'Choose PNG, JPEG or still WebP',
 			'course_workspace.draft_image_size_error' => 'Select a nonempty image of at most 5 MB.',
-			'course_workspace.draft_image_format_error' => 'Select a valid PNG or JPEG image.',
+			'course_workspace.draft_image_format_error' => 'Select a valid PNG, JPEG or still WebP image.',
 			'course_workspace.folder_save_failed' => 'Unable to create the folder. Check the name and try again.',
 			'course_workspace.preview_image' => 'Preview image',
 			'course_workspace.preview_pdf' => 'Preview PDF',
