@@ -9,3 +9,14 @@
 - نجحت 93 حالة Flutter في `flutter test --no-pub test/core/router test/core/auth --reporter expanded`. نجح تحليل الملفين وبناء Flutter Web للإصدار. لا توجد تغييرات في قاعدة البيانات أو منطق صلاحيات حسابات المستخدمين.
 - [قبل الإصلاح](../evidence/QA-02-STARTUP-DEEP-LINK-001/synthetic-conversation-startup-before.png) و[بعد الإصلاح](../evidence/QA-02-STARTUP-DEEP-LINK-001/synthetic-conversation-startup-after.png).
 - نطاق التسليم: المصدر المراجع على الفرع الخاص `feat/messaging-presence-media-ci`. يُدون وصوله ونتيجة تشغيل CI المطابق بعد التحقق منهما.
+
+## متابعة اختبارات بدء التطبيق
+
+نجحت مهمة `Backend and Browser Integration` في [التشغيل 46219422171](https://github.com/AXE-Hex/Horus/actions/runs/46219422171) عند المصدر `b857f0a`. فشلت سبع حالات في `startup_identity_test.dart` لأن موجه الاختبار القديم اعتمد على انتقال تنفذه شاشة البداية، ولم يستدع حارس التوجيه المعتمد.
+
+يستخدم الاختبار الآن `redirectForAuthState` مع تحديث حالة الهوية من الانتظار إلى الجاهزية. يظل عرض البداية ظاهرًا بعد أربع ثوانٍ أثناء الانتظار، ثم يتحقق الاختبار من المسار الفعلي ومن عرض الوجهة لكل حالة. ظلت التوقعات السبعة كما هي، وحُفظت تعديلات Digital ID المحلية خارج نطاق الالتزام.
+
+- `flutter test --no-pub --reporter expanded test/features/auth test/core/router` — نجحت 119 حالة.
+- `flutter analyze --no-pub` — لا توجد ملاحظات.
+- `flutter test --no-pub --coverage --reporter expanded` — نجحت 834 حالة، مع ثلاث حالات متخطاة وفق إعداد الاختبارات الحالي.
+- تغيير خاص بالاختبارات. لا يتطلب ترحيلًا أو نشرًا على Supabase.

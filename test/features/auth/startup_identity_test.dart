@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/models/profile_model.dart';
+import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/splash/presentation/screens/splash_screen.dart';
 import 'package:horus/features/students/presentation/screens/digital_id_screen.dart';
@@ -111,10 +112,17 @@ void main() {
     ),
     ('banned', fixtureAuth(banned: true), '/access-pending'),
   ]) {
-    testWidgets('pre-EDIT startup routes ${scenario.$1}', (tester) async {
+    testWidgets('startup routes ${scenario.$1} after identity loads', (
+      tester,
+    ) async {
       LocaleSettings.setLocale(AppLocale.en);
+      final auth = ValueNotifier(scenario.$2.copyWith(isLoading: true));
+      addTearDown(auth.dispose);
       final router = GoRouter(
         initialLocation: '/splash',
+        refreshListenable: auth,
+        redirect: (_, state) =>
+            redirectForAuthState(state.uri.toString(), auth.value),
         routes: [
           GoRoute(path: '/splash', builder: (_, _) => const SplashScreen()),
           for (final route in [
@@ -134,26 +142,19 @@ void main() {
             ),
         ],
       );
+      addTearDown(router.dispose);
       await tester.pumpWidget(
-        TranslationProvider(
-          child: ProviderScope(
-            overrides: [
-              authControllerProvider.overrideWith(
-                () => FixtureAuth(scenario.$2),
-              ),
-            ],
-            child: MaterialApp.router(routerConfig: router),
-          ),
-        ),
+        TranslationProvider(child: MaterialApp.router(routerConfig: router)),
       );
-      await tester.pump(const Duration(seconds: 3));
+      await tester.pump(const Duration(seconds: 4));
       expect(find.byType(SplashScreen), findsOneWidget);
-      await tester.pump(const Duration(milliseconds: 500));
-      await tester.pump();
-      await tester.pump(const Duration(seconds: 3));
+      expect(router.routeInformationProvider.value.uri.path, '/splash');
+
+      auth.value = scenario.$2;
+      await tester.pumpAndSettle();
+      expect(router.routeInformationProvider.value.uri.path, scenario.$3);
       expect(find.text(scenario.$3), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
-      router.dispose();
     });
   }
 
