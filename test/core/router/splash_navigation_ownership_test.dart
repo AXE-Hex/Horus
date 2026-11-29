@@ -10,20 +10,22 @@ import 'package:horus/features/splash/presentation/screens/splash_screen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
 class _RestoringAuth extends AuthController {
+  final _restoredUser = const User(
+    id: 'owner',
+    appMetadata: {},
+    userMetadata: {},
+    aud: 'authenticated',
+    createdAt: '2026-01-01',
+  );
+
   @override
-  AuthState build() => const AuthState(isLoading: true);
+  AuthState build() => AuthState(user: _restoredUser, isLoading: true);
 
   void restore() {
     state = AuthState(
-      user: const User(
-        id: 'owner',
-        appMetadata: {},
-        userMetadata: {},
-        aud: 'authenticated',
-        createdAt: '2026-01-01',
-      ),
+      user: _restoredUser,
       profile: ProfileModel(
-        id: 'owner',
+        id: _restoredUser.id,
         email: 'owner@example.invalid',
         fullName: 'Synthetic owner',
         roles: const [UserRole.student],
