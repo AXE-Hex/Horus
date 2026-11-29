@@ -20,3 +20,8 @@
 - نجحت 99 حالة في الحزمة المركزة للفرع. اجتاز مجلد العمل 1,208 اختبارات Flutter وثلاث حالات متخطاة. نجح تحليل Flutter وCustom Lint ومدقق موارد التصميم وبناء Web للإصدار.
 - [قبل منع التكرار](../evidence/QA-19-TA-ASSIGNMENT-001/manage_tas_768_en_light_duplicate_before.png)، [الحوار بعد الإصلاح](../evidence/QA-19-TA-ASSIGNMENT-001/manage_tas_768_en_light_duplicate_after.png)، [طلب قيد التنفيذ](../evidence/QA-19-TA-ASSIGNMENT-001/manage_tas_768_en_light_assign_pending.png)، [قائمة الإسناد بعد الترجمة](../evidence/QA-19-TA-ASSIGNMENT-001/manage_tas_768_en_light_localized_after.png).
 - الاختبار الفعلي لهذه الحالة على الويب. يتطلب التحقق من نطاق أهلية المرشح في جميع الأقسام والبيئات تغطية مستقلة. يظل التحقق عبر GitHub للنسخة نفسها منفصلًا عن القبول المحلي.
+
+## تحقق GitHub
+
+- شغّل [GitHub Actions 46264417329](https://github.com/AXE-Hex/Horus/actions/runs/46264417329) على `43048f2f7938c7bb919fe6a58f7fa4a24f48244d`. نجح تدقيق المستودع والفحص الأمني، ونجحت 846 حالة Flutter مع ثلاث حالات متخطاة، و1,240 تأكيد SQL في 40 مجموعة، و29 حالة Auth/API. اكتمل بناء Web وAndroid ونجحت خطوات التحقق في المتصفح.
+- فشل تخزين مخرجات Flutter وWeb وAndroid والخادم بسبب حصة GitHub Actions للملفات المرفقة. أخفقت البوابة الإلزامية في التشغيل نفسه. بقيت الحالة `IN_PROGRESS`.
