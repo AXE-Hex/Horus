@@ -161,11 +161,14 @@ class HorusAuthLayout extends StatelessWidget {
         ],
       ),
       const SizedBox(height: AppSpacing.xl),
-      Text(
-        title,
-        style: theme.textTheme.titleLarge?.copyWith(
-          fontWeight: FontWeight.w700,
-          height: 1.4,
+      Semantics(
+        header: true,
+        child: Text(
+          title,
+          style: theme.textTheme.titleLarge?.copyWith(
+            fontWeight: FontWeight.w700,
+            height: 1.4,
+          ),
         ),
       ),
       const SizedBox(height: AppSpacing.sm),

@@ -30,14 +30,15 @@ class AppButton extends StatelessWidget {
         ? theme.colorScheme.error
         : theme.colorScheme.primary;
     final child = isLoading
-        ? SizedBox(
-            width: 20,
-            height: 20,
-            child: CircularProgressIndicator(
-              strokeWidth: 2,
-              color: variant == AppButtonVariant.primary
-                  ? theme.colorScheme.onPrimary
-                  : foreground,
+        ? Semantics(
+            label: text,
+            child: SizedBox(
+              width: 20,
+              height: 20,
+              child: CircularProgressIndicator(
+                strokeWidth: 2,
+                color: theme.colorScheme.onSurface,
+              ),
             ),
           )
         : Row(
@@ -48,17 +49,7 @@ class AppButton extends StatelessWidget {
                 icon!,
                 const SizedBox(width: AppSpacing.sm),
               ],
-              Flexible(
-                child: Text(
-                  text,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: variant == AppButtonVariant.primary
-                        ? theme.colorScheme.onPrimary
-                        : foreground,
-                  ),
-                ),
-              ),
+              Flexible(child: Text(text, textAlign: TextAlign.center)),
             ],
           );
     final minimumSize = Size(
@@ -75,11 +66,19 @@ class AppButton extends StatelessWidget {
       AppButtonVariant.secondary ||
       AppButtonVariant.destructive => OutlinedButton(
         onPressed: isLoading ? null : onPressed,
-        style: OutlinedButton.styleFrom(
-          minimumSize: minimumSize,
-          foregroundColor: foreground,
-          side: BorderSide(color: foreground),
-        ),
+        style:
+            OutlinedButton.styleFrom(
+              minimumSize: minimumSize,
+              foregroundColor: foreground,
+            ).copyWith(
+              side: WidgetStateProperty.resolveWith(
+                (states) => BorderSide(
+                  color: states.contains(WidgetState.disabled)
+                      ? theme.colorScheme.outlineVariant
+                      : foreground,
+                ),
+              ),
+            ),
         child: child,
       ),
       AppButtonVariant.tertiary => TextButton(
