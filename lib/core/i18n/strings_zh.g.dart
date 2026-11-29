@@ -464,6 +464,13 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get draft_sort_size => '文件大小';
 	@override String get draft_sort_type => '文件类型';
 	@override String get upload_draft_pdf => '上传 PDF 草稿';
+	@override String get upload_draft_text => '上传文本文档';
+	@override String get choose_draft_text => '选择 TXT、CSV 或 Markdown';
+	@override String get draft_text_format_error => '请选择采用 UTF-8 编码的有效 TXT、CSV 或 Markdown 文档。';
+	@override String get draft_text_size_error => '文本文档不得超过 512 KB。';
+	@override String get preview_draft_text => '预览文本文档';
+	@override String get draft_text_preview_truncated => '此处显示文档开头。请下载文档查看其余内容。';
+	@override String get draft_text_preview_empty => '此预览中没有可见文本。';
 	@override String get choose_draft_pdf => '选择 PDF';
 	@override String get draft_pdf_size_error => '请选择不超过 5 MB 的非空 PDF 文件。';
 	@override String get draft_pdf_format_error => '请选择有效的 PDF 文档。';
@@ -4964,6 +4971,13 @@ extension on TranslationsZh {
 			'course_workspace.draft_sort_size' => '文件大小',
 			'course_workspace.draft_sort_type' => '文件类型',
 			'course_workspace.upload_draft_pdf' => '上传 PDF 草稿',
+			'course_workspace.upload_draft_text' => '上传文本文档',
+			'course_workspace.choose_draft_text' => '选择 TXT、CSV 或 Markdown',
+			'course_workspace.draft_text_format_error' => '请选择采用 UTF-8 编码的有效 TXT、CSV 或 Markdown 文档。',
+			'course_workspace.draft_text_size_error' => '文本文档不得超过 512 KB。',
+			'course_workspace.preview_draft_text' => '预览文本文档',
+			'course_workspace.draft_text_preview_truncated' => '此处显示文档开头。请下载文档查看其余内容。',
+			'course_workspace.draft_text_preview_empty' => '此预览中没有可见文本。',
 			'course_workspace.choose_draft_pdf' => '选择 PDF',
 			'course_workspace.draft_pdf_size_error' => '请选择不超过 5 MB 的非空 PDF 文件。',
 			'course_workspace.draft_pdf_format_error' => '请选择有效的 PDF 文档。',
@@ -4999,6 +5013,8 @@ extension on TranslationsZh {
 			'course_workspace.groups' => '小组与班级',
 			'course_workspace.not_available' => '此课程区域在当前版本中不可用。',
 			'course_workspace.access_denied' => '课程不可用，或您没有访问权限。',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.no_announcements' => '此课程暂无公告。',
 			'course_workspace.no_materials' => '此课程暂无资料。',
 			'course_workspace.no_schedule' => '本学期没有安排课程会议。',
@@ -5006,8 +5022,6 @@ extension on TranslationsZh {
 			'course_workspace.upload_material' => '上传资料',
 			'course_workspace.legacy_scope_notice' => '这些现有管理页面使用您的教学档案范围，尚未按此课程筛选记录。',
 			'course_workspace.registered_section' => '我已注册的小组和班级',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.exam_midterm' => '期中考试',
 			'course_workspace.exam_final' => '期末考试',
 			'course_workspace.exam_quiz' => '测验',
@@ -5513,6 +5527,8 @@ extension on TranslationsZh {
 			'academic.quiz_1' => '测验 1',
 			'academic.shared_files' => '共享文件',
 			'academic.specialization_projects' => '专业化项目',
+			_ => null,
+		} ?? switch (path) {
 			'academic.sophomore' => '大二',
 			'academic.spring_2024' => '2024 年春季',
 			'academic.summer_2024' => '2024 年夏季',
@@ -5520,8 +5536,6 @@ extension on TranslationsZh {
 			'academic.students' => '学生',
 			'academic.start_by_adding_the_first_ta_f' => '首先为您的课程添加第一个助教',
 			'academic.ta_team_chat' => '助教团队聊天',
-			_ => null,
-		} ?? switch (path) {
 			'academic.total_students' => '学生总数',
 			'academic.upload_files' => '上传文件',
 			'academic.upload_new_file' => '上传新文件',
@@ -6027,6 +6041,8 @@ extension on TranslationsZh {
 			'extracted.profile_photo_updated' => '头像已更新。',
 			'extracted.remove_stafffullname_from_this_department' => ({required Object staff_fullName}) => '将${staff_fullName}从该部门中删除？',
 			'extracted.delete_role_rolenameen_this_cannot_be_undone' => ({required Object role_nameEn}) => '删除“${role_nameEn}”？此操作无法撤消。',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.verify_userfullname' => ({required Object user_fullName}) => '验证${user_fullName}',
 			'extracted.remove_verification_from_userfullname' => ({required Object user_fullName}) => '从${user_fullName}中删除验证？',
 			'extracted.ban_userfullname_they_will_lose_system_access' => ({required Object user_fullName}) => '禁止${user_fullName}？他们将失去系统访问权限。',
@@ -6034,8 +6050,6 @@ extension on TranslationsZh {
 			'extracted.permanently_delete_userfullname_this_cannot_be_undone' => ({required Object user_fullName}) => '永久删除${user_fullName}？这无法撤销！',
 			'extracted.deactivate_userfullname' => ({required Object user_fullName}) => '停用${user_fullName}',
 			'extracted.mmm_dd_yyyy' => 'MMM dd, yyyy',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.no_projects_available_yet' => 'No projects available yet',
 			'extracted.details' => 'Details',
 			'extracted.completed' => 'Completed',
@@ -6541,6 +6555,8 @@ extension on TranslationsZh {
 			'reference_copy.colleges.pt.about.mission_ar' => 'إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.',
 			'reference_copy.colleges.pt.about.mission_en' => 'Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.',
 			'reference_copy.colleges.pt.about.goals_ar.0' => 'تطوير برامج التأهيل الرياضي',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pt.about.goals_ar.1' => 'تعزيز دور العيادات الخارجية',
 			'reference_copy.colleges.pt.about.goals_ar.2' => 'الارتقاء بالبحث العلمي الإكلينيكي',
 			'reference_copy.colleges.pt.about.goals_en.0' => 'Develop sports rehabilitation programs',
@@ -6548,8 +6564,6 @@ extension on TranslationsZh {
 			'reference_copy.colleges.pt.about.goals_en.2' => 'Raise the level of clinical scientific research',
 			'reference_copy.colleges.pt.departments_ar.0' => 'قسم الميكانيكا الحيوية',
 			'reference_copy.colleges.pt.departments_ar.1' => 'قسم العلاج الطبيعي لأمراض العظام',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.pt.departments_ar.2' => 'قسم العلاج الطبيعي للأعصاب',
 			'reference_copy.colleges.pt.departments_en.0' => 'Biomechanics',
 			'reference_copy.colleges.pt.departments_en.1' => 'Orthopedic PT',

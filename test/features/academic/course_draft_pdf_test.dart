@@ -12,6 +12,7 @@ import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
+import 'package:horus/features/academic/domain/academic_draft_text_format.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_files_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_folders_dialog.dart';
 import 'package:http/http.dart' as http;
@@ -52,11 +53,36 @@ class _PdfActor extends AuthController {
   );
 }
 
+class _TextDraftRepository extends AcademicDraftFolderRepository {
+  _TextDraftRepository(super.client, {this.failOnce = false});
+
+  final bool failOnce;
+  int _requests = 0;
+
+  @override
+  Future<({String text, bool truncated})> previewText(
+    String fileId, {
+    required AcademicDraftTextFormat format,
+    required http.Client transport,
+    required bool Function() isCurrent,
+  }) async {
+    expect(fileId, 'text-1');
+    expect(format, AcademicDraftTextFormat.markdown);
+    expect(isCurrent(), isTrue);
+    if (failOnce) {
+      if (_requests++ == 0) throw StateError('Fixture preview unavailable');
+      return (text: ' \n', truncated: false);
+    }
+    return (text: '<b>عرض النص</b>', truncated: true);
+  }
+}
+
 Future<_PdfActor> _openFolder(
   WidgetTester tester,
   Future<http.Response> Function(http.Request) handler, {
   bool findFolders = false,
   double textScale = 1,
+  AcademicDraftFolderRepository Function(SupabaseClient)? repository,
 }) async {
   final client = (await tester.runAsync(
     () async => SupabaseClient(
@@ -74,7 +100,7 @@ Future<_PdfActor> _openFolder(
         overrides: [
           authControllerProvider.overrideWith(() => actor),
           academicDraftFolderRepositoryProvider.overrideWithValue(
-            AcademicDraftFolderRepository(client),
+            repository?.call(client) ?? AcademicDraftFolderRepository(client),
           ),
         ],
         child: MaterialApp(
@@ -466,4 +492,103 @@ void main() {
       },
     );
   }
+
+  testWidgets(
+    'private text remains readable at 320 px and closes on account change',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 760);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.ar));
+      final actor = await _openFolder(
+        tester,
+        (request) async {
+          expect(request.url.path, endsWith('/list_academic_draft_files'));
+          return response(request, [
+            {
+              'id': 'text-1',
+              'title': 'مستند للاختبار',
+              'mime_type': 'text/markdown',
+            },
+          ]);
+        },
+        textScale: 2,
+        repository: _TextDraftRepository.new,
+      );
+      final row = find.widgetWithText(ListTile, 'مستند للاختبار');
+      await _waitFor(tester, row);
+      await tester.tap(find.byTooltip(t.academic.upload));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.course_workspace.upload_draft_text));
+      await tester.pumpAndSettle();
+      expect(find.text(t.course_workspace.choose_draft_text), findsOneWidget);
+      await tester.tap(find.text(t.shared.cancel));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(row);
+      await tester.pumpAndSettle();
+      final rowTitle = find.text('مستند للاختبار');
+      await tester.ensureVisible(rowTitle);
+      await tester.pumpAndSettle();
+      await tester.tap(rowTitle.hitTestable());
+      await _waitFor(tester, find.text('<b>عرض النص</b>'));
+      expect(
+        find.text(t.course_workspace.draft_text_preview_truncated),
+        findsOneWidget,
+      );
+      expect(
+        find.byTooltip(t.course_workspace.download_material),
+        findsOneWidget,
+      );
+      expect(
+        Directionality.of(tester.element(find.text('<b>عرض النص</b>'))),
+        TextDirection.rtl,
+      );
+      expect(
+        tester.widget<Text>(find.text('<b>عرض النص</b>')).textDirection,
+        TextDirection.ltr,
+      );
+      expect(tester.takeException(), isNull);
+      actor.changeAccount();
+      await tester.pumpAndSettle();
+      expect(find.text('<b>عرض النص</b>'), findsNothing);
+      expect(find.text('مستند للاختبار'), findsNothing);
+      expect(
+        find.byTooltip(t.course_workspace.download_material),
+        findsNothing,
+      );
+    },
+  );
+
+  testWidgets(
+    'text preview offers retry and identifies a whitespace-only document',
+    (tester) async {
+      LocaleSettings.setLocaleSync(AppLocale.en);
+      await _openFolder(tester, (request) async {
+        expect(request.url.path, endsWith('/list_academic_draft_files'));
+        return response(request, [
+          {
+            'id': 'text-1',
+            'title': 'Text fixture',
+            'mime_type': 'text/markdown',
+          },
+        ]);
+      }, repository: (client) => _TextDraftRepository(client, failOnce: true));
+      final title = find.text('Text fixture');
+      await _waitFor(tester, title);
+      await tester.tap(title);
+      final retry = find.text(t.shared.retry);
+      await _waitFor(tester, retry);
+      await tester.tap(retry);
+      await _waitFor(
+        tester,
+        find.text(t.course_workspace.draft_text_preview_empty),
+      );
+      expect(
+        find.byTooltip(t.course_workspace.download_material),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

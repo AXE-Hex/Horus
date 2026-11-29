@@ -529,6 +529,13 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get draft_sort_size => 'حجم الملف';
 	@override String get draft_sort_type => 'نوع الملف';
 	@override String get upload_draft_pdf => 'رفع PDF للمسودة';
+	@override String get upload_draft_text => 'رفع مستند نصي';
+	@override String get choose_draft_text => 'اختر ملف TXT أو CSV أو Markdown';
+	@override String get draft_text_format_error => 'اختر مستند TXT أو CSV أو Markdown صالحًا بترميز UTF-8.';
+	@override String get draft_text_size_error => 'يجب ألا يزيد حجم المستند النصي عن 512 كيلوبايت.';
+	@override String get preview_draft_text => 'معاينة المستند النصي';
+	@override String get draft_text_preview_truncated => 'تُعرض بداية المستند. نزّله لقراءة الباقي.';
+	@override String get draft_text_preview_empty => 'لا تحتوي هذه المعاينة على نص مرئي.';
 	@override String get choose_draft_pdf => 'اختر مستند PDF';
 	@override String get draft_pdf_size_error => 'اختر مستند PDF غير فارغ بحجم لا يتجاوز 5 ميغابايت.';
 	@override String get draft_pdf_format_error => 'اختر مستند PDF صالحًا.';
@@ -5022,6 +5029,13 @@ extension on TranslationsAr {
 			'course_workspace.draft_sort_size' => 'حجم الملف',
 			'course_workspace.draft_sort_type' => 'نوع الملف',
 			'course_workspace.upload_draft_pdf' => 'رفع PDF للمسودة',
+			'course_workspace.upload_draft_text' => 'رفع مستند نصي',
+			'course_workspace.choose_draft_text' => 'اختر ملف TXT أو CSV أو Markdown',
+			'course_workspace.draft_text_format_error' => 'اختر مستند TXT أو CSV أو Markdown صالحًا بترميز UTF-8.',
+			'course_workspace.draft_text_size_error' => 'يجب ألا يزيد حجم المستند النصي عن 512 كيلوبايت.',
+			'course_workspace.preview_draft_text' => 'معاينة المستند النصي',
+			'course_workspace.draft_text_preview_truncated' => 'تُعرض بداية المستند. نزّله لقراءة الباقي.',
+			'course_workspace.draft_text_preview_empty' => 'لا تحتوي هذه المعاينة على نص مرئي.',
 			'course_workspace.choose_draft_pdf' => 'اختر مستند PDF',
 			'course_workspace.draft_pdf_size_error' => 'اختر مستند PDF غير فارغ بحجم لا يتجاوز 5 ميغابايت.',
 			'course_workspace.draft_pdf_format_error' => 'اختر مستند PDF صالحًا.',
@@ -5513,6 +5527,8 @@ extension on TranslationsAr {
 			'extracted.soft_delete' => 'تعطيل الحساب',
 			'extracted.permanently_delete_userfullname_this_cannot_be_undone' => ({required Object user_fullName}) => 'هل أنت متأكد من حذف ${user_fullName} نهائياً؟ لا يمكن التراجع!',
 			'extracted.deactivate_userfullname' => ({required Object user_fullName}) => 'هل تريد تعطيل حساب ${user_fullName}؟',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.institution' => 'الكلية والقسم',
 			'extracted.select_college' => 'اختر الكلية',
 			'extracted.college_is_required' => 'الكلية مطلوبة',
@@ -5520,8 +5536,6 @@ extension on TranslationsAr {
 			'extracted.department_is_required' => 'القسم مطلوب',
 			'extracted.out_of_max' => ({required Object max}) => 'من ${max}',
 			'extracted.exceeding' => 'متفوق',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.top_5' => 'أفضل 5%',
 			'extracted.total' => 'المجموع',
 			'extracted.grade' => 'التقدير',
@@ -6027,6 +6041,8 @@ extension on TranslationsAr {
 			'students.digital_id_title' => 'بطاقة الهوية الرقمية',
 			'students.department' => 'قسم',
 			'students.student_id' => 'معرف الطالب',
+			_ => null,
+		} ?? switch (path) {
 			'students.college' => 'كلية',
 			'students.level' => 'مستوى',
 			'students.gpa' => 'المعدل التراكمي',
@@ -6034,8 +6050,6 @@ extension on TranslationsAr {
 			'students.credits' => 'الاعتمادات',
 			'students.verified' => 'تم التحقق منه',
 			'students.download_id' => 'تحميل معرف',
-			_ => null,
-		} ?? switch (path) {
 			'students.share_id' => 'معرف المشاركة',
 			'students.qr_code' => 'رمز الاستجابة السريعة',
 			'students.scan_to_verify' => 'مسح للتحقق',
@@ -6541,6 +6555,8 @@ extension on TranslationsAr {
 			'reference_copy.colleges.pt.about.mission_ar' => 'إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.',
 			'reference_copy.colleges.pt.about.mission_en' => 'Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.',
 			'reference_copy.colleges.pt.about.goals_ar.0' => 'تطوير برامج التأهيل الرياضي',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pt.about.goals_ar.1' => 'تعزيز دور العيادات الخارجية',
 			'reference_copy.colleges.pt.about.goals_ar.2' => 'الارتقاء بالبحث العلمي الإكلينيكي',
 			'reference_copy.colleges.pt.about.goals_en.0' => 'Develop sports rehabilitation programs',
@@ -6548,8 +6564,6 @@ extension on TranslationsAr {
 			'reference_copy.colleges.pt.about.goals_en.2' => 'Raise the level of clinical scientific research',
 			'reference_copy.colleges.pt.departments_ar.0' => 'قسم الميكانيكا الحيوية',
 			'reference_copy.colleges.pt.departments_ar.1' => 'قسم العلاج الطبيعي لأمراض العظام',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.pt.departments_ar.2' => 'قسم العلاج الطبيعي للأعصاب',
 			'reference_copy.colleges.pt.departments_en.0' => 'Biomechanics',
 			'reference_copy.colleges.pt.departments_en.1' => 'Orthopedic PT',

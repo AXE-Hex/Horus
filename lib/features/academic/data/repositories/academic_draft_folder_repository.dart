@@ -8,6 +8,7 @@ import 'package:horus/core/data/db_row.dart';
 import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/features/academic/domain/academic_draft_text_format.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -101,13 +102,14 @@ class AcademicDraftFolderRepository {
   }
 
   Future<void> uploadFile(AcademicDraftFileUpload upload) async {
-    final pdf = upload.mime == 'application/pdf';
-    if (upload.bytes.isEmpty || upload.bytes.length > maxBufferedUploadBytes) {
+    final text = AcademicDraftTextFormat.fromMime(upload.mime) != null;
+    final limit = text
+        ? AcademicDraftTextFormat.maxBytes
+        : maxBufferedUploadBytes;
+    if (upload.bytes.isEmpty || upload.bytes.length > limit) {
       throw ValidationException(
         code: 'ACADEMIC-DRAFT-SIZE',
-        message: pdf
-            ? t.course_workspace.draft_pdf_size_error
-            : t.course_workspace.draft_image_size_error,
+        message: _draftFileSizeError(upload.mime),
       );
     }
     final abort = Completer<void>();
@@ -134,7 +136,10 @@ class AcademicDraftFolderRepository {
         throw const FormatException('Unexpected academic draft upload receipt');
       }
     } on FunctionException catch (error, stackTrace) {
-      Error.throwWithStackTrace(_uploadError(error, pdf: pdf), stackTrace);
+      Error.throwWithStackTrace(
+        _uploadError(error, mime: upload.mime),
+        stackTrace,
+      );
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     } finally {
@@ -291,11 +296,61 @@ class AcademicDraftFolderRepository {
     required http.Client transport,
     required bool Function() isCurrent,
   }) async {
+    final data = await _previewBytes(
+      fileId,
+      mime: 'application/pdf',
+      limit: maxBufferedUploadBytes,
+      errorMessage: t.course_workspace.pdf_preview_error,
+      transport: transport,
+      isCurrent: isCurrent,
+    );
+    if (data.length < 5 ||
+        data[0] != 0x25 ||
+        data[1] != 0x50 ||
+        data[2] != 0x44 ||
+        data[3] != 0x46 ||
+        data[4] != 0x2d) {
+      throw ValidationException(
+        code: 'DRAFT-PDF-CONTENT',
+        message: t.course_workspace.pdf_preview_error,
+      );
+    }
+    return data;
+  }
+
+  Future<({String text, bool truncated})> previewText(
+    String fileId, {
+    required AcademicDraftTextFormat format,
+    required http.Client transport,
+    required bool Function() isCurrent,
+  }) async {
+    final bytes = await _previewBytes(
+      fileId,
+      mime: format.mime,
+      limit: AcademicDraftTextFormat.maxBytes,
+      errorMessage: t.course_workspace.file_action_failed,
+      transport: transport,
+      isCurrent: isCurrent,
+    );
+    final content = utf8.decode(bytes);
+    final preview = content.runes.take(8192).toList(growable: false);
+    final text = String.fromCharCodes(preview);
+    return (text: text, truncated: text.length < content.length);
+  }
+
+  Future<Uint8List> _previewBytes(
+    String fileId, {
+    required String mime,
+    required int limit,
+    required String errorMessage,
+    required http.Client transport,
+    required bool Function() isCurrent,
+  }) async {
     try {
       final url = await _fileUrl(fileId);
       if (!isCurrent()) {
         throw SecurityException(
-          code: 'DRAFT-PDF-SCOPE',
+          code: 'DRAFT-PREVIEW-SCOPE',
           message: t.resource_errors.forbidden,
         );
       }
@@ -304,8 +359,8 @@ class AcademicDraftFolderRepository {
           url.userInfo.isNotEmpty ||
           !url.path.startsWith('${storage.path}/object/sign/$_bucket/')) {
         throw ValidationException(
-          code: 'DRAFT-PDF-ORIGIN',
-          message: t.course_workspace.pdf_preview_error,
+          code: 'DRAFT-PREVIEW-ORIGIN',
+          message: errorMessage,
         );
       }
 
@@ -319,38 +374,24 @@ class AcademicDraftFolderRepository {
         )..followRedirects = false;
         final response = await transport.send(request);
         if (response.statusCode != 200 ||
-            response.headers['content-type']?.split(';').first !=
-                'application/pdf' ||
-            (response.contentLength ?? 0) > maxBufferedUploadBytes) {
+            response.headers['content-type']?.split(';').first != mime ||
+            (response.contentLength ?? 0) > limit) {
           throw ValidationException(
-            code: 'DRAFT-PDF-RESPONSE',
-            message: t.course_workspace.pdf_preview_error,
+            code: 'DRAFT-PREVIEW-RESPONSE',
+            message: errorMessage,
           );
         }
         final bytes = BytesBuilder(copy: false);
         await for (final chunk in response.stream) {
-          if (chunk.length > maxBufferedUploadBytes - bytes.length ||
-              !isCurrent()) {
+          if (chunk.length > limit - bytes.length || !isCurrent()) {
             throw ValidationException(
-              code: 'DRAFT-PDF-RESPONSE',
-              message: t.course_workspace.pdf_preview_error,
+              code: 'DRAFT-PREVIEW-RESPONSE',
+              message: errorMessage,
             );
           }
           bytes.add(chunk);
         }
-        final data = bytes.takeBytes();
-        if (data.length < 5 ||
-            data[0] != 0x25 ||
-            data[1] != 0x50 ||
-            data[2] != 0x44 ||
-            data[3] != 0x46 ||
-            data[4] != 0x2d) {
-          throw ValidationException(
-            code: 'DRAFT-PDF-CONTENT',
-            message: t.course_workspace.pdf_preview_error,
-          );
-        }
-        return data;
+        return bytes.takeBytes();
       } finally {
         timer.cancel();
       }
@@ -359,10 +400,18 @@ class AcademicDraftFolderRepository {
     }
   }
 
-  Future<Uri> downloadPdfUrl(String fileId) async {
+  Future<Uri> downloadPdfUrl(String fileId) => _downloadUrl(fileId, 'pdf');
+
+  Future<Uri> downloadTextUrl(String fileId, AcademicDraftTextFormat format) =>
+      _downloadUrl(fileId, format.extension);
+
+  Future<Uri> _downloadUrl(String fileId, String extension) async {
     final url = await _fileUrl(fileId);
     return url.replace(
-      queryParameters: {...url.queryParameters, 'download': '$fileId.pdf'},
+      queryParameters: {
+        ...url.queryParameters,
+        'download': '$fileId.$extension',
+      },
     );
   }
 
@@ -380,7 +429,16 @@ class AcademicDraftFolderRepository {
     }
   }
 
-  AppException _uploadError(FunctionException error, {required bool pdf}) {
+  String _draftFileSizeError(String mime) {
+    if (AcademicDraftTextFormat.fromMime(mime) != null) {
+      return t.course_workspace.draft_text_size_error;
+    }
+    return mime == 'application/pdf'
+        ? t.course_workspace.draft_pdf_size_error
+        : t.course_workspace.draft_image_size_error;
+  }
+
+  AppException _uploadError(FunctionException error, {required String mime}) {
     final kind = switch (error.status) {
       0 => AppErrorKind.network,
       401 => AppErrorKind.unauthorized,
@@ -391,14 +449,13 @@ class AcademicDraftFolderRepository {
       _ => AppErrorKind.server,
     };
     final message = switch (error.status) {
-      413 =>
-        pdf
-            ? t.course_workspace.draft_pdf_size_error
-            : t.course_workspace.draft_image_size_error,
-      415 || 422 =>
-        pdf
-            ? t.course_workspace.draft_pdf_format_error
-            : t.course_workspace.draft_image_format_error,
+      413 => _draftFileSizeError(mime),
+      415 || 422 => switch (mime) {
+        'application/pdf' => t.course_workspace.draft_pdf_format_error,
+        _ when AcademicDraftTextFormat.fromMime(mime) != null =>
+          t.course_workspace.draft_text_format_error,
+        _ => t.course_workspace.draft_image_format_error,
+      },
       _ => t['resource_errors.${kind.name}'],
     };
     return MappedAppException(

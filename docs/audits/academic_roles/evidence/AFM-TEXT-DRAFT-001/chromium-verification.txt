@@ -1,0 +1,6 @@
+PASS Chromium 768 en dark: TXT, CSV and Markdown safe content, close and byte-identical signed downloads
+PASS Chromium 320 ar dark: TXT, CSV and Markdown safe content, close
+PASS Chromium 1440 en light: TXT, CSV and Markdown safe content, close
+PASS: the real Edge handler uses private Storage and denies anonymous and cross-account access for all three types
+PASS: invalid UTF-8, oversize and unauthenticated requests rejected by the real Edge handler
+PASS: concurrent requests with one file ID produced one ready private draft

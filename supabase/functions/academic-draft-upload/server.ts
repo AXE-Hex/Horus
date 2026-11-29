@@ -1,5 +1,6 @@
 import { validJpeg, validPng } from "../_shared/image_content.ts";
 import { validPdfContainer } from "./pdf_content.ts";
+import { maxTextBytes, validTextContent } from "./text_content.ts";
 import { UploadFailure } from "./upload_failure.ts";
 import { discardDraftVideo, finishDraftVideo } from "./video_upload.ts";
 import { sweepDraftVideos } from "./video_cleanup.ts";
@@ -22,7 +23,12 @@ type Config = {
   cleanupToken?: string;
 };
 type Upload = { courseId: string; folderId: string; fileId: string; title: string };
-type Mime = "image/png" | "image/jpeg" | "application/pdf";
+type TextMime = "text/plain" | "text/csv" | "text/markdown";
+type Mime = "image/png" | "image/jpeg" | "application/pdf" | TextMime;
+
+function isTextMime(value: string | null): value is TextMime {
+  return value === "text/plain" || value === "text/csv" || value === "text/markdown";
+}
 type VerifiedContent = { mime: Mime; bytes: Uint8Array<ArrayBuffer>; sha256: string };
 
 function readUpload(request: Request): Upload {
@@ -48,16 +54,16 @@ function readUpload(request: Request): Upload {
   return { courseId, folderId, fileId, title };
 }
 
-async function readBounded(body: ReadableStream<Uint8Array> | null) {
+async function readBounded(body: ReadableStream<Uint8Array> | null, limit = maxBytes) {
   if (!body) throw new UploadFailure(400, "empty_upload");
   const reader = body.getReader();
-  const buffer = new Uint8Array(maxBytes);
+  const buffer = new Uint8Array(limit);
   let length = 0;
   try {
     while (true) {
       const chunk = await reader.read();
       if (chunk.done) return buffer.subarray(0, length);
-      if (chunk.value.byteLength > maxBytes - length) {
+      if (chunk.value.byteLength > limit - length) {
         await reader.cancel();
         throw new UploadFailure(413, "upload_too_large");
       }
@@ -76,23 +82,27 @@ async function digest(bytes: Uint8Array<ArrayBuffer>) {
 
 async function inspectContent(request: Request): Promise<VerifiedContent> {
   const mime = request.headers.get("content-type");
+  const text = isTextMime(mime);
   if (
-    mime !== "image/png" && mime !== "image/jpeg" && mime !== "application/pdf"
+    !text && mime !== "image/png" && mime !== "image/jpeg" && mime !== "application/pdf"
   ) {
     throw new UploadFailure(415, "image_format_unsupported");
   }
-  if (Number(request.headers.get("content-length")) > maxBytes) {
+  const limit = text ? maxTextBytes : maxBytes;
+  if (Number(request.headers.get("content-length")) > limit) {
     throw new UploadFailure(413, "upload_too_large");
   }
-  const bytes = await readBounded(request.body);
-  const valid = mime === "application/pdf"
+  const bytes = await readBounded(request.body, limit);
+  const valid = text
+    ? validTextContent(bytes)
+    : mime === "application/pdf"
     ? validPdfContainer(bytes)
     : mime === "image/png"
     ? validPng(bytes)
     : validJpeg(bytes);
   if (!valid) {
     throw new UploadFailure(
-      422, mime === "application/pdf" ? "invalid_pdf" : "invalid_image",
+      422, text ? "invalid_text" : mime === "application/pdf" ? "invalid_pdf" : "invalid_image",
     );
   }
   return { mime, bytes, sha256: await digest(bytes) };

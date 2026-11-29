@@ -15,7 +15,9 @@ import 'package:horus/features/academic/presentation/widgets/academic_draft_dest
 import 'package:horus/features/academic/presentation/widgets/academic_draft_name_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_image_preview.dart';
+import 'package:horus/features/academic/domain/academic_draft_text_format.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_pdf_preview.dart';
+import 'package:horus/features/academic/presentation/widgets/course_draft_text_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_video_preview.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
@@ -159,16 +161,20 @@ class _CourseDraftFilesDialogState
     ref.invalidate(_filesProvider(_page));
   }
 
-  Future<bool> _downloadPdf(AcademicDraftFile file) async {
+  Future<bool> _downloadDocument(
+    AcademicDraftFile file, [
+    AcademicDraftTextFormat? textFormat,
+  ]) async {
     if (!_ownsScope || _saving) return false;
     setState(() {
       _saving = true;
       _saveError = null;
     });
     try {
-      final url = await ref
-          .read(academicDraftFolderRepositoryProvider)
-          .downloadPdfUrl(file.id);
+      final repository = ref.read(academicDraftFolderRepositoryProvider);
+      final url = textFormat == null
+          ? await repository.downloadPdfUrl(file.id)
+          : await repository.downloadTextUrl(file.id, textFormat);
       if (!_ownsScope) return false;
       final opened = await launchUrl(url, mode: LaunchMode.externalApplication);
       if (!opened && _ownsScope) {
@@ -188,7 +194,7 @@ class _CourseDraftFilesDialogState
   Future<void> _openPdf(AcademicDraftFile file) async {
     if (!_ownsScope || _saving) return;
     if (!kIsWeb) {
-      await _downloadPdf(file);
+      await _downloadDocument(file);
       return;
     }
     await showHorusDialog<void>(
@@ -196,7 +202,23 @@ class _CourseDraftFilesDialogState
       builder: (_) => CourseDraftPdfPreview(
         file: file,
         scope: widget.scope,
-        onDownload: () => _downloadPdf(file),
+        onDownload: () => _downloadDocument(file),
+      ),
+    );
+  }
+
+  Future<void> _openText(
+    AcademicDraftFile file,
+    AcademicDraftTextFormat format,
+  ) async {
+    if (!_ownsScope || _saving) return;
+    await showHorusDialog<void>(
+      context: context,
+      builder: (_) => CourseDraftTextPreview(
+        file: file,
+        format: format,
+        scope: widget.scope,
+        onDownload: () => _downloadDocument(file, format),
       ),
     );
   }
@@ -433,6 +455,10 @@ class _CourseDraftFilesDialogState
                   value: CourseDraftUploadKind.pdf,
                   child: Text(t.course_workspace.upload_draft_pdf),
                 ),
+                PopupMenuItem(
+                  value: CourseDraftUploadKind.text,
+                  child: Text(t.course_workspace.upload_draft_text),
+                ),
               ],
             )
           else ...[
@@ -449,6 +475,13 @@ class _CourseDraftFilesDialogState
                   : () => _upload(CourseDraftUploadKind.pdf),
               icon: const Icon(Icons.picture_as_pdf_outlined),
               label: Text(t.course_workspace.upload_draft_pdf),
+            ),
+            OutlinedButton.icon(
+              onPressed: _saving
+                  ? null
+                  : () => _upload(CourseDraftUploadKind.text),
+              icon: const Icon(Icons.description_outlined),
+              label: Text(t.course_workspace.upload_draft_text),
             ),
           ],
       ],
@@ -504,10 +537,12 @@ class _CourseDraftFilesDialogState
                     );
                   }
                   final pdf = file.mime == 'application/pdf';
+                  final text = AcademicDraftTextFormat.fromMime(file.mime);
                   return ListTile(
                     leading: Icon(switch (file.mime) {
                       'video/mp4' => Icons.video_file_outlined,
                       'application/pdf' => Icons.picture_as_pdf_outlined,
+                      _ when text != null => Icons.description_outlined,
                       _ => Icons.image_outlined,
                     }),
                     title: Text(file.title),
@@ -517,6 +552,8 @@ class _CourseDraftFilesDialogState
                                 ? t.course_workspace.preview_pdf
                                 : t.course_workspace.download_material,
                           )
+                        : text != null
+                        ? Text(t.course_workspace.preview_draft_text)
                         : null,
                     trailing: PopupMenuButton<_DraftFileAction>(
                       enabled: !_saving,
@@ -543,6 +580,8 @@ class _CourseDraftFilesDialogState
                     ),
                     onTap: pdf
                         ? (_saving ? null : () => _openPdf(file))
+                        : text != null
+                        ? (_saving ? null : () => _openText(file, text))
                         : () => showHorusDialog<void>(
                             context: context,
                             builder: (_) => file.mime == 'video/mp4'

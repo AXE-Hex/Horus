@@ -10,13 +10,14 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
 import 'package:horus/features/academic/data/repositories/academic_draft_video_repository.dart';
+import 'package:horus/features/academic/domain/academic_draft_text_format.dart';
 import 'package:horus/features/academic/presentation/course_file_size_format.dart';
 import 'package:horus/features/academic/presentation/providers/academic_draft_video_transfers_provider.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:uuid/uuid.dart';
 
-enum CourseDraftUploadKind { image, video, pdf }
+enum CourseDraftUploadKind { image, video, pdf, text }
 
 class CourseDraftUploadDialog extends ConsumerStatefulWidget {
   const CourseDraftUploadDialog({
@@ -54,9 +55,13 @@ class _CourseDraftUploadDialogState
   bool get _video => widget.kind == CourseDraftUploadKind.video;
   bool get _pdf => widget.kind == CourseDraftUploadKind.pdf;
 
-  String get _smallFileSizeError => _pdf
-      ? t.course_workspace.draft_pdf_size_error
-      : t.course_workspace.draft_image_size_error;
+  bool get _text => widget.kind == CourseDraftUploadKind.text;
+
+  String get _smallFileSizeError => switch (widget.kind) {
+    CourseDraftUploadKind.pdf => t.course_workspace.draft_pdf_size_error,
+    CourseDraftUploadKind.text => t.course_workspace.draft_text_size_error,
+    _ => t.course_workspace.draft_image_size_error,
+  };
 
   AcademicDraftVideoDestination get _destination =>
       (courseId: widget.courseId, folderId: widget.folderId);
@@ -121,7 +126,9 @@ class _CourseDraftUploadDialogState
     try {
       final file = await openFile();
       if (file == null || !_ownsScope) return;
-      final mime = SharedFileUpload.courseFileFormat(file.name)?.mimeType;
+      final mime = _text
+          ? AcademicDraftTextFormat.fromName(file.name)?.mime
+          : SharedFileUpload.courseFileFormat(file.name)?.mimeType;
       final length = await file.length();
       if (!_ownsScope || _transfer != null) return;
       setState(() {
@@ -151,14 +158,21 @@ class _CourseDraftUploadDialogState
     if (_pdf && mime != 'application/pdf') {
       return t.course_workspace.draft_pdf_format_error;
     }
-    if (!_pdf && mime != 'image/png' && mime != 'image/jpeg') {
+    if (_text && mime == null) {
+      return t.course_workspace.draft_text_format_error;
+    }
+    if (!_pdf && !_text && mime != 'image/png' && mime != 'image/jpeg') {
       return t.course_workspace.draft_image_format_error;
     }
     return _validSize(length) ? null : _smallFileSizeError;
   }
 
   bool _validSize(int size) =>
-      size > 0 && size <= AcademicDraftFolderRepository.maxBufferedUploadBytes;
+      size > 0 &&
+      size <=
+          (_text
+              ? AcademicDraftTextFormat.maxBytes
+              : AcademicDraftFolderRepository.maxBufferedUploadBytes);
 
   Future<void> _upload() async {
     if (!_ownsScope || _busy || _restoring) return;
@@ -385,6 +399,7 @@ class _CourseDraftUploadDialogState
           CourseDraftUploadKind.image => t.course_workspace.upload_draft_image,
           CourseDraftUploadKind.video => t.course_workspace.upload_draft_video,
           CourseDraftUploadKind.pdf => t.course_workspace.upload_draft_pdf,
+          CourseDraftUploadKind.text => t.course_workspace.upload_draft_text,
         }),
         content: SizedBox(
           width: 370,
@@ -453,6 +468,7 @@ class _CourseDraftUploadDialogState
             CourseDraftUploadKind.image => Icons.image_search_outlined,
             CourseDraftUploadKind.video => Icons.video_file_outlined,
             CourseDraftUploadKind.pdf => Icons.picture_as_pdf_outlined,
+            CourseDraftUploadKind.text => Icons.description_outlined,
           }),
           label: Text(
             file?.name ??
@@ -465,6 +481,8 @@ class _CourseDraftUploadDialogState
                         : t.course_workspace.draft_video_reselect,
                   CourseDraftUploadKind.pdf =>
                     t.course_workspace.choose_draft_pdf,
+                  CourseDraftUploadKind.text =>
+                    t.course_workspace.choose_draft_text,
                 },
           ),
         ),

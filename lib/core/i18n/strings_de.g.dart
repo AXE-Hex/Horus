@@ -464,6 +464,13 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get draft_sort_size => 'Dateigröße';
 	@override String get draft_sort_type => 'Dateityp';
 	@override String get upload_draft_pdf => 'PDF-Entwurf hochladen';
+	@override String get upload_draft_text => 'Textdokument hochladen';
+	@override String get choose_draft_text => 'TXT, CSV oder Markdown auswählen';
+	@override String get draft_text_format_error => 'Wählen Sie ein gültiges TXT-, CSV- oder Markdown-Dokument in UTF-8 aus.';
+	@override String get draft_text_size_error => 'Textdokumente dürfen höchstens 512 KB groß sein.';
+	@override String get preview_draft_text => 'Textdokument ansehen';
+	@override String get draft_text_preview_truncated => 'Der Anfang des Dokuments wird angezeigt. Laden Sie es herunter, um den Rest zu lesen.';
+	@override String get draft_text_preview_empty => 'Diese Vorschau enthält keinen sichtbaren Text.';
 	@override String get choose_draft_pdf => 'PDF auswählen';
 	@override String get draft_pdf_size_error => 'Wählen Sie eine PDF-Datei mit Inhalt und maximal 5 MB.';
 	@override String get draft_pdf_format_error => 'Wählen Sie ein gültiges PDF-Dokument.';
@@ -4964,6 +4971,13 @@ extension on TranslationsDe {
 			'course_workspace.draft_sort_size' => 'Dateigröße',
 			'course_workspace.draft_sort_type' => 'Dateityp',
 			'course_workspace.upload_draft_pdf' => 'PDF-Entwurf hochladen',
+			'course_workspace.upload_draft_text' => 'Textdokument hochladen',
+			'course_workspace.choose_draft_text' => 'TXT, CSV oder Markdown auswählen',
+			'course_workspace.draft_text_format_error' => 'Wählen Sie ein gültiges TXT-, CSV- oder Markdown-Dokument in UTF-8 aus.',
+			'course_workspace.draft_text_size_error' => 'Textdokumente dürfen höchstens 512 KB groß sein.',
+			'course_workspace.preview_draft_text' => 'Textdokument ansehen',
+			'course_workspace.draft_text_preview_truncated' => 'Der Anfang des Dokuments wird angezeigt. Laden Sie es herunter, um den Rest zu lesen.',
+			'course_workspace.draft_text_preview_empty' => 'Diese Vorschau enthält keinen sichtbaren Text.',
 			'course_workspace.choose_draft_pdf' => 'PDF auswählen',
 			'course_workspace.draft_pdf_size_error' => 'Wählen Sie eine PDF-Datei mit Inhalt und maximal 5 MB.',
 			'course_workspace.draft_pdf_format_error' => 'Wählen Sie ein gültiges PDF-Dokument.',
@@ -4999,6 +5013,8 @@ extension on TranslationsDe {
 			'course_workspace.groups' => 'Gruppen und Abschnitte',
 			'course_workspace.not_available' => 'Dieser Kursbereich ist in der aktuellen Version nicht verfügbar.',
 			'course_workspace.access_denied' => 'Der Kurs ist nicht verfügbar oder du hast keinen Zugriff.',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.no_announcements' => 'Es gibt noch keine Kursankündigungen.',
 			'course_workspace.no_materials' => 'Es gibt noch keine Kursmaterialien.',
 			'course_workspace.no_schedule' => 'Für dieses Semester sind keine Kurstermine geplant.',
@@ -5006,8 +5022,6 @@ extension on TranslationsDe {
 			'course_workspace.upload_material' => 'Material hochladen',
 			'course_workspace.legacy_scope_notice' => 'Diese Verwaltungsansichten verwenden dein Lehrprofil und filtern Datensätze noch nicht nach diesem Kurs.',
 			'course_workspace.registered_section' => 'Meine registrierte Gruppe und mein Abschnitt',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.exam_midterm' => 'Zwischenprüfung',
 			'course_workspace.exam_final' => 'Abschlussprüfung',
 			'course_workspace.exam_quiz' => 'Kurztest',
@@ -5513,6 +5527,8 @@ extension on TranslationsDe {
 			'academic.shared_files' => 'Freigegebene Dateien',
 			'academic.specialization_projects' => 'Spezialisierungsprojekte',
 			'academic.registration_requests' => 'Registrierungsanfragen',
+			_ => null,
+		} ?? switch (path) {
 			'academic.spring_2024' => 'Frühling 2024',
 			'academic.start_by_adding_the_first_ta_f' => 'Fügen Sie zunächst den ersten TA für Ihren Kurs hinzu',
 			'academic.sophomore' => 'Zweitsemester',
@@ -5520,8 +5536,6 @@ extension on TranslationsDe {
 			'academic.summer_2024' => 'Sommer 2024',
 			'academic.total_students' => 'Gesamtzahl der Studierenden',
 			'academic.track_project_i' => 'Verfolgen Sie Projekt I',
-			_ => null,
-		} ?? switch (path) {
 			'academic.type_a_message' => 'Geben Sie eine Nachricht ein...',
 			'academic.ta_team_chat' => 'TA-Team-Chat',
 			'academic.upload' => 'Hochladen',
@@ -6027,6 +6041,8 @@ extension on TranslationsDe {
 			'extracted.profile_photo_updated' => 'Profilbild aktualisiert.',
 			'extracted.remove_stafffullname_from_this_department' => ({required Object staff_fullName}) => '${staff_fullName}aus dieser Abteilung entfernen?',
 			'extracted.delete_role_rolenameen_this_cannot_be_undone' => ({required Object role_nameEn}) => '„${role_nameEn}“ löschen? Dies kann nicht rückgängig gemacht werden.',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.verify_userfullname' => ({required Object user_fullName}) => 'Überprüfen Sie${user_fullName}',
 			'extracted.remove_verification_from_userfullname' => ({required Object user_fullName}) => 'Verifizierung von${user_fullName}entfernen?',
 			'extracted.ban_userfullname_they_will_lose_system_access' => ({required Object user_fullName}) => '${user_fullName}verbieten? Sie verlieren den Systemzugriff.',
@@ -6034,8 +6050,6 @@ extension on TranslationsDe {
 			'extracted.permanently_delete_userfullname_this_cannot_be_undone' => ({required Object user_fullName}) => '${user_fullName}endgültig löschen? Dies kann nicht rückgängig gemacht werden!',
 			'extracted.deactivate_userfullname' => ({required Object user_fullName}) => '${user_fullName}\ deaktivieren',
 			'extracted.mmm_dd_yyyy' => 'MMM dd, yyyy',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.no_projects_available_yet' => 'No projects available yet',
 			'extracted.details' => 'Details',
 			'extracted.completed' => 'Completed',
@@ -6541,6 +6555,8 @@ extension on TranslationsDe {
 			'reference_copy.colleges.pt.about.mission_ar' => 'إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.',
 			'reference_copy.colleges.pt.about.mission_en' => 'Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.',
 			'reference_copy.colleges.pt.about.goals_ar.0' => 'تطوير برامج التأهيل الرياضي',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pt.about.goals_ar.1' => 'تعزيز دور العيادات الخارجية',
 			'reference_copy.colleges.pt.about.goals_ar.2' => 'الارتقاء بالبحث العلمي الإكلينيكي',
 			'reference_copy.colleges.pt.about.goals_en.0' => 'Develop sports rehabilitation programs',
@@ -6548,8 +6564,6 @@ extension on TranslationsDe {
 			'reference_copy.colleges.pt.about.goals_en.2' => 'Raise the level of clinical scientific research',
 			'reference_copy.colleges.pt.departments_ar.0' => 'قسم الميكانيكا الحيوية',
 			'reference_copy.colleges.pt.departments_ar.1' => 'قسم العلاج الطبيعي لأمراض العظام',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.pt.departments_ar.2' => 'قسم العلاج الطبيعي للأعصاب',
 			'reference_copy.colleges.pt.departments_en.0' => 'Biomechanics',
 			'reference_copy.colleges.pt.departments_en.1' => 'Orthopedic PT',

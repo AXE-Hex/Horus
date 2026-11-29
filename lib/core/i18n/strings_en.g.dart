@@ -1100,6 +1100,27 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Upload draft PDF'
 	String get upload_draft_pdf => 'Upload draft PDF';
 
+	/// en: 'Upload text document'
+	String get upload_draft_text => 'Upload text document';
+
+	/// en: 'Choose TXT, CSV or Markdown'
+	String get choose_draft_text => 'Choose TXT, CSV or Markdown';
+
+	/// en: 'Choose a valid UTF-8 TXT, CSV or Markdown document.'
+	String get draft_text_format_error => 'Choose a valid UTF-8 TXT, CSV or Markdown document.';
+
+	/// en: 'Text documents must be no larger than 512 KB.'
+	String get draft_text_size_error => 'Text documents must be no larger than 512 KB.';
+
+	/// en: 'Preview text document'
+	String get preview_draft_text => 'Preview text document';
+
+	/// en: 'Showing the beginning of this document. Download it to read the rest.'
+	String get draft_text_preview_truncated => 'Showing the beginning of this document. Download it to read the rest.';
+
+	/// en: 'There is no visible text in this preview.'
+	String get draft_text_preview_empty => 'There is no visible text in this preview.';
+
 	/// en: 'Choose a PDF'
 	String get choose_draft_pdf => 'Choose a PDF';
 
@@ -9608,6 +9629,13 @@ extension on Translations {
 			'course_workspace.draft_sort_size' => 'File size',
 			'course_workspace.draft_sort_type' => 'File type',
 			'course_workspace.upload_draft_pdf' => 'Upload draft PDF',
+			'course_workspace.upload_draft_text' => 'Upload text document',
+			'course_workspace.choose_draft_text' => 'Choose TXT, CSV or Markdown',
+			'course_workspace.draft_text_format_error' => 'Choose a valid UTF-8 TXT, CSV or Markdown document.',
+			'course_workspace.draft_text_size_error' => 'Text documents must be no larger than 512 KB.',
+			'course_workspace.preview_draft_text' => 'Preview text document',
+			'course_workspace.draft_text_preview_truncated' => 'Showing the beginning of this document. Download it to read the rest.',
+			'course_workspace.draft_text_preview_empty' => 'There is no visible text in this preview.',
 			'course_workspace.choose_draft_pdf' => 'Choose a PDF',
 			'course_workspace.draft_pdf_size_error' => 'Select a nonempty PDF of at most 5 MB.',
 			'course_workspace.draft_pdf_format_error' => 'Choose a valid PDF document.',
@@ -10099,6 +10127,8 @@ extension on Translations {
 			'academic.sessions_this_week' => 'Sessions This Week',
 			'academic.shared_files' => 'Shared Files',
 			'academic.sophomore' => 'Sophomore',
+			_ => null,
+		} ?? switch (path) {
 			'academic.specialization_projects' => 'Specialization Projects',
 			'academic.spring_2024' => 'Spring 2024',
 			'academic.start_by_adding_the_first_ta_f' => 'Start by adding the first TA for your course',
@@ -10106,8 +10136,6 @@ extension on Translations {
 			'academic.summer_2024' => 'Summer 2024',
 			'academic.ta_team_chat' => 'TA Team Chat',
 			'academic.total_students' => 'Total Students',
-			_ => null,
-		} ?? switch (path) {
 			'academic.track_project_i' => 'Track Project I',
 			'academic.type_a_message' => 'Type a message...',
 			'academic.upload' => 'Upload',
@@ -10613,6 +10641,8 @@ extension on Translations {
 			'extracted.cancelled' => 'Cancelled',
 			'extracted.faculty_members' => 'Faculty Members',
 			'extracted.please_assign_an_assistant_head_for_the' => 'Please assign an assistant head for the department',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.roles' => 'Roles',
 			'extracted.permissions_2' => 'Permissions',
 			'extracted.academic_leadership' => 'Academic Leadership',
@@ -10620,8 +10650,6 @@ extension on Translations {
 			'extracted.manage_attendance' => 'Manage Attendance',
 			'extracted.manage_tas' => 'Manage TAs',
 			'extracted.loading_profile' => 'Loading Profile...',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.manage_groups' => 'Manage Groups',
 			'extracted.upload_materials' => 'Upload Materials',
 			'extracted.professor_chat' => 'Professor Chat',
@@ -11127,6 +11155,8 @@ extension on Translations {
 			'reference_copy.colleges.pt.about.mission_ar' => 'إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.',
 			'reference_copy.colleges.pt.about.mission_en' => 'Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.',
 			'reference_copy.colleges.pt.about.goals_ar.0' => 'تطوير برامج التأهيل الرياضي',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pt.about.goals_ar.1' => 'تعزيز دور العيادات الخارجية',
 			'reference_copy.colleges.pt.about.goals_ar.2' => 'الارتقاء بالبحث العلمي الإكلينيكي',
 			'reference_copy.colleges.pt.about.goals_en.0' => 'Develop sports rehabilitation programs',
@@ -11134,8 +11164,6 @@ extension on Translations {
 			'reference_copy.colleges.pt.about.goals_en.2' => 'Raise the level of clinical scientific research',
 			'reference_copy.colleges.pt.departments_ar.0' => 'قسم الميكانيكا الحيوية',
 			'reference_copy.colleges.pt.departments_ar.1' => 'قسم العلاج الطبيعي لأمراض العظام',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.pt.departments_ar.2' => 'قسم العلاج الطبيعي للأعصاب',
 			'reference_copy.colleges.pt.departments_en.0' => 'Biomechanics',
 			'reference_copy.colleges.pt.departments_en.1' => 'Orthopedic PT',
