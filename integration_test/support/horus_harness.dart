@@ -53,7 +53,10 @@ class HorusIntegrationHarness {
   final WidgetTester tester;
   ProviderContainer? _container;
 
-  Future<void> boot({required SupabaseClient client}) async {
+  Future<void> boot({
+    required SupabaseClient client,
+    GlobalKey? snapshotKey,
+  }) async {
     SharedPreferences.setMockInitialValues({});
     final container = ProviderContainer(
       overrides: [supabaseClientProvider.overrideWithValue(client)],
@@ -63,7 +66,9 @@ class HorusIntegrationHarness {
       TranslationProvider(
         child: UncontrolledProviderScope(
           container: container,
-          child: const HorusApp(),
+          child: snapshotKey == null
+              ? const HorusApp()
+              : RepaintBoundary(key: snapshotKey, child: const HorusApp()),
         ),
       ),
     );

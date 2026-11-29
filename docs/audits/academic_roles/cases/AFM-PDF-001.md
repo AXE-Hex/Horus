@@ -50,3 +50,17 @@
 نجح تجميع ملفي Kotlin أمام Android SDK 36 وFlutter embedding، ونجحت 13 حالة Flutter مركزة والتحليل في المرشح المعزول. رفض Gradle المحلي تجميع APK لأن Java المتاحة تفتقد `JAVA_COMPILER`. لا يظهر جهاز عبر ADB، وتعطل المحاكي البرمجي السابق قبل إقلاع Android. بقي المرشح خارج الالتزام والفرع البعيد إلى حين اختبار التشغيل الحقيقي. يظل عرض iOS الداخلي قيد العمل.
 
 **متابعة 2026-11-29.** تحقّق SHA-256 لحزمة Eclipse Temurin `17.0.21.1+2` من المصدر الرسمي. نجح `:app:assembleDebug` في المرشح المعزول عند استخدام مجلد مفاتيح اختبار قابل للكتابة، وأكد `apksigner verify` سلامة توقيع APK. تكرر تعليق QEMU حتى الانهيار في محاكي برمجي جديد بنواة واحدة ومن دون Vulkan أو تسريع KVM. تظل معاينة Android الأصلية الآن متحققة من حيث البناء فقط، ويبقى اختبار العرض الفعلي في جهاز Android غير منفذ. [توزيعة Eclipse Temurin](https://adoptium.net/installation/ci-scripts/).
+
+## AFM-PDF-NATIVE-LINUX-001 — تشغيل عارض PDF داخل تطبيق Fedora
+
+أعيد استخدام عارض Flutter ومسار الوصول الخاص نفسيهما. يسمح البناء بتفعيل العارض لـFedora 44 x86-64 عند تحديد `HORUS_LINUX_PDF_RUNTIME_ROOT` لمجلد موثوق يحتوي الملفات الأربعة المراجعة. يطابق التطبيق بصمات SHA-256 قبل تشغيل المحرك. تحتفظ الأنظمة الأخرى، أو البناء من دون تكوين هذا المحرك، بالتنزيل المصرح به. بقي Web على PDF.js وبقي حد iOS 13.
+
+يشغّل Dart أوامر Poppler داخل Bubblewrap مع مساحة شبكة وعمليات منفصلة، ونظام ملفات للقراءة فقط باستثناء مساحة مؤقتة داخل العزل. يُنقل PDF عبر الإدخال القياسي. تقيَّد الموارد والزمن وحجم الملف والنتائج، ويلغى إخراج الصفحة السابقة عند استبدال طلب العرض. تُرفض الملفات المشفرة وغير الصالحة والزائدة. تُفحص ترويسة PNG والأبعاد قبل تسليم الصفحة إلى Flutter. تحتفظ جلسة العرض بالنص الناتج للبحث حتى إغلاق المستند، وتُنهي عملياتها ويُزال العرض عند تبديل الهوية.
+
+أظهرت مراجعة Fedora أن `26.01.0-3.fc44` المثبت أقدم من إصلاحات الإصدار `26.01.0-6.fc44`. تحققت تواقيع الحزمتين الرسميتين المطابقتين، واستُخدم استخراجهما الخاص للاختبار. ظلت الحزم ومجلدات الاستخراج خارج Git. اختُبرت حالة بصمة غير مطابقة وتوقفت قبل إنتاج أي صفحة. [حزمة Poppler في Fedora وملاحظات إصلاحاتها](https://packages.fedoraproject.org/pkgs/poppler/poppler-utils/fedora-44-updates.html). [نموذج عزل Bubblewrap](https://github.com/containers/bubblewrap/security).
+
+- `flutter test --no-pub --dart-define=HORUS_LINUX_PDF_RUNTIME_ROOT=<reviewed-runtime> --dart-define=HORUS_VERIFY_LINUX_PDF=true test/features/academic/course_pdf_linux_runtime_test.dart test/features/academic/course_draft_pdf_test.dart --reporter expanded` نجح في 11 تحققًا مركزًا.
+- `flutter test --no-pub -d linux --dart-define=HORUS_LINUX_PDF_RUNTIME_ROOT=<reviewed-runtime> --dart-define=HORUS_PDF_FIXTURE_FILE=<isolated-fixture> integration_test/private_pdf_linux_test.dart --reporter expanded` نجح في تشغيل تطبيق HORUS الأصلي مع Auth وStorage حقيقيين معزولين. فتح ملفًا خاصًا من مسودته، وعرض صفحتيه، ونفذ البحث والقفز والتكبير والملاءمة، وقارن التنزيل بملف المصدر، ثم تحقق من اختفاء المستند بعد تسجيل الخروج.
+- نجحت إعادة اختبار Flutter Web في Chromium مع العرض والبحث والانتقال والتنزيل المطابق. لا يتطلب عارض Linux أي ترحيل أو تحديث Supabase.
+- [لقطة التطبيق الأصلي عند 1200×800](../evidence/AFM-PDF-NATIVE-LINUX-001/fedora-1200-en-dark-private-pdf.png) و[نتائج التحقق](../evidence/AFM-PDF-NATIVE-LINUX-001/runtime-verification.txt).
+- أُعيد اختبار Android بصورة API 35 مع نواة برمجية واحدة وVulkan معطل. تكرر توقف QEMU قبل اكتمال الإقلاع. بقي اختبار الجهاز وWindows وmacOS وiOS مفتوحًا.

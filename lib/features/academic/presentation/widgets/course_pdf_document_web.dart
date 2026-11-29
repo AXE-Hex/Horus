@@ -13,6 +13,8 @@ extension type _WebPdf(JSObject _) implements JSObject {
   external JSPromise<JSAny?> close();
 }
 
+const canOpenCoursePdfDocument = true;
+
 Future<CoursePdfDocument> openCoursePdfDocument(Uint8List data) async =>
     _BrowserCoursePdfDocument(await _open(data.toJS).toDart);
 

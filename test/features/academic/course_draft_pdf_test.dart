@@ -81,6 +81,7 @@ Future<_PdfActor> _openFolder(
   WidgetTester tester,
   Future<http.Response> Function(http.Request) handler, {
   bool findFolders = false,
+  bool? pdfPreviewAvailable,
   double textScale = 1,
   AcademicDraftFolderRepository Function(SupabaseClient)? repository,
 }) async {
@@ -99,6 +100,10 @@ Future<_PdfActor> _openFolder(
       child: ProviderScope(
         overrides: [
           authControllerProvider.overrideWith(() => actor),
+          if (pdfPreviewAvailable != null)
+            coursePdfPreviewAvailableProvider.overrideWithValue(
+              pdfPreviewAvailable,
+            ),
           academicDraftFolderRepositoryProvider.overrideWithValue(
             repository?.call(client) ?? AcademicDraftFolderRepository(client),
           ),
@@ -184,7 +189,7 @@ void main() {
       expect(payload['folderId'], _folder.id);
       uploads.add(payload);
       return response(request, {'id': payload['fileId']});
-    });
+    }, pdfPreviewAvailable: true);
     final temporary = (await tester.runAsync(
       () => Directory.systemTemp.createTemp('horus-pdf-test-'),
     ))!;
@@ -220,7 +225,7 @@ void main() {
     await tester.tap(find.text(t.academic.upload));
     await _waitFor(tester, find.widgetWithText(ListTile, _title));
     expect(uploads, hasLength(1));
-    expect(find.text(t.course_workspace.download_material), findsOneWidget);
+    expect(find.text(t.course_workspace.preview_pdf), findsOneWidget);
   });
 
   testWidgets(
@@ -468,7 +473,7 @@ void main() {
           return response(request, {
             'signedURL': '/object/sign/academic_drafts/blob-id?token=test',
           });
-        });
+        }, pdfPreviewAvailable: false);
         final document = find.text(_title);
         await _waitFor(tester, document);
         await tester.tap(document);

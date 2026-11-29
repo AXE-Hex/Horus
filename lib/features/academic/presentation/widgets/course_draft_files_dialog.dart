@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -17,6 +16,7 @@ import 'package:horus/features/academic/presentation/widgets/course_draft_upload
 import 'package:horus/features/academic/presentation/widgets/course_image_preview.dart';
 import 'package:horus/features/academic/domain/academic_draft_text_format.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_pdf_preview.dart';
+import 'package:horus/features/academic/presentation/widgets/course_pdf_document.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_text_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_video_preview.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';
@@ -27,6 +27,10 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
 enum _DraftFileAction { rename, move, copy }
+
+final coursePdfPreviewAvailableProvider = Provider<bool>(
+  (ref) => canOpenCoursePdfDocument,
+);
 
 typedef _FilePage = ({
   String courseId,
@@ -193,7 +197,7 @@ class _CourseDraftFilesDialogState
 
   Future<void> _openPdf(AcademicDraftFile file) async {
     if (!_ownsScope || _saving) return;
-    if (!kIsWeb) {
+    if (!ref.read(coursePdfPreviewAvailableProvider)) {
       await _downloadDocument(file);
       return;
     }
@@ -548,7 +552,7 @@ class _CourseDraftFilesDialogState
                     title: Text(file.title),
                     subtitle: pdf
                         ? Text(
-                            kIsWeb
+                            ref.watch(coursePdfPreviewAvailableProvider)
                                 ? t.course_workspace.preview_pdf
                                 : t.course_workspace.download_material,
                           )

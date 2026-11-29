@@ -1,0 +1,5 @@
+Fedora 44 x86-64, Bubblewrap 0.12.0, Poppler RPM poppler-26.01.0-6.fc44 and poppler-utils-26.01.0-6.fc44.
+Both Fedora RPM signatures and digests verified. The four installed-in-scratch components passed the pinned SHA-256 check. The path with a mismatching component failed before rendering.
+11 focused Flutter checks passed, including actual bounded rasterization, search, supersession, cleanup, and malformed, oversized, and encrypted PDF rejection.
+One native Linux Flutter integration test passed with synthetic Auth, PostgREST and Storage. It verified signed opening, page rendering, next page, zoom, fit, search, numbered jump, byte-identical authorized download, and removal of private content on logout.
+Web regression passed the release build, private rendering, page navigation, typed jump, zoom, fit, text search, and byte-identical download in real isolated Chromium.
