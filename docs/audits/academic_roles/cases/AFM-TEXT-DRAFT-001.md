@@ -23,7 +23,7 @@
 
 ## العزل والتحقق
 
-تمت إعادة تشغيل 68 ترحيلًا من المصدر المراجع في قاعدة `HorusPlaintextReplay` المنعزلة. نجحت 40 مجموعة `pgTAP` بإجمالي 1239 تحققًا. نفذت المجموعات على حاوية PostgreSQL المعزولة بواسطة `psql -X -U postgres -d postgres -v ON_ERROR_STOP=1` لكل ملف، مع فحص نتائج TAP. نجح `deno check --node-modules-dir=none supabase/functions/academic-draft-upload/index.ts` و`deno test --node-modules-dir=none supabase/functions/academic-draft-upload` بعدد 25 اختبارًا. توثق ملفات الأدلة المنفصلة حالات Chromium ونتائج البناء.
+تمت إعادة تشغيل 68 ترحيلًا من المصدر المراجع في قاعدة `HorusPlaintextReplay` المنعزلة. أظهر التشغيل الأول 1239 تحققًا ناجحًا وتحققًا واحدًا فاشلًا في `pgTAP`. كشف GitHub CI أن وصف النتيجة الأول أغفل إخفاق توقع قائمة MIME القديمة. بعد تحديث المطابقة الدقيقة للأصناف السبعة، اجتازت المجموعات الأربعون كل الاختبارات وعددها 1240 دون إخفاق. نفذت المجموعات على حاوية PostgreSQL المعزولة بواسطة `psql -X -U postgres -d postgres -v ON_ERROR_STOP=1` لكل ملف، مع فحص نتائج TAP. نجح `deno check --node-modules-dir=none supabase/functions/academic-draft-upload/index.ts` و`deno test --node-modules-dir=none supabase/functions/academic-draft-upload` بعدد 25 اختبارًا. توثق ملفات الأدلة المنفصلة حالات Chromium ونتائج البناء.
 
 ## حدود التسليم المستضاف
 
@@ -39,7 +39,7 @@
 
 ## المزامنة والخطوة التالية
 
-- عنوان الالتزام `feat(academic-documents): support private TXT CSV and Markdown drafts`. الفرع `feat/messaging-presence-media-ci`. يُسجل رابط الالتزام وحالة GitHub CI بعد التحقق من المصدر البعيد.
+- عنوان الالتزام `feat(academic-documents): support private TXT CSV and Markdown drafts`. الفرع `feat/messaging-presence-media-ci`. أكد GitHub المصدر `a1248878cac03e77955476f593b562261f60d979`. فشلت بوابة قاعدة البيانات في التشغيل الأول عند اختبار قائمة MIME القديمة، ويمر التصحيح ببوابة جديدة. [التشغيل الأول](https://github.com/AXE-Hex/Horus/actions/runs/46217158492).
 - شجرة العمل المحلية تحتوي 109 ملفات ترحيل بما فيها العمل غير المرتبط، بينما يحتوي المصدر المراجع للاختبار على 68. لا يعبر الفرق عن قائمة ترحيلات صالحة للنشر.
 - بقي التحقق التفاعلي على Android والأجهزة الأصلية الأخرى منفصلًا عن نجاح البناء. استمر الترحيل `20261128215803` ونشر الدالة بانتظار استعادة PostgreSQL وStorage وتمرين ترقية من مخطط المضيف.
 - الخطوة التالية: متابعة `AFM-PDF-NATIVE-ANDROID-001` مع جهاز Android متاح، وتجربة عارض PDF على Linux بعملية معزولة بعد إثبات قابلية تشغيل المحرك. لا ينقل هذا التسليم صلاحيات مؤسسية غير معتمدة.

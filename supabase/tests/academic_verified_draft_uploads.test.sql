@@ -4,9 +4,12 @@ SELECT extensions.plan(21);
 
 SELECT extensions.ok(
   (SELECT NOT public AND file_size_limit = 52428800
-    AND allowed_mime_types = ARRAY['image/png', 'image/jpeg', 'video/mp4', 'application/pdf']
+    AND allowed_mime_types = ARRAY[
+      'image/png', 'image/jpeg', 'video/mp4', 'application/pdf',
+      'text/plain', 'text/csv', 'text/markdown'
+    ]
    FROM storage.buckets WHERE id = 'academic_drafts'),
-  'verified draft images, videos and PDFs share a private, constrained bucket'
+  'verified drafts share a private bucket with the exact approved MIME types and file ceiling'
 );
 SELECT extensions.ok(
   NOT has_table_privilege('authenticated', 'private.academic_draft_files', 'SELECT')
