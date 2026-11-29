@@ -195,7 +195,7 @@ class _CourseWorkspaceContent extends ConsumerWidget {
     CourseWorkspaceSection.schedule => _CourseSchedule(courseId: course.id),
     CourseWorkspaceSection.exams => _CourseExams(courseId: course.id),
     CourseWorkspaceSection.people ||
-    CourseWorkspaceSection.groups => const _CoursePeople(),
+    CourseWorkspaceSection.groups => _CoursePeople(courseId: course.id),
     CourseWorkspaceSection.assignments => HorusEmptyState(
       icon: _sectionIcon(section),
       title: section.label(context),
@@ -705,7 +705,9 @@ class _CourseSchedule extends ConsumerWidget {
 }
 
 class _CoursePeople extends ConsumerWidget {
-  const _CoursePeople();
+  const _CoursePeople({required this.courseId});
+
+  final String courseId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -749,7 +751,10 @@ class _CoursePeople extends ConsumerWidget {
                   const SizedBox(height: AppSpacing.md),
                 if (canManageTAs)
                   HorusCard(
-                    onTap: () => context.push('/manage-tas', extra: value),
+                    onTap: () => context.push(
+                      '/manage-tas?courseId=${Uri.encodeComponent(courseId)}',
+                      extra: value,
+                    ),
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,
                       leading: const Icon(Icons.people_alt_outlined),

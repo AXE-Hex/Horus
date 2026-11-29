@@ -1,3 +1,6 @@
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/models/profile_model.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show User;
 import 'package:horus/features/academic/presentation/providers/professor_provider.dart';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -15,6 +18,29 @@ import 'package:horus/features/academic/data/models/professor_profile_models.dar
 import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 import 'package:horus/features/academic/presentation/screens/manage_groups_screen.dart';
 import 'package:horus/features/academic/presentation/screens/manage_tas_screen.dart';
+
+class _StaffIdentity extends AuthController {
+  @override
+  AuthState build() => AuthState(
+    user: User(
+      id: 'professor',
+      appMetadata: const {},
+      userMetadata: const {},
+      aud: 'authenticated',
+      createdAt: '2026-01-01T00:00:00Z',
+    ),
+    profile: ProfileModel(
+      id: 'professor',
+      email: 'professor@example.invalid',
+      fullName: 'Professor',
+      roles: const [UserRole.professor],
+      collegeId: 'college-fixture',
+      createdAt: DateTime.utc(2026),
+      updatedAt: DateTime.utc(2026),
+    ),
+    permissionCodes: {RolePermission.manageTAs.code},
+  );
+}
 
 class _LocalProfessorRepository implements ProfessorRepository {
   final added = <Map<String, dynamic>>[];
@@ -117,6 +143,7 @@ void main() {
         Widget app(Widget screen) => TranslationProvider(
           child: ProviderScope(
             overrides: [
+              authControllerProvider.overrideWith(_StaffIdentity.new),
               professorProfileProvider.overrideWith((ref) async => profile),
               availableTAsProvider.overrideWith(
                 (ref) async => [
@@ -160,7 +187,9 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text(t.shared.coming_soon), findsOneWidget);
         expect(tester.takeException(), isNull);
-        await tester.pumpWidget(app(ManageTasScreen(profile: profile)));
+        await tester.pumpWidget(
+          app(ManageTasScreen(profile: profile, courseId: 'course-fixture')),
+        );
         await tester.pumpAndSettle();
         expect(find.text('Assistant fixture'), findsOneWidget);
         await _capture(tester, 'tas-${size.width.toInt()}');
@@ -199,13 +228,17 @@ void main() {
           TranslationProvider(
             child: ProviderScope(
               overrides: [
+                authControllerProvider.overrideWith(_StaffIdentity.new),
                 professorRepositoryProvider.overrideWith((ref) => repository),
                 professorProfileProvider.overrideWith((ref) async => profile),
                 availableTAsProvider.overrideWith((ref) async => [available]),
               ],
               child: MaterialApp(
                 theme: AppTheme.lightTheme,
-                home: ManageTasScreen(profile: profile),
+                home: ManageTasScreen(
+                  profile: profile,
+                  courseId: 'course-fixture',
+                ),
               ),
             ),
           ),
@@ -237,6 +270,7 @@ void main() {
         expect(repository.added, [
           {
             'professor_id': 'professor',
+            'course_id': 'course-fixture',
             'profile_id': 'candidate',
             'ta_role': 'teaching_assistant',
             'is_active': true,

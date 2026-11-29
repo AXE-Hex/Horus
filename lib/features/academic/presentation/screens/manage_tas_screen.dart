@@ -1,12 +1,17 @@
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/features/academic/presentation/providers/professor_provider.dart';
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
 import 'package:horus/features/shared/presentation/widgets/horus_empty_state.dart';
@@ -15,11 +20,13 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ManageTasScreen extends HookConsumerWidget {
   final ProfessorProfile profile;
+  final String? courseId;
 
-  const ManageTasScreen({super.key, required this.profile});
+  const ManageTasScreen({super.key, required this.profile, this.courseId});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(authenticatedUiScopeProvider);
     final profileAsync = ref.watch(professorProfileProvider);
     final color = Theme.of(context).colorScheme.primary;
 
@@ -28,23 +35,24 @@ class ManageTasScreen extends HookConsumerWidget {
         title: Text(t.academic.manage_tas),
         leading: BackButton(onPressed: () => context.backToHorus()),
         actions: [
-          profileAsync.when(
-            data: (currentProfile) => IconButton(
-              tooltip: t.academic.add_new_ta,
-              icon: const Icon(LucideIcons.userPlus),
-              onPressed: () {
-                HapticFeedback.lightImpact();
-                _showAddTaBottomSheet(
-                  context,
-                  color,
-                  currentProfile?.teachingAssistants ?? [],
-                  currentProfile,
-                );
-              },
+          if (courseId != null)
+            profileAsync.when(
+              data: (currentProfile) => IconButton(
+                tooltip: t.academic.add_new_ta,
+                icon: const Icon(LucideIcons.userPlus),
+                onPressed: () {
+                  HapticFeedback.lightImpact();
+                  _showAddTaBottomSheet(
+                    context,
+                    ref,
+                    currentProfile?.teachingAssistants ?? [],
+                    currentProfile,
+                  );
+                },
+              ),
+              loading: () => const SizedBox.shrink(),
+              error: (_, _) => const SizedBox.shrink(),
             ),
-            loading: () => const SizedBox.shrink(),
-            error: (_, _) => const SizedBox.shrink(),
-          ),
         ],
       ),
       body: profileAsync.when(
@@ -84,6 +92,12 @@ class ManageTasScreen extends HookConsumerWidget {
     TeachingAssistant ta,
     ProfessorProfile? profile,
   ) async {
+    final scope = ref.read(authenticatedUiScopeProvider);
+    bool ownsAction() =>
+        context.mounted &&
+        ref.read(authControllerProvider).isReady &&
+        ref.read(authenticatedUiScopeProvider) == scope;
+    if (!ownsAction()) return;
     HapticFeedback.heavyImpact();
 
     final confirmed = await showDialog<bool>(
@@ -131,18 +145,18 @@ class ManageTasScreen extends HookConsumerWidget {
       ),
     );
 
-    if (confirmed == true && profile != null) {
+    if (confirmed == true && profile != null && ownsAction()) {
       try {
         await ref.read(professorRepositoryProvider).removeTA(ta.id);
       } catch (_) {
-        if (context.mounted) {
+        if (context.mounted && ownsAction()) {
           ScaffoldMessenger.of(
             context,
           ).showSnackBar(SnackBar(content: Text(t.academic.error)));
         }
         return;
       }
-      if (!context.mounted) return;
+      if (!context.mounted || !ownsAction()) return;
       ref.invalidate(professorProfileProvider);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -155,22 +169,72 @@ class ManageTasScreen extends HookConsumerWidget {
 
   void _showAddTaBottomSheet(
     BuildContext context,
-    Color color,
+    WidgetRef ownerRef,
     List<TeachingAssistant> currentTAs,
     ProfessorProfile? profile,
   ) {
+    if (!ownerRef.read(authControllerProvider).isReady) return;
+    final ownerContext = context;
+    final scope = ownerRef.read(authenticatedUiScopeProvider);
+    final color = Theme.of(context).colorScheme.primary;
+    final assignedProfiles = currentTAs
+        .map((assignment) => assignment.profileId ?? assignment.id)
+        .toSet();
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      builder: (context) => Consumer(
+      builder: (context) => HookConsumer(
         builder: (context, ref, child) {
+          final isSubmitting = useState(false);
+          final activeScope = ref.watch(authenticatedUiScopeProvider);
+          final ready = ref.watch(
+            authControllerProvider.select((actor) => actor.isReady),
+          );
+          if (activeScope != scope) {
+            final route = ModalRoute.of(context);
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              final navigator = route?.navigator;
+              if (!context.mounted ||
+                  route == null ||
+                  !route.isActive ||
+                  navigator == null ||
+                  !navigator.mounted) {
+                return;
+              }
+              if (route.isCurrent) {
+                navigator.pop();
+              } else {
+                navigator.removeRoute(route);
+              }
+            });
+            return const SizedBox.shrink();
+          }
+          if (!ready) {
+            return SizedBox(
+              height: MediaQuery.sizeOf(context).height * .9,
+              child: HorusLoadingState(label: t.shared.loading),
+            );
+          }
+          bool ownsAction() =>
+              ownerContext.mounted &&
+              context.mounted &&
+              ref.read(authControllerProvider).isReady &&
+              ref.read(authenticatedUiScopeProvider) == scope;
           final taAsync = ref.watch(availableTAsProvider);
-          return SizedBox(
-            height: MediaQuery.sizeOf(context).height * .9,
+          return ConstrainedBox(
+            constraints: BoxConstraints(
+              maxHeight: MediaQuery.sizeOf(context).height * .9,
+            ),
             child: CustomScrollView(
+              shrinkWrap: true,
               slivers: [
                 SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+                  padding: const EdgeInsetsDirectional.fromSTEB(
+                    AppSpacing.xl,
+                    AppSpacing.xl,
+                    AppSpacing.xl,
+                    AppSpacing.md,
+                  ),
                   sliver: SliverToBoxAdapter(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -179,8 +243,14 @@ class ManageTasScreen extends HookConsumerWidget {
                           t.academic.add_new_ta,
                           style: Theme.of(context).textTheme.titleLarge,
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: AppSpacing.sm),
                         Text(t.academic.select_a_ta_from_the_list_to_a),
+                        if (isSubmitting.value) ...[
+                          const SizedBox(height: AppSpacing.sm),
+                          LinearProgressIndicator(
+                            semanticsLabel: t.shared.loading,
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -197,22 +267,20 @@ class ManageTasScreen extends HookConsumerWidget {
                   ),
                   data: (tas) {
                     final available = tas
-                        .where(
-                          (ta) => !currentTAs.any(
-                            (assigned) => assigned.id == ta.id,
-                          ),
-                        )
+                        .where((ta) => !assignedProfiles.contains(ta.id))
                         .toList();
                     if (available.isEmpty) {
                       return SliverToBoxAdapter(
                         child: Padding(
-                          padding: const EdgeInsets.all(20),
+                          padding: const EdgeInsets.all(AppSpacing.xl),
                           child: Text(t.academic.no_available_tas_currently),
                         ),
                       );
                     }
                     return SliverPadding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      padding: const EdgeInsetsDirectional.symmetric(
+                        horizontal: AppSpacing.xl,
+                      ),
                       sliver: SliverList(
                         delegate: SliverChildBuilderDelegate((context, index) {
                           final ta = available[index];
@@ -231,11 +299,17 @@ class ManageTasScreen extends HookConsumerWidget {
                                 title: Text(ta.name),
                                 subtitle: Text(ta.email),
                                 trailing: TextButton(
-                                  onPressed: profile == null
+                                  onPressed:
+                                      profile == null || isSubmitting.value
                                       ? null
                                       : () async {
+                                          if (isSubmitting.value ||
+                                              !ownsAction()) {
+                                            return;
+                                          }
                                           final messenger =
                                               ScaffoldMessenger.of(context);
+                                          isSubmitting.value = true;
                                           try {
                                             await ref
                                                 .read(
@@ -243,12 +317,14 @@ class ManageTasScreen extends HookConsumerWidget {
                                                 )
                                                 .addTA({
                                                   'professor_id': profile.id,
+                                                  'course_id': courseId,
                                                   'profile_id': ta.id,
                                                   'ta_role': ta.role,
                                                   'is_active': true,
                                                 });
                                           } catch (_) {
-                                            if (context.mounted) {
+                                            if (context.mounted &&
+                                                ownsAction()) {
                                               messenger.showSnackBar(
                                                 SnackBar(
                                                   content: Text(
@@ -258,8 +334,15 @@ class ManageTasScreen extends HookConsumerWidget {
                                               );
                                             }
                                             return;
+                                          } finally {
+                                            if (context.mounted) {
+                                              isSubmitting.value = false;
+                                            }
                                           }
-                                          if (!context.mounted) return;
+                                          if (!context.mounted ||
+                                              !ownsAction()) {
+                                            return;
+                                          }
                                           ref.invalidate(
                                             professorProfileProvider,
                                           );
@@ -305,6 +388,9 @@ class _TACard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final roleLabel = ta.role == UserRole.teachingAssistant.toDbString()
+        ? t.roles.names.teaching_assistant
+        : ta.role;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: AppCard(
@@ -317,7 +403,7 @@ class _TACard extends StatelessWidget {
           title: Text(ta.name, style: theme.textTheme.titleSmall),
           subtitle: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [Text(ta.role), Text(ta.email)],
+            children: [Text(roleLabel), Text(ta.email)],
           ),
           trailing: IconButton(
             tooltip: t.academic.remove,

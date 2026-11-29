@@ -99,6 +99,7 @@ class ProfessorRepository extends BaseRepository {
         final profile = row['profiles'];
         return TeachingAssistant(
           id: row['id'].toString(),
+          profileId: profile['id'] as String?,
           name: profile['full_name'],
           email: '',
           role: row['ta_role'] ?? 'TA',
