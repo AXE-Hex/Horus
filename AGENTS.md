@@ -14,6 +14,8 @@
 8. Never claim a change or test was completed without evidence. State failed, skipped, blocked or unverified checks clearly. Keep reports short and factual.
 9. Keep rules durable and organized. **No tasks, schedules, one-off screen fixes, implementation requests, old test counts, or historical status reports** in these files. The current user request determines **what** to do; these rules determine **how** to work.
 
+10. For UI changes, use the canonical spacing, component dimensions, typography and Material 3 states. Adapt to available width, preserve interaction targets and verify affected actions, localized layouts, text scaling and actual rendered before-and-after states. See [DESIGN.md](docs/ai/frontend/DESIGN.md) and [RESPONSIVE_ACCESSIBILITY.md](docs/ai/frontend/RESPONSIVE_ACCESSIBILITY.md).
+
 ## 2. Open only the rule you need
 
 **Protocol:** Classify the current request → discover and use any relevant available skill(s) (not limited to listed categories) → open **one primary rule file/section** below → inspect narrow relevant code and contracts → add a secondary rule only if the actual change crosses its boundary. Do not preload `docs/ai/`, read the same unchanged file repeatedly, or open the index unnecessarily. For mixed/unclear requests, use [`CONTEXT_INDEX.md`](docs/ai/core/CONTEXT_INDEX.md) first.
