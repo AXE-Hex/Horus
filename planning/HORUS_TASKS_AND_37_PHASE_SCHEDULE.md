@@ -8622,6 +8622,7 @@ Remote verification checkpoint: run 41346205023 passed Repository Validation, We
 | AFM-DRAFT-SEARCH-001 | IN_PROGRESS | Private file and nested-folder search, sorting, retry and account isolation verified in Chromium and local tests. GitHub run `46158501833` passed. Hosted delivery and native acceptance remain open. [Case](../docs/audits/academic_roles/cases/AFM-DRAFT-SEARCH-001.md) |
 | QA-02-REALTIME-CI-001 | VERIFIED_DONE | 44 focused and 810 full Flutter checks passed. The private branch contains `4ba0702`. Run `46158501833` verified the fix and the full GitHub gate. [Case](../docs/audits/academic_roles/cases/QA-02-REALTIME-CI-001.md) |
 | QA-02-STARTUP-DEEP-LINK-001 | IN_PROGRESS | Chromium and GitHub browser integration retained the protected conversation. Seven startup test fixtures now exercise the route guard. Local checks passed (119 focused, 834 full; three skipped). Exact GitHub rerun pending. [Case](../docs/audits/academic_roles/cases/QA-02-STARTUP-DEEP-LINK-001.md) |
+| Hosted reconciliation | BLOCKED | Primary Horus Free project verified with 42 hosted records, one Edge Function and six Storage buckets. Current map covers 109 local files (68 tracked). PostgreSQL and Storage export access or a recoverable backup, then a hosted-baseline upgrade rehearsal, are required. No hosted writes. [Report](../docs/audits/implementation_phases/HORUS_HOSTED_RECONCILIATION_2026-11-29.md) |
 
 ### GitHub verification — browser video picker, 2026-11-28
 
