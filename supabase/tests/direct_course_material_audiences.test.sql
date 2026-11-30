@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT extensions.plan(19);
+SELECT extensions.plan(33);
 INSERT INTO auth.sessions(id,user_id,created_at,updated_at) VALUES
  ('75b00000-0000-4000-8000-000000000001','d0000000-0000-4000-8000-000000000005',now(),now()),
  ('75b00000-0000-4000-8000-000000000002','d0000000-0000-4000-8000-000000000008',now(),now()),
@@ -28,6 +28,34 @@ WHERE id='e4000000-0000-4000-8000-000000000001';
 
 SET LOCAL ROLE authenticated;
 SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000005","session_id":"75b00000-0000-4000-8000-000000000001"}',true);
+SELECT extensions.results_eq(
+  $$ SELECT subject_id FROM public.list_course_material_audience_choices(current_setting('test.course')::uuid,
+    'section') WHERE subject_id='c2000000-0000-4000-8000-000000000001' $$,
+  $$ VALUES ('c2000000-0000-4000-8000-000000000001'::uuid) $$,
+  'assigned teacher can select the section in their course and current term');
+SELECT extensions.results_eq(
+  $$ SELECT subject_id, label FROM public.list_course_material_audience_choices(current_setting('test.course')::uuid,
+    'group','DIRECT TEST GROUP') $$,
+  $$ VALUES ('75b00000-0000-4000-8000-000000000006'::uuid,'Direct test group'::text) $$,
+  'group search finds a group linked to the selected course');
+SELECT extensions.is(
+  (SELECT count(*) FROM public.list_course_material_audience_choices(current_setting('test.course')::uuid,
+    'student') WHERE subject_id='d0000000-0000-4000-8000-000000000008'),
+  1::bigint,'an approved enrollment is available exactly once');
+SELECT extensions.is(
+  (SELECT count(*) FROM public.list_course_material_audience_choices(current_setting('test.course')::uuid,
+    'student') WHERE subject_id='d0000000-0000-4000-8000-000000000012'),
+  0::bigint,'a student in a different course is absent from audience choices');
+SELECT extensions.is(
+  (SELECT count(*) FROM public.list_course_material_audience_choices(current_setting('test.course')::uuid,
+    'student','',0,1)),
+  1::bigint,'choice lookup obeys its page limit');
+SELECT extensions.throws_ok($q$ SELECT * FROM public.list_course_material_audience_choices(
+  current_setting('test.course')::uuid,'student','',0,101) $q$,
+  '22023','MATERIAL_AUDIENCE_QUERY_INVALID','invalid page size is rejected');
+SELECT extensions.throws_ok($q$ SELECT * FROM public.list_course_material_audience_choices(
+  current_setting('test.course')::uuid,'course') $q$,
+  '22023','MATERIAL_AUDIENCE_QUERY_INVALID','whole-course audience requires no individual detail lookup');
 SELECT set_config('test.legacy',public.create_academic_draft_folder(current_setting('test.course')::uuid,NULL,'Unscoped fixture')::text,true);
 SELECT set_config('test.visible',public.create_course_material_folder(current_setting('test.course')::uuid,NULL,'Direct fixture','course')::text,true);
 SELECT set_config('test.named',public.create_course_material_folder(current_setting('test.course')::uuid,NULL,'Named fixture',
@@ -37,6 +65,12 @@ SELECT set_config('test.section_scope',public.create_course_material_folder(curr
 SELECT set_config('test.group_scope',public.create_course_material_folder(current_setting('test.course')::uuid,NULL,'Group fixture',
   'group','75b00000-0000-4000-8000-000000000006')::text,true);
 SELECT set_config('test.child',public.create_course_material_folder(current_setting('test.course')::uuid,current_setting('test.visible')::uuid,'Week 1')::text,true);
+SELECT extensions.ok(public.can_create_course_material_folder(current_setting('test.course')::uuid),
+  'assigned teacher can create scoped roots in the active term');
+SELECT extensions.ok(public.can_create_course_material_folder(current_setting('test.course')::uuid,
+  current_setting('test.child')::uuid),'owner can add a nested folder under an active scoped folder');
+SELECT extensions.ok(NOT public.can_create_course_material_folder(current_setting('test.course')::uuid,
+  current_setting('test.legacy')::uuid),'legacy unscoped parent is unavailable to direct creation');
 SELECT extensions.is(public.create_course_material_folder(current_setting('test.course')::uuid,NULL,'Direct fixture','course')::text,
   current_setting('test.visible'),'duplicate create retains one scoped root');
 SELECT extensions.throws_ok($q$SELECT public.create_course_material_folder(current_setting('test.course')::uuid,NULL,'Unscoped fixture','course')$q$,
@@ -47,6 +81,18 @@ SELECT public.reserve_academic_draft_upload(current_setting('test.course')::uuid
   current_setting('test.material')::uuid,'Test handout','text/plain',20,repeat('c',64));
 
 SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000008","session_id":"75b00000-0000-4000-8000-000000000002"}',true);
+SELECT extensions.throws_ok($q$ SELECT * FROM public.list_course_material_audience_choices(
+  current_setting('test.course')::uuid,'student') $q$,
+  '42501','ACADEMIC_FOLDER_UNAVAILABLE','enrollment alone never grants access to audience lookup');
+SELECT extensions.throws_ok($q$ SELECT public.can_create_course_material_folder(
+  current_setting('test.course')::uuid) $q$, '42501','ACADEMIC_FOLDER_UNAVAILABLE',
+  'enrolled student cannot add material folders');
+SELECT extensions.ok(NOT has_function_privilege('anon',
+  'public.can_create_course_material_folder(uuid,uuid)','EXECUTE'),
+  'anonymous role has no create precheck grant');
+SELECT extensions.ok(NOT has_function_privilege('anon',
+  'public.list_course_material_audience_choices(uuid,text,text,integer,integer)','EXECUTE'),
+  'anonymous role has no audience lookup grant');
 SELECT extensions.is((SELECT name FROM public.list_course_material_folders(current_setting('test.course')::uuid)
   WHERE id=current_setting('test.visible')::uuid),'Direct fixture','enrolled student sees committed root immediately');
 SELECT extensions.is((SELECT name FROM public.list_course_material_folders(current_setting('test.course')::uuid,current_setting('test.visible')::uuid)),

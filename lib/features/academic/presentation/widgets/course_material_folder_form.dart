@@ -1,0 +1,310 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
+import 'package:horus/core/error/app_exception.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
+import 'package:horus/features/academic/domain/course_material_audience.dart';
+import 'package:horus/shared/widgets/horus_dialog.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
+
+typedef _ChoiceQuery = ({
+  String courseId,
+  CourseMaterialAudience audience,
+  String search,
+  int offset,
+  AuthenticatedUiScope scope,
+});
+
+final _recipientChoices = FutureProvider.autoDispose
+    .family<List<CourseMaterialAudienceChoice>, _ChoiceQuery>((
+      ref,
+      request,
+    ) async {
+      if (ref.watch(authenticatedUiScopeProvider) != request.scope ||
+          !ref
+              .watch(authControllerProvider)
+              .hasPermission(RolePermission.uploadMaterials)) {
+        return const [];
+      }
+      final choices = await ref
+          .watch(courseMaterialAudienceRepositoryProvider)
+          .listChoices(
+            courseId: request.courseId,
+            audience: request.audience,
+            search: request.search,
+            offset: request.offset,
+          );
+      return ref.mounted &&
+              ref.read(authenticatedUiScopeProvider) == request.scope
+          ? choices
+          : const [];
+    }, retry: (_, _) => null);
+
+class CourseMaterialFolderForm extends ConsumerStatefulWidget {
+  const CourseMaterialFolderForm({
+    super.key,
+    required this.courseId,
+    required this.parentId,
+    required this.scope,
+  });
+
+  final String courseId;
+  final String? parentId;
+  final AuthenticatedUiScope scope;
+
+  @override
+  ConsumerState<CourseMaterialFolderForm> createState() =>
+      _CourseMaterialFolderFormState();
+}
+
+class _CourseMaterialFolderFormState
+    extends ConsumerState<CourseMaterialFolderForm> {
+  final _searchInput = TextEditingController();
+  String _name = '';
+  String _search = '';
+  CourseMaterialAudience? _audience;
+  String? _subject;
+  int _offset = 0;
+  bool _saving = false;
+  bool _failed = false;
+
+  bool get _inherited => widget.parentId != null;
+  bool get _requiresSubject =>
+      _audience != null && _audience != CourseMaterialAudience.course;
+  bool get _valid =>
+      _name.isNotEmpty &&
+      (_inherited ||
+          (_audience != null && (!_requiresSubject || _subject != null)));
+
+  bool get _current =>
+      mounted &&
+      ref.read(authenticatedUiScopeProvider) == widget.scope &&
+      ref
+          .read(authControllerProvider)
+          .hasPermission(RolePermission.uploadMaterials);
+
+  @override
+  void dispose() {
+    _searchInput.dispose();
+    super.dispose();
+  }
+
+  Future<void> _create() async {
+    if (_saving || !_valid || !_current) return;
+    setState(() {
+      _saving = true;
+      _failed = false;
+    });
+    try {
+      await ref
+          .read(courseMaterialAudienceRepositoryProvider)
+          .createFolder(
+            courseId: widget.courseId,
+            parentId: widget.parentId,
+            name: _name,
+            audience: _inherited ? null : _audience,
+            subjectId: _inherited ? null : _subject,
+          );
+      if (mounted && _current) Navigator.of(context).pop(true);
+    } on AppException {
+      if (_current) setState(() => _failed = true);
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
+  }
+
+  void _submitSearch() {
+    setState(() {
+      _search = _searchInput.text.trim();
+      _offset = 0;
+      _subject = null;
+    });
+  }
+
+  String _audienceLabel(CourseMaterialAudience choice) => switch (choice) {
+    CourseMaterialAudience.course =>
+      t.course_workspace.material_audience_course,
+    CourseMaterialAudience.section =>
+      t.course_workspace.material_choose_section,
+    CourseMaterialAudience.group => t.course_workspace.material_choose_group,
+    CourseMaterialAudience.student =>
+      t.course_workspace.material_choose_student,
+  };
+
+  @override
+  Widget build(BuildContext context) {
+    final allowed =
+        ref.watch(authenticatedUiScopeProvider) == widget.scope &&
+        ref
+            .watch(authControllerProvider)
+            .hasPermission(RolePermission.uploadMaterials);
+    return PopScope(
+      canPop: !_saving,
+      child: HorusDialog(
+        title: Text(t.course_workspace.new_folder),
+        content: allowed
+            ? SizedBox(
+                width: 430,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextFormField(
+                      enabled: !_saving,
+                      autofocus: true,
+                      maxLength: 120,
+                      decoration: InputDecoration(
+                        labelText: t.course_workspace.folder_name,
+                      ),
+                      onChanged: (value) =>
+                          setState(() => _name = value.trim()),
+                    ),
+                    const SizedBox(height: AppSpacing.sm),
+                    if (_inherited)
+                      Text(t.course_workspace.material_inherited_audience)
+                    else
+                      DropdownButtonFormField<CourseMaterialAudience>(
+                        isExpanded: true,
+                        isDense: false,
+                        itemHeight: null,
+                        initialValue: _audience,
+                        decoration: InputDecoration(
+                          labelText: t.course_workspace.material_audience,
+                        ),
+                        items: [
+                          for (final choice in CourseMaterialAudience.values)
+                            DropdownMenuItem(
+                              value: choice,
+                              child: Text(_audienceLabel(choice)),
+                            ),
+                        ],
+                        onChanged: _saving
+                            ? null
+                            : (choice) => setState(() {
+                                _audience = choice;
+                                _searchInput.clear();
+                                _search = '';
+                                _subject = null;
+                                _offset = 0;
+                              }),
+                      ),
+                    if (!_inherited && _requiresSubject) ...[
+                      const SizedBox(height: AppSpacing.md),
+                      TextField(
+                        enabled: !_saving,
+                        controller: _searchInput,
+                        maxLength: 120,
+                        textInputAction: TextInputAction.search,
+                        decoration: InputDecoration(
+                          labelText:
+                              t.course_workspace.material_recipient_search,
+                          suffixIcon: IconButton(
+                            onPressed: _saving ? null : _submitSearch,
+                            tooltip:
+                                t.course_workspace.material_recipient_search,
+                            icon: const Icon(Icons.search),
+                          ),
+                        ),
+                        onSubmitted: (_) => _submitSearch(),
+                      ),
+                      _choices(),
+                    ],
+                    if (_saving) const LinearProgressIndicator(),
+                    if (_failed) Text(t.course_workspace.folder_save_failed),
+                  ],
+                ),
+              )
+            : Text(t.resource_errors.forbidden),
+        actions: [
+          TextButton(
+            onPressed: _saving ? null : () => Navigator.of(context).pop(),
+            child: Text(t.shared.cancel),
+          ),
+          if (allowed)
+            FilledButton(
+              onPressed: _valid && !_saving ? _create : null,
+              child: Text(t.course_workspace.new_folder),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _choices() {
+    final audience = _audience!;
+    final request = _recipientChoices((
+      courseId: widget.courseId,
+      audience: audience,
+      search: _search,
+      offset: _offset,
+      scope: widget.scope,
+    ));
+    return ref
+        .watch(request)
+        .when(
+          loading: () => const HorusLoadingState(inline: true),
+          error: (_, _) => HorusErrorState(
+            message: t.course_workspace.file_action_failed,
+            onRetry: () => ref.invalidate(request),
+          ),
+          data: (choices) => Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (choices.isEmpty)
+                Text(t.course_workspace.material_no_matching_recipients)
+              else
+                DropdownButtonFormField<String>(
+                  key: ValueKey((audience, _offset, _search)),
+                  isExpanded: true,
+                  isDense: false,
+                  itemHeight: null,
+                  decoration: InputDecoration(
+                    labelText: _audienceLabel(audience),
+                  ),
+                  items: [
+                    for (final choice in choices)
+                      DropdownMenuItem(
+                        value: choice.id,
+                        child: Text(
+                          choice.label,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                  ],
+                  onChanged: _saving
+                      ? null
+                      : (choice) => setState(() => _subject = choice),
+                ),
+              if (_offset > 0 ||
+                  choices.length == CourseMaterialAudienceRepository.pageSize)
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  children: [
+                    if (_offset > 0)
+                      TextButton(
+                        onPressed: _saving ? null : () => _page(-1),
+                        child: Text(t.extracted.previous),
+                      ),
+                    if (choices.length ==
+                        CourseMaterialAudienceRepository.pageSize)
+                      TextButton(
+                        onPressed: _saving ? null : () => _page(1),
+                        child: Text(t.extracted.next),
+                      ),
+                  ],
+                ),
+            ],
+          ),
+        );
+  }
+
+  void _page(int direction) => setState(() {
+    _offset += direction * CourseMaterialAudienceRepository.pageSize;
+    _subject = null;
+  });
+}

@@ -417,6 +417,14 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	// Translations
 	@override String get draft_folders => '草稿文件夹';
 	@override String get new_folder => '新建文件夹';
+	@override String get material_audience => '受众';
+	@override String get material_audience_course => '所有已选课学生';
+	@override String get material_choose_section => '选择分班';
+	@override String get material_choose_group => '选择小组';
+	@override String get material_choose_student => '选择学生';
+	@override String get material_recipient_search => '搜索符合条件的接收者';
+	@override String get material_no_matching_recipients => '未找到符合条件的接收者';
+	@override String get material_inherited_audience => '此文件夹继承其父文件夹的受众。';
 	@override String get folder_name => '文件夹名称';
 	@override String get no_draft_folders => '此处没有草稿文件夹。';
 	@override String get draft_files => '草稿文件';
@@ -4924,6 +4932,14 @@ extension on TranslationsZh {
 			'courses.schedule' => '安排',
 			'course_workspace.draft_folders' => '草稿文件夹',
 			'course_workspace.new_folder' => '新建文件夹',
+			'course_workspace.material_audience' => '受众',
+			'course_workspace.material_audience_course' => '所有已选课学生',
+			'course_workspace.material_choose_section' => '选择分班',
+			'course_workspace.material_choose_group' => '选择小组',
+			'course_workspace.material_choose_student' => '选择学生',
+			'course_workspace.material_recipient_search' => '搜索符合条件的接收者',
+			'course_workspace.material_no_matching_recipients' => '未找到符合条件的接收者',
+			'course_workspace.material_inherited_audience' => '此文件夹继承其父文件夹的受众。',
 			'course_workspace.folder_name' => '文件夹名称',
 			'course_workspace.no_draft_folders' => '此处没有草稿文件夹。',
 			'course_workspace.draft_files' => '草稿文件',
@@ -5005,6 +5021,8 @@ extension on TranslationsZh {
 			'course_workspace.posts' => '帖子与公告',
 			'course_workspace.materials' => '资料与文件',
 			'course_workspace.assignments' => '作业',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.attendance' => '出勤',
 			'course_workspace.grades' => '成绩',
 			'course_workspace.schedule' => '课程安排',
@@ -5013,8 +5031,6 @@ extension on TranslationsZh {
 			'course_workspace.groups' => '小组与班级',
 			'course_workspace.not_available' => '此课程区域在当前版本中不可用。',
 			'course_workspace.access_denied' => '课程不可用，或您没有访问权限。',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.no_announcements' => '此课程暂无公告。',
 			'course_workspace.no_materials' => '此课程暂无资料。',
 			'course_workspace.no_schedule' => '本学期没有安排课程会议。',
@@ -5519,6 +5535,8 @@ extension on TranslationsZh {
 			'academic.results_analysis' => '结果分析',
 			'academic.registration_requests' => '注册请求',
 			'academic.rating' => '等级',
+			_ => null,
+		} ?? switch (path) {
 			'academic.score' => '分数',
 			'academic.sessions_this_week' => '本周会议',
 			'academic.removed_successfully' => '删除成功',
@@ -5527,8 +5545,6 @@ extension on TranslationsZh {
 			'academic.quiz_1' => '测验 1',
 			'academic.shared_files' => '共享文件',
 			'academic.specialization_projects' => '专业化项目',
-			_ => null,
-		} ?? switch (path) {
 			'academic.sophomore' => '大二',
 			'academic.spring_2024' => '2024 年春季',
 			'academic.summer_2024' => '2024 年夏季',
@@ -6033,6 +6049,8 @@ extension on TranslationsZh {
 			'extracted.permanently_delete_user_fullname_this_ca' => ({required Object user_fullName}) => '永久删除${user_fullName}？这无法撤销！',
 			'extracted.soft_delete' => '软删除',
 			'extracted.permanent_delete' => '永久删除',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.system_appearance' => '跟随系统',
 			'extracted.mark_all_as_read' => '全部标为已读',
 			'extracted.read' => '已读',
@@ -6041,8 +6059,6 @@ extension on TranslationsZh {
 			'extracted.profile_photo_updated' => '头像已更新。',
 			'extracted.remove_stafffullname_from_this_department' => ({required Object staff_fullName}) => '将${staff_fullName}从该部门中删除？',
 			'extracted.delete_role_rolenameen_this_cannot_be_undone' => ({required Object role_nameEn}) => '删除“${role_nameEn}”？此操作无法撤消。',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.verify_userfullname' => ({required Object user_fullName}) => '验证${user_fullName}',
 			'extracted.remove_verification_from_userfullname' => ({required Object user_fullName}) => '从${user_fullName}中删除验证？',
 			'extracted.ban_userfullname_they_will_lose_system_access' => ({required Object user_fullName}) => '禁止${user_fullName}？他们将失去系统访问权限。',
@@ -6547,6 +6563,8 @@ extension on TranslationsZh {
 			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
 			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
 			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pt.name_ar' => 'كلية العلاج الطبيعي',
 			'reference_copy.colleges.pt.about.origins_ar' => 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.',
 			'reference_copy.colleges.pt.about.origins_en' => 'The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.',
@@ -6555,8 +6573,6 @@ extension on TranslationsZh {
 			'reference_copy.colleges.pt.about.mission_ar' => 'إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.',
 			'reference_copy.colleges.pt.about.mission_en' => 'Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.',
 			'reference_copy.colleges.pt.about.goals_ar.0' => 'تطوير برامج التأهيل الرياضي',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.pt.about.goals_ar.1' => 'تعزيز دور العيادات الخارجية',
 			'reference_copy.colleges.pt.about.goals_ar.2' => 'الارتقاء بالبحث العلمي الإكلينيكي',
 			'reference_copy.colleges.pt.about.goals_en.0' => 'Develop sports rehabilitation programs',

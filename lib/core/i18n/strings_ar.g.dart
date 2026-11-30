@@ -482,6 +482,14 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	// Translations
 	@override String get draft_folders => 'مجلدات المسودات';
 	@override String get new_folder => 'مجلد جديد';
+	@override String get material_audience => 'الجمهور';
+	@override String get material_audience_course => 'جميع الطلاب المسجلين';
+	@override String get material_choose_section => 'اختر شعبة';
+	@override String get material_choose_group => 'اختر مجموعة';
+	@override String get material_choose_student => 'اختر طالبًا';
+	@override String get material_recipient_search => 'ابحث عن المستفيدين المؤهلين';
+	@override String get material_no_matching_recipients => 'لم يتم العثور على مستفيدين مؤهلين';
+	@override String get material_inherited_audience => 'يرث هذا المجلد جمهور المجلد الأصل.';
 	@override String get folder_name => 'اسم المجلد';
 	@override String get no_draft_folders => 'لا توجد مجلدات مسودات هنا.';
 	@override String get draft_files => 'ملفات المسودة';
@@ -4980,6 +4988,14 @@ extension on TranslationsAr {
 			'courses.schedule' => 'الموعد',
 			'course_workspace.draft_folders' => 'مجلدات المسودات',
 			'course_workspace.new_folder' => 'مجلد جديد',
+			'course_workspace.material_audience' => 'الجمهور',
+			'course_workspace.material_audience_course' => 'جميع الطلاب المسجلين',
+			'course_workspace.material_choose_section' => 'اختر شعبة',
+			'course_workspace.material_choose_group' => 'اختر مجموعة',
+			'course_workspace.material_choose_student' => 'اختر طالبًا',
+			'course_workspace.material_recipient_search' => 'ابحث عن المستفيدين المؤهلين',
+			'course_workspace.material_no_matching_recipients' => 'لم يتم العثور على مستفيدين مؤهلين',
+			'course_workspace.material_inherited_audience' => 'يرث هذا المجلد جمهور المجلد الأصل.',
 			'course_workspace.folder_name' => 'اسم المجلد',
 			'course_workspace.no_draft_folders' => 'لا توجد مجلدات مسودات هنا.',
 			'course_workspace.draft_files' => 'ملفات المسودة',
@@ -5005,6 +5021,8 @@ extension on TranslationsAr {
 			'course_workspace.upload_draft_video' => 'رفع مسودة فيديو',
 			'course_workspace.choose_draft_video' => 'اختر فيديو بصيغة MP4',
 			'course_workspace.draft_video_size_error' => 'اختر فيديو لا يزيد حجمه عن 50 ميبيبايت.',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.draft_video_format_error' => 'اختر فيديو MP4 سليمًا بترميز H.264.',
 			'course_workspace.draft_video_discard' => 'إلغاء الرفع نهائيًا',
 			'course_workspace.draft_video_discard_confirm' => 'هل تريد إلغاء رفع الفيديو المعلّق نهائيًا؟',
@@ -5013,8 +5031,6 @@ extension on TranslationsAr {
 			'course_workspace.draft_video_reselect' => 'اختر ملف MP4 الأصلي مرة أخرى',
 			'course_workspace.draft_video_source_changed' => 'يختلف هذا الملف عن الفيديو الأصلي. اختر الملف الأصلي لاستئناف الرفع.',
 			'course_workspace.draft_video_verifying' => 'جارٍ التحقق من الفيديو…',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.draft_search_files' => 'ابحث في ملفات المسودة',
 			'course_workspace.draft_close_search' => 'إغلاق البحث والترتيب',
 			'course_workspace.draft_clear_search' => 'مسح البحث',
@@ -5519,6 +5535,8 @@ extension on TranslationsAr {
 			'extracted.ban_user' => 'حظر المستخدم',
 			'extracted.unban_user' => 'إلغاء الحظر',
 			'extracted.ban_userfullname_they_will_lose_system_access' => ({required Object user_fullName}) => 'هل تريد حظر ${user_fullName}؟ لن يتمكن من الوصول للنظام.',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.unban_userfullname' => ({required Object user_fullName}) => 'هل تريد إلغاء حظر ${user_fullName}؟',
 			'extracted.warning_level_set_to_level' => ({required Object level}) => 'تم تحديث مستوى التحذير إلى ${level}',
 			'extracted.tag_removed' => 'تم إزالة العلامة',
@@ -5527,8 +5545,6 @@ extension on TranslationsAr {
 			'extracted.soft_delete' => 'تعطيل الحساب',
 			'extracted.permanently_delete_userfullname_this_cannot_be_undone' => ({required Object user_fullName}) => 'هل أنت متأكد من حذف ${user_fullName} نهائياً؟ لا يمكن التراجع!',
 			'extracted.deactivate_userfullname' => ({required Object user_fullName}) => 'هل تريد تعطيل حساب ${user_fullName}؟',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.institution' => 'الكلية والقسم',
 			'extracted.select_college' => 'اختر الكلية',
 			'extracted.college_is_required' => 'الكلية مطلوبة',
@@ -6033,6 +6049,8 @@ extension on TranslationsAr {
 			'shared.tutorial_guides.messages' => 'افتح الرسائل لعرض محادثاتك. اختر محادثة لقراءة سجلها وإرسال رسالة نصية.',
 			'shared.tutorial_guides.courses' => 'افتح المقررات واختر مقررًا للدخول إلى مساحة عمله. استخدم الأقسام المتاحة لعرض مواده وجدوله وأنشطة المقرر المسموح بها.',
 			'shared.tutorial_guides.university' => 'افتح الجامعة للوصول إلى خدمات الشؤون الأكاديمية والسجلات والمالية والدليل. تعتمد الخدمات والعمليات المتاحة على صلاحياتك.',
+			_ => null,
+		} ?? switch (path) {
 			'shared.tutorial_guides.more' => 'افتح الملف الشخصي / المزيد للوصول إلى حسابك وتفضيلاتك والمساعدة. اختر النظام أو الفاتح أو الداكن من المظهر، وغيّر لغة التطبيق من اللغة.',
 			'shared.notifications_load_more' => 'تحميل المزيد من الإشعارات',
 			'shared.notifications_retry' => 'إعادة تحميل الإشعارات',
@@ -6041,8 +6059,6 @@ extension on TranslationsAr {
 			'students.digital_id_title' => 'بطاقة الهوية الرقمية',
 			'students.department' => 'قسم',
 			'students.student_id' => 'معرف الطالب',
-			_ => null,
-		} ?? switch (path) {
 			'students.college' => 'كلية',
 			'students.level' => 'مستوى',
 			'students.gpa' => 'المعدل التراكمي',
@@ -6547,6 +6563,8 @@ extension on TranslationsAr {
 			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
 			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
 			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pt.name_ar' => 'كلية العلاج الطبيعي',
 			'reference_copy.colleges.pt.about.origins_ar' => 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.',
 			'reference_copy.colleges.pt.about.origins_en' => 'The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.',
@@ -6555,8 +6573,6 @@ extension on TranslationsAr {
 			'reference_copy.colleges.pt.about.mission_ar' => 'إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.',
 			'reference_copy.colleges.pt.about.mission_en' => 'Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.',
 			'reference_copy.colleges.pt.about.goals_ar.0' => 'تطوير برامج التأهيل الرياضي',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.pt.about.goals_ar.1' => 'تعزيز دور العيادات الخارجية',
 			'reference_copy.colleges.pt.about.goals_ar.2' => 'الارتقاء بالبحث العلمي الإكلينيكي',
 			'reference_copy.colleges.pt.about.goals_en.0' => 'Develop sports rehabilitation programs',

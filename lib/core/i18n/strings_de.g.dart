@@ -417,6 +417,14 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	// Translations
 	@override String get draft_folders => 'Entwurfsordner';
 	@override String get new_folder => 'Neuer Ordner';
+	@override String get material_audience => 'Zielgruppe';
+	@override String get material_audience_course => 'Alle eingeschriebenen Studierenden';
+	@override String get material_choose_section => 'Kursabschnitt auswählen';
+	@override String get material_choose_group => 'Gruppe auswählen';
+	@override String get material_choose_student => 'Studierende Person auswählen';
+	@override String get material_recipient_search => 'Berechtigte Empfänger suchen';
+	@override String get material_no_matching_recipients => 'Keine berechtigten Empfänger gefunden';
+	@override String get material_inherited_audience => 'Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.';
 	@override String get folder_name => 'Ordnername';
 	@override String get no_draft_folders => 'Hier sind keine Entwurfsordner vorhanden.';
 	@override String get draft_files => 'Entwurfsdateien';
@@ -4924,6 +4932,14 @@ extension on TranslationsDe {
 			'courses.schedule' => 'Zeitplan',
 			'course_workspace.draft_folders' => 'Entwurfsordner',
 			'course_workspace.new_folder' => 'Neuer Ordner',
+			'course_workspace.material_audience' => 'Zielgruppe',
+			'course_workspace.material_audience_course' => 'Alle eingeschriebenen Studierenden',
+			'course_workspace.material_choose_section' => 'Kursabschnitt auswählen',
+			'course_workspace.material_choose_group' => 'Gruppe auswählen',
+			'course_workspace.material_choose_student' => 'Studierende Person auswählen',
+			'course_workspace.material_recipient_search' => 'Berechtigte Empfänger suchen',
+			'course_workspace.material_no_matching_recipients' => 'Keine berechtigten Empfänger gefunden',
+			'course_workspace.material_inherited_audience' => 'Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.',
 			'course_workspace.folder_name' => 'Ordnername',
 			'course_workspace.no_draft_folders' => 'Hier sind keine Entwurfsordner vorhanden.',
 			'course_workspace.draft_files' => 'Entwurfsdateien',
@@ -5005,6 +5021,8 @@ extension on TranslationsDe {
 			'course_workspace.posts' => 'Beiträge und Ankündigungen',
 			'course_workspace.materials' => 'Materialien und Dateien',
 			'course_workspace.assignments' => 'Aufgaben',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.attendance' => 'Anwesenheit',
 			'course_workspace.grades' => 'Noten',
 			'course_workspace.schedule' => 'Kurszeitplan',
@@ -5013,8 +5031,6 @@ extension on TranslationsDe {
 			'course_workspace.groups' => 'Gruppen und Abschnitte',
 			'course_workspace.not_available' => 'Dieser Kursbereich ist in der aktuellen Version nicht verfügbar.',
 			'course_workspace.access_denied' => 'Der Kurs ist nicht verfügbar oder du hast keinen Zugriff.',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.no_announcements' => 'Es gibt noch keine Kursankündigungen.',
 			'course_workspace.no_materials' => 'Es gibt noch keine Kursmaterialien.',
 			'course_workspace.no_schedule' => 'Für dieses Semester sind keine Kurstermine geplant.',
@@ -5519,6 +5535,8 @@ extension on TranslationsDe {
 			'academic.quiz_1' => 'Quiz 1',
 			'academic.rank' => 'Rang',
 			'academic.rating' => 'Bewertung',
+			_ => null,
+		} ?? switch (path) {
 			'academic.removed_successfully' => 'Erfolgreich entfernt',
 			'academic.score' => 'Punktzahl',
 			'academic.select_a_ta_from_the_list_to_a' => 'Wählen Sie einen TA aus der Liste aus, den Sie hinzufügen möchten',
@@ -5527,8 +5545,6 @@ extension on TranslationsDe {
 			'academic.shared_files' => 'Freigegebene Dateien',
 			'academic.specialization_projects' => 'Spezialisierungsprojekte',
 			'academic.registration_requests' => 'Registrierungsanfragen',
-			_ => null,
-		} ?? switch (path) {
 			'academic.spring_2024' => 'Frühling 2024',
 			'academic.start_by_adding_the_first_ta_f' => 'Fügen Sie zunächst den ersten TA für Ihren Kurs hinzu',
 			'academic.sophomore' => 'Zweitsemester',
@@ -6033,6 +6049,8 @@ extension on TranslationsDe {
 			'extracted.out_of_max' => ({required Object max}) => 'AUSSERHALB${max}',
 			'extracted.permanently_delete_user_fullname_this_ca' => ({required Object user_fullName}) => '${user_fullName}endgültig löschen? Dies kann nicht rückgängig gemacht werden!',
 			'extracted.top_5' => 'Top 5 %',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.system_appearance' => 'System',
 			'extracted.mark_all_as_read' => 'Alle als gelesen markieren',
 			'extracted.read' => 'Gelesen',
@@ -6041,8 +6059,6 @@ extension on TranslationsDe {
 			'extracted.profile_photo_updated' => 'Profilbild aktualisiert.',
 			'extracted.remove_stafffullname_from_this_department' => ({required Object staff_fullName}) => '${staff_fullName}aus dieser Abteilung entfernen?',
 			'extracted.delete_role_rolenameen_this_cannot_be_undone' => ({required Object role_nameEn}) => '„${role_nameEn}“ löschen? Dies kann nicht rückgängig gemacht werden.',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.verify_userfullname' => ({required Object user_fullName}) => 'Überprüfen Sie${user_fullName}',
 			'extracted.remove_verification_from_userfullname' => ({required Object user_fullName}) => 'Verifizierung von${user_fullName}entfernen?',
 			'extracted.ban_userfullname_they_will_lose_system_access' => ({required Object user_fullName}) => '${user_fullName}verbieten? Sie verlieren den Systemzugriff.',
@@ -6547,6 +6563,8 @@ extension on TranslationsDe {
 			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
 			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
 			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pt.name_ar' => 'كلية العلاج الطبيعي',
 			'reference_copy.colleges.pt.about.origins_ar' => 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.',
 			'reference_copy.colleges.pt.about.origins_en' => 'The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.',
@@ -6555,8 +6573,6 @@ extension on TranslationsDe {
 			'reference_copy.colleges.pt.about.mission_ar' => 'إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.',
 			'reference_copy.colleges.pt.about.mission_en' => 'Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.',
 			'reference_copy.colleges.pt.about.goals_ar.0' => 'تطوير برامج التأهيل الرياضي',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.pt.about.goals_ar.1' => 'تعزيز دور العيادات الخارجية',
 			'reference_copy.colleges.pt.about.goals_ar.2' => 'الارتقاء بالبحث العلمي الإكلينيكي',
 			'reference_copy.colleges.pt.about.goals_en.0' => 'Develop sports rehabilitation programs',

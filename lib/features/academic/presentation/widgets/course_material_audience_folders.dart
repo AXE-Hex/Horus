@@ -12,6 +12,7 @@ import 'package:horus/features/academic/domain/academic_draft_text_format.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_text_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
 import 'package:horus/features/academic/presentation/widgets/course_image_preview.dart';
+import 'package:horus/features/academic/presentation/widgets/course_material_folder_form.dart';
 import 'package:horus/features/academic/presentation/widgets/course_video_preview.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
@@ -62,6 +63,28 @@ final _materialPages = FutureProvider.autoDispose
         );
       }
       return (folders: folders, files: files);
+    }, retry: (_, _) => null);
+
+typedef _MaterialParent = ({
+  String courseId,
+  String? folderId,
+  AuthenticatedUiScope scope,
+});
+
+final _canCreateFolder = FutureProvider.autoDispose
+    .family<bool, _MaterialParent>((ref, parent) async {
+      if (ref.watch(authenticatedUiScopeProvider) != parent.scope ||
+          !ref
+              .watch(authControllerProvider)
+              .hasPermission(RolePermission.uploadMaterials)) {
+        return false;
+      }
+      final eligible = await ref
+          .watch(courseMaterialAudienceRepositoryProvider)
+          .canCreate(courseId: parent.courseId, parentId: parent.folderId);
+      return eligible &&
+          ref.mounted &&
+          ref.read(authenticatedUiScopeProvider) == parent.scope;
     }, retry: (_, _) => null);
 
 /// Read course folders in the same materials feed as existing unfiled items.
@@ -130,6 +153,24 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     });
   }
 
+  Future<void> _createFolder(_MaterialPageKey page) async {
+    final created = await showHorusDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => CourseMaterialFolderForm(
+        courseId: page.courseId,
+        parentId: page.folderId,
+        scope: page.scope,
+      ),
+    );
+    if (mounted &&
+        created == true &&
+        ref.read(authenticatedUiScopeProvider) == page.scope &&
+        _current?.id == page.folderId) {
+      ref.invalidate(_materialPages(page));
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final currentScope = ref.watch(authenticatedUiScopeProvider);
@@ -137,18 +178,35 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
         currentScope == widget.scope &&
         ref.watch(authControllerProvider.select((actor) => actor.isReady));
     final folder = _current;
-    final request = _materialPages((
+    final page = (
       courseId: widget.courseId,
       folderId: folder?.id,
       offset: _offset,
       scope: widget.scope,
-    ));
+    );
+    final request = _materialPages(page);
+    final canCreate =
+        authorized &&
+        ref
+            .watch(authControllerProvider)
+            .hasPermission(RolePermission.uploadMaterials) &&
+        ref
+                .watch(
+                  _canCreateFolder((
+                    courseId: widget.courseId,
+                    folderId: folder?.id,
+                    scope: widget.scope,
+                  )),
+                )
+                .value ==
+            true;
+    final create = canCreate ? () => _createFolder(page) : null;
     final content = authorized
         ? ref
               .watch(request)
               .when(
                 skipLoadingOnRefresh: false,
-                data: _results,
+                data: (results) => _results(results, create),
                 loading: () => ListView(
                   children: [
                     const HorusLoadingState(inline: true),
@@ -193,9 +251,10 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     );
   }
 
-  Widget _results(_MaterialPage page) {
+  Widget _results(_MaterialPage page, VoidCallback? create) {
     final unfiled = widget.unfiled;
-    if (page.folders.isEmpty &&
+    if (create == null &&
+        page.folders.isEmpty &&
         page.files.isEmpty &&
         unfiled.isEmpty &&
         _offset == 0) {
@@ -212,6 +271,15 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     return ListView(
       key: ValueKey((_current?.id, _offset)),
       children: [
+        if (create != null)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              onPressed: create,
+              icon: const Icon(Icons.create_new_folder_outlined),
+              label: Text(t.course_workspace.new_folder),
+            ),
+          ),
         for (final folder in page.folders)
           ListTile(
             leading: const Icon(Icons.folder_outlined),

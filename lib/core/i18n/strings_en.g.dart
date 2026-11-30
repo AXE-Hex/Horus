@@ -959,6 +959,30 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'New folder'
 	String get new_folder => 'New folder';
 
+	/// en: 'Audience'
+	String get material_audience => 'Audience';
+
+	/// en: 'All enrolled students'
+	String get material_audience_course => 'All enrolled students';
+
+	/// en: 'Choose a section'
+	String get material_choose_section => 'Choose a section';
+
+	/// en: 'Choose a group'
+	String get material_choose_group => 'Choose a group';
+
+	/// en: 'Choose a student'
+	String get material_choose_student => 'Choose a student';
+
+	/// en: 'Search eligible recipients'
+	String get material_recipient_search => 'Search eligible recipients';
+
+	/// en: 'No eligible recipients found'
+	String get material_no_matching_recipients => 'No eligible recipients found';
+
+	/// en: 'This folder inherits the audience of its parent.'
+	String get material_inherited_audience => 'This folder inherits the audience of its parent.';
+
 	/// en: 'Folder name'
 	String get folder_name => 'Folder name';
 
@@ -9580,6 +9604,14 @@ extension on Translations {
 			'courses.schedule' => 'Schedule',
 			'course_workspace.draft_folders' => 'Draft folders',
 			'course_workspace.new_folder' => 'New folder',
+			'course_workspace.material_audience' => 'Audience',
+			'course_workspace.material_audience_course' => 'All enrolled students',
+			'course_workspace.material_choose_section' => 'Choose a section',
+			'course_workspace.material_choose_group' => 'Choose a group',
+			'course_workspace.material_choose_student' => 'Choose a student',
+			'course_workspace.material_recipient_search' => 'Search eligible recipients',
+			'course_workspace.material_no_matching_recipients' => 'No eligible recipients found',
+			'course_workspace.material_inherited_audience' => 'This folder inherits the audience of its parent.',
 			'course_workspace.folder_name' => 'Folder name',
 			'course_workspace.no_draft_folders' => 'No draft folders here.',
 			'course_workspace.draft_files' => 'Draft files',
@@ -9605,6 +9637,8 @@ extension on Translations {
 			'course_workspace.upload_draft_video' => 'Upload draft video',
 			'course_workspace.choose_draft_video' => 'Choose an MP4 video',
 			'course_workspace.draft_video_size_error' => 'Choose a video no larger than 50 MiB.',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.draft_video_format_error' => 'Choose a valid MP4 video encoded with H.264.',
 			'course_workspace.draft_video_discard' => 'Discard upload',
 			'course_workspace.draft_video_discard_confirm' => 'Permanently discard this pending video upload?',
@@ -9613,8 +9647,6 @@ extension on Translations {
 			'course_workspace.draft_video_reselect' => 'Choose the original MP4 again',
 			'course_workspace.draft_video_source_changed' => 'This file differs from the original video. Choose the original file to resume.',
 			'course_workspace.draft_video_verifying' => 'Verifying the video…',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.draft_search_files' => 'Find draft files',
 			'course_workspace.draft_close_search' => 'Close search and sort',
 			'course_workspace.draft_clear_search' => 'Clear search',
@@ -10119,6 +10151,8 @@ extension on Translations {
 			'academic.quiz_2' => 'Quiz 2',
 			'academic.rank' => 'Rank',
 			'academic.rating' => 'Rating',
+			_ => null,
+		} ?? switch (path) {
 			'academic.registration_requests' => 'Registration Requests',
 			'academic.removed_successfully' => 'Removed Successfully',
 			'academic.results_analysis' => 'Results Analysis',
@@ -10127,8 +10161,6 @@ extension on Translations {
 			'academic.sessions_this_week' => 'Sessions This Week',
 			'academic.shared_files' => 'Shared Files',
 			'academic.sophomore' => 'Sophomore',
-			_ => null,
-		} ?? switch (path) {
 			'academic.specialization_projects' => 'Specialization Projects',
 			'academic.spring_2024' => 'Spring 2024',
 			'academic.start_by_adding_the_first_ta_f' => 'Start by adding the first TA for your course',
@@ -10633,6 +10665,8 @@ extension on Translations {
 			'extracted.top_5' => 'Top 5%',
 			'extracted.total' => 'Total',
 			'extracted.grade' => 'Grade',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.mmm_dd_yyyy' => 'MMM dd, yyyy',
 			'extracted.no_projects_available_yet' => 'No projects available yet',
 			'extracted.details' => 'Details',
@@ -10641,8 +10675,6 @@ extension on Translations {
 			'extracted.cancelled' => 'Cancelled',
 			'extracted.faculty_members' => 'Faculty Members',
 			'extracted.please_assign_an_assistant_head_for_the' => 'Please assign an assistant head for the department',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.roles' => 'Roles',
 			'extracted.permissions_2' => 'Permissions',
 			'extracted.academic_leadership' => 'Academic Leadership',
@@ -11147,6 +11179,8 @@ extension on Translations {
 			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
 			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
 			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pt.name_ar' => 'كلية العلاج الطبيعي',
 			'reference_copy.colleges.pt.about.origins_ar' => 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.',
 			'reference_copy.colleges.pt.about.origins_en' => 'The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.',
@@ -11155,8 +11189,6 @@ extension on Translations {
 			'reference_copy.colleges.pt.about.mission_ar' => 'إعداد أخصائي متميز في التشخيص والعلاج الحركي وفقاً للمعايير العالمية.',
 			'reference_copy.colleges.pt.about.mission_en' => 'Preparing a distinguished specialist in diagnosis and movement therapy according to international standards.',
 			'reference_copy.colleges.pt.about.goals_ar.0' => 'تطوير برامج التأهيل الرياضي',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.pt.about.goals_ar.1' => 'تعزيز دور العيادات الخارجية',
 			'reference_copy.colleges.pt.about.goals_ar.2' => 'الارتقاء بالبحث العلمي الإكلينيكي',
 			'reference_copy.colleges.pt.about.goals_en.0' => 'Develop sports rehabilitation programs',

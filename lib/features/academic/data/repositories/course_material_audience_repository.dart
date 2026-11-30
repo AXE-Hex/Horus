@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/data/db_row.dart';
 import 'package:horus/core/error/app_error_mapper.dart';
+import 'package:horus/features/academic/domain/course_material_audience.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final courseMaterialAudienceRepositoryProvider =
@@ -79,6 +80,78 @@ class CourseMaterialAudienceRepository {
             );
           })
           .toList(growable: false);
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
+  Future<bool> canCreate({required String courseId, String? parentId}) async {
+    try {
+      return await _client.rpc<bool>(
+        'can_create_course_material_folder',
+        params: {'p_course_id': courseId, 'p_parent_id': parentId},
+      );
+    } on PostgrestException catch (error, stackTrace) {
+      if (error.code == 'PGRST202' || error.code == '42501') return false;
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
+  Future<List<CourseMaterialAudienceChoice>> listChoices({
+    required String courseId,
+    required CourseMaterialAudience audience,
+    required String search,
+    required int offset,
+  }) async {
+    try {
+      final rows = await _client.rpc<List<dynamic>>(
+        'list_course_material_audience_choices',
+        params: {
+          'p_course_id': courseId,
+          'p_audience': audience.name,
+          'p_search': search,
+          'p_offset': offset,
+          'p_limit': pageSize,
+        },
+      );
+      return rows
+          .cast<Map<String, dynamic>>()
+          .map((json) {
+            final row = DbRow(
+              json,
+              context: 'list_course_material_audience_choices',
+            );
+            return (
+              id: row.requiredString('subject_id'),
+              label: row.requiredString('label'),
+            );
+          })
+          .toList(growable: false);
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
+  Future<String> createFolder({
+    required String courseId,
+    required String? parentId,
+    required String name,
+    CourseMaterialAudience? audience,
+    String? subjectId,
+  }) async {
+    try {
+      return await _client.rpc<String>(
+        'create_course_material_folder',
+        params: {
+          'p_course_id': courseId,
+          'p_parent_id': parentId,
+          'p_name': name,
+          'p_audience': audience?.name,
+          'p_subject_id': subjectId,
+        },
+      );
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }

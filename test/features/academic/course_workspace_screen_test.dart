@@ -7,6 +7,7 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
+import 'package:horus/features/academic/domain/course_material_audience.dart';
 import 'package:horus/features/academic/presentation/providers/course_workspace_provider.dart';
 import 'package:horus/features/academic/presentation/screens/course_workspace_screen.dart';
 import 'package:horus/features/academic/presentation/providers/course_catalog_provider.dart';
@@ -15,7 +16,57 @@ import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
 
 class _FixtureMaterials implements CourseMaterialAudienceRepository {
-  const _FixtureMaterials({required this.hasFolders});
+  _FixtureMaterials({required this.hasFolders, this.writable = false});
+
+  final bool writable;
+  final created =
+      <
+        ({
+          String? parent,
+          String name,
+          CourseMaterialAudience? audience,
+          String? subject,
+        })
+      >[];
+
+  @override
+  Future<bool> canCreate({required String courseId, String? parentId}) async {
+    expect(courseId, 'course-123');
+    return writable;
+  }
+
+  @override
+  Future<List<CourseMaterialAudienceChoice>> listChoices({
+    required String courseId,
+    required CourseMaterialAudience audience,
+    required String search,
+    required int offset,
+  }) async {
+    expect(courseId, 'course-123');
+    expect(audience, CourseMaterialAudience.student);
+    expect(offset, 0);
+    expect(search, '');
+    return const [(id: 'student-1', label: 'Enrolled Student')];
+  }
+
+  @override
+  Future<String> createFolder({
+    required String courseId,
+    required String? parentId,
+    required String name,
+    CourseMaterialAudience? audience,
+    String? subjectId,
+  }) async {
+    expect(courseId, 'course-123');
+    expect(writable, isTrue);
+    created.add((
+      parent: parentId,
+      name: name,
+      audience: audience,
+      subject: subjectId,
+    ));
+    return 'created-${created.length}';
+  }
 
   final bool hasFolders;
 
@@ -28,11 +79,16 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
     expect(courseId, 'course-123');
     expect(offset, 0);
     if (!hasFolders) return const [];
-    return switch (parentId) {
+    final baseline = switch (parentId) {
       null => const [(id: 'handouts', name: 'Handouts')],
       'handouts' => const [(id: 'week-1', name: 'Week one')],
-      _ => const [],
+      _ => const <CourseMaterialFolder>[],
     };
+    return [
+      ...baseline,
+      for (final (i, item) in created.indexed)
+        if (item.parent == parentId) (id: 'created-${i + 1}', name: item.name),
+    ];
   }
 
   @override
@@ -60,7 +116,7 @@ class _FixtureAuth extends AuthController {
   void signOutForTest() => state = const AuthState();
 }
 
-AuthState _auth() {
+AuthState _auth({bool managesMaterials = false}) {
   final user = User(
     id: 'course-workspace-test-user',
     appMetadata: const {},
@@ -74,7 +130,7 @@ AuthState _auth() {
       id: user.id,
       email: 'courses@example.invalid',
       fullName: 'Course Test',
-      roles: const [UserRole.student],
+      roles: [managesMaterials ? UserRole.professor : UserRole.student],
       isActive: true,
       createdAt: DateTime.utc(2026),
       updatedAt: DateTime.utc(2026),
@@ -82,6 +138,7 @@ AuthState _auth() {
     permissionCodes: {
       RolePermission.viewProfile.code,
       RolePermission.enrollCourses.code,
+      if (managesMaterials) RolePermission.uploadMaterials.code,
     },
   );
 }
@@ -102,6 +159,7 @@ Future<void> _pumpWorkspace(
   CourseWorkspaceSection section = CourseWorkspaceSection.overview,
   bool courseAllowed = true,
   bool hasMaterialFolders = false,
+  _FixtureMaterials? materials,
 }) async {
   await tester.runAsync(
     () => LocaleSettings.setLocale(locale, listenToDeviceLocale: false),
@@ -136,9 +194,13 @@ Future<void> _pumpWorkspace(
       child: ProviderScope(
         overrides: [
           courseMaterialAudienceRepositoryProvider.overrideWithValue(
-            _FixtureMaterials(hasFolders: hasMaterialFolders),
+            materials ?? _FixtureMaterials(hasFolders: hasMaterialFolders),
           ),
-          authControllerProvider.overrideWith(() => _FixtureAuth(_auth())),
+          authControllerProvider.overrideWith(
+            () => _FixtureAuth(
+              _auth(managesMaterials: materials?.writable == true),
+            ),
+          ),
           courseWorkspaceCourseProvider.overrideWith((ref, courseId) async {
             expect(courseId, 'course-123');
             return courseAllowed ? _course() : null;
@@ -176,6 +238,89 @@ Future<void> _pumpWorkspace(
 }
 
 void main() {
+  testWidgets('staff must choose a real audience before creating a root', (
+    tester,
+  ) async {
+    final materials = _FixtureMaterials(hasFolders: true, writable: true);
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      materials: materials,
+    );
+    await tester.tap(find.text(t.course_workspace.new_folder));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField), 'Exam guides');
+    await tester.pumpAndSettle();
+    expect(
+      tester
+          .widget<FilledButton>(
+            find.widgetWithText(FilledButton, t.course_workspace.new_folder),
+          )
+          .onPressed,
+      isNull,
+    );
+    await tester.tap(
+      find.byType(DropdownButtonFormField<CourseMaterialAudience>),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.text(t.course_workspace.material_choose_student).last,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Enrolled Student').last);
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.widgetWithText(FilledButton, t.course_workspace.new_folder),
+    );
+    await tester.pumpAndSettle();
+    expect(materials.created.single, (
+      parent: null,
+      name: 'Exam guides',
+      audience: CourseMaterialAudience.student,
+      subject: 'student-1',
+    ));
+    expect(find.text('Exam guides'), findsOneWidget);
+  });
+
+  testWidgets(
+    'staff create nested folders without overriding the parent audience',
+    (tester) async {
+      final materials = _FixtureMaterials(hasFolders: true, writable: true);
+      await _pumpWorkspace(
+        tester,
+        section: CourseWorkspaceSection.materials,
+        materials: materials,
+      );
+      await tester.tap(find.text('Handouts'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.course_workspace.new_folder).last);
+      await tester.pumpAndSettle();
+      expect(
+        find.text(t.course_workspace.material_inherited_audience),
+        findsOneWidget,
+      );
+      expect(
+        find.byType(DropdownButtonFormField<CourseMaterialAudience>),
+        findsNothing,
+      );
+      await tester.enterText(find.byType(TextFormField), 'Submissions');
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.widgetWithText(FilledButton, t.course_workspace.new_folder),
+      );
+      await tester.pumpAndSettle();
+      expect(materials.created.single, (
+        parent: 'handouts',
+        name: 'Submissions',
+        audience: null,
+        subject: null,
+      ));
+      expect(find.text('Submissions'), findsOneWidget);
+    },
+  );
+
   testWidgets('a student browses the assigned folder and nested handout', (
     tester,
   ) async {
