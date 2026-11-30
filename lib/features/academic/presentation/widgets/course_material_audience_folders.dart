@@ -84,6 +84,27 @@ final _canCreateFolder = FutureProvider.autoDispose
           ref.read(authenticatedUiScopeProvider) == parent.scope;
     }, retry: (_, _) => null);
 
+final _canAssignLegacyAudience = FutureProvider.autoDispose
+    .family<bool, _MaterialParent>((ref, parent) async {
+      final folderId = parent.folderId;
+      if (folderId == null ||
+          ref.watch(authenticatedUiScopeProvider) != parent.scope ||
+          !ref
+              .watch(authControllerProvider)
+              .hasPermission(RolePermission.uploadMaterials)) {
+        return false;
+      }
+      final eligible = await ref
+          .watch(courseMaterialAudienceRepositoryProvider)
+          .canAssignLegacyAudience(
+            courseId: parent.courseId,
+            folderId: folderId,
+          );
+      return eligible &&
+          ref.mounted &&
+          ref.read(authenticatedUiScopeProvider) == parent.scope;
+    }, retry: (_, _) => null);
+
 /// Read course folders in the same materials feed as existing unfiled items.
 class CourseMaterialAudienceFolders extends ConsumerWidget {
   const CourseMaterialAudienceFolders({
@@ -179,6 +200,27 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     }
   }
 
+  Future<void> _assignAudience(CourseMaterialFolder folder) async {
+    final updated = await showHorusDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => CourseMaterialFolderForm(
+        courseId: widget.courseId,
+        parentId: null,
+        scope: widget.scope,
+        legacyFolder: folder,
+      ),
+    );
+    if (mounted &&
+        updated == true &&
+        _current?.id == folder.id &&
+        ref.read(authenticatedUiScopeProvider) == widget.scope) {
+      ref.invalidate(_canAssignLegacyAudience);
+      ref.invalidate(_canCreateFolder);
+      ref.invalidate(_materialPages);
+    }
+  }
+
   Future<void> _uploadFile(
     _MaterialPageKey page,
     CourseDraftUploadKind kind,
@@ -245,6 +287,24 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                 .value ==
             true;
     final create = canCreate ? () => _createFolder(page) : null;
+    final canAssign =
+        !canCreate &&
+        authorized &&
+        folder != null &&
+        ref
+            .watch(authControllerProvider)
+            .hasPermission(RolePermission.uploadMaterials) &&
+        ref
+                .watch(
+                  _canAssignLegacyAudience((
+                    courseId: widget.courseId,
+                    folderId: folder.id,
+                    scope: widget.scope,
+                  )),
+                )
+                .value ==
+            true;
+    final assign = canAssign ? () => _assignAudience(folder) : null;
     final content = authorized
         ? ref
               .watch(request)
@@ -253,6 +313,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                 data: (results) => _results(
                   results,
                   create,
+                  assign,
                   canCreate && folder != null
                       ? (kind) => _uploadFile(page, kind)
                       : null,
@@ -312,12 +373,14 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
   Widget _results(
     _MaterialPage page,
     VoidCallback? create,
+    VoidCallback? assign,
     ValueChanged<CourseDraftUploadKind>? upload,
     String? editableFolder,
     VoidCallback onChanged,
   ) {
     final unfiled = widget.unfiled;
     if (create == null &&
+        assign == null &&
         page.folders.isEmpty &&
         page.files.isEmpty &&
         unfiled.isEmpty &&
@@ -335,6 +398,15 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     return ListView(
       key: ValueKey((_current?.id, _offset)),
       children: [
+        if (assign != null)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              onPressed: assign,
+              icon: const Icon(Icons.lock_open_outlined),
+              label: Text(t.course_workspace.material_assign_audience),
+            ),
+          ),
         if (create != null)
           Padding(
             padding: const EdgeInsets.only(bottom: AppSpacing.sm),

@@ -156,4 +156,42 @@ class CourseMaterialAudienceRepository {
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }
   }
+
+  Future<bool> canAssignLegacyAudience({
+    required String courseId,
+    required String folderId,
+  }) async {
+    try {
+      return await _client.rpc<bool>(
+        'can_assign_legacy_course_material_audience',
+        params: {'p_course_id': courseId, 'p_folder_id': folderId},
+      );
+    } on PostgrestException catch (error, stackTrace) {
+      if (error.code == 'PGRST202' || error.code == '42501') return false;
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
+  Future<void> assignLegacyAudience({
+    required String courseId,
+    required String folderId,
+    required CourseMaterialAudience audience,
+    String? subjectId,
+  }) async {
+    try {
+      await _client.rpc<void>(
+        'assign_legacy_course_material_audience',
+        params: {
+          'p_course_id': courseId,
+          'p_folder_id': folderId,
+          'p_audience': audience.name,
+          'p_subject_id': subjectId,
+        },
+      );
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
 }

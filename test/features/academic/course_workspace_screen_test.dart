@@ -21,6 +21,8 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
   _FixtureMaterials({required this.hasFolders, this.writable = false});
 
   final bool writable;
+  bool legacyAwaitingAudience = false;
+  CourseMaterialAudience? legacyAudience;
   final created =
       <
         ({
@@ -32,9 +34,29 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
       >[];
 
   @override
+  Future<bool> canAssignLegacyAudience({
+    required String courseId,
+    required String folderId,
+  }) async => writable && legacyAwaitingAudience && folderId == 'handouts';
+
+  @override
+  Future<void> assignLegacyAudience({
+    required String courseId,
+    required String folderId,
+    required CourseMaterialAudience audience,
+    String? subjectId,
+  }) async {
+    expect(folderId, 'handouts');
+    expect(subjectId, 'student-1');
+    expect(legacyAwaitingAudience, isTrue);
+    legacyAudience = audience;
+    legacyAwaitingAudience = false;
+  }
+
+  @override
   Future<bool> canCreate({required String courseId, String? parentId}) async {
     expect(courseId, 'course-123');
-    return writable;
+    return writable && !(legacyAwaitingAudience && parentId == 'handouts');
   }
 
   @override
@@ -612,6 +634,51 @@ void main() {
     expect(find.text('Reviewed week'), findsOneWidget);
     expect(find.text('Reading notes'), findsOneWidget);
   });
+
+  testWidgets(
+    'legacy folders require explicit audience selection before assignment',
+    (tester) async {
+      final materials = _FixtureMaterials(hasFolders: true, writable: true)
+        ..legacyAwaitingAudience = true;
+      await _pumpWorkspace(
+        tester,
+        section: CourseWorkspaceSection.materials,
+        materials: materials,
+      );
+      await tester.tap(find.text('Handouts'));
+      await tester.pumpAndSettle();
+      final assign = t.course_workspace.material_assign_audience;
+      await tester.tap(find.text(assign));
+      await tester.pumpAndSettle();
+      expect(
+        find.text(t.course_workspace.material_legacy_audience_note),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .widget<FilledButton>(find.widgetWithText(FilledButton, assign))
+            .onPressed,
+        isNull,
+      );
+      await tester.tap(
+        find.byType(DropdownButtonFormField<CourseMaterialAudience>),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.text(t.course_workspace.material_choose_student).last,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(DropdownButtonFormField<String>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Enrolled Student').last);
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(FilledButton, assign));
+      await tester.pumpAndSettle();
+      expect(materials.legacyAudience, CourseMaterialAudience.student);
+      expect(find.text(assign), findsNothing);
+      expect(find.text('Week one'), findsOneWidget);
+    },
+  );
 
   testWidgets('a student browses the assigned folder and nested handout', (
     tester,

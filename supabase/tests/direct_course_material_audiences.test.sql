@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT extensions.plan(46);
+SELECT extensions.plan(52);
 INSERT INTO auth.sessions(id,user_id,created_at,updated_at) VALUES
  ('75b00000-0000-4000-8000-000000000001','d0000000-0000-4000-8000-000000000005',now(),now()),
  ('75b00000-0000-4000-8000-000000000002','d0000000-0000-4000-8000-000000000008',now(),now()),
@@ -207,6 +207,26 @@ SELECT extensions.is((SELECT count(*) FROM public.list_course_material_folders(c
 SELECT extensions.is((SELECT count(*) FROM public.list_course_material_folders(current_setting('test.course')::uuid) WHERE id=current_setting('test.section_scope')::uuid),0::bigint,'another enrolled student cannot see section-scoped material');
 SELECT extensions.is((SELECT count(*) FROM public.list_course_material_folders(current_setting('test.course')::uuid) WHERE id=current_setting('test.group_scope')::uuid),0::bigint,'another enrolled student cannot see group-scoped material');
 
+
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000005","session_id":"75b00000-0000-4000-8000-000000000001"}',true);
+SELECT extensions.is((SELECT name FROM public.list_course_material_folders(current_setting('test.course')::uuid)
+  WHERE id=current_setting('test.legacy')::uuid),'Unscoped fixture','the owner retains private access in the unified browser');
+SELECT extensions.ok(public.can_assign_legacy_course_material_audience(current_setting('test.course')::uuid,
+  current_setting('test.legacy')::uuid),'unscoped legacy root is eligible for explicit assignment');
+SELECT public.assign_legacy_course_material_audience(current_setting('test.course')::uuid,
+  current_setting('test.legacy')::uuid,'student','d0000000-0000-4000-8000-000000000009');
+SELECT extensions.lives_ok($q$ SELECT public.assign_legacy_course_material_audience(current_setting('test.course')::uuid,
+  current_setting('test.legacy')::uuid,'student','d0000000-0000-4000-8000-000000000009') $q$,
+  'retrying the same explicit assignment is idempotent');
+SELECT extensions.throws_ok($q$ SELECT public.assign_legacy_course_material_audience(current_setting('test.course')::uuid,
+  current_setting('test.legacy')::uuid,'course') $q$,'42501','MATERIAL_FOLDER_UNAVAILABLE',
+  'the one-time assignment cannot broaden an existing audience');
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000008","session_id":"75b00000-0000-4000-8000-000000000002"}',true);
+SELECT extensions.is((SELECT count(*) FROM public.list_course_material_folders(current_setting('test.course')::uuid)
+  WHERE id=current_setting('test.legacy')::uuid),0::bigint,'an excluded enrolled student never sees the adopted legacy root');
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000009","session_id":"75b00000-0000-4000-8000-000000000005"}',true);
+SELECT extensions.is((SELECT name FROM public.list_course_material_folders(current_setting('test.course')::uuid)
+  WHERE id=current_setting('test.legacy')::uuid),'Unscoped fixture','explicit assignment shares the existing root only with its named audience');
 
 RESET ROLE;
 SELECT * FROM extensions.finish();

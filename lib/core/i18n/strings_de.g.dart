@@ -426,6 +426,8 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get material_no_matching_recipients => 'Keine berechtigten Empfänger gefunden';
 	@override String get material_inherited_audience => 'Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.';
 	@override String get material_restore_file => 'Datei wiederherstellen';
+	@override String get material_assign_audience => 'Zielgruppe zuweisen';
+	@override String get material_legacy_audience_note => 'Wählen Sie aus, wer die geprüften Dateien in diesem Ordner und seinen Unterordnern lesen darf. Bis dahin bleibt der Ordner privat.';
 	@override String get folder_name => 'Ordnername';
 	@override String get no_draft_folders => 'Hier sind keine Entwurfsordner vorhanden.';
 	@override String get draft_files => 'Entwurfsdateien';
@@ -4942,6 +4944,8 @@ extension on TranslationsDe {
 			'course_workspace.material_no_matching_recipients' => 'Keine berechtigten Empfänger gefunden',
 			'course_workspace.material_inherited_audience' => 'Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.',
 			'course_workspace.material_restore_file' => 'Datei wiederherstellen',
+			'course_workspace.material_assign_audience' => 'Zielgruppe zuweisen',
+			'course_workspace.material_legacy_audience_note' => 'Wählen Sie aus, wer die geprüften Dateien in diesem Ordner und seinen Unterordnern lesen darf. Bis dahin bleibt der Ordner privat.',
 			'course_workspace.folder_name' => 'Ordnername',
 			'course_workspace.no_draft_folders' => 'Hier sind keine Entwurfsordner vorhanden.',
 			'course_workspace.draft_files' => 'Entwurfsdateien',
@@ -5020,10 +5024,10 @@ extension on TranslationsDe {
 			'course_workspace.video_volume' => 'Videolautstärke',
 			'course_workspace.video_exit_fullscreen' => 'Vollbild verlassen',
 			'course_workspace.overview' => 'Übersicht',
-			'course_workspace.posts' => 'Beiträge und Ankündigungen',
-			'course_workspace.materials' => 'Materialien und Dateien',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.posts' => 'Beiträge und Ankündigungen',
+			'course_workspace.materials' => 'Materialien und Dateien',
 			'course_workspace.assignments' => 'Aufgaben',
 			'course_workspace.attendance' => 'Anwesenheit',
 			'course_workspace.grades' => 'Noten',
@@ -5534,10 +5538,10 @@ extension on TranslationsDe {
 			'academic.quick_actions' => 'Schnelle Aktionen',
 			'academic.quiz_2' => 'Quiz 2',
 			'academic.psychology' => 'Psychologie',
-			'academic.quiz_1' => 'Quiz 1',
-			'academic.rank' => 'Rang',
 			_ => null,
 		} ?? switch (path) {
+			'academic.quiz_1' => 'Quiz 1',
+			'academic.rank' => 'Rang',
 			'academic.rating' => 'Bewertung',
 			'academic.removed_successfully' => 'Erfolgreich entfernt',
 			'academic.score' => 'Punktzahl',
@@ -6048,10 +6052,10 @@ extension on TranslationsDe {
 			'extracted.college_is_required' => 'Hochschule ist erforderlich',
 			'extracted.deactivate_user_fullname' => ({required Object user_fullName}) => '${user_fullName}\ deaktivieren',
 			'extracted.select_college' => 'Wählen Sie Hochschule',
-			'extracted.out_of_max' => ({required Object max}) => 'AUSSERHALB${max}',
-			'extracted.permanently_delete_user_fullname_this_ca' => ({required Object user_fullName}) => '${user_fullName}endgültig löschen? Dies kann nicht rückgängig gemacht werden!',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.out_of_max' => ({required Object max}) => 'AUSSERHALB${max}',
+			'extracted.permanently_delete_user_fullname_this_ca' => ({required Object user_fullName}) => '${user_fullName}endgültig löschen? Dies kann nicht rückgängig gemacht werden!',
 			'extracted.top_5' => 'Top 5 %',
 			'extracted.system_appearance' => 'System',
 			'extracted.mark_all_as_read' => 'Alle als gelesen markieren',
@@ -6562,10 +6566,10 @@ extension on TranslationsDe {
 			'reference_copy.colleges.engineering.departments_ar.1' => 'قسم الهندسة المدنية',
 			'reference_copy.colleges.engineering.departments_ar.2' => 'قسم هندسة الذكاء الاصطناعي',
 			'reference_copy.colleges.engineering.departments_en.0' => 'Architectural Engineering',
-			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
-			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
+			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
 			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
 			'reference_copy.colleges.pt.name_ar' => 'كلية العلاج الطبيعي',
 			'reference_copy.colleges.pt.about.origins_ar' => 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.',

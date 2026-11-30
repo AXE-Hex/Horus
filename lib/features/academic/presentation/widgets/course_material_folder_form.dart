@@ -50,11 +50,13 @@ class CourseMaterialFolderForm extends ConsumerStatefulWidget {
     required this.courseId,
     required this.parentId,
     required this.scope,
-  });
+    this.legacyFolder,
+  }) : assert(parentId == null || legacyFolder == null);
 
   final String courseId;
   final String? parentId;
   final AuthenticatedUiScope scope;
+  final CourseMaterialFolder? legacyFolder;
 
   @override
   ConsumerState<CourseMaterialFolderForm> createState() =>
@@ -76,7 +78,7 @@ class _CourseMaterialFolderFormState
   bool get _requiresSubject =>
       _audience != null && _audience != CourseMaterialAudience.course;
   bool get _valid =>
-      _name.isNotEmpty &&
+      (widget.legacyFolder != null || _name.isNotEmpty) &&
       (_inherited ||
           (_audience != null && (!_requiresSubject || _subject != null)));
 
@@ -100,15 +102,24 @@ class _CourseMaterialFolderFormState
       _failed = false;
     });
     try {
-      await ref
-          .read(courseMaterialAudienceRepositoryProvider)
-          .createFolder(
-            courseId: widget.courseId,
-            parentId: widget.parentId,
-            name: _name,
-            audience: _inherited ? null : _audience,
-            subjectId: _inherited ? null : _subject,
-          );
+      final repository = ref.read(courseMaterialAudienceRepositoryProvider);
+      final legacy = widget.legacyFolder;
+      if (legacy != null) {
+        await repository.assignLegacyAudience(
+          courseId: widget.courseId,
+          folderId: legacy.id,
+          audience: _audience!,
+          subjectId: _subject,
+        );
+      } else {
+        await repository.createFolder(
+          courseId: widget.courseId,
+          parentId: widget.parentId,
+          name: _name,
+          audience: _inherited ? null : _audience,
+          subjectId: _inherited ? null : _subject,
+        );
+      }
       if (mounted && _current) Navigator.of(context).pop(true);
     } on AppException {
       if (_current) setState(() => _failed = true);
@@ -142,10 +153,14 @@ class _CourseMaterialFolderFormState
         ref
             .watch(authControllerProvider)
             .hasPermission(RolePermission.uploadMaterials);
+    final legacy = widget.legacyFolder;
+    final actionLabel = legacy == null
+        ? t.course_workspace.new_folder
+        : t.course_workspace.material_assign_audience;
     return PopScope(
       canPop: !_saving,
       child: HorusDialog(
-        title: Text(t.course_workspace.new_folder),
+        title: Text(actionLabel),
         content: allowed
             ? SizedBox(
                 width: 430,
@@ -153,16 +168,24 @@ class _CourseMaterialFolderFormState
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    TextFormField(
-                      enabled: !_saving,
-                      autofocus: true,
-                      maxLength: 120,
-                      decoration: InputDecoration(
-                        labelText: t.course_workspace.folder_name,
+                    if (legacy != null) ...[
+                      Text(
+                        legacy.name,
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
-                      onChanged: (value) =>
-                          setState(() => _name = value.trim()),
-                    ),
+                      const SizedBox(height: AppSpacing.sm),
+                      Text(t.course_workspace.material_legacy_audience_note),
+                    ] else
+                      TextFormField(
+                        enabled: !_saving,
+                        autofocus: true,
+                        maxLength: 120,
+                        decoration: InputDecoration(
+                          labelText: t.course_workspace.folder_name,
+                        ),
+                        onChanged: (value) =>
+                            setState(() => _name = value.trim()),
+                      ),
                     const SizedBox(height: AppSpacing.sm),
                     if (_inherited)
                       Text(t.course_workspace.material_inherited_audience)
@@ -214,7 +237,12 @@ class _CourseMaterialFolderFormState
                       _choices(),
                     ],
                     if (_saving) const LinearProgressIndicator(),
-                    if (_failed) Text(t.course_workspace.folder_save_failed),
+                    if (_failed)
+                      Text(
+                        legacy == null
+                            ? t.course_workspace.folder_save_failed
+                            : t.course_workspace.file_action_failed,
+                      ),
                   ],
                 ),
               )
@@ -227,7 +255,7 @@ class _CourseMaterialFolderFormState
           if (allowed)
             FilledButton(
               onPressed: _valid && !_saving ? _create : null,
-              child: Text(t.course_workspace.new_folder),
+              child: Text(actionLabel),
             ),
         ],
       ),

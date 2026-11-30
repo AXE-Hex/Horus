@@ -512,6 +512,8 @@
     "material_no_matching_recipients": "Keine berechtigten Empfänger gefunden",
     "material_inherited_audience": "Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.",
     "material_restore_file": "Datei wiederherstellen",
+    "material_assign_audience": "Zielgruppe zuweisen",
+    "material_legacy_audience_note": "Wählen Sie aus, wer die geprüften Dateien in diesem Ordner und seinen Unterordnern lesen darf. Bis dahin bleibt der Ordner privat.",
     "folder_name": "Ordnername",
     "no_draft_folders": "Hier sind keine Entwurfsordner vorhanden.",
     "draft_files": "Entwurfsdateien",

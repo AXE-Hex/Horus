@@ -986,6 +986,12 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Restore file'
 	String get material_restore_file => 'Restore file';
 
+	/// en: 'Assign audience'
+	String get material_assign_audience => 'Assign audience';
+
+	/// en: 'Choose who may read the verified files in this folder and its subfolders. Until you assign an audience, the folder remains private.'
+	String get material_legacy_audience_note => 'Choose who may read the verified files in this folder and its subfolders. Until you assign an audience, the folder remains private.';
+
 	/// en: 'Folder name'
 	String get folder_name => 'Folder name';
 
@@ -9616,6 +9622,8 @@ extension on Translations {
 			'course_workspace.material_no_matching_recipients' => 'No eligible recipients found',
 			'course_workspace.material_inherited_audience' => 'This folder inherits the audience of its parent.',
 			'course_workspace.material_restore_file' => 'Restore file',
+			'course_workspace.material_assign_audience' => 'Assign audience',
+			'course_workspace.material_legacy_audience_note' => 'Choose who may read the verified files in this folder and its subfolders. Until you assign an audience, the folder remains private.',
 			'course_workspace.folder_name' => 'Folder name',
 			'course_workspace.no_draft_folders' => 'No draft folders here.',
 			'course_workspace.draft_files' => 'Draft files',
@@ -9638,10 +9646,10 @@ extension on Translations {
 			'course_workspace.draft_folder_copy_into_source' => 'Choose a destination outside this folder.',
 			'course_workspace.draft_folder_copy_limit' => 'Copy at most 200 folders and 1,000 files at a time. Choose a smaller folder.',
 			'course_workspace.draft_move_cycle' => 'A folder cannot be moved into itself or one of its subfolders.',
-			'course_workspace.upload_draft_video' => 'Upload draft video',
-			'course_workspace.choose_draft_video' => 'Choose an MP4 video',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.upload_draft_video' => 'Upload draft video',
+			'course_workspace.choose_draft_video' => 'Choose an MP4 video',
 			'course_workspace.draft_video_size_error' => 'Choose a video no larger than 50 MiB.',
 			'course_workspace.draft_video_format_error' => 'Choose a valid MP4 video encoded with H.264.',
 			'course_workspace.draft_video_discard' => 'Discard upload',
@@ -10152,10 +10160,10 @@ extension on Translations {
 			'academic.psychology' => 'Psychology',
 			'academic.quick_actions' => 'Quick Actions',
 			'academic.quiz_1' => 'Quiz 1',
-			'academic.quiz_2' => 'Quiz 2',
-			'academic.rank' => 'Rank',
 			_ => null,
 		} ?? switch (path) {
+			'academic.quiz_2' => 'Quiz 2',
+			'academic.rank' => 'Rank',
 			'academic.rating' => 'Rating',
 			'academic.registration_requests' => 'Registration Requests',
 			'academic.removed_successfully' => 'Removed Successfully',
@@ -10666,10 +10674,10 @@ extension on Translations {
 			'extracted.department_is_required' => 'Department is required',
 			'extracted.out_of_max' => ({required Object max}) => 'OUT OF ${max}',
 			'extracted.exceeding' => 'Exceeding',
-			'extracted.top_5' => 'Top 5%',
-			'extracted.total' => 'Total',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.top_5' => 'Top 5%',
+			'extracted.total' => 'Total',
 			'extracted.grade' => 'Grade',
 			'extracted.mmm_dd_yyyy' => 'MMM dd, yyyy',
 			'extracted.no_projects_available_yet' => 'No projects available yet',
@@ -11180,10 +11188,10 @@ extension on Translations {
 			'reference_copy.colleges.engineering.departments_ar.1' => 'قسم الهندسة المدنية',
 			'reference_copy.colleges.engineering.departments_ar.2' => 'قسم هندسة الذكاء الاصطناعي',
 			'reference_copy.colleges.engineering.departments_en.0' => 'Architectural Engineering',
-			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
-			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
+			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
 			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
 			'reference_copy.colleges.pt.name_ar' => 'كلية العلاج الطبيعي',
 			'reference_copy.colleges.pt.about.origins_ar' => 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.',

@@ -512,6 +512,8 @@
     "material_no_matching_recipients": "未找到符合条件的接收者",
     "material_inherited_audience": "此文件夹继承其父文件夹的受众。",
     "material_restore_file": "恢复文件",
+    "material_assign_audience": "指定受众",
+    "material_legacy_audience_note": "请选择可以读取此文件夹及其子文件夹中已验证文件的人员。在指定受众之前，此文件夹保持私有。",
     "folder_name": "文件夹名称",
     "no_draft_folders": "此处没有草稿文件夹。",
     "draft_files": "草稿文件",
