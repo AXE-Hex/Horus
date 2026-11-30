@@ -983,6 +983,9 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'This folder inherits the audience of its parent.'
 	String get material_inherited_audience => 'This folder inherits the audience of its parent.';
 
+	/// en: 'Restore file'
+	String get material_restore_file => 'Restore file';
+
 	/// en: 'Folder name'
 	String get folder_name => 'Folder name';
 
@@ -9612,6 +9615,7 @@ extension on Translations {
 			'course_workspace.material_recipient_search' => 'Search eligible recipients',
 			'course_workspace.material_no_matching_recipients' => 'No eligible recipients found',
 			'course_workspace.material_inherited_audience' => 'This folder inherits the audience of its parent.',
+			'course_workspace.material_restore_file' => 'Restore file',
 			'course_workspace.folder_name' => 'Folder name',
 			'course_workspace.no_draft_folders' => 'No draft folders here.',
 			'course_workspace.draft_files' => 'Draft files',
@@ -9636,9 +9640,9 @@ extension on Translations {
 			'course_workspace.draft_move_cycle' => 'A folder cannot be moved into itself or one of its subfolders.',
 			'course_workspace.upload_draft_video' => 'Upload draft video',
 			'course_workspace.choose_draft_video' => 'Choose an MP4 video',
-			'course_workspace.draft_video_size_error' => 'Choose a video no larger than 50 MiB.',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.draft_video_size_error' => 'Choose a video no larger than 50 MiB.',
 			'course_workspace.draft_video_format_error' => 'Choose a valid MP4 video encoded with H.264.',
 			'course_workspace.draft_video_discard' => 'Discard upload',
 			'course_workspace.draft_video_discard_confirm' => 'Permanently discard this pending video upload?',
@@ -10150,9 +10154,9 @@ extension on Translations {
 			'academic.quiz_1' => 'Quiz 1',
 			'academic.quiz_2' => 'Quiz 2',
 			'academic.rank' => 'Rank',
-			'academic.rating' => 'Rating',
 			_ => null,
 		} ?? switch (path) {
+			'academic.rating' => 'Rating',
 			'academic.registration_requests' => 'Registration Requests',
 			'academic.removed_successfully' => 'Removed Successfully',
 			'academic.results_analysis' => 'Results Analysis',
@@ -10664,9 +10668,9 @@ extension on Translations {
 			'extracted.exceeding' => 'Exceeding',
 			'extracted.top_5' => 'Top 5%',
 			'extracted.total' => 'Total',
-			'extracted.grade' => 'Grade',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.grade' => 'Grade',
 			'extracted.mmm_dd_yyyy' => 'MMM dd, yyyy',
 			'extracted.no_projects_available_yet' => 'No projects available yet',
 			'extracted.details' => 'Details',
@@ -11178,9 +11182,9 @@ extension on Translations {
 			'reference_copy.colleges.engineering.departments_en.0' => 'Architectural Engineering',
 			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
 			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
-			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
 			'reference_copy.colleges.pt.name_ar' => 'كلية العلاج الطبيعي',
 			'reference_copy.colleges.pt.about.origins_ar' => 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.',
 			'reference_copy.colleges.pt.about.origins_en' => 'The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.',

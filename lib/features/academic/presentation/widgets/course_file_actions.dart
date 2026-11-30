@@ -13,12 +13,14 @@ class CourseFileActions extends ConsumerStatefulWidget {
     required this.fileId,
     this.resolveAccess,
     this.onRename,
+    this.onArchive,
   });
 
   final String courseId;
   final String fileId;
   final Future<Uri> Function(bool download)? resolveAccess;
   final VoidCallback? onRename;
+  final VoidCallback? onArchive;
 
   @override
   ConsumerState<CourseFileActions> createState() => _CourseFileActionsState();
@@ -86,6 +88,11 @@ class _CourseFileActionsState extends ConsumerState<CourseFileActions> {
               PopupMenuItem(
                 onTap: widget.onRename,
                 child: Text(t.course_workspace.rename_draft),
+              ),
+            if (widget.onArchive != null)
+              PopupMenuItem(
+                onTap: widget.onArchive,
+                child: Text(t.course_workspace.draft_archive),
               ),
             PopupMenuItem(
               value: false,

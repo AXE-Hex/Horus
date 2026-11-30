@@ -569,6 +569,7 @@
     "material_recipient_search": "Search eligible recipients",
     "material_no_matching_recipients": "No eligible recipients found",
     "material_inherited_audience": "This folder inherits the audience of its parent.",
+    "material_restore_file": "Restore file",
     "folder_name": "Folder name",
     "no_draft_folders": "No draft folders here.",
     "draft_files": "Draft files",

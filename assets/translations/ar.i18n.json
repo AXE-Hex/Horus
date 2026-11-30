@@ -569,6 +569,7 @@
     "material_recipient_search": "ابحث عن المستفيدين المؤهلين",
     "material_no_matching_recipients": "لم يتم العثور على مستفيدين مؤهلين",
     "material_inherited_audience": "يرث هذا المجلد جمهور المجلد الأصل.",
+    "material_restore_file": "استعادة الملف",
     "folder_name": "اسم المجلد",
     "no_draft_folders": "لا توجد مجلدات مسودات هنا.",
     "draft_files": "ملفات المسودة",

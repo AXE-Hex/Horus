@@ -425,6 +425,7 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get material_recipient_search => '搜索符合条件的接收者';
 	@override String get material_no_matching_recipients => '未找到符合条件的接收者';
 	@override String get material_inherited_audience => '此文件夹继承其父文件夹的受众。';
+	@override String get material_restore_file => '恢复文件';
 	@override String get folder_name => '文件夹名称';
 	@override String get no_draft_folders => '此处没有草稿文件夹。';
 	@override String get draft_files => '草稿文件';
@@ -4940,6 +4941,7 @@ extension on TranslationsZh {
 			'course_workspace.material_recipient_search' => '搜索符合条件的接收者',
 			'course_workspace.material_no_matching_recipients' => '未找到符合条件的接收者',
 			'course_workspace.material_inherited_audience' => '此文件夹继承其父文件夹的受众。',
+			'course_workspace.material_restore_file' => '恢复文件',
 			'course_workspace.folder_name' => '文件夹名称',
 			'course_workspace.no_draft_folders' => '此处没有草稿文件夹。',
 			'course_workspace.draft_files' => '草稿文件',
@@ -5020,9 +5022,9 @@ extension on TranslationsZh {
 			'course_workspace.overview' => '概览',
 			'course_workspace.posts' => '帖子与公告',
 			'course_workspace.materials' => '资料与文件',
-			'course_workspace.assignments' => '作业',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.assignments' => '作业',
 			'course_workspace.attendance' => '出勤',
 			'course_workspace.grades' => '成绩',
 			'course_workspace.schedule' => '课程安排',
@@ -5534,9 +5536,9 @@ extension on TranslationsZh {
 			'academic.rank' => '秩',
 			'academic.results_analysis' => '结果分析',
 			'academic.registration_requests' => '注册请求',
-			'academic.rating' => '等级',
 			_ => null,
 		} ?? switch (path) {
+			'academic.rating' => '等级',
 			'academic.score' => '分数',
 			'academic.sessions_this_week' => '本周会议',
 			'academic.removed_successfully' => '删除成功',
@@ -6048,9 +6050,9 @@ extension on TranslationsZh {
 			'extracted.department_is_required' => '部门为必填项',
 			'extracted.permanently_delete_user_fullname_this_ca' => ({required Object user_fullName}) => '永久删除${user_fullName}？这无法撤销！',
 			'extracted.soft_delete' => '软删除',
-			'extracted.permanent_delete' => '永久删除',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.permanent_delete' => '永久删除',
 			'extracted.system_appearance' => '跟随系统',
 			'extracted.mark_all_as_read' => '全部标为已读',
 			'extracted.read' => '已读',
@@ -6562,9 +6564,9 @@ extension on TranslationsZh {
 			'reference_copy.colleges.engineering.departments_en.0' => 'Architectural Engineering',
 			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
 			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
-			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
 			'reference_copy.colleges.pt.name_ar' => 'كلية العلاج الطبيعي',
 			'reference_copy.colleges.pt.about.origins_ar' => 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.',
 			'reference_copy.colleges.pt.about.origins_en' => 'The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.',

@@ -72,6 +72,7 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
 
   final bool hasFolders;
   String title = 'Reading notes';
+  bool archived = false;
 
   @override
   Future<List<CourseMaterialFolder>> listFolders({
@@ -102,14 +103,14 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
   }) async {
     expect(courseId, 'course-123');
     expect(offset, 0);
-    return folderId == 'week-1'
+    return folderId == 'week-1' && !archived
         ? [(id: 'note-1', title: title, mime: 'text/plain')]
         : const [];
   }
 }
 
-class _RenameRepository implements AcademicDraftFolderRepository {
-  _RenameRepository(this.materials);
+class _FixtureFileRepository implements AcademicDraftFolderRepository {
+  _FixtureFileRepository(this.materials);
 
   final _FixtureMaterials materials;
   int renameCount = 0;
@@ -127,6 +128,37 @@ class _RenameRepository implements AcademicDraftFolderRepository {
     expect(file.title, 'Reading notes');
     renameCount++;
     materials.title = newTitle;
+  }
+
+  @override
+  Future<void> setFilesArchived({
+    required String courseId,
+    required String folderId,
+    required List<String> ids,
+    required bool archived,
+  }) async {
+    expect(courseId, 'course-123');
+    expect(folderId, 'week-1');
+    expect(ids, ['note-1']);
+    materials.archived = archived;
+  }
+
+  @override
+  Future<List<AcademicDraftFile>> listFiles({
+    required String courseId,
+    required String folderId,
+    required int offset,
+    bool archived = false,
+    String query = '',
+    AcademicDraftSort sort = AcademicDraftSort.recent,
+  }) async {
+    expect(courseId, 'course-123');
+    expect(folderId, 'week-1');
+    expect(offset, 0);
+    expect(archived, isTrue);
+    return materials.archived
+        ? [(id: 'note-1', title: materials.title, mime: 'text/plain')]
+        : [];
   }
 
   @override
@@ -387,7 +419,7 @@ void main() {
     tester,
   ) async {
     final materials = _FixtureMaterials(hasFolders: true, writable: true);
-    final repo = _RenameRepository(materials);
+    final repo = _FixtureFileRepository(materials);
     await _pumpWorkspace(
       tester,
       section: CourseWorkspaceSection.materials,
@@ -411,6 +443,41 @@ void main() {
     expect(find.text('Reading notes'), findsNothing);
     expect(repo.renameCount, 1);
   });
+
+  testWidgets(
+    'authorized staff archive and restore with the same file identity',
+    (tester) async {
+      final materials = _FixtureMaterials(hasFolders: true, writable: true);
+      await _pumpWorkspace(
+        tester,
+        section: CourseWorkspaceSection.materials,
+        materials: materials,
+        renameRepository: _FixtureFileRepository(materials),
+      );
+      await tester.tap(find.text('Handouts'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Week one'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(t.course_workspace.open_material));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.course_workspace.draft_archive));
+      await tester.pumpAndSettle();
+      expect(materials.archived, isTrue);
+      expect(find.text('Reading notes'), findsNothing);
+      await tester.tap(find.byTooltip(t.course_workspace.draft_show_archive));
+      await tester.pumpAndSettle();
+      expect(find.text('Reading notes'), findsOneWidget);
+      await tester.tap(
+        find.byTooltip(t.course_workspace.material_restore_file),
+      );
+      await tester.pumpAndSettle();
+      expect(materials.archived, isFalse);
+      expect(find.text(t.course_workspace.draft_archive_empty), findsOneWidget);
+      await tester.tap(find.text(t.shared.close).last);
+      await tester.pumpAndSettle();
+      expect(find.text('Reading notes'), findsOneWidget);
+    },
+  );
 
   testWidgets('a student browses the assigned folder and nested handout', (
     tester,

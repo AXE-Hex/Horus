@@ -511,6 +511,7 @@
     "material_recipient_search": "搜索符合条件的接收者",
     "material_no_matching_recipients": "未找到符合条件的接收者",
     "material_inherited_audience": "此文件夹继承其父文件夹的受众。",
+    "material_restore_file": "恢复文件",
     "folder_name": "文件夹名称",
     "no_draft_folders": "此处没有草稿文件夹。",
     "draft_files": "草稿文件",

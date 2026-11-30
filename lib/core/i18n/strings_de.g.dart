@@ -425,6 +425,7 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get material_recipient_search => 'Berechtigte Empfänger suchen';
 	@override String get material_no_matching_recipients => 'Keine berechtigten Empfänger gefunden';
 	@override String get material_inherited_audience => 'Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.';
+	@override String get material_restore_file => 'Datei wiederherstellen';
 	@override String get folder_name => 'Ordnername';
 	@override String get no_draft_folders => 'Hier sind keine Entwurfsordner vorhanden.';
 	@override String get draft_files => 'Entwurfsdateien';
@@ -4940,6 +4941,7 @@ extension on TranslationsDe {
 			'course_workspace.material_recipient_search' => 'Berechtigte Empfänger suchen',
 			'course_workspace.material_no_matching_recipients' => 'Keine berechtigten Empfänger gefunden',
 			'course_workspace.material_inherited_audience' => 'Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.',
+			'course_workspace.material_restore_file' => 'Datei wiederherstellen',
 			'course_workspace.folder_name' => 'Ordnername',
 			'course_workspace.no_draft_folders' => 'Hier sind keine Entwurfsordner vorhanden.',
 			'course_workspace.draft_files' => 'Entwurfsdateien',
@@ -5020,9 +5022,9 @@ extension on TranslationsDe {
 			'course_workspace.overview' => 'Übersicht',
 			'course_workspace.posts' => 'Beiträge und Ankündigungen',
 			'course_workspace.materials' => 'Materialien und Dateien',
-			'course_workspace.assignments' => 'Aufgaben',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.assignments' => 'Aufgaben',
 			'course_workspace.attendance' => 'Anwesenheit',
 			'course_workspace.grades' => 'Noten',
 			'course_workspace.schedule' => 'Kurszeitplan',
@@ -5534,9 +5536,9 @@ extension on TranslationsDe {
 			'academic.psychology' => 'Psychologie',
 			'academic.quiz_1' => 'Quiz 1',
 			'academic.rank' => 'Rang',
-			'academic.rating' => 'Bewertung',
 			_ => null,
 		} ?? switch (path) {
+			'academic.rating' => 'Bewertung',
 			'academic.removed_successfully' => 'Erfolgreich entfernt',
 			'academic.score' => 'Punktzahl',
 			'academic.select_a_ta_from_the_list_to_a' => 'Wählen Sie einen TA aus der Liste aus, den Sie hinzufügen möchten',
@@ -6048,9 +6050,9 @@ extension on TranslationsDe {
 			'extracted.select_college' => 'Wählen Sie Hochschule',
 			'extracted.out_of_max' => ({required Object max}) => 'AUSSERHALB${max}',
 			'extracted.permanently_delete_user_fullname_this_ca' => ({required Object user_fullName}) => '${user_fullName}endgültig löschen? Dies kann nicht rückgängig gemacht werden!',
-			'extracted.top_5' => 'Top 5 %',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.top_5' => 'Top 5 %',
 			'extracted.system_appearance' => 'System',
 			'extracted.mark_all_as_read' => 'Alle als gelesen markieren',
 			'extracted.read' => 'Gelesen',
@@ -6562,9 +6564,9 @@ extension on TranslationsDe {
 			'reference_copy.colleges.engineering.departments_en.0' => 'Architectural Engineering',
 			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
 			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
-			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',
 			'reference_copy.colleges.pt.name_ar' => 'كلية العلاج الطبيعي',
 			'reference_copy.colleges.pt.about.origins_ar' => 'أكبر كلية علاج طبيعي في الدلتا، مجهزة بأحدث معامل التأهيل.',
 			'reference_copy.colleges.pt.about.origins_en' => 'The largest faculty of physical therapy in the Delta, equipped with the latest rehabilitation laboratories.',
