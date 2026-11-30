@@ -1,0 +1,352 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
+import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
+import 'package:horus/features/academic/domain/academic_draft_text_format.dart';
+import 'package:horus/features/academic/presentation/widgets/course_draft_text_preview.dart';
+import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
+import 'package:horus/features/academic/presentation/widgets/course_image_preview.dart';
+import 'package:horus/features/academic/presentation/widgets/course_video_preview.dart';
+import 'package:horus/shared/widgets/horus_dialog.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+typedef _MaterialPageKey = ({
+  String courseId,
+  String? folderId,
+  int offset,
+  AuthenticatedUiScope scope,
+});
+typedef _MaterialPage = ({
+  List<CourseMaterialFolder> folders,
+  List<CourseMaterialFile> files,
+});
+
+final _materialPages = FutureProvider.autoDispose
+    .family<_MaterialPage, _MaterialPageKey>((ref, page) async {
+      final actor = ref.watch(authControllerProvider.select((a) => a.isReady));
+      if (!actor || ref.watch(authenticatedUiScopeProvider) != page.scope) {
+        return (
+          folders: const <CourseMaterialFolder>[],
+          files: const <CourseMaterialFile>[],
+        );
+      }
+      final repository = ref.watch(courseMaterialAudienceRepositoryProvider);
+      final (folders, files) = await (
+        repository.listFolders(
+          courseId: page.courseId,
+          parentId: page.folderId,
+          offset: page.offset,
+        ),
+        page.folderId == null
+            ? Future.value(const <CourseMaterialFile>[])
+            : repository.listFiles(
+                courseId: page.courseId,
+                folderId: page.folderId!,
+                offset: page.offset,
+              ),
+      ).wait;
+      if (!ref.mounted ||
+          ref.read(authenticatedUiScopeProvider) != page.scope) {
+        return (
+          folders: const <CourseMaterialFolder>[],
+          files: const <CourseMaterialFile>[],
+        );
+      }
+      return (folders: folders, files: files);
+    }, retry: (_, _) => null);
+
+/// Read course folders in the same materials feed as existing unfiled items.
+class CourseMaterialAudienceFolders extends ConsumerWidget {
+  const CourseMaterialAudienceFolders({
+    super.key,
+    required this.courseId,
+    required this.unfiled,
+  });
+
+  final String courseId;
+  final List<Widget> unfiled;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scope = ref.watch(authenticatedUiScopeProvider);
+    return _FolderListing(
+      key: ValueKey((courseId, scope)),
+      courseId: courseId,
+      scope: scope,
+      unfiled: unfiled,
+    );
+  }
+}
+
+class _FolderListing extends ConsumerStatefulWidget {
+  const _FolderListing({
+    super.key,
+    required this.courseId,
+    required this.scope,
+    this.firstFolder,
+    this.unfiled = const [],
+  });
+
+  final String courseId;
+  final AuthenticatedUiScope scope;
+  final CourseMaterialFolder? firstFolder;
+  final List<Widget> unfiled;
+
+  @override
+  ConsumerState<_FolderListing> createState() => _FolderListingState();
+}
+
+class _FolderListingState extends ConsumerState<_FolderListing> {
+  final _children = <CourseMaterialFolder>[];
+  int _offset = 0;
+
+  CourseMaterialFolder? get _current =>
+      _children.lastOrNull ?? widget.firstFolder;
+
+  void _open(CourseMaterialFolder folder) {
+    if (widget.firstFolder == null) {
+      showHorusDialog<void>(
+        context: context,
+        builder: (_) => _FolderListing(
+          courseId: widget.courseId,
+          scope: widget.scope,
+          firstFolder: folder,
+        ),
+      );
+      return;
+    }
+    setState(() {
+      _children.add(folder);
+      _offset = 0;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final currentScope = ref.watch(authenticatedUiScopeProvider);
+    final authorized =
+        currentScope == widget.scope &&
+        ref.watch(authControllerProvider.select((actor) => actor.isReady));
+    final folder = _current;
+    final request = _materialPages((
+      courseId: widget.courseId,
+      folderId: folder?.id,
+      offset: _offset,
+      scope: widget.scope,
+    ));
+    final content = authorized
+        ? ref
+              .watch(request)
+              .when(
+                skipLoadingOnRefresh: false,
+                data: _results,
+                loading: () => ListView(
+                  children: [
+                    const HorusLoadingState(inline: true),
+                    if (folder == null) ...widget.unfiled,
+                  ],
+                ),
+                error: (_, _) => ListView(
+                  children: [
+                    HorusErrorState(
+                      message: t.course_workspace.file_action_failed,
+                      onRetry: () => ref.invalidate(request),
+                    ),
+                    if (folder == null) ...widget.unfiled,
+                  ],
+                ),
+              )
+        : Center(child: Text(t.resource_errors.forbidden));
+
+    if (folder == null) return content;
+    return HorusDialog(
+      title: Text(authorized ? folder.name : t.course_workspace.materials),
+      scrollable: false,
+      content: SizedBox(
+        width: 560,
+        height: MediaQuery.sizeOf(context).height * .50,
+        child: content,
+      ),
+      actions: [
+        if (authorized && _children.isNotEmpty)
+          TextButton(
+            onPressed: () => setState(() {
+              _children.removeLast();
+              _offset = 0;
+            }),
+            child: Text(t.shared.back),
+          ),
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(t.shared.close),
+        ),
+      ],
+    );
+  }
+
+  Widget _results(_MaterialPage page) {
+    final unfiled = widget.unfiled;
+    if (page.folders.isEmpty &&
+        page.files.isEmpty &&
+        unfiled.isEmpty &&
+        _offset == 0) {
+      return HorusEmptyState(
+        icon: Icons.folder_open_outlined,
+        title: _current == null
+            ? t.course_workspace.no_materials
+            : t.course_workspace.no_draft_files,
+      );
+    }
+    final canAdvance =
+        page.folders.length == CourseMaterialAudienceRepository.pageSize ||
+        page.files.length == CourseMaterialAudienceRepository.pageSize;
+    return ListView(
+      key: ValueKey((_current?.id, _offset)),
+      children: [
+        for (final folder in page.folders)
+          ListTile(
+            leading: const Icon(Icons.folder_outlined),
+            title: Text(folder.name),
+            onTap: () => _open(folder),
+          ),
+        for (final file in page.files)
+          _MaterialFileTile(
+            key: ValueKey(file.id),
+            file: file,
+            courseId: widget.courseId,
+            scope: widget.scope,
+          ),
+        if (_offset > 0 || canAdvance)
+          Wrap(
+            spacing: AppSpacing.sm,
+            children: [
+              if (_offset > 0)
+                TextButton(
+                  onPressed: () => setState(
+                    () => _offset -= CourseMaterialAudienceRepository.pageSize,
+                  ),
+                  child: Text(t.extracted.previous),
+                ),
+              if (canAdvance)
+                TextButton(
+                  onPressed: () => setState(
+                    () => _offset += CourseMaterialAudienceRepository.pageSize,
+                  ),
+                  child: Text(t.extracted.next),
+                ),
+            ],
+          ),
+        ...unfiled,
+      ],
+    );
+  }
+}
+
+class _MaterialFileTile extends ConsumerWidget {
+  const _MaterialFileTile({
+    super.key,
+    required this.file,
+    required this.courseId,
+    required this.scope,
+  });
+
+  final CourseMaterialFile file;
+  final String courseId;
+  final AuthenticatedUiScope scope;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final image = AcademicDraftFolderRepository.imageExtensions.containsKey(
+      file.mime,
+    );
+    final video = file.mime == 'video/mp4';
+    final text = AcademicDraftTextFormat.fromMime(file.mime);
+    final extension =
+        AcademicDraftFolderRepository.imageExtensions[file.mime] ??
+        text?.extension ??
+        switch (file.mime) {
+          'video/mp4' => 'mp4',
+          'application/pdf' => 'pdf',
+          _ => null,
+        };
+    final downloadName = extension == null ? file.id : '${file.id}.$extension';
+    Future<Uri> resolveAccess(bool download) => ref
+        .read(academicDraftFolderRepositoryProvider)
+        .materialAccessUrl(
+          file.id,
+          downloadName: download ? downloadName : null,
+        );
+    Future<bool> downloadPreview() async {
+      if (!context.mounted || ref.read(authenticatedUiScopeProvider) != scope) {
+        return false;
+      }
+      try {
+        final url = await resolveAccess(true);
+        return context.mounted &&
+            ref.read(authenticatedUiScopeProvider) == scope &&
+            ref.read(authControllerProvider).isReady &&
+            await launchUrl(url, mode: LaunchMode.externalApplication);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    return ListTile(
+      leading: Icon(
+        image
+            ? Icons.image_outlined
+            : video
+            ? Icons.video_file_outlined
+            : Icons.description_outlined,
+      ),
+      contentPadding: EdgeInsets.zero,
+      horizontalTitleGap: AppSpacing.sm,
+      title: Text(file.title),
+      onTap: text != null
+          ? () => showHorusDialog<void>(
+              context: context,
+              builder: (_) => CourseDraftTextPreview(
+                file: (id: file.id, title: file.title, mime: file.mime),
+                format: text,
+                scope: scope,
+                isAudienceScoped: true,
+                onDownload: downloadPreview,
+              ),
+            )
+          : image || video
+          ? () => showHorusDialog<void>(
+              context: context,
+              builder: (_) => video
+                  ? CourseVideoPreview(
+                      courseId: courseId,
+                      fileId: file.id,
+                      scope: scope,
+                      title: file.title,
+                      isAudienceScoped: true,
+                    )
+                  : CourseImagePreview(
+                      courseId: courseId,
+                      fileId: file.id,
+                      scope: scope,
+                      title: file.title,
+                      isAudienceScoped: true,
+                    ),
+            )
+          : null,
+      trailing: CourseFileActions(
+        courseId: courseId,
+        fileId: file.id,
+        resolveAccess: resolveAccess,
+      ),
+    );
+  }
+}

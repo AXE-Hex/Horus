@@ -6,12 +6,48 @@ import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/core/theme/app_theme.dart';
+import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
 import 'package:horus/features/academic/presentation/providers/course_workspace_provider.dart';
 import 'package:horus/features/academic/presentation/screens/course_workspace_screen.dart';
 import 'package:horus/features/academic/presentation/providers/course_catalog_provider.dart';
 import 'package:horus/features/academic/presentation/screens/courses_screen.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show User;
+
+class _FixtureMaterials implements CourseMaterialAudienceRepository {
+  const _FixtureMaterials({required this.hasFolders});
+
+  final bool hasFolders;
+
+  @override
+  Future<List<CourseMaterialFolder>> listFolders({
+    required String courseId,
+    required String? parentId,
+    required int offset,
+  }) async {
+    expect(courseId, 'course-123');
+    expect(offset, 0);
+    if (!hasFolders) return const [];
+    return switch (parentId) {
+      null => const [(id: 'handouts', name: 'Handouts')],
+      'handouts' => const [(id: 'week-1', name: 'Week one')],
+      _ => const [],
+    };
+  }
+
+  @override
+  Future<List<CourseMaterialFile>> listFiles({
+    required String courseId,
+    required String folderId,
+    required int offset,
+  }) async {
+    expect(courseId, 'course-123');
+    expect(offset, 0);
+    return folderId == 'week-1'
+        ? const [(id: 'note-1', title: 'Reading notes', mime: 'text/plain')]
+        : const [];
+  }
+}
 
 class _FixtureAuth extends AuthController {
   _FixtureAuth(this.value);
@@ -20,6 +56,8 @@ class _FixtureAuth extends AuthController {
 
   @override
   AuthState build() => value;
+
+  void signOutForTest() => state = const AuthState();
 }
 
 AuthState _auth() {
@@ -63,6 +101,7 @@ Future<void> _pumpWorkspace(
   AppLocale locale = AppLocale.en,
   CourseWorkspaceSection section = CourseWorkspaceSection.overview,
   bool courseAllowed = true,
+  bool hasMaterialFolders = false,
 }) async {
   await tester.runAsync(
     () => LocaleSettings.setLocale(locale, listenToDeviceLocale: false),
@@ -96,6 +135,9 @@ Future<void> _pumpWorkspace(
     TranslationProvider(
       child: ProviderScope(
         overrides: [
+          courseMaterialAudienceRepositoryProvider.overrideWithValue(
+            _FixtureMaterials(hasFolders: hasMaterialFolders),
+          ),
           authControllerProvider.overrideWith(() => _FixtureAuth(_auth())),
           courseWorkspaceCourseProvider.overrideWith((ref, courseId) async {
             expect(courseId, 'course-123');
@@ -134,6 +176,52 @@ Future<void> _pumpWorkspace(
 }
 
 void main() {
+  testWidgets('a student browses the assigned folder and nested handout', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 760);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    await _pumpWorkspace(
+      tester,
+      locale: AppLocale.ar,
+      section: CourseWorkspaceSection.materials,
+      hasMaterialFolders: true,
+    );
+
+    expect(find.text('Handouts'), findsOneWidget);
+    expect(find.text(t.course_workspace.draft_folders), findsNothing);
+    await tester.tap(find.text('Handouts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Week one'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reading notes'), findsOneWidget);
+    await tester.tap(find.byTooltip(t.course_workspace.open_material));
+    await tester.pumpAndSettle();
+    expect(find.text(t.course_workspace.download_material), findsOneWidget);
+    await tester.tapAt(const Offset(5, 10));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.shared.back));
+    await tester.pumpAndSettle();
+    expect(find.text('Reading notes'), findsNothing);
+    expect(find.text('Week one'), findsOneWidget);
+    await tester.tap(find.text('Week one'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reading notes'), findsOneWidget);
+
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(CourseWorkspaceScreen)),
+    );
+    (container.read(authControllerProvider.notifier) as _FixtureAuth)
+        .signOutForTest();
+    await tester.pumpAndSettle();
+    expect(find.text('Handouts'), findsNothing);
+    expect(find.text('Reading notes'), findsNothing);
+    expect(find.byTooltip(t.course_workspace.open_material), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final width in [390.0, 1200.0]) {
     testWidgets('course sections navigate and retain context at $width px', (
       tester,

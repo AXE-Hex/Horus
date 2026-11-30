@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/features/academic/data/repositories/course_file_repository.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -10,10 +11,12 @@ class CourseFileActions extends ConsumerStatefulWidget {
     super.key,
     required this.courseId,
     required this.fileId,
+    this.resolveAccess,
   });
 
   final String courseId;
   final String fileId;
+  final Future<Uri> Function(bool download)? resolveAccess;
 
   @override
   ConsumerState<CourseFileActions> createState() => _CourseFileActionsState();
@@ -24,25 +27,39 @@ class _CourseFileActionsState extends ConsumerState<CourseFileActions> {
 
   Future<void> _access(bool download) async {
     if (_busy) return;
-    final userId = ref.read(authControllerProvider).user?.id;
-    if (userId == null) return;
+    final resolver = widget.resolveAccess;
+    bool hasSession() {
+      final auth = ref.read(authControllerProvider);
+      return resolver == null ? auth.user != null : auth.isReady;
+    }
+
+    if (!hasSession()) return;
+    final scope = ref.read(authenticatedUiScopeProvider);
+    final fileId = widget.fileId;
+    final courseId = widget.courseId;
+    bool current() =>
+        mounted &&
+        hasSession() &&
+        ref.read(authenticatedUiScopeProvider) == scope &&
+        widget.fileId == fileId &&
+        widget.courseId == courseId;
     setState(() => _busy = true);
     try {
-      final url = await ref
-          .read(courseFileRepositoryProvider)
-          .accessUrl(
-            courseId: widget.courseId,
-            fileId: widget.fileId,
-            download: download,
-          );
-      if (!mounted || ref.read(authControllerProvider).user?.id != userId) {
-        return;
-      }
+      final url =
+          await (resolver?.call(download) ??
+              ref
+                  .read(courseFileRepositoryProvider)
+                  .accessUrl(
+                    courseId: courseId,
+                    fileId: fileId,
+                    download: download,
+                  ));
+      if (!current()) return;
       if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {
         throw StateError(t.ui.course_file_actions.file_launcher_unavailable);
       }
     } catch (_) {
-      if (mounted && ref.read(authControllerProvider).user?.id == userId) {
+      if (mounted && current()) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(t.course_workspace.file_action_failed)),
         );

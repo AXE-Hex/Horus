@@ -22,6 +22,7 @@ typedef _CourseVideoQuery = ({
   String fileId,
   AuthenticatedUiScope scope,
   bool isDraft,
+  bool isAudienceScoped,
 });
 
 final _courseVideoUrlProvider = FutureProvider.autoDispose
@@ -29,6 +30,11 @@ final _courseVideoUrlProvider = FutureProvider.autoDispose
       if (ref.watch(authenticatedUiScopeProvider) != query.scope ||
           !ref.watch(authControllerProvider).isReady) {
         return null;
+      }
+      if (query.isAudienceScoped) {
+        return ref
+            .watch(academicDraftFolderRepositoryProvider)
+            .materialAccessUrl(query.fileId);
       }
       if (query.isDraft) {
         if (!ref
@@ -61,12 +67,14 @@ class CourseVideoPreview extends ConsumerWidget {
     required this.scope,
     required this.title,
     this.isDraft = false,
+    this.isAudienceScoped = false,
   });
 
   final String courseId;
   final String fileId;
   final AuthenticatedUiScope scope;
   final bool isDraft;
+  final bool isAudienceScoped;
   final String title;
 
   @override
@@ -90,6 +98,7 @@ class CourseVideoPreview extends ConsumerWidget {
       fileId: fileId,
       scope: scope,
       isDraft: isDraft,
+      isAudienceScoped: isAudienceScoped,
     ));
     void retry() => ref.invalidate(preview);
     return ref

@@ -15,6 +15,7 @@ typedef _TextDraft = ({
   String fileId,
   AcademicDraftTextFormat format,
   AuthenticatedUiScope scope,
+  bool isAudienceScoped,
 });
 
 final _textPreviewProvider = FutureProvider.autoDispose
@@ -24,19 +25,21 @@ final _textPreviewProvider = FutureProvider.autoDispose
           ref.read(authenticatedUiScopeProvider) == draft.scope &&
           ref
               .read(authControllerProvider)
-              .hasPermission(RolePermission.uploadMaterials);
+              .canPreviewCourseText(isAudienceScoped: draft.isAudienceScoped);
 
       if (!current()) return null;
       final transport = http.Client();
       ref.onDispose(transport.close);
-      final preview = await ref
-          .read(academicDraftFolderRepositoryProvider)
-          .previewText(
-            draft.fileId,
-            format: draft.format,
-            transport: transport,
-            isCurrent: current,
-          );
+      final repository = ref.read(academicDraftFolderRepositoryProvider);
+      final read = draft.isAudienceScoped
+          ? repository.previewMaterialText
+          : repository.previewText;
+      final preview = await read(
+        draft.fileId,
+        format: draft.format,
+        transport: transport,
+        isCurrent: current,
+      );
       return current() ? preview : null;
     }, retry: (_, _) => null);
 
@@ -47,12 +50,14 @@ class CourseDraftTextPreview extends ConsumerStatefulWidget {
     required this.format,
     required this.scope,
     required this.onDownload,
+    this.isAudienceScoped = false,
   });
 
   final AcademicDraftFile file;
   final AcademicDraftTextFormat format;
   final AuthenticatedUiScope scope;
   final Future<bool> Function() onDownload;
+  final bool isAudienceScoped;
 
   @override
   ConsumerState<CourseDraftTextPreview> createState() =>
@@ -83,11 +88,12 @@ class _CourseDraftTextPreviewState
         ref.watch(authenticatedUiScopeProvider) == widget.scope &&
         ref
             .watch(authControllerProvider)
-            .hasPermission(RolePermission.uploadMaterials);
+            .canPreviewCourseText(isAudienceScoped: widget.isAudienceScoped);
     final source = _textPreviewProvider((
       fileId: widget.file.id,
       format: widget.format,
       scope: widget.scope,
+      isAudienceScoped: widget.isAudienceScoped,
     ));
     return Dialog.fullscreen(
       child: SafeArea(
@@ -198,4 +204,11 @@ class _CourseDraftTextPreviewState
       ),
     );
   }
+}
+
+extension on AuthState {
+  bool canPreviewCourseText({required bool isAudienceScoped}) =>
+      isAudienceScoped
+      ? isReady
+      : hasPermission(RolePermission.uploadMaterials);
 }

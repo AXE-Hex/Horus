@@ -328,6 +328,32 @@ class AcademicDraftFolderRepository {
     required AcademicDraftTextFormat format,
     required http.Client transport,
     required bool Function() isCurrent,
+  }) => _previewText(
+    fileId,
+    format: format,
+    transport: transport,
+    isCurrent: isCurrent,
+  );
+
+  Future<({String text, bool truncated})> previewMaterialText(
+    String fileId, {
+    required AcademicDraftTextFormat format,
+    required http.Client transport,
+    required bool Function() isCurrent,
+  }) => _previewText(
+    fileId,
+    format: format,
+    transport: transport,
+    isCurrent: isCurrent,
+    isAudienceScoped: true,
+  );
+
+  Future<({String text, bool truncated})> _previewText(
+    String fileId, {
+    required AcademicDraftTextFormat format,
+    required http.Client transport,
+    required bool Function() isCurrent,
+    bool isAudienceScoped = false,
   }) async {
     final bytes = await _previewBytes(
       fileId,
@@ -336,6 +362,7 @@ class AcademicDraftFolderRepository {
       errorMessage: t.course_workspace.file_action_failed,
       transport: transport,
       isCurrent: isCurrent,
+      isAudienceScoped: isAudienceScoped,
     );
     final content = utf8.decode(bytes);
     final preview = content.runes.take(8192).toList(growable: false);
@@ -350,9 +377,10 @@ class AcademicDraftFolderRepository {
     required String errorMessage,
     required http.Client transport,
     required bool Function() isCurrent,
+    bool isAudienceScoped = false,
   }) async {
     try {
-      final url = await _fileUrl(fileId);
+      final url = await _fileUrl(fileId, isAudienceScoped: isAudienceScoped);
       if (!isCurrent()) {
         throw SecurityException(
           code: 'DRAFT-PREVIEW-SCOPE',
@@ -426,10 +454,21 @@ class AcademicDraftFolderRepository {
     );
   }
 
-  Future<Uri> _fileUrl(String fileId) async {
+  Future<Uri> materialAccessUrl(String fileId, {String? downloadName}) async {
+    final url = await _fileUrl(fileId, isAudienceScoped: true);
+    return downloadName != null
+        ? url.replace(
+            queryParameters: {...url.queryParameters, 'download': downloadName},
+          )
+        : url;
+  }
+
+  Future<Uri> _fileUrl(String fileId, {bool isAudienceScoped = false}) async {
     try {
       final blobId = await _client.rpc<String>(
-        'resolve_academic_draft_file_blob',
+        isAudienceScoped
+            ? 'resolve_course_material_blob'
+            : 'resolve_academic_draft_file_blob',
         params: {'p_file_id': fileId},
       );
       return Uri.parse(

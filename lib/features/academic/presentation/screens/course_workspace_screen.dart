@@ -1,5 +1,6 @@
 import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_folders_dialog.dart';
+import 'package:horus/features/academic/presentation/widgets/course_material_audience_folders.dart';
 import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/features/academic/presentation/providers/professor_provider.dart';
 import 'package:horus/core/i18n/schedule_labels.dart';
@@ -418,18 +419,16 @@ class _CourseMaterials extends ConsumerWidget {
               onRetry: () =>
                   ref.invalidate(courseWorkspaceMaterialsProvider(course.id)),
             ),
-            data: (records) => records.isEmpty
-                ? HorusEmptyState(
-                    icon: Icons.folder_open_outlined,
-                    title: t.course_workspace.no_materials,
-                  )
-                : ListView.separated(
-                    itemCount: records.length,
-                    separatorBuilder: (_, _) =>
-                        const SizedBox(height: AppSpacing.md),
-                    itemBuilder: (context, index) =>
-                        _MaterialRow(record: records[index]),
+            data: (records) => CourseMaterialAudienceFolders(
+              courseId: course.id,
+              unfiled: [
+                for (final record in records)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                    child: _MaterialRow(record: record),
                   ),
+              ],
+            ),
           ),
         ),
       ],

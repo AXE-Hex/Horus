@@ -17,6 +17,7 @@ typedef _PreviewQuery = ({
   String fileId,
   AuthenticatedUiScope scope,
   bool isDraft,
+  bool isAudienceScoped,
 });
 
 final _courseImageUrlProvider = FutureProvider.autoDispose
@@ -24,6 +25,11 @@ final _courseImageUrlProvider = FutureProvider.autoDispose
       final scope = ref.watch(authenticatedUiScopeProvider);
       if (scope != query.scope || !ref.watch(authControllerProvider).isReady) {
         return null;
+      }
+      if (query.isAudienceScoped) {
+        return ref
+            .watch(academicDraftFolderRepositoryProvider)
+            .materialAccessUrl(query.fileId);
       }
       if (query.isDraft) {
         if (!ref
@@ -48,6 +54,7 @@ class CourseImagePreview extends ConsumerWidget {
     required this.title,
     required this.scope,
     this.isDraft = false,
+    this.isAudienceScoped = false,
   });
 
   final String courseId;
@@ -55,6 +62,7 @@ class CourseImagePreview extends ConsumerWidget {
   final String title;
   final AuthenticatedUiScope scope;
   final bool isDraft;
+  final bool isAudienceScoped;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -66,6 +74,7 @@ class CourseImagePreview extends ConsumerWidget {
       fileId: fileId,
       scope: scope,
       isDraft: isDraft,
+      isAudienceScoped: isAudienceScoped,
     );
     final preview = _courseImageUrlProvider(query);
     void retry() => ref.invalidate(preview);
