@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT extensions.plan(33);
+SELECT extensions.plan(35);
 INSERT INTO auth.sessions(id,user_id,created_at,updated_at) VALUES
  ('75b00000-0000-4000-8000-000000000001','d0000000-0000-4000-8000-000000000005',now(),now()),
  ('75b00000-0000-4000-8000-000000000002','d0000000-0000-4000-8000-000000000008',now(),now()),
@@ -122,6 +122,15 @@ SELECT extensions.is(public.resolve_course_material_blob(current_setting('test.m
   'eligible reader resolves the exact blob');
 SELECT extensions.is((SELECT count(*) FROM storage.objects WHERE bucket_id='academic_drafts' AND name=current_setting('test.material')),
   1::bigint,'eligible reader can select the private Storage object');
+
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000005","session_id":"75b00000-0000-4000-8000-000000000001"}',true);
+SELECT public.rename_academic_draft_file(current_setting('test.course')::uuid,
+  current_setting('test.child')::uuid,current_setting('test.material')::uuid,'Test handout','Corrected handout');
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000008","session_id":"75b00000-0000-4000-8000-000000000002"}',true);
+SELECT extensions.is((SELECT title FROM public.list_course_material_files(current_setting('test.course')::uuid,
+  current_setting('test.child')::uuid)), 'Corrected handout','authorized students see the updated display title');
+SELECT extensions.is(public.resolve_course_material_blob(current_setting('test.material')::uuid)::text,
+  current_setting('test.material'),'rename leaves the verified object reference intact');
 
 SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000012","session_id":"75b00000-0000-4000-8000-000000000003"}',true);
 SELECT extensions.is((SELECT count(*) FROM public.list_course_material_files(current_setting('test.course')::uuid,current_setting('test.child')::uuid)),

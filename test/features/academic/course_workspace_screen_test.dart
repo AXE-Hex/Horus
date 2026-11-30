@@ -6,6 +6,7 @@ import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/core/theme/app_theme.dart';
+import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
 import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
 import 'package:horus/features/academic/domain/course_material_audience.dart';
 import 'package:horus/features/academic/presentation/providers/course_workspace_provider.dart';
@@ -70,6 +71,7 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
   }
 
   final bool hasFolders;
+  String title = 'Reading notes';
 
   @override
   Future<List<CourseMaterialFolder>> listFolders({
@@ -101,9 +103,34 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
     expect(courseId, 'course-123');
     expect(offset, 0);
     return folderId == 'week-1'
-        ? const [(id: 'note-1', title: 'Reading notes', mime: 'text/plain')]
+        ? [(id: 'note-1', title: title, mime: 'text/plain')]
         : const [];
   }
+}
+
+class _RenameRepository implements AcademicDraftFolderRepository {
+  _RenameRepository(this.materials);
+
+  final _FixtureMaterials materials;
+  int renameCount = 0;
+
+  @override
+  Future<void> renameFile({
+    required String courseId,
+    required String folderId,
+    required AcademicDraftFile file,
+    required String newTitle,
+  }) async {
+    expect(courseId, 'course-123');
+    expect(folderId, 'week-1');
+    expect(file.id, 'note-1');
+    expect(file.title, 'Reading notes');
+    renameCount++;
+    materials.title = newTitle;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 class _FixtureAuth extends AuthController {
@@ -161,6 +188,7 @@ Future<void> _pumpWorkspace(
   bool courseAllowed = true,
   bool hasMaterialFolders = false,
   _FixtureMaterials? materials,
+  AcademicDraftFolderRepository? renameRepository,
 }) async {
   await tester.runAsync(
     () => LocaleSettings.setLocale(locale, listenToDeviceLocale: false),
@@ -194,6 +222,10 @@ Future<void> _pumpWorkspace(
     TranslationProvider(
       child: ProviderScope(
         overrides: [
+          if (renameRepository != null)
+            academicDraftFolderRepositoryProvider.overrideWithValue(
+              renameRepository,
+            ),
           courseMaterialAudienceRepositoryProvider.overrideWithValue(
             materials ?? _FixtureMaterials(hasFolders: hasMaterialFolders),
           ),
@@ -349,6 +381,35 @@ void main() {
     expect(dialog.courseId, 'course-123');
     expect(dialog.kind, CourseDraftUploadKind.text);
     expect(dialog.audienceScoped, isTrue);
+  });
+
+  testWidgets('authorized direct file rename refreshes the current folder', (
+    tester,
+  ) async {
+    final materials = _FixtureMaterials(hasFolders: true, writable: true);
+    final repo = _RenameRepository(materials);
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      materials: materials,
+      renameRepository: repo,
+    );
+    await tester.tap(find.text('Handouts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Week one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(t.course_workspace.open_material));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.rename_draft));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField), 'Updated guide');
+    await tester.tap(
+      find.widgetWithText(FilledButton, t.course_workspace.rename_draft),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Updated guide'), findsOneWidget);
+    expect(find.text('Reading notes'), findsNothing);
+    expect(repo.renameCount, 1);
   });
 
   testWidgets('a student browses the assigned folder and nested handout', (

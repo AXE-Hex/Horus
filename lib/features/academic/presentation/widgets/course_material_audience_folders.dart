@@ -4,11 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
+import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
 import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
 import 'package:horus/features/academic/domain/academic_draft_text_format.dart';
+import 'package:horus/features/academic/presentation/widgets/academic_draft_name_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_text_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
@@ -249,6 +251,8 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                   canCreate && folder != null
                       ? (kind) => _uploadFile(page, kind)
                       : null,
+                  canCreate ? folder?.id : null,
+                  () => ref.invalidate(request),
                 ),
                 loading: () => ListView(
                   children: [
@@ -298,6 +302,8 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     _MaterialPage page,
     VoidCallback? create,
     ValueChanged<CourseDraftUploadKind>? upload,
+    String? editableFolder,
+    VoidCallback onChanged,
   ) {
     final unfiled = widget.unfiled;
     if (create == null &&
@@ -368,6 +374,8 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
             file: file,
             courseId: widget.courseId,
             scope: widget.scope,
+            editableFolder: editableFolder,
+            onChanged: onChanged,
           ),
         if (_offset > 0 || canAdvance)
           Wrap(
@@ -401,14 +409,66 @@ class _MaterialFileTile extends ConsumerWidget {
     required this.file,
     required this.courseId,
     required this.scope,
+    required this.editableFolder,
+    required this.onChanged,
   });
 
   final CourseMaterialFile file;
   final String courseId;
   final AuthenticatedUiScope scope;
+  final String? editableFolder;
+  final VoidCallback onChanged;
+
+  Future<void> _rename(
+    BuildContext context,
+    WidgetRef ref,
+    String folderId,
+  ) async {
+    bool current() =>
+        context.mounted &&
+        ref.read(authenticatedUiScopeProvider) == scope &&
+        ref
+            .read(authControllerProvider)
+            .hasPermission(RolePermission.uploadMaterials);
+    if (!current()) return;
+    final title = await promptAcademicDraftName(
+      context,
+      scope: scope,
+      fieldLabel: t.academic.file_title,
+      initial: file.title,
+    );
+    if (title == null || title == file.title || !current()) return;
+    try {
+      await ref
+          .read(academicDraftFolderRepositoryProvider)
+          .renameFile(
+            courseId: courseId,
+            folderId: folderId,
+            file: (id: file.id, title: file.title, mime: file.mime),
+            newTitle: title,
+          );
+      if (current()) onChanged();
+    } on AppException catch (error) {
+      if (context.mounted && current()) {
+        await showHorusDialog<void>(
+          context: context,
+          builder: (dialog) => HorusDialog(
+            content: Text(error.message),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.of(dialog).pop(),
+                child: Text(t.shared.close),
+              ),
+            ],
+          ),
+        );
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final folderId = editableFolder;
     final image = AcademicDraftFolderRepository.imageExtensions.containsKey(
       file.mime,
     );
@@ -490,6 +550,9 @@ class _MaterialFileTile extends ConsumerWidget {
         courseId: courseId,
         fileId: file.id,
         resolveAccess: resolveAccess,
+        onRename: folderId == null
+            ? null
+            : () => _rename(context, ref, folderId),
       ),
     );
   }
