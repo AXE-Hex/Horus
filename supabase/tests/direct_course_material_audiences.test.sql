@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT extensions.plan(37);
+SELECT extensions.plan(42);
 INSERT INTO auth.sessions(id,user_id,created_at,updated_at) VALUES
  ('75b00000-0000-4000-8000-000000000001','d0000000-0000-4000-8000-000000000005',now(),now()),
  ('75b00000-0000-4000-8000-000000000002','d0000000-0000-4000-8000-000000000008',now(),now()),
@@ -144,6 +144,32 @@ SELECT public.set_academic_draft_files_archived(current_setting('test.course')::
 SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000008","session_id":"75b00000-0000-4000-8000-000000000002"}',true);
 SELECT extensions.is(public.resolve_course_material_blob(current_setting('test.material')::uuid)::text,
   current_setting('test.material'),'restoring returns the same protected object to the authorized audience');
+
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000005","session_id":"75b00000-0000-4000-8000-000000000001"}',true);
+SELECT set_config('test.sibling',public.create_course_material_folder(current_setting('test.course')::uuid,
+  current_setting('test.visible')::uuid,'Week 2')::text,true);
+SELECT set_config('test.copy','75b00000-0000-4000-8000-000000000010',true);
+SELECT public.move_academic_draft_file(current_setting('test.course')::uuid,current_setting('test.material')::uuid,
+  current_setting('test.child')::uuid,current_setting('test.sibling')::uuid);
+SELECT public.copy_academic_draft_file(current_setting('test.course')::uuid,current_setting('test.sibling')::uuid,
+  current_setting('test.material')::uuid,current_setting('test.child')::uuid,current_setting('test.copy')::uuid);
+SELECT extensions.is(public.copy_academic_draft_file(current_setting('test.course')::uuid,
+  current_setting('test.sibling')::uuid,current_setting('test.material')::uuid,
+  current_setting('test.child')::uuid,current_setting('test.copy')::uuid)::text,
+  current_setting('test.copy'),'same-audience copy is idempotent on retry');
+SELECT extensions.throws_ok($q$ SELECT public.move_academic_draft_file(current_setting('test.course')::uuid,
+  current_setting('test.material')::uuid,current_setting('test.sibling')::uuid,current_setting('test.named')::uuid) $q$,
+  '42501','MATERIAL_AUDIENCE_CHANGE_REQUIRED','moving a file across audience roots is denied');
+SELECT extensions.throws_ok($q$ SELECT public.copy_academic_draft_file(current_setting('test.course')::uuid,
+  current_setting('test.sibling')::uuid,current_setting('test.material')::uuid,current_setting('test.named')::uuid,
+  '75b00000-0000-4000-8000-000000000011') $q$,
+  '42501','MATERIAL_AUDIENCE_CHANGE_REQUIRED','copying a file across audience roots is denied');
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000008","session_id":"75b00000-0000-4000-8000-000000000002"}',true);
+SELECT extensions.is((SELECT id::text FROM public.list_course_material_files(current_setting('test.course')::uuid,
+  current_setting('test.sibling')::uuid)),current_setting('test.material'),
+  'the moved file is immediately listed in its same-audience destination');
+SELECT extensions.is(public.resolve_course_material_blob(current_setting('test.copy')::uuid)::text,
+  current_setting('test.material'),'the authorized copy references the verified original Storage object');
 
 SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000012","session_id":"75b00000-0000-4000-8000-000000000003"}',true);
 SELECT extensions.is((SELECT count(*) FROM public.list_course_material_files(current_setting('test.course')::uuid,current_setting('test.child')::uuid)),

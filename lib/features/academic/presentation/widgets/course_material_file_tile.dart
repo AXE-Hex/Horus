@@ -9,20 +9,23 @@ import 'package:horus/features/academic/data/repositories/academic_draft_folder_
 import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
 import 'package:horus/features/academic/domain/academic_draft_text_format.dart';
 import 'package:horus/features/academic/presentation/widgets/academic_draft_name_dialog.dart';
+import 'package:horus/features/academic/presentation/widgets/academic_draft_destination_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_text_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
 import 'package:horus/features/academic/presentation/widgets/course_image_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_video_preview.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:uuid/uuid.dart';
 
-class CourseMaterialFileTile extends ConsumerWidget {
+class CourseMaterialFileTile extends ConsumerStatefulWidget {
   const CourseMaterialFileTile({
     super.key,
     required this.file,
     required this.courseId,
     required this.scope,
     required this.editableFolder,
+    required this.audienceRoot,
     required this.onChanged,
   });
 
@@ -30,63 +33,113 @@ class CourseMaterialFileTile extends ConsumerWidget {
   final String courseId;
   final AuthenticatedUiScope scope;
   final String? editableFolder;
+  final CourseMaterialFolder? audienceRoot;
   final VoidCallback onChanged;
 
-  bool _ownsScope(BuildContext context, WidgetRef ref) =>
-      context.mounted &&
+  @override
+  ConsumerState<CourseMaterialFileTile> createState() =>
+      _CourseMaterialFileTileState();
+}
+
+class _CourseMaterialFileTileState
+    extends ConsumerState<CourseMaterialFileTile> {
+  bool _saving = false;
+  AcademicDraftFileCopy? _pendingCopy;
+
+  CourseMaterialFile get file => widget.file;
+  String get courseId => widget.courseId;
+  AuthenticatedUiScope get scope => widget.scope;
+
+  bool get _ownsScope =>
+      mounted &&
       ref.read(authenticatedUiScopeProvider) == scope &&
       ref
           .read(authControllerProvider)
           .hasPermission(RolePermission.uploadMaterials);
 
-  Future<void> _rename(
-    BuildContext context,
-    WidgetRef ref,
-    String folderId,
-  ) async {
-    if (!_ownsScope(context, ref)) return;
+  Future<void> _rename(String folderId) async {
+    if (!_ownsScope || _saving) return;
+    final before = file;
     final title = await promptAcademicDraftName(
       context,
       scope: scope,
       fieldLabel: t.academic.file_title,
-      initial: file.title,
+      initial: before.title,
     );
-    if (title == null || title == file.title || !context.mounted) return;
+    if (title == null || title == before.title) return;
     await _persist(
-      context,
-      ref,
       (repository) => repository.renameFile(
         courseId: courseId,
         folderId: folderId,
-        file: (id: file.id, title: file.title, mime: file.mime),
+        file: (id: before.id, title: before.title, mime: before.mime),
         newTitle: title,
       ),
     );
   }
 
-  Future<void> _archive(BuildContext context, WidgetRef ref, String folderId) =>
-      _persist(
-        context,
-        ref,
-        (repository) => repository.setFilesArchived(
+  Future<void> _archive(String folderId) => _persist(
+    (repository) => repository.setFilesArchived(
+      courseId: courseId,
+      folderId: folderId,
+      ids: [file.id],
+      archived: true,
+    ),
+  );
+
+  Future<void> _place(
+    String folderId,
+    AcademicDraftPlacementAction action,
+  ) async {
+    final root = widget.audienceRoot;
+    if (!_ownsScope || _saving || root == null) return;
+    final path = await pickAcademicDraftDestination(context, (
+      courseId: courseId,
+      scope: scope,
+      excludedFolderId: folderId,
+      excludedSubtreeId: null,
+      action: action,
+    ), restrictedRoot: root);
+    final destination = path?.lastOrNull?.id;
+    if (!_ownsScope || destination == null) return;
+    if (action == AcademicDraftPlacementAction.move) {
+      await _persist(
+        (repository) => repository.moveFile(
           courseId: courseId,
-          folderId: folderId,
-          ids: [file.id],
-          archived: true,
+          fileId: file.id,
+          expectedFolderId: folderId,
+          destinationId: destination,
         ),
       );
+      return;
+    }
+    final previous = _pendingCopy;
+    final command = previous != null && previous.destinationId == destination
+        ? previous
+        : (
+            courseId: courseId,
+            fileId: file.id,
+            sourceFolderId: folderId,
+            destinationId: destination,
+            copyId: const Uuid().v4(),
+          );
+    _pendingCopy = command;
+    final complete = await _persist(
+      (repository) => repository.copyFile(command),
+    );
+    if (complete && mounted) _pendingCopy = null;
+  }
 
-  Future<void> _persist(
-    BuildContext context,
-    WidgetRef ref,
+  Future<bool> _persist(
     Future<void> Function(AcademicDraftFolderRepository) save,
   ) async {
-    if (!_ownsScope(context, ref)) return;
+    if (!_ownsScope || _saving) return false;
+    setState(() => _saving = true);
     try {
       await save(ref.read(academicDraftFolderRepositoryProvider));
-      if (context.mounted && _ownsScope(context, ref)) onChanged();
+      if (_ownsScope) widget.onChanged();
+      return true;
     } on AppException catch (error) {
-      if (context.mounted && _ownsScope(context, ref)) {
+      if (mounted && _ownsScope) {
         await showHorusDialog<void>(
           context: context,
           builder: (dialog) => HorusDialog(
@@ -100,12 +153,15 @@ class CourseMaterialFileTile extends ConsumerWidget {
           ),
         );
       }
+      return false;
+    } finally {
+      if (mounted) setState(() => _saving = false);
     }
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final folderId = editableFolder;
+  Widget build(BuildContext context) {
+    final folderId = _saving ? null : widget.editableFolder;
     final image = AcademicDraftFolderRepository.imageExtensions.containsKey(
       file.mime,
     );
@@ -187,12 +243,14 @@ class CourseMaterialFileTile extends ConsumerWidget {
         courseId: courseId,
         fileId: file.id,
         resolveAccess: resolveAccess,
-        onRename: folderId == null
+        onRename: folderId == null ? null : () => _rename(folderId),
+        onArchive: folderId == null ? null : () => _archive(folderId),
+        onMove: folderId == null || widget.audienceRoot == null
             ? null
-            : () => _rename(context, ref, folderId),
-        onArchive: folderId == null
+            : () => _place(folderId, AcademicDraftPlacementAction.move),
+        onCopy: folderId == null || widget.audienceRoot == null
             ? null
-            : () => _archive(context, ref, folderId),
+            : () => _place(folderId, AcademicDraftPlacementAction.copy),
       ),
     );
   }

@@ -388,6 +388,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
             courseId: widget.courseId,
             scope: widget.scope,
             editableFolder: editableFolder,
+            audienceRoot: editableFolder == null ? null : widget.firstFolder,
             onChanged: onChanged,
           ),
         if (_offset > 0 || canAdvance)

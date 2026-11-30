@@ -73,6 +73,8 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
   final bool hasFolders;
   String title = 'Reading notes';
   bool archived = false;
+  String placement = 'week-1';
+  AcademicDraftFileCopy? copy;
 
   @override
   Future<List<CourseMaterialFolder>> listFolders({
@@ -85,7 +87,10 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
     if (!hasFolders) return const [];
     final baseline = switch (parentId) {
       null => const [(id: 'handouts', name: 'Handouts')],
-      'handouts' => const [(id: 'week-1', name: 'Week one')],
+      'handouts' => const [
+        (id: 'week-1', name: 'Week one'),
+        (id: 'week-2', name: 'Week two'),
+      ],
       _ => const <CourseMaterialFolder>[],
     };
     return [
@@ -103,9 +108,12 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
   }) async {
     expect(courseId, 'course-123');
     expect(offset, 0);
-    return folderId == 'week-1' && !archived
-        ? [(id: 'note-1', title: title, mime: 'text/plain')]
-        : const [];
+    return [
+      if (folderId == placement && !archived)
+        (id: 'note-1', title: title, mime: 'text/plain'),
+      if (copy case final saved? when saved.destinationId == folderId)
+        (id: saved.copyId, title: title, mime: 'text/plain'),
+    ];
   }
 }
 
@@ -159,6 +167,50 @@ class _FixtureFileRepository implements AcademicDraftFolderRepository {
     return materials.archived
         ? [(id: 'note-1', title: materials.title, mime: 'text/plain')]
         : [];
+  }
+
+  @override
+  Future<List<AcademicDraftFolder>> list({
+    required String courseId,
+    required String? parentId,
+    required int offset,
+    bool archived = false,
+    String query = '',
+    AcademicDraftSort sort = AcademicDraftSort.title,
+  }) async {
+    expect(courseId, 'course-123');
+    expect(
+      parentId,
+      isNotNull,
+      reason: 'the chooser cannot open the course root',
+    );
+    return parentId == 'handouts'
+        ? const [
+            (id: 'week-1', name: 'Week one'),
+            (id: 'week-2', name: 'Week two'),
+          ]
+        : const [];
+  }
+
+  @override
+  Future<void> moveFile({
+    required String courseId,
+    required String fileId,
+    required String expectedFolderId,
+    required String destinationId,
+  }) async {
+    expect(courseId, 'course-123');
+    expect(fileId, 'note-1');
+    expect(expectedFolderId, 'week-1');
+    materials.placement = destinationId;
+  }
+
+  @override
+  Future<void> copyFile(AcademicDraftFileCopy copy) async {
+    expect(copy.courseId, 'course-123');
+    expect(copy.fileId, 'note-1');
+    expect(copy.sourceFolderId, 'week-2');
+    materials.copy = copy;
   }
 
   @override
@@ -478,6 +530,48 @@ void main() {
       expect(find.text('Reading notes'), findsOneWidget);
     },
   );
+
+  testWidgets('staff move and copy within the original audience tree', (
+    tester,
+  ) async {
+    final materials = _FixtureMaterials(hasFolders: true, writable: true);
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      materials: materials,
+      renameRepository: _FixtureFileRepository(materials),
+    );
+    await tester.tap(find.text('Handouts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Week one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(t.course_workspace.open_material));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.draft_move));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Week two'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.draft_move_here));
+    await tester.pumpAndSettle();
+    expect(materials.placement, 'week-2');
+    expect(find.text('Reading notes'), findsNothing);
+
+    await tester.tap(find.text(t.shared.back));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Week two'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(t.course_workspace.open_material));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.draft_copy));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Week one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.draft_copy_here));
+    await tester.pumpAndSettle();
+    expect(materials.copy?.destinationId, 'week-1');
+    expect(materials.copy?.copyId, isNot('note-1'));
+    expect(find.text('Reading notes'), findsOneWidget);
+  });
 
   testWidgets('a student browses the assigned folder and nested handout', (
     tester,

@@ -14,6 +14,8 @@ class CourseFileActions extends ConsumerStatefulWidget {
     this.resolveAccess,
     this.onRename,
     this.onArchive,
+    this.onMove,
+    this.onCopy,
   });
 
   final String courseId;
@@ -21,6 +23,8 @@ class CourseFileActions extends ConsumerStatefulWidget {
   final Future<Uri> Function(bool download)? resolveAccess;
   final VoidCallback? onRename;
   final VoidCallback? onArchive;
+  final VoidCallback? onMove;
+  final VoidCallback? onCopy;
 
   @override
   ConsumerState<CourseFileActions> createState() => _CourseFileActionsState();
@@ -88,6 +92,16 @@ class _CourseFileActionsState extends ConsumerState<CourseFileActions> {
               PopupMenuItem(
                 onTap: widget.onRename,
                 child: Text(t.course_workspace.rename_draft),
+              ),
+            if (widget.onMove != null)
+              PopupMenuItem(
+                onTap: widget.onMove,
+                child: Text(t.course_workspace.draft_move),
+              ),
+            if (widget.onCopy != null)
+              PopupMenuItem(
+                onTap: widget.onCopy,
+                child: Text(t.course_workspace.draft_copy),
               ),
             if (widget.onArchive != null)
               PopupMenuItem(

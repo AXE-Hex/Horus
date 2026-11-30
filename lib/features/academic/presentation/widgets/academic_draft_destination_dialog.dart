@@ -23,16 +23,24 @@ typedef AcademicDraftDestinationScope = ({
 
 Future<List<AcademicDraftFolder>?> pickAcademicDraftDestination(
   BuildContext context,
-  AcademicDraftDestinationScope target,
-) => showHorusDialog<List<AcademicDraftFolder>>(
+  AcademicDraftDestinationScope target, {
+  AcademicDraftFolder? restrictedRoot,
+}) => showHorusDialog<List<AcademicDraftFolder>>(
   context: context,
-  builder: (_) => _AcademicDraftDestinationDialog(target: target),
+  builder: (_) => _AcademicDraftDestinationDialog(
+    target: target,
+    restrictedRoot: restrictedRoot,
+  ),
 );
 
 class _AcademicDraftDestinationDialog extends ConsumerStatefulWidget {
-  const _AcademicDraftDestinationDialog({required this.target});
+  const _AcademicDraftDestinationDialog({
+    required this.target,
+    this.restrictedRoot,
+  });
 
   final AcademicDraftDestinationScope target;
+  final AcademicDraftFolder? restrictedRoot;
 
   @override
   ConsumerState<_AcademicDraftDestinationDialog> createState() =>
@@ -43,6 +51,12 @@ class _AcademicDraftDestinationDialogState
     extends ConsumerState<_AcademicDraftDestinationDialog> {
   final _path = <AcademicDraftFolder>[];
   int _offset = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.restrictedRoot case final root?) _path.add(root);
+  }
 
   AcademicDraftFolderPage get _page => (
     courseId: widget.target.courseId,
@@ -122,7 +136,7 @@ class _AcademicDraftDestinationDialogState
 
   Widget _locationHeader(BuildContext context) => Row(
     children: [
-      if (_path.isNotEmpty)
+      if (_path.length > (widget.restrictedRoot == null ? 0 : 1))
         IconButton(
           tooltip: t.extracted.previous,
           icon: Icon(directionalChevron(context, forward: false)),
@@ -144,7 +158,9 @@ class _AcademicDraftDestinationDialogState
     if (eligible.isEmpty) {
       return HorusEmptyState(
         icon: Icons.folder_open_outlined,
-        title: t.course_workspace.no_draft_folders,
+        title: widget.restrictedRoot == null
+            ? t.course_workspace.no_draft_folders
+            : t.course_workspace.no_materials,
       );
     }
     return ListView.builder(
