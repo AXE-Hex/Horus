@@ -161,6 +161,7 @@ void main() {
           TeachingAssistant(
             id: 'existing-assignment',
             profileId: 'existing-profile',
+            courseId: 'course-a',
             name: 'Already assigned assistant',
             email: '',
             role: 'teaching_assistant',
@@ -178,14 +179,19 @@ void main() {
           authOptions: const AuthClientOptions(autoRefreshToken: false),
           httpClient: MockClient((request) async {
             expect(request.method, 'POST');
-            expect(request.url.path, endsWith('/teaching_assistants'));
+            expect(
+              request.url.path,
+              endsWith('/rpc/ensure_course_teaching_assistant'),
+            );
             final payload = jsonDecode(request.body) as Map;
-            expect(payload['course_id'], 'course-a');
-            expect(payload['profile_id'], 'new-assistant');
+            expect(payload, {
+              'p_course_id': 'course-a',
+              'p_assistant_id': 'new-assistant',
+            });
             writes++;
             if (pendingResponse != null) await pendingResponse.future;
             return http.Response(
-              '{"id":"new-assignment"}',
+              '"new-assignment"',
               200,
               request: request,
               headers: {'content-type': 'application/json'},

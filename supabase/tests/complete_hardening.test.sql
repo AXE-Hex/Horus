@@ -14,7 +14,7 @@ INSERT INTO public.enrollments(student_id,course_id,semester,status) VALUES
  ('d0000000-0000-4000-8000-000000000009','73000000-0000-4000-8000-000000000001','hard','pending');
 INSERT INTO public.teaching_assistants(profile_id,professor_id,course_id) VALUES
  ('d0000000-0000-4000-8000-000000000005','d0000000-0000-4000-8000-000000000004','73000000-0000-4000-8000-000000000001')
-ON CONFLICT (profile_id, professor_id) DO UPDATE SET course_id = EXCLUDED.course_id;
+ON CONFLICT (profile_id, professor_id, course_id) DO NOTHING;
 UPDATE public.profiles SET advisor_id='d0000000-0000-4000-8000-000000000007'
  WHERE id='d0000000-0000-4000-8000-000000000008';
 INSERT INTO public.notifications(user_id,title,message) VALUES

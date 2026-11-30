@@ -48,10 +48,12 @@ class _LocalProfessorRepository implements ProfessorRepository {
   bool fail = false;
 
   @override
-  Future<Map<String, dynamic>> addTA(Map<String, dynamic> payload) async {
-    added.add(Map.of(payload));
+  Future<void> addTA({
+    required String courseId,
+    required String assistantId,
+  }) async {
+    added.add({'course_id': courseId, 'profile_id': assistantId});
     if (fail) throw StateError('fixture add failure');
-    return payload;
   }
 
   @override
@@ -116,9 +118,18 @@ void main() {
     teachingAssistants: [
       TeachingAssistant(
         id: 'ta',
+        courseId: 'course-fixture',
         name: 'Assistant fixture',
         email: 'ta@example.invalid',
         role: 'Assistant',
+      ),
+      TeachingAssistant(
+        id: 'different-course-assignment',
+        profileId: 'candidate',
+        courseId: 'another-course',
+        name: 'Already assigned elsewhere',
+        email: '',
+        role: 'teaching_assistant',
       ),
     ],
   );
@@ -268,13 +279,7 @@ void main() {
         await tester.tap(find.text(t.academic.add));
         await tester.pumpAndSettle();
         expect(repository.added, [
-          {
-            'professor_id': 'professor',
-            'course_id': 'course-fixture',
-            'profile_id': 'candidate',
-            'ta_role': 'teaching_assistant',
-            'is_active': true,
-          },
+          {'course_id': 'course-fixture', 'profile_id': 'candidate'},
         ]);
         if (fail) {
           expect(find.text(t.academic.error), findsOneWidget);

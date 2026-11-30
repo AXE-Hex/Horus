@@ -45,6 +45,7 @@ class ProfessorProfile {
 class TeachingAssistant {
   final String id;
   final String? profileId;
+  final String? courseId;
   final String name;
   final String email;
   final String role;
@@ -52,6 +53,7 @@ class TeachingAssistant {
   TeachingAssistant({
     required this.id,
     this.profileId,
+    this.courseId,
     required this.name,
     required this.email,
     required this.role,

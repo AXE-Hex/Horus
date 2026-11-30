@@ -90,7 +90,7 @@ class ProfessorRepository extends BaseRepository {
       final tasResponse = await client
           .from('teaching_assistants')
           .select(
-            'id, ta_role, profiles!teaching_assistants_profile_id_fkey!inner(id, full_name)',
+            'id, course_id, ta_role, profiles!teaching_assistants_profile_id_fkey!inner(id, full_name)',
           )
           .eq('professor_id', professorId)
           .eq('is_active', true);
@@ -100,6 +100,7 @@ class ProfessorRepository extends BaseRepository {
         return TeachingAssistant(
           id: row['id'].toString(),
           profileId: profile['id'] as String?,
+          courseId: row['course_id'] as String?,
           name: profile['full_name'],
           email: '',
           role: row['ta_role'] ?? 'TA',
@@ -231,8 +232,15 @@ class ProfessorRepository extends BaseRepository {
     }).toList();
   }
 
-  Future<Map<String, dynamic>> addTA(Map<String, dynamic> data) =>
-      insert('teaching_assistants', data);
+  Future<void> addTA({
+    required String courseId,
+    required String assistantId,
+  }) async {
+    await client.rpc<String>(
+      'ensure_course_teaching_assistant',
+      params: {'p_course_id': courseId, 'p_assistant_id': assistantId},
+    );
+  }
 
   Future<void> removeTA(String id) =>
       update('teaching_assistants', id, {'is_active': false});

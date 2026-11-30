@@ -24,6 +24,13 @@ class ManageTasScreen extends HookConsumerWidget {
 
   const ManageTasScreen({super.key, required this.profile, this.courseId});
 
+  List<TeachingAssistant> _assignmentsFor(ProfessorProfile? currentProfile) {
+    final assignments = currentProfile?.teachingAssistants ?? [];
+    final selectedCourseId = courseId;
+    if (selectedCourseId == null) return assignments;
+    return assignments.where((ta) => ta.courseId == selectedCourseId).toList();
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(authenticatedUiScopeProvider);
@@ -45,7 +52,7 @@ class ManageTasScreen extends HookConsumerWidget {
                   _showAddTaBottomSheet(
                     context,
                     ref,
-                    currentProfile?.teachingAssistants ?? [],
+                    _assignmentsFor(currentProfile),
                     currentProfile,
                   );
                 },
@@ -62,7 +69,7 @@ class ManageTasScreen extends HookConsumerWidget {
           onRetry: () => ref.invalidate(professorProfileProvider),
         ),
         data: (currentProfile) {
-          final tas = currentProfile?.teachingAssistants ?? [];
+          final tas = _assignmentsFor(currentProfile);
           if (tas.isEmpty) {
             return HorusEmptyState(
               icon: LucideIcons.users,
@@ -174,6 +181,8 @@ class ManageTasScreen extends HookConsumerWidget {
     ProfessorProfile? profile,
   ) {
     if (!ownerRef.read(authControllerProvider).isReady) return;
+    final selectedCourseId = courseId;
+    if (selectedCourseId == null) return;
     final ownerContext = context;
     final scope = ownerRef.read(authenticatedUiScopeProvider);
     final color = Theme.of(context).colorScheme.primary;
@@ -315,13 +324,10 @@ class ManageTasScreen extends HookConsumerWidget {
                                                 .read(
                                                   professorRepositoryProvider,
                                                 )
-                                                .addTA({
-                                                  'professor_id': profile.id,
-                                                  'course_id': courseId,
-                                                  'profile_id': ta.id,
-                                                  'ta_role': ta.role,
-                                                  'is_active': true,
-                                                });
+                                                .addTA(
+                                                  courseId: selectedCourseId,
+                                                  assistantId: ta.id,
+                                                );
                                           } catch (_) {
                                             if (context.mounted &&
                                                 ownsAction()) {
