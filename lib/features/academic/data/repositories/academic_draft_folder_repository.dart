@@ -300,6 +300,29 @@ class AcademicDraftFolderRepository {
     String fileId, {
     required http.Client transport,
     required bool Function() isCurrent,
+  }) => _previewPdf(
+    fileId,
+    transport: transport,
+    isCurrent: isCurrent,
+    isAudienceScoped: false,
+  );
+
+  Future<Uint8List> previewMaterialPdf(
+    String fileId, {
+    required http.Client transport,
+    required bool Function() isCurrent,
+  }) => _previewPdf(
+    fileId,
+    transport: transport,
+    isCurrent: isCurrent,
+    isAudienceScoped: true,
+  );
+
+  Future<Uint8List> _previewPdf(
+    String fileId, {
+    required http.Client transport,
+    required bool Function() isCurrent,
+    required bool isAudienceScoped,
   }) async {
     final data = await _previewBytes(
       fileId,
@@ -308,6 +331,7 @@ class AcademicDraftFolderRepository {
       errorMessage: t.course_workspace.pdf_preview_error,
       transport: transport,
       isCurrent: isCurrent,
+      isAudienceScoped: isAudienceScoped,
     );
     if (data.length < 5 ||
         data[0] != 0x25 ||

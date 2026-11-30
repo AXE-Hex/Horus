@@ -15,16 +15,22 @@ import 'package:http/http.dart' as http;
 
 import 'course_pdf_document.dart';
 
-typedef _PdfScope = ({String fileId, AuthenticatedUiScope scope});
+typedef _PdfScope = ({
+  String fileId,
+  AuthenticatedUiScope scope,
+  bool isAudienceScoped,
+});
+
+bool _canPreview(AuthState actor, bool isAudienceScoped) => isAudienceScoped
+    ? actor.isReady
+    : actor.hasPermission(RolePermission.uploadMaterials);
 
 final _documentProvider = FutureProvider.autoDispose
     .family<CoursePdfDocument?, _PdfScope>((ref, query) async {
       bool current() =>
           ref.mounted &&
           ref.read(authenticatedUiScopeProvider) == query.scope &&
-          ref
-              .read(authControllerProvider)
-              .hasPermission(RolePermission.uploadMaterials);
+          _canPreview(ref.read(authControllerProvider), query.isAudienceScoped);
 
       if (!current()) return null;
       final transport = http.Client();
@@ -33,9 +39,15 @@ final _documentProvider = FutureProvider.autoDispose
         transport.close();
         unawaited(document?.close().catchError((Object _) {}));
       });
-      final bytes = await ref
-          .read(academicDraftFolderRepositoryProvider)
-          .previewPdf(query.fileId, transport: transport, isCurrent: current);
+      final repository = ref.read(academicDraftFolderRepositoryProvider);
+      final load = query.isAudienceScoped
+          ? repository.previewMaterialPdf
+          : repository.previewPdf;
+      final bytes = await load(
+        query.fileId,
+        transport: transport,
+        isCurrent: current,
+      );
       if (!current()) return null;
       final opened = await openCoursePdfDocument(bytes);
       if (!current()) {
@@ -52,11 +64,13 @@ class CourseDraftPdfPreview extends ConsumerStatefulWidget {
     required this.file,
     required this.scope,
     required this.onDownload,
+    this.isAudienceScoped = false,
   });
 
   final AcademicDraftFile file;
   final AuthenticatedUiScope scope;
   final Future<bool> Function() onDownload;
+  final bool isAudienceScoped;
 
   @override
   ConsumerState<CourseDraftPdfPreview> createState() =>
@@ -85,12 +99,11 @@ class _CourseDraftPdfPreviewState extends ConsumerState<CourseDraftPdfPreview> {
   Widget build(BuildContext context) {
     final allowed =
         ref.watch(authenticatedUiScopeProvider) == widget.scope &&
-        ref
-            .watch(authControllerProvider)
-            .hasPermission(RolePermission.uploadMaterials);
+        _canPreview(ref.watch(authControllerProvider), widget.isAudienceScoped);
     final state = _documentProvider((
       fileId: widget.file.id,
       scope: widget.scope,
+      isAudienceScoped: widget.isAudienceScoped,
     ));
     final unavailable = Center(
       child: Text(t.resource_errors.course_file_unavailable),

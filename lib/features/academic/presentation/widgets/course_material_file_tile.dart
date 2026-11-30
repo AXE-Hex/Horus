@@ -10,9 +10,11 @@ import 'package:horus/features/academic/data/repositories/course_material_audien
 import 'package:horus/features/academic/domain/academic_draft_text_format.dart';
 import 'package:horus/features/academic/presentation/widgets/academic_draft_name_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/academic_draft_destination_dialog.dart';
+import 'package:horus/features/academic/presentation/widgets/course_draft_pdf_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_text_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
 import 'package:horus/features/academic/presentation/widgets/course_image_preview.dart';
+import 'package:horus/features/academic/presentation/widgets/course_pdf_document.dart';
 import 'package:horus/features/academic/presentation/widgets/course_video_preview.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -166,6 +168,8 @@ class _CourseMaterialFileTileState
       file.mime,
     );
     final video = file.mime == 'video/mp4';
+    final pdfPreview =
+        file.mime == 'application/pdf' && canOpenCoursePdfDocument;
     final text = AcademicDraftTextFormat.fromMime(file.mime);
     final extension =
         AcademicDraftFolderRepository.imageExtensions[file.mime] ??
@@ -208,7 +212,17 @@ class _CourseMaterialFileTileState
       contentPadding: EdgeInsets.zero,
       horizontalTitleGap: AppSpacing.sm,
       title: Text(file.title),
-      onTap: text != null
+      onTap: pdfPreview
+          ? () => showHorusDialog<void>(
+              context: context,
+              builder: (_) => CourseDraftPdfPreview(
+                file: (id: file.id, title: file.title, mime: file.mime),
+                scope: scope,
+                isAudienceScoped: true,
+                onDownload: downloadPreview,
+              ),
+            )
+          : text != null
           ? () => showHorusDialog<void>(
               context: context,
               builder: (_) => CourseDraftTextPreview(
