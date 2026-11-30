@@ -5,7 +5,16 @@ on:
   push:
     branches: [main, 'release/**', '!release/*-alpha.*']
   workflow_dispatch:
+    inputs:
+      retain_artifacts:
+        description: Store downloadable verification and build artifacts
+        type: boolean
+        default: false
   workflow_call:
+    inputs:
+      retain_artifacts:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -83,7 +92,12 @@ jobs:
       - run: flutter pub get --enforce-lockfile
       - name: Run all unit, widget, authorization and responsive tests once
         run: flutter test --no-pub --coverage --reporter expanded
+      - name: Verify coverage output
+        run: |
+          test -s coverage/lcov.info
+          sha256sum coverage/lcov.info >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: inputs.retain_artifacts || github.event_name == 'push'
         with:
           name: flutter-coverage-${{ github.run_id }}
           path: coverage/lcov.info
@@ -162,7 +176,13 @@ jobs:
         run: flutter build web --dart-define-from-file="$HORUS_CI_STATE/fixtures/client.json" --output="$HORUS_CI_STATE/web"
       - name: Real browser responsive and messaging verification
         run: python3 .github/scripts/run_browser_verification.py
+      - name: Verify isolated integration evidence
+        run: |
+          test -s "$HORUS_CI_STATE/role-results.json"
+          test -n "$(find "$HORUS_CI_STATE/browser-evidence" -type f -size +0c -print -quit)"
+          sha256sum "$HORUS_CI_STATE/role-results.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: inputs.retain_artifacts || github.event_name == 'push'
         with:
           name: local-backend-and-browser-evidence-${{ github.run_id }}
           path: |
@@ -171,7 +191,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
       - name: Retain sanitized failure evidence
-        if: failure()
+        if: failure() && (inputs.retain_artifacts || github.event_name == 'push')
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         with:
           name: local-verification-failure-${{ github.run_id }}
@@ -214,7 +234,12 @@ jobs:
         run: |
           dart run tool/verification/validate_client_config.dart
           flutter build apk --debug --dart-define="SUPABASE_URL=$SUPABASE_URL" --dart-define="SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY"
+      - name: Verify debug APK output
+        run: |
+          test -s build/app/outputs/flutter-apk/app-debug.apk
+          sha256sum build/app/outputs/flutter-apk/app-debug.apk >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: inputs.retain_artifacts || github.event_name == 'push'
         with:
           name: horus-android-debug-${{ github.sha }}
           path: build/app/outputs/flutter-apk/app-debug.apk
@@ -242,7 +267,13 @@ jobs:
         run: |
           dart run tool/verification/validate_client_config.dart
           flutter build web --release --dart-define="SUPABASE_URL=$SUPABASE_URL" --dart-define="SUPABASE_PUBLISHABLE_KEY=$SUPABASE_PUBLISHABLE_KEY"
+      - name: Verify release Web output
+        run: |
+          test -s build/web/index.html
+          test -s build/web/main.dart.js
+          sha256sum build/web/index.html build/web/main.dart.js >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        if: inputs.retain_artifacts || github.event_name == 'push'
         with:
           name: horus-web-${{ github.sha }}
           path: build/web
