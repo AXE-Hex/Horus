@@ -74,6 +74,7 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
   String title = 'Reading notes';
   bool archived = false;
   String placement = 'week-1';
+  String weekOneName = 'Week one';
   AcademicDraftFileCopy? copy;
 
   @override
@@ -87,8 +88,8 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
     if (!hasFolders) return const [];
     final baseline = switch (parentId) {
       null => const [(id: 'handouts', name: 'Handouts')],
-      'handouts' => const [
-        (id: 'week-1', name: 'Week one'),
+      'handouts' => [
+        (id: 'week-1', name: weekOneName),
         (id: 'week-2', name: 'Week two'),
       ],
       _ => const <CourseMaterialFolder>[],
@@ -122,6 +123,17 @@ class _FixtureFileRepository implements AcademicDraftFolderRepository {
 
   final _FixtureMaterials materials;
   int renameCount = 0;
+
+  @override
+  Future<void> renameFolder({
+    required String courseId,
+    required AcademicDraftFolder folder,
+    required String newName,
+  }) async {
+    expect(courseId, 'course-123');
+    expect(folder, (id: 'week-1', name: 'Week one'));
+    materials.weekOneName = newName;
+  }
 
   @override
   Future<void> renameFile({
@@ -570,6 +582,34 @@ void main() {
     await tester.pumpAndSettle();
     expect(materials.copy?.destinationId, 'week-1');
     expect(materials.copy?.copyId, isNot('note-1'));
+    expect(find.text('Reading notes'), findsOneWidget);
+  });
+
+  testWidgets('direct folder rename keeps the same folder open', (
+    tester,
+  ) async {
+    final materials = _FixtureMaterials(hasFolders: true, writable: true);
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      materials: materials,
+      renameRepository: _FixtureFileRepository(materials),
+    );
+    await tester.tap(find.text('Handouts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Week one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(t.navigation.more));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.rename_draft));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField), 'Reviewed week');
+    await tester.tap(
+      find.widgetWithText(FilledButton, t.course_workspace.rename_draft),
+    );
+    await tester.pumpAndSettle();
+    expect(materials.weekOneName, 'Reviewed week');
+    expect(find.text('Reviewed week'), findsOneWidget);
     expect(find.text('Reading notes'), findsOneWidget);
   });
 

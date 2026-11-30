@@ -11,6 +11,7 @@ import 'package:horus/features/academic/presentation/widgets/course_draft_upload
 import 'package:horus/features/academic/presentation/widgets/course_material_archive_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_file_tile.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_folder_form.dart';
+import 'package:horus/features/academic/presentation/widgets/course_material_folder_menu.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
@@ -126,10 +127,21 @@ class _FolderListing extends ConsumerStatefulWidget {
 
 class _FolderListingState extends ConsumerState<_FolderListing> {
   final _children = <CourseMaterialFolder>[];
+  final _folderNames = <String, String>{};
   int _offset = 0;
 
-  CourseMaterialFolder? get _current =>
-      _children.lastOrNull ?? widget.firstFolder;
+  CourseMaterialFolder? get _current {
+    final folder = _children.lastOrNull ?? widget.firstFolder;
+    if (folder == null) return null;
+    return (id: folder.id, name: _folderNames[folder.id] ?? folder.name);
+  }
+
+  String? get _parentId {
+    if (_children.isEmpty) return null;
+    return _children.length == 1
+        ? widget.firstFolder?.id
+        : _children[_children.length - 2].id;
+  }
 
   void _open(CourseMaterialFolder folder) {
     if (widget.firstFolder == null) {
@@ -336,6 +348,27 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                   icon: const Icon(Icons.create_new_folder_outlined),
                   label: Text(t.course_workspace.new_folder),
                 ),
+                if (editableFolder != null && _current != null)
+                  CourseMaterialFolderMenu(
+                    key: ValueKey(editableFolder),
+                    courseId: widget.courseId,
+                    folder: _current!,
+                    parentId: _parentId,
+                    audienceRoot: widget.firstFolder!,
+                    scope: widget.scope,
+                    onRenamed: (name) {
+                      setState(() => _folderNames[editableFolder] = name);
+                      ref.invalidate(_materialPages);
+                    },
+                    onMoved: () {
+                      setState(() {
+                        _children.removeLast();
+                        _offset = 0;
+                      });
+                      ref.invalidate(_materialPages);
+                    },
+                    onCopied: () => ref.invalidate(_materialPages),
+                  ),
                 if (editableFolder != null)
                   IconButton(
                     tooltip: t.course_workspace.draft_show_archive,

@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT extensions.plan(42);
+SELECT extensions.plan(46);
 INSERT INTO auth.sessions(id,user_id,created_at,updated_at) VALUES
  ('75b00000-0000-4000-8000-000000000001','d0000000-0000-4000-8000-000000000005',now(),now()),
  ('75b00000-0000-4000-8000-000000000002','d0000000-0000-4000-8000-000000000008',now(),now()),
@@ -170,6 +170,28 @@ SELECT extensions.is((SELECT id::text FROM public.list_course_material_files(cur
   'the moved file is immediately listed in its same-audience destination');
 SELECT extensions.is(public.resolve_course_material_blob(current_setting('test.copy')::uuid)::text,
   current_setting('test.material'),'the authorized copy references the verified original Storage object');
+
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000005","session_id":"75b00000-0000-4000-8000-000000000001"}',true);
+SELECT public.rename_academic_draft_folder(current_setting('test.course')::uuid,
+  current_setting('test.child')::uuid,'Week 1','Reviewed week');
+SELECT public.move_academic_draft_folder(current_setting('test.course')::uuid,current_setting('test.child')::uuid,
+  current_setting('test.visible')::uuid,current_setting('test.sibling')::uuid);
+SELECT extensions.throws_ok($q$ SELECT public.move_academic_draft_folder(current_setting('test.course')::uuid,
+  current_setting('test.child')::uuid,current_setting('test.sibling')::uuid,current_setting('test.named')::uuid) $q$,
+  '42501','MATERIAL_AUDIENCE_CHANGE_REQUIRED','moving a folder into another audience is denied');
+SELECT set_config('test.folder_copy','75b00000-0000-4000-8000-000000000013',true);
+SELECT public.copy_academic_draft_folder(current_setting('test.course')::uuid,current_setting('test.child')::uuid,
+  current_setting('test.visible')::uuid,current_setting('test.folder_copy')::uuid,'Copied week');
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000008","session_id":"75b00000-0000-4000-8000-000000000002"}',true);
+SELECT extensions.is((SELECT name FROM public.list_course_material_folders(current_setting('test.course')::uuid,
+  current_setting('test.sibling')::uuid) WHERE id=current_setting('test.child')::uuid),
+  'Reviewed week','nested folder rename and move preserve the authorized child identity');
+SELECT extensions.is((SELECT name FROM public.list_course_material_folders(current_setting('test.course')::uuid,
+  current_setting('test.visible')::uuid) WHERE id=current_setting('test.folder_copy')::uuid),
+  'Copied week','a new nested folder copy retains the audience of its destination');
+SELECT extensions.is((SELECT public.resolve_course_material_blob(id)::text FROM public.list_course_material_files(
+  current_setting('test.course')::uuid,current_setting('test.folder_copy')::uuid)),
+  current_setting('test.material'),'the copied folder retains the verified private file reference');
 
 SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000012","session_id":"75b00000-0000-4000-8000-000000000003"}',true);
 SELECT extensions.is((SELECT count(*) FROM public.list_course_material_files(current_setting('test.course')::uuid,current_setting('test.child')::uuid)),
