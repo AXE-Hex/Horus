@@ -85,3 +85,19 @@ Principal (verified identity) + role/appointment + effective dates
 - Use secure operational audit trails for approvals, delegation changes, publication, sensitive exports and access anomalies according to approved retention policy.
 - Verify table policies with direct/select/update/insert/delete tests, including negative `WITH CHECK` cases, search/view/RPC and Storage/Realtime exfiltration paths.
 - Keep tests for direct API invocation, revoked role/membership, cross-tenant requests, expired delegation, anonymous users and account-switch cache leakage. Passing Flutter route tests is not enough.
+
+## Academic materials and faculty timetables
+
+### Course materials
+
+- Authorize an assigned professor or Teaching Assistant against the course and the intended course, group, section, or named-student audience before creating a folder. Nested folders and files inherit the authorized scope unless the server validates an explicit narrower scope.
+- Make committed folders and validated uploads available directly to eligible students. Use one materials workflow. Temporary upload reservations and recovery checkpoints stay internal.
+- Recheck current enrollment, membership, term, and audience for metadata, previews, downloads, and changes. Keep storage private and preserve immutable audit history.
+- Preserve existing files and migration history. Keep unscoped legacy content restricted until the authorized owner selects an audience. Retire old contracts after verifying active client, upload, and Storage dependencies.
+
+### Faculty timetables
+
+- Scope each timetable to the authorized institution, faculty, department, specialization, academic year and level, term, group or section, and course offering. Derive the faculty from authoritative resource relationships and validate every dependent selection.
+- Enforce timetable writes for a verified current Dean appointment within its faculty, or a current explicit grant bounded by that appointment and the exact allowed operations. Academic rank alone carries zero timetable write authority.
+- Resolve creation, modification, removal, and room management as distinct permissions. Validate the parent grant, matching resource scope, validity, and revocation at every write. Audit grants, revocations, and schedule changes.
+- Let students read only their relevant timetable. Check shared physical resources and simultaneous instructor or group commitments across timetable boundaries. Activate only capabilities supported by verified appointment and scope evidence.

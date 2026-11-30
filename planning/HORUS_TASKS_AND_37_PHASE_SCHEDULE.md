@@ -8637,3 +8637,16 @@ Remote verification checkpoint: run 41346205023 passed Repository Validation, We
 | Task ID | Status | Scope and evidence |
 | --- | --- | --- |
 | ARCH-MODULE-AUTH-SDK-SESSION-RACE-001 | VERIFIED_DONE | Owner-approved Supabase Flutter 2.18.3 and GoTrue 2.27.3 passed 22 focused checks and the real isolated Auth identity-ownership contract on the branch candidate. Local and remote release states are tracked separately. [Case](../docs/audits/academic_roles/cases/AUTH-SDK-DELIVERY.md) |
+
+### Critical academic workflow repair
+
+| ID | Status | Scope |
+| --- | --- | --- |
+| FIX-001 | IN_PROGRESS | All four direct material audiences and legacy compatibility passed 226 SQL assertions. Live Auth, nested folder creation, verified byte upload, immediate student visibility, private download, and denied unrelated/public access passed locally. UI cutover, legacy checks, and hosted delivery remain open. [Case](../docs/audits/academic_roles/cases/FIX-001.md) |
+| FIX-002 | NOT_STARTED | Isolate faculty timetables and enforce verified Dean appointments and bounded timetable delegation. |
+| FIX-003 | IN_PROGRESS | Course-scoped assignment passed 848 Flutter tests (3 skipped), 110 SQL assertions, Chromium, and six competing requests. Source synchronized at `2e33341`. GitHub run `46329540384` started. Section and lab responsibilities, editing, transfer and hosted delivery remain open. [Case](../docs/audits/academic_roles/cases/FIX-003.md) |
+| FIX-004 | NOT_STARTED | Add student, group and section responsibility assignments with exact data access enforcement. |
+| FIX-005 | NOT_STARTED | Repair upload, preview, recovery and revision workflows together with authorized timetable editing. |
+| FIX-006 | NOT_STARTED | Complete authorized catalog and term-offering administration with protected historical relationships. |
+| FIX-007 | NOT_STARTED | Enforce first-year 9–18 credits and use confirmed, versioned policies for later years. |
+| FIX-008 | NOT_STARTED | Complete faculty and department specialization project administration under verified appointments. |

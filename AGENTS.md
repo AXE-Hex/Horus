@@ -16,7 +16,8 @@
 
 10. For UI changes, use the canonical spacing, component dimensions, typography and Material 3 states. Adapt to available width, preserve interaction targets and verify affected actions, localized layouts, text scaling and actual rendered before-and-after states. See [DESIGN.md](docs/ai/frontend/DESIGN.md) and [RESPONSIVE_ACCESSIBILITY.md](docs/ai/frontend/RESPONSIVE_ACCESSIBILITY.md).
 
-## 2. Open only the rule you need
+## 12. Academic materials and timetables. Apply the [academic material and faculty timetable contracts](docs/ai/backend/AUTHORIZATION_RLS.md#academic-materials-and-faculty-timetables) whenever changing course files, audience selection, Schedule Builder, cancellation, room management, or timetable delegation.
+2. Open only the rule you need
 
 **Protocol:** Classify the current request → discover and use any relevant available skill(s) (not limited to listed categories) → open **one primary rule file/section** below → inspect narrow relevant code and contracts → add a secondary rule only if the actual change crosses its boundary. Do not preload `docs/ai/`, read the same unchanged file repeatedly, or open the index unnecessarily. For mixed/unclear requests, use [`CONTEXT_INDEX.md`](docs/ai/core/CONTEXT_INDEX.md) first.
 
