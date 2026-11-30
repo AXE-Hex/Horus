@@ -10,6 +10,7 @@ import 'package:horus/features/academic/data/repositories/course_material_audien
 import 'package:horus/features/academic/domain/course_material_audience.dart';
 import 'package:horus/features/academic/presentation/providers/course_workspace_provider.dart';
 import 'package:horus/features/academic/presentation/screens/course_workspace_screen.dart';
+import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/providers/course_catalog_provider.dart';
 import 'package:horus/features/academic/presentation/screens/courses_screen.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
@@ -321,6 +322,35 @@ void main() {
     },
   );
 
+  testWidgets('direct upload is offered inside the selected writable folder', (
+    tester,
+  ) async {
+    final materials = _FixtureMaterials(hasFolders: true, writable: true);
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      materials: materials,
+    );
+    await tester.tap(find.text('Handouts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(t.course_workspace.upload_material));
+    await tester.pumpAndSettle();
+
+    expect(find.text(t.course_workspace.choose_draft_image), findsOneWidget);
+    expect(find.text(t.course_workspace.choose_draft_video), findsOneWidget);
+    expect(find.text(t.course_workspace.choose_draft_pdf), findsOneWidget);
+    await tester.tap(find.text(t.course_workspace.choose_draft_text));
+    await tester.pumpAndSettle();
+
+    final dialog = tester.widget<CourseDraftUploadDialog>(
+      find.byType(CourseDraftUploadDialog),
+    );
+    expect(dialog.folderId, 'handouts');
+    expect(dialog.courseId, 'course-123');
+    expect(dialog.kind, CourseDraftUploadKind.text);
+    expect(dialog.audienceScoped, isTrue);
+  });
+
   testWidgets('a student browses the assigned folder and nested handout', (
     tester,
   ) async {
@@ -342,6 +372,7 @@ void main() {
     await tester.tap(find.text('Week one'));
     await tester.pumpAndSettle();
     expect(find.text('Reading notes'), findsOneWidget);
+    expect(find.byTooltip(t.course_workspace.upload_material), findsNothing);
     await tester.tap(find.byTooltip(t.course_workspace.open_material));
     await tester.pumpAndSettle();
     expect(find.text(t.course_workspace.download_material), findsOneWidget);

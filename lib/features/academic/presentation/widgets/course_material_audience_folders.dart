@@ -10,6 +10,7 @@ import 'package:horus/features/academic/data/repositories/academic_draft_folder_
 import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
 import 'package:horus/features/academic/domain/academic_draft_text_format.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_text_preview.dart';
+import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
 import 'package:horus/features/academic/presentation/widgets/course_image_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_folder_form.dart';
@@ -171,6 +172,42 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     }
   }
 
+  Future<void> _uploadFile(
+    _MaterialPageKey page,
+    CourseDraftUploadKind kind,
+  ) async {
+    final folderId = page.folderId;
+    if (folderId == null ||
+        ref.read(authenticatedUiScopeProvider) != page.scope) {
+      return;
+    }
+    final uploaded = await showHorusDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => CourseDraftUploadDialog(
+        courseId: page.courseId,
+        folderId: folderId,
+        scope: page.scope,
+        kind: kind,
+        audienceScoped: true,
+      ),
+    );
+    if (mounted &&
+        uploaded == true &&
+        ref.read(authenticatedUiScopeProvider) == page.scope &&
+        _current?.id == folderId) {
+      setState(() => _offset = 0);
+      ref.invalidate(
+        _materialPages((
+          courseId: page.courseId,
+          folderId: page.folderId,
+          offset: 0,
+          scope: page.scope,
+        )),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final currentScope = ref.watch(authenticatedUiScopeProvider);
@@ -206,7 +243,13 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
               .watch(request)
               .when(
                 skipLoadingOnRefresh: false,
-                data: (results) => _results(results, create),
+                data: (results) => _results(
+                  results,
+                  create,
+                  canCreate && folder != null
+                      ? (kind) => _uploadFile(page, kind)
+                      : null,
+                ),
                 loading: () => ListView(
                   children: [
                     const HorusLoadingState(inline: true),
@@ -251,7 +294,11 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     );
   }
 
-  Widget _results(_MaterialPage page, VoidCallback? create) {
+  Widget _results(
+    _MaterialPage page,
+    VoidCallback? create,
+    ValueChanged<CourseDraftUploadKind>? upload,
+  ) {
     final unfiled = widget.unfiled;
     if (create == null &&
         page.folders.isEmpty &&
@@ -272,12 +319,41 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
       key: ValueKey((_current?.id, _offset)),
       children: [
         if (create != null)
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: OutlinedButton.icon(
-              onPressed: create,
-              icon: const Icon(Icons.create_new_folder_outlined),
-              label: Text(t.course_workspace.new_folder),
+          Padding(
+            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+            child: Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.sm,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                OutlinedButton.icon(
+                  onPressed: create,
+                  icon: const Icon(Icons.create_new_folder_outlined),
+                  label: Text(t.course_workspace.new_folder),
+                ),
+                if (upload != null)
+                  PopupMenuButton<CourseDraftUploadKind>(
+                    tooltip: t.course_workspace.upload_material,
+                    icon: const Icon(Icons.upload_file_outlined),
+                    onSelected: upload,
+                    itemBuilder: (_) => [
+                      for (final kind in CourseDraftUploadKind.values)
+                        PopupMenuItem(
+                          value: kind,
+                          child: Text(switch (kind) {
+                            CourseDraftUploadKind.image =>
+                              t.course_workspace.choose_draft_image,
+                            CourseDraftUploadKind.video =>
+                              t.course_workspace.choose_draft_video,
+                            CourseDraftUploadKind.pdf =>
+                              t.course_workspace.choose_draft_pdf,
+                            CourseDraftUploadKind.text =>
+                              t.course_workspace.choose_draft_text,
+                          }),
+                        ),
+                    ],
+                  ),
+              ],
             ),
           ),
         for (final folder in page.folders)

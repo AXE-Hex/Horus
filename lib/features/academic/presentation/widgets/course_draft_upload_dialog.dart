@@ -26,12 +26,14 @@ class CourseDraftUploadDialog extends ConsumerStatefulWidget {
     required this.folderId,
     required this.scope,
     this.kind = CourseDraftUploadKind.image,
+    this.audienceScoped = false,
   });
 
   final String courseId;
   final String folderId;
   final AuthenticatedUiScope scope;
   final CourseDraftUploadKind kind;
+  final bool audienceScoped;
 
   @override
   ConsumerState<CourseDraftUploadDialog> createState() =>
@@ -397,12 +399,20 @@ class _CourseDraftUploadDialogState
     return PopScope(
       canPop: !busy || !allowed,
       child: HorusDialog(
-        title: Text(switch (widget.kind) {
-          CourseDraftUploadKind.image => t.course_workspace.upload_draft_image,
-          CourseDraftUploadKind.video => t.course_workspace.upload_draft_video,
-          CourseDraftUploadKind.pdf => t.course_workspace.upload_draft_pdf,
-          CourseDraftUploadKind.text => t.course_workspace.upload_draft_text,
-        }),
+        title: Text(
+          widget.audienceScoped
+              ? t.course_workspace.upload_material
+              : switch (widget.kind) {
+                  CourseDraftUploadKind.image =>
+                    t.course_workspace.upload_draft_image,
+                  CourseDraftUploadKind.video =>
+                    t.course_workspace.upload_draft_video,
+                  CourseDraftUploadKind.pdf =>
+                    t.course_workspace.upload_draft_pdf,
+                  CourseDraftUploadKind.text =>
+                    t.course_workspace.upload_draft_text,
+                },
+        ),
         content: SizedBox(
           width: 370,
           child: allowed
