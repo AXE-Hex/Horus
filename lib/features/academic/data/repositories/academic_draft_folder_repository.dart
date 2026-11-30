@@ -258,6 +258,16 @@ class AcademicDraftFolderRepository {
     });
   }
 
+  Future<void> deleteMaterialFile({
+    required String courseId,
+    required String folderId,
+    required String fileId,
+  }) => _updateDraft<void>('delete_course_material_file', {
+    'p_course_id': courseId,
+    'p_folder_id': folderId,
+    'p_file_id': fileId,
+  });
+
   Future<T> _updateDraft<T>(String rpc, Map<String, dynamic> params) async {
     try {
       return await _client.rpc<T>(rpc, params: params);

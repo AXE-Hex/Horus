@@ -131,6 +131,44 @@ class _CourseMaterialFileTileState
     if (complete && mounted) _pendingCopy = null;
   }
 
+  Future<void> _delete(String folderId) async {
+    if (!_ownsScope || _saving) return;
+    final before = file;
+    final confirmed = await showHorusDialog<bool>(
+      context: context,
+      builder: (dialog) => HorusDialog(
+        title: Text(t.shared.delete),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(before.title, style: Theme.of(dialog).textTheme.titleMedium),
+            const SizedBox(height: AppSpacing.sm),
+            Text(t.course_workspace.material_delete_notice),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialog).pop(false),
+            child: Text(t.shared.cancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialog).pop(true),
+            child: Text(t.shared.delete),
+          ),
+        ],
+      ),
+    );
+    if (!_ownsScope || confirmed != true) return;
+    await _persist(
+      (repository) => repository.deleteMaterialFile(
+        courseId: courseId,
+        folderId: folderId,
+        fileId: before.id,
+      ),
+    );
+  }
+
   Future<bool> _persist(
     Future<void> Function(AcademicDraftFolderRepository) save,
   ) async {
@@ -265,6 +303,7 @@ class _CourseMaterialFileTileState
         onCopy: folderId == null || widget.audienceRoot == null
             ? null
             : () => _place(folderId, AcademicDraftPlacementAction.copy),
+        onDelete: folderId == null ? null : () => _delete(folderId),
       ),
     );
   }

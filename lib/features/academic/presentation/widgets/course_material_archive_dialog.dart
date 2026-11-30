@@ -13,30 +13,49 @@ import 'package:horus/shared/widgets/horus_loading_state.dart';
 
 typedef _ArchivePage = ({
   String courseId,
-  String folderId,
+  String? folderId,
   int offset,
   AuthenticatedUiScope scope,
 });
 
+typedef _ArchivedItems = ({
+  List<AcademicDraftFolder> folders,
+  List<AcademicDraftFile> files,
+});
+
 final _archivedMaterials = FutureProvider.autoDispose
-    .family<List<AcademicDraftFile>, _ArchivePage>((ref, page) async {
+    .family<_ArchivedItems, _ArchivePage>((ref, page) async {
+      const empty = (
+        folders: <AcademicDraftFolder>[],
+        files: <AcademicDraftFile>[],
+      );
       if (ref.watch(authenticatedUiScopeProvider) != page.scope ||
           !ref
               .watch(authControllerProvider)
               .hasPermission(RolePermission.uploadMaterials)) {
-        return const [];
+        return empty;
       }
-      final files = await ref
-          .watch(academicDraftFolderRepositoryProvider)
-          .listFiles(
-            courseId: page.courseId,
-            folderId: page.folderId,
-            offset: page.offset,
-            archived: true,
-          );
+      final repository = ref.watch(academicDraftFolderRepositoryProvider);
+      final folderId = page.folderId;
+      final (folders, files) = await (
+        repository.list(
+          courseId: page.courseId,
+          parentId: folderId,
+          offset: page.offset,
+          archived: true,
+        ),
+        folderId == null
+            ? Future.value(const <AcademicDraftFile>[])
+            : repository.listFiles(
+                courseId: page.courseId,
+                folderId: folderId,
+                offset: page.offset,
+                archived: true,
+              ),
+      ).wait;
       return ref.mounted && ref.read(authenticatedUiScopeProvider) == page.scope
-          ? files
-          : const [];
+          ? (folders: folders, files: files)
+          : empty;
     }, retry: (_, _) => null);
 
 class CourseMaterialArchiveDialog extends ConsumerStatefulWidget {
@@ -49,7 +68,7 @@ class CourseMaterialArchiveDialog extends ConsumerStatefulWidget {
   });
 
   final String courseId;
-  final String folderId;
+  final String? folderId;
   final AuthenticatedUiScope scope;
   final VoidCallback onRestored;
 
@@ -78,21 +97,29 @@ class _CourseMaterialArchiveDialogState
     scope: widget.scope,
   );
 
-  Future<void> _restore(String id) async {
+  Future<void> _restore(String id, {required bool folder}) async {
     if (!_ownsScope || _saving) return;
     setState(() {
       _saving = true;
       _error = null;
     });
     try {
-      await ref
-          .read(academicDraftFolderRepositoryProvider)
-          .setFilesArchived(
-            courseId: widget.courseId,
-            folderId: widget.folderId,
-            ids: [id],
-            archived: false,
-          );
+      final repository = ref.read(academicDraftFolderRepositoryProvider);
+      if (folder) {
+        await repository.setFoldersArchived(
+          courseId: widget.courseId,
+          parentId: widget.folderId,
+          ids: [id],
+          archived: false,
+        );
+      } else if (widget.folderId case final folderId?) {
+        await repository.setFilesArchived(
+          courseId: widget.courseId,
+          folderId: folderId,
+          ids: [id],
+          archived: false,
+        );
+      }
       if (_ownsScope) {
         setState(() => _offset = 0);
         ref.invalidate(_archivedMaterials(_page));
@@ -152,8 +179,9 @@ class _CourseMaterialArchiveDialogState
     );
   }
 
-  Widget _items(List<AcademicDraftFile> files) {
-    if (files.isEmpty && _offset == 0) {
+  Widget _items(_ArchivedItems items) {
+    final (folders: folders, files: files) = items;
+    if (folders.isEmpty && files.isEmpty && _offset == 0) {
       return HorusEmptyState(
         icon: Icons.archive_outlined,
         title: t.course_workspace.draft_archive_empty,
@@ -164,18 +192,33 @@ class _CourseMaterialArchiveDialogState
         if (_saving) const LinearProgressIndicator(),
         if (_error case final message?)
           Semantics(liveRegion: true, child: Text(message)),
+        for (final folder in folders)
+          ListTile(
+            leading: const Icon(Icons.folder_outlined),
+            title: Text(folder.name),
+            trailing: IconButton(
+              onPressed: _saving
+                  ? null
+                  : () => _restore(folder.id, folder: true),
+              tooltip: t.course_workspace.material_restore_folder,
+              icon: const Icon(Icons.unarchive_outlined),
+            ),
+          ),
         for (final file in files)
           ListTile(
             leading: const Icon(Icons.description_outlined),
             title: Text(file.title),
             trailing: IconButton(
-              onPressed: _saving ? null : () => _restore(file.id),
+              onPressed: _saving
+                  ? null
+                  : () => _restore(file.id, folder: false),
               tooltip: t.course_workspace.material_restore_file,
               icon: const Icon(Icons.unarchive_outlined),
             ),
           ),
         if (_offset > 0 ||
-            files.length == AcademicDraftFolderRepository.pageSize)
+            (files.length == AcademicDraftFolderRepository.pageSize ||
+                folders.length == AcademicDraftFolderRepository.pageSize))
           Wrap(
             spacing: AppSpacing.sm,
             children: [
@@ -184,7 +227,8 @@ class _CourseMaterialArchiveDialogState
                   onPressed: _saving ? null : () => _changePage(-1),
                   child: Text(t.extracted.previous),
                 ),
-              if (files.length == AcademicDraftFolderRepository.pageSize)
+              if ((files.length == AcademicDraftFolderRepository.pageSize ||
+                  folders.length == AcademicDraftFolderRepository.pageSize))
                 TextButton(
                   onPressed: _saving ? null : () => _changePage(1),
                   child: Text(t.extracted.next),

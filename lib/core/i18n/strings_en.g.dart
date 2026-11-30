@@ -986,6 +986,12 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Restore file'
 	String get material_restore_file => 'Restore file';
 
+	/// en: 'Restore folder'
+	String get material_restore_folder => 'Restore folder';
+
+	/// en: 'Delete this file from course materials and the archive?'
+	String get material_delete_notice => 'Delete this file from course materials and the archive?';
+
 	/// en: 'Assign audience'
 	String get material_assign_audience => 'Assign audience';
 
@@ -9622,6 +9628,8 @@ extension on Translations {
 			'course_workspace.material_no_matching_recipients' => 'No eligible recipients found',
 			'course_workspace.material_inherited_audience' => 'This folder inherits the audience of its parent.',
 			'course_workspace.material_restore_file' => 'Restore file',
+			'course_workspace.material_restore_folder' => 'Restore folder',
+			'course_workspace.material_delete_notice' => 'Delete this file from course materials and the archive?',
 			'course_workspace.material_assign_audience' => 'Assign audience',
 			'course_workspace.material_legacy_audience_note' => 'Choose who may read the verified files in this folder and its subfolders. Until you assign an audience, the folder remains private.',
 			'course_workspace.folder_name' => 'Folder name',
@@ -9644,10 +9652,10 @@ extension on Translations {
 			'course_workspace.draft_restore_selected' => 'Restore selected',
 			'course_workspace.draft_archive_empty' => 'No archived items here.',
 			'course_workspace.draft_folder_copy_into_source' => 'Choose a destination outside this folder.',
-			'course_workspace.draft_folder_copy_limit' => 'Copy at most 200 folders and 1,000 files at a time. Choose a smaller folder.',
-			'course_workspace.draft_move_cycle' => 'A folder cannot be moved into itself or one of its subfolders.',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.draft_folder_copy_limit' => 'Copy at most 200 folders and 1,000 files at a time. Choose a smaller folder.',
+			'course_workspace.draft_move_cycle' => 'A folder cannot be moved into itself or one of its subfolders.',
 			'course_workspace.upload_draft_video' => 'Upload draft video',
 			'course_workspace.choose_draft_video' => 'Choose an MP4 video',
 			'course_workspace.draft_video_size_error' => 'Choose a video no larger than 50 MiB.',
@@ -10158,10 +10166,10 @@ extension on Translations {
 			'academic.programming_basics' => 'Programming Basics',
 			'academic.progress' => 'Progress',
 			'academic.psychology' => 'Psychology',
-			'academic.quick_actions' => 'Quick Actions',
-			'academic.quiz_1' => 'Quiz 1',
 			_ => null,
 		} ?? switch (path) {
+			'academic.quick_actions' => 'Quick Actions',
+			'academic.quiz_1' => 'Quiz 1',
 			'academic.quiz_2' => 'Quiz 2',
 			'academic.rank' => 'Rank',
 			'academic.rating' => 'Rating',
@@ -10672,10 +10680,10 @@ extension on Translations {
 			'extracted.college_is_required' => 'College is required',
 			'extracted.select_department' => 'Select Department',
 			'extracted.department_is_required' => 'Department is required',
-			'extracted.out_of_max' => ({required Object max}) => 'OUT OF ${max}',
-			'extracted.exceeding' => 'Exceeding',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.out_of_max' => ({required Object max}) => 'OUT OF ${max}',
+			'extracted.exceeding' => 'Exceeding',
 			'extracted.top_5' => 'Top 5%',
 			'extracted.total' => 'Total',
 			'extracted.grade' => 'Grade',
@@ -11186,10 +11194,10 @@ extension on Translations {
 			'reference_copy.colleges.engineering.about.goals_en.2' => 'Excellence in AI Engineering',
 			'reference_copy.colleges.engineering.departments_ar.0' => 'قسم الهندسة المعمارية',
 			'reference_copy.colleges.engineering.departments_ar.1' => 'قسم الهندسة المدنية',
-			'reference_copy.colleges.engineering.departments_ar.2' => 'قسم هندسة الذكاء الاصطناعي',
-			'reference_copy.colleges.engineering.departments_en.0' => 'Architectural Engineering',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.engineering.departments_ar.2' => 'قسم هندسة الذكاء الاصطناعي',
+			'reference_copy.colleges.engineering.departments_en.0' => 'Architectural Engineering',
 			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
 			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
 			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',

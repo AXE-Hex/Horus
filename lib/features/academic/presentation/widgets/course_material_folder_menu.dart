@@ -11,7 +11,7 @@ import 'package:horus/features/academic/presentation/widgets/academic_draft_name
 import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:uuid/uuid.dart';
 
-enum _FolderCommand { rename, move, copy }
+enum _FolderCommand { rename, move, copy, archive }
 
 class CourseMaterialFolderMenu extends ConsumerStatefulWidget {
   const CourseMaterialFolderMenu({
@@ -24,6 +24,7 @@ class CourseMaterialFolderMenu extends ConsumerStatefulWidget {
     required this.onRenamed,
     required this.onMoved,
     required this.onCopied,
+    required this.onArchived,
   });
 
   final String courseId;
@@ -34,6 +35,7 @@ class CourseMaterialFolderMenu extends ConsumerStatefulWidget {
   final ValueChanged<String> onRenamed;
   final VoidCallback onMoved;
   final VoidCallback onCopied;
+  final VoidCallback onArchived;
 
   @override
   ConsumerState<CourseMaterialFolderMenu> createState() =>
@@ -58,6 +60,16 @@ class _CourseMaterialFolderMenuState
     try {
       if (command == _FolderCommand.rename) {
         await _rename();
+      } else if (command == _FolderCommand.archive) {
+        await ref
+            .read(academicDraftFolderRepositoryProvider)
+            .setFoldersArchived(
+              courseId: widget.courseId,
+              parentId: widget.parentId,
+              ids: [widget.folder.id],
+              archived: true,
+            );
+        if (_ownsScope) widget.onArchived();
       } else {
         await _place(copy: command == _FolderCommand.copy);
       }
@@ -160,6 +172,10 @@ class _CourseMaterialFolderMenuState
       PopupMenuItem(
         value: _FolderCommand.rename,
         child: Text(t.course_workspace.rename_draft),
+      ),
+      PopupMenuItem(
+        value: _FolderCommand.archive,
+        child: Text(t.course_workspace.draft_archive),
       ),
       if (widget.parentId != null) ...[
         PopupMenuItem(

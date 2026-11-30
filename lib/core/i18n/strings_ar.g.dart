@@ -491,6 +491,8 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get material_no_matching_recipients => 'لم يتم العثور على مستفيدين مؤهلين';
 	@override String get material_inherited_audience => 'يرث هذا المجلد جمهور المجلد الأصل.';
 	@override String get material_restore_file => 'استعادة الملف';
+	@override String get material_restore_folder => 'استعادة المجلد';
+	@override String get material_delete_notice => 'حذف هذا الملف من مواد المقرر والأرشيف؟';
 	@override String get material_assign_audience => 'تعيين الجمهور';
 	@override String get material_legacy_audience_note => 'اختر من يمكنه قراءة الملفات المعتمدة في هذا المجلد ومجلداته الفرعية. يبقى المجلد خاصًا حتى تعيين الجمهور.';
 	@override String get folder_name => 'اسم المجلد';
@@ -5000,6 +5002,8 @@ extension on TranslationsAr {
 			'course_workspace.material_no_matching_recipients' => 'لم يتم العثور على مستفيدين مؤهلين',
 			'course_workspace.material_inherited_audience' => 'يرث هذا المجلد جمهور المجلد الأصل.',
 			'course_workspace.material_restore_file' => 'استعادة الملف',
+			'course_workspace.material_restore_folder' => 'استعادة المجلد',
+			'course_workspace.material_delete_notice' => 'حذف هذا الملف من مواد المقرر والأرشيف؟',
 			'course_workspace.material_assign_audience' => 'تعيين الجمهور',
 			'course_workspace.material_legacy_audience_note' => 'اختر من يمكنه قراءة الملفات المعتمدة في هذا المجلد ومجلداته الفرعية. يبقى المجلد خاصًا حتى تعيين الجمهور.',
 			'course_workspace.folder_name' => 'اسم المجلد',
@@ -5022,10 +5026,10 @@ extension on TranslationsAr {
 			'course_workspace.draft_restore_selected' => 'استعادة المحدد',
 			'course_workspace.draft_archive_empty' => 'لا توجد عناصر مؤرشفة هنا.',
 			'course_workspace.draft_folder_copy_into_source' => 'اختر وجهة خارج هذا المجلد.',
-			'course_workspace.draft_folder_copy_limit' => 'يمكن نسخ 200 مجلد و1,000 ملف في المرة الواحدة. اختر مجلدًا أصغر.',
-			'course_workspace.draft_move_cycle' => 'لا يمكن نقل مجلد إلى نفسه أو إلى أحد مجلداته الفرعية.',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.draft_folder_copy_limit' => 'يمكن نسخ 200 مجلد و1,000 ملف في المرة الواحدة. اختر مجلدًا أصغر.',
+			'course_workspace.draft_move_cycle' => 'لا يمكن نقل مجلد إلى نفسه أو إلى أحد مجلداته الفرعية.',
 			'course_workspace.upload_draft_video' => 'رفع مسودة فيديو',
 			'course_workspace.choose_draft_video' => 'اختر فيديو بصيغة MP4',
 			'course_workspace.draft_video_size_error' => 'اختر فيديو لا يزيد حجمه عن 50 ميبيبايت.',
@@ -5536,10 +5540,10 @@ extension on TranslationsAr {
 			'extracted.permanently_delete' => 'حذف نهائي',
 			'extracted.verify_account' => 'توثيق الحساب',
 			'extracted.remove_verification' => 'إلغاء التوثيق',
-			'extracted.verify_userfullname' => ({required Object user_fullName}) => 'هل تريد توثيق حساب ${user_fullName}؟',
-			'extracted.remove_verification_from_userfullname' => ({required Object user_fullName}) => 'هل تريد إلغاء توثيق حساب ${user_fullName}؟',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.verify_userfullname' => ({required Object user_fullName}) => 'هل تريد توثيق حساب ${user_fullName}؟',
+			'extracted.remove_verification_from_userfullname' => ({required Object user_fullName}) => 'هل تريد إلغاء توثيق حساب ${user_fullName}؟',
 			'extracted.ban_user' => 'حظر المستخدم',
 			'extracted.unban_user' => 'إلغاء الحظر',
 			'extracted.ban_userfullname_they_will_lose_system_access' => ({required Object user_fullName}) => 'هل تريد حظر ${user_fullName}؟ لن يتمكن من الوصول للنظام.',
@@ -6050,10 +6054,10 @@ extension on TranslationsAr {
 			'shared.forums_section' => 'المنتديات',
 			'shared.no_new_notifications' => 'لا توجد إشعارات جديدة',
 			'shared.security_access' => 'الوصول الأمني',
-			'shared.tutorial_guides.intro' => 'اختر مجالًا أدناه لقراءة إرشاداته وفتحه. تظهر المجالات المتاحة وفق صلاحيات حسابك.',
-			'shared.tutorial_guides.feed' => 'اقرأ المنشورات في الخلاصة، وافتح المنشور لقراءة تعليقاته. تعتمد إجراءات النشر المتاحة على صلاحياتك.',
 			_ => null,
 		} ?? switch (path) {
+			'shared.tutorial_guides.intro' => 'اختر مجالًا أدناه لقراءة إرشاداته وفتحه. تظهر المجالات المتاحة وفق صلاحيات حسابك.',
+			'shared.tutorial_guides.feed' => 'اقرأ المنشورات في الخلاصة، وافتح المنشور لقراءة تعليقاته. تعتمد إجراءات النشر المتاحة على صلاحياتك.',
 			'shared.tutorial_guides.messages' => 'افتح الرسائل لعرض محادثاتك. اختر محادثة لقراءة سجلها وإرسال رسالة نصية.',
 			'shared.tutorial_guides.courses' => 'افتح المقررات واختر مقررًا للدخول إلى مساحة عمله. استخدم الأقسام المتاحة لعرض مواده وجدوله وأنشطة المقرر المسموح بها.',
 			'shared.tutorial_guides.university' => 'افتح الجامعة للوصول إلى خدمات الشؤون الأكاديمية والسجلات والمالية والدليل. تعتمد الخدمات والعمليات المتاحة على صلاحياتك.',
@@ -6564,10 +6568,10 @@ extension on TranslationsAr {
 			'reference_copy.colleges.engineering.about.goals_en.2' => 'Excellence in AI Engineering',
 			'reference_copy.colleges.engineering.departments_ar.0' => 'قسم الهندسة المعمارية',
 			'reference_copy.colleges.engineering.departments_ar.1' => 'قسم الهندسة المدنية',
-			'reference_copy.colleges.engineering.departments_ar.2' => 'قسم هندسة الذكاء الاصطناعي',
-			'reference_copy.colleges.engineering.departments_en.0' => 'Architectural Engineering',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.engineering.departments_ar.2' => 'قسم هندسة الذكاء الاصطناعي',
+			'reference_copy.colleges.engineering.departments_en.0' => 'Architectural Engineering',
 			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
 			'reference_copy.colleges.engineering.departments_en.2' => 'AI Engineering',
 			'reference_copy.colleges.pt.name_en' => 'Faculty of Physical Therapy',

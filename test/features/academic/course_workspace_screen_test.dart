@@ -95,6 +95,8 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
   final bool hasFolders;
   String title = 'Reading notes';
   bool archived = false;
+  bool rootArchived = false;
+  bool removed = false;
   String placement = 'week-1';
   String weekOneName = 'Week one';
   AcademicDraftFileCopy? copy;
@@ -109,7 +111,10 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
     expect(offset, 0);
     if (!hasFolders) return const [];
     final baseline = switch (parentId) {
-      null => const [(id: 'handouts', name: 'Handouts')],
+      null =>
+        rootArchived
+            ? const <CourseMaterialFolder>[]
+            : const [(id: 'handouts', name: 'Handouts')],
       'handouts' => [
         (id: 'week-1', name: weekOneName),
         (id: 'week-2', name: 'Week two'),
@@ -132,7 +137,7 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
     expect(courseId, 'course-123');
     expect(offset, 0);
     return [
-      if (folderId == placement && !archived)
+      if (folderId == placement && !archived && !removed)
         (id: 'note-1', title: title, mime: 'text/plain'),
       if (copy case final saved? when saved.destinationId == folderId)
         (id: saved.copyId, title: title, mime: 'text/plain'),
@@ -213,6 +218,11 @@ class _FixtureFileRepository implements AcademicDraftFolderRepository {
     AcademicDraftSort sort = AcademicDraftSort.title,
   }) async {
     expect(courseId, 'course-123');
+    if (archived) {
+      return parentId == null && materials.rootArchived
+          ? const [(id: 'handouts', name: 'Handouts')]
+          : const [];
+    }
     expect(
       parentId,
       isNotNull,
@@ -245,6 +255,32 @@ class _FixtureFileRepository implements AcademicDraftFolderRepository {
     expect(copy.fileId, 'note-1');
     expect(copy.sourceFolderId, 'week-2');
     materials.copy = copy;
+  }
+
+  @override
+  Future<void> setFoldersArchived({
+    required String courseId,
+    required String? parentId,
+    required List<String> ids,
+    required bool archived,
+  }) async {
+    expect(courseId, 'course-123');
+    expect(parentId, isNull);
+    expect(ids, ['handouts']);
+    materials.rootArchived = archived;
+  }
+
+  @override
+  Future<void> deleteMaterialFile({
+    required String courseId,
+    required String folderId,
+    required String fileId,
+  }) async {
+    expect(courseId, 'course-123');
+    expect(folderId, 'week-1');
+    expect(fileId, 'note-1');
+    expect(materials.removed, isFalse);
+    materials.removed = true;
   }
 
   @override
@@ -550,7 +586,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(materials.archived, isTrue);
       expect(find.text('Reading notes'), findsNothing);
-      await tester.tap(find.byTooltip(t.course_workspace.draft_show_archive));
+      await tester.tap(
+        find.byTooltip(t.course_workspace.draft_show_archive).hitTestable(),
+      );
       await tester.pumpAndSettle();
       expect(find.text('Reading notes'), findsOneWidget);
       await tester.tap(
@@ -679,6 +717,74 @@ void main() {
       expect(find.text('Week one'), findsOneWidget);
     },
   );
+
+  testWidgets(
+    'archived course roots can be restored from the unified browser',
+    (tester) async {
+      final materials = _FixtureMaterials(hasFolders: true, writable: true);
+      await _pumpWorkspace(
+        tester,
+        section: CourseWorkspaceSection.materials,
+        materials: materials,
+        renameRepository: _FixtureFileRepository(materials),
+      );
+      await tester.tap(find.text('Handouts'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(t.navigation.more));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.course_workspace.draft_archive));
+      await tester.pumpAndSettle();
+      expect(materials.rootArchived, isTrue);
+      expect(find.text('Handouts'), findsNothing);
+      await tester.tap(
+        find.byTooltip(t.course_workspace.draft_show_archive).hitTestable(),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Handouts'), findsOneWidget);
+      await tester.tap(
+        find.byTooltip(t.course_workspace.material_restore_folder),
+      );
+      await tester.pumpAndSettle();
+      expect(materials.rootArchived, isFalse);
+      await tester.tap(find.text(t.shared.close));
+      await tester.pumpAndSettle();
+      expect(find.text('Handouts'), findsOneWidget);
+    },
+  );
+
+  testWidgets('direct removal requires explicit confirmation', (tester) async {
+    final materials = _FixtureMaterials(hasFolders: true, writable: true);
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      materials: materials,
+      renameRepository: _FixtureFileRepository(materials),
+    );
+    await tester.tap(find.text('Handouts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Week one'));
+    await tester.pumpAndSettle();
+    Future<void> removalPrompt() async {
+      await tester.tap(find.byTooltip(t.course_workspace.open_material));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.shared.delete));
+      await tester.pumpAndSettle();
+    }
+
+    await removalPrompt();
+    await tester.tap(find.text(t.shared.cancel));
+    await tester.pumpAndSettle();
+    expect(materials.removed, isFalse);
+    await removalPrompt();
+    expect(
+      find.text(t.course_workspace.material_delete_notice),
+      findsOneWidget,
+    );
+    await tester.tap(find.widgetWithText(FilledButton, t.shared.delete));
+    await tester.pumpAndSettle();
+    expect(materials.removed, isTrue);
+    expect(find.text('Reading notes'), findsNothing);
+  });
 
   testWidgets('a student browses the assigned folder and nested handout', (
     tester,

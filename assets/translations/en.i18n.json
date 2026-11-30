@@ -570,6 +570,8 @@
     "material_no_matching_recipients": "No eligible recipients found",
     "material_inherited_audience": "This folder inherits the audience of its parent.",
     "material_restore_file": "Restore file",
+    "material_restore_folder": "Restore folder",
+    "material_delete_notice": "Delete this file from course materials and the archive?",
     "material_assign_audience": "Assign audience",
     "material_legacy_audience_note": "Choose who may read the verified files in this folder and its subfolders. Until you assign an audience, the folder remains private.",
     "folder_name": "Folder name",

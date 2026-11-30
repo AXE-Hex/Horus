@@ -440,21 +440,31 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                       ref.invalidate(_materialPages);
                     },
                     onCopied: () => ref.invalidate(_materialPages),
+                    onArchived: () {
+                      ref.invalidate(_materialPages);
+                      if (_children.isEmpty) {
+                        Navigator.of(context).pop();
+                      } else {
+                        setState(() {
+                          _children.removeLast();
+                          _offset = 0;
+                        });
+                      }
+                    },
                   ),
-                if (editableFolder != null)
-                  IconButton(
-                    tooltip: t.course_workspace.draft_show_archive,
-                    icon: const Icon(Icons.inventory_2_outlined),
-                    onPressed: () => showHorusDialog<void>(
-                      context: context,
-                      builder: (_) => CourseMaterialArchiveDialog(
-                        courseId: widget.courseId,
-                        folderId: editableFolder,
-                        scope: widget.scope,
-                        onRestored: onChanged,
-                      ),
+                IconButton(
+                  tooltip: t.course_workspace.draft_show_archive,
+                  icon: const Icon(Icons.inventory_2_outlined),
+                  onPressed: () => showHorusDialog<void>(
+                    context: context,
+                    builder: (_) => CourseMaterialArchiveDialog(
+                      courseId: widget.courseId,
+                      folderId: editableFolder,
+                      scope: widget.scope,
+                      onRestored: onChanged,
                     ),
                   ),
+                ),
                 if (upload != null)
                   PopupMenuButton<CourseDraftUploadKind>(
                     tooltip: t.course_workspace.upload_material,

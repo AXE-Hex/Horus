@@ -1,6 +1,6 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT extensions.plan(52);
+SELECT extensions.plan(61);
 INSERT INTO auth.sessions(id,user_id,created_at,updated_at) VALUES
  ('75b00000-0000-4000-8000-000000000001','d0000000-0000-4000-8000-000000000005',now(),now()),
  ('75b00000-0000-4000-8000-000000000002','d0000000-0000-4000-8000-000000000008',now(),now()),
@@ -192,6 +192,41 @@ SELECT extensions.is((SELECT name FROM public.list_course_material_folders(curre
 SELECT extensions.is((SELECT public.resolve_course_material_blob(id)::text FROM public.list_course_material_files(
   current_setting('test.course')::uuid,current_setting('test.folder_copy')::uuid)),
   current_setting('test.material'),'the copied folder retains the verified private file reference');
+
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000005","session_id":"75b00000-0000-4000-8000-000000000001"}',true);
+SELECT public.set_academic_draft_folders_archived(current_setting('test.course')::uuid,
+  NULL,ARRAY[current_setting('test.visible')::uuid],true);
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000008","session_id":"75b00000-0000-4000-8000-000000000002"}',true);
+SELECT extensions.is((SELECT count(*) FROM public.list_course_material_folders(current_setting('test.course')::uuid)
+  WHERE id=current_setting('test.visible')::uuid),0::bigint,'archived roots are hidden from their previous audience');
+SELECT extensions.throws_ok($q$ SELECT public.resolve_course_material_blob(current_setting('test.material')::uuid) $q$,
+  '42501','MATERIAL_FILE_UNAVAILABLE','archiving a root prevents new links for its descendants');
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000005","session_id":"75b00000-0000-4000-8000-000000000001"}',true);
+SELECT public.set_academic_draft_folders_archived(current_setting('test.course')::uuid,
+  NULL,ARRAY[current_setting('test.visible')::uuid],false);
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000008","session_id":"75b00000-0000-4000-8000-000000000002"}',true);
+SELECT extensions.is(public.resolve_course_material_blob(current_setting('test.material')::uuid)::text,
+  current_setting('test.material'),'restoring the root returns the same authorized private object');
+
+SELECT extensions.throws_ok($q$ SELECT public.delete_course_material_file(current_setting('test.course')::uuid,
+  current_setting('test.sibling')::uuid,current_setting('test.material')::uuid) $q$,
+  '42501','ACADEMIC_FOLDER_UNAVAILABLE','enrolled student cannot remove an authorized file');
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000005","session_id":"75b00000-0000-4000-8000-000000000001"}',true);
+SELECT public.delete_course_material_file(current_setting('test.course')::uuid,
+  current_setting('test.sibling')::uuid,current_setting('test.material')::uuid);
+SELECT extensions.lives_ok($q$ SELECT public.delete_course_material_file(current_setting('test.course')::uuid,
+  current_setting('test.sibling')::uuid,current_setting('test.material')::uuid) $q$,
+  'retrying a removal is idempotent');
+SELECT extensions.is((SELECT count(*) FROM public.list_archived_academic_draft_files(current_setting('test.course')::uuid,
+  current_setting('test.sibling')::uuid)),0::bigint,'removed files do not appear in the archive');
+SELECT extensions.throws_like($q$ SELECT public.set_academic_draft_files_archived(current_setting('test.course')::uuid,
+  current_setting('test.sibling')::uuid,ARRAY[current_setting('test.material')::uuid],false) $q$,
+  '%academic_material_deleted_not_restorable%','older clients cannot restore a removed file');
+SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000008","session_id":"75b00000-0000-4000-8000-000000000002"}',true);
+SELECT extensions.throws_ok($q$ SELECT public.resolve_course_material_blob(current_setting('test.material')::uuid) $q$,
+  '42501','MATERIAL_FILE_UNAVAILABLE','the removed original can no longer resolve a private link');
+SELECT extensions.is(public.resolve_course_material_blob(current_setting('test.copy')::uuid)::text,
+  current_setting('test.material'),'an independent authorized copy retains its private blob');
 
 SELECT set_config('request.jwt.claims','{"sub":"d0000000-0000-4000-8000-000000000012","session_id":"75b00000-0000-4000-8000-000000000003"}',true);
 SELECT extensions.is((SELECT count(*) FROM public.list_course_material_files(current_setting('test.course')::uuid,current_setting('test.child')::uuid)),
