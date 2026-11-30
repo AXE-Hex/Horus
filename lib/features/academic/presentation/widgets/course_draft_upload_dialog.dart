@@ -27,6 +27,7 @@ class CourseDraftUploadDialog extends ConsumerStatefulWidget {
     required this.scope,
     this.kind = CourseDraftUploadKind.image,
     this.audienceScoped = false,
+    this.replacement,
   });
 
   final String courseId;
@@ -34,6 +35,7 @@ class CourseDraftUploadDialog extends ConsumerStatefulWidget {
   final AuthenticatedUiScope scope;
   final CourseDraftUploadKind kind;
   final bool audienceScoped;
+  final ({String id, String title, String mime})? replacement;
 
   @override
   ConsumerState<CourseDraftUploadDialog> createState() =>
@@ -42,7 +44,7 @@ class CourseDraftUploadDialog extends ConsumerStatefulWidget {
 
 class _CourseDraftUploadDialogState
     extends ConsumerState<CourseDraftUploadDialog> {
-  String _title = '';
+  late String _title = widget.replacement?.title ?? '';
   ({XFile file, String mime})? _picked;
   String? _fileId;
   String? _error;
@@ -144,6 +146,8 @@ class _CourseDraftUploadDialogState
                   : _checkpoint != null && _checkpoint!.byteCount != length
                   ? t.course_workspace.draft_video_source_changed
                   : null
+            : widget.replacement != null && mime != widget.replacement?.mime
+            ? t.course_workspace.material_replace_same_format
             : _smallFileError(mime, length);
         _picked = _error == null ? (file: file, mime: mime!) : null;
       });
@@ -200,7 +204,21 @@ class _CourseDraftUploadDialogState
       }
       final bytes = await picked.file.readAsBytes();
       if (!_ownsScope) return;
-      await ref.read(academicDraftFolderRepositoryProvider).uploadFile((
+      final repository = ref.read(academicDraftFolderRepositoryProvider);
+      if (widget.replacement case final previous?) {
+        final completed = await repository.prepareMaterialReplacement(
+          courseId: widget.courseId,
+          folderId: widget.folderId,
+          previousFileId: previous.id,
+          uploadId: fileId,
+        );
+        if (!_ownsScope) return;
+        if (completed) {
+          if (mounted) Navigator.of(context).pop(true);
+          return;
+        }
+      }
+      await repository.uploadFile((
         courseId: widget.courseId,
         folderId: widget.folderId,
         id: fileId,
@@ -400,7 +418,9 @@ class _CourseDraftUploadDialogState
       canPop: !busy || !allowed,
       child: HorusDialog(
         title: Text(
-          widget.audienceScoped
+          widget.replacement != null
+              ? t.course_workspace.material_replace_file
+              : widget.audienceScoped
               ? t.course_workspace.upload_material
               : switch (widget.kind) {
                   CourseDraftUploadKind.image =>
@@ -469,10 +489,19 @@ class _CourseDraftUploadDialogState
           key: ValueKey(target?.fileId),
           initialValue: target?.title ?? _title,
           maxLength: 120,
-          enabled: !busy && !_restoring && target == null && _fileId == null,
+          enabled:
+              widget.replacement == null &&
+              !busy &&
+              !_restoring &&
+              target == null &&
+              _fileId == null,
           onChanged: (value) => setState(() => _title = value),
           decoration: InputDecoration(labelText: t.academic.file_title),
         ),
+        if (widget.replacement != null) ...[
+          const SizedBox(height: AppSpacing.sm),
+          Text(t.course_workspace.material_replace_help),
+        ],
         const SizedBox(height: AppSpacing.sm),
         OutlinedButton.icon(
           onPressed: busy || _restoring || upload != null ? null : _pick,

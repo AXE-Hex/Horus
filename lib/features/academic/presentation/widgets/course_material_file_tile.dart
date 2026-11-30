@@ -12,6 +12,7 @@ import 'package:horus/features/academic/presentation/widgets/academic_draft_name
 import 'package:horus/features/academic/presentation/widgets/academic_draft_destination_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_pdf_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_text_preview.dart';
+import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
 import 'package:horus/features/academic/presentation/widgets/course_image_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_pdf_document.dart';
@@ -131,6 +132,23 @@ class _CourseMaterialFileTileState
     if (complete && mounted) _pendingCopy = null;
   }
 
+  Future<void> _replace(String folderId, CourseDraftUploadKind kind) async {
+    if (!_ownsScope || _saving) return;
+    final uploaded = await showHorusDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => CourseDraftUploadDialog(
+        courseId: courseId,
+        folderId: folderId,
+        scope: scope,
+        kind: kind,
+        audienceScoped: true,
+        replacement: file,
+      ),
+    );
+    if (uploaded == true && _ownsScope) widget.onChanged();
+  }
+
   Future<void> _delete(String folderId) async {
     if (!_ownsScope || _saving) return;
     final before = file;
@@ -217,6 +235,12 @@ class _CourseMaterialFileTileState
           'application/pdf' => 'pdf',
           _ => null,
         };
+    final replacementKind = switch (file.mime) {
+      _ when image => CourseDraftUploadKind.image,
+      'application/pdf' => CourseDraftUploadKind.pdf,
+      _ when text != null => CourseDraftUploadKind.text,
+      _ => null,
+    };
     final downloadName = extension == null ? file.id : '${file.id}.$extension';
     Future<Uri> resolveAccess(bool download) => ref
         .read(academicDraftFolderRepositoryProvider)
@@ -303,6 +327,9 @@ class _CourseMaterialFileTileState
         onCopy: folderId == null || widget.audienceRoot == null
             ? null
             : () => _place(folderId, AcademicDraftPlacementAction.copy),
+        onReplace: folderId == null || replacementKind == null
+            ? null
+            : () => _replace(folderId, replacementKind),
         onDelete: folderId == null ? null : () => _delete(folderId),
       ),
     );

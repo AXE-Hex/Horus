@@ -986,6 +986,15 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Restore file'
 	String get material_restore_file => 'Restore file';
 
+	/// en: 'Replace file'
+	String get material_replace_file => 'Replace file';
+
+	/// en: 'Choose a file in the same format. The previous version moves to the archive after verification.'
+	String get material_replace_help => 'Choose a file in the same format. The previous version moves to the archive after verification.';
+
+	/// en: 'Choose a replacement in the same format.'
+	String get material_replace_same_format => 'Choose a replacement in the same format.';
+
 	/// en: 'Restore folder'
 	String get material_restore_folder => 'Restore folder';
 
@@ -9628,6 +9637,9 @@ extension on Translations {
 			'course_workspace.material_no_matching_recipients' => 'No eligible recipients found',
 			'course_workspace.material_inherited_audience' => 'This folder inherits the audience of its parent.',
 			'course_workspace.material_restore_file' => 'Restore file',
+			'course_workspace.material_replace_file' => 'Replace file',
+			'course_workspace.material_replace_help' => 'Choose a file in the same format. The previous version moves to the archive after verification.',
+			'course_workspace.material_replace_same_format' => 'Choose a replacement in the same format.',
 			'course_workspace.material_restore_folder' => 'Restore folder',
 			'course_workspace.material_delete_notice' => 'Delete this file from course materials and the archive?',
 			'course_workspace.material_assign_audience' => 'Assign audience',
@@ -9649,11 +9661,11 @@ extension on Translations {
 			'course_workspace.draft_show_archive' => 'Show archive',
 			'course_workspace.draft_show_active' => 'Show active items',
 			'course_workspace.draft_archive_selected' => 'Archive selected',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.draft_restore_selected' => 'Restore selected',
 			'course_workspace.draft_archive_empty' => 'No archived items here.',
 			'course_workspace.draft_folder_copy_into_source' => 'Choose a destination outside this folder.',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.draft_folder_copy_limit' => 'Copy at most 200 folders and 1,000 files at a time. Choose a smaller folder.',
 			'course_workspace.draft_move_cycle' => 'A folder cannot be moved into itself or one of its subfolders.',
 			'course_workspace.upload_draft_video' => 'Upload draft video',
@@ -10163,11 +10175,11 @@ extension on Translations {
 			'academic.points' => 'Points',
 			'academic.practical_project' => 'Practical Project',
 			'academic.prof_john_doe' => 'Prof. John Doe',
+			_ => null,
+		} ?? switch (path) {
 			'academic.programming_basics' => 'Programming Basics',
 			'academic.progress' => 'Progress',
 			'academic.psychology' => 'Psychology',
-			_ => null,
-		} ?? switch (path) {
 			'academic.quick_actions' => 'Quick Actions',
 			'academic.quiz_1' => 'Quiz 1',
 			'academic.quiz_2' => 'Quiz 2',
@@ -10677,11 +10689,11 @@ extension on Translations {
 			'extracted.deactivate_userfullname' => ({required Object user_fullName}) => 'Deactivate ${user_fullName}',
 			'extracted.institution' => 'Institution',
 			'extracted.select_college' => 'Select College',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.college_is_required' => 'College is required',
 			'extracted.select_department' => 'Select Department',
 			'extracted.department_is_required' => 'Department is required',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.out_of_max' => ({required Object max}) => 'OUT OF ${max}',
 			'extracted.exceeding' => 'Exceeding',
 			'extracted.top_5' => 'Top 5%',
@@ -11191,11 +11203,11 @@ extension on Translations {
 			'reference_copy.colleges.engineering.about.goals_ar.2' => 'التميز في هندسة الذكاء الاصطناعي',
 			'reference_copy.colleges.engineering.about.goals_en.0' => 'Enhance industrial partnerships',
 			'reference_copy.colleges.engineering.about.goals_en.1' => 'Provide advanced field training',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.engineering.about.goals_en.2' => 'Excellence in AI Engineering',
 			'reference_copy.colleges.engineering.departments_ar.0' => 'قسم الهندسة المعمارية',
 			'reference_copy.colleges.engineering.departments_ar.1' => 'قسم الهندسة المدنية',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.engineering.departments_ar.2' => 'قسم هندسة الذكاء الاصطناعي',
 			'reference_copy.colleges.engineering.departments_en.0' => 'Architectural Engineering',
 			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',

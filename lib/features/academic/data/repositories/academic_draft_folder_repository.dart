@@ -258,6 +258,18 @@ class AcademicDraftFolderRepository {
     });
   }
 
+  Future<bool> prepareMaterialReplacement({
+    required String courseId,
+    required String folderId,
+    required String previousFileId,
+    required String uploadId,
+  }) => _updateDraft<bool>('prepare_course_material_replacement', {
+    'p_course_id': courseId,
+    'p_folder_id': folderId,
+    'p_previous_file_id': previousFileId,
+    'p_upload_id': uploadId,
+  });
+
   Future<void> deleteMaterialFile({
     required String courseId,
     required String folderId,

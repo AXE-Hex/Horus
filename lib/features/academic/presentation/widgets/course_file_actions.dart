@@ -16,6 +16,7 @@ class CourseFileActions extends ConsumerStatefulWidget {
     this.onArchive,
     this.onMove,
     this.onCopy,
+    this.onReplace,
     this.onDelete,
   });
 
@@ -26,6 +27,7 @@ class CourseFileActions extends ConsumerStatefulWidget {
   final VoidCallback? onArchive;
   final VoidCallback? onMove;
   final VoidCallback? onCopy;
+  final VoidCallback? onReplace;
   final VoidCallback? onDelete;
 
   @override
@@ -104,6 +106,11 @@ class _CourseFileActionsState extends ConsumerState<CourseFileActions> {
               PopupMenuItem(
                 onTap: widget.onCopy,
                 child: Text(t.course_workspace.draft_copy),
+              ),
+            if (widget.onReplace != null)
+              PopupMenuItem(
+                onTap: widget.onReplace,
+                child: Text(t.course_workspace.material_replace_file),
               ),
             if (widget.onArchive != null)
               PopupMenuItem(

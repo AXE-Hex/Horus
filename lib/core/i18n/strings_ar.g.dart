@@ -491,6 +491,9 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get material_no_matching_recipients => 'لم يتم العثور على مستفيدين مؤهلين';
 	@override String get material_inherited_audience => 'يرث هذا المجلد جمهور المجلد الأصل.';
 	@override String get material_restore_file => 'استعادة الملف';
+	@override String get material_replace_file => 'استبدال الملف';
+	@override String get material_replace_help => 'اختر ملفًا بالتنسيق نفسه. ينتقل الإصدار السابق إلى الأرشيف بعد التحقق.';
+	@override String get material_replace_same_format => 'اختر ملفًا بديلًا بالتنسيق نفسه.';
 	@override String get material_restore_folder => 'استعادة المجلد';
 	@override String get material_delete_notice => 'حذف هذا الملف من مواد المقرر والأرشيف؟';
 	@override String get material_assign_audience => 'تعيين الجمهور';
@@ -5002,6 +5005,9 @@ extension on TranslationsAr {
 			'course_workspace.material_no_matching_recipients' => 'لم يتم العثور على مستفيدين مؤهلين',
 			'course_workspace.material_inherited_audience' => 'يرث هذا المجلد جمهور المجلد الأصل.',
 			'course_workspace.material_restore_file' => 'استعادة الملف',
+			'course_workspace.material_replace_file' => 'استبدال الملف',
+			'course_workspace.material_replace_help' => 'اختر ملفًا بالتنسيق نفسه. ينتقل الإصدار السابق إلى الأرشيف بعد التحقق.',
+			'course_workspace.material_replace_same_format' => 'اختر ملفًا بديلًا بالتنسيق نفسه.',
 			'course_workspace.material_restore_folder' => 'استعادة المجلد',
 			'course_workspace.material_delete_notice' => 'حذف هذا الملف من مواد المقرر والأرشيف؟',
 			'course_workspace.material_assign_audience' => 'تعيين الجمهور',
@@ -5023,11 +5029,11 @@ extension on TranslationsAr {
 			'course_workspace.draft_show_archive' => 'عرض الأرشيف',
 			'course_workspace.draft_show_active' => 'عرض العناصر النشطة',
 			'course_workspace.draft_archive_selected' => 'أرشفة المحدد',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.draft_restore_selected' => 'استعادة المحدد',
 			'course_workspace.draft_archive_empty' => 'لا توجد عناصر مؤرشفة هنا.',
 			'course_workspace.draft_folder_copy_into_source' => 'اختر وجهة خارج هذا المجلد.',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.draft_folder_copy_limit' => 'يمكن نسخ 200 مجلد و1,000 ملف في المرة الواحدة. اختر مجلدًا أصغر.',
 			'course_workspace.draft_move_cycle' => 'لا يمكن نقل مجلد إلى نفسه أو إلى أحد مجلداته الفرعية.',
 			'course_workspace.upload_draft_video' => 'رفع مسودة فيديو',
@@ -5537,11 +5543,11 @@ extension on TranslationsAr {
 			'extracted.last_login' => 'آخر تسجيل دخول',
 			'extracted.nationality' => 'الجنسية',
 			'extracted.soft_delete_deactivate' => 'تعطيل الحساب',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.permanently_delete' => 'حذف نهائي',
 			'extracted.verify_account' => 'توثيق الحساب',
 			'extracted.remove_verification' => 'إلغاء التوثيق',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.verify_userfullname' => ({required Object user_fullName}) => 'هل تريد توثيق حساب ${user_fullName}؟',
 			'extracted.remove_verification_from_userfullname' => ({required Object user_fullName}) => 'هل تريد إلغاء توثيق حساب ${user_fullName}؟',
 			'extracted.ban_user' => 'حظر المستخدم',
@@ -6051,11 +6057,11 @@ extension on TranslationsAr {
 			'shared.support_section' => 'يدعم',
 			'shared.contact_us_section' => 'اتصل بنا',
 			'shared.tutorials_section' => 'دروس',
+			_ => null,
+		} ?? switch (path) {
 			'shared.forums_section' => 'المنتديات',
 			'shared.no_new_notifications' => 'لا توجد إشعارات جديدة',
 			'shared.security_access' => 'الوصول الأمني',
-			_ => null,
-		} ?? switch (path) {
 			'shared.tutorial_guides.intro' => 'اختر مجالًا أدناه لقراءة إرشاداته وفتحه. تظهر المجالات المتاحة وفق صلاحيات حسابك.',
 			'shared.tutorial_guides.feed' => 'اقرأ المنشورات في الخلاصة، وافتح المنشور لقراءة تعليقاته. تعتمد إجراءات النشر المتاحة على صلاحياتك.',
 			'shared.tutorial_guides.messages' => 'افتح الرسائل لعرض محادثاتك. اختر محادثة لقراءة سجلها وإرسال رسالة نصية.',
@@ -6565,11 +6571,11 @@ extension on TranslationsAr {
 			'reference_copy.colleges.engineering.about.goals_ar.2' => 'التميز في هندسة الذكاء الاصطناعي',
 			'reference_copy.colleges.engineering.about.goals_en.0' => 'Enhance industrial partnerships',
 			'reference_copy.colleges.engineering.about.goals_en.1' => 'Provide advanced field training',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.engineering.about.goals_en.2' => 'Excellence in AI Engineering',
 			'reference_copy.colleges.engineering.departments_ar.0' => 'قسم الهندسة المعمارية',
 			'reference_copy.colleges.engineering.departments_ar.1' => 'قسم الهندسة المدنية',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.engineering.departments_ar.2' => 'قسم هندسة الذكاء الاصطناعي',
 			'reference_copy.colleges.engineering.departments_en.0' => 'Architectural Engineering',
 			'reference_copy.colleges.engineering.departments_en.1' => 'Civil Engineering',
