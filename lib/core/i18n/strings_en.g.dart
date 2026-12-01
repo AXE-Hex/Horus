@@ -1004,6 +1004,33 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Assign audience'
 	String get material_assign_audience => 'Assign audience';
 
+	/// en: 'Find material folders'
+	String get material_find_folders => 'Find material folders';
+
+	/// en: 'Find files and folders'
+	String get material_find_content => 'Find files and folders';
+
+	/// en: 'Sort materials'
+	String get material_sort => 'Sort materials';
+
+	/// en: 'Filter by file type'
+	String get material_filter => 'Filter by file type';
+
+	/// en: 'All file types'
+	String get material_filter_all => 'All file types';
+
+	/// en: 'Images'
+	String get material_filter_image => 'Images';
+
+	/// en: 'Videos'
+	String get material_filter_video => 'Videos';
+
+	/// en: 'Documents'
+	String get material_filter_document => 'Documents';
+
+	/// en: 'No matching materials'
+	String get material_search_empty => 'No matching materials';
+
 	/// en: 'Choose who may read the verified files in this folder and its subfolders. Until you assign an audience, the folder remains private.'
 	String get material_legacy_audience_note => 'Choose who may read the verified files in this folder and its subfolders. Until you assign an audience, the folder remains private.';
 
@@ -9643,6 +9670,15 @@ extension on Translations {
 			'course_workspace.material_restore_folder' => 'Restore folder',
 			'course_workspace.material_delete_notice' => 'Delete this file from course materials and the archive?',
 			'course_workspace.material_assign_audience' => 'Assign audience',
+			'course_workspace.material_find_folders' => 'Find material folders',
+			'course_workspace.material_find_content' => 'Find files and folders',
+			'course_workspace.material_sort' => 'Sort materials',
+			'course_workspace.material_filter' => 'Filter by file type',
+			'course_workspace.material_filter_all' => 'All file types',
+			'course_workspace.material_filter_image' => 'Images',
+			'course_workspace.material_filter_video' => 'Videos',
+			'course_workspace.material_filter_document' => 'Documents',
+			'course_workspace.material_search_empty' => 'No matching materials',
 			'course_workspace.material_legacy_audience_note' => 'Choose who may read the verified files in this folder and its subfolders. Until you assign an audience, the folder remains private.',
 			'course_workspace.folder_name' => 'Folder name',
 			'course_workspace.no_draft_folders' => 'No draft folders here.',
@@ -9652,6 +9688,8 @@ extension on Translations {
 			'course_workspace.draft_move' => 'Move',
 			'course_workspace.draft_move_destination' => 'Choose a destination',
 			'course_workspace.draft_move_here' => 'Move here',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.draft_copy' => 'Copy',
 			'course_workspace.draft_copy_here' => 'Copy here',
 			'course_workspace.draft_copy_folder' => 'Copy folder',
@@ -9661,8 +9699,6 @@ extension on Translations {
 			'course_workspace.draft_show_archive' => 'Show archive',
 			'course_workspace.draft_show_active' => 'Show active items',
 			'course_workspace.draft_archive_selected' => 'Archive selected',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.draft_restore_selected' => 'Restore selected',
 			'course_workspace.draft_archive_empty' => 'No archived items here.',
 			'course_workspace.draft_folder_copy_into_source' => 'Choose a destination outside this folder.',
@@ -10166,6 +10202,8 @@ extension on Translations {
 			'academic.mins' => 'Mins',
 			'academic.network_security' => 'Network Security',
 			'academic.next_exam_in' => 'Next Exam In',
+			_ => null,
+		} ?? switch (path) {
 			'academic.no_available_tas_currently' => 'No Available TAs Currently',
 			'academic.no_exams_on_this_day' => 'No Exams on This Day',
 			'academic.no_tas_assigned_yet' => 'No TAs Assigned Yet',
@@ -10175,8 +10213,6 @@ extension on Translations {
 			'academic.points' => 'Points',
 			'academic.practical_project' => 'Practical Project',
 			'academic.prof_john_doe' => 'Prof. John Doe',
-			_ => null,
-		} ?? switch (path) {
 			'academic.programming_basics' => 'Programming Basics',
 			'academic.progress' => 'Progress',
 			'academic.psychology' => 'Psychology',
@@ -10680,6 +10716,8 @@ extension on Translations {
 			'extracted.unban_user' => 'Unban User',
 			'extracted.ban_userfullname_they_will_lose_system_access' => ({required Object user_fullName}) => 'Ban ${user_fullName}? They will lose system access.',
 			'extracted.unban_userfullname' => ({required Object user_fullName}) => 'Unban ${user_fullName}?',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.warning_level_set_to_level' => ({required Object level}) => 'Warning level set to ${level}',
 			'extracted.tag_removed' => 'Tag removed',
 			'extracted.tag_name' => 'Tag name',
@@ -10689,8 +10727,6 @@ extension on Translations {
 			'extracted.deactivate_userfullname' => ({required Object user_fullName}) => 'Deactivate ${user_fullName}',
 			'extracted.institution' => 'Institution',
 			'extracted.select_college' => 'Select College',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.college_is_required' => 'College is required',
 			'extracted.select_department' => 'Select Department',
 			'extracted.department_is_required' => 'Department is required',
@@ -11194,6 +11230,8 @@ extension on Translations {
 			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
 			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.engineering.about.vision_ar' => 'الريادة في الابتكار والحلول الهندسية المستدامة.',
 			'reference_copy.colleges.engineering.about.vision_en' => 'Leadership in innovation and sustainable engineering solutions.',
 			'reference_copy.colleges.engineering.about.mission_ar' => 'تخريج مهندسين قادرين على محاكاة احتياجات الثورة الصناعية الرابعة.',
@@ -11203,8 +11241,6 @@ extension on Translations {
 			'reference_copy.colleges.engineering.about.goals_ar.2' => 'التميز في هندسة الذكاء الاصطناعي',
 			'reference_copy.colleges.engineering.about.goals_en.0' => 'Enhance industrial partnerships',
 			'reference_copy.colleges.engineering.about.goals_en.1' => 'Provide advanced field training',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.engineering.about.goals_en.2' => 'Excellence in AI Engineering',
 			'reference_copy.colleges.engineering.departments_ar.0' => 'قسم الهندسة المعمارية',
 			'reference_copy.colleges.engineering.departments_ar.1' => 'قسم الهندسة المدنية',

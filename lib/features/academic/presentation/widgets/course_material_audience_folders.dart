@@ -7,11 +7,13 @@ import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
+import 'package:horus/features/academic/domain/course_material_audience.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_archive_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_file_tile.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_folder_form.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_folder_menu.dart';
+import 'package:horus/features/academic/presentation/widgets/course_material_search.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
@@ -21,6 +23,9 @@ typedef _MaterialPageKey = ({
   String courseId,
   String? folderId,
   int offset,
+  String query,
+  CourseMaterialSort sort,
+  CourseMaterialKind kind,
   AuthenticatedUiScope scope,
 });
 typedef _MaterialPage = ({
@@ -43,6 +48,12 @@ final _materialPages = FutureProvider.autoDispose
           courseId: page.courseId,
           parentId: page.folderId,
           offset: page.offset,
+          query: page.query,
+          sort: switch (page.sort) {
+            CourseMaterialSort.created => CourseMaterialSort.created,
+            CourseMaterialSort.modified => CourseMaterialSort.modified,
+            _ => CourseMaterialSort.title,
+          },
         ),
         page.folderId == null
             ? Future.value(const <CourseMaterialFile>[])
@@ -50,6 +61,9 @@ final _materialPages = FutureProvider.autoDispose
                 courseId: page.courseId,
                 folderId: page.folderId!,
                 offset: page.offset,
+                query: page.query,
+                sort: page.sort,
+                kind: page.kind,
               ),
       ).wait;
       if (!ref.mounted ||
@@ -149,7 +163,58 @@ class _FolderListing extends ConsumerStatefulWidget {
 class _FolderListingState extends ConsumerState<_FolderListing> {
   final _children = <CourseMaterialFolder>[];
   final _folderNames = <String, String>{};
+  final _search = TextEditingController();
+  Timer? _searchDelay;
+  String _query = '';
+  CourseMaterialSort? _selectedSort;
+  CourseMaterialKind _kind = CourseMaterialKind.all;
   int _offset = 0;
+
+  CourseMaterialSort get _sort =>
+      _selectedSort ??
+      (_current == null ? CourseMaterialSort.title : CourseMaterialSort.recent);
+
+  _MaterialPageKey get _page => (
+    courseId: widget.courseId,
+    folderId: _current?.id,
+    offset: _offset,
+    query: _query,
+    sort: _sort,
+    kind: _kind,
+    scope: widget.scope,
+  );
+
+  void _setSearch(
+    String query,
+    CourseMaterialSort sort,
+    CourseMaterialKind kind,
+  ) {
+    if (!mounted || ref.read(authenticatedUiScopeProvider) != widget.scope) {
+      return;
+    }
+    setState(() {
+      _query = query.trim();
+      _selectedSort = sort;
+      _kind = kind;
+      _offset = 0;
+    });
+  }
+
+  void _resetListing() {
+    _searchDelay?.cancel();
+    _search.clear();
+    _query = '';
+    _selectedSort = null;
+    _kind = CourseMaterialKind.all;
+    _offset = 0;
+  }
+
+  @override
+  void dispose() {
+    _searchDelay?.cancel();
+    _search.dispose();
+    super.dispose();
+  }
 
   CourseMaterialFolder? get _current {
     final folder = _children.lastOrNull ?? widget.firstFolder;
@@ -178,7 +243,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     }
     setState(() {
       _children.add(folder);
-      _offset = 0;
+      _resetListing();
     });
   }
 
@@ -246,14 +311,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
         ref.read(authenticatedUiScopeProvider) == page.scope &&
         _current?.id == folderId) {
       setState(() => _offset = 0);
-      ref.invalidate(
-        _materialPages((
-          courseId: page.courseId,
-          folderId: page.folderId,
-          offset: 0,
-          scope: page.scope,
-        )),
-      );
+      ref.invalidate(_materialPages(_page));
     }
   }
 
@@ -264,12 +322,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
         currentScope == widget.scope &&
         ref.watch(authControllerProvider.select((actor) => actor.isReady));
     final folder = _current;
-    final page = (
-      courseId: widget.courseId,
-      folderId: folder?.id,
-      offset: _offset,
-      scope: widget.scope,
-    );
+    final page = _page;
     final request = _materialPages(page);
     final canCreate =
         authorized &&
@@ -344,21 +397,50 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
               )
         : Center(child: Text(t.resource_errors.forbidden));
 
-    if (folder == null) return content;
+    final listing = authorized
+        ? Column(
+            children: [
+              CourseMaterialSearch(
+                controller: _search,
+                sort: _sort,
+                kind: _kind,
+                root: folder == null,
+                onChanged: (value) {
+                  _searchDelay?.cancel();
+                  _searchDelay = Timer(
+                    const Duration(milliseconds: 250),
+                    () => _setSearch(value, _sort, _kind),
+                  );
+                },
+                onSort: (sort) {
+                  _searchDelay?.cancel();
+                  _setSearch(_search.text, sort, _kind);
+                },
+                onKind: (kind) {
+                  _searchDelay?.cancel();
+                  _setSearch(_search.text, _sort, kind);
+                },
+              ),
+              const SizedBox(height: AppSpacing.xs),
+              Expanded(child: content),
+            ],
+          )
+        : content;
+    if (folder == null) return listing;
     return HorusDialog(
       title: Text(authorized ? folder.name : t.course_workspace.materials),
       scrollable: false,
       content: SizedBox(
         width: 560,
         height: MediaQuery.sizeOf(context).height * .50,
-        child: content,
+        child: listing,
       ),
       actions: [
         if (authorized && _children.isNotEmpty)
           TextButton(
             onPressed: () => setState(() {
               _children.removeLast();
-              _offset = 0;
+              _resetListing();
             }),
             child: Text(t.shared.back),
           ),
@@ -379,10 +461,12 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     VoidCallback onChanged,
   ) {
     final unfiled = widget.unfiled;
+    final hasResults = page.folders.isNotEmpty || page.files.isNotEmpty;
+    final filtering = _query.isNotEmpty || _kind != CourseMaterialKind.all;
     if (create == null &&
         assign == null &&
-        page.folders.isEmpty &&
-        page.files.isEmpty &&
+        !hasResults &&
+        !filtering &&
         unfiled.isEmpty &&
         _offset == 0) {
       return HorusEmptyState(
@@ -435,7 +519,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                     onMoved: () {
                       setState(() {
                         _children.removeLast();
-                        _offset = 0;
+                        _resetListing();
                       });
                       ref.invalidate(_materialPages);
                     },
@@ -447,7 +531,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                       } else {
                         setState(() {
                           _children.removeLast();
-                          _offset = 0;
+                          _resetListing();
                         });
                       }
                     },
@@ -505,6 +589,11 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
             editableFolder: editableFolder,
             audienceRoot: editableFolder == null ? null : widget.firstFolder,
             onChanged: onChanged,
+          ),
+        if (filtering && !hasResults)
+          Padding(
+            padding: const EdgeInsets.all(AppSpacing.md),
+            child: Text(t.course_workspace.material_search_empty),
           ),
         if (_offset > 0 || canAdvance)
           Wrap(

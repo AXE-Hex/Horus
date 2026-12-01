@@ -497,6 +497,15 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get material_restore_folder => 'استعادة المجلد';
 	@override String get material_delete_notice => 'حذف هذا الملف من مواد المقرر والأرشيف؟';
 	@override String get material_assign_audience => 'تعيين الجمهور';
+	@override String get material_find_folders => 'البحث في مجلدات المواد';
+	@override String get material_find_content => 'البحث في الملفات والمجلدات';
+	@override String get material_sort => 'ترتيب المواد';
+	@override String get material_filter => 'التصفية حسب نوع الملف';
+	@override String get material_filter_all => 'كل أنواع الملفات';
+	@override String get material_filter_image => 'الصور';
+	@override String get material_filter_video => 'الفيديوهات';
+	@override String get material_filter_document => 'المستندات';
+	@override String get material_search_empty => 'لا توجد مواد مطابقة';
 	@override String get material_legacy_audience_note => 'اختر من يمكنه قراءة الملفات المعتمدة في هذا المجلد ومجلداته الفرعية. يبقى المجلد خاصًا حتى تعيين الجمهور.';
 	@override String get folder_name => 'اسم المجلد';
 	@override String get no_draft_folders => 'لا توجد مجلدات مسودات هنا.';
@@ -5011,6 +5020,15 @@ extension on TranslationsAr {
 			'course_workspace.material_restore_folder' => 'استعادة المجلد',
 			'course_workspace.material_delete_notice' => 'حذف هذا الملف من مواد المقرر والأرشيف؟',
 			'course_workspace.material_assign_audience' => 'تعيين الجمهور',
+			'course_workspace.material_find_folders' => 'البحث في مجلدات المواد',
+			'course_workspace.material_find_content' => 'البحث في الملفات والمجلدات',
+			'course_workspace.material_sort' => 'ترتيب المواد',
+			'course_workspace.material_filter' => 'التصفية حسب نوع الملف',
+			'course_workspace.material_filter_all' => 'كل أنواع الملفات',
+			'course_workspace.material_filter_image' => 'الصور',
+			'course_workspace.material_filter_video' => 'الفيديوهات',
+			'course_workspace.material_filter_document' => 'المستندات',
+			'course_workspace.material_search_empty' => 'لا توجد مواد مطابقة',
 			'course_workspace.material_legacy_audience_note' => 'اختر من يمكنه قراءة الملفات المعتمدة في هذا المجلد ومجلداته الفرعية. يبقى المجلد خاصًا حتى تعيين الجمهور.',
 			'course_workspace.folder_name' => 'اسم المجلد',
 			'course_workspace.no_draft_folders' => 'لا توجد مجلدات مسودات هنا.',
@@ -5020,6 +5038,8 @@ extension on TranslationsAr {
 			'course_workspace.draft_move' => 'نقل',
 			'course_workspace.draft_move_destination' => 'اختر الوجهة',
 			'course_workspace.draft_move_here' => 'نقل إلى هنا',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.draft_copy' => 'نسخ',
 			'course_workspace.draft_copy_here' => 'نسخ إلى هنا',
 			'course_workspace.draft_copy_folder' => 'نسخ المجلد',
@@ -5029,8 +5049,6 @@ extension on TranslationsAr {
 			'course_workspace.draft_show_archive' => 'عرض الأرشيف',
 			'course_workspace.draft_show_active' => 'عرض العناصر النشطة',
 			'course_workspace.draft_archive_selected' => 'أرشفة المحدد',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.draft_restore_selected' => 'استعادة المحدد',
 			'course_workspace.draft_archive_empty' => 'لا توجد عناصر مؤرشفة هنا.',
 			'course_workspace.draft_folder_copy_into_source' => 'اختر وجهة خارج هذا المجلد.',
@@ -5534,6 +5552,8 @@ extension on TranslationsAr {
 			'extracted.identity_not_yet_verified' => 'لم يتم التحقق بعد',
 			'extracted.user_banned' => 'المستخدم محظور',
 			'extracted.not_banned' => 'غير محظور',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.user_cannot_access_the_system' => 'المستخدم لا يمكنه الوصول للنظام',
 			'extracted.user_has_normal_access' => 'المستخدم يمكنه الوصول بشكل طبيعي',
 			'extracted.no_tags_assigned' => 'لا توجد علامات',
@@ -5543,8 +5563,6 @@ extension on TranslationsAr {
 			'extracted.last_login' => 'آخر تسجيل دخول',
 			'extracted.nationality' => 'الجنسية',
 			'extracted.soft_delete_deactivate' => 'تعطيل الحساب',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.permanently_delete' => 'حذف نهائي',
 			'extracted.verify_account' => 'توثيق الحساب',
 			'extracted.remove_verification' => 'إلغاء التوثيق',
@@ -6048,6 +6066,8 @@ extension on TranslationsAr {
 			'shared.tutorials' => 'دروس',
 			'shared.threads' => 'المواضيع',
 			'shared.update_your_login_credentials' => 'قم بتحديث بيانات اعتماد تسجيل الدخول الخاصة بك',
+			_ => null,
+		} ?? switch (path) {
 			'shared.use_fingerprint_or_face_id' => 'استخدام بصمة الإصبع أو Face ID',
 			'shared.view_active_sessions' => 'عرض الجلسات النشطة',
 			'shared.biometrics' => 'القياسات الحيوية',
@@ -6057,8 +6077,6 @@ extension on TranslationsAr {
 			'shared.support_section' => 'يدعم',
 			'shared.contact_us_section' => 'اتصل بنا',
 			'shared.tutorials_section' => 'دروس',
-			_ => null,
-		} ?? switch (path) {
 			'shared.forums_section' => 'المنتديات',
 			'shared.no_new_notifications' => 'لا توجد إشعارات جديدة',
 			'shared.security_access' => 'الوصول الأمني',
@@ -6562,6 +6580,8 @@ extension on TranslationsAr {
 			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
 			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.engineering.about.vision_ar' => 'الريادة في الابتكار والحلول الهندسية المستدامة.',
 			'reference_copy.colleges.engineering.about.vision_en' => 'Leadership in innovation and sustainable engineering solutions.',
 			'reference_copy.colleges.engineering.about.mission_ar' => 'تخريج مهندسين قادرين على محاكاة احتياجات الثورة الصناعية الرابعة.',
@@ -6571,8 +6591,6 @@ extension on TranslationsAr {
 			'reference_copy.colleges.engineering.about.goals_ar.2' => 'التميز في هندسة الذكاء الاصطناعي',
 			'reference_copy.colleges.engineering.about.goals_en.0' => 'Enhance industrial partnerships',
 			'reference_copy.colleges.engineering.about.goals_en.1' => 'Provide advanced field training',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.engineering.about.goals_en.2' => 'Excellence in AI Engineering',
 			'reference_copy.colleges.engineering.departments_ar.0' => 'قسم الهندسة المعمارية',
 			'reference_copy.colleges.engineering.departments_ar.1' => 'قسم الهندسة المدنية',

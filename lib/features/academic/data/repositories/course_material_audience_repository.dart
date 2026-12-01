@@ -24,13 +24,20 @@ class CourseMaterialAudienceRepository {
     required String courseId,
     required String? parentId,
     required int offset,
+    String query = '',
+    CourseMaterialSort sort = CourseMaterialSort.title,
   }) async {
+    final search = query.isNotEmpty || sort != CourseMaterialSort.title;
     try {
       final rows = await _client.rpc<List<dynamic>>(
-        'list_course_material_folders',
+        search
+            ? 'search_course_material_folders'
+            : 'list_course_material_folders',
         params: {
           'p_course_id': courseId,
           'p_parent_id': parentId,
+          if (search) 'p_query': query,
+          if (search) 'p_sort': sort.name,
           'p_offset': offset,
           'p_limit': pageSize,
         },
@@ -47,7 +54,9 @@ class CourseMaterialAudienceRepository {
           .toList(growable: false);
     } on PostgrestException catch (error, stackTrace) {
       // Older deployments have no direct material folders yet.
-      if (error.code == 'PGRST202' && parentId == null) return const [];
+      if (!search && error.code == 'PGRST202' && parentId == null) {
+        return const [];
+      }
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
@@ -58,13 +67,23 @@ class CourseMaterialAudienceRepository {
     required String courseId,
     required String folderId,
     required int offset,
+    String query = '',
+    CourseMaterialSort sort = CourseMaterialSort.recent,
+    CourseMaterialKind kind = CourseMaterialKind.all,
   }) async {
+    final search =
+        query.isNotEmpty ||
+        sort != CourseMaterialSort.recent ||
+        kind != CourseMaterialKind.all;
     try {
       final rows = await _client.rpc<List<dynamic>>(
-        'list_course_material_files',
+        search ? 'search_course_material_files' : 'list_course_material_files',
         params: {
           'p_course_id': courseId,
           'p_folder_id': folderId,
+          if (search) 'p_query': query,
+          if (search) 'p_sort': sort.name,
+          if (search) 'p_kind': kind.name,
           'p_offset': offset,
           'p_limit': pageSize,
         },

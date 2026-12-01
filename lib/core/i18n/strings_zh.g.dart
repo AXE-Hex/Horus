@@ -432,6 +432,15 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get material_restore_folder => '恢复文件夹';
 	@override String get material_delete_notice => '从课程资料和存档中删除此文件吗？';
 	@override String get material_assign_audience => '指定受众';
+	@override String get material_find_folders => '查找资料文件夹';
+	@override String get material_find_content => '查找文件和文件夹';
+	@override String get material_sort => '排序资料';
+	@override String get material_filter => '按文件类型筛选';
+	@override String get material_filter_all => '所有文件类型';
+	@override String get material_filter_image => '图片';
+	@override String get material_filter_video => '视频';
+	@override String get material_filter_document => '文档';
+	@override String get material_search_empty => '没有匹配的资料';
 	@override String get material_legacy_audience_note => '请选择可以读取此文件夹及其子文件夹中已验证文件的人员。在指定受众之前，此文件夹保持私有。';
 	@override String get folder_name => '文件夹名称';
 	@override String get no_draft_folders => '此处没有草稿文件夹。';
@@ -4955,6 +4964,15 @@ extension on TranslationsZh {
 			'course_workspace.material_restore_folder' => '恢复文件夹',
 			'course_workspace.material_delete_notice' => '从课程资料和存档中删除此文件吗？',
 			'course_workspace.material_assign_audience' => '指定受众',
+			'course_workspace.material_find_folders' => '查找资料文件夹',
+			'course_workspace.material_find_content' => '查找文件和文件夹',
+			'course_workspace.material_sort' => '排序资料',
+			'course_workspace.material_filter' => '按文件类型筛选',
+			'course_workspace.material_filter_all' => '所有文件类型',
+			'course_workspace.material_filter_image' => '图片',
+			'course_workspace.material_filter_video' => '视频',
+			'course_workspace.material_filter_document' => '文档',
+			'course_workspace.material_search_empty' => '没有匹配的资料',
 			'course_workspace.material_legacy_audience_note' => '请选择可以读取此文件夹及其子文件夹中已验证文件的人员。在指定受众之前，此文件夹保持私有。',
 			'course_workspace.folder_name' => '文件夹名称',
 			'course_workspace.no_draft_folders' => '此处没有草稿文件夹。',
@@ -5020,6 +5038,8 @@ extension on TranslationsZh {
 			'course_workspace.folder_save_failed' => '无法创建文件夹。请检查名称后重试。',
 			'course_workspace.preview_image' => '预览图片',
 			'course_workspace.preview_pdf' => '预览 PDF',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.pdf_preview_error' => '无法打开此 PDF。',
 			'course_workspace.pdf_go_to_page' => '前往页面',
 			'course_workspace.pdf_search' => '在 PDF 中搜索',
@@ -5029,8 +5049,6 @@ extension on TranslationsZh {
 			'course_workspace.pdf_fit_page' => '适应页面',
 			'course_workspace.pdf_fit_width' => '适应宽度',
 			'course_workspace.pdf_no_match' => '此 PDF 中未找到匹配内容。',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.pdf_invalid_input' => '请输入有效的值。',
 			'course_workspace.preview_video' => '预览视频',
 			'course_workspace.video_volume' => '视频音量',
@@ -5534,6 +5552,8 @@ extension on TranslationsZh {
 			'academic.no_exams_on_this_day' => '这一天没有考试',
 			'academic.midterm_exam' => '期中考试',
 			'academic.mins' => '分钟',
+			_ => null,
+		} ?? switch (path) {
 			'academic.mathematics' => '数学',
 			'academic.no_tas_assigned_yet' => '尚未分配 TA',
 			'academic.overall_attendance' => '整体出席率',
@@ -5543,8 +5563,6 @@ extension on TranslationsZh {
 			'academic.performance_distribution' => '业绩分布',
 			'academic.programming_basics' => '编程基础知识',
 			'academic.prof_john_doe' => '约翰·多伊教授',
-			_ => null,
-		} ?? switch (path) {
 			'academic.progress' => '进步',
 			'academic.psychology' => '心理学',
 			'academic.quick_actions' => '快速行动',
@@ -6048,6 +6066,8 @@ extension on TranslationsZh {
 			'extracted.unban_user' => '解封用户',
 			'extracted.ban_user_fullname_they_will_lose_system_' => ({required Object user_fullName}) => '禁止${user_fullName}？他们将失去系统访问权限。',
 			'extracted.identity_not_yet_verified' => '身份尚未验证',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.user_identity_has_been_verified' => '用户身份已验证',
 			'extracted.remove_verification_from_user_fullname' => ({required Object user_fullName}) => '从${user_fullName}中删除验证？',
 			'extracted.institution' => '机构',
@@ -6057,8 +6077,6 @@ extension on TranslationsZh {
 			'extracted.total' => '全部的',
 			'extracted.grade' => '年级',
 			'extracted.college_is_required' => '需要大学学历',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.out_of_max' => ({required Object max}) => '超出${max}',
 			'extracted.deactivate_user_fullname' => ({required Object user_fullName}) => '停用${user_fullName}',
 			'extracted.select_college' => '选择学院',
@@ -6562,6 +6580,8 @@ extension on TranslationsZh {
 			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
 			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.engineering.about.vision_ar' => 'الريادة في الابتكار والحلول الهندسية المستدامة.',
 			'reference_copy.colleges.engineering.about.vision_en' => 'Leadership in innovation and sustainable engineering solutions.',
 			'reference_copy.colleges.engineering.about.mission_ar' => 'تخريج مهندسين قادرين على محاكاة احتياجات الثورة الصناعية الرابعة.',
@@ -6571,8 +6591,6 @@ extension on TranslationsZh {
 			'reference_copy.colleges.engineering.about.goals_ar.2' => 'التميز في هندسة الذكاء الاصطناعي',
 			'reference_copy.colleges.engineering.about.goals_en.0' => 'Enhance industrial partnerships',
 			'reference_copy.colleges.engineering.about.goals_en.1' => 'Provide advanced field training',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.engineering.about.goals_en.2' => 'Excellence in AI Engineering',
 			'reference_copy.colleges.engineering.departments_ar.0' => 'قسم الهندسة المعمارية',
 			'reference_copy.colleges.engineering.departments_ar.1' => 'قسم الهندسة المدنية',

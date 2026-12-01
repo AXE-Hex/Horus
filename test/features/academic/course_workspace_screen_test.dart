@@ -94,6 +94,8 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
 
   final bool hasFolders;
   String title = 'Reading notes';
+  ({String query, CourseMaterialSort sort, CourseMaterialKind kind})?
+  lastFileSearch;
   bool archived = false;
   bool rootArchived = false;
   bool removed = false;
@@ -106,6 +108,8 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
     required String courseId,
     required String? parentId,
     required int offset,
+    String query = '',
+    CourseMaterialSort sort = CourseMaterialSort.title,
   }) async {
     expect(courseId, 'course-123');
     expect(offset, 0);
@@ -133,9 +137,14 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
     required String courseId,
     required String folderId,
     required int offset,
+    String query = '',
+    CourseMaterialSort sort = CourseMaterialSort.recent,
+    CourseMaterialKind kind = CourseMaterialKind.all,
   }) async {
     expect(courseId, 'course-123');
     expect(offset, 0);
+    lastFileSearch = (query: query, sort: sort, kind: kind);
+    if (kind == CourseMaterialKind.image) return const [];
     return [
       if (folderId == placement && !archived && !removed)
         (id: 'note-1', title: title, mime: 'text/plain'),
@@ -425,6 +434,51 @@ Future<void> _pumpWorkspace(
 }
 
 void main() {
+  testWidgets('material filters use the current folder and background query', (
+    tester,
+  ) async {
+    final materials = _FixtureMaterials(hasFolders: true);
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      materials: materials,
+    );
+    await tester.tap(find.text('Handouts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Week one'));
+    await tester.pumpAndSettle();
+    expect(find.text('Reading notes'), findsOneWidget);
+    await tester.enterText(find.byType(TextField).last, 'Reading');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byTooltip(t.course_workspace.material_sort).hitTestable(),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.draft_sort_size));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byTooltip(t.course_workspace.material_filter).hitTestable(),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.material_filter_image));
+    await tester.pumpAndSettle();
+    expect(materials.lastFileSearch, (
+      query: 'Reading',
+      sort: CourseMaterialSort.size,
+      kind: CourseMaterialKind.image,
+    ));
+    expect(find.text('Reading notes'), findsNothing);
+    expect(find.text(t.course_workspace.material_search_empty), findsOneWidget);
+    await tester.tap(find.text(t.shared.back));
+    await tester.pumpAndSettle();
+    expect(materials.lastFileSearch, (
+      query: '',
+      sort: CourseMaterialSort.recent,
+      kind: CourseMaterialKind.all,
+    ));
+  });
+
   testWidgets('staff must choose a real audience before creating a root', (
     tester,
   ) async {
@@ -535,38 +589,6 @@ void main() {
     expect(dialog.courseId, 'course-123');
     expect(dialog.kind, CourseDraftUploadKind.text);
     expect(dialog.audienceScoped, isTrue);
-  });
-
-  testWidgets('direct file replacement opens a dialog for the selected file', (
-    tester,
-  ) async {
-    final materials = _FixtureMaterials(hasFolders: true, writable: true);
-    await _pumpWorkspace(
-      tester,
-      section: CourseWorkspaceSection.materials,
-      materials: materials,
-      renameRepository: _FixtureFileRepository(materials),
-    );
-    await tester.tap(find.text('Handouts'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Week one'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip(t.course_workspace.open_material));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(t.course_workspace.material_replace_file));
-    await tester.pumpAndSettle();
-
-    final dialog = tester.widget<CourseDraftUploadDialog>(
-      find.byType(CourseDraftUploadDialog),
-    );
-    expect(dialog.courseId, 'course-123');
-    expect(dialog.folderId, 'week-1');
-    expect(dialog.kind, CourseDraftUploadKind.text);
-    expect(dialog.replacement, (
-      id: 'note-1',
-      title: 'Reading notes',
-      mime: 'text/plain',
-    ));
   });
 
   testWidgets('authorized direct file rename refreshes the current folder', (

@@ -432,6 +432,15 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get material_restore_folder => 'Ordner wiederherstellen';
 	@override String get material_delete_notice => 'Diese Datei aus den Kursmaterialien und dem Archiv löschen?';
 	@override String get material_assign_audience => 'Zielgruppe zuweisen';
+	@override String get material_find_folders => 'Materialordner finden';
+	@override String get material_find_content => 'Dateien und Ordner finden';
+	@override String get material_sort => 'Materialien sortieren';
+	@override String get material_filter => 'Nach Dateityp filtern';
+	@override String get material_filter_all => 'Alle Dateitypen';
+	@override String get material_filter_image => 'Bilder';
+	@override String get material_filter_video => 'Videos';
+	@override String get material_filter_document => 'Dokumente';
+	@override String get material_search_empty => 'Keine passenden Materialien';
 	@override String get material_legacy_audience_note => 'Wählen Sie aus, wer die geprüften Dateien in diesem Ordner und seinen Unterordnern lesen darf. Bis dahin bleibt der Ordner privat.';
 	@override String get folder_name => 'Ordnername';
 	@override String get no_draft_folders => 'Hier sind keine Entwurfsordner vorhanden.';
@@ -4955,6 +4964,15 @@ extension on TranslationsDe {
 			'course_workspace.material_restore_folder' => 'Ordner wiederherstellen',
 			'course_workspace.material_delete_notice' => 'Diese Datei aus den Kursmaterialien und dem Archiv löschen?',
 			'course_workspace.material_assign_audience' => 'Zielgruppe zuweisen',
+			'course_workspace.material_find_folders' => 'Materialordner finden',
+			'course_workspace.material_find_content' => 'Dateien und Ordner finden',
+			'course_workspace.material_sort' => 'Materialien sortieren',
+			'course_workspace.material_filter' => 'Nach Dateityp filtern',
+			'course_workspace.material_filter_all' => 'Alle Dateitypen',
+			'course_workspace.material_filter_image' => 'Bilder',
+			'course_workspace.material_filter_video' => 'Videos',
+			'course_workspace.material_filter_document' => 'Dokumente',
+			'course_workspace.material_search_empty' => 'Keine passenden Materialien',
 			'course_workspace.material_legacy_audience_note' => 'Wählen Sie aus, wer die geprüften Dateien in diesem Ordner und seinen Unterordnern lesen darf. Bis dahin bleibt der Ordner privat.',
 			'course_workspace.folder_name' => 'Ordnername',
 			'course_workspace.no_draft_folders' => 'Hier sind keine Entwurfsordner vorhanden.',
@@ -5020,6 +5038,8 @@ extension on TranslationsDe {
 			'course_workspace.folder_save_failed' => 'Der Ordner konnte nicht erstellt werden. Prüfen Sie den Namen und versuchen Sie es erneut.',
 			'course_workspace.preview_image' => 'Bildvorschau',
 			'course_workspace.preview_pdf' => 'PDF-Vorschau',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.pdf_preview_error' => 'Die PDF-Datei konnte nicht geöffnet werden.',
 			'course_workspace.pdf_go_to_page' => 'Zur Seite wechseln',
 			'course_workspace.pdf_search' => 'PDF durchsuchen',
@@ -5029,8 +5049,6 @@ extension on TranslationsDe {
 			'course_workspace.pdf_fit_page' => 'Ganze Seite anzeigen',
 			'course_workspace.pdf_fit_width' => 'An Breite anpassen',
 			'course_workspace.pdf_no_match' => 'Keine Treffer in dieser PDF-Datei.',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.pdf_invalid_input' => 'Geben Sie einen gültigen Wert ein.',
 			'course_workspace.preview_video' => 'Video ansehen',
 			'course_workspace.video_volume' => 'Videolautstärke',
@@ -5534,6 +5552,8 @@ extension on TranslationsDe {
 			'academic.mins' => 'Min',
 			'academic.next_exam_in' => 'Nächste Prüfung in',
 			'academic.network_security' => 'Netzwerksicherheit',
+			_ => null,
+		} ?? switch (path) {
 			'academic.no_available_tas_currently' => 'Derzeit sind keine TAs verfügbar',
 			'academic.no_exams_on_this_day' => 'An diesem Tag finden keine Prüfungen statt',
 			'academic.no_tas_assigned_yet' => 'Noch keine TAs zugewiesen',
@@ -5543,8 +5563,6 @@ extension on TranslationsDe {
 			'academic.overall_attendance' => 'Gesamtanwesenheit',
 			'academic.practical_project' => 'Praktisches Projekt',
 			'academic.prof_john_doe' => 'Prof. John Doe',
-			_ => null,
-		} ?? switch (path) {
 			'academic.programming_basics' => 'Programmiergrundlagen',
 			'academic.progress' => 'Fortschritt',
 			'academic.quick_actions' => 'Schnelle Aktionen',
@@ -6048,6 +6066,8 @@ extension on TranslationsDe {
 			'extracted.unban_user' => 'Benutzer entsperren',
 			'extracted.tag_removed' => 'Tag entfernt',
 			'extracted.verify_user_fullname' => ({required Object user_fullName}) => 'Überprüfen Sie${user_fullName}',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.warning_level_set_to_level' => ({required Object level}) => 'Warnstufe auf ${level}',
 			'extracted.permanent_delete' => 'Dauerhafte Löschung',
 			'extracted.exceeding' => 'Überschreiten',
@@ -6057,8 +6077,6 @@ extension on TranslationsDe {
 			'extracted.remove_verification_from_user_fullname' => ({required Object user_fullName}) => 'Verifizierung von${user_fullName}entfernen?',
 			'extracted.user_identity_has_been_verified' => 'Die Benutzeridentität wurde überprüft',
 			'extracted.grade' => 'Grad',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.identity_not_yet_verified' => 'Identität noch nicht überprüft',
 			'extracted.department_is_required' => 'Abteilung ist erforderlich',
 			'extracted.college_is_required' => 'Hochschule ist erforderlich',
@@ -6562,6 +6580,8 @@ extension on TranslationsDe {
 			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
 			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.engineering.about.vision_ar' => 'الريادة في الابتكار والحلول الهندسية المستدامة.',
 			'reference_copy.colleges.engineering.about.vision_en' => 'Leadership in innovation and sustainable engineering solutions.',
 			'reference_copy.colleges.engineering.about.mission_ar' => 'تخريج مهندسين قادرين على محاكاة احتياجات الثورة الصناعية الرابعة.',
@@ -6571,8 +6591,6 @@ extension on TranslationsDe {
 			'reference_copy.colleges.engineering.about.goals_ar.2' => 'التميز في هندسة الذكاء الاصطناعي',
 			'reference_copy.colleges.engineering.about.goals_en.0' => 'Enhance industrial partnerships',
 			'reference_copy.colleges.engineering.about.goals_en.1' => 'Provide advanced field training',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.engineering.about.goals_en.2' => 'Excellence in AI Engineering',
 			'reference_copy.colleges.engineering.departments_ar.0' => 'قسم الهندسة المعمارية',
 			'reference_copy.colleges.engineering.departments_ar.1' => 'قسم الهندسة المدنية',
