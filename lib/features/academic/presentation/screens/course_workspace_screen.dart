@@ -1,7 +1,4 @@
-import 'package:horus/shared/widgets/horus_dialog.dart';
-import 'package:horus/features/academic/presentation/widgets/course_draft_folders_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_audience_folders.dart';
-import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/features/academic/presentation/providers/professor_provider.dart';
 import 'package:horus/core/i18n/schedule_labels.dart';
 import 'package:flutter/material.dart';
@@ -370,43 +367,21 @@ class _CourseMaterials extends ConsumerWidget {
         if (auth.hasPermission(RolePermission.uploadMaterials))
           Align(
             alignment: AlignmentDirectional.centerEnd,
-            child: Wrap(
-              spacing: AppSpacing.sm,
-              runSpacing: AppSpacing.sm,
-              children: [
-                OutlinedButton.icon(
-                  onPressed: () {
-                    final scope = ref.read(authenticatedUiScopeProvider);
-                    showHorusDialog<void>(
-                      context: context,
-                      builder: (_) => CourseDraftFoldersDialog(
-                        courseId: course.id,
-                        scope: scope,
-                      ),
-                    );
-                  },
-                  icon: const Icon(Icons.folder_outlined),
-                  label: Text(t.course_workspace.draft_folders),
-                ),
-                FilledButton.icon(
-                  onPressed: () async {
-                    final uploaded = await showDialog<bool>(
-                      context: context,
-                      builder: (_) => CourseFileUploadDialog(
-                        courseId: course.id,
-                        courseCode: course.code,
-                      ),
-                    );
-                    if (uploaded == true) {
-                      ref.invalidate(
-                        courseWorkspaceMaterialsProvider(course.id),
-                      );
-                    }
-                  },
-                  icon: const Icon(Icons.upload_file_outlined),
-                  label: Text(t.course_workspace.upload_material),
-                ),
-              ],
+            child: FilledButton.icon(
+              onPressed: () async {
+                final uploaded = await showDialog<bool>(
+                  context: context,
+                  builder: (_) => CourseFileUploadDialog(
+                    courseId: course.id,
+                    courseCode: course.code,
+                  ),
+                );
+                if (context.mounted && uploaded == true) {
+                  ref.invalidate(courseWorkspaceMaterialsProvider(course.id));
+                }
+              },
+              icon: const Icon(Icons.upload_file_outlined),
+              label: Text(t.course_workspace.upload_material),
             ),
           ),
         if (auth.hasPermission(RolePermission.uploadMaterials))

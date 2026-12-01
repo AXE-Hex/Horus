@@ -592,6 +592,8 @@ void main() {
       section: CourseWorkspaceSection.materials,
       materials: materials,
     );
+    expect(find.text(t.course_workspace.draft_folders), findsNothing);
+    expect(find.text(t.course_workspace.new_folder), findsOneWidget);
     await tester.tap(find.text('Handouts'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip(t.course_workspace.upload_material));
