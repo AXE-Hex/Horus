@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
 import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 
@@ -16,6 +17,23 @@ final professorProfileByIdProvider =
       final auth = ref.watch(authControllerProvider);
       if (!auth.isReady) return null;
       return ref.watch(professorRepositoryProvider).getFullProfessorProfile(id);
+    });
+
+final teachingAssignmentsProvider = FutureProvider.autoDispose
+    .family<List<TeachingAssistant>, String?>((ref, courseId) async {
+      final scope = ref.watch(authenticatedUiScopeProvider);
+      final auth = ref.watch(authControllerProvider);
+      final professorId = scope.userId;
+      if (professorId == null ||
+          !auth.hasPermission(RolePermission.manageTAs)) {
+        return const [];
+      }
+      final assignments = await ref
+          .watch(professorRepositoryProvider)
+          .listTeachingAssignments(professorId, courseId: courseId);
+      return ref.mounted && ref.read(authenticatedUiScopeProvider) == scope
+          ? assignments
+          : const [];
     });
 
 final availableTAsProvider = FutureProvider<List<TeachingAssistant>>((

@@ -79,17 +79,15 @@ final List<RouteBase> academicRoutes = [
   GoRoute(
     path: '/manage-tas',
     builder: (context, state) {
-      final profile = routeExtra<ProfessorProfile>(state);
-      final courseId = routeUuidQueryParameter(state, 'courseId');
-      if (profile == null) {
-        return state.extra != null
-            ? const RouteArgumentRecoveryScreen()
-            : ProfessorRouteResolver(
-                destination: ProfessorRouteDestination.tas,
-                courseId: courseId,
-              );
+      if (state.extra != null && routeExtra<ProfessorProfile>(state) == null) {
+        return const RouteArgumentRecoveryScreen();
       }
-      return ManageTasScreen(profile: profile, courseId: courseId);
+      final courseId = routeUuidQueryParameter(state, 'courseId');
+      if (state.uri.queryParameters.containsKey('courseId') &&
+          courseId == null) {
+        return const RouteArgumentRecoveryScreen();
+      }
+      return ManageTasScreen(courseId: courseId);
     },
   ),
   GoRoute(

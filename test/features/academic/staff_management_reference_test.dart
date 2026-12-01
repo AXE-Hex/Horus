@@ -156,6 +156,11 @@ void main() {
             overrides: [
               authControllerProvider.overrideWith(_StaffIdentity.new),
               professorProfileProvider.overrideWith((ref) async => profile),
+              teachingAssignmentsProvider.overrideWith(
+                (ref, courseId) async => profile.teachingAssistants
+                    .where((ta) => courseId == null || ta.courseId == courseId)
+                    .toList(),
+              ),
               availableTAsProvider.overrideWith(
                 (ref) async => [
                   TeachingAssistant(
@@ -199,7 +204,7 @@ void main() {
         expect(find.text(t.shared.coming_soon), findsOneWidget);
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(
-          app(ManageTasScreen(profile: profile, courseId: 'course-fixture')),
+          app(ManageTasScreen(courseId: 'course-fixture')),
         );
         await tester.pumpAndSettle();
         expect(find.text('Assistant fixture'), findsOneWidget);
@@ -241,15 +246,18 @@ void main() {
               overrides: [
                 authControllerProvider.overrideWith(_StaffIdentity.new),
                 professorRepositoryProvider.overrideWith((ref) => repository),
-                professorProfileProvider.overrideWith((ref) async => profile),
+                teachingAssignmentsProvider.overrideWith(
+                  (ref, courseId) async => profile.teachingAssistants
+                      .where(
+                        (ta) => courseId == null || ta.courseId == courseId,
+                      )
+                      .toList(),
+                ),
                 availableTAsProvider.overrideWith((ref) async => [available]),
               ],
               child: MaterialApp(
                 theme: AppTheme.lightTheme,
-                home: ManageTasScreen(
-                  profile: profile,
-                  courseId: 'course-fixture',
-                ),
+                home: ManageTasScreen(courseId: 'course-fixture'),
               ),
             ),
           ),

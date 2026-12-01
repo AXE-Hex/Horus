@@ -6,6 +6,7 @@ import 'package:supabase_flutter/supabase_flutter.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/data/base_repository.dart';
+import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:horus/features/shared/data/repositories/shared_repository.dart';
@@ -87,25 +88,7 @@ class ProfessorRepository extends BaseRepository {
           ? (pDetails['curriculum_rating'] as num?)?.toDouble() ?? 0.0
           : 0.0;
 
-      final tasResponse = await client
-          .from('teaching_assistants')
-          .select(
-            'id, course_id, ta_role, profiles!teaching_assistants_profile_id_fkey!inner(id, full_name)',
-          )
-          .eq('professor_id', professorId)
-          .eq('is_active', true);
-
-      final tas = (tasResponse as List).map((row) {
-        final profile = row['profiles'];
-        return TeachingAssistant(
-          id: row['id'].toString(),
-          profileId: profile['id'] as String?,
-          courseId: row['course_id'] as String?,
-          name: profile['full_name'],
-          email: '',
-          role: row['ta_role'] ?? 'TA',
-        );
-      }).toList();
+      final tas = await listTeachingAssignments(professorId);
 
       final groupsResponse = await client
           .from('student_groups')
@@ -207,13 +190,37 @@ class ProfessorRepository extends BaseRepository {
 
   Future<void> removeOfficeHour(String id) => hardDelete('office_hours', id);
 
-  Future<List<Map<String, dynamic>>> getTAs(String professorId) async {
-    final result = await client
-        .from('teaching_assistants')
-        .select('*, profiles:profile_id(full_name, avatar_url)')
-        .eq('professor_id', professorId)
-        .eq('is_active', true);
-    return List<Map<String, dynamic>>.from(result);
+  Future<List<TeachingAssistant>> listTeachingAssignments(
+    String professorId, {
+    String? courseId,
+  }) async {
+    try {
+      var request = client
+          .from('teaching_assistants')
+          .select(
+            'id, course_id, ta_role, profiles!teaching_assistants_profile_id_fkey!inner(id, full_name)',
+          )
+          .eq('professor_id', professorId)
+          .eq('is_active', true);
+      if (courseId != null) request = request.eq('course_id', courseId);
+
+      final rows = await request;
+      return List.unmodifiable(
+        rows.map((row) {
+          final profile = row['profiles'];
+          return TeachingAssistant(
+            id: row['id'].toString(),
+            profileId: profile['id'] as String?,
+            courseId: row['course_id'] as String?,
+            name: profile['full_name'],
+            email: '',
+            role: row['ta_role'] ?? 'TA',
+          );
+        }),
+      );
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
   }
 
   Future<List<TeachingAssistant>> getAvailableTAs() async {

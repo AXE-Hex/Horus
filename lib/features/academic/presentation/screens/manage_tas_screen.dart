@@ -4,6 +4,7 @@ import 'package:horus/features/academic/presentation/providers/professor_provide
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:horus/core/router/back_navigation.dart';
+import 'package:horus/core/router/route_arguments.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
@@ -19,22 +20,20 @@ import 'package:horus/features/academic/data/repositories/professor_repository.d
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class ManageTasScreen extends HookConsumerWidget {
-  final ProfessorProfile profile;
+  const ManageTasScreen({super.key, this.courseId});
+
   final String? courseId;
-
-  const ManageTasScreen({super.key, required this.profile, this.courseId});
-
-  List<TeachingAssistant> _assignmentsFor(ProfessorProfile? currentProfile) {
-    final assignments = currentProfile?.teachingAssistants ?? [];
-    final selectedCourseId = courseId;
-    if (selectedCourseId == null) return assignments;
-    return assignments.where((ta) => ta.courseId == selectedCourseId).toList();
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     ref.watch(authenticatedUiScopeProvider);
-    final profileAsync = ref.watch(professorProfileProvider);
+    if (!ref
+        .watch(authControllerProvider)
+        .hasPermission(RolePermission.manageTAs)) {
+      return const RouteArgumentRecoveryScreen();
+    }
+    final assignments = teachingAssignmentsProvider(courseId);
+    final assignmentsAsync = ref.watch(assignments);
     final color = Theme.of(context).colorScheme.primary;
 
     return HorusPageScaffold(
@@ -43,18 +42,13 @@ class ManageTasScreen extends HookConsumerWidget {
         leading: BackButton(onPressed: () => context.backToHorus()),
         actions: [
           if (courseId != null)
-            profileAsync.when(
-              data: (currentProfile) => IconButton(
+            assignmentsAsync.when(
+              data: (tas) => IconButton(
                 tooltip: t.academic.add_new_ta,
                 icon: const Icon(LucideIcons.userPlus),
                 onPressed: () {
                   HapticFeedback.lightImpact();
-                  _showAddTaBottomSheet(
-                    context,
-                    ref,
-                    _assignmentsFor(currentProfile),
-                    currentProfile,
-                  );
+                  _showAddTaBottomSheet(context, ref, tas);
                 },
               ),
               loading: () => const SizedBox.shrink(),
@@ -62,14 +56,13 @@ class ManageTasScreen extends HookConsumerWidget {
             ),
         ],
       ),
-      body: profileAsync.when(
+      body: assignmentsAsync.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => HorusErrorState(
           message: t.academic.error,
-          onRetry: () => ref.invalidate(professorProfileProvider),
+          onRetry: () => ref.invalidate(assignments),
         ),
-        data: (currentProfile) {
-          final tas = _assignmentsFor(currentProfile);
+        data: (tas) {
           if (tas.isEmpty) {
             return HorusEmptyState(
               icon: LucideIcons.users,
@@ -84,7 +77,7 @@ class ManageTasScreen extends HookConsumerWidget {
               return _TACard(
                 ta: ta,
                 color: color,
-                onDelete: () => _handleDelete(context, ref, ta, currentProfile),
+                onDelete: () => _handleDelete(context, ref, ta),
               );
             },
           );
@@ -97,12 +90,13 @@ class ManageTasScreen extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ref,
     TeachingAssistant ta,
-    ProfessorProfile? profile,
   ) async {
     final scope = ref.read(authenticatedUiScopeProvider);
     bool ownsAction() =>
         context.mounted &&
-        ref.read(authControllerProvider).isReady &&
+        ref
+            .read(authControllerProvider)
+            .hasPermission(RolePermission.manageTAs) &&
         ref.read(authenticatedUiScopeProvider) == scope;
     if (!ownsAction()) return;
     HapticFeedback.heavyImpact();
@@ -152,7 +146,7 @@ class ManageTasScreen extends HookConsumerWidget {
       ),
     );
 
-    if (confirmed == true && profile != null && ownsAction()) {
+    if (confirmed == true && ownsAction()) {
       try {
         await ref.read(professorRepositoryProvider).removeTA(ta.id);
       } catch (_) {
@@ -164,6 +158,7 @@ class ManageTasScreen extends HookConsumerWidget {
         return;
       }
       if (!context.mounted || !ownsAction()) return;
+      ref.invalidate(teachingAssignmentsProvider);
       ref.invalidate(professorProfileProvider);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -178,9 +173,12 @@ class ManageTasScreen extends HookConsumerWidget {
     BuildContext context,
     WidgetRef ownerRef,
     List<TeachingAssistant> currentTAs,
-    ProfessorProfile? profile,
   ) {
-    if (!ownerRef.read(authControllerProvider).isReady) return;
+    if (!ownerRef
+        .read(authControllerProvider)
+        .hasPermission(RolePermission.manageTAs)) {
+      return;
+    }
     final selectedCourseId = courseId;
     if (selectedCourseId == null) return;
     final ownerContext = context;
@@ -227,7 +225,9 @@ class ManageTasScreen extends HookConsumerWidget {
           bool ownsAction() =>
               ownerContext.mounted &&
               context.mounted &&
-              ref.read(authControllerProvider).isReady &&
+              ref
+                  .read(authControllerProvider)
+                  .hasPermission(RolePermission.manageTAs) &&
               ref.read(authenticatedUiScopeProvider) == scope;
           final taAsync = ref.watch(availableTAsProvider);
           return ConstrainedBox(
@@ -308,8 +308,7 @@ class ManageTasScreen extends HookConsumerWidget {
                                 title: Text(ta.name),
                                 subtitle: Text(ta.email),
                                 trailing: TextButton(
-                                  onPressed:
-                                      profile == null || isSubmitting.value
+                                  onPressed: isSubmitting.value
                                       ? null
                                       : () async {
                                           if (isSubmitting.value ||
@@ -349,6 +348,9 @@ class ManageTasScreen extends HookConsumerWidget {
                                               !ownsAction()) {
                                             return;
                                           }
+                                          ref.invalidate(
+                                            teachingAssignmentsProvider,
+                                          );
                                           ref.invalidate(
                                             professorProfileProvider,
                                           );

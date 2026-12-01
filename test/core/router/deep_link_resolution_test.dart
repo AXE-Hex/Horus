@@ -53,6 +53,34 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+  testWidgets('TA manager preserves a verified course ID from the route', (
+    tester,
+  ) async {
+    const assignedCourseId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+    final backend = BackendFixture();
+    await pumpLink(tester, '/manage-tas?courseId=$assignedCourseId', backend);
+    final manager = tester.widget<ManageTasScreen>(
+      find.byType(ManageTasScreen),
+    );
+    expect(manager.courseId, assignedCourseId);
+    expect(backend.requests.single.pathSegments.last, 'teaching_assistants');
+    expect(
+      backend.requests.single.queryParameters['course_id'],
+      'eq.$assignedCourseId',
+    );
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'invalid TA course link is recoverable without fetching assignments',
+    (tester) async {
+      final backend = BackendFixture();
+      await pumpLink(tester, '/manage-tas?courseId=invalid', backend);
+      expect(find.byType(RouteArgumentRecoveryScreen), findsOneWidget);
+      expect(backend.requests, isEmpty);
+    },
+  );
+
   testWidgets('professor URL resolves its ID rather than current identity', (
     tester,
   ) async {

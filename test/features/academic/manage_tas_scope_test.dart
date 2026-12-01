@@ -94,7 +94,13 @@ void main() {
             child: ProviderScope(
               overrides: [
                 authControllerProvider.overrideWith(() => identity),
-                professorProfileProvider.overrideWith((ref) async => profile),
+                teachingAssignmentsProvider.overrideWith(
+                  (ref, courseId) async => profile.teachingAssistants
+                      .where(
+                        (ta) => courseId == null || ta.courseId == courseId,
+                      )
+                      .toList(),
+                ),
                 professorRepositoryProvider.overrideWithValue(
                   ProfessorRepository(client),
                 ),
@@ -103,7 +109,7 @@ void main() {
                 home: Consumer(
                   builder: (context, ref, child) {
                     ref.watch(authControllerProvider);
-                    return ManageTasScreen(profile: profile);
+                    return const ManageTasScreen();
                   },
                 ),
               ),
@@ -206,7 +212,11 @@ void main() {
           child: ProviderScope(
             overrides: [
               authControllerProvider.overrideWith(() => identity),
-              professorProfileProvider.overrideWith((ref) async => profile),
+              teachingAssignmentsProvider.overrideWith(
+                (ref, courseId) async => profile.teachingAssistants
+                    .where((ta) => courseId == null || ta.courseId == courseId)
+                    .toList(),
+              ),
               availableTAsProvider.overrideWith(
                 (ref) async => [
                   TeachingAssistant(
@@ -227,9 +237,7 @@ void main() {
                 ProfessorRepository(client),
               ),
             ],
-            child: MaterialApp(
-              home: ManageTasScreen(profile: profile, courseId: 'course-a'),
-            ),
+            child: MaterialApp(home: ManageTasScreen(courseId: 'course-a')),
           ),
         ),
       );

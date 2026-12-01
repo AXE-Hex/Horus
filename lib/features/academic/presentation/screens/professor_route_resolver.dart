@@ -7,12 +7,10 @@ import 'package:horus/core/router/route_data_screen.dart';
 import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
 import 'package:horus/features/academic/presentation/screens/manage_groups_screen.dart';
-import 'package:horus/features/academic/presentation/screens/manage_tas_screen.dart';
 import 'package:horus/features/academic/presentation/screens/professor_profile_screen.dart';
 
 enum ProfessorRouteDestination {
   profile('/professor-profile'),
-  tas('/manage-tas'),
   groups('/manage-groups');
 
   const ProfessorRouteDestination(this.path);
@@ -24,20 +22,14 @@ class ProfessorRouteResolver extends ConsumerWidget {
     super.key,
     required this.destination,
     this.professorId,
-    this.courseId,
   });
 
   final ProfessorRouteDestination destination;
   final String? professorId;
-  final String? courseId;
 
   Widget _screen(ProfessorProfile profile) => switch (destination) {
     ProfessorRouteDestination.profile => ProfessorProfileScreen(
       profile: profile,
-    ),
-    ProfessorRouteDestination.tas => ManageTasScreen(
-      profile: profile,
-      courseId: courseId,
     ),
     ProfessorRouteDestination.groups => ManageGroupsScreen(profile: profile),
   };

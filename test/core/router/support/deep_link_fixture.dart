@@ -67,6 +67,7 @@ AuthState fixtureAuth({String id = selfId, Set<String>? permissions}) =>
 
 class BackendFixture {
   int reads = 0;
+  final requests = <Uri>[];
   int messagingEligibilityChecks = 0;
   bool visible = true;
   bool fail = false;
@@ -82,6 +83,7 @@ class BackendFixture {
       );
     }
     reads++;
+    requests.add(request.url);
     if (fail) {
       return http.Response(
         jsonEncode({'code': '42501', 'message': 'private denied details'}),
