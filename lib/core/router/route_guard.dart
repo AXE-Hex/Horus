@@ -159,6 +159,7 @@ bool canAccessRoute(String path, Set<String> permissionCodes) {
 bool canAccessRouteForState(String path, AuthState authState) {
   if (!authState.hasRole) return false;
   if (path == '/support') return true;
+  if (authState.isGuestOnly) return false;
   if (path == '/digital-id') {
     final profile = authState.profile!;
     return authState.hasPermission(RolePermission.viewProfile) &&
@@ -193,7 +194,7 @@ bool canAccessRouteForState(String path, AuthState authState) {
 String resolveInitialDestination(AuthState authState) {
   if (!authState.isAuthenticated) return '/login';
   if (authState.isLoading) return '/splash';
-  if (!authState.hasRole) return '/access-pending';
+  if (!authState.hasRole || authState.isGuestOnly) return '/access-pending';
 
   if (canAccessRouteForState('/feed', authState)) return '/feed';
   // Teaching permissions open Course Workspace, but preserve the existing
@@ -268,7 +269,9 @@ String? redirectForAuthState(String requestedLocation, AuthState authState) {
 
   if (location == '/access-pending') {
     if (!authState.isAuthenticated) return '/login';
-    if (authState.isLoading || !authState.hasRole) return null;
+    if (authState.isLoading || !authState.hasRole || authState.isGuestOnly) {
+      return null;
+    }
     return resolveInitialDestination(authState);
   }
 

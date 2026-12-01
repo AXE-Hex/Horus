@@ -80,8 +80,11 @@ class AuthState {
   UserRole get role => profile?.primaryRole ?? UserRole.guest;
   bool get isStudent => role.isStudent;
   bool get isProfessor => role == UserRole.professor;
+  bool get isGuestOnly =>
+      hasRole && profile!.roles.every((role) => role == UserRole.guest);
+
   bool hasPermission(RolePermission permission) =>
-      hasRole && permissionCodes.contains(permission.code);
+      hasRole && !isGuestOnly && permissionCodes.contains(permission.code);
   bool get hasRole => phase == AuthPhase.ready;
 
   AuthState copyWith({

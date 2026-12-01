@@ -36,6 +36,48 @@ AuthState _authenticatedState({
 }
 
 void main() {
+  test('Guest accounts stay on public routes and the access gateway', () {
+    final guest = _authenticatedState(
+      roles: const [UserRole.guest],
+      permissions: {'profiles.read', 'courses.enroll', 'messaging.access'},
+    );
+
+    for (final path in [
+      ...routeCapabilities.keys.where(
+        (path) => path != '/access-pending' && path != '/support',
+      ),
+      '/courses/example/materials',
+      '/conversations/example',
+    ]) {
+      expect(canAccessRouteForState(path, guest), isFalse, reason: path);
+      expect(
+        redirectForAuthState(path, guest),
+        '/access-pending',
+        reason: path,
+      );
+    }
+    expect(guest.hasPermission(RolePermission.viewProfile), isFalse);
+    expect(redirectForAuthState('/welcome', guest), isNull);
+    expect(redirectForAuthState('/support', guest), isNull);
+    expect(redirectForAuthState('/access-pending', guest), isNull);
+    expect(
+      redirectForAuthState('/splash?returnTo=%2Fcourses', guest),
+      '/access-pending',
+    );
+    expect(redirectForAuthState('/welcome', AuthState()), isNull);
+    expect(redirectForAuthState('/courses', AuthState()), '/login');
+  });
+
+  test('a verified academic role can coexist with the Guest label', () {
+    final student = _authenticatedState(
+      roles: const [UserRole.guest, UserRole.regularStudent],
+      permissions: {'profiles.read'},
+    );
+    expect(student.isGuestOnly, isFalse);
+    expect(canAccessRouteForState('/home', student), isTrue);
+    expect(canAccessRouteForState('/manage-tas', student), isFalse);
+  });
+
   test(
     'student public-profile access never grants staff management routes',
     () {
