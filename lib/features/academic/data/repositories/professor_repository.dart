@@ -223,10 +223,13 @@ class ProfessorRepository extends BaseRepository {
     }
   }
 
-  Future<List<TeachingAssistant>> getAvailableTAs() async {
+  Future<List<TeachingAssistant>> getAvailableTAs({
+    required String collegeId,
+  }) async {
     final result = await client
         .from('profile_directory')
         .select('id, full_name, role_codes')
+        .eq('college_id', collegeId)
         .contains('role_codes', ['teaching_assistant']);
 
     return (result as List).map((row) {

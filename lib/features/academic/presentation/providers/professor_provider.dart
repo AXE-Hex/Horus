@@ -39,9 +39,18 @@ final teachingAssignmentsProvider = FutureProvider.autoDispose
 final availableTAsProvider = FutureProvider<List<TeachingAssistant>>((
   ref,
 ) async {
+  final scope = ref.watch(authenticatedUiScopeProvider);
   final auth = ref.watch(authControllerProvider);
-  if (!auth.hasPermission(RolePermission.manageTAs)) return const [];
-  return ref.watch(professorRepositoryProvider).getAvailableTAs();
+  final collegeId = auth.profile?.collegeId;
+  if (collegeId == null || !auth.hasPermission(RolePermission.manageTAs)) {
+    return const [];
+  }
+  final candidates = await ref
+      .watch(professorRepositoryProvider)
+      .getAvailableTAs(collegeId: collegeId);
+  return ref.mounted && ref.read(authenticatedUiScopeProvider) == scope
+      ? candidates
+      : const [];
 });
 
 final professorAverageRatingProvider = FutureProvider.family<double, String>((
