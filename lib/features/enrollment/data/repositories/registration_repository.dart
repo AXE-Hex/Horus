@@ -524,19 +524,18 @@ class RegistrationRepository {
       'conflict' => RegistrationFailure.conflict,
       _ => RegistrationFailure.unknown,
     };
-    final details = error.details;
-    DateTime? opensAt;
-    if (failure == RegistrationFailure.priorityWindowNotOpen &&
-        details is String) {
-      try {
-        final decoded = details.startsWith('{') ? jsonDecode(details) : null;
-        final json = decoded is Map ? Map<String, dynamic>.from(decoded) : null;
-        final value = json?['opens_at'];
-        if (value is String) opensAt = DateTime.parse(value).toUtc();
-      } catch (_) {
-        // A typed failure remains useful when optional display metadata is absent.
-      }
-    }
+    final details = switch (failure) {
+      RegistrationFailure.priorityWindowNotOpen ||
+      RegistrationFailure.belowMinimumCredits ||
+      RegistrationFailure.aboveMaximumCredits => _failureDetails(error.details),
+      _ => null,
+    };
+    final opensAtValue = details?['opens_at'];
+    final opensAt =
+        failure == RegistrationFailure.priorityWindowNotOpen &&
+            opensAtValue is String
+        ? DateTime.tryParse(opensAtValue)?.toUtc()
+        : null;
     final kind = switch (failure) {
       RegistrationFailure.unauthorized => AppErrorKind.unauthorized,
       RegistrationFailure.forbidden => AppErrorKind.forbidden,
@@ -560,13 +559,43 @@ class RegistrationRepository {
       failure: failure,
       kind: kind,
       code: 'REG-${failure.name.toUpperCase()}',
-      message: _safeFailureMessage(failure),
+      message: _safeFailureMessage(failure, details),
       opensAt: opensAt,
       cause: error,
     );
   }
 
-  String _safeFailureMessage(RegistrationFailure failure) {
+  Map<String, dynamic>? _failureDetails(Object? raw) {
+    if (raw is Map<String, dynamic>) return raw;
+    if (raw is! String) return null;
+    try {
+      final decoded = jsonDecode(raw);
+      return decoded is Map<String, dynamic> ? decoded : null;
+    } on FormatException {
+      return null;
+    }
+  }
+
+  String _safeFailureMessage(
+    RegistrationFailure failure,
+    Map<String, dynamic>? details,
+  ) {
+    final minimum = details?['minimum'];
+    final maximum = details?['maximum'];
+    if (failure == RegistrationFailure.belowMinimumCredits &&
+        minimum is int &&
+        minimum >= 0) {
+      return t.registration_failures.belowPolicyMinimum(
+        credits: minimum.toString(),
+      );
+    }
+    if (failure == RegistrationFailure.aboveMaximumCredits &&
+        maximum is int &&
+        maximum >= 0) {
+      return t.registration_failures.abovePolicyMaximum(
+        credits: maximum.toString(),
+      );
+    }
     final key = failure == RegistrationFailure.scheduleDataInvalid
         ? RegistrationFailure.scheduleConflict.name
         : failure.name;

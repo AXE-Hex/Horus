@@ -4802,8 +4802,14 @@ class TranslationsRegistrationFailuresEn {
 	/// en: 'A required prerequisite is not satisfied.'
 	String get prerequisiteMissing => 'A required prerequisite is not satisfied.';
 
-	/// en: 'Select at least 9 credit hours.'
-	String get belowMinimumCredits => 'Select at least 9 credit hours.';
+	/// en: 'The selected credits are below your minimum.'
+	String get belowMinimumCredits => 'The selected credits are below your minimum.';
+
+	/// en: 'Select at least ${credits} credit hours.'
+	String belowPolicyMinimum({required Object credits}) => 'Select at least ${credits} credit hours.';
+
+	/// en: 'Select no more than ${credits} credit hours.'
+	String abovePolicyMaximum({required Object credits}) => 'Select no more than ${credits} credit hours.';
 
 	/// en: 'The selected courses exceed your credit limit.'
 	String get aboveMaximumCredits => 'The selected courses exceed your credit limit.';
@@ -11634,7 +11640,9 @@ extension on Translations {
 			'registration_failures.registrationClosed' => 'Registration is closed.',
 			'registration_failures.priorityWindowNotOpen' => 'Priority registration has not opened yet.',
 			'registration_failures.prerequisiteMissing' => 'A required prerequisite is not satisfied.',
-			'registration_failures.belowMinimumCredits' => 'Select at least 9 credit hours.',
+			'registration_failures.belowMinimumCredits' => 'The selected credits are below your minimum.',
+			'registration_failures.belowPolicyMinimum' => ({required Object credits}) => 'Select at least ${credits} credit hours.',
+			'registration_failures.abovePolicyMaximum' => ({required Object credits}) => 'Select no more than ${credits} credit hours.',
 			'registration_failures.aboveMaximumCredits' => 'The selected courses exceed your credit limit.',
 			'registration_failures.sectionFull' => 'This section has no remaining seats.',
 			'registration_failures.groupMismatch' => 'The selected main group is no longer available.',

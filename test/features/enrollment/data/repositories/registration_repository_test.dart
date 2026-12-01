@@ -17,6 +17,66 @@ http.Response _response(http.Request request, String body) => http.Response(
 );
 
 void main() {
+  const rejections = [
+    (
+      'below_minimum_credits',
+      '{"minimum":5,"internal":"synthetic-private-detail"}',
+      RegistrationFailure.belowMinimumCredits,
+      'Select at least 5 credit hours.',
+    ),
+    (
+      'above_maximum_credits',
+      '{"maximum":21}',
+      RegistrationFailure.aboveMaximumCredits,
+      'Select no more than 21 credit hours.',
+    ),
+    (
+      'below_minimum_credits',
+      '{"minimum":"synthetic-private-detail"}',
+      RegistrationFailure.belowMinimumCredits,
+      'The selected credits are below your minimum.',
+    ),
+  ];
+  for (final (code, details, failure, message) in rejections) {
+    test(
+      'credit rejection presents only a validated bound ($message)',
+      () async {
+        await LocaleSettings.setLocale(AppLocale.en);
+        final client = SupabaseClient(
+          'http://localhost:54321',
+          'test-public-key',
+          httpClient: MockClient(
+            (request) async => http.Response(
+              jsonEncode({
+                'code': 'P0001',
+                'message': code,
+                'details': details,
+              }),
+              400,
+              request: request,
+              headers: {'content-type': 'application/json'},
+            ),
+          ),
+        );
+        addTearDown(client.dispose);
+
+        await expectLater(
+          RegistrationRepository(client).confirmStudentRegistration(
+            semesterId: 'semester-1',
+            groupId: 'group-1',
+            sectionId: 'section-1',
+            courseIds: ['course-1'],
+          ),
+          throwsA(
+            isA<RegistrationAppException>()
+                .having((error) => error.failure, 'failure', failure)
+                .having((error) => error.message, 'message', message),
+          ),
+        );
+      },
+    );
+  }
+
   const outcomes = {
     'registered': RegistrationConfirmationStatus.registered,
     'pending_payment': RegistrationConfirmationStatus.pendingPayment,

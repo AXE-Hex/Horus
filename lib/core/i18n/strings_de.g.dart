@@ -1937,7 +1937,9 @@ class _TranslationsRegistrationFailuresDe extends TranslationsRegistrationFailur
 	@override String get registrationClosed => 'Die Anmeldung ist geschlossen.';
 	@override String get priorityWindowNotOpen => 'Die bevorzugte Anmeldung hat noch nicht begonnen.';
 	@override String get prerequisiteMissing => 'Eine erforderliche Voraussetzung ist nicht erfüllt.';
-	@override String get belowMinimumCredits => 'Wählen Sie mindestens 9 Kreditstunden.';
+	@override String get belowMinimumCredits => 'Die gewählten Leistungspunkte liegen unter der zulässigen Untergrenze.';
+	@override String belowPolicyMinimum({required Object credits}) => 'Wählen Sie mindestens ${credits} Leistungspunkte.';
+	@override String abovePolicyMaximum({required Object credits}) => 'Wählen Sie höchstens ${credits} Leistungspunkte.';
 	@override String get aboveMaximumCredits => 'Die ausgewählten Kurse überschreiten Ihr Kreditlimit.';
 	@override String get sectionFull => 'In diesem Abschnitt sind keine Plätze mehr frei.';
 	@override String get groupMismatch => 'Die ausgewählte Hauptgruppe ist nicht mehr verfügbar.';
@@ -6966,7 +6968,9 @@ extension on TranslationsDe {
 			'registration_failures.registrationClosed' => 'Die Anmeldung ist geschlossen.',
 			'registration_failures.priorityWindowNotOpen' => 'Die bevorzugte Anmeldung hat noch nicht begonnen.',
 			'registration_failures.prerequisiteMissing' => 'Eine erforderliche Voraussetzung ist nicht erfüllt.',
-			'registration_failures.belowMinimumCredits' => 'Wählen Sie mindestens 9 Kreditstunden.',
+			'registration_failures.belowMinimumCredits' => 'Die gewählten Leistungspunkte liegen unter der zulässigen Untergrenze.',
+			'registration_failures.belowPolicyMinimum' => ({required Object credits}) => 'Wählen Sie mindestens ${credits} Leistungspunkte.',
+			'registration_failures.abovePolicyMaximum' => ({required Object credits}) => 'Wählen Sie höchstens ${credits} Leistungspunkte.',
 			'registration_failures.aboveMaximumCredits' => 'Die ausgewählten Kurse überschreiten Ihr Kreditlimit.',
 			'registration_failures.sectionFull' => 'In diesem Abschnitt sind keine Plätze mehr frei.',
 			'registration_failures.groupMismatch' => 'Die ausgewählte Hauptgruppe ist nicht mehr verfügbar.',

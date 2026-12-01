@@ -1937,7 +1937,9 @@ class _TranslationsRegistrationFailuresZh extends TranslationsRegistrationFailur
 	@override String get registrationClosed => '注册已关闭。';
 	@override String get priorityWindowNotOpen => '优先注册尚未开始。';
 	@override String get prerequisiteMissing => '未满足必需的先修条件。';
-	@override String get belowMinimumCredits => '请至少选择9个学分。';
+	@override String get belowMinimumCredits => '已选学分低于规定的最低学分。';
+	@override String belowPolicyMinimum({required Object credits}) => '请至少选择 ${credits} 个学分。';
+	@override String abovePolicyMaximum({required Object credits}) => '最多可选 ${credits} 个学分。';
 	@override String get aboveMaximumCredits => '所选课程超过您的学分上限。';
 	@override String get sectionFull => '该班次已无剩余名额。';
 	@override String get groupMismatch => '所选主组已不可用。';
@@ -6966,7 +6968,9 @@ extension on TranslationsZh {
 			'registration_failures.registrationClosed' => '注册已关闭。',
 			'registration_failures.priorityWindowNotOpen' => '优先注册尚未开始。',
 			'registration_failures.prerequisiteMissing' => '未满足必需的先修条件。',
-			'registration_failures.belowMinimumCredits' => '请至少选择9个学分。',
+			'registration_failures.belowMinimumCredits' => '已选学分低于规定的最低学分。',
+			'registration_failures.belowPolicyMinimum' => ({required Object credits}) => '请至少选择 ${credits} 个学分。',
+			'registration_failures.abovePolicyMaximum' => ({required Object credits}) => '最多可选 ${credits} 个学分。',
 			'registration_failures.aboveMaximumCredits' => '所选课程超过您的学分上限。',
 			'registration_failures.sectionFull' => '该班次已无剩余名额。',
 			'registration_failures.groupMismatch' => '所选主组已不可用。',

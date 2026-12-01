@@ -1937,7 +1937,9 @@ class _TranslationsRegistrationFailuresAr extends TranslationsRegistrationFailur
 	@override String get registrationClosed => 'التسجيل مغلق.';
 	@override String get priorityWindowNotOpen => 'لم يبدأ التسجيل ذي الأولوية بعد.';
 	@override String get prerequisiteMissing => 'لم يتحقق متطلب سابق مطلوب.';
-	@override String get belowMinimumCredits => 'اختر 9 ساعات معتمدة على الأقل.';
+	@override String get belowMinimumCredits => 'الساعات المختارة أقل من الحد الأدنى المسموح.';
+	@override String belowPolicyMinimum({required Object credits}) => 'اختر ما لا يقل عن ${credits} من الساعات المعتمدة.';
+	@override String abovePolicyMaximum({required Object credits}) => 'لا تختر أكثر من ${credits} من الساعات المعتمدة.';
 	@override String get aboveMaximumCredits => 'تتجاوز المقررات المختارة الحد المسموح لساعاتك المعتمدة.';
 	@override String get sectionFull => 'لا توجد أماكن متبقية في هذه الشعبة.';
 	@override String get groupMismatch => 'المجموعة الرئيسية المختارة لم تعد متاحة.';
@@ -6966,7 +6968,9 @@ extension on TranslationsAr {
 			'registration_failures.registrationClosed' => 'التسجيل مغلق.',
 			'registration_failures.priorityWindowNotOpen' => 'لم يبدأ التسجيل ذي الأولوية بعد.',
 			'registration_failures.prerequisiteMissing' => 'لم يتحقق متطلب سابق مطلوب.',
-			'registration_failures.belowMinimumCredits' => 'اختر 9 ساعات معتمدة على الأقل.',
+			'registration_failures.belowMinimumCredits' => 'الساعات المختارة أقل من الحد الأدنى المسموح.',
+			'registration_failures.belowPolicyMinimum' => ({required Object credits}) => 'اختر ما لا يقل عن ${credits} من الساعات المعتمدة.',
+			'registration_failures.abovePolicyMaximum' => ({required Object credits}) => 'لا تختر أكثر من ${credits} من الساعات المعتمدة.',
 			'registration_failures.aboveMaximumCredits' => 'تتجاوز المقررات المختارة الحد المسموح لساعاتك المعتمدة.',
 			'registration_failures.sectionFull' => 'لا توجد أماكن متبقية في هذه الشعبة.',
 			'registration_failures.groupMismatch' => 'المجموعة الرئيسية المختارة لم تعد متاحة.',
