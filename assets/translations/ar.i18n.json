@@ -2155,6 +2155,8 @@
       "invoice_amount": "${value} ج.م.",
       "student_identifier": "الرقم: ${value}",
       "balance_amount": "${value} ج.م.",
+      "registration_window_date_time": "${date}، ${time}",
+      "registration_opens_in": "يفتح التسجيل بعد ${value}",
       "priority_opens_in": "يفتح التسجيل ذو الأولوية بعد ${value}",
       "remaining_seats": "${value} مقعدًا متاحًا",
       "selected_credits": "الساعات المختارة: ${value1} من ${value2} (الحد الأدنى ${minimum})",

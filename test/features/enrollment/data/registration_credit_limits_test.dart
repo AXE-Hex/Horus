@@ -45,6 +45,7 @@ void main() {
 
   test('servers with no policy fields retain legacy behavior', () {
     final legacy = status({});
+    expect(legacy.priorityApplies, isTrue);
     expect(legacy.canConfirm, isTrue);
     expect(legacy.maximumCredits, 12);
     expect(legacy.allowsCreditLoad(8), isFalse);

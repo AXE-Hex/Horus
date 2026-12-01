@@ -2984,6 +2984,8 @@ class _TranslationsUiFormatsAr extends TranslationsUiFormatsEn {
 	@override String invoice_amount({required Object value}) => '${value} ج.م.';
 	@override String student_identifier({required Object value}) => 'الرقم: ${value}';
 	@override String balance_amount({required Object value}) => '${value} ج.م.';
+	@override String registration_window_date_time({required Object date, required Object time}) => '${date}، ${time}';
+	@override String registration_opens_in({required Object value}) => 'يفتح التسجيل بعد ${value}';
 	@override String priority_opens_in({required Object value}) => 'يفتح التسجيل ذو الأولوية بعد ${value}';
 	@override String remaining_seats({required Object value}) => '${value} مقعدًا متاحًا';
 	@override String selected_credits({required Object value1, required Object value2, required Object minimum}) => 'الساعات المختارة: ${value1} من ${value2} (الحد الأدنى ${minimum})';
@@ -6521,6 +6523,8 @@ extension on TranslationsAr {
 			'ui.formats.invoice_amount' => ({required Object value}) => '${value} ج.م.',
 			'ui.formats.student_identifier' => ({required Object value}) => 'الرقم: ${value}',
 			'ui.formats.balance_amount' => ({required Object value}) => '${value} ج.م.',
+			'ui.formats.registration_window_date_time' => ({required Object date, required Object time}) => '${date}، ${time}',
+			'ui.formats.registration_opens_in' => ({required Object value}) => 'يفتح التسجيل بعد ${value}',
 			'ui.formats.priority_opens_in' => ({required Object value}) => 'يفتح التسجيل ذو الأولوية بعد ${value}',
 			'ui.formats.remaining_seats' => ({required Object value}) => '${value} مقعدًا متاحًا',
 			'ui.formats.selected_credits' => ({required Object value1, required Object value2, required Object minimum}) => 'الساعات المختارة: ${value1} من ${value2} (الحد الأدنى ${minimum})',
@@ -6585,10 +6589,10 @@ extension on TranslationsAr {
 			'reference_copy.colleges.pharmacy.about.goals_en.1' => 'Support drug research projects',
 			'reference_copy.colleges.pharmacy.about.goals_en.2' => 'Achieve international academic standards',
 			'reference_copy.colleges.pharmacy.departments_ar.0' => 'قسم الكيمياء الصيدلية',
-			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
-			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
+			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
 			'reference_copy.colleges.pharmacy.departments_en.0' => 'Pharmaceutical Chemistry',
 			'reference_copy.colleges.pharmacy.departments_en.1' => 'Pharmacognosy',
 			'reference_copy.colleges.pharmacy.departments_en.2' => 'Clinical Pharmacy',

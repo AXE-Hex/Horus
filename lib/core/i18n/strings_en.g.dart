@@ -7093,6 +7093,12 @@ class TranslationsUiFormatsEn {
 	/// en: '${value} EGP'
 	String balance_amount({required Object value}) => '${value} EGP';
 
+	/// en: '${date}, ${time}'
+	String registration_window_date_time({required Object date, required Object time}) => '${date}, ${time}';
+
+	/// en: 'Registration opens in ${value}'
+	String registration_opens_in({required Object value}) => 'Registration opens in ${value}';
+
 	/// en: 'Priority registration opens in ${value}'
 	String priority_opens_in({required Object value}) => 'Priority registration opens in ${value}';
 
@@ -11185,6 +11191,8 @@ extension on Translations {
 			'ui.formats.invoice_amount' => ({required Object value}) => '${value} EGP',
 			'ui.formats.student_identifier' => ({required Object value}) => 'ID: ${value}',
 			'ui.formats.balance_amount' => ({required Object value}) => '${value} EGP',
+			'ui.formats.registration_window_date_time' => ({required Object date, required Object time}) => '${date}, ${time}',
+			'ui.formats.registration_opens_in' => ({required Object value}) => 'Registration opens in ${value}',
 			'ui.formats.priority_opens_in' => ({required Object value}) => 'Priority registration opens in ${value}',
 			'ui.formats.remaining_seats' => ({required Object value}) => '${value} seats remaining',
 			'ui.formats.selected_credits' => ({required Object value1, required Object value2, required Object minimum}) => 'Selected credits: ${value1} / ${value2} (minimum ${minimum})',
@@ -11249,10 +11257,10 @@ extension on Translations {
 			'reference_copy.colleges.pharmacy.about.goals_en.1' => 'Support drug research projects',
 			'reference_copy.colleges.pharmacy.about.goals_en.2' => 'Achieve international academic standards',
 			'reference_copy.colleges.pharmacy.departments_ar.0' => 'قسم الكيمياء الصيدلية',
-			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
-			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
+			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
 			'reference_copy.colleges.pharmacy.departments_en.0' => 'Pharmaceutical Chemistry',
 			'reference_copy.colleges.pharmacy.departments_en.1' => 'Pharmacognosy',
 			'reference_copy.colleges.pharmacy.departments_en.2' => 'Clinical Pharmacy',

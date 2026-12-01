@@ -76,6 +76,7 @@ class RegistrationWindowStatus {
     required this.status,
     this.cumulativeGpa,
     this.hasOfficialGpa,
+    this.priorityApplies = true,
     this.priorityTier,
     this.priorityOpensAt,
     this.registrationClosesAt,
@@ -88,6 +89,7 @@ class RegistrationWindowStatus {
   final String status;
   final double? cumulativeGpa;
   final bool? hasOfficialGpa;
+  final bool priorityApplies;
   final int? priorityTier;
   final DateTime? priorityOpensAt;
   final DateTime? registrationClosesAt;
@@ -136,6 +138,7 @@ class RegistrationWindowStatus {
       status: json['status'] as String,
       cumulativeGpa: (json['cumulative_gpa'] as num?)?.toDouble(),
       hasOfficialGpa: json['has_official_gpa'] as bool?,
+      priorityApplies: row.boolOr('priority_applies', true),
       priorityTier: (json['priority_tier'] as num?)?.toInt(),
       priorityOpensAt: date('priority_opens_at'),
       registrationClosesAt: date('registration_closes_at'),

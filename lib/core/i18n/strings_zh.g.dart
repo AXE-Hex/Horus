@@ -2984,6 +2984,8 @@ class _TranslationsUiFormatsZh extends TranslationsUiFormatsEn {
 	@override String invoice_amount({required Object value}) => '${value} 埃镑';
 	@override String student_identifier({required Object value}) => '编号：${value}';
 	@override String balance_amount({required Object value}) => '${value} 埃镑';
+	@override String registration_window_date_time({required Object date, required Object time}) => '${date} ${time}';
+	@override String registration_opens_in({required Object value}) => '注册将在 ${value} 后开放';
 	@override String priority_opens_in({required Object value}) => '优先注册将在 ${value} 后开放';
 	@override String remaining_seats({required Object value}) => '剩余 ${value} 个名额';
 	@override String selected_credits({required Object value1, required Object value2, required Object minimum}) => '已选学分：${value1} / ${value2}（最低 ${minimum}）';
@@ -6521,6 +6523,8 @@ extension on TranslationsZh {
 			'ui.formats.invoice_amount' => ({required Object value}) => '${value} 埃镑',
 			'ui.formats.student_identifier' => ({required Object value}) => '编号：${value}',
 			'ui.formats.balance_amount' => ({required Object value}) => '${value} 埃镑',
+			'ui.formats.registration_window_date_time' => ({required Object date, required Object time}) => '${date} ${time}',
+			'ui.formats.registration_opens_in' => ({required Object value}) => '注册将在 ${value} 后开放',
 			'ui.formats.priority_opens_in' => ({required Object value}) => '优先注册将在 ${value} 后开放',
 			'ui.formats.remaining_seats' => ({required Object value}) => '剩余 ${value} 个名额',
 			'ui.formats.selected_credits' => ({required Object value1, required Object value2, required Object minimum}) => '已选学分：${value1} / ${value2}（最低 ${minimum}）',
@@ -6585,10 +6589,10 @@ extension on TranslationsZh {
 			'reference_copy.colleges.pharmacy.about.goals_en.1' => 'Support drug research projects',
 			'reference_copy.colleges.pharmacy.about.goals_en.2' => 'Achieve international academic standards',
 			'reference_copy.colleges.pharmacy.departments_ar.0' => 'قسم الكيمياء الصيدلية',
-			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
-			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
+			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
 			'reference_copy.colleges.pharmacy.departments_en.0' => 'Pharmaceutical Chemistry',
 			'reference_copy.colleges.pharmacy.departments_en.1' => 'Pharmacognosy',
 			'reference_copy.colleges.pharmacy.departments_en.2' => 'Clinical Pharmacy',

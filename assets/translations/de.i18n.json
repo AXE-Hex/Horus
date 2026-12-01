@@ -2155,6 +2155,8 @@
       "invoice_amount": "${value} EGP",
       "student_identifier": "ID: ${value}",
       "balance_amount": "${value} EGP",
+      "registration_window_date_time": "${date}, ${time}",
+      "registration_opens_in": "Die Registrierung öffnet in ${value}",
       "priority_opens_in": "Die Prioritätsregistrierung öffnet in ${value}",
       "remaining_seats": "${value} Plätze verbleibend",
       "selected_credits": "Gewählte Leistungspunkte: ${value1} / ${value2} (mindestens ${minimum})",

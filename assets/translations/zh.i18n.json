@@ -2155,6 +2155,8 @@
       "invoice_amount": "${value} 埃镑",
       "student_identifier": "编号：${value}",
       "balance_amount": "${value} 埃镑",
+      "registration_window_date_time": "${date} ${time}",
+      "registration_opens_in": "注册将在 ${value} 后开放",
       "priority_opens_in": "优先注册将在 ${value} 后开放",
       "remaining_seats": "剩余 ${value} 个名额",
       "selected_credits": "已选学分：${value1} / ${value2}（最低 ${minimum}）",

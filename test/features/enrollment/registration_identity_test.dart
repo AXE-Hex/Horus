@@ -166,6 +166,61 @@ class _RegistrationHarness {
 }
 
 void main() {
+  for (final priorityApplies in [false, true]) {
+    testWidgets(
+      'registration countdown respects server priority policy ($priorityApplies)',
+      (tester) async {
+        final harness = _RegistrationHarness();
+        harness.statusResponse = (request) async => harness.response(request, {
+          'semester_id': 'term',
+          'server_now': '2026-01-01T00:00:00Z',
+          'status': 'priority_not_open',
+          'priority_applies': priorityApplies,
+          'priority_tier': priorityApplies ? 4 : null,
+          'priority_opens_at': '2026-01-01T01:00:00Z',
+          'registration_closes_at': '2026-01-02T02:00:00Z',
+          'min_credits': 9,
+          'max_credits': 18,
+        });
+        await harness.open(tester);
+        await harness.settle(tester);
+
+        expect(
+          find.textContaining('Priority registration opens in'),
+          priorityApplies ? findsOneWidget : findsNothing,
+        );
+        expect(
+          find.textContaining('Registration opens in'),
+          priorityApplies ? findsNothing : findsOneWidget,
+        );
+        expect(
+          find.text(t.ui.registration.priority_tier),
+          priorityApplies ? findsOneWidget : findsNothing,
+        );
+        final context = tester.element(find.text(t.ui.registration.opens));
+        for (final utc in [
+          DateTime.utc(2026, 1, 1, 1),
+          DateTime.utc(2026, 1, 2, 2),
+        ]) {
+          final local = utc.toLocal();
+          expect(
+            find.text(
+              t.ui.formats.registration_window_date_time(
+                date: MaterialLocalizations.of(
+                  context,
+                ).formatCompactDate(local),
+                time: TimeOfDay.fromDateTime(local).format(context),
+              ),
+            ),
+            findsOneWidget,
+          );
+        }
+        expect(tester.takeException(), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+    );
+  }
+
   testWidgets(
     'pending tuition status is recovered from the server on opening',
     (tester) async {

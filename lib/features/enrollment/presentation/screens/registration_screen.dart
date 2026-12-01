@@ -448,9 +448,10 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
       return t.ui.registration.registration_closed;
     }
     if (!_priorityOpen) {
-      return t.ui.formats.priority_opens_in(
-        value: (_remaining(status.priorityOpensAt)).toString(),
-      );
+      final remaining = _remaining(status.priorityOpensAt);
+      return status.priorityApplies
+          ? t.ui.formats.priority_opens_in(value: remaining)
+          : t.ui.formats.registration_opens_in(value: remaining);
     }
     return t.ui.registration.registration_open;
   }
@@ -645,10 +646,12 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Text(
-              t
-                  .ui
-                  .registration
-                  .confirmation_is_locked_until_the_server_authorized_priority_window,
+              status.priorityApplies && status.status == 'priority_not_open'
+                  ? t
+                        .ui
+                        .registration
+                        .confirmation_is_locked_until_the_server_authorized_priority_window
+                  : _windowLabel(),
               textAlign: TextAlign.center,
               style: TextStyle(color: fg.withValues(alpha: .65)),
             ),
@@ -798,11 +801,18 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
     );
   }
 
+  String _formatWindowDateTime(DateTime? timestamp) {
+    if (timestamp == null) return '—';
+    final local = timestamp.toLocal();
+    return t.ui.formats.registration_window_date_time(
+      date: MaterialLocalizations.of(context).formatCompactDate(local),
+      time: TimeOfDay.fromDateTime(local).format(context),
+    );
+  }
+
   Widget _statusCard(bool isGlass, Color foreground) {
     final status = _status;
     final open = status?.maximumCredits != null && _priorityOpen;
-    final end = status?.registrationClosesAt?.toLocal();
-    final start = status?.priorityOpensAt?.toLocal();
     final stateColor = open
         ? HorusSemanticColors.of(context).success
         : AppColors.gold500;
@@ -840,25 +850,24 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
                     t.ui.registration.pending_publication,
                 foreground,
               ),
-              _compactLine(
-                t.ui.registration.priority_tier,
-                status?.priorityTier == null
-                    ? '—'
-                    : t.ui.formats.priority_tier(
-                        value: (status!.priorityTier).toString(),
-                      ),
-                foreground,
-              ),
+              if (status?.priorityApplies != false)
+                _compactLine(
+                  t.ui.registration.priority_tier,
+                  status?.priorityTier == null
+                      ? '—'
+                      : t.ui.formats.priority_tier(
+                          value: (status!.priorityTier).toString(),
+                        ),
+                  foreground,
+                ),
               _compactLine(
                 t.ui.registration.opens,
-                start == null
-                    ? '—'
-                    : TimeOfDay.fromDateTime(start).format(context),
+                _formatWindowDateTime(status?.priorityOpensAt),
                 foreground,
               ),
               _compactLine(
                 t.ui.registration.closes,
-                end == null ? '—' : TimeOfDay.fromDateTime(end).format(context),
+                _formatWindowDateTime(status?.registrationClosesAt),
                 foreground,
               ),
             ],
