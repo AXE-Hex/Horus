@@ -573,6 +573,7 @@
     "material_replace_file": "استبدال الملف",
     "material_replace_help": "اختر ملفًا بالتنسيق نفسه. ينتقل الإصدار السابق إلى الأرشيف بعد التحقق.",
     "material_replace_same_format": "اختر ملفًا بديلًا بالتنسيق نفسه.",
+    "material_replace_video_pending": "استأنف نقل الفيديو الآخر في هذا المجلد أو ألغِه قبل اختيار بديل.",
     "material_restore_folder": "استعادة المجلد",
     "material_delete_notice": "حذف هذا الملف من مواد المقرر والأرشيف؟",
     "material_assign_audience": "تعيين الجمهور",

@@ -429,6 +429,7 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get material_replace_file => 'Datei ersetzen';
 	@override String get material_replace_help => 'Wählen Sie eine Datei im gleichen Format. Die vorherige Version wird nach der Prüfung ins Archiv verschoben.';
 	@override String get material_replace_same_format => 'Wählen Sie eine Ersatzdatei im gleichen Format.';
+	@override String get material_replace_video_pending => 'Setze zuerst die andere Videoübertragung in diesem Ordner fort oder verwirf sie.';
 	@override String get material_restore_folder => 'Ordner wiederherstellen';
 	@override String get material_delete_notice => 'Diese Datei aus den Kursmaterialien und dem Archiv löschen?';
 	@override String get material_assign_audience => 'Zielgruppe zuweisen';
@@ -4961,6 +4962,7 @@ extension on TranslationsDe {
 			'course_workspace.material_replace_file' => 'Datei ersetzen',
 			'course_workspace.material_replace_help' => 'Wählen Sie eine Datei im gleichen Format. Die vorherige Version wird nach der Prüfung ins Archiv verschoben.',
 			'course_workspace.material_replace_same_format' => 'Wählen Sie eine Ersatzdatei im gleichen Format.',
+			'course_workspace.material_replace_video_pending' => 'Setze zuerst die andere Videoübertragung in diesem Ordner fort oder verwirf sie.',
 			'course_workspace.material_restore_folder' => 'Ordner wiederherstellen',
 			'course_workspace.material_delete_notice' => 'Diese Datei aus den Kursmaterialien und dem Archiv löschen?',
 			'course_workspace.material_assign_audience' => 'Zielgruppe zuweisen',
@@ -5037,9 +5039,9 @@ extension on TranslationsDe {
 			'course_workspace.draft_image_format_error' => 'Wählen Sie ein gültiges PNG-, JPEG- oder statisches WebP-Bild aus.',
 			'course_workspace.folder_save_failed' => 'Der Ordner konnte nicht erstellt werden. Prüfen Sie den Namen und versuchen Sie es erneut.',
 			'course_workspace.preview_image' => 'Bildvorschau',
-			'course_workspace.preview_pdf' => 'PDF-Vorschau',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.preview_pdf' => 'PDF-Vorschau',
 			'course_workspace.pdf_preview_error' => 'Die PDF-Datei konnte nicht geöffnet werden.',
 			'course_workspace.pdf_go_to_page' => 'Zur Seite wechseln',
 			'course_workspace.pdf_search' => 'PDF durchsuchen',
@@ -5551,9 +5553,9 @@ extension on TranslationsDe {
 			'academic.midterm_exam' => 'Zwischenprüfung',
 			'academic.mins' => 'Min',
 			'academic.next_exam_in' => 'Nächste Prüfung in',
-			'academic.network_security' => 'Netzwerksicherheit',
 			_ => null,
 		} ?? switch (path) {
+			'academic.network_security' => 'Netzwerksicherheit',
 			'academic.no_available_tas_currently' => 'Derzeit sind keine TAs verfügbar',
 			'academic.no_exams_on_this_day' => 'An diesem Tag finden keine Prüfungen statt',
 			'academic.no_tas_assigned_yet' => 'Noch keine TAs zugewiesen',
@@ -6065,9 +6067,9 @@ extension on TranslationsDe {
 			'extracted.unban_user_fullname' => ({required Object user_fullName}) => '${user_fullName}entsperren?',
 			'extracted.unban_user' => 'Benutzer entsperren',
 			'extracted.tag_removed' => 'Tag entfernt',
-			'extracted.verify_user_fullname' => ({required Object user_fullName}) => 'Überprüfen Sie${user_fullName}',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.verify_user_fullname' => ({required Object user_fullName}) => 'Überprüfen Sie${user_fullName}',
 			'extracted.warning_level_set_to_level' => ({required Object level}) => 'Warnstufe auf ${level}',
 			'extracted.permanent_delete' => 'Dauerhafte Löschung',
 			'extracted.exceeding' => 'Überschreiten',
@@ -6579,9 +6581,9 @@ extension on TranslationsDe {
 			'reference_copy.colleges.engineering.name_en' => 'Faculty of Engineering',
 			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
 			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
-			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
 			'reference_copy.colleges.engineering.about.vision_ar' => 'الريادة في الابتكار والحلول الهندسية المستدامة.',
 			'reference_copy.colleges.engineering.about.vision_en' => 'Leadership in innovation and sustainable engineering solutions.',
 			'reference_copy.colleges.engineering.about.mission_ar' => 'تخريج مهندسين قادرين على محاكاة احتياجات الثورة الصناعية الرابعة.',

@@ -238,6 +238,7 @@ class _CourseMaterialFileTileState
     final replacementKind = switch (file.mime) {
       _ when image => CourseDraftUploadKind.image,
       'application/pdf' => CourseDraftUploadKind.pdf,
+      'video/mp4' => CourseDraftUploadKind.video,
       _ when text != null => CourseDraftUploadKind.text,
       _ => null,
     };

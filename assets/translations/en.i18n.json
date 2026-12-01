@@ -573,6 +573,7 @@
     "material_replace_file": "Replace file",
     "material_replace_help": "Choose a file in the same format. The previous version moves to the archive after verification.",
     "material_replace_same_format": "Choose a replacement in the same format.",
+    "material_replace_video_pending": "Resume or discard the other video transfer in this folder before choosing a replacement.",
     "material_restore_folder": "Restore folder",
     "material_delete_notice": "Delete this file from course materials and the archive?",
     "material_assign_audience": "Assign audience",

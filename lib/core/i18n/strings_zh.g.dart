@@ -429,6 +429,7 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get material_replace_file => '替换文件';
 	@override String get material_replace_help => '选择格式相同的文件。验证完成后，原版本将移至存档。';
 	@override String get material_replace_same_format => '请选择格式相同的替换文件。';
+	@override String get material_replace_video_pending => '请选择继续或放弃此文件夹中另一项视频传输，然后再选择替换文件。';
 	@override String get material_restore_folder => '恢复文件夹';
 	@override String get material_delete_notice => '从课程资料和存档中删除此文件吗？';
 	@override String get material_assign_audience => '指定受众';
@@ -4961,6 +4962,7 @@ extension on TranslationsZh {
 			'course_workspace.material_replace_file' => '替换文件',
 			'course_workspace.material_replace_help' => '选择格式相同的文件。验证完成后，原版本将移至存档。',
 			'course_workspace.material_replace_same_format' => '请选择格式相同的替换文件。',
+			'course_workspace.material_replace_video_pending' => '请选择继续或放弃此文件夹中另一项视频传输，然后再选择替换文件。',
 			'course_workspace.material_restore_folder' => '恢复文件夹',
 			'course_workspace.material_delete_notice' => '从课程资料和存档中删除此文件吗？',
 			'course_workspace.material_assign_audience' => '指定受众',
@@ -5037,9 +5039,9 @@ extension on TranslationsZh {
 			'course_workspace.draft_image_format_error' => '请选择有效的 PNG、JPEG 或静态 WebP 图像。',
 			'course_workspace.folder_save_failed' => '无法创建文件夹。请检查名称后重试。',
 			'course_workspace.preview_image' => '预览图片',
-			'course_workspace.preview_pdf' => '预览 PDF',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.preview_pdf' => '预览 PDF',
 			'course_workspace.pdf_preview_error' => '无法打开此 PDF。',
 			'course_workspace.pdf_go_to_page' => '前往页面',
 			'course_workspace.pdf_search' => '在 PDF 中搜索',
@@ -5551,9 +5553,9 @@ extension on TranslationsZh {
 			'academic.no_available_tas_currently' => '目前没有可用的助教',
 			'academic.no_exams_on_this_day' => '这一天没有考试',
 			'academic.midterm_exam' => '期中考试',
-			'academic.mins' => '分钟',
 			_ => null,
 		} ?? switch (path) {
+			'academic.mins' => '分钟',
 			'academic.mathematics' => '数学',
 			'academic.no_tas_assigned_yet' => '尚未分配 TA',
 			'academic.overall_attendance' => '整体出席率',
@@ -6065,9 +6067,9 @@ extension on TranslationsZh {
 			'extracted.tag_removed' => '标签已删除',
 			'extracted.unban_user' => '解封用户',
 			'extracted.ban_user_fullname_they_will_lose_system_' => ({required Object user_fullName}) => '禁止${user_fullName}？他们将失去系统访问权限。',
-			'extracted.identity_not_yet_verified' => '身份尚未验证',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.identity_not_yet_verified' => '身份尚未验证',
 			'extracted.user_identity_has_been_verified' => '用户身份已验证',
 			'extracted.remove_verification_from_user_fullname' => ({required Object user_fullName}) => '从${user_fullName}中删除验证？',
 			'extracted.institution' => '机构',
@@ -6579,9 +6581,9 @@ extension on TranslationsZh {
 			'reference_copy.colleges.engineering.name_en' => 'Faculty of Engineering',
 			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
 			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
-			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
 			'reference_copy.colleges.engineering.about.vision_ar' => 'الريادة في الابتكار والحلول الهندسية المستدامة.',
 			'reference_copy.colleges.engineering.about.vision_en' => 'Leadership in innovation and sustainable engineering solutions.',
 			'reference_copy.colleges.engineering.about.mission_ar' => 'تخريج مهندسين قادرين على محاكاة احتياجات الثورة الصناعية الرابعة.',

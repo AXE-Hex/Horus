@@ -74,6 +74,18 @@ class _CourseDraftUploadDialogState
       ? ref.read(academicDraftVideoTransfersProvider)[_destination]
       : null;
 
+  String? get _pendingPreviousFile {
+    final transfer = _transfer;
+    return transfer == null
+        ? _checkpoint?.previousFileId
+        : transfer.upload.previousFileId;
+  }
+
+  bool get _hasOtherVideo =>
+      widget.replacement != null &&
+      (_transfer != null || _checkpoint != null) &&
+      widget.replacement!.id != _pendingPreviousFile;
+
   DraftVideoCheckpointScope? get _checkpointScope {
     final (:userId, :context, revision: _) = widget.scope;
     if (userId == null || context == null) return null;
@@ -259,10 +271,12 @@ class _CourseDraftUploadDialogState
       owner: owner,
       checkpointScope: _checkpointScope,
       resume: checkpoint,
+      previousFileId: checkpoint?.previousFileId ?? widget.replacement?.id,
     );
   }
 
   Future<void> _uploadVideo() async {
+    if (_hasOtherVideo) return;
     final upload = _transfer?.upload ?? _prepareVideo();
     if (upload == null) return;
     final transfers = ref.read(academicDraftVideoTransfersProvider.notifier);
@@ -318,7 +332,7 @@ class _CourseDraftUploadDialogState
   }
 
   Future<void> _discardVideo() async {
-    if (!_ownsScope || _busy || _restoring) return;
+    if (!_ownsScope || _busy || _restoring || _hasOtherVideo) return;
     final transfer = _transfer;
     final upload = transfer?.upload;
     final checkpoint = _checkpoint;
@@ -414,11 +428,16 @@ class _CourseDraftUploadDialogState
         : null;
     final busy = _busy || (transfer?.active ?? false);
     final pending = transfer != null || _checkpoint != null;
+    final otherVideo = allowed && _video && _hasOtherVideo;
+    final replacement =
+        widget.replacement != null ||
+        transfer?.upload.previousFileId != null ||
+        (_video && _checkpoint?.previousFileId != null);
     return PopScope(
       canPop: !busy || !allowed,
       child: HorusDialog(
         title: Text(
-          widget.replacement != null
+          replacement
               ? t.course_workspace.material_replace_file
               : widget.audienceScoped
               ? t.course_workspace.upload_material
@@ -435,9 +454,11 @@ class _CourseDraftUploadDialogState
         ),
         content: SizedBox(
           width: 370,
-          child: allowed
-              ? _form(transfer, busy)
-              : Text(t.resource_errors.forbidden),
+          child: !allowed
+              ? Text(t.resource_errors.forbidden)
+              : otherVideo
+              ? Text(t.course_workspace.material_replace_video_pending)
+              : _form(transfer, busy, replacement),
         ),
         actions: [
           if (allowed && _video && _busy && !_finalizing && _pause != null)
@@ -451,12 +472,12 @@ class _CourseDraftUploadDialogState
                 : () => Navigator.of(context).pop(),
             child: Text(pending ? t.shared.close : t.shared.cancel),
           ),
-          if (allowed && !busy && !_restoring && pending)
+          if (allowed && !busy && !_restoring && pending && !otherVideo)
             TextButton(
               onPressed: _discardVideo,
               child: Text(t.course_workspace.draft_video_discard),
             ),
-          if (allowed)
+          if (allowed && !otherVideo)
             FilledButton(
               onPressed:
                   busy ||
@@ -477,7 +498,11 @@ class _CourseDraftUploadDialogState
     );
   }
 
-  Widget _form(AcademicDraftVideoTransfer? transfer, bool busy) {
+  Widget _form(
+    AcademicDraftVideoTransfer? transfer,
+    bool busy,
+    bool replacement,
+  ) {
     final upload = transfer?.upload;
     final target = upload?.target ?? _checkpoint?.target;
     final file = upload?.file ?? _picked?.file;
@@ -498,7 +523,7 @@ class _CourseDraftUploadDialogState
           onChanged: (value) => setState(() => _title = value),
           decoration: InputDecoration(labelText: t.academic.file_title),
         ),
-        if (widget.replacement != null) ...[
+        if (replacement) ...[
           const SizedBox(height: AppSpacing.sm),
           Text(t.course_workspace.material_replace_help),
         ],

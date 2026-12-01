@@ -515,6 +515,7 @@
     "material_replace_file": "Datei ersetzen",
     "material_replace_help": "Wählen Sie eine Datei im gleichen Format. Die vorherige Version wird nach der Prüfung ins Archiv verschoben.",
     "material_replace_same_format": "Wählen Sie eine Ersatzdatei im gleichen Format.",
+    "material_replace_video_pending": "Setze zuerst die andere Videoübertragung in diesem Ordner fort oder verwirf sie.",
     "material_restore_folder": "Ordner wiederherstellen",
     "material_delete_notice": "Diese Datei aus den Kursmaterialien und dem Archiv löschen?",
     "material_assign_audience": "Zielgruppe zuweisen",

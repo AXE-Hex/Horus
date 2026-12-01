@@ -515,6 +515,7 @@
     "material_replace_file": "替换文件",
     "material_replace_help": "选择格式相同的文件。验证完成后，原版本将移至存档。",
     "material_replace_same_format": "请选择格式相同的替换文件。",
+    "material_replace_video_pending": "请选择继续或放弃此文件夹中另一项视频传输，然后再选择替换文件。",
     "material_restore_folder": "恢复文件夹",
     "material_delete_notice": "从课程资料和存档中删除此文件吗？",
     "material_assign_audience": "指定受众",

@@ -36,10 +36,19 @@ class _BoundedSource extends XFile {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  for (final scenario in ['pause', 'lost acknowledgement', 'process restart']) {
+  for (final scenario in [
+    'pause',
+    'lost acknowledgement',
+    'process restart',
+    'replacement restart',
+  ]) {
     test('video resumes the same upload after $scenario', () async {
       final droppedResponse = scenario == 'lost acknowledgement';
-      final restart = scenario == 'process restart';
+      final replacement = scenario == 'replacement restart';
+      final restart = scenario == 'process restart' || replacement;
+      final previous = replacement
+          ? '77777777-7777-4777-8777-777777777777'
+          : null;
       const id = '33333333-3333-3333-3333-333333333333';
       const scope = (
         owner: owner,
@@ -59,12 +68,24 @@ void main() {
         byteCount: bytes.length,
         owner: owner,
         checkpointScope: scope,
+        previousFileId: previous,
       );
       var reservations = 0;
+      var replacements = 0;
       var verified = 0;
       final client = clientFor((request) async {
+        if (request.url.path.endsWith('/prepare_course_material_replacement')) {
+          expect(replacement, isTrue);
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          expect(body['p_previous_file_id'], previous);
+          expect(body['p_upload_id'], id);
+          expect(body['p_folder_id'], scope.folderId);
+          replacements++;
+          return response(request, false);
+        }
         if (request.url.path.endsWith('/reserve_academic_draft_upload')) {
           reservations++;
+          expect(replacements, replacement ? reservations : 0);
           final body = jsonDecode(request.body) as Map<String, dynamic>;
           expect(body['p_file_id'], id);
           expect(body['p_mime_type'], 'video/mp4');
@@ -155,6 +176,7 @@ void main() {
       if (restart) {
         final restored = await resumedRepository.pending(scope);
         expect(restored?.target, upload.target);
+        expect(restored?.previousFileId, previous);
         expect(
           await resumedRepository.pending((
             owner: 'different-account',
@@ -181,6 +203,7 @@ void main() {
               owner: owner,
               checkpointScope: scope,
               resume: restored,
+              previousFileId: restored.previousFileId,
             );
         final different = Uint8List.fromList(bytes)..[0] = 1;
         await expectLater(
@@ -206,6 +229,7 @@ void main() {
       );
       expect(starts, 1);
       expect(reservations, 2);
+      expect(replacements, replacement ? 2 : 0);
       expect(sentOffsets, [0, chunkBytes]);
       expect(verified, 1);
       expect(await resumedRepository.pending(scope), isNull);

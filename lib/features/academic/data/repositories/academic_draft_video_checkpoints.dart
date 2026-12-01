@@ -25,6 +25,7 @@ class DraftVideoCheckpoint {
     required this.digest,
     required this.location,
     required this.expiresAt,
+    this.previousFileId,
   });
 
   final AcademicDraftVideoTarget target;
@@ -32,6 +33,7 @@ class DraftVideoCheckpoint {
   final String digest;
   final Uri location;
   final DateTime expiresAt;
+  final String? previousFileId;
 
   String encode() => jsonEncode({
     'id': target.fileId,
@@ -40,6 +42,7 @@ class DraftVideoCheckpoint {
     'digest': digest,
     'location': location.toString(),
     'expires': expiresAt.millisecondsSinceEpoch,
+    if (previousFileId != null) 'previousFileId': previousFileId,
   });
 
   static DraftVideoCheckpoint? decode(
@@ -47,7 +50,8 @@ class DraftVideoCheckpoint {
     DraftVideoCheckpointScope scope,
   ) {
     try {
-      if (jsonDecode(source) case {
+      final decoded = jsonDecode(source);
+      if (decoded case {
         'id': final String id,
         'title': final String title,
         'size': final int size,
@@ -56,6 +60,13 @@ class DraftVideoCheckpoint {
         'expires': final int expires,
       }) {
         final uri = Uri.tryParse(location);
+        final previous = decoded['previousFileId'];
+        if (previous != null &&
+            (previous is! String ||
+                !_uuid.hasMatch(previous) ||
+                previous == id)) {
+          return null;
+        }
         if (size <= 0 ||
             size > 50 * 1024 * 1024 ||
             title.isEmpty ||
@@ -76,6 +87,7 @@ class DraftVideoCheckpoint {
           digest: digest,
           location: uri,
           expiresAt: DateTime.fromMillisecondsSinceEpoch(expires, isUtc: true),
+          previousFileId: previous as String?,
         );
       }
     } on FormatException {

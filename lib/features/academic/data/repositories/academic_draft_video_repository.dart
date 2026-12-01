@@ -42,6 +42,7 @@ class AcademicDraftVideoUpload {
     required this.byteCount,
     required this.owner,
     this.checkpointScope,
+    this.previousFileId,
     this.resume,
   });
 
@@ -51,6 +52,7 @@ class AcademicDraftVideoUpload {
   final String owner;
   final DraftVideoCheckpointScope? checkpointScope;
   final DraftVideoCheckpoint? resume;
+  final String? previousFileId;
   String? _digest;
   Uri? _location;
   bool _transferred = false;
@@ -111,6 +113,7 @@ class AcademicDraftVideoRepository {
         .toString();
     if (upload.resume case final checkpoint?) {
       if (checkpoint.target != upload.target ||
+          checkpoint.previousFileId != upload.previousFileId ||
           checkpoint.byteCount != upload.byteCount ||
           checkpoint.digest != upload._digest ||
           !_isUploadLocation(checkpoint.location)) {
@@ -120,6 +123,22 @@ class AcademicDraftVideoRepository {
     }
     checkScope();
     final target = upload.target;
+    if (upload.previousFileId case final previous?) {
+      final replacementComplete = await _client.rpc<bool>(
+        'prepare_course_material_replacement',
+        params: {
+          'p_course_id': target.courseId,
+          'p_folder_id': target.folderId,
+          'p_previous_file_id': previous,
+          'p_upload_id': target.fileId,
+        },
+      );
+      checkScope();
+      if (replacementComplete) {
+        await _clearCheckpoint(upload);
+        return;
+      }
+    }
     final ready = await _client.rpc<bool>(
       'reserve_academic_draft_upload',
       params: {
@@ -314,6 +333,7 @@ class AcademicDraftVideoRepository {
         scope,
         DraftVideoCheckpoint(
           target: upload.target,
+          previousFileId: upload.previousFileId,
           byteCount: upload.byteCount,
           digest: upload._digest!,
           location: location,
