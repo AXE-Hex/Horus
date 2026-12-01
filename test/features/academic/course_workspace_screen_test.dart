@@ -34,6 +34,27 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
       >[];
 
   @override
+  Future<List<CourseMaterialVersion>> listVersions({
+    required String courseId,
+    required String folderId,
+    required String fileId,
+    required int offset,
+  }) async {
+    expect(writable, isTrue);
+    expect(
+      (courseId, folderId, fileId, offset),
+      ('course-123', 'week-1', 'note-1', 0),
+    );
+    return [
+      (
+        id: 'prior-1',
+        title: 'Previous handout',
+        replacedAt: DateTime.utc(2026, 11, 30),
+      ),
+    ];
+  }
+
+  @override
   Future<bool> canAssignLegacyAudience({
     required String courseId,
     required String folderId,
@@ -621,6 +642,42 @@ void main() {
       title: 'Reading notes',
       mime: 'text/plain',
     ));
+  });
+
+  testWidgets('authorized owner opens the previous version list at 320px', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 760);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final materials = _FixtureMaterials(hasFolders: true, writable: true);
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      materials: materials,
+      renameRepository: _FixtureFileRepository(materials),
+    );
+    await tester.tap(find.text('Handouts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Week one'));
+    await tester.pumpAndSettle();
+    final fileActions = find.byTooltip(t.course_workspace.open_material);
+    final files = find.descendant(
+      of: find.byType(ListView).last,
+      matching: find.byType(Scrollable),
+    );
+    await tester.scrollUntilVisible(fileActions, 80, scrollable: files);
+    await tester.pumpAndSettle();
+    await tester.tap(fileActions.hitTestable());
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(
+      find.text(t.course_workspace.material_version_history),
+    );
+    await tester.tap(find.text(t.course_workspace.material_version_history));
+    await tester.pumpAndSettle();
+    expect(find.text('Previous handout'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('authorized direct file rename refreshes the current folder', (

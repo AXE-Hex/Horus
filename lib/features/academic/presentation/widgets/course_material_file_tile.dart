@@ -14,6 +14,7 @@ import 'package:horus/features/academic/presentation/widgets/course_draft_pdf_pr
 import 'package:horus/features/academic/presentation/widgets/course_draft_text_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
+import 'package:horus/features/academic/presentation/widgets/course_material_version_history_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_image_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_pdf_document.dart';
 import 'package:horus/features/academic/presentation/widgets/course_video_preview.dart';
@@ -59,6 +60,19 @@ class _CourseMaterialFileTileState
       ref
           .read(authControllerProvider)
           .hasPermission(RolePermission.uploadMaterials);
+
+  void _showVersionHistory(String folderId) {
+    if (!_ownsScope || _saving) return;
+    showHorusDialog<void>(
+      context: context,
+      builder: (_) => CourseMaterialVersionHistoryDialog(
+        courseId: courseId,
+        folderId: folderId,
+        fileId: file.id,
+        scope: scope,
+      ),
+    );
+  }
 
   Future<void> _rename(String folderId) async {
     if (!_ownsScope || _saving) return;
@@ -331,6 +345,9 @@ class _CourseMaterialFileTileState
         onReplace: folderId == null || replacementKind == null
             ? null
             : () => _replace(folderId, replacementKind),
+        onVersionHistory: folderId == null
+            ? null
+            : () => _showVersionHistory(folderId),
         onDelete: folderId == null ? null : () => _delete(folderId),
       ),
     );

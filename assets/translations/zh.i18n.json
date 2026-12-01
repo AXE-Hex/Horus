@@ -513,6 +513,8 @@
     "material_inherited_audience": "此文件夹继承其父文件夹的受众。",
     "material_restore_file": "恢复文件",
     "material_replace_file": "替换文件",
+    "material_version_history": "版本历史",
+    "material_no_previous_versions": "此文件没有早期版本。",
     "material_replace_help": "选择格式相同的文件。验证完成后，原版本将移至存档。",
     "material_replace_same_format": "请选择格式相同的替换文件。",
     "material_replace_video_pending": "请选择继续或放弃此文件夹中另一项视频传输，然后再选择替换文件。",

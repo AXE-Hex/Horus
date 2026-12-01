@@ -571,6 +571,8 @@
     "material_inherited_audience": "يرث هذا المجلد جمهور المجلد الأصل.",
     "material_restore_file": "استعادة الملف",
     "material_replace_file": "استبدال الملف",
+    "material_version_history": "سجل الإصدارات",
+    "material_no_previous_versions": "لا توجد إصدارات سابقة لهذا الملف.",
     "material_replace_help": "اختر ملفًا بالتنسيق نفسه. ينتقل الإصدار السابق إلى الأرشيف بعد التحقق.",
     "material_replace_same_format": "اختر ملفًا بديلًا بالتنسيق نفسه.",
     "material_replace_video_pending": "استأنف نقل الفيديو الآخر في هذا المجلد أو ألغِه قبل اختيار بديل.",

@@ -427,6 +427,8 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get material_inherited_audience => 'Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.';
 	@override String get material_restore_file => 'Datei wiederherstellen';
 	@override String get material_replace_file => 'Datei ersetzen';
+	@override String get material_version_history => 'Versionsverlauf';
+	@override String get material_no_previous_versions => 'Für diese Datei gibt es keine früheren Versionen.';
 	@override String get material_replace_help => 'Wählen Sie eine Datei im gleichen Format. Die vorherige Version wird nach der Prüfung ins Archiv verschoben.';
 	@override String get material_replace_same_format => 'Wählen Sie eine Ersatzdatei im gleichen Format.';
 	@override String get material_replace_video_pending => 'Setze zuerst die andere Videoübertragung in diesem Ordner fort oder verwirf sie.';
@@ -4960,6 +4962,8 @@ extension on TranslationsDe {
 			'course_workspace.material_inherited_audience' => 'Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.',
 			'course_workspace.material_restore_file' => 'Datei wiederherstellen',
 			'course_workspace.material_replace_file' => 'Datei ersetzen',
+			'course_workspace.material_version_history' => 'Versionsverlauf',
+			'course_workspace.material_no_previous_versions' => 'Für diese Datei gibt es keine früheren Versionen.',
 			'course_workspace.material_replace_help' => 'Wählen Sie eine Datei im gleichen Format. Die vorherige Version wird nach der Prüfung ins Archiv verschoben.',
 			'course_workspace.material_replace_same_format' => 'Wählen Sie eine Ersatzdatei im gleichen Format.',
 			'course_workspace.material_replace_video_pending' => 'Setze zuerst die andere Videoübertragung in diesem Ordner fort oder verwirf sie.',
@@ -5037,10 +5041,10 @@ extension on TranslationsDe {
 			'course_workspace.choose_draft_image' => 'PNG, JPEG oder statisches WebP auswählen',
 			'course_workspace.draft_image_size_error' => 'Wählen Sie ein Bild mit Inhalt und maximal 5 MB.',
 			'course_workspace.draft_image_format_error' => 'Wählen Sie ein gültiges PNG-, JPEG- oder statisches WebP-Bild aus.',
-			'course_workspace.folder_save_failed' => 'Der Ordner konnte nicht erstellt werden. Prüfen Sie den Namen und versuchen Sie es erneut.',
-			'course_workspace.preview_image' => 'Bildvorschau',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.folder_save_failed' => 'Der Ordner konnte nicht erstellt werden. Prüfen Sie den Namen und versuchen Sie es erneut.',
+			'course_workspace.preview_image' => 'Bildvorschau',
 			'course_workspace.preview_pdf' => 'PDF-Vorschau',
 			'course_workspace.pdf_preview_error' => 'Die PDF-Datei konnte nicht geöffnet werden.',
 			'course_workspace.pdf_go_to_page' => 'Zur Seite wechseln',
@@ -5551,10 +5555,10 @@ extension on TranslationsDe {
 			'academic.members' => 'Mitglieder',
 			'academic.messages' => 'Nachrichten',
 			'academic.midterm_exam' => 'Zwischenprüfung',
-			'academic.mins' => 'Min',
-			'academic.next_exam_in' => 'Nächste Prüfung in',
 			_ => null,
 		} ?? switch (path) {
+			'academic.mins' => 'Min',
+			'academic.next_exam_in' => 'Nächste Prüfung in',
 			'academic.network_security' => 'Netzwerksicherheit',
 			'academic.no_available_tas_currently' => 'Derzeit sind keine TAs verfügbar',
 			'academic.no_exams_on_this_day' => 'An diesem Tag finden keine Prüfungen statt',
@@ -6065,10 +6069,10 @@ extension on TranslationsDe {
 			'extracted.select_department' => 'Wählen Sie Abteilung aus',
 			'extracted.institution' => 'Institution',
 			'extracted.unban_user_fullname' => ({required Object user_fullName}) => '${user_fullName}entsperren?',
-			'extracted.unban_user' => 'Benutzer entsperren',
-			'extracted.tag_removed' => 'Tag entfernt',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.unban_user' => 'Benutzer entsperren',
+			'extracted.tag_removed' => 'Tag entfernt',
 			'extracted.verify_user_fullname' => ({required Object user_fullName}) => 'Überprüfen Sie${user_fullName}',
 			'extracted.warning_level_set_to_level' => ({required Object level}) => 'Warnstufe auf ${level}',
 			'extracted.permanent_delete' => 'Dauerhafte Löschung',
@@ -6579,10 +6583,10 @@ extension on TranslationsDe {
 			'reference_copy.colleges.pharmacy.departments_en.1' => 'Pharmacognosy',
 			'reference_copy.colleges.pharmacy.departments_en.2' => 'Clinical Pharmacy',
 			'reference_copy.colleges.engineering.name_en' => 'Faculty of Engineering',
-			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
-			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
+			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
 			'reference_copy.colleges.engineering.about.vision_ar' => 'الريادة في الابتكار والحلول الهندسية المستدامة.',
 			'reference_copy.colleges.engineering.about.vision_en' => 'Leadership in innovation and sustainable engineering solutions.',

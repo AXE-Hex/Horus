@@ -14,6 +14,12 @@ final courseMaterialAudienceRepositoryProvider =
 typedef CourseMaterialFolder = ({String id, String name});
 typedef CourseMaterialFile = ({String id, String title, String mime});
 
+typedef CourseMaterialVersion = ({
+  String id,
+  String title,
+  DateTime replacedAt,
+});
+
 class CourseMaterialAudienceRepository {
   CourseMaterialAudienceRepository(this._client);
 
@@ -99,6 +105,39 @@ class CourseMaterialAudienceRepository {
             );
           })
           .toList(growable: false);
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
+  Future<List<CourseMaterialVersion>> listVersions({
+    required String courseId,
+    required String folderId,
+    required String fileId,
+    required int offset,
+  }) async {
+    const rpc = 'list_course_material_version_history';
+    try {
+      final rows = await _client.rpc<List<dynamic>>(
+        rpc,
+        params: {
+          'p_course_id': courseId,
+          'p_folder_id': folderId,
+          'p_file_id': fileId,
+          'p_offset': offset,
+          'p_limit': pageSize,
+        },
+      );
+      return List.unmodifiable(
+        rows.map((json) {
+          final row = DbRow(json, context: rpc);
+          return (
+            id: row.requiredString('id'),
+            title: row.requiredString('title'),
+            replacedAt: row.requiredDateTime('replaced_at'),
+          );
+        }),
+      );
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }

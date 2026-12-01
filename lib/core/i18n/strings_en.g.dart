@@ -989,6 +989,12 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Replace file'
 	String get material_replace_file => 'Replace file';
 
+	/// en: 'Version history'
+	String get material_version_history => 'Version history';
+
+	/// en: 'There are no previous versions of this file.'
+	String get material_no_previous_versions => 'There are no previous versions of this file.';
+
 	/// en: 'Choose a file in the same format. The previous version moves to the archive after verification.'
 	String get material_replace_help => 'Choose a file in the same format. The previous version moves to the archive after verification.';
 
@@ -9668,6 +9674,8 @@ extension on Translations {
 			'course_workspace.material_inherited_audience' => 'This folder inherits the audience of its parent.',
 			'course_workspace.material_restore_file' => 'Restore file',
 			'course_workspace.material_replace_file' => 'Replace file',
+			'course_workspace.material_version_history' => 'Version history',
+			'course_workspace.material_no_previous_versions' => 'There are no previous versions of this file.',
 			'course_workspace.material_replace_help' => 'Choose a file in the same format. The previous version moves to the archive after verification.',
 			'course_workspace.material_replace_same_format' => 'Choose a replacement in the same format.',
 			'course_workspace.material_replace_video_pending' => 'Resume or discard the other video transfer in this folder before choosing a replacement.',
@@ -9689,10 +9697,10 @@ extension on Translations {
 			'course_workspace.draft_files' => 'Draft files',
 			'course_workspace.no_draft_files' => 'No files in this folder.',
 			'course_workspace.rename_draft' => 'Rename',
-			'course_workspace.draft_move' => 'Move',
-			'course_workspace.draft_move_destination' => 'Choose a destination',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.draft_move' => 'Move',
+			'course_workspace.draft_move_destination' => 'Choose a destination',
 			'course_workspace.draft_move_here' => 'Move here',
 			'course_workspace.draft_copy' => 'Copy',
 			'course_workspace.draft_copy_here' => 'Copy here',
@@ -10203,10 +10211,10 @@ extension on Translations {
 			'academic.members' => 'Members',
 			'academic.messages' => 'Messages',
 			'academic.midterm_exam' => 'Midterm Exam',
-			'academic.mins' => 'Mins',
-			'academic.network_security' => 'Network Security',
 			_ => null,
 		} ?? switch (path) {
+			'academic.mins' => 'Mins',
+			'academic.network_security' => 'Network Security',
 			'academic.next_exam_in' => 'Next Exam In',
 			'academic.no_available_tas_currently' => 'No Available TAs Currently',
 			'academic.no_exams_on_this_day' => 'No Exams on This Day',
@@ -10717,10 +10725,10 @@ extension on Translations {
 			'extracted.verify_userfullname' => ({required Object user_fullName}) => 'Verify ${user_fullName}',
 			'extracted.remove_verification_from_userfullname' => ({required Object user_fullName}) => 'Remove verification from ${user_fullName}?',
 			'extracted.ban_user' => 'Ban User',
-			'extracted.unban_user' => 'Unban User',
-			'extracted.ban_userfullname_they_will_lose_system_access' => ({required Object user_fullName}) => 'Ban ${user_fullName}? They will lose system access.',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.unban_user' => 'Unban User',
+			'extracted.ban_userfullname_they_will_lose_system_access' => ({required Object user_fullName}) => 'Ban ${user_fullName}? They will lose system access.',
 			'extracted.unban_userfullname' => ({required Object user_fullName}) => 'Unban ${user_fullName}?',
 			'extracted.warning_level_set_to_level' => ({required Object level}) => 'Warning level set to ${level}',
 			'extracted.tag_removed' => 'Tag removed',
@@ -11231,10 +11239,10 @@ extension on Translations {
 			'reference_copy.colleges.pharmacy.departments_en.1' => 'Pharmacognosy',
 			'reference_copy.colleges.pharmacy.departments_en.2' => 'Clinical Pharmacy',
 			'reference_copy.colleges.engineering.name_en' => 'Faculty of Engineering',
-			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
-			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
+			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
 			'reference_copy.colleges.engineering.about.vision_ar' => 'الريادة في الابتكار والحلول الهندسية المستدامة.',
 			'reference_copy.colleges.engineering.about.vision_en' => 'Leadership in innovation and sustainable engineering solutions.',

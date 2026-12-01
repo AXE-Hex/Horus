@@ -571,6 +571,8 @@
     "material_inherited_audience": "This folder inherits the audience of its parent.",
     "material_restore_file": "Restore file",
     "material_replace_file": "Replace file",
+    "material_version_history": "Version history",
+    "material_no_previous_versions": "There are no previous versions of this file.",
     "material_replace_help": "Choose a file in the same format. The previous version moves to the archive after verification.",
     "material_replace_same_format": "Choose a replacement in the same format.",
     "material_replace_video_pending": "Resume or discard the other video transfer in this folder before choosing a replacement.",

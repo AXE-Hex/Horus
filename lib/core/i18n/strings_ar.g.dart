@@ -492,6 +492,8 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get material_inherited_audience => 'يرث هذا المجلد جمهور المجلد الأصل.';
 	@override String get material_restore_file => 'استعادة الملف';
 	@override String get material_replace_file => 'استبدال الملف';
+	@override String get material_version_history => 'سجل الإصدارات';
+	@override String get material_no_previous_versions => 'لا توجد إصدارات سابقة لهذا الملف.';
 	@override String get material_replace_help => 'اختر ملفًا بالتنسيق نفسه. ينتقل الإصدار السابق إلى الأرشيف بعد التحقق.';
 	@override String get material_replace_same_format => 'اختر ملفًا بديلًا بالتنسيق نفسه.';
 	@override String get material_replace_video_pending => 'استأنف نقل الفيديو الآخر في هذا المجلد أو ألغِه قبل اختيار بديل.';
@@ -5016,6 +5018,8 @@ extension on TranslationsAr {
 			'course_workspace.material_inherited_audience' => 'يرث هذا المجلد جمهور المجلد الأصل.',
 			'course_workspace.material_restore_file' => 'استعادة الملف',
 			'course_workspace.material_replace_file' => 'استبدال الملف',
+			'course_workspace.material_version_history' => 'سجل الإصدارات',
+			'course_workspace.material_no_previous_versions' => 'لا توجد إصدارات سابقة لهذا الملف.',
 			'course_workspace.material_replace_help' => 'اختر ملفًا بالتنسيق نفسه. ينتقل الإصدار السابق إلى الأرشيف بعد التحقق.',
 			'course_workspace.material_replace_same_format' => 'اختر ملفًا بديلًا بالتنسيق نفسه.',
 			'course_workspace.material_replace_video_pending' => 'استأنف نقل الفيديو الآخر في هذا المجلد أو ألغِه قبل اختيار بديل.',
@@ -5037,10 +5041,10 @@ extension on TranslationsAr {
 			'course_workspace.draft_files' => 'ملفات المسودة',
 			'course_workspace.no_draft_files' => 'لا توجد ملفات في هذا المجلد.',
 			'course_workspace.rename_draft' => 'إعادة تسمية',
-			'course_workspace.draft_move' => 'نقل',
-			'course_workspace.draft_move_destination' => 'اختر الوجهة',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.draft_move' => 'نقل',
+			'course_workspace.draft_move_destination' => 'اختر الوجهة',
 			'course_workspace.draft_move_here' => 'نقل إلى هنا',
 			'course_workspace.draft_copy' => 'نسخ',
 			'course_workspace.draft_copy_here' => 'نسخ إلى هنا',
@@ -5551,10 +5555,10 @@ extension on TranslationsAr {
 			'extracted.account_verified' => 'الحساب موثق',
 			'extracted.not_verified' => 'الحساب غير موثق',
 			'extracted.user_identity_has_been_verified' => 'تم التحقق من هوية المستخدم',
-			'extracted.identity_not_yet_verified' => 'لم يتم التحقق بعد',
-			'extracted.user_banned' => 'المستخدم محظور',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.identity_not_yet_verified' => 'لم يتم التحقق بعد',
+			'extracted.user_banned' => 'المستخدم محظور',
 			'extracted.not_banned' => 'غير محظور',
 			'extracted.user_cannot_access_the_system' => 'المستخدم لا يمكنه الوصول للنظام',
 			'extracted.user_has_normal_access' => 'المستخدم يمكنه الوصول بشكل طبيعي',
@@ -6065,10 +6069,10 @@ extension on TranslationsAr {
 			'shared.security' => 'حماية',
 			'shared.this_feature_is_under_developm' => 'هذه الميزة قيد التطوير',
 			'shared.support' => 'يدعم',
-			'shared.tutorials' => 'دروس',
-			'shared.threads' => 'المواضيع',
 			_ => null,
 		} ?? switch (path) {
+			'shared.tutorials' => 'دروس',
+			'shared.threads' => 'المواضيع',
 			'shared.update_your_login_credentials' => 'قم بتحديث بيانات اعتماد تسجيل الدخول الخاصة بك',
 			'shared.use_fingerprint_or_face_id' => 'استخدام بصمة الإصبع أو Face ID',
 			'shared.view_active_sessions' => 'عرض الجلسات النشطة',
@@ -6579,10 +6583,10 @@ extension on TranslationsAr {
 			'reference_copy.colleges.pharmacy.departments_en.1' => 'Pharmacognosy',
 			'reference_copy.colleges.pharmacy.departments_en.2' => 'Clinical Pharmacy',
 			'reference_copy.colleges.engineering.name_en' => 'Faculty of Engineering',
-			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
-			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			_ => null,
 		} ?? switch (path) {
+			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
+			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
 			'reference_copy.colleges.engineering.about.vision_ar' => 'الريادة في الابتكار والحلول الهندسية المستدامة.',
 			'reference_copy.colleges.engineering.about.vision_en' => 'Leadership in innovation and sustainable engineering solutions.',

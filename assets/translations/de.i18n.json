@@ -513,6 +513,8 @@
     "material_inherited_audience": "Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.",
     "material_restore_file": "Datei wiederherstellen",
     "material_replace_file": "Datei ersetzen",
+    "material_version_history": "Versionsverlauf",
+    "material_no_previous_versions": "Für diese Datei gibt es keine früheren Versionen.",
     "material_replace_help": "Wählen Sie eine Datei im gleichen Format. Die vorherige Version wird nach der Prüfung ins Archiv verschoben.",
     "material_replace_same_format": "Wählen Sie eine Ersatzdatei im gleichen Format.",
     "material_replace_video_pending": "Setze zuerst die andere Videoübertragung in diesem Ordner fort oder verwirf sie.",
