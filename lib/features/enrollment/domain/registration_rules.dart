@@ -1,4 +1,6 @@
 abstract final class RegistrationRules {
+  static const minimumCredits = 9;
+
   static bool priorityWindowIsOpen({
     required DateTime now,
     required DateTime opensAt,
@@ -21,7 +23,7 @@ abstract final class RegistrationRules {
     required int selectedCredits,
     required num? cumulativeGpa,
   }) =>
-      selectedCredits >= 9 &&
+      selectedCredits >= minimumCredits &&
       selectedCredits <= maximumCreditsForGpa(cumulativeGpa);
 
   static bool overlaps({

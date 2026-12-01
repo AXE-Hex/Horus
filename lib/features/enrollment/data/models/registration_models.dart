@@ -67,6 +67,8 @@ class RegistrationSectionChoice {
   }
 }
 
+typedef RegistrationCreditRange = ({int minimum, int maximum});
+
 class RegistrationWindowStatus {
   const RegistrationWindowStatus({
     required this.semesterId,
@@ -76,6 +78,8 @@ class RegistrationWindowStatus {
     this.priorityTier,
     this.priorityOpensAt,
     this.registrationClosesAt,
+    this.serverCreditRange,
+    this.creditPolicyAdvertised = false,
   });
 
   final String semesterId;
@@ -85,16 +89,42 @@ class RegistrationWindowStatus {
   final int? priorityTier;
   final DateTime? priorityOpensAt;
   final DateTime? registrationClosesAt;
+  final RegistrationCreditRange? serverCreditRange;
+  final bool creditPolicyAdvertised;
 
-  bool get canConfirm => status == 'open';
-  int get maximumCredits =>
-      RegistrationRules.maximumCreditsForGpa(cumulativeGpa);
+  RegistrationCreditRange? get _creditRange =>
+      serverCreditRange ??
+      (creditPolicyAdvertised
+          ? null
+          : (
+              minimum: RegistrationRules.minimumCredits,
+              maximum: RegistrationRules.maximumCreditsForGpa(cumulativeGpa),
+            ));
+
+  bool get canConfirm => status == 'open' && _creditRange != null;
+  int? get minimumCredits => _creditRange?.minimum;
+  int? get maximumCredits => _creditRange?.maximum;
+
+  bool allowsCreditLoad(int credits) {
+    final range = _creditRange;
+    return range != null &&
+        credits >= range.minimum &&
+        credits <= range.maximum;
+  }
 
   factory RegistrationWindowStatus.fromJson(Map<String, dynamic> json) {
     DateTime? date(String key) {
       final value = json[key];
       return value == null ? null : DateTime.parse(value as String).toUtc();
     }
+
+    final row = DbRow(json, context: 'get_my_registration_status');
+    final minimum = row.optionalInt('min_credits');
+    final maximum = row.optionalInt('max_credits');
+    final creditRange =
+        minimum != null && maximum != null && minimum >= 0 && maximum >= minimum
+        ? (minimum: minimum, maximum: maximum)
+        : null;
 
     return RegistrationWindowStatus(
       semesterId: json['semester_id'] as String,
@@ -104,6 +134,9 @@ class RegistrationWindowStatus {
       priorityTier: (json['priority_tier'] as num?)?.toInt(),
       priorityOpensAt: date('priority_opens_at'),
       registrationClosesAt: date('registration_closes_at'),
+      serverCreditRange: creditRange,
+      creditPolicyAdvertised:
+          json.containsKey('min_credits') || json.containsKey('max_credits'),
     );
   }
 }

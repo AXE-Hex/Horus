@@ -8648,7 +8648,7 @@ Remote verification checkpoint: run 41346205023 passed Repository Validation, We
 | FIX-004 | NOT_STARTED | Add student, group and section responsibility assignments with exact data access enforcement. |
 | FIX-005 | NOT_STARTED | Repair upload, preview, recovery and revision workflows together with authorized timetable editing. |
 | FIX-006 | NOT_STARTED | Complete authorized catalog and term-offering administration with protected historical relationships. |
-| FIX-007 | NOT_STARTED | Enforce first-year 9–18 credits and use confirmed, versioned policies for later years. |
+| FIX-007 | IN_PROGRESS | Registration selection and review use server-advertised credit limits, including 9–18 for first-year students. Incomplete policies block confirmation. Four Chromium scenarios, 32 active and 29 branch Flutter checks, and 125 isolated PostgreSQL assertions passed. The hosted read-only contract already provides both bounds. Payment-state handling, hosted signed-student and native acceptance remain open. [Case](../docs/audits/academic_roles/cases/FIX-007.md) |
 | FIX-008 | NOT_STARTED | Complete faculty and department specialization project administration under verified appointments. |
 
 ## Application restructuring — 2026-12-01

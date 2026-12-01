@@ -2982,10 +2982,10 @@ class _TranslationsUiFormatsZh extends TranslationsUiFormatsEn {
 	@override String balance_amount({required Object value}) => '${value} 埃镑';
 	@override String priority_opens_in({required Object value}) => '优先注册将在 ${value} 后开放';
 	@override String remaining_seats({required Object value}) => '剩余 ${value} 个名额';
-	@override String selected_credits({required Object value1, required Object value2}) => '已选学分：${value1} / ${value2}（最低 9）';
+	@override String selected_credits({required Object value1, required Object value2, required Object minimum}) => '已选学分：${value1} / ${value2}（最低 ${minimum}）';
 	@override String semester_label({required Object value}) => '学期：${value}';
 	@override String selected_group_section({required Object value1, required Object value2}) => '主组：${value1}  •  分班：${value2}';
-	@override String allowed_credits({required Object value1, required Object value2}) => '允许学分：9–${value1}  •  已选：${value2}';
+	@override String allowed_credits({required Object minimum, required Object maximum, required Object selected}) => '允许学分：${minimum}–${maximum}  •  已选：${selected}';
 	@override String capacity_remaining({required Object value1, required Object value2, required Object value3}) => '容量：${value1}/${value2}  •  剩余 ${value3} 个名额';
 	@override String course_registration_summary({required Object value1, required Object value2, required Object value3, required Object value4, required Object value5}) => '${value1} — ${value2}（${value3} 学分）· ${value4}/${value5}';
 	@override String credit_hours({required Object value}) => '${value} 学分';
@@ -6515,10 +6515,10 @@ extension on TranslationsZh {
 			'ui.formats.balance_amount' => ({required Object value}) => '${value} 埃镑',
 			'ui.formats.priority_opens_in' => ({required Object value}) => '优先注册将在 ${value} 后开放',
 			'ui.formats.remaining_seats' => ({required Object value}) => '剩余 ${value} 个名额',
-			'ui.formats.selected_credits' => ({required Object value1, required Object value2}) => '已选学分：${value1} / ${value2}（最低 9）',
+			'ui.formats.selected_credits' => ({required Object value1, required Object value2, required Object minimum}) => '已选学分：${value1} / ${value2}（最低 ${minimum}）',
 			'ui.formats.semester_label' => ({required Object value}) => '学期：${value}',
 			'ui.formats.selected_group_section' => ({required Object value1, required Object value2}) => '主组：${value1}  •  分班：${value2}',
-			'ui.formats.allowed_credits' => ({required Object value1, required Object value2}) => '允许学分：9–${value1}  •  已选：${value2}',
+			'ui.formats.allowed_credits' => ({required Object minimum, required Object maximum, required Object selected}) => '允许学分：${minimum}–${maximum}  •  已选：${selected}',
 			'ui.formats.capacity_remaining' => ({required Object value1, required Object value2, required Object value3}) => '容量：${value1}/${value2}  •  剩余 ${value3} 个名额',
 			'ui.formats.course_registration_summary' => ({required Object value1, required Object value2, required Object value3, required Object value4, required Object value5}) => '${value1} — ${value2}（${value3} 学分）· ${value4}/${value5}',
 			'ui.formats.credit_hours' => ({required Object value}) => '${value} 学分',

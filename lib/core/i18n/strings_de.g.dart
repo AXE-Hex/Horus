@@ -2982,10 +2982,10 @@ class _TranslationsUiFormatsDe extends TranslationsUiFormatsEn {
 	@override String balance_amount({required Object value}) => '${value} EGP';
 	@override String priority_opens_in({required Object value}) => 'Die Prioritätsregistrierung öffnet in ${value}';
 	@override String remaining_seats({required Object value}) => '${value} Plätze verbleibend';
-	@override String selected_credits({required Object value1, required Object value2}) => 'Gewählte Leistungspunkte: ${value1} / ${value2} (mindestens 9)';
+	@override String selected_credits({required Object value1, required Object value2, required Object minimum}) => 'Gewählte Leistungspunkte: ${value1} / ${value2} (mindestens ${minimum})';
 	@override String semester_label({required Object value}) => 'Semester: ${value}';
 	@override String selected_group_section({required Object value1, required Object value2}) => 'Hauptgruppe: ${value1}  •  Sektion: ${value2}';
-	@override String allowed_credits({required Object value1, required Object value2}) => 'Erlaubte Leistungspunkte: 9–${value1}  •  Gewählt: ${value2}';
+	@override String allowed_credits({required Object minimum, required Object maximum, required Object selected}) => 'Erlaubte Leistungspunkte: ${minimum}–${maximum}  •  Gewählt: ${selected}';
 	@override String capacity_remaining({required Object value1, required Object value2, required Object value3}) => 'Kapazität: ${value1}/${value2}  •  ${value3} Plätze verbleibend';
 	@override String course_registration_summary({required Object value1, required Object value2, required Object value3, required Object value4, required Object value5}) => '${value1} — ${value2} (${value3} LP) · ${value4}/${value5}';
 	@override String credit_hours({required Object value}) => '${value} Leistungspunkte';
@@ -6515,10 +6515,10 @@ extension on TranslationsDe {
 			'ui.formats.balance_amount' => ({required Object value}) => '${value} EGP',
 			'ui.formats.priority_opens_in' => ({required Object value}) => 'Die Prioritätsregistrierung öffnet in ${value}',
 			'ui.formats.remaining_seats' => ({required Object value}) => '${value} Plätze verbleibend',
-			'ui.formats.selected_credits' => ({required Object value1, required Object value2}) => 'Gewählte Leistungspunkte: ${value1} / ${value2} (mindestens 9)',
+			'ui.formats.selected_credits' => ({required Object value1, required Object value2, required Object minimum}) => 'Gewählte Leistungspunkte: ${value1} / ${value2} (mindestens ${minimum})',
 			'ui.formats.semester_label' => ({required Object value}) => 'Semester: ${value}',
 			'ui.formats.selected_group_section' => ({required Object value1, required Object value2}) => 'Hauptgruppe: ${value1}  •  Sektion: ${value2}',
-			'ui.formats.allowed_credits' => ({required Object value1, required Object value2}) => 'Erlaubte Leistungspunkte: 9–${value1}  •  Gewählt: ${value2}',
+			'ui.formats.allowed_credits' => ({required Object minimum, required Object maximum, required Object selected}) => 'Erlaubte Leistungspunkte: ${minimum}–${maximum}  •  Gewählt: ${selected}',
 			'ui.formats.capacity_remaining' => ({required Object value1, required Object value2, required Object value3}) => 'Kapazität: ${value1}/${value2}  •  ${value3} Plätze verbleibend',
 			'ui.formats.course_registration_summary' => ({required Object value1, required Object value2, required Object value3, required Object value4, required Object value5}) => '${value1} — ${value2} (${value3} LP) · ${value4}/${value5}',
 			'ui.formats.credit_hours' => ({required Object value}) => '${value} Leistungspunkte',

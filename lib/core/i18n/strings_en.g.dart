@@ -7087,8 +7087,8 @@ class TranslationsUiFormatsEn {
 	/// en: '${value} seats remaining'
 	String remaining_seats({required Object value}) => '${value} seats remaining';
 
-	/// en: 'Selected credits: ${value1} / ${value2} (minimum 9)'
-	String selected_credits({required Object value1, required Object value2}) => 'Selected credits: ${value1} / ${value2} (minimum 9)';
+	/// en: 'Selected credits: ${value1} / ${value2} (minimum ${minimum})'
+	String selected_credits({required Object value1, required Object value2, required Object minimum}) => 'Selected credits: ${value1} / ${value2} (minimum ${minimum})';
 
 	/// en: 'Semester: ${value}'
 	String semester_label({required Object value}) => 'Semester: ${value}';
@@ -7096,8 +7096,8 @@ class TranslationsUiFormatsEn {
 	/// en: 'Main Group: ${value1} • Section: ${value2}'
 	String selected_group_section({required Object value1, required Object value2}) => 'Main Group: ${value1}  •  Section: ${value2}';
 
-	/// en: 'Allowed credits: 9–${value1} • Selected: ${value2}'
-	String allowed_credits({required Object value1, required Object value2}) => 'Allowed credits: 9–${value1}  •  Selected: ${value2}';
+	/// en: 'Allowed credits: ${minimum}–${maximum} • Selected: ${selected}'
+	String allowed_credits({required Object minimum, required Object maximum, required Object selected}) => 'Allowed credits: ${minimum}–${maximum}  •  Selected: ${selected}';
 
 	/// en: 'Capacity: ${value1}/${value2} • ${value3} seats remaining'
 	String capacity_remaining({required Object value1, required Object value2, required Object value3}) => 'Capacity: ${value1}/${value2}  •  ${value3} seats remaining';
@@ -11171,10 +11171,10 @@ extension on Translations {
 			'ui.formats.balance_amount' => ({required Object value}) => '${value} EGP',
 			'ui.formats.priority_opens_in' => ({required Object value}) => 'Priority registration opens in ${value}',
 			'ui.formats.remaining_seats' => ({required Object value}) => '${value} seats remaining',
-			'ui.formats.selected_credits' => ({required Object value1, required Object value2}) => 'Selected credits: ${value1} / ${value2} (minimum 9)',
+			'ui.formats.selected_credits' => ({required Object value1, required Object value2, required Object minimum}) => 'Selected credits: ${value1} / ${value2} (minimum ${minimum})',
 			'ui.formats.semester_label' => ({required Object value}) => 'Semester: ${value}',
 			'ui.formats.selected_group_section' => ({required Object value1, required Object value2}) => 'Main Group: ${value1}  •  Section: ${value2}',
-			'ui.formats.allowed_credits' => ({required Object value1, required Object value2}) => 'Allowed credits: 9–${value1}  •  Selected: ${value2}',
+			'ui.formats.allowed_credits' => ({required Object minimum, required Object maximum, required Object selected}) => 'Allowed credits: ${minimum}–${maximum}  •  Selected: ${selected}',
 			'ui.formats.capacity_remaining' => ({required Object value1, required Object value2, required Object value3}) => 'Capacity: ${value1}/${value2}  •  ${value3} seats remaining',
 			'ui.formats.course_registration_summary' => ({required Object value1, required Object value2, required Object value3, required Object value4, required Object value5}) => '${value1} — ${value2} (${value3} cr) · ${value4}/${value5}',
 			'ui.formats.credit_hours' => ({required Object value}) => '${value} credit hours',

@@ -2982,10 +2982,10 @@ class _TranslationsUiFormatsAr extends TranslationsUiFormatsEn {
 	@override String balance_amount({required Object value}) => '${value} ج.م.';
 	@override String priority_opens_in({required Object value}) => 'يفتح التسجيل ذو الأولوية بعد ${value}';
 	@override String remaining_seats({required Object value}) => '${value} مقعدًا متاحًا';
-	@override String selected_credits({required Object value1, required Object value2}) => 'الساعات المختارة: ${value1} / ${value2} (الحد الأدنى 9)';
+	@override String selected_credits({required Object value1, required Object value2, required Object minimum}) => 'الساعات المختارة: ${value1} من ${value2} (الحد الأدنى ${minimum})';
 	@override String semester_label({required Object value}) => 'الفصل الدراسي: ${value}';
 	@override String selected_group_section({required Object value1, required Object value2}) => 'المجموعة الرئيسية: ${value1}  •  الشعبة: ${value2}';
-	@override String allowed_credits({required Object value1, required Object value2}) => 'الساعات المسموحة: 9–${value1}  •  المختارة: ${value2}';
+	@override String allowed_credits({required Object minimum, required Object maximum, required Object selected}) => 'الساعات المسموحة: من ${minimum} إلى ${maximum}  •  المختارة: ${selected}';
 	@override String capacity_remaining({required Object value1, required Object value2, required Object value3}) => 'السعة: ${value1}/${value2}  •  المتاح: ${value3} مقعدًا';
 	@override String course_registration_summary({required Object value1, required Object value2, required Object value3, required Object value4, required Object value5}) => '${value1} — ${value2} (${value3} ساعة) · ${value4}/${value5}';
 	@override String credit_hours({required Object value}) => '${value} ساعة معتمدة';
@@ -6515,10 +6515,10 @@ extension on TranslationsAr {
 			'ui.formats.balance_amount' => ({required Object value}) => '${value} ج.م.',
 			'ui.formats.priority_opens_in' => ({required Object value}) => 'يفتح التسجيل ذو الأولوية بعد ${value}',
 			'ui.formats.remaining_seats' => ({required Object value}) => '${value} مقعدًا متاحًا',
-			'ui.formats.selected_credits' => ({required Object value1, required Object value2}) => 'الساعات المختارة: ${value1} / ${value2} (الحد الأدنى 9)',
+			'ui.formats.selected_credits' => ({required Object value1, required Object value2, required Object minimum}) => 'الساعات المختارة: ${value1} من ${value2} (الحد الأدنى ${minimum})',
 			'ui.formats.semester_label' => ({required Object value}) => 'الفصل الدراسي: ${value}',
 			'ui.formats.selected_group_section' => ({required Object value1, required Object value2}) => 'المجموعة الرئيسية: ${value1}  •  الشعبة: ${value2}',
-			'ui.formats.allowed_credits' => ({required Object value1, required Object value2}) => 'الساعات المسموحة: 9–${value1}  •  المختارة: ${value2}',
+			'ui.formats.allowed_credits' => ({required Object minimum, required Object maximum, required Object selected}) => 'الساعات المسموحة: من ${minimum} إلى ${maximum}  •  المختارة: ${selected}',
 			'ui.formats.capacity_remaining' => ({required Object value1, required Object value2, required Object value3}) => 'السعة: ${value1}/${value2}  •  المتاح: ${value3} مقعدًا',
 			'ui.formats.course_registration_summary' => ({required Object value1, required Object value2, required Object value3, required Object value4, required Object value5}) => '${value1} — ${value2} (${value3} ساعة) · ${value4}/${value5}',
 			'ui.formats.credit_hours' => ({required Object value}) => '${value} ساعة معتمدة',

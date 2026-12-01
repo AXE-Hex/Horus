@@ -43,6 +43,8 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   String? _groupId;
   String? _sectionId;
   List<Map<String, dynamic>> _timetable = [];
+  int _previewRevision = 0;
+  int? _resolvedPreviewRevision;
   bool _loading = true;
   bool _confirming = false;
   bool _registered = false;
@@ -104,10 +106,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   int get _selectedCredits =>
       _selectedCourses.fold(0, (sum, course) => sum + course.credits);
 
-  bool get _validCredits => RegistrationRules.hasValidCreditLoad(
-    selectedCredits: _selectedCredits,
-    cumulativeGpa: _status?.cumulativeGpa,
-  );
+  bool get _validCredits =>
+      _resolvedPreviewRevision == _previewRevision &&
+      (_status?.allowsCreditLoad(_selectedCredits) ?? false);
 
   int get _availableSeats =>
       _liveCapacity?.availableSeats ?? _selectedSection?.availableSeats ?? 0;
@@ -208,9 +209,15 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     }
   }
 
+  bool _previewIsCurrent(int revision) =>
+      mounted && revision == _previewRevision;
+
   Future<void> _refreshTimetableAndWindow() async {
     final semesterId = _semesterId;
     if (semesterId == null) return;
+    final revision = ++_previewRevision;
+    final groupId = _groupId;
+    final sectionId = _sectionId;
     final repo = ref.read(registrationRepositoryProvider);
     final ids = _selectedCourseIds.toList(growable: false);
     try {
@@ -218,24 +225,26 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         semesterId,
         courseIds: ids,
       );
-      final timetable = _groupId == null || _sectionId == null || ids.isEmpty
+      if (!_previewIsCurrent(revision)) return;
+      final timetable = groupId == null || sectionId == null || ids.isEmpty
           ? <Map<String, dynamic>>[]
           : await repo.fetchSelectedTimetable(
               semesterId: semesterId,
-              groupId: _groupId!,
-              sectionId: _sectionId!,
+              groupId: groupId,
+              sectionId: sectionId,
               courseIds: ids,
             );
-      if (!mounted) return;
+      if (!_previewIsCurrent(revision)) return;
       setState(() {
         _status = status;
         _timetable = timetable;
+        _resolvedPreviewRevision = revision;
       });
       _serverElapsed
         ..reset()
         ..start();
     } catch (error) {
-      if (!mounted) return;
+      if (!_previewIsCurrent(revision)) return;
       setState(
         () => _error = error is AppException
             ? error.message
@@ -255,6 +264,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   }
 
   Future<void> _confirm() async {
+    if (_confirming || !_validCredits || !_priorityOpen) return;
     final semesterId = _semesterId;
     final group = _selectedGroup;
     final section = _selectedSection;
@@ -369,7 +379,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
 
   String _windowLabel() {
     final status = _status;
-    if (status == null || status.status == 'unconfigured') {
+    if (status == null ||
+        status.status == 'unconfigured' ||
+        status.maximumCredits == null) {
       return t.ui.registration.registration_schedule_is_not_configured;
     }
     if (status.status == 'closed' ||
@@ -501,8 +513,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         const SizedBox(height: 16),
         _line(
           t.ui.formats.selected_credits(
-            value1: (_selectedCredits).toString(),
+            value1: _selectedCredits.toString(),
             value2: (status?.maximumCredits ?? '—').toString(),
+            minimum: (status?.minimumCredits ?? '—').toString(),
           ),
           isGlass,
           icon: LucideIcons.bookOpen,
@@ -605,8 +618,9 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         ),
         _line(
           t.ui.formats.allowed_credits(
-            value1: (status?.maximumCredits ?? '—').toString(),
-            value2: (_selectedCredits).toString(),
+            minimum: (status?.minimumCredits ?? '—').toString(),
+            maximum: (status?.maximumCredits ?? '—').toString(),
+            selected: _selectedCredits.toString(),
           ),
           isGlass,
           icon: LucideIcons.bookOpen,
@@ -689,7 +703,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
 
   Widget _statusCard(bool isGlass, Color foreground) {
     final status = _status;
-    final open = _priorityOpen;
+    final open = status?.maximumCredits != null && _priorityOpen;
     final end = status?.registrationClosesAt?.toLocal();
     final start = status?.priorityOpensAt?.toLocal();
     final stateColor = open
