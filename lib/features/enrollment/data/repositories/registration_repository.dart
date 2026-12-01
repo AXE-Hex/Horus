@@ -75,6 +75,28 @@ class RegistrationRepository {
     }
   }
 
+  Future<RegistrationConfirmationStatus?> fetchMyTuitionRegistrationStatus(
+    String semesterId,
+  ) async {
+    try {
+      final result = await _supabase.rpc(
+        'get_my_tuition_registration',
+        params: {'p_semester_id': semesterId},
+      );
+      final row = DbRow(result, context: 'get_my_tuition_registration');
+      final status = row.requiredString('status');
+      return status == 'not_submitted'
+          ? null
+          : RegistrationConfirmationStatus.fromWire(status);
+    } on PostgrestException catch (error, stackTrace) {
+      // Older servers do not expose this read-only RPC.
+      if (error.code == 'PGRST202') return null;
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
   Future<List<RegistrationGroupChoice>> fetchRegistrationGroups(
     String semesterId,
   ) async {
@@ -169,7 +191,10 @@ class RegistrationRepository {
           'p_course_ids': courseIds,
         },
       );
-      return RegistrationConfirmationStatus.fromJson(result);
+      final row = DbRow(result, context: 'confirm_student_registration');
+      return RegistrationConfirmationStatus.fromWire(
+        row.requiredString('status'),
+      );
     } on PostgrestException catch (error, stackTrace) {
       final mapped = _registrationException(error);
       Error.throwWithStackTrace(mapped, stackTrace);

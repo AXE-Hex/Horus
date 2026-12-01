@@ -75,6 +75,7 @@ class RegistrationWindowStatus {
     required this.serverNow,
     required this.status,
     this.cumulativeGpa,
+    this.hasOfficialGpa,
     this.priorityTier,
     this.priorityOpensAt,
     this.registrationClosesAt,
@@ -86,6 +87,7 @@ class RegistrationWindowStatus {
   final DateTime serverNow;
   final String status;
   final double? cumulativeGpa;
+  final bool? hasOfficialGpa;
   final int? priorityTier;
   final DateTime? priorityOpensAt;
   final DateTime? registrationClosesAt;
@@ -102,6 +104,8 @@ class RegistrationWindowStatus {
             ));
 
   bool get canConfirm => status == 'open' && _creditRange != null;
+  double? get officialCumulativeGpa =>
+      hasOfficialGpa == false ? null : cumulativeGpa;
   int? get minimumCredits => _creditRange?.minimum;
   int? get maximumCredits => _creditRange?.maximum;
 
@@ -131,6 +135,7 @@ class RegistrationWindowStatus {
       serverNow: date('server_now')!,
       status: json['status'] as String,
       cumulativeGpa: (json['cumulative_gpa'] as num?)?.toDouble(),
+      hasOfficialGpa: json['has_official_gpa'] as bool?,
       priorityTier: (json['priority_tier'] as num?)?.toInt(),
       priorityOpensAt: date('priority_opens_at'),
       registrationClosesAt: date('registration_closes_at'),
@@ -148,9 +153,8 @@ enum RegistrationConfirmationStatus {
   paymentReview,
   holdExpired;
 
-  factory RegistrationConfirmationStatus.fromJson(Object? json) {
-    final row = DbRow(json, context: 'confirm_student_registration');
-    return switch (row.requiredString('status')) {
+  factory RegistrationConfirmationStatus.fromWire(String status) {
+    return switch (status) {
       'registered' => registered,
       'pending_payment' => pendingPayment,
       'paid_pending_registration' => paidPendingRegistration,

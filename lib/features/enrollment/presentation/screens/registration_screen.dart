@@ -17,18 +17,56 @@ import 'package:horus/features/enrollment/data/models/registration_capacity.dart
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:horus/features/enrollment/data/repositories/registration_repository.dart';
 import 'package:horus/features/enrollment/domain/registration_rules.dart';
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-class RegistrationScreen extends ConsumerStatefulWidget {
+class RegistrationScreen extends ConsumerWidget {
   const RegistrationScreen({super.key});
 
   @override
-  ConsumerState<RegistrationScreen> createState() => _RegistrationScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scope = ref.watch(authenticatedUiScopeProvider);
+    final actor = ref.watch(authControllerProvider);
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (scope.context != null)
+          ExcludeFocus(
+            excluding: !actor.isReady,
+            child: Offstage(
+              offstage: !actor.isReady,
+              child: _RegistrationEditor(key: ValueKey(scope), scope: scope),
+            ),
+          ),
+        if (!actor.isReady)
+          Scaffold(
+            appBar: AppBar(
+              title: Text(t.registration.title),
+              leading: BackButton(onPressed: context.backToHorus),
+            ),
+            body: const Center(child: CircularProgressIndicator()),
+          ),
+      ],
+    );
+  }
 }
 
-class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
+class _RegistrationEditor extends ConsumerStatefulWidget {
+  const _RegistrationEditor({super.key, required this.scope});
+
+  final AuthenticatedUiScope scope;
+
+  @override
+  ConsumerState<_RegistrationEditor> createState() =>
+      _RegistrationScreenState();
+}
+
+class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
+  bool get _scopeIsCurrent =>
+      mounted && ref.read(authenticatedUiScopeProvider) == widget.scope;
+
   final Set<String> _selectedCourseIds = {};
   final Stopwatch _serverElapsed = Stopwatch();
   Timer? _clock;
@@ -156,6 +194,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     });
     try {
       final semester = await ref.read(currentSemesterProvider.future);
+      if (!_scopeIsCurrent) return;
       final userId = ref.read(authControllerProvider).user?.id;
       if (semester == null || userId == null) {
         throw const SystemException(code: 'REGISTRATION-IDENTITY');
@@ -166,19 +205,26 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         semesterId: semester.id,
         semesterCode: semester.code,
       );
+      if (!_scopeIsCurrent) return;
       final courses = await repo.fetchScheduledCourses(semester.id);
+      if (!_scopeIsCurrent) return;
       final missingPrerequisites = await repo.getUnsatisfiedPrerequisites(
         userId,
         courses,
       );
+      if (!_scopeIsCurrent) return;
       final prerequisiteLocks = {
         for (final course in courses)
           course.id: (missingPrerequisites[course.id] ?? []).isNotEmpty,
       };
       final groups = await repo.fetchRegistrationGroups(semester.id);
+      if (!_scopeIsCurrent) return;
       final status = await repo.fetchMyRegistrationStatus(semester.id);
-
-      if (!mounted) return;
+      if (!_scopeIsCurrent) return;
+      final confirmation = registered
+          ? null
+          : await repo.fetchMyTuitionRegistrationStatus(semester.id);
+      if (!_scopeIsCurrent) return;
       setState(() {
         _semesterId = semester.id;
         _semesterCode = semester.code;
@@ -187,7 +233,10 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         _missingPrerequisites = missingPrerequisites;
         _groups = groups;
         _status = status;
-        _registered = registered;
+        _confirmationStatus = confirmation;
+        _registered =
+            registered ||
+            confirmation == RegistrationConfirmationStatus.registered;
         _groupId = groups.isEmpty ? null : groups.first.id;
         _sectionId = groups.isEmpty || groups.first.sections.isEmpty
             ? null
@@ -200,7 +249,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
       _listenToCapacity();
       await _refreshTimetableAndWindow();
     } catch (error) {
-      if (!mounted) return;
+      if (!_scopeIsCurrent) return;
       setState(() {
         _error = error is AppException
             ? error.message
@@ -211,7 +260,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   }
 
   bool _previewIsCurrent(int revision) =>
-      mounted && revision == _previewRevision;
+      _scopeIsCurrent && revision == _previewRevision;
 
   Future<void> _refreshTimetableAndWindow() async {
     final semesterId = _semesterId;
@@ -266,13 +315,13 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
 
   Future<void> _confirm() async {
     if (_confirming || !_validCredits || !_priorityOpen) return;
+    if (!_scopeIsCurrent || !ref.read(authControllerProvider).isReady) return;
     final semesterId = _semesterId;
     final group = _selectedGroup;
     final section = _selectedSection;
     if (semesterId == null || group == null || section == null) return;
     setState(() {
       _confirming = true;
-      _confirmationStatus = null;
       _error = null;
     });
     try {
@@ -284,7 +333,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
             sectionId: section.id,
             courseIds: _selectedCourseIds.toList(growable: false),
           );
-      if (!mounted) return;
+      if (!_scopeIsCurrent) return;
       if (outcome != RegistrationConfirmationStatus.registered) {
         setState(() => _confirmationStatus = outcome);
         return;
@@ -293,13 +342,14 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         _registered = true;
         _reviewing = false;
       });
+      if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(t.ui.registration.registration_confirmed_and_locked),
         ),
       );
     } catch (error) {
-      if (!mounted) return;
+      if (!_scopeIsCurrent) return;
       setState(() {
         _error = error is AppException
             ? error.message
@@ -310,7 +360,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
       });
       await _refreshTimetableAndWindow();
     } finally {
-      if (mounted) setState(() => _confirming = false);
+      if (_scopeIsCurrent) setState(() => _confirming = false);
     }
   }
 
@@ -346,7 +396,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         .watchSectionAvailability(sectionId)
         .listen(
           (rows) {
-            if (!mounted ||
+            if (!_scopeIsCurrent ||
                 rows.isEmpty ||
                 _sectionId != sectionId ||
                 rows.first.sectionId != sectionId) {
@@ -461,13 +511,32 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     final fg = isGlass
         ? AppColors.white
         : Theme.of(context).colorScheme.onSurface;
+    final statusSection = [
+      _statusCard(isGlass, fg),
+      if (_confirmationNotice case final notice?)
+        _confirmationStatusCard(notice, isGlass),
+      if (_error != null) _inlineError(_error!, isGlass),
+      const SizedBox(height: 16),
+    ];
+    if (_courses.isEmpty) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ...statusSection,
+          _line(
+            t.courses.no_courses_available,
+            isGlass,
+            icon: LucideIcons.bookOpen,
+          ),
+        ],
+      );
+    }
+
     final selectedIdList = _selectedCourseIds.toList(growable: false);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _statusCard(isGlass, fg),
-        if (_error != null) _inlineError(_error!, isGlass),
-        const SizedBox(height: 16),
+        ...statusSection,
         _sectionTitle(t.ui.registration.choose_courses, isGlass),
         for (final course in _courses) _courseCard(course, isGlass, isArabic),
         if (_groups.isNotEmpty) ...[
@@ -600,6 +669,14 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     RegistrationConfirmationStatus.registered || null => null,
   };
 
+  Widget _confirmationStatusCard(String notice, bool isGlass) => Padding(
+    padding: const EdgeInsets.only(bottom: 10),
+    child: Semantics(
+      liveRegion: true,
+      child: _line(notice, isGlass, icon: LucideIcons.receipt),
+    ),
+  );
+
   Widget _buildReview(bool isGlass, bool isArabic) {
     final status = _status;
     final group = _selectedGroup;
@@ -672,23 +749,14 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         if (_error != null) _inlineError(_error!, isGlass),
         const SizedBox(height: 18),
         if (_confirmationNotice case final notice?)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Semantics(
-              liveRegion: true,
-              child: _line(notice, isGlass, icon: LucideIcons.receipt),
-            ),
-          ),
+          _confirmationStatusCard(notice, isGlass),
         Row(
           children: [
             Expanded(
               child: OutlinedButton(
                 onPressed: _confirming
                     ? null
-                    : () => setState(() {
-                        _reviewing = false;
-                        _confirmationStatus = null;
-                      }),
+                    : () => setState(() => _reviewing = false),
                 child: Text(t.ui.registration.back_to_edit),
               ),
             ),
@@ -768,7 +836,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
               const SizedBox(height: 10),
               _compactLine(
                 t.ui.registration.your_gpa,
-                status?.cumulativeGpa?.toStringAsFixed(2) ??
+                status?.officialCumulativeGpa?.toStringAsFixed(2) ??
                     t.ui.registration.pending_publication,
                 foreground,
               ),

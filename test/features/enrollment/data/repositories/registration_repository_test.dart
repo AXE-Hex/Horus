@@ -69,6 +69,79 @@ void main() {
     );
   });
 
+  for (final (body, statusCode, outcome) in [
+    (
+      '{"status":"pending_payment"}',
+      200,
+      RegistrationConfirmationStatus.pendingPayment,
+    ),
+    ('{"status":"not_submitted"}', 200, null),
+    ('{"code":"PGRST202","message":"Function not found"}', 404, null),
+  ]) {
+    test(
+      'reads tuition registration for the authenticated student ($body)',
+      () async {
+        final client = SupabaseClient(
+          'http://localhost:54321',
+          'test-public-key',
+          httpClient: MockClient((request) async {
+            expect(
+              request.url.path,
+              '/rest/v1/rpc/get_my_tuition_registration',
+            );
+            expect(jsonDecode(request.body), {'p_semester_id': 'term-1'});
+            return http.Response(
+              body,
+              statusCode,
+              request: request,
+              headers: {'content-type': 'application/json'},
+            );
+          }),
+        );
+        addTearDown(client.dispose);
+
+        expect(
+          await RegistrationRepository(
+            client,
+          ).fetchMyTuitionRegistrationStatus('term-1'),
+          outcome,
+        );
+      },
+    );
+  }
+
+  test(
+    'tuition permission denial is never treated as an empty account',
+    () async {
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-public-key',
+        httpClient: MockClient(
+          (request) async => http.Response(
+            '{"code":"42501","message":"forbidden"}',
+            403,
+            request: request,
+            headers: {'content-type': 'application/json'},
+          ),
+        ),
+      );
+      addTearDown(client.dispose);
+
+      await expectLater(
+        RegistrationRepository(
+          client,
+        ).fetchMyTuitionRegistrationStatus('term-1'),
+        throwsA(
+          isA<AppException>().having(
+            (error) => error.kind,
+            'kind',
+            AppErrorKind.forbidden,
+          ),
+        ),
+      );
+    },
+  );
+
   test('registration lock is read by semester id', () async {
     final requests = <Uri>[];
     final client = SupabaseClient(
