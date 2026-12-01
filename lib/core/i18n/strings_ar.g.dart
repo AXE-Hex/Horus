@@ -122,11 +122,11 @@ class _TranslationsNavigationAr extends TranslationsNavigationEn {
 	@override String get about => 'حول التطبيق';
 	@override String get app_navigation => 'التنقل الرئيسي';
 	@override String get destination_unavailable => 'هذا القسم غير متاح للصلاحيات الحالية.';
-	@override String get advisor_assignments => 'تكليف المرشدين';
+	@override String get advisor_assignments => 'إدارة المرشدين الأكاديميين';
 	@override String get university_academic_records => 'السجلات الأكاديمية';
 	@override String get university_finance => 'الشؤون المالية';
 	@override String get university_directory => 'الكليات والأقسام';
-	@override String get university_scheduling => 'الجدولة';
+	@override String get university_scheduling => _root.academic.schedule_builder;
 	@override String get workspace => 'الداش بورد';
 	@override String get workspaceIntro => 'خدماتك الجامعية، مرتبة حول دورك.';
 	@override String get workspaceHint => 'اختر المساحة التي تريد العمل فيها. تظهر الخدمات وفق صلاحياتك الفعلية.';
@@ -577,7 +577,7 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get video_exit_fullscreen => 'الخروج من ملء الشاشة';
 	@override String get overview => 'نظرة عامة';
 	@override String get posts => 'المنشورات والإعلانات';
-	@override String get materials => 'المواد والملفات';
+	@override String get materials => 'المحتوى التعليمي';
 	@override String get assignments => 'الواجبات';
 	@override String get attendance => 'الحضور';
 	@override String get grades => 'الدرجات';
@@ -1171,7 +1171,7 @@ class _TranslationsAcademicAr extends TranslationsAcademicEn {
 	@override String get transcript_title => 'النص الأكاديمي';
 	@override String get attendance_title => 'حضور';
 	@override String get schedule_title => 'جدول';
-	@override String get schedule_builder => 'منشئ الجدول';
+	@override String get schedule_builder => 'تحرير الجدول الدراسي';
 	@override String get courses_title => 'دوراتي';
 	@override String get action_plan_title => 'خطة عمل الدرجة';
 	@override String get all_students => 'جميع الطلاب';
@@ -1195,7 +1195,7 @@ class _TranslationsAcademicAr extends TranslationsAcademicEn {
 	@override String get manage_groups => 'إدارة المجموعات';
 	@override String get all => 'الجميع';
 	@override String get profile => 'حساب تعريفي';
-	@override String get manage_tas => 'إدارة المساعدات الفنية';
+	@override String get manage_tas => 'إدارة تكليفات المعيدين';
 	@override String get semester_grades => 'درجات الفصل الدراسي';
 	@override String get grade_summary => 'ملخص الصف';
 	@override String get midterm => 'منتصف المدة';
@@ -1432,7 +1432,7 @@ class _TranslationsEnrollmentAr extends TranslationsEnrollmentEn {
 	@override String get loading => 'تحميل...';
 	@override String get academic_advisor => 'مستشار أكاديمي';
 	@override String get retry => 'أعد المحاولة';
-	@override String get advisor_assignment => 'تعيين مستشار';
+	@override String get advisor_assignment => _root.navigation.advisor_assignments;
 	@override String advisor_requestadvisorfullname({required Object name}) => 'المستشار: ${name}';
 	@override String get approved_courses_registered => 'تمت الموافقة عليه - الدورات المسجلة';
 	@override String get approved_1 => 'موافقة';
@@ -2755,7 +2755,7 @@ class _TranslationsUiScheduleBuilderAr extends TranslationsUiScheduleBuilderEn {
 
 	// Translations
 	@override String get b1_b2_b3 => 'B1, B2, B3';
-	@override String get schedule_builder_could_not_be_loaded => 'تعذّر تحميل محرر الجدول.';
+	@override String get schedule_builder_could_not_be_loaded => 'تعذّر تحميل محرر الجدول الدراسي.';
 	@override String get priority_policy_is_unavailable => 'سياسة أولوية التسجيل غير متاحة.';
 	@override String get choose_an_available_time_slot => 'اختر فترة زمنية متاحة.';
 	@override String get unable_to_verify_this_time_slot => 'تعذّر التحقق من هذه الفترة الزمنية.';
@@ -2770,7 +2770,7 @@ class _TranslationsUiScheduleBuilderAr extends TranslationsUiScheduleBuilderEn {
 	@override String get the_priority_snapshot_could_not_be_published => 'تعذّر نشر لقطة الأولوية.';
 	@override String get the_main_group_could_not_be_created => 'تعذّر إنشاء المجموعة الرئيسية.';
 	@override String get timetable => 'الجدول الدراسي';
-	@override String get registration_access => 'إتاحة التسجيل';
+	@override String get registration_access => 'فترات التسجيل الأكاديمي';
 	@override String get course => 'المقرر';
 	@override String get main_group => 'المجموعة الرئيسية';
 	@override String get section_sub_section => 'الشعبة / الشعبة الفرعية';
@@ -2786,7 +2786,7 @@ class _TranslationsUiScheduleBuilderAr extends TranslationsUiScheduleBuilderEn {
 	@override String get saving => 'جارٍ الحفظ…';
 	@override String get add_timetable_activity => 'إضافة نشاط للجدول';
 	@override String get published_timetable => 'الجدول المنشور';
-	@override String get registration_window => 'فترة التسجيل';
+	@override String get registration_window => 'فترة التسجيل الأكاديمي';
 	@override String get college_wide_window => 'فترة تسجيل على مستوى الكلية';
 	@override String get window_for_your_assigned_course => 'فترة تسجيل مقررك المكلّف به';
 	@override String get department_window => 'فترة تسجيل القسم';
@@ -4540,11 +4540,11 @@ extension on TranslationsAr {
 			'navigation.about' => 'حول التطبيق',
 			'navigation.app_navigation' => 'التنقل الرئيسي',
 			'navigation.destination_unavailable' => 'هذا القسم غير متاح للصلاحيات الحالية.',
-			'navigation.advisor_assignments' => 'تكليف المرشدين',
+			'navigation.advisor_assignments' => 'إدارة المرشدين الأكاديميين',
 			'navigation.university_academic_records' => 'السجلات الأكاديمية',
 			'navigation.university_finance' => 'الشؤون المالية',
 			'navigation.university_directory' => 'الكليات والأقسام',
-			'navigation.university_scheduling' => 'الجدولة',
+			'navigation.university_scheduling' => _root.academic.schedule_builder,
 			'navigation.workspace' => 'الداش بورد',
 			'navigation.workspaceIntro' => 'خدماتك الجامعية، مرتبة حول دورك.',
 			'navigation.workspaceHint' => 'اختر المساحة التي تريد العمل فيها. تظهر الخدمات وفق صلاحياتك الفعلية.',
@@ -5093,7 +5093,7 @@ extension on TranslationsAr {
 			'course_workspace.video_exit_fullscreen' => 'الخروج من ملء الشاشة',
 			'course_workspace.overview' => 'نظرة عامة',
 			'course_workspace.posts' => 'المنشورات والإعلانات',
-			'course_workspace.materials' => 'المواد والملفات',
+			'course_workspace.materials' => 'المحتوى التعليمي',
 			'course_workspace.assignments' => 'الواجبات',
 			'course_workspace.attendance' => 'الحضور',
 			'course_workspace.grades' => 'الدرجات',
@@ -5666,7 +5666,7 @@ extension on TranslationsAr {
 			'academic.transcript_title' => 'النص الأكاديمي',
 			'academic.attendance_title' => 'حضور',
 			'academic.schedule_title' => 'جدول',
-			'academic.schedule_builder' => 'منشئ الجدول',
+			'academic.schedule_builder' => 'تحرير الجدول الدراسي',
 			'academic.courses_title' => 'دوراتي',
 			'academic.action_plan_title' => 'خطة عمل الدرجة',
 			'academic.all_students' => 'جميع الطلاب',
@@ -5690,7 +5690,7 @@ extension on TranslationsAr {
 			'academic.manage_groups' => 'إدارة المجموعات',
 			'academic.all' => 'الجميع',
 			'academic.profile' => 'حساب تعريفي',
-			'academic.manage_tas' => 'إدارة المساعدات الفنية',
+			'academic.manage_tas' => 'إدارة تكليفات المعيدين',
 			'academic.semester_grades' => 'درجات الفصل الدراسي',
 			'academic.grade_summary' => 'ملخص الصف',
 			'academic.midterm' => 'منتصف المدة',
@@ -5918,7 +5918,7 @@ extension on TranslationsAr {
 			'enrollment.loading' => 'تحميل...',
 			'enrollment.academic_advisor' => 'مستشار أكاديمي',
 			'enrollment.retry' => 'أعد المحاولة',
-			'enrollment.advisor_assignment' => 'تعيين مستشار',
+			'enrollment.advisor_assignment' => _root.navigation.advisor_assignments,
 			'enrollment.advisor_requestadvisorfullname' => ({required Object name}) => 'المستشار: ${name}',
 			'enrollment.approved_courses_registered' => 'تمت الموافقة عليه - الدورات المسجلة',
 			'enrollment.approved_1' => 'موافقة',
@@ -6330,7 +6330,7 @@ extension on TranslationsAr {
 			'ui.languages.chinese' => '中文',
 			'ui.digital_id_card_back.encrypted_verification_system' => 'نظام التحقق المشفّر',
 			'ui.schedule_builder.b1_b2_b3' => 'B1, B2, B3',
-			'ui.schedule_builder.schedule_builder_could_not_be_loaded' => 'تعذّر تحميل محرر الجدول.',
+			'ui.schedule_builder.schedule_builder_could_not_be_loaded' => 'تعذّر تحميل محرر الجدول الدراسي.',
 			'ui.schedule_builder.priority_policy_is_unavailable' => 'سياسة أولوية التسجيل غير متاحة.',
 			'ui.schedule_builder.choose_an_available_time_slot' => 'اختر فترة زمنية متاحة.',
 			'ui.schedule_builder.unable_to_verify_this_time_slot' => 'تعذّر التحقق من هذه الفترة الزمنية.',
@@ -6345,7 +6345,7 @@ extension on TranslationsAr {
 			'ui.schedule_builder.the_priority_snapshot_could_not_be_published' => 'تعذّر نشر لقطة الأولوية.',
 			'ui.schedule_builder.the_main_group_could_not_be_created' => 'تعذّر إنشاء المجموعة الرئيسية.',
 			'ui.schedule_builder.timetable' => 'الجدول الدراسي',
-			'ui.schedule_builder.registration_access' => 'إتاحة التسجيل',
+			'ui.schedule_builder.registration_access' => 'فترات التسجيل الأكاديمي',
 			'ui.schedule_builder.course' => 'المقرر',
 			'ui.schedule_builder.main_group' => 'المجموعة الرئيسية',
 			'ui.schedule_builder.section_sub_section' => 'الشعبة / الشعبة الفرعية',
@@ -6361,7 +6361,7 @@ extension on TranslationsAr {
 			'ui.schedule_builder.saving' => 'جارٍ الحفظ…',
 			'ui.schedule_builder.add_timetable_activity' => 'إضافة نشاط للجدول',
 			'ui.schedule_builder.published_timetable' => 'الجدول المنشور',
-			'ui.schedule_builder.registration_window' => 'فترة التسجيل',
+			'ui.schedule_builder.registration_window' => 'فترة التسجيل الأكاديمي',
 			'ui.schedule_builder.college_wide_window' => 'فترة تسجيل على مستوى الكلية',
 			'ui.schedule_builder.window_for_your_assigned_course' => 'فترة تسجيل مقررك المكلّف به',
 			'ui.schedule_builder.department_window' => 'فترة تسجيل القسم',

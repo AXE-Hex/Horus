@@ -122,11 +122,11 @@ class _TranslationsNavigationZh extends TranslationsNavigationEn {
 	@override String get about => '关于';
 	@override String get app_navigation => '主导航';
 	@override String get destination_unavailable => '当前权限无法访问此区域。';
-	@override String get advisor_assignments => '导师分配';
+	@override String get advisor_assignments => '学业导师分配';
 	@override String get university_academic_records => '学业记录';
 	@override String get university_finance => '财务';
 	@override String get university_directory => '学院与院系';
-	@override String get university_scheduling => '排课';
+	@override String get university_scheduling => _root.academic.schedule_builder;
 	@override String get workspace => '我的工作区';
 	@override String get workspaceIntro => '围绕您的角色组织大学服务。';
 	@override String get workspaceHint => '选择工作区。服务根据您的实际权限显示。';
@@ -512,7 +512,7 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get video_exit_fullscreen => '退出全屏';
 	@override String get overview => '概览';
 	@override String get posts => '帖子与公告';
-	@override String get materials => '资料与文件';
+	@override String get materials => '课程资料';
 	@override String get assignments => '作业';
 	@override String get attendance => '出勤';
 	@override String get grades => '成绩';
@@ -892,7 +892,7 @@ class _TranslationsAcademicZh extends TranslationsAcademicEn {
 	@override String get action_plan_title => '学位行动计划';
 	@override String get attendance_title => '出席率';
 	@override String get schedule_title => '日程';
-	@override String get schedule_builder => '课表构建器';
+	@override String get schedule_builder => '编辑教学课表';
 	@override String get all_students => '所有学生';
 	@override String get exam_schedule_title => '考试时间表';
 	@override String get tas => '助教';
@@ -916,7 +916,7 @@ class _TranslationsAcademicZh extends TranslationsAcademicEn {
 	@override String get manage_groups => '管理群组';
 	@override String get group_label => '团体';
 	@override String get upload_file => '上传文件';
-	@override String get manage_tas => '管理助教';
+	@override String get manage_tas => '助教任务分配';
 	@override String get profile => '轮廓';
 	@override String get semester_grades => '学期成绩';
 	@override String get grade_summary => '成绩总结';
@@ -1155,7 +1155,7 @@ class _TranslationsEnrollmentZh extends TranslationsEnrollmentEn {
 	@override String get approved_1 => '得到正式认可的';
 	@override String get retry => '重试';
 	@override String get approved_courses_registered => '批准 - 注册课程';
-	@override String get advisor_assignment => '顾问分配';
+	@override String get advisor_assignment => _root.navigation.advisor_assignments;
 	@override String get confirm_submit => '确认并提交';
 	@override String get cr => 'CR';
 	@override String advisor_requestadvisorfullname({required Object name}) => '顾问：${name}';
@@ -2755,7 +2755,7 @@ class _TranslationsUiScheduleBuilderZh extends TranslationsUiScheduleBuilderEn {
 
 	// Translations
 	@override String get b1_b2_b3 => 'B1, B2, B3';
-	@override String get schedule_builder_could_not_be_loaded => '无法加载课表编辑器。';
+	@override String get schedule_builder_could_not_be_loaded => '无法加载教学课表编辑器。';
 	@override String get priority_policy_is_unavailable => '优先注册规则不可用。';
 	@override String get choose_an_available_time_slot => '请选择可用时段。';
 	@override String get unable_to_verify_this_time_slot => '无法验证此时段。';
@@ -2770,7 +2770,7 @@ class _TranslationsUiScheduleBuilderZh extends TranslationsUiScheduleBuilderEn {
 	@override String get the_priority_snapshot_could_not_be_published => '无法发布优先级快照。';
 	@override String get the_main_group_could_not_be_created => '无法创建主组。';
 	@override String get timetable => '课表';
-	@override String get registration_access => '注册权限';
+	@override String get registration_access => '选课开放时段';
 	@override String get course => '课程';
 	@override String get main_group => '主组';
 	@override String get section_sub_section => '分班 / 子分班';
@@ -2786,7 +2786,7 @@ class _TranslationsUiScheduleBuilderZh extends TranslationsUiScheduleBuilderEn {
 	@override String get saving => '正在保存…';
 	@override String get add_timetable_activity => '添加课表活动';
 	@override String get published_timetable => '已发布课表';
-	@override String get registration_window => '注册时段';
+	@override String get registration_window => '选课开放时段';
 	@override String get college_wide_window => '全学院注册时段';
 	@override String get window_for_your_assigned_course => '所分配课程的注册时段';
 	@override String get department_window => '系注册时段';
@@ -2794,7 +2794,7 @@ class _TranslationsUiScheduleBuilderZh extends TranslationsUiScheduleBuilderEn {
 	@override String get applicable_scope => '适用范围';
 	@override String get choose_opening_time => '选择开放时间';
 	@override String get choose_closing_time => '选择截止时间';
-	@override String get save_registration_window => '保存注册时段';
+	@override String get save_registration_window => '保存选课时段';
 	@override String get college_gpa_priority_bands => '学院绩点优先分段';
 	@override String get minimum_gpa => '最低绩点';
 	@override String get opens_after_min => '延迟开放（分钟）';
@@ -4540,11 +4540,11 @@ extension on TranslationsZh {
 			'navigation.about' => '关于',
 			'navigation.app_navigation' => '主导航',
 			'navigation.destination_unavailable' => '当前权限无法访问此区域。',
-			'navigation.advisor_assignments' => '导师分配',
+			'navigation.advisor_assignments' => '学业导师分配',
 			'navigation.university_academic_records' => '学业记录',
 			'navigation.university_finance' => '财务',
 			'navigation.university_directory' => '学院与院系',
-			'navigation.university_scheduling' => '排课',
+			'navigation.university_scheduling' => _root.academic.schedule_builder,
 			'navigation.workspace' => '我的工作区',
 			'navigation.workspaceIntro' => '围绕您的角色组织大学服务。',
 			'navigation.workspaceHint' => '选择工作区。服务根据您的实际权限显示。',
@@ -5037,7 +5037,7 @@ extension on TranslationsZh {
 			'course_workspace.video_exit_fullscreen' => '退出全屏',
 			'course_workspace.overview' => '概览',
 			'course_workspace.posts' => '帖子与公告',
-			'course_workspace.materials' => '资料与文件',
+			'course_workspace.materials' => '课程资料',
 			'course_workspace.assignments' => '作业',
 			'course_workspace.attendance' => '出勤',
 			'course_workspace.grades' => '成绩',
@@ -5394,7 +5394,7 @@ extension on TranslationsZh {
 			'academic.action_plan_title' => '学位行动计划',
 			'academic.attendance_title' => '出席率',
 			'academic.schedule_title' => '日程',
-			'academic.schedule_builder' => '课表构建器',
+			'academic.schedule_builder' => '编辑教学课表',
 			'academic.all_students' => '所有学生',
 			'academic.exam_schedule_title' => '考试时间表',
 			'academic.tas' => '助教',
@@ -5418,7 +5418,7 @@ extension on TranslationsZh {
 			'academic.manage_groups' => '管理群组',
 			'academic.group_label' => '团体',
 			'academic.upload_file' => '上传文件',
-			'academic.manage_tas' => '管理助教',
+			'academic.manage_tas' => '助教任务分配',
 			'academic.profile' => '轮廓',
 			'academic.semester_grades' => '学期成绩',
 			'academic.grade_summary' => '成绩总结',
@@ -5650,7 +5650,7 @@ extension on TranslationsZh {
 			'enrollment.approved_1' => '得到正式认可的',
 			'enrollment.retry' => '重试',
 			'enrollment.approved_courses_registered' => '批准 - 注册课程',
-			'enrollment.advisor_assignment' => '顾问分配',
+			'enrollment.advisor_assignment' => _root.navigation.advisor_assignments,
 			'enrollment.confirm_submit' => '确认并提交',
 			'enrollment.cr' => 'CR',
 			'enrollment.advisor_requestadvisorfullname' => ({required Object name}) => '顾问：${name}',
@@ -6330,7 +6330,7 @@ extension on TranslationsZh {
 			'ui.languages.chinese' => '中文',
 			'ui.digital_id_card_back.encrypted_verification_system' => '加密验证系统',
 			'ui.schedule_builder.b1_b2_b3' => 'B1, B2, B3',
-			'ui.schedule_builder.schedule_builder_could_not_be_loaded' => '无法加载课表编辑器。',
+			'ui.schedule_builder.schedule_builder_could_not_be_loaded' => '无法加载教学课表编辑器。',
 			'ui.schedule_builder.priority_policy_is_unavailable' => '优先注册规则不可用。',
 			'ui.schedule_builder.choose_an_available_time_slot' => '请选择可用时段。',
 			'ui.schedule_builder.unable_to_verify_this_time_slot' => '无法验证此时段。',
@@ -6345,7 +6345,7 @@ extension on TranslationsZh {
 			'ui.schedule_builder.the_priority_snapshot_could_not_be_published' => '无法发布优先级快照。',
 			'ui.schedule_builder.the_main_group_could_not_be_created' => '无法创建主组。',
 			'ui.schedule_builder.timetable' => '课表',
-			'ui.schedule_builder.registration_access' => '注册权限',
+			'ui.schedule_builder.registration_access' => '选课开放时段',
 			'ui.schedule_builder.course' => '课程',
 			'ui.schedule_builder.main_group' => '主组',
 			'ui.schedule_builder.section_sub_section' => '分班 / 子分班',
@@ -6361,7 +6361,7 @@ extension on TranslationsZh {
 			'ui.schedule_builder.saving' => '正在保存…',
 			'ui.schedule_builder.add_timetable_activity' => '添加课表活动',
 			'ui.schedule_builder.published_timetable' => '已发布课表',
-			'ui.schedule_builder.registration_window' => '注册时段',
+			'ui.schedule_builder.registration_window' => '选课开放时段',
 			'ui.schedule_builder.college_wide_window' => '全学院注册时段',
 			'ui.schedule_builder.window_for_your_assigned_course' => '所分配课程的注册时段',
 			'ui.schedule_builder.department_window' => '系注册时段',
@@ -6369,7 +6369,7 @@ extension on TranslationsZh {
 			'ui.schedule_builder.applicable_scope' => '适用范围',
 			'ui.schedule_builder.choose_opening_time' => '选择开放时间',
 			'ui.schedule_builder.choose_closing_time' => '选择截止时间',
-			'ui.schedule_builder.save_registration_window' => '保存注册时段',
+			'ui.schedule_builder.save_registration_window' => '保存选课时段',
 			'ui.schedule_builder.college_gpa_priority_bands' => '学院绩点优先分段',
 			'ui.schedule_builder.minimum_gpa' => '最低绩点',
 			'ui.schedule_builder.opens_after_min' => '延迟开放（分钟）',

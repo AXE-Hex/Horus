@@ -419,12 +419,12 @@ void main() {
       await _ensureWorkspaceSection(tester, 'university-operations');
       expect(find.text('Operations'), findsOneWidget);
     }
-    await tester.ensureVisible(find.text('Scheduling'));
-    expect(find.text('Scheduling'), findsOneWidget);
+    await tester.ensureVisible(find.text('Timetable editor'));
+    expect(find.text('Timetable editor'), findsOneWidget);
     await tester.ensureVisible(find.text('Registration Requests'));
     expect(find.text('Registration Requests'), findsOneWidget);
-    await tester.ensureVisible(find.text('Advisor assignments'));
-    expect(find.text('Advisor assignments'), findsOneWidget);
+    await tester.ensureVisible(find.text('Academic advisor assignments'));
+    expect(find.text('Academic advisor assignments'), findsOneWidget);
 
     await tester.ensureVisible(find.text('Registration Requests'));
     await tester.pumpAndSettle();
@@ -448,8 +448,8 @@ void main() {
     } else {
       expect(find.text('Operations'), findsOneWidget);
     }
-    await tester.ensureVisible(find.text('Advisor assignments'));
-    await tester.tap(find.text('Advisor assignments'));
+    await tester.ensureVisible(find.text('Academic advisor assignments'));
+    await tester.tap(find.text('Academic advisor assignments'));
     await tester.pumpAndSettle();
     expect(find.text('Advisor assignment destination'), findsOneWidget);
     expect(

@@ -170,8 +170,8 @@ class TranslationsNavigationEn {
 	/// en: 'This area is not available for your current access.'
 	String get destination_unavailable => 'This area is not available for your current access.';
 
-	/// en: 'Advisor assignments'
-	String get advisor_assignments => 'Advisor assignments';
+	/// en: 'Academic advisor assignments'
+	String get advisor_assignments => 'Academic advisor assignments';
 
 	/// en: 'Academic records'
 	String get university_academic_records => 'Academic records';
@@ -182,8 +182,8 @@ class TranslationsNavigationEn {
 	/// en: 'Colleges and departments'
 	String get university_directory => 'Colleges and departments';
 
-	/// en: 'Scheduling'
-	String get university_scheduling => 'Scheduling';
+	/// en: 'Timetable editor'
+	String get university_scheduling => _root.academic.schedule_builder;
 
 	/// en: 'Dashboard'
 	String get workspace => 'Dashboard';
@@ -1244,8 +1244,8 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Posts & announcements'
 	String get posts => 'Posts & announcements';
 
-	/// en: 'Materials & files'
-	String get materials => 'Materials & files';
+	/// en: 'Course materials'
+	String get materials => 'Course materials';
 
 	/// en: 'Assignments'
 	String get assignments => 'Assignments';
@@ -1909,8 +1909,8 @@ class TranslationsAcademicEn {
 	/// en: 'Schedule'
 	String get schedule_title => 'Schedule';
 
-	/// en: 'Schedule Builder'
-	String get schedule_builder => 'Schedule Builder';
+	/// en: 'Timetable editor'
+	String get schedule_builder => 'Timetable editor';
 
 	/// en: 'Exam Schedule'
 	String get exam_schedule_title => 'Exam Schedule';
@@ -1978,8 +1978,8 @@ class TranslationsAcademicEn {
 	/// en: 'Manage Groups'
 	String get manage_groups => 'Manage Groups';
 
-	/// en: 'Manage TAs'
-	String get manage_tas => 'Manage TAs';
+	/// en: 'Teaching assistant assignments'
+	String get manage_tas => 'Teaching assistant assignments';
 
 	/// en: 'Profile'
 	String get profile => 'Profile';
@@ -2674,8 +2674,8 @@ class TranslationsEnrollmentEn {
 	/// en: 'Academic Advisor'
 	String get academic_advisor => 'Academic Advisor';
 
-	/// en: 'Advisor Assignment'
-	String get advisor_assignment => 'Advisor Assignment';
+	/// en: 'Academic advisor assignments'
+	String get advisor_assignment => _root.navigation.advisor_assignments;
 
 	/// en: 'Advisor: ${name}'
 	String advisor_requestadvisorfullname({required Object name}) => 'Advisor: ${name}';
@@ -6514,8 +6514,8 @@ class TranslationsUiScheduleBuilderEn {
 	/// en: 'B1, B2, B3'
 	String get b1_b2_b3 => 'B1, B2, B3';
 
-	/// en: 'Schedule builder could not be loaded.'
-	String get schedule_builder_could_not_be_loaded => 'Schedule builder could not be loaded.';
+	/// en: 'The timetable editor could not be loaded.'
+	String get schedule_builder_could_not_be_loaded => 'The timetable editor could not be loaded.';
 
 	/// en: 'Priority policy is unavailable.'
 	String get priority_policy_is_unavailable => 'Priority policy is unavailable.';
@@ -6559,8 +6559,8 @@ class TranslationsUiScheduleBuilderEn {
 	/// en: 'Timetable'
 	String get timetable => 'Timetable';
 
-	/// en: 'Registration access'
-	String get registration_access => 'Registration access';
+	/// en: 'Registration periods'
+	String get registration_access => 'Registration periods';
 
 	/// en: 'Course'
 	String get course => 'Course';
@@ -6607,8 +6607,8 @@ class TranslationsUiScheduleBuilderEn {
 	/// en: 'Published timetable'
 	String get published_timetable => 'Published timetable';
 
-	/// en: 'Registration window'
-	String get registration_window => 'Registration window';
+	/// en: 'Registration period'
+	String get registration_window => 'Registration period';
 
 	/// en: 'College-wide window'
 	String get college_wide_window => 'College-wide window';
@@ -6631,8 +6631,8 @@ class TranslationsUiScheduleBuilderEn {
 	/// en: 'Choose closing time'
 	String get choose_closing_time => 'Choose closing time';
 
-	/// en: 'Save registration window'
-	String get save_registration_window => 'Save registration window';
+	/// en: 'Save registration period'
+	String get save_registration_window => 'Save registration period';
 
 	/// en: 'College GPA priority bands'
 	String get college_gpa_priority_bands => 'College GPA priority bands';
@@ -9172,11 +9172,11 @@ extension on Translations {
 			'navigation.about' => 'About',
 			'navigation.app_navigation' => 'Primary navigation',
 			'navigation.destination_unavailable' => 'This area is not available for your current access.',
-			'navigation.advisor_assignments' => 'Advisor assignments',
+			'navigation.advisor_assignments' => 'Academic advisor assignments',
 			'navigation.university_academic_records' => 'Academic records',
 			'navigation.university_finance' => 'Finance',
 			'navigation.university_directory' => 'Colleges and departments',
-			'navigation.university_scheduling' => 'Scheduling',
+			'navigation.university_scheduling' => _root.academic.schedule_builder,
 			'navigation.workspace' => 'Dashboard',
 			'navigation.workspaceIntro' => 'Your university, organized around you.',
 			'navigation.workspaceHint' => 'Choose a workspace. Services reflect your actual permissions.',
@@ -9725,7 +9725,7 @@ extension on Translations {
 			'course_workspace.video_exit_fullscreen' => 'Exit full screen',
 			'course_workspace.overview' => 'Overview',
 			'course_workspace.posts' => 'Posts & announcements',
-			'course_workspace.materials' => 'Materials & files',
+			'course_workspace.materials' => 'Course materials',
 			'course_workspace.assignments' => 'Assignments',
 			'course_workspace.attendance' => 'Attendance',
 			'course_workspace.grades' => 'Grades',
@@ -10027,7 +10027,7 @@ extension on Translations {
 			'academic.subject_results_title' => 'Subject Results',
 			'academic.attendance_title' => 'Attendance',
 			'academic.schedule_title' => 'Schedule',
-			'academic.schedule_builder' => 'Schedule Builder',
+			'academic.schedule_builder' => 'Timetable editor',
 			'academic.exam_schedule_title' => 'Exam Schedule',
 			'academic.all_students' => 'All Students',
 			'academic.groups' => 'Groups',
@@ -10050,7 +10050,7 @@ extension on Translations {
 			'academic.group_label' => 'Group',
 			'academic.all' => 'All',
 			'academic.manage_groups' => 'Manage Groups',
-			'academic.manage_tas' => 'Manage TAs',
+			'academic.manage_tas' => 'Teaching assistant assignments',
 			'academic.profile' => 'Profile',
 			'academic.semester_grades' => 'Semester Grades',
 			'academic.grade_summary' => 'Grade Summary',
@@ -10281,7 +10281,7 @@ extension on Translations {
 			'enrollment.loading' => 'Loading...',
 			'enrollment.retry' => 'Retry',
 			'enrollment.academic_advisor' => 'Academic Advisor',
-			'enrollment.advisor_assignment' => 'Advisor Assignment',
+			'enrollment.advisor_assignment' => _root.navigation.advisor_assignments,
 			'enrollment.advisor_requestadvisorfullname' => ({required Object name}) => 'Advisor: ${name}',
 			'enrollment.advisor_updated_successfully' => 'Advisor Updated Successfully',
 			'enrollment.approved_1' => 'Approved',
@@ -10962,7 +10962,7 @@ extension on Translations {
 			'ui.languages.chinese' => '中文',
 			'ui.digital_id_card_back.encrypted_verification_system' => 'ENCRYPTED VERIFICATION SYSTEM',
 			'ui.schedule_builder.b1_b2_b3' => 'B1, B2, B3',
-			'ui.schedule_builder.schedule_builder_could_not_be_loaded' => 'Schedule builder could not be loaded.',
+			'ui.schedule_builder.schedule_builder_could_not_be_loaded' => 'The timetable editor could not be loaded.',
 			'ui.schedule_builder.priority_policy_is_unavailable' => 'Priority policy is unavailable.',
 			'ui.schedule_builder.choose_an_available_time_slot' => 'Choose an available time slot.',
 			'ui.schedule_builder.unable_to_verify_this_time_slot' => 'Unable to verify this time slot.',
@@ -10977,7 +10977,7 @@ extension on Translations {
 			'ui.schedule_builder.the_priority_snapshot_could_not_be_published' => 'The priority snapshot could not be published.',
 			'ui.schedule_builder.the_main_group_could_not_be_created' => 'The main group could not be created.',
 			'ui.schedule_builder.timetable' => 'Timetable',
-			'ui.schedule_builder.registration_access' => 'Registration access',
+			'ui.schedule_builder.registration_access' => 'Registration periods',
 			'ui.schedule_builder.course' => 'Course',
 			'ui.schedule_builder.main_group' => 'Main Group',
 			'ui.schedule_builder.section_sub_section' => 'Section / Sub-section',
@@ -10993,7 +10993,7 @@ extension on Translations {
 			'ui.schedule_builder.saving' => 'Saving…',
 			'ui.schedule_builder.add_timetable_activity' => 'Add timetable activity',
 			'ui.schedule_builder.published_timetable' => 'Published timetable',
-			'ui.schedule_builder.registration_window' => 'Registration window',
+			'ui.schedule_builder.registration_window' => 'Registration period',
 			'ui.schedule_builder.college_wide_window' => 'College-wide window',
 			'ui.schedule_builder.window_for_your_assigned_course' => 'Window for your assigned course',
 			'ui.schedule_builder.department_window' => 'Department window',
@@ -11001,7 +11001,7 @@ extension on Translations {
 			'ui.schedule_builder.applicable_scope' => 'Applicable scope',
 			'ui.schedule_builder.choose_opening_time' => 'Choose opening time',
 			'ui.schedule_builder.choose_closing_time' => 'Choose closing time',
-			'ui.schedule_builder.save_registration_window' => 'Save registration window',
+			'ui.schedule_builder.save_registration_window' => 'Save registration period',
 			'ui.schedule_builder.college_gpa_priority_bands' => 'College GPA priority bands',
 			'ui.schedule_builder.minimum_gpa' => 'Minimum GPA',
 			'ui.schedule_builder.opens_after_min' => 'Opens after (min)',

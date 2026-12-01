@@ -122,11 +122,11 @@ class _TranslationsNavigationDe extends TranslationsNavigationEn {
 	@override String get about => 'Über';
 	@override String get app_navigation => 'Hauptnavigation';
 	@override String get destination_unavailable => 'Dieser Bereich ist mit Ihrem aktuellen Zugriff nicht verfügbar.';
-	@override String get advisor_assignments => 'Beraterzuweisungen';
+	@override String get advisor_assignments => 'Zuordnung akademischer Beratender';
 	@override String get university_academic_records => 'Akademische Unterlagen';
 	@override String get university_finance => 'Finanzen';
 	@override String get university_directory => 'Fakultäten und Fachbereiche';
-	@override String get university_scheduling => 'Planung';
+	@override String get university_scheduling => _root.academic.schedule_builder;
 	@override String get workspace => 'Mein Bereich';
 	@override String get workspaceIntro => 'Ihre Universität, übersichtlich organisiert.';
 	@override String get workspaceHint => 'Wählen Sie einen Bereich. Dienste entsprechen Ihren Berechtigungen.';
@@ -512,7 +512,7 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get video_exit_fullscreen => 'Vollbild verlassen';
 	@override String get overview => 'Übersicht';
 	@override String get posts => 'Beiträge und Ankündigungen';
-	@override String get materials => 'Materialien und Dateien';
+	@override String get materials => 'Kursmaterialien';
 	@override String get assignments => 'Aufgaben';
 	@override String get attendance => 'Anwesenheit';
 	@override String get grades => 'Noten';
@@ -893,7 +893,7 @@ class _TranslationsAcademicDe extends TranslationsAcademicEn {
 	@override String get attendance_title => 'Teilnahme';
 	@override String get subject_results_title => 'Betreffergebnisse';
 	@override String get schedule_title => 'Zeitplan';
-	@override String get schedule_builder => 'Stundenplan-Generator';
+	@override String get schedule_builder => 'Stundenplan bearbeiten';
 	@override String get exam_schedule_title => 'Prüfungsplan';
 	@override String get tas => 'Lehrassistenten';
 	@override String get groups => 'Gruppen';
@@ -914,7 +914,7 @@ class _TranslationsAcademicDe extends TranslationsAcademicEn {
 	@override String get upload_file => 'Datei hochladen';
 	@override String get urgent_announcement => 'Dringende Ankündigung';
 	@override String get group_label => 'Gruppe';
-	@override String get manage_tas => 'TAs verwalten';
+	@override String get manage_tas => 'Zuweisungen für Lehrassistenzen';
 	@override String get section => 'Abschnitt';
 	@override String get manage_groups => 'Gruppen verwalten';
 	@override String get profile => 'Profil';
@@ -1153,7 +1153,7 @@ class _TranslationsEnrollmentDe extends TranslationsEnrollmentEn {
 	@override String get academic_year => 'Akademisches Jahr';
 	@override String get retry => 'Wiederholen';
 	@override String get loading => 'Laden...';
-	@override String get advisor_assignment => 'Berateraufgabe';
+	@override String get advisor_assignment => _root.navigation.advisor_assignments;
 	@override String get academic_advisor => 'Akademischer Berater';
 	@override String advisor_requestadvisorfullname({required Object name}) => 'Berater: ${name}';
 	@override String get advisor_updated_successfully => 'Advisor erfolgreich aktualisiert';
@@ -2755,7 +2755,7 @@ class _TranslationsUiScheduleBuilderDe extends TranslationsUiScheduleBuilderEn {
 
 	// Translations
 	@override String get b1_b2_b3 => 'B1, B2, B3';
-	@override String get schedule_builder_could_not_be_loaded => 'Der Stundenplan konnte nicht geladen werden.';
+	@override String get schedule_builder_could_not_be_loaded => 'Der Stundenplaneditor konnte nicht geladen werden.';
 	@override String get priority_policy_is_unavailable => 'Die Prioritätsregelung ist nicht verfügbar.';
 	@override String get choose_an_available_time_slot => 'Wählen Sie einen verfügbaren Zeitraum.';
 	@override String get unable_to_verify_this_time_slot => 'Dieser Zeitraum konnte nicht geprüft werden.';
@@ -2770,7 +2770,7 @@ class _TranslationsUiScheduleBuilderDe extends TranslationsUiScheduleBuilderEn {
 	@override String get the_priority_snapshot_could_not_be_published => 'Der Prioritätsstand konnte nicht veröffentlicht werden.';
 	@override String get the_main_group_could_not_be_created => 'Die Hauptgruppe konnte nicht erstellt werden.';
 	@override String get timetable => 'Stundenplan';
-	@override String get registration_access => 'Registrierungszugang';
+	@override String get registration_access => 'Anmeldezeiträume';
 	@override String get course => 'Kurs';
 	@override String get main_group => 'Hauptgruppe';
 	@override String get section_sub_section => 'Sektion / Untersektion';
@@ -2786,7 +2786,7 @@ class _TranslationsUiScheduleBuilderDe extends TranslationsUiScheduleBuilderEn {
 	@override String get saving => 'Wird gespeichert…';
 	@override String get add_timetable_activity => 'Termin hinzufügen';
 	@override String get published_timetable => 'Veröffentlichter Stundenplan';
-	@override String get registration_window => 'Registrierungszeitraum';
+	@override String get registration_window => 'Anmeldezeitraum';
 	@override String get college_wide_window => 'Fakultätsweiter Zeitraum';
 	@override String get window_for_your_assigned_course => 'Zeitraum für Ihren zugewiesenen Kurs';
 	@override String get department_window => 'Abteilungszeitraum';
@@ -2794,7 +2794,7 @@ class _TranslationsUiScheduleBuilderDe extends TranslationsUiScheduleBuilderEn {
 	@override String get applicable_scope => 'Geltungsbereich';
 	@override String get choose_opening_time => 'Öffnungszeit wählen';
 	@override String get choose_closing_time => 'Schließzeit wählen';
-	@override String get save_registration_window => 'Registrierungszeitraum speichern';
+	@override String get save_registration_window => 'Anmeldezeitraum speichern';
 	@override String get college_gpa_priority_bands => 'Notendurchschnitts-Prioritätsstufen der Fakultät';
 	@override String get minimum_gpa => 'Minimaler Notendurchschnitt';
 	@override String get opens_after_min => 'Öffnet nach (Min.)';
@@ -4540,11 +4540,11 @@ extension on TranslationsDe {
 			'navigation.about' => 'Über',
 			'navigation.app_navigation' => 'Hauptnavigation',
 			'navigation.destination_unavailable' => 'Dieser Bereich ist mit Ihrem aktuellen Zugriff nicht verfügbar.',
-			'navigation.advisor_assignments' => 'Beraterzuweisungen',
+			'navigation.advisor_assignments' => 'Zuordnung akademischer Beratender',
 			'navigation.university_academic_records' => 'Akademische Unterlagen',
 			'navigation.university_finance' => 'Finanzen',
 			'navigation.university_directory' => 'Fakultäten und Fachbereiche',
-			'navigation.university_scheduling' => 'Planung',
+			'navigation.university_scheduling' => _root.academic.schedule_builder,
 			'navigation.workspace' => 'Mein Bereich',
 			'navigation.workspaceIntro' => 'Ihre Universität, übersichtlich organisiert.',
 			'navigation.workspaceHint' => 'Wählen Sie einen Bereich. Dienste entsprechen Ihren Berechtigungen.',
@@ -5037,7 +5037,7 @@ extension on TranslationsDe {
 			'course_workspace.video_exit_fullscreen' => 'Vollbild verlassen',
 			'course_workspace.overview' => 'Übersicht',
 			'course_workspace.posts' => 'Beiträge und Ankündigungen',
-			'course_workspace.materials' => 'Materialien und Dateien',
+			'course_workspace.materials' => 'Kursmaterialien',
 			'course_workspace.assignments' => 'Aufgaben',
 			'course_workspace.attendance' => 'Anwesenheit',
 			'course_workspace.grades' => 'Noten',
@@ -5395,7 +5395,7 @@ extension on TranslationsDe {
 			'academic.attendance_title' => 'Teilnahme',
 			'academic.subject_results_title' => 'Betreffergebnisse',
 			'academic.schedule_title' => 'Zeitplan',
-			'academic.schedule_builder' => 'Stundenplan-Generator',
+			'academic.schedule_builder' => 'Stundenplan bearbeiten',
 			'academic.exam_schedule_title' => 'Prüfungsplan',
 			'academic.tas' => 'Lehrassistenten',
 			'academic.groups' => 'Gruppen',
@@ -5416,7 +5416,7 @@ extension on TranslationsDe {
 			'academic.upload_file' => 'Datei hochladen',
 			'academic.urgent_announcement' => 'Dringende Ankündigung',
 			'academic.group_label' => 'Gruppe',
-			'academic.manage_tas' => 'TAs verwalten',
+			'academic.manage_tas' => 'Zuweisungen für Lehrassistenzen',
 			'academic.section' => 'Abschnitt',
 			'academic.manage_groups' => 'Gruppen verwalten',
 			'academic.profile' => 'Profil',
@@ -5648,7 +5648,7 @@ extension on TranslationsDe {
 			'enrollment.academic_year' => 'Akademisches Jahr',
 			'enrollment.retry' => 'Wiederholen',
 			'enrollment.loading' => 'Laden...',
-			'enrollment.advisor_assignment' => 'Berateraufgabe',
+			'enrollment.advisor_assignment' => _root.navigation.advisor_assignments,
 			'enrollment.academic_advisor' => 'Akademischer Berater',
 			'enrollment.advisor_requestadvisorfullname' => ({required Object name}) => 'Berater: ${name}',
 			'enrollment.advisor_updated_successfully' => 'Advisor erfolgreich aktualisiert',
@@ -6330,7 +6330,7 @@ extension on TranslationsDe {
 			'ui.languages.chinese' => '中文',
 			'ui.digital_id_card_back.encrypted_verification_system' => 'VERSCHLÜSSELTES VERIFIZIERUNGSSYSTEM',
 			'ui.schedule_builder.b1_b2_b3' => 'B1, B2, B3',
-			'ui.schedule_builder.schedule_builder_could_not_be_loaded' => 'Der Stundenplan konnte nicht geladen werden.',
+			'ui.schedule_builder.schedule_builder_could_not_be_loaded' => 'Der Stundenplaneditor konnte nicht geladen werden.',
 			'ui.schedule_builder.priority_policy_is_unavailable' => 'Die Prioritätsregelung ist nicht verfügbar.',
 			'ui.schedule_builder.choose_an_available_time_slot' => 'Wählen Sie einen verfügbaren Zeitraum.',
 			'ui.schedule_builder.unable_to_verify_this_time_slot' => 'Dieser Zeitraum konnte nicht geprüft werden.',
@@ -6345,7 +6345,7 @@ extension on TranslationsDe {
 			'ui.schedule_builder.the_priority_snapshot_could_not_be_published' => 'Der Prioritätsstand konnte nicht veröffentlicht werden.',
 			'ui.schedule_builder.the_main_group_could_not_be_created' => 'Die Hauptgruppe konnte nicht erstellt werden.',
 			'ui.schedule_builder.timetable' => 'Stundenplan',
-			'ui.schedule_builder.registration_access' => 'Registrierungszugang',
+			'ui.schedule_builder.registration_access' => 'Anmeldezeiträume',
 			'ui.schedule_builder.course' => 'Kurs',
 			'ui.schedule_builder.main_group' => 'Hauptgruppe',
 			'ui.schedule_builder.section_sub_section' => 'Sektion / Untersektion',
@@ -6361,7 +6361,7 @@ extension on TranslationsDe {
 			'ui.schedule_builder.saving' => 'Wird gespeichert…',
 			'ui.schedule_builder.add_timetable_activity' => 'Termin hinzufügen',
 			'ui.schedule_builder.published_timetable' => 'Veröffentlichter Stundenplan',
-			'ui.schedule_builder.registration_window' => 'Registrierungszeitraum',
+			'ui.schedule_builder.registration_window' => 'Anmeldezeitraum',
 			'ui.schedule_builder.college_wide_window' => 'Fakultätsweiter Zeitraum',
 			'ui.schedule_builder.window_for_your_assigned_course' => 'Zeitraum für Ihren zugewiesenen Kurs',
 			'ui.schedule_builder.department_window' => 'Abteilungszeitraum',
@@ -6369,7 +6369,7 @@ extension on TranslationsDe {
 			'ui.schedule_builder.applicable_scope' => 'Geltungsbereich',
 			'ui.schedule_builder.choose_opening_time' => 'Öffnungszeit wählen',
 			'ui.schedule_builder.choose_closing_time' => 'Schließzeit wählen',
-			'ui.schedule_builder.save_registration_window' => 'Registrierungszeitraum speichern',
+			'ui.schedule_builder.save_registration_window' => 'Anmeldezeitraum speichern',
 			'ui.schedule_builder.college_gpa_priority_bands' => 'Notendurchschnitts-Prioritätsstufen der Fakultät',
 			'ui.schedule_builder.minimum_gpa' => 'Minimaler Notendurchschnitt',
 			'ui.schedule_builder.opens_after_min' => 'Öffnet nach (Min.)',
