@@ -591,6 +591,38 @@ void main() {
     expect(dialog.audienceScoped, isTrue);
   });
 
+  testWidgets('direct file replacement opens a dialog for the selected file', (
+    tester,
+  ) async {
+    final materials = _FixtureMaterials(hasFolders: true, writable: true);
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      materials: materials,
+      renameRepository: _FixtureFileRepository(materials),
+    );
+    await tester.tap(find.text('Handouts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Week one'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(t.course_workspace.open_material));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.material_replace_file));
+    await tester.pumpAndSettle();
+
+    final dialog = tester.widget<CourseDraftUploadDialog>(
+      find.byType(CourseDraftUploadDialog),
+    );
+    expect(dialog.courseId, 'course-123');
+    expect(dialog.folderId, 'week-1');
+    expect(dialog.kind, CourseDraftUploadKind.text);
+    expect(dialog.replacement, (
+      id: 'note-1',
+      title: 'Reading notes',
+      mime: 'text/plain',
+    ));
+  });
+
   testWidgets('authorized direct file rename refreshes the current folder', (
     tester,
   ) async {
