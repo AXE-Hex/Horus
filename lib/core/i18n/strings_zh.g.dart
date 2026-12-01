@@ -2842,6 +2842,10 @@ class _TranslationsUiRegistrationZh extends TranslationsUiRegistrationEn {
 	// Translations
 	@override String get registration_could_not_be_loaded_try_again => '无法加载注册信息，请重试。';
 	@override String get registration_details_could_not_be_refreshed => '无法刷新注册详情。';
+	@override String get awaiting_tuition_payment => '选课登记正在等待缴纳学费。';
+	@override String get paid_registration_pending => '已收到付款，最终选课登记尚待完成。';
+	@override String get tuition_payment_under_review => '学费付款正在审核中。';
+	@override String get registration_hold_expired => '您的选课保留名额已过期。';
 	@override String get registration_confirmed_and_locked => '注册已确认并锁定。';
 	@override String get registration_could_not_be_completed_refresh_and_review_your => '无法完成注册，请刷新并检查所选课程。';
 	@override String get registration_schedule_is_not_configured => '尚未配置注册时间表。';
@@ -2860,7 +2864,7 @@ class _TranslationsUiRegistrationZh extends TranslationsUiRegistrationEn {
 	@override String get weekly_timetable => '周课表';
 	@override String get back_to_edit => '返回编辑';
 	@override String get confirming => '正在确认…';
-	@override String get confirm_and_lock => '确认并锁定';
+	@override String get submit_registration => '提交选课登记';
 	@override String get resolve_the_credit_capacity_or_timetable_requirement_before_confirmation => '确认前请解决学分、容量或课表要求。';
 	@override String get your_gpa => '您的绩点';
 	@override String get pending_publication => '等待发布';
@@ -6411,6 +6415,10 @@ extension on TranslationsZh {
 			'ui.course_file_actions.file_launcher_unavailable' => '文件打开功能不可用。',
 			'ui.registration.registration_could_not_be_loaded_try_again' => '无法加载注册信息，请重试。',
 			'ui.registration.registration_details_could_not_be_refreshed' => '无法刷新注册详情。',
+			'ui.registration.awaiting_tuition_payment' => '选课登记正在等待缴纳学费。',
+			'ui.registration.paid_registration_pending' => '已收到付款，最终选课登记尚待完成。',
+			'ui.registration.tuition_payment_under_review' => '学费付款正在审核中。',
+			'ui.registration.registration_hold_expired' => '您的选课保留名额已过期。',
 			'ui.registration.registration_confirmed_and_locked' => '注册已确认并锁定。',
 			'ui.registration.registration_could_not_be_completed_refresh_and_review_your' => '无法完成注册，请刷新并检查所选课程。',
 			'ui.registration.registration_schedule_is_not_configured' => '尚未配置注册时间表。',
@@ -6429,7 +6437,7 @@ extension on TranslationsZh {
 			'ui.registration.weekly_timetable' => '周课表',
 			'ui.registration.back_to_edit' => '返回编辑',
 			'ui.registration.confirming' => '正在确认…',
-			'ui.registration.confirm_and_lock' => '确认并锁定',
+			'ui.registration.submit_registration' => '提交选课登记',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => '确认前请解决学分、容量或课表要求。',
 			'ui.registration.your_gpa' => '您的绩点',
 			'ui.registration.pending_publication' => '等待发布',
@@ -6579,12 +6587,12 @@ extension on TranslationsZh {
 			'reference_copy.colleges.pharmacy.departments_ar.0' => 'قسم الكيمياء الصيدلية',
 			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
 			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pharmacy.departments_en.0' => 'Pharmaceutical Chemistry',
 			'reference_copy.colleges.pharmacy.departments_en.1' => 'Pharmacognosy',
 			'reference_copy.colleges.pharmacy.departments_en.2' => 'Clinical Pharmacy',
 			'reference_copy.colleges.engineering.name_en' => 'Faculty of Engineering',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
 			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',

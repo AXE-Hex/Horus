@@ -6739,6 +6739,18 @@ class TranslationsUiRegistrationEn {
 	/// en: 'Registration details could not be refreshed.'
 	String get registration_details_could_not_be_refreshed => 'Registration details could not be refreshed.';
 
+	/// en: 'Registration is awaiting tuition payment.'
+	String get awaiting_tuition_payment => 'Registration is awaiting tuition payment.';
+
+	/// en: 'Payment was received. Final registration is pending.'
+	String get paid_registration_pending => 'Payment was received. Final registration is pending.';
+
+	/// en: 'Your tuition payment is under review.'
+	String get tuition_payment_under_review => 'Your tuition payment is under review.';
+
+	/// en: 'Your registration hold has expired.'
+	String get registration_hold_expired => 'Your registration hold has expired.';
+
 	/// en: 'Registration confirmed and locked.'
 	String get registration_confirmed_and_locked => 'Registration confirmed and locked.';
 
@@ -6793,8 +6805,8 @@ class TranslationsUiRegistrationEn {
 	/// en: 'Confirming…'
 	String get confirming => 'Confirming…';
 
-	/// en: 'Confirm and lock'
-	String get confirm_and_lock => 'Confirm and lock';
+	/// en: 'Submit registration'
+	String get submit_registration => 'Submit registration';
 
 	/// en: 'Resolve the credit, capacity, or timetable requirement before confirmation.'
 	String get resolve_the_credit_capacity_or_timetable_requirement_before_confirmation => 'Resolve the credit, capacity, or timetable requirement before confirmation.';
@@ -11067,6 +11079,10 @@ extension on Translations {
 			'ui.course_file_actions.file_launcher_unavailable' => 'File launcher unavailable.',
 			'ui.registration.registration_could_not_be_loaded_try_again' => 'Registration could not be loaded. Try again.',
 			'ui.registration.registration_details_could_not_be_refreshed' => 'Registration details could not be refreshed.',
+			'ui.registration.awaiting_tuition_payment' => 'Registration is awaiting tuition payment.',
+			'ui.registration.paid_registration_pending' => 'Payment was received. Final registration is pending.',
+			'ui.registration.tuition_payment_under_review' => 'Your tuition payment is under review.',
+			'ui.registration.registration_hold_expired' => 'Your registration hold has expired.',
 			'ui.registration.registration_confirmed_and_locked' => 'Registration confirmed and locked.',
 			'ui.registration.registration_could_not_be_completed_refresh_and_review_your' => 'Registration could not be completed. Refresh and review your selection.',
 			'ui.registration.registration_schedule_is_not_configured' => 'Registration schedule is not configured.',
@@ -11085,7 +11101,7 @@ extension on Translations {
 			'ui.registration.weekly_timetable' => 'Weekly timetable',
 			'ui.registration.back_to_edit' => 'Back to edit',
 			'ui.registration.confirming' => 'Confirming…',
-			'ui.registration.confirm_and_lock' => 'Confirm and lock',
+			'ui.registration.submit_registration' => 'Submit registration',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Resolve the credit, capacity, or timetable requirement before confirmation.',
 			'ui.registration.your_gpa' => 'Your GPA',
 			'ui.registration.pending_publication' => 'Pending publication',
@@ -11235,12 +11251,12 @@ extension on Translations {
 			'reference_copy.colleges.pharmacy.departments_ar.0' => 'قسم الكيمياء الصيدلية',
 			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
 			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pharmacy.departments_en.0' => 'Pharmaceutical Chemistry',
 			'reference_copy.colleges.pharmacy.departments_en.1' => 'Pharmacognosy',
 			'reference_copy.colleges.pharmacy.departments_en.2' => 'Clinical Pharmacy',
 			'reference_copy.colleges.engineering.name_en' => 'Faculty of Engineering',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
 			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',

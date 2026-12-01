@@ -2842,6 +2842,10 @@ class _TranslationsUiRegistrationAr extends TranslationsUiRegistrationEn {
 	// Translations
 	@override String get registration_could_not_be_loaded_try_again => 'تعذّر تحميل التسجيل. حاول مجددًا.';
 	@override String get registration_details_could_not_be_refreshed => 'تعذّر تحديث تفاصيل التسجيل.';
+	@override String get awaiting_tuition_payment => 'التسجيل بانتظار سداد الرسوم الدراسية.';
+	@override String get paid_registration_pending => 'تم استلام الدفعة. التسجيل النهائي قيد الانتظار.';
+	@override String get tuition_payment_under_review => 'دفعة الرسوم الدراسية قيد المراجعة.';
+	@override String get registration_hold_expired => 'انتهت مدة حجز التسجيل.';
 	@override String get registration_confirmed_and_locked => 'تم تأكيد التسجيل وقَفله.';
 	@override String get registration_could_not_be_completed_refresh_and_review_your => 'تعذّر إكمال التسجيل. حدّث الصفحة وراجع اختياراتك.';
 	@override String get registration_schedule_is_not_configured => 'لم يُضبط جدول التسجيل بعد.';
@@ -2860,7 +2864,7 @@ class _TranslationsUiRegistrationAr extends TranslationsUiRegistrationEn {
 	@override String get weekly_timetable => 'الجدول الأسبوعي';
 	@override String get back_to_edit => 'العودة للتعديل';
 	@override String get confirming => 'جارٍ التأكيد…';
-	@override String get confirm_and_lock => 'تأكيد وقفل التسجيل';
+	@override String get submit_registration => 'إرسال طلب التسجيل';
 	@override String get resolve_the_credit_capacity_or_timetable_requirement_before_confirmation => 'عالج متطلبات الساعات أو السعة أو الجدول قبل التأكيد.';
 	@override String get your_gpa => 'معدلك التراكمي';
 	@override String get pending_publication => 'بانتظار النشر';
@@ -6411,6 +6415,10 @@ extension on TranslationsAr {
 			'ui.course_file_actions.file_launcher_unavailable' => 'فتح الملفات غير متاح.',
 			'ui.registration.registration_could_not_be_loaded_try_again' => 'تعذّر تحميل التسجيل. حاول مجددًا.',
 			'ui.registration.registration_details_could_not_be_refreshed' => 'تعذّر تحديث تفاصيل التسجيل.',
+			'ui.registration.awaiting_tuition_payment' => 'التسجيل بانتظار سداد الرسوم الدراسية.',
+			'ui.registration.paid_registration_pending' => 'تم استلام الدفعة. التسجيل النهائي قيد الانتظار.',
+			'ui.registration.tuition_payment_under_review' => 'دفعة الرسوم الدراسية قيد المراجعة.',
+			'ui.registration.registration_hold_expired' => 'انتهت مدة حجز التسجيل.',
 			'ui.registration.registration_confirmed_and_locked' => 'تم تأكيد التسجيل وقَفله.',
 			'ui.registration.registration_could_not_be_completed_refresh_and_review_your' => 'تعذّر إكمال التسجيل. حدّث الصفحة وراجع اختياراتك.',
 			'ui.registration.registration_schedule_is_not_configured' => 'لم يُضبط جدول التسجيل بعد.',
@@ -6429,7 +6437,7 @@ extension on TranslationsAr {
 			'ui.registration.weekly_timetable' => 'الجدول الأسبوعي',
 			'ui.registration.back_to_edit' => 'العودة للتعديل',
 			'ui.registration.confirming' => 'جارٍ التأكيد…',
-			'ui.registration.confirm_and_lock' => 'تأكيد وقفل التسجيل',
+			'ui.registration.submit_registration' => 'إرسال طلب التسجيل',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'عالج متطلبات الساعات أو السعة أو الجدول قبل التأكيد.',
 			'ui.registration.your_gpa' => 'معدلك التراكمي',
 			'ui.registration.pending_publication' => 'بانتظار النشر',
@@ -6579,12 +6587,12 @@ extension on TranslationsAr {
 			'reference_copy.colleges.pharmacy.departments_ar.0' => 'قسم الكيمياء الصيدلية',
 			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
 			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pharmacy.departments_en.0' => 'Pharmaceutical Chemistry',
 			'reference_copy.colleges.pharmacy.departments_en.1' => 'Pharmacognosy',
 			'reference_copy.colleges.pharmacy.departments_en.2' => 'Clinical Pharmacy',
 			'reference_copy.colleges.engineering.name_en' => 'Faculty of Engineering',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
 			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',

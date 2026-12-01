@@ -153,7 +153,7 @@ class RegistrationRepository {
       .eq('section_id', sectionId)
       .map((rows) => rows.map(RegistrationCapacity.fromJson).toList());
 
-  Future<Map<String, dynamic>> confirmStudentRegistration({
+  Future<RegistrationConfirmationStatus> confirmStudentRegistration({
     required String semesterId,
     required String groupId,
     required String sectionId,
@@ -169,7 +169,7 @@ class RegistrationRepository {
           'p_course_ids': courseIds,
         },
       );
-      return Map<String, dynamic>.from(result as Map);
+      return RegistrationConfirmationStatus.fromJson(result);
     } on PostgrestException catch (error, stackTrace) {
       final mapped = _registrationException(error);
       Error.throwWithStackTrace(mapped, stackTrace);

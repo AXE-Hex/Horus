@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/features/enrollment/data/repositories/registration_repository.dart';
+import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:http/http.dart' as http;
@@ -16,6 +17,58 @@ http.Response _response(http.Request request, String body) => http.Response(
 );
 
 void main() {
+  const outcomes = {
+    'registered': RegistrationConfirmationStatus.registered,
+    'pending_payment': RegistrationConfirmationStatus.pendingPayment,
+    'paid_pending_registration':
+        RegistrationConfirmationStatus.paidPendingRegistration,
+    'payment_review': RegistrationConfirmationStatus.paymentReview,
+    'hold_expired': RegistrationConfirmationStatus.holdExpired,
+  };
+  for (final MapEntry(key: status, value: outcome) in outcomes.entries) {
+    test('confirmation surfaces the real server outcome $status', () async {
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-public-key',
+        httpClient: MockClient((request) async {
+          expect(request.url.path, '/rest/v1/rpc/confirm_student_registration');
+          return _response(request, jsonEncode({'status': status}));
+        }),
+      );
+      addTearDown(client.dispose);
+
+      final result = await RegistrationRepository(client)
+          .confirmStudentRegistration(
+            semesterId: 'semester-1',
+            groupId: 'group-1',
+            sectionId: 'section-1',
+            courseIds: ['course-1', 'course-2', 'course-3'],
+          );
+      expect(result, outcome);
+    });
+  }
+
+  test('an unknown confirmation outcome is never treated as success', () async {
+    final client = SupabaseClient(
+      'http://localhost:54321',
+      'test-public-key',
+      httpClient: MockClient(
+        (request) async => _response(request, '{"status":"undocumented"}'),
+      ),
+    );
+    addTearDown(client.dispose);
+
+    await expectLater(
+      RegistrationRepository(client).confirmStudentRegistration(
+        semesterId: 'semester-1',
+        groupId: 'group-1',
+        sectionId: 'section-1',
+        courseIds: ['course-1'],
+      ),
+      throwsA(isA<AppException>()),
+    );
+  });
+
   test('registration lock is read by semester id', () async {
     final requests = <Uri>[];
     final client = SupabaseClient(

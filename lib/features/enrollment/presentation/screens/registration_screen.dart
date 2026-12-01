@@ -47,6 +47,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
   int? _resolvedPreviewRevision;
   bool _loading = true;
   bool _confirming = false;
+  RegistrationConfirmationStatus? _confirmationStatus;
   bool _registered = false;
   bool _reviewing = false;
   String? _error;
@@ -271,10 +272,11 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     if (semesterId == null || group == null || section == null) return;
     setState(() {
       _confirming = true;
+      _confirmationStatus = null;
       _error = null;
     });
     try {
-      await ref
+      final outcome = await ref
           .read(registrationRepositoryProvider)
           .confirmStudentRegistration(
             semesterId: semesterId,
@@ -283,6 +285,10 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
             courseIds: _selectedCourseIds.toList(growable: false),
           );
       if (!mounted) return;
+      if (outcome != RegistrationConfirmationStatus.registered) {
+        setState(() => _confirmationStatus = outcome);
+        return;
+      }
       setState(() {
         _registered = true;
         _reviewing = false;
@@ -582,6 +588,18 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
     );
   }
 
+  String? get _confirmationNotice => switch (_confirmationStatus) {
+    RegistrationConfirmationStatus.pendingPayment =>
+      t.ui.registration.awaiting_tuition_payment,
+    RegistrationConfirmationStatus.paidPendingRegistration =>
+      t.ui.registration.paid_registration_pending,
+    RegistrationConfirmationStatus.paymentReview =>
+      t.ui.registration.tuition_payment_under_review,
+    RegistrationConfirmationStatus.holdExpired =>
+      t.ui.registration.registration_hold_expired,
+    RegistrationConfirmationStatus.registered || null => null,
+  };
+
   Widget _buildReview(bool isGlass, bool isArabic) {
     final status = _status;
     final group = _selectedGroup;
@@ -653,13 +671,24 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
         for (final row in _timetable) _timetableCard(row, isGlass, isArabic),
         if (_error != null) _inlineError(_error!, isGlass),
         const SizedBox(height: 18),
+        if (_confirmationNotice case final notice?)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Semantics(
+              liveRegion: true,
+              child: _line(notice, isGlass, icon: LucideIcons.receipt),
+            ),
+          ),
         Row(
           children: [
             Expanded(
               child: OutlinedButton(
                 onPressed: _confirming
                     ? null
-                    : () => setState(() => _reviewing = false),
+                    : () => setState(() {
+                        _reviewing = false;
+                        _confirmationStatus = null;
+                      }),
                 child: Text(t.ui.registration.back_to_edit),
               ),
             ),
@@ -677,7 +706,7 @@ class _RegistrationScreenState extends ConsumerState<RegistrationScreen> {
                 label: Text(
                   _confirming
                       ? t.ui.registration.confirming
-                      : t.ui.registration.confirm_and_lock,
+                      : t.ui.registration.submit_registration,
                 ),
               ),
             ),

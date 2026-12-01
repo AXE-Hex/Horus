@@ -141,6 +141,26 @@ class RegistrationWindowStatus {
   }
 }
 
+enum RegistrationConfirmationStatus {
+  registered,
+  pendingPayment,
+  paidPendingRegistration,
+  paymentReview,
+  holdExpired;
+
+  factory RegistrationConfirmationStatus.fromJson(Object? json) {
+    final row = DbRow(json, context: 'confirm_student_registration');
+    return switch (row.requiredString('status')) {
+      'registered' => registered,
+      'pending_payment' => pendingPayment,
+      'paid_pending_registration' => paidPendingRegistration,
+      'payment_review' => paymentReview,
+      'hold_expired' => holdExpired,
+      _ => throw const FormatException('Unknown registration outcome'),
+    };
+  }
+}
+
 enum RegistrationFailure {
   registrationClosed,
   priorityWindowNotOpen,

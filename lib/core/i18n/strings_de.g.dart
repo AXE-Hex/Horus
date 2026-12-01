@@ -2842,6 +2842,10 @@ class _TranslationsUiRegistrationDe extends TranslationsUiRegistrationEn {
 	// Translations
 	@override String get registration_could_not_be_loaded_try_again => 'Die Registrierung konnte nicht geladen werden. Versuchen Sie es erneut.';
 	@override String get registration_details_could_not_be_refreshed => 'Die Registrierungsdetails konnten nicht aktualisiert werden.';
+	@override String get awaiting_tuition_payment => 'Die Registrierung wartet auf die Zahlung der Studiengebühren.';
+	@override String get paid_registration_pending => 'Die Zahlung wurde empfangen. Die endgültige Registrierung steht aus.';
+	@override String get tuition_payment_under_review => 'Die Zahlung der Studiengebühren wird geprüft.';
+	@override String get registration_hold_expired => 'Die Reservierung für Ihre Registrierung ist abgelaufen.';
 	@override String get registration_confirmed_and_locked => 'Registrierung bestätigt und gesperrt.';
 	@override String get registration_could_not_be_completed_refresh_and_review_your => 'Die Registrierung konnte nicht abgeschlossen werden. Aktualisieren und prüfen Sie Ihre Auswahl.';
 	@override String get registration_schedule_is_not_configured => 'Der Registrierungszeitplan ist nicht eingerichtet.';
@@ -2860,7 +2864,7 @@ class _TranslationsUiRegistrationDe extends TranslationsUiRegistrationEn {
 	@override String get weekly_timetable => 'Wochenstundenplan';
 	@override String get back_to_edit => 'Zurück zur Bearbeitung';
 	@override String get confirming => 'Wird bestätigt…';
-	@override String get confirm_and_lock => 'Bestätigen und sperren';
+	@override String get submit_registration => 'Registrierung einreichen';
 	@override String get resolve_the_credit_capacity_or_timetable_requirement_before_confirmation => 'Erfüllen Sie vor der Bestätigung die Anforderungen an Leistungspunkte, Kapazität oder Stundenplan.';
 	@override String get your_gpa => 'Ihr Notendurchschnitt';
 	@override String get pending_publication => 'Veröffentlichung ausstehend';
@@ -6411,6 +6415,10 @@ extension on TranslationsDe {
 			'ui.course_file_actions.file_launcher_unavailable' => 'Dateiöffnung nicht verfügbar.',
 			'ui.registration.registration_could_not_be_loaded_try_again' => 'Die Registrierung konnte nicht geladen werden. Versuchen Sie es erneut.',
 			'ui.registration.registration_details_could_not_be_refreshed' => 'Die Registrierungsdetails konnten nicht aktualisiert werden.',
+			'ui.registration.awaiting_tuition_payment' => 'Die Registrierung wartet auf die Zahlung der Studiengebühren.',
+			'ui.registration.paid_registration_pending' => 'Die Zahlung wurde empfangen. Die endgültige Registrierung steht aus.',
+			'ui.registration.tuition_payment_under_review' => 'Die Zahlung der Studiengebühren wird geprüft.',
+			'ui.registration.registration_hold_expired' => 'Die Reservierung für Ihre Registrierung ist abgelaufen.',
 			'ui.registration.registration_confirmed_and_locked' => 'Registrierung bestätigt und gesperrt.',
 			'ui.registration.registration_could_not_be_completed_refresh_and_review_your' => 'Die Registrierung konnte nicht abgeschlossen werden. Aktualisieren und prüfen Sie Ihre Auswahl.',
 			'ui.registration.registration_schedule_is_not_configured' => 'Der Registrierungszeitplan ist nicht eingerichtet.',
@@ -6429,7 +6437,7 @@ extension on TranslationsDe {
 			'ui.registration.weekly_timetable' => 'Wochenstundenplan',
 			'ui.registration.back_to_edit' => 'Zurück zur Bearbeitung',
 			'ui.registration.confirming' => 'Wird bestätigt…',
-			'ui.registration.confirm_and_lock' => 'Bestätigen und sperren',
+			'ui.registration.submit_registration' => 'Registrierung einreichen',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Erfüllen Sie vor der Bestätigung die Anforderungen an Leistungspunkte, Kapazität oder Stundenplan.',
 			'ui.registration.your_gpa' => 'Ihr Notendurchschnitt',
 			'ui.registration.pending_publication' => 'Veröffentlichung ausstehend',
@@ -6579,12 +6587,12 @@ extension on TranslationsDe {
 			'reference_copy.colleges.pharmacy.departments_ar.0' => 'قسم الكيمياء الصيدلية',
 			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
 			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
+			_ => null,
+		} ?? switch (path) {
 			'reference_copy.colleges.pharmacy.departments_en.0' => 'Pharmaceutical Chemistry',
 			'reference_copy.colleges.pharmacy.departments_en.1' => 'Pharmacognosy',
 			'reference_copy.colleges.pharmacy.departments_en.2' => 'Clinical Pharmacy',
 			'reference_copy.colleges.engineering.name_en' => 'Faculty of Engineering',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.engineering.name_ar' => 'كلية الهندسة',
 			'reference_copy.colleges.engineering.about.origins_ar' => 'تأسست لتكون منارة للعلوم الهندسية والتكنولوجيا المتقدمة.',
 			'reference_copy.colleges.engineering.about.origins_en' => 'Established to be a beacon for engineering sciences and advanced technology.',
