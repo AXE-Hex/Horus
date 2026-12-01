@@ -42,7 +42,7 @@ class _RoleIdentity extends AuthController {
 
 void main() {
   for (final width in [390.0, 768.0, 1440.0]) {
-    testWidgets('all 21 roles use scoped Dashboard messaging at $width', (
+    testWidgets('all 21 roles respect scoped messaging navigation at $width', (
       tester,
     ) async {
       tester.view.physicalSize = Size(width, 1100);
@@ -81,6 +81,23 @@ void main() {
             ),
           );
           await tester.pumpAndSettle();
+          if (role == UserRole.guest) {
+            expect(find.byType(HorusAppShell), findsNothing);
+            expect(
+              router.routeInformationProvider.value.uri.path,
+              '/access-pending',
+            );
+            router.go('/conversations');
+            await tester.pumpAndSettle();
+            expect(
+              router.routeInformationProvider.value.uri.path,
+              '/access-pending',
+            );
+            expect(find.byType(ConversationListScreen), findsNothing);
+            expect(tester.takeException(), isNull, reason: role.name);
+            await tester.pumpWidget(const SizedBox.shrink());
+            continue;
+          }
           final shell = tester.widget<HorusAppShell>(
             find.byType(HorusAppShell),
           );
