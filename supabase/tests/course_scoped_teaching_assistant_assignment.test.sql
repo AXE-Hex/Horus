@@ -1,6 +1,11 @@
 BEGIN;
 CREATE EXTENSION IF NOT EXISTS pgtap WITH SCHEMA extensions;
-SELECT extensions.plan(8);
+SELECT extensions.plan(10);
+
+-- Reproduce the established hosted constraint name in this rolled-back fixture.
+ALTER TABLE public.teaching_assistants
+  RENAME CONSTRAINT teaching_assistants_profile_professor_course_key
+  TO teaching_assistants_course_assignment_unique;
 
 INSERT INTO auth.sessions (id, user_id, created_at, updated_at) VALUES
   ('75a00000-0000-4000-8000-000000000001', 'd0000000-0000-4000-8000-000000000004', now(), now()),
@@ -11,9 +16,16 @@ SELECT set_config('request.jwt.claims',
   '{"sub":"d0000000-0000-4000-8000-000000000004","session_id":"75a00000-0000-4000-8000-000000000001"}', true);
 SELECT set_config('test.second_assignment', public.ensure_course_teaching_assistant(
   'c1000000-0000-4000-8000-000000000002', 'd0000000-0000-4000-8000-000000000005')::text, true);
+RESET ROLE;
+UPDATE public.teaching_assistants SET ta_role = 'Synthetic laboratory support'
+  WHERE id = current_setting('test.second_assignment')::uuid;
+SET LOCAL ROLE authenticated;
 SELECT extensions.is(public.ensure_course_teaching_assistant(
   'c1000000-0000-4000-8000-000000000002', 'd0000000-0000-4000-8000-000000000005'),
   current_setting('test.second_assignment')::uuid, 'retry returns the original assignment ID');
+SELECT extensions.is((SELECT ta_role FROM public.teaching_assistants
+  WHERE id = current_setting('test.second_assignment')::uuid),
+  'Synthetic laboratory support','retry keeps the existing responsibility label');
 SELECT extensions.is((SELECT count(*) FROM public.teaching_assistants
   WHERE profile_id = 'd0000000-0000-4000-8000-000000000005'
     AND professor_id = 'd0000000-0000-4000-8000-000000000004' AND is_active),
@@ -32,6 +44,9 @@ SET LOCAL ROLE authenticated;
 SELECT extensions.is(public.ensure_course_teaching_assistant(
   'c1000000-0000-4000-8000-000000000002', 'd0000000-0000-4000-8000-000000000005'),
   current_setting('test.second_assignment')::uuid, 'reassignment restores the same identity');
+SELECT extensions.is((SELECT ta_role FROM public.teaching_assistants
+  WHERE id = current_setting('test.second_assignment')::uuid),
+  'Synthetic laboratory support','reactivation keeps the existing responsibility label');
 
 SELECT set_config('request.jwt.claims',
   '{"sub":"d0000000-0000-4000-8000-000000000008","session_id":"75a00000-0000-4000-8000-000000000002"}', true);
