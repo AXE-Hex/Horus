@@ -139,29 +139,35 @@ void main() {
         ),
       ),
     );
+
+    Future<void> edit(String action) async {
+      await tester.runAsync(() => tester.tap(find.byKey(ValueKey(action))));
+      await tester.pump();
+      final busy = find.byType(LinearProgressIndicator);
+      final elapsed = Stopwatch()..start();
+      // Image decode and encode complete on real engine time.
+      while (busy.evaluate().isNotEmpty &&
+          elapsed.elapsed < const Duration(seconds: 5)) {
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 16)),
+        );
+        await tester.pump();
+      }
+      expect(busy, findsNothing, reason: '$action did not finish');
+      await tester.pumpAndSettle();
+    }
+
     await tester.tap(find.text('Open'));
     await tester.pumpAndSettle();
-    await tester.runAsync(() async {
-      await tester.tap(find.byKey(const ValueKey('chat-image-crop')));
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-    });
-    await tester.pumpAndSettle();
+    await edit('chat-image-crop');
     expect(find.byType(ChatCropSelection), findsOneWidget);
-    await tester.runAsync(() async {
-      await tester.tap(find.byKey(const ValueKey('chat-image-apply')));
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-    });
-    await tester.pumpAndSettle();
+    await edit('chat-image-apply');
     expect(find.byType(ChatImageEditor), findsOneWidget);
     expect(find.byType(ChatCropSelection), findsNothing);
     await tester.tap(find.byKey(const ValueKey('chat-image-undo')));
     await tester.pump();
 
-    await tester.runAsync(() async {
-      await tester.tap(find.byKey(const ValueKey('chat-image-rotate')));
-      await Future<void>.delayed(const Duration(milliseconds: 100));
-    });
-    await tester.pumpAndSettle();
+    await edit('chat-image-rotate');
     expect(
       tester
           .widget<IconButton>(find.byKey(const ValueKey('chat-image-undo')))
