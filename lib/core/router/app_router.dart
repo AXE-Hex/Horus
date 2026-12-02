@@ -56,8 +56,10 @@ final routerProvider = Provider<GoRouter>((ref) {
   );
 
   String? lastReadyIdentity = authNotifier.value.isReady ? identity : null;
+  final roleRedirect = RoleChangeRedirect()..observe(authNotifier.value);
   ref.listen<AuthState>(authControllerProvider, (_, next) {
     if (next.isReady) lastReadyIdentity = next.user?.id;
+    roleRedirect.observe(next);
     authNotifier.value = next;
   });
 
@@ -150,6 +152,10 @@ final routerProvider = Provider<GoRouter>((ref) {
           !publicRoutes.contains(state.uri.path) &&
           requiredCapabilitiesForRoute(state.uri.path) != null) {
         return null;
+      }
+      final destination = roleRedirect.takeDestination(auth);
+      if (destination != null && destination != state.uri.toString()) {
+        return destination;
       }
       return redirectForAuthState(state.uri.toString(), auth);
     },

@@ -36,6 +36,58 @@ AuthState _authenticatedState({
 }
 
 void main() {
+  test('confirmed role changes redirect once to the authorized home', () {
+    final tracker = RoleChangeRedirect();
+    final student = _authenticatedState(permissions: {'profiles.read'});
+    tracker.observe(student);
+    expect(tracker.takeDestination(student), isNull);
+
+    // The security boundary can load without losing the last confirmed roles.
+    tracker.observe(AuthState(user: student.user, isLoading: true));
+    final dean = _authenticatedState(
+      roles: const [UserRole.dean],
+      permissions: {'profiles.read', 'courses.manage'},
+    );
+    tracker.observe(dean);
+    expect(tracker.takeDestination(dean), '/feed');
+    expect(tracker.takeDestination(dean), isNull);
+
+    final added = _authenticatedState(
+      roles: const [UserRole.dean, UserRole.professor],
+      permissions: {'profiles.read', 'courses.manage'},
+    );
+    tracker.observe(added);
+    expect(tracker.takeDestination(added), '/feed');
+
+    tracker.observe(dean);
+    expect(tracker.takeDestination(dean), '/feed');
+    final permissionsOnly = dean.copyWith(permissionCodes: {'profiles.read'});
+    tracker.observe(permissionsOnly);
+    expect(tracker.takeDestination(permissionsOnly), isNull);
+  });
+
+  test('role redirect never survives sign-out or bypasses a blocked account', () {
+    final tracker = RoleChangeRedirect();
+    final student = _authenticatedState(permissions: {'profiles.read'});
+    final dean = _authenticatedState(
+      roles: const [UserRole.dean],
+      permissions: {'profiles.read'},
+    );
+    tracker.observe(student);
+    tracker.observe(dean);
+    final banned = _authenticatedState(
+      roles: const [UserRole.dean],
+      permissions: {'profiles.read'},
+      banned: true,
+    );
+    tracker.observe(banned);
+    expect(tracker.takeDestination(banned), isNull);
+    expect(redirectForAuthState('/feed', banned), '/access-pending');
+    tracker.observe(AuthState());
+    tracker.observe(dean);
+    expect(tracker.takeDestination(dean), isNull);
+  });
+
   test('Guest accounts stay on public routes and the access gateway', () {
     final guest = _authenticatedState(
       roles: const [UserRole.guest],

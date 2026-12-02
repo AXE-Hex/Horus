@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:horus/core/auth/roles.dart';
+import 'package:horus/core/auth/auth_refresh_policy.dart';
 import 'package:horus/core/auth/rbac_records.dart';
 import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/core/config/supabase_client.dart';
@@ -145,6 +146,10 @@ class AuthController extends _$AuthController {
   bool _signedOutLocally = false;
   Future<void>? _profileLoadInFlight;
   String? _profileLoadUserId;
+  bool _profileReloadRequested = false;
+  DateTime? _lastAuthorizationCheck;
+  DateTime? _nextRoleExpiryAt;
+  String? _authorizationChannelUserId;
 
   @override
   AuthState build() {
@@ -156,7 +161,9 @@ class AuthController extends _$AuthController {
       _unsubscribeFromProfile();
     });
 
-    _lifecycleListener = AppLifecycleListener(onResume: _refreshAuthorization);
+    _lifecycleListener = AppLifecycleListener(
+      onResume: () => _refreshAuthorization(background: true),
+    );
 
     final currentUser = _client.auth.currentUser;
     if (currentUser != null) {
@@ -164,6 +171,7 @@ class AuthController extends _$AuthController {
     }
 
     _authSub = _client.auth.onAuthStateChange.listen((data) {
+      if (!ref.mounted) return;
       final event = data.event;
       final session = data.session;
       if (session?.user != null &&
@@ -176,12 +184,14 @@ class AuthController extends _$AuthController {
           session?.user != null) {
         _signedOutLocally = false;
         if (state.user?.id != session!.user.id) {
+          _lastAuthorizationCheck = null;
+          _nextRoleExpiryAt = null;
           _roleExpiryTimer?.cancel();
           _unsubscribeFromProfile();
           state = AuthState(user: session.user, isLoading: true);
           _loadProfile(session.user);
         } else if (state.isReady) {
-          _refreshAuthorization(user: session.user);
+          _refreshAuthorization(user: session.user, background: true);
         } else {
           _loadProfile(session.user);
         }
@@ -190,11 +200,16 @@ class AuthController extends _$AuthController {
         _loadGeneration++;
         _profileLoadInFlight = null;
         _profileLoadUserId = null;
+        _profileReloadRequested = false;
+        _lastAuthorizationCheck = null;
+        _nextRoleExpiryAt = null;
         _roleExpiryTimer?.cancel();
         _unsubscribeFromProfile();
         state = AuthState();
-      } else if ((event == AuthChangeEvent.tokenRefreshed ||
-              event == AuthChangeEvent.userUpdated) &&
+      } else if (event == AuthChangeEvent.tokenRefreshed &&
+          session?.user != null) {
+        _refreshAuthorization(user: session!.user, background: true);
+      } else if (event == AuthChangeEvent.userUpdated &&
           session?.user != null) {
         _refreshAuthorization(user: session!.user);
       }
@@ -265,6 +280,9 @@ class AuthController extends _$AuthController {
     _loadGeneration++;
     _profileLoadInFlight = null;
     _profileLoadUserId = null;
+    _profileReloadRequested = false;
+    _lastAuthorizationCheck = null;
+    _nextRoleExpiryAt = null;
     _roleExpiryTimer?.cancel();
     _unsubscribeFromProfile();
     state = AuthState();
@@ -312,19 +330,41 @@ class AuthController extends _$AuthController {
 
   Future<void> _loadProfile(User user, {bool force = false}) {
     final inFlight = _profileLoadInFlight;
-    if (!force && inFlight != null && _profileLoadUserId == user.id) {
+    if (inFlight != null && _profileLoadUserId == user.id) {
+      // A security event fences an in-flight response and queues one fresh read.
+      if (force) {
+        _loadGeneration++;
+        _profileReloadRequested = true;
+      }
       return inFlight;
     }
 
-    final generation = ++_loadGeneration;
+    _profileReloadRequested = false;
+    _profileLoadUserId = user.id;
+    final initialGeneration = ++_loadGeneration;
     late final Future<void> request;
-    request = _fetchProfile(user, generation).whenComplete(() {
+    request = Future<void>.microtask(() async {
+      var generation = initialGeneration;
+      while (ref.mounted &&
+          !_signedOutLocally &&
+          _profileLoadUserId == user.id &&
+          identical(_profileLoadInFlight, request)) {
+        final current = _client.auth.currentUser;
+        if (current == null || current.id != user.id) return;
+        if (_profileReloadRequested) {
+          _profileReloadRequested = false;
+          generation = ++_loadGeneration;
+        }
+        await _fetchProfile(current, generation);
+        if (!_profileReloadRequested) return;
+      }
+    }).whenComplete(() {
       if (identical(_profileLoadInFlight, request)) {
         _profileLoadInFlight = null;
         _profileLoadUserId = null;
+        _profileReloadRequested = false;
       }
     });
-    _profileLoadUserId = user.id;
     _profileLoadInFlight = request;
     return request;
   }
@@ -395,38 +435,55 @@ class AuthController extends _$AuthController {
 
       final profile = ProfileModel.fromJson(profileData, roleCodes: roleCodes);
       if (profile.id != user.id) throw const _MissingProfileException();
-      if (generation != _loadGeneration ||
+      if (!ref.mounted || generation != _loadGeneration ||
           _client.auth.currentUser?.id != user.id) {
         return;
       }
 
-      state = AuthState(
-        user: user,
-        profile: profile,
-        isLoading: false,
-        permissionCodes: profile.isActive && !profile.isBanned
-            ? permissionCodes
-            : const {},
-      );
-
+      final effectivePermissions = profile.isActive && !profile.isBanned
+          ? permissionCodes
+          : <String>{};
       _roleExpiryTimer?.cancel();
       final expirations =
           assignments.map((row) => row.expiresAt).whereType<DateTime>().toList()
             ..sort();
-      if (expirations.isNotEmpty) {
-        final remaining = expirations.first.difference(DateTime.now().toUtc());
-        _roleExpiryTimer = Timer(
-          remaining.isNegative ? Duration.zero : remaining,
-          () {
-            state = AuthState(user: user, isLoading: true);
-            _loadProfile(user, force: true);
-          },
+      _nextRoleExpiryAt = expirations.isEmpty ? null : expirations.first;
+      final now = DateTime.now().toUtc();
+      final expiry = _nextRoleExpiryAt;
+      if (expiry != null && !now.isBefore(expiry)) {
+        _refreshAuthorization();
+        return;
+      }
+      _lastAuthorizationCheck = now;
+      if (expiry != null) {
+        _roleExpiryTimer = Timer(expiry.difference(now), () {
+          _refreshAuthorization();
+        });
+      }
+
+      final previous = state;
+      final unchanged = previous.isReady &&
+          previous.user?.id == user.id &&
+          previous.user?.email == user.email &&
+          previous.user?.phone == user.phone &&
+          previous.profile != null &&
+          sameProfileContent(previous.profile!, profile) &&
+          setEquals(previous.permissionCodes, effectivePermissions);
+      if (!unchanged) {
+        state = AuthState(
+          user: user,
+          profile: profile,
+          permissionCodes: effectivePermissions,
         );
       }
 
       _subscribeToAuthorizationChanges(user.id);
     } catch (e) {
-      if (generation != _loadGeneration) return;
+      if (!ref.mounted || generation != _loadGeneration ||
+          _client.auth.currentUser?.id != user.id) return;
+      _lastAuthorizationCheck = null;
+      _nextRoleExpiryAt = null;
+      _roleExpiryTimer?.cancel();
       final isMissingProfile =
           e is _MissingProfileException ||
           (e is PostgrestException && e.code == 'PGRST116');
@@ -442,7 +499,11 @@ class AuthController extends _$AuthController {
   }
 
   void _subscribeToAuthorizationChanges(String userId) {
+    if (_profileChannel != null && _authorizationChannelUserId == userId) {
+      return;
+    }
     _unsubscribeFromProfile();
+    _authorizationChannelUserId = userId;
 
     _profileChannel = _client
         .channel('authorization_changes_$userId')
@@ -455,7 +516,11 @@ class AuthController extends _$AuthController {
             column: 'id',
             value: userId,
           ),
-          callback: (_) => _refreshAuthorization(),
+          callback: (_) {
+            if (_authorizationChannelUserId == userId) {
+              _refreshAuthorization();
+            }
+          },
         )
         .onPostgresChanges(
           event: PostgresChangeEvent.all,
@@ -466,18 +531,27 @@ class AuthController extends _$AuthController {
             column: 'user_id',
             value: userId,
           ),
-          callback: (_) => _refreshAuthorization(),
+          callback: (_) {
+            if (_authorizationChannelUserId == userId) {
+              _refreshAuthorization();
+            }
+          },
         )
         .onPostgresChanges(
           event: PostgresChangeEvent.all,
           schema: 'public',
           table: 'role_permissions',
-          callback: (_) => _refreshAuthorization(),
+          callback: (_) {
+            if (_authorizationChannelUserId == userId) {
+              _refreshAuthorization();
+            }
+          },
         )
         .subscribe((status, _) {
+          if (_authorizationChannelUserId != userId) return;
           if (status == RealtimeSubscribeStatus.subscribed) {
             if (_authorizationChannelSubscribed) {
-              _refreshAuthorization();
+              _refreshAuthorization(background: true);
             } else {
               _authorizationChannelSubscribed = true;
             }
@@ -487,28 +561,56 @@ class AuthController extends _$AuthController {
 
   bool _authorizationChannelSubscribed = false;
 
-  void _refreshAuthorization({User? user}) {
-    if (_signedOutLocally) return;
+  void _refreshAuthorization({User? user, bool background = false}) {
+    if (_signedOutLocally || !ref.mounted) return;
     if (user != null && _client.auth.currentUser?.id != user.id) return;
     final currentUser = user ?? _client.auth.currentUser;
     if (currentUser == null) {
       _loadGeneration++;
+      _profileLoadInFlight = null;
+      _profileLoadUserId = null;
+      _profileReloadRequested = false;
+      _lastAuthorizationCheck = null;
+      _nextRoleExpiryAt = null;
       _roleExpiryTimer?.cancel();
       _unsubscribeFromProfile();
       state = AuthState();
       return;
     }
+    final session = _client.auth.currentSession;
+    final silent = background && canRefreshAuthorizationSilently(
+      now: DateTime.now().toUtc(),
+      verifiedAt: _lastAuthorizationCheck,
+      roleExpiresAt: _nextRoleExpiryAt,
+      sameReadyIdentity: state.isReady &&
+          state.user?.id == currentUser.id &&
+          state.profile?.id == currentUser.id,
+      sessionValid: session != null &&
+          session.user.id == currentUser.id && !session.isExpired,
+    );
+    if (silent) {
+      unawaited(_loadProfile(currentUser));
+      return;
+    }
+    if (background && state.isLoading &&
+        _profileLoadUserId == currentUser.id && _profileLoadInFlight != null) {
+      return;
+    }
     _roleExpiryTimer?.cancel();
-    state = AuthState(user: currentUser, isLoading: true);
-    _loadProfile(currentUser, force: true);
+    if (!state.isLoading || state.user?.id != currentUser.id) {
+      state = AuthState(user: currentUser, isLoading: true);
+    }
+    unawaited(_loadProfile(currentUser, force: true));
   }
 
   void _unsubscribeFromProfile() {
-    if (_profileChannel != null) {
-      _client.removeChannel(_profileChannel!);
-      _profileChannel = null;
-    }
+    final channel = _profileChannel;
+    _profileChannel = null;
+    _authorizationChannelUserId = null;
     _authorizationChannelSubscribed = false;
+    if (channel != null) {
+      _client.removeChannel(channel);
+    }
   }
 }
 

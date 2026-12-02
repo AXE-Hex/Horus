@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 
 const Set<String> publicRoutes = {
@@ -223,6 +224,39 @@ String resolveInitialDestination(AuthState authState) {
   // university service organization; the landing surface filters its actions.
   if (authState.permissionCodes.isNotEmpty) return '/university';
   return '/access-pending';
+}
+
+/// Tracks only confirmed role changes for the same authenticated identity.
+class RoleChangeRedirect {
+  String? _identity;
+  List<UserRole>? _lastRoles;
+  bool _pending = false;
+
+  void observe(AuthState actor) {
+    final identity = actor.user?.id;
+    if (identity != _identity) {
+      _identity = identity;
+      _lastRoles = null;
+      _pending = false;
+    }
+    if (!actor.isReady) {
+      if (!actor.isLoading) _pending = false;
+      return;
+    }
+    final roles = actor.profile!.roles;
+    if (_lastRoles != null && !listEquals(_lastRoles, roles)) {
+      _pending = true;
+    }
+    _lastRoles = List.unmodifiable(roles);
+  }
+
+  String? takeDestination(AuthState actor) {
+    if (!_pending || !actor.isReady || actor.user?.id != _identity) {
+      return null;
+    }
+    _pending = false;
+    return resolveInitialDestination(actor);
+  }
 }
 
 String? _authorizedReturnLocation(String? value, AuthState authState) {
