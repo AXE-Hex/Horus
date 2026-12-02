@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/data/db_row.dart';
 import 'package:horus/core/error/app_error_mapper.dart';
+import 'package:horus/features/academic/data/models/academic_project_mapper.dart';
 import 'package:horus/features/academic/domain/academic_project.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -32,16 +33,19 @@ class AcademicProjectRepository {
         'p_semester_id': semesterId,
         'p_limit': 50,
         'p_offset': offset,
-      }, (value) => projectRows(value, AcademicProject.fromRow));
+      }, AcademicProjectMapper.projects);
 
   Future<ProjectCreationOptions> options(String semesterId) => _rpc(
     'get_academic_project_creation_options',
     {'p_semester_id': semesterId},
-    (value) => ProjectCreationOptions.fromRow(DbRow(value)),
+    AcademicProjectMapper.options,
   );
 
-  Future<String> save(ProjectDraft draft) =>
-      _rpc('save_academic_project', draft.toRpc(), (value) => value as String);
+  Future<String> save(ProjectDraft draft) => _rpc(
+    'save_academic_project',
+    AcademicProjectMapper.draftToRpc(draft),
+    (value) => value as String,
+  );
 
   Future<String> lifecycle(String projectId, String action) => _rpc(
     'set_academic_project_lifecycle',
@@ -52,13 +56,13 @@ class AcademicProjectRepository {
   Future<List<ProjectInvitation>> invitations() => _rpc(
     'get_my_academic_project_invitations',
     {},
-    (value) => projectRows(value, ProjectInvitation.fromRow),
+    AcademicProjectMapper.invitations,
   );
 
   Future<List<ProjectTeam>> teams(String projectId, {int offset = 0}) => _rpc(
     'get_academic_project_teams',
     {'p_project_id': projectId, 'p_limit': 50, 'p_offset': offset},
-    (value) => projectRows(value, ProjectTeam.fromRow),
+    AcademicProjectMapper.teams,
   );
 
   Future<String> createTeam(String projectId, String name) => _rpc(
@@ -95,7 +99,7 @@ class AcademicProjectRepository {
   Future<List<ProjectSubmission>> submissions(String teamId) => _rpc(
     'get_academic_project_submissions',
     {'p_team_id': teamId},
-    (value) => projectRows(value, ProjectSubmission.fromRow),
+    AcademicProjectMapper.submissions,
   );
 
   Future<void> review(
@@ -117,14 +121,19 @@ class AcademicProjectRepository {
     var joined = false;
     late final StreamController<String?> stream;
     void emit(String? projectId) {
-      if (!cancelled && !stream.isClosed &&
+      if (!cancelled &&
+          !stream.isClosed &&
           _client.auth.currentUser?.id == userId) {
         stream.add(projectId);
       }
     }
+
     stream = StreamController<String?>(
       onListen: () {
-        channel = _client.channel('academic_project_changes_${userId}_${identityHashCode(stream)}')
+        channel = _client
+            .channel(
+              'academic_project_changes_${userId}_${identityHashCode(stream)}',
+            )
             .onPostgresChanges(
               event: PostgresChangeEvent.insert,
               schema: 'public',

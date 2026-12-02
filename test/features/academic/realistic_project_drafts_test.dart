@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:horus/core/data/db_row.dart';
+import 'package:horus/features/academic/data/models/academic_project_mapper.dart';
 import 'package:horus/features/academic/domain/academic_project.dart';
 
 import 'support/realistic_project_drafts.dart';
@@ -17,8 +17,10 @@ void main() {
       drafts.map((draft) => draft.kind).toSet(),
       AcademicProjectKind.values.toSet(),
     );
-    expect(drafts.map((draft) => draft.maxMembers).toSet().length,
-        greaterThanOrEqualTo(5));
+    expect(
+      drafts.map((draft) => draft.maxMembers).toSet().length,
+      greaterThanOrEqualTo(5),
+    );
     expect(drafts, hasLength(9));
     expect(drafts.map((draft) => draft.titleEn).toSet().length, drafts.length);
   });
@@ -38,10 +40,8 @@ void main() {
     expect(rules.acceptsSelection(r'folder\report.pdf', 1), isFalse);
     expect(rules.acceptsSelection('.pdf', 1), isFalse);
     expect(
-      () => ProjectFileConstraints(
-        allowedExtensions: ['../pdf'],
-        maxBytes: 1024,
-      ),
+      () =>
+          ProjectFileConstraints(allowedExtensions: ['../pdf'], maxBytes: 1024),
       throwsFormatException,
     );
   });
@@ -53,9 +53,9 @@ void main() {
       'kind': 'file',
       'required': true,
     };
-    final item = ProjectDeliverable.fromRow(DbRow(row));
+    final item = AcademicProjectMapper.deliverable(row);
     expect(item.fileConstraints, isNull);
-    expect(item.toJson(), row);
+    expect(AcademicProjectMapper.deliverableToJson(item), row);
   });
 
   test('fixtures obey draft scope, deadline and rubric contracts', () {
@@ -66,17 +66,32 @@ void main() {
       expect(draft.maxMembers, lessThanOrEqualTo(50));
       expect(draft.opensAt.isBefore(draft.teamDeadline), isTrue);
       expect(draft.teamDeadline.isBefore(draft.submissionDeadline), isTrue);
-      expect(draft.deliverables.map((item) => item.id).toSet().length,
-          draft.deliverables.length);
-      expect(draft.rubric.fold<double>(0, (sum, item) => sum + item.points), 100);
+      expect(
+        draft.deliverables.map((item) => item.id).toSet().length,
+        draft.deliverables.length,
+      );
+      expect(
+        draft.rubric.fold<double>(0, (sum, item) => sum + item.points),
+        100,
+      );
       expect(draft.deliverables.any((item) => item.kind == 'file'), isTrue);
-      for (final item in draft.deliverables.where((item) => item.kind == 'file')) {
+      for (final item in draft.deliverables.where(
+        (item) => item.kind == 'file',
+      )) {
         final rules = item.fileConstraints!;
-        final restored = ProjectDeliverable.fromRow(DbRow(item.toJson()));
-        expect(restored.fileConstraints!.allowedExtensions, rules.allowedExtensions);
+        final restored = AcademicProjectMapper.deliverable(
+          AcademicProjectMapper.deliverableToJson(item),
+        );
+        expect(
+          restored.fileConstraints!.allowedExtensions,
+          rules.allowedExtensions,
+        );
         expect(restored.fileConstraints!.maxBytes, rules.maxBytes);
       }
-      expect(draft.toRpc()['p_department_id'], 'fixture-department');
+      expect(
+        AcademicProjectMapper.draftToRpc(draft)['p_department_id'],
+        'fixture-department',
+      );
     }
   });
 }

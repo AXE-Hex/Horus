@@ -1,5 +1,3 @@
-import 'package:horus/core/data/db_row.dart';
-
 enum AcademicProjectKind { course, specialization, graduation, general }
 
 enum ProjectTeamScope {
@@ -14,18 +12,14 @@ enum ProjectTeamScope {
       values.firstWhere((scope) => scope.wire == value);
 }
 
-List<T> projectRows<T>(Object? value, T Function(DbRow) fromRow) {
-  if (value is! List) throw const FormatException('Expected project rows');
-  return List.unmodifiable(value.map((item) => fromRow(DbRow(item))));
-}
-
 class ProjectOption {
-  ProjectOption.fromRow(DbRow row)
-    : id = row.requiredString('id'),
-      nameEn = row.requiredString('name_en'),
-      nameAr = row.optionalString('name_ar'),
-      departmentId = row.optionalString('department_id'),
-      code = row.optionalString('code');
+  const ProjectOption({
+    required this.id,
+    required this.nameEn,
+    this.nameAr,
+    this.departmentId,
+    this.code,
+  });
 
   final String id;
   final String nameEn;
@@ -40,11 +34,15 @@ class ProjectOption {
 }
 
 class ProjectCreationOptions {
-  ProjectCreationOptions.fromRow(DbRow row)
-    : departments = projectRows(row['departments'], ProjectOption.fromRow),
-      courses = projectRows(row['courses'], ProjectOption.fromRow),
-      programs = projectRows(row['programs'], ProjectOption.fromRow),
-      studyLevels = List<int>.unmodifiable(row['study_levels'] as List);
+  ProjectCreationOptions({
+    required Iterable<ProjectOption> departments,
+    required Iterable<ProjectOption> courses,
+    required Iterable<ProjectOption> programs,
+    required Iterable<int> studyLevels,
+  }) : departments = List.unmodifiable(departments),
+       courses = List.unmodifiable(courses),
+       programs = List.unmodifiable(programs),
+       studyLevels = List.unmodifiable(studyLevels);
 
   final List<ProjectOption> departments;
   final List<ProjectOption> courses;
@@ -72,12 +70,6 @@ class ProjectFileConstraints {
     }
   }
 
-  factory ProjectFileConstraints.fromRow(DbRow row) =>
-      ProjectFileConstraints(
-        allowedExtensions: row.stringsOrEmpty('allowed_extensions'),
-        maxBytes: row.requiredInt('max_bytes'),
-      );
-
   final List<String> allowedExtensions;
   final int maxBytes;
 
@@ -96,11 +88,6 @@ class ProjectFileConstraints {
       fileName.substring(separator + 1).toLowerCase(),
     );
   }
-
-  Map<String, Object> toJson() => {
-    'allowed_extensions': allowedExtensions,
-    'max_bytes': maxBytes,
-  };
 }
 
 class ProjectDeliverable {
@@ -112,31 +99,11 @@ class ProjectDeliverable {
     this.fileConstraints,
   });
 
-  ProjectDeliverable.fromRow(DbRow row)
-    : id = row.requiredString('id'),
-      title = row.requiredString('title'),
-      kind = row.requiredString('kind'),
-      required = row.boolOr('required', false),
-      fileConstraints = row['kind'] == 'file' && row['file_constraints'] != null
-          ? ProjectFileConstraints.fromRow(
-              DbRow(row['file_constraints'], context: 'file_constraints'),
-            )
-          : null;
-
   final String id;
   final String title;
   final String kind;
   final bool required;
   final ProjectFileConstraints? fileConstraints;
-
-  Map<String, Object> toJson() => {
-    'id': id,
-    'title': title,
-    'kind': kind,
-    'required': required,
-    if (kind == 'file' && fileConstraints != null)
-      'file_constraints': fileConstraints!.toJson(),
-  };
 }
 
 class ProjectRubricItem {
@@ -146,53 +113,50 @@ class ProjectRubricItem {
     required this.points,
   });
 
-  ProjectRubricItem.fromRow(DbRow row)
-    : id = row.requiredString('id'),
-      title = row.requiredString('title'),
-      points = row.requiredDouble('points');
-
   final String id;
   final String title;
   final double points;
-
-  Map<String, Object> toJson() => {
-    'id': id,
-    'title': title,
-    'points': points,
-  };
 }
 
 class AcademicProject {
-  AcademicProject.fromRow(DbRow row)
-    : id = row.requiredString('id'),
-      titleEn = row.requiredString('title_en'),
-      titleAr = row.requiredString('title_ar'),
-      description = row.optionalString('description') ?? '',
-      departmentId = row.requiredString('department_id'),
-      collegeId = row.requiredString('college_id'),
-      semesterId = row.requiredString('semester_id'),
-      courseId = row.optionalString('course_id'),
-      courseCode = row.optionalString('course_code'),
-      courseNameEn = row.optionalString('course_name_en'),
-      courseNameAr = row.optionalString('course_name_ar'),
-      programId = row.optionalString('program_id'),
-      studyLevel = row.requiredInt('study_level'),
-      kind = AcademicProjectKind.values.byName(row.requiredString('project_kind')),
-      scope = ProjectTeamScope.parse(row.requiredString('team_scope')),
-      minMembers = row.requiredInt('min_members'),
-      maxMembers = row.requiredInt('max_members'),
-      requirements = row.requiredString('requirements'),
-      deliverables = projectRows(row['deliverables'], ProjectDeliverable.fromRow),
-      rubric = projectRows(row['rubric'], ProjectRubricItem.fromRow),
-      opensAt = row.requiredDateTime('opens_at'),
-      teamDeadline = row.requiredDateTime('team_deadline'),
-      submissionDeadline = row.requiredDateTime('submission_deadline'),
-      lifecycle = row.requiredString('lifecycle'),
-      canManage = row.boolOr('can_manage', false),
-      myTeamId = row.optionalString('my_team_id'),
-      serverNow = row.requiredDateTime('server_now');
+  AcademicProject({
+    required this.id,
+    required this.titleEn,
+    required this.titleAr,
+    required this.description,
+    required this.departmentId,
+    required this.collegeId,
+    required this.semesterId,
+    this.courseId,
+    this.courseCode,
+    this.courseNameEn,
+    this.courseNameAr,
+    this.programId,
+    required this.studyLevel,
+    required this.kind,
+    required this.scope,
+    required this.minMembers,
+    required this.maxMembers,
+    required this.requirements,
+    required Iterable<ProjectDeliverable> deliverables,
+    required Iterable<ProjectRubricItem> rubric,
+    required this.opensAt,
+    required this.teamDeadline,
+    required this.submissionDeadline,
+    required this.lifecycle,
+    required this.canManage,
+    this.myTeamId,
+    required this.serverNow,
+  }) : deliverables = List.unmodifiable(deliverables),
+       rubric = List.unmodifiable(rubric);
 
-  final String id, titleEn, titleAr, description, departmentId, collegeId, semesterId;
+  final String id,
+      titleEn,
+      titleAr,
+      description,
+      departmentId,
+      collegeId,
+      semesterId;
   final String? courseId, courseCode, courseNameEn, courseNameAr, programId;
   final int studyLevel, minMembers, maxMembers;
   final AcademicProjectKind kind;
@@ -210,6 +174,7 @@ class AcademicProject {
     if (courseCode == null) return name;
     return name == null ? courseCode : '$courseCode · $name';
   }
+
   bool get teamRegistrationOpen =>
       lifecycle == 'published' &&
       !serverNow.isBefore(opensAt) &&
@@ -240,89 +205,84 @@ class ProjectDraft {
   });
 
   final String? id, courseId, programId;
-  final String departmentId, semesterId, titleEn, titleAr, description, requirements;
+  final String departmentId,
+      semesterId,
+      titleEn,
+      titleAr,
+      description,
+      requirements;
   final int studyLevel, minMembers, maxMembers;
   final AcademicProjectKind kind;
   final ProjectTeamScope scope;
   final List<ProjectDeliverable> deliverables;
   final List<ProjectRubricItem> rubric;
   final DateTime opensAt, teamDeadline, submissionDeadline;
-
-  Map<String, dynamic> toRpc() => {
-    'p_project_id': id,
-    'p_department_id': departmentId,
-    'p_semester_id': semesterId,
-    'p_course_id': courseId,
-    'p_program_id': programId,
-    'p_study_level': studyLevel,
-    'p_project_kind': kind.name,
-    'p_title_en': titleEn.trim(),
-    'p_title_ar': titleAr.trim(),
-    'p_description': description.trim(),
-    'p_team_scope': scope.wire,
-    'p_min_members': minMembers,
-    'p_max_members': maxMembers,
-    'p_requirements': requirements.trim(),
-    'p_deliverables': deliverables.map((item) => item.toJson()).toList(),
-    'p_rubric': rubric.map((item) => item.toJson()).toList(),
-    'p_opens_at': opensAt.toUtc().toIso8601String(),
-    'p_team_deadline': teamDeadline.toUtc().toIso8601String(),
-    'p_submission_deadline': submissionDeadline.toUtc().toIso8601String(),
-  };
 }
 
 class ProjectMember {
-  ProjectMember.fromRow(DbRow row)
-    : id = row.requiredString('id'),
-      name = row.requiredString('full_name'),
-      nameAr = row.optionalString('full_name_ar'),
-      studentNumber = row.optionalString('student_number'),
-      isLeader = row.boolOr('is_leader', false);
+  const ProjectMember({
+    required this.id,
+    required this.name,
+    this.nameAr,
+    this.studentNumber,
+    required this.isLeader,
+  });
+
   final String id, name;
   final String? nameAr, studentNumber;
   final bool isLeader;
 }
 
 class ProjectInvitation {
-  ProjectInvitation.fromRow(DbRow row)
-    : id = row.requiredString('id'),
-      status = row.requiredString('status'),
-      expiresAt = row.requiredDateTime('expires_at'),
-      projectId = row.optionalString('project_id'),
-      projectTitleEn = row.optionalString('project_title_en'),
-      projectTitleAr = row.optionalString('project_title_ar'),
-      teamName = row.optionalString('team_name'),
-      inviterName = row.optionalString('inviter_name'),
-      inviteeName = row.optionalString('invitee_name');
+  const ProjectInvitation({
+    required this.id,
+    required this.status,
+    required this.expiresAt,
+    this.projectId,
+    this.projectTitleEn,
+    this.projectTitleAr,
+    this.teamName,
+    this.inviterName,
+    this.inviteeName,
+  });
+
   final String id, status;
   final DateTime expiresAt;
-  final String? projectId, projectTitleEn, projectTitleAr, teamName, inviterName, inviteeName;
+  final String? projectId,
+      projectTitleEn,
+      projectTitleAr,
+      teamName,
+      inviterName,
+      inviteeName;
 }
 
 class ProjectTeam {
-  ProjectTeam.fromRow(DbRow row)
-    : id = row.requiredString('id'),
-      projectId = row.requiredString('project_id'),
-      name = row.requiredString('name'),
-      leaderId = row.requiredString('leader_id'),
-      status = row.requiredString('status'),
-      members = projectRows(row['members'], ProjectMember.fromRow),
-      invitations = projectRows(row['invitations'], ProjectInvitation.fromRow);
+  ProjectTeam({
+    required this.id,
+    required this.projectId,
+    required this.name,
+    required this.leaderId,
+    required this.status,
+    required Iterable<ProjectMember> members,
+    required Iterable<ProjectInvitation> invitations,
+  }) : members = List.unmodifiable(members),
+       invitations = List.unmodifiable(invitations);
+
   final String id, projectId, name, leaderId, status;
   final List<ProjectMember> members;
   final List<ProjectInvitation> invitations;
 }
 
 class ProjectSubmission {
-  ProjectSubmission.fromRow(DbRow row)
-    : id = row.requiredString('id'),
-      version = row.requiredInt('version'),
-      submittedAt = row.requiredDateTime('submitted_at'),
-      answers = Map<String, String>.unmodifiable(
-        (row['answers'] as Map).map((key, value) => MapEntry(key as String, value as String)),
-      ),
-      feedback = row.optionalString('feedback'),
-      grade = row.optionalDouble('grade');
+  ProjectSubmission({
+    required this.id,
+    required this.version,
+    required this.submittedAt,
+    required Map<String, String> answers,
+    this.feedback,
+    this.grade,
+  }) : answers = Map.unmodifiable(answers);
+
   final String id;
   final int version;
   final DateTime submittedAt;
