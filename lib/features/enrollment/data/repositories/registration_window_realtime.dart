@@ -13,10 +13,11 @@ Stream<int> registrationWindowChanges(
   if (client.auth.currentUser?.id != userId) return const Stream.empty();
   RealtimeChannel? channel;
   var sequence = 0;
+  var cancelled = false;
   late final StreamController<int> controller;
 
   void notify() {
-    if (!controller.isClosed &&
+    if (!cancelled && !controller.isClosed &&
         client.auth.currentUser?.id == userId) {
       controller.add(++sequence);
     }
@@ -52,6 +53,7 @@ Stream<int> registrationWindowChanges(
           });
     },
     onCancel: () async {
+      cancelled = true;
       final current = channel;
       channel = null;
       if (current != null) await client.removeChannel(current);

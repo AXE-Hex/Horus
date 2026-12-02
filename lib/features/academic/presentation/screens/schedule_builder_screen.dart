@@ -26,21 +26,41 @@ class ScheduleBuilderScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final actor = ref.watch(authControllerProvider);
     final scope = ref.watch(authenticatedUiScopeProvider);
-    if (!actor.isReady) {
-      return HorusPageScaffold(
-        applyPagePadding: false,
-        body: Column(
-          children: [
-            AppBar(
-              title: Text(t.academic.schedule_builder),
-              leading: BackButton(onPressed: context.backToHorus),
+    final authorized = actor.isReady &&
+        actor.hasPermission(RolePermission.manageSchedules);
+    final pending = actor.isLoading;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (scope.context != null && (authorized || pending))
+          ExcludeFocus(
+            excluding: !authorized,
+            child: Offstage(
+              offstage: !authorized,
+              child: _ScheduleBuilderEditor(key: ValueKey(scope)),
             ),
-            const Expanded(child: Center(child: CircularProgressIndicator())),
-          ],
-        ),
-      );
-    }
-    return _ScheduleBuilderEditor(key: ValueKey(scope));
+          ),
+        if (!authorized)
+          HorusPageScaffold(
+            applyPagePadding: false,
+            body: Column(
+              children: [
+                AppBar(
+                  title: Text(t.academic.schedule_builder),
+                  leading: BackButton(onPressed: context.backToHorus),
+                ),
+                Expanded(
+                  child: Center(
+                    child: pending
+                        ? const CircularProgressIndicator()
+                        : Text(t.ui.schedule_builder.schedule_builder_could_not_be_loaded),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    );
   }
 }
 

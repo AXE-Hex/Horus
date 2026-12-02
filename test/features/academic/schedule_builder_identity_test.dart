@@ -19,6 +19,7 @@ class _Identity extends AuthController {
   @override
   AuthState build() => _staff('first');
   void activate(String id) => state = _staff(id);
+  void refresh() => state = state.copyWith(isLoading: true);
 }
 
 AuthState _staff(String id) => AuthState(
@@ -115,6 +116,16 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.textContaining('PRIVATE first'), findsWidgets);
+    // A security-critical refresh may hide content, but must not discard
+    // the editor or reload it when the exact same scope is confirmed.
+    actor = 'first-reloaded';
+    identity.refresh();
+    await tester.pump();
+    expect(find.textContaining('PRIVATE first'), findsNothing);
+    identity.activate('first');
+    await tester.pumpAndSettle();
+    expect(find.textContaining('PRIVATE first'), findsWidgets);
+    expect(find.textContaining('PRIVATE first-reloaded'), findsNothing);
     actor = 'second';
     identity.activate('second');
     await tester.runAsync(

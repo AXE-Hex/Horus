@@ -101,12 +101,20 @@ class RegistrationPreviewController extends Notifier<RegistrationPreviewState> {
     bool forceTimetable = false,
   }) => _load(selection, _begin(selection), forceTimetable: forceTimetable);
 
-  Future<void> revalidateWindow(RegistrationPreviewSelection selection) {
-    final sameSelection = _timetableSelection == selection;
+  Future<void> revalidateWindow(
+    RegistrationPreviewSelection selection, {
+    bool reconcileTimetable = false,
+  }) {
+    // A previously failed preview needs a full retry; a window event must
+    // never clear a timetable error without verifying that timetable.
+    final statusOnly = !reconcileTimetable &&
+        _timetableSelection == selection &&
+        state.error == null &&
+        !state.refreshing;
     return _load(
       selection,
       _begin(selection, background: true),
-      statusOnly: sameSelection,
+      statusOnly: statusOnly,
     );
   }
 
@@ -149,7 +157,10 @@ class RegistrationPreviewController extends Notifier<RegistrationPreviewState> {
       if (!_isCurrent(revision)) return;
       _setStatusClock();
       if (statusOnly) {
-        state = RegistrationPreviewState(status: status, timetable: state.timetable);
+        state = RegistrationPreviewState(
+          status: status,
+          timetable: state.timetable,
+        );
         return;
       }
       state = RegistrationPreviewState(

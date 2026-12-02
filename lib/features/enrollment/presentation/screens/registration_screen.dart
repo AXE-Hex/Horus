@@ -106,6 +106,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   late final AppLifecycleListener _lifecycle;
   Timer? _capacityDelay;
   Timer? _windowRefreshDelay;
+  bool _resumeTimetablePending = false;
   StreamSubscription<int>? _windowSubscription;
   int _capacityRevision = 0;
   StreamSubscription<List<RegistrationCapacity>>? _capacitySubscription;
@@ -339,7 +340,8 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
     );
   }
 
-  void _reconcileAfterResume() => _queueWindowRefresh();
+  void _reconcileAfterResume() =>
+      _queueWindowRefresh(reconcileTimetable: true);
 
   void _listenToWindowChanges() {
     _windowSubscription?.cancel();
@@ -361,9 +363,10 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
         });
   }
 
-  void _queueWindowRefresh() {
+  void _queueWindowRefresh({bool reconcileTimetable = false}) {
     _windowRefreshDelay?.cancel();
     if (!_scopeIsCurrent || _registered || _previewSelection == null) return;
+    _resumeTimetablePending |= reconcileTimetable;
     _windowRefreshDelay = Timer(
       RegistrationPreviewController.selectionDebounce,
       () {
@@ -375,7 +378,14 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
           _queueWindowRefresh();
           return;
         }
-        unawaited(_previewController.revalidateWindow(selection));
+        final reconcile = _resumeTimetablePending;
+        _resumeTimetablePending = false;
+        unawaited(
+          _previewController.revalidateWindow(
+            selection,
+            reconcileTimetable: reconcile,
+          ),
+        );
       },
     );
   }
