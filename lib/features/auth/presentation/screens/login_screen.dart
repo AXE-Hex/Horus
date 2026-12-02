@@ -113,7 +113,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               ? t.auth.experience.email_domain
               : null,
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.fieldSpacing),
         AppTextField(
           controller: _passwordController,
           enabled: !_isSigningIn,
@@ -148,7 +148,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
             child: Text(t.auth.login.forgot_password),
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.fieldSpacing),
         if (_error != null) ...[
           Semantics(
             liveRegion: true,
@@ -157,14 +157,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.fieldSpacing),
         ],
         AppButton(
           text: t.auth.login.submit,
           onPressed: _isSigningIn ? null : _handleSignIn,
           isLoading: _isSigningIn,
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.fieldSpacing),
         TextButton(
           onPressed: _isSigningIn
               ? null

@@ -208,7 +208,7 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                               onRetry: controller.loadMore,
                             ),
                           ),
-                        const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                        const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sectionSpacing)),
                       ],
                     ),
                   ),
@@ -398,7 +398,7 @@ class _PaginationFooter extends StatelessWidget {
         ),
       );
     }
-    return const SizedBox(height: AppSpacing.lg);
+    return const SizedBox(height: AppSpacing.fieldSpacing);
   }
 }
 

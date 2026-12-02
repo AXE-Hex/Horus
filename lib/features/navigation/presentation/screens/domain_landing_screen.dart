@@ -47,7 +47,7 @@ class ProfileMoreLandingScreen extends ConsumerWidget {
                 ? const Icon(Icons.person_outline, size: 30)
                 : null,
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           Text(
             profile?.fullName.trim().isNotEmpty == true
                 ? profile!.fullName
@@ -63,7 +63,7 @@ class ProfileMoreLandingScreen extends ConsumerWidget {
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           if (canAccessRouteForState('/profile', auth))
             TextButton.icon(
               onPressed: () => context.push('/profile'),
@@ -91,7 +91,7 @@ class ProfileMoreLandingScreen extends ConsumerWidget {
       builder: (context, constraints) {
         final compact = constraints.maxWidth < 760;
         final children = compact
-            ? [identity, const SizedBox(height: AppSpacing.xl), navigation]
+            ? [identity, const SizedBox(height: AppSpacing.sectionSpacing), navigation]
             : [
                 SizedBox(width: 300, child: identity),
                 const SizedBox(width: AppSpacing.xl),

@@ -413,7 +413,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                                 ),
                               ),
 
-                              const SizedBox(height: 16),
+                              const SizedBox(height: AppSpacing.fieldSpacing),
 
                               // ── Mentions ────────────────────────────────────────
                               if (!_postAsCollege && colleges.isNotEmpty)
@@ -508,7 +508,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                                 : PostType.announcement,
                           ),
                         ),
-                        const SizedBox(height: AppSpacing.lg),
+                        const SizedBox(height: AppSpacing.fieldSpacing),
                       ],
                     ),
                   ),

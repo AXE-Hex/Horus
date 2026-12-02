@@ -679,7 +679,7 @@ class _ConversationThreadViewState
           if (_selecting)
             Row(
               children: [
-                const SizedBox(width: 16),
+                const SizedBox(width: AppSpacing.gridSpacing),
                 Expanded(
                   child: Text(
                     '${t.messaging.workspace.selected}: ${_selectedMessages.length}',
