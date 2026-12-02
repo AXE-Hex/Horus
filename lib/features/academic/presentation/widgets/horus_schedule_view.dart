@@ -138,7 +138,7 @@ class _HorusScheduleViewState extends State<HorusScheduleView> {
           },
         ),
         if (widget.meetings.any((slot) => slot.day == ScheduleDay.unknown)) ...[
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           for (final slot in widget.meetings.where(
             (slot) => slot.day == ScheduleDay.unknown,
           ))

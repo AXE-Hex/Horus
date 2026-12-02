@@ -173,7 +173,7 @@ class _WeeklyDayHeader extends StatelessWidget {
     final theme = Theme.of(context);
     final locale = t.$meta.locale.languageCode;
     return Wrap(
-      spacing: 8,
+      spacing: AppSpacing.itemSpacing,
       runSpacing: 6,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
@@ -228,7 +228,7 @@ class _WeeklyEmptyDay extends StatelessWidget {
       child: Wrap(
         alignment: WrapAlignment.center,
         crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 8,
+        spacing: AppSpacing.itemSpacing,
         runSpacing: 6,
         children: [
           Icon(
@@ -334,7 +334,7 @@ class _WeeklyMeetingCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Wrap(
-                  spacing: 8,
+                  spacing: AppSpacing.itemSpacing,
                   runSpacing: 6,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
@@ -394,7 +394,7 @@ class _WeeklyMeetingCard extends StatelessWidget {
                 if (details.isNotEmpty) ...[
                   const SizedBox(height: 6),
                   Wrap(
-                    spacing: 12,
+                    spacing: AppSpacing.gridSpacing,
                     runSpacing: 6,
                     children: [
                       for (final detail in details)
