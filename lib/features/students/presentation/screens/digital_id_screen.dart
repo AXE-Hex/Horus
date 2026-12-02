@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/academic.dart';
 import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:horus/core/theme/app_colors.dart';
@@ -595,7 +596,7 @@ class _DigitalIDScreenState extends ConsumerState<DigitalIDScreen> {
           child: Column(
             children: [
               _buildThemeSelector(isArabic),
-              const SizedBox(height: 20),
+              const SizedBox(height: AppSpacing.sectionSpacing),
               LayoutBuilder(
                 builder: (context, constraints) => FittedBox(
                   fit: BoxFit.scaleDown,

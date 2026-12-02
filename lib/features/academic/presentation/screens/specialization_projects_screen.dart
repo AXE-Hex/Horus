@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/presentation/providers/department_projects_provider.dart';
 import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:horus/core/theme/app_colors.dart';
@@ -191,7 +192,7 @@ class SpecializationProjectsScreen extends ConsumerWidget {
                         height: 1.5,
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: AppSpacing.sectionSpacing),
                     Row(
                       children: [
                         Icon(

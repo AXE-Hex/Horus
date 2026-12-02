@@ -90,7 +90,7 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
             },
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.fieldSpacing),
         _buildDepartmentSelector(isArabic, selectedCollege, selectedCollegeId),
       ],
     );
@@ -203,7 +203,7 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                 end: const Offset(1.5, 1.5),
               )
               .fadeOut(),
-          const SizedBox(width: 16),
+          const SizedBox(width: AppSpacing.gridSpacing),
           Flexible(
             child: Text(
               t.students.identity_active_secure,
@@ -340,7 +340,7 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                       color: Theme.of(context).colorScheme.onSurface,
                     ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.sectionSpacing),
               Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 24,

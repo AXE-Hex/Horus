@@ -34,7 +34,7 @@ class SupportScreen extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: AppSpacing.xl),
+        const SizedBox(height: AppSpacing.sectionSpacing),
         HorusSectionHeader(title: t.shared.contact_us),
         const SizedBox(height: AppSpacing.sm),
         HorusCard(

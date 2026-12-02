@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -79,7 +80,7 @@ class _SubjectResultsScreenState extends ConsumerState<SubjectResultsScreen> {
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.fieldSpacing),
                 _RecordedSubjectDetail(record: selected),
               ],
             );
@@ -108,7 +109,7 @@ class _RecordedSubjectDetail extends StatelessWidget {
             '${view['code']} · ${record.semester}',
             style: theme.textTheme.bodyMedium,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.sectionSpacing),
           Wrap(
             spacing: 28,
             runSpacing: 16,
@@ -132,7 +133,7 @@ class _RecordedSubjectDetail extends StatelessWidget {
             ],
           ),
           if (record.total case final total?) ...[
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.sectionSpacing),
             LinearProgressIndicator(
               value: (total / 100).clamp(0, 1),
               minHeight: 4,
@@ -164,7 +165,7 @@ class _RecordedSubjectDetail extends StatelessWidget {
               alignment: WrapAlignment.spaceBetween,
               crossAxisAlignment: WrapCrossAlignment.center,
               spacing: 20,
-              runSpacing: 8,
+              runSpacing: AppSpacing.itemSpacing,
               children: [
                 Text(component.$1, style: theme.textTheme.titleMedium),
                 Text(
@@ -194,7 +195,7 @@ class _RecordedSubjectDetail extends StatelessWidget {
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [summary, const SizedBox(height: 20), breakdown],
+              children: [summary, const SizedBox(height: AppSpacing.sectionSpacing), breakdown],
             ),
     );
   }

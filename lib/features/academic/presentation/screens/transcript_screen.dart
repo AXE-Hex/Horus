@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/presentation/providers/academic_summary_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
@@ -112,7 +113,7 @@ class TranscriptScreen extends HookConsumerWidget {
                           legacyGradeView(record, index),
                     ],
                   ),
-              const SliverToBoxAdapter(child: SizedBox(height: 24)),
+              const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sectionSpacing)),
             ],
           );
         },
@@ -177,7 +178,7 @@ class _SemesterSection extends StatelessWidget {
               child: Wrap(
                 crossAxisAlignment: WrapCrossAlignment.center,
                 spacing: 20,
-                runSpacing: 8,
+                runSpacing: AppSpacing.itemSpacing,
                 children: [
                   Text(semester, style: theme.textTheme.titleMedium),
                   _SemesterMeta(
@@ -273,7 +274,7 @@ class _TranscriptCourseRow extends StatelessWidget {
           );
           final recorded = Wrap(
             spacing: 16,
-            runSpacing: 8,
+            runSpacing: AppSpacing.itemSpacing,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(
