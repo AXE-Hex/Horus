@@ -11,7 +11,7 @@ class _ExamCard extends StatelessWidget {
     final title = exam.courseName ?? exam.courseCode ?? exam.courseId;
     final details = Wrap(
       spacing: 20,
-      runSpacing: 8,
+      runSpacing: AppSpacing.itemSpacing,
       children: [
         _ExamMetadata(
           icon: LucideIcons.clock,

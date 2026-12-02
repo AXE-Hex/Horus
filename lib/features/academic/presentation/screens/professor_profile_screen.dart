@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -39,7 +40,7 @@ class ProfessorProfileScreen extends ConsumerWidget {
         body: ListView(
           children: [
             _buildHeader(context, canMessage),
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.sectionSpacing),
             LayoutBuilder(
               builder: (context, constraints) {
                 final primary = Column(

@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -64,7 +65,7 @@ class _ManageGroupsScreenState extends ConsumerState<ManageGroupsScreen> {
                     child: Wrap(
                       alignment: WrapAlignment.spaceBetween,
                       crossAxisAlignment: WrapCrossAlignment.center,
-                      spacing: 12,
+                      spacing: AppSpacing.gridSpacing,
                       children: [
                         Text(
                           t.glass_ui.selected_count(
@@ -133,7 +134,7 @@ class _ManageGroupsScreenState extends ConsumerState<ManageGroupsScreen> {
                           message: t.shared.coming_soon,
                           child: Wrap(
                             crossAxisAlignment: WrapCrossAlignment.center,
-                            spacing: 8,
+                            spacing: AppSpacing.itemSpacing,
                             children: [
                               Icon(
                                 LucideIcons.megaphone,

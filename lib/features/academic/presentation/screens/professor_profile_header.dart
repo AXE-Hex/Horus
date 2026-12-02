@@ -25,7 +25,7 @@ extension _ProfessorProfileHeader on ProfessorProfileScreen {
                   color: theme.colorScheme.onPrimaryContainer,
                 ),
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: AppSpacing.gridSpacing),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -48,10 +48,10 @@ extension _ProfessorProfileHeader on ProfessorProfileScreen {
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           Wrap(
             spacing: 20,
-            runSpacing: 12,
+            runSpacing: AppSpacing.gridSpacing,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               if (profile.totalRatings > 0)

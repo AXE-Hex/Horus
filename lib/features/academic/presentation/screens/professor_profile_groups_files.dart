@@ -19,8 +19,8 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
                 ],
                 const SizedBox(height: 10),
                 Wrap(
-                  spacing: 12,
-                  runSpacing: 8,
+                  spacing: AppSpacing.gridSpacing,
+                  runSpacing: AppSpacing.itemSpacing,
                   children: [
                     Text(
                       t.ui.formats.student_count(

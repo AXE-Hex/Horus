@@ -39,7 +39,7 @@ class _ExamCountdown extends StatelessWidget {
           const SizedBox(height: 12),
           Wrap(
             spacing: 20,
-            runSpacing: 12,
+            runSpacing: AppSpacing.gridSpacing,
             children: [
               _TimeUnit(days.toString().padLeft(2, '0'), t.academic.days),
               _TimeUnit(hours.toString().padLeft(2, '0'), t.academic.hours),

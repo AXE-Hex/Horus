@@ -13,8 +13,8 @@ extension _ProfessorProfileAnnouncements on ProfessorProfileScreen {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Wrap(
-                  spacing: 12,
-                  runSpacing: 8,
+                  spacing: AppSpacing.gridSpacing,
+                  runSpacing: AppSpacing.itemSpacing,
                   crossAxisAlignment: WrapCrossAlignment.center,
                   children: [
                     if (announcement.isUrgent)
