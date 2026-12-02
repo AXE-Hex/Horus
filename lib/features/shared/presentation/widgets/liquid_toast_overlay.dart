@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -131,11 +132,11 @@ class _LiquidToastOverlayState extends ConsumerState<LiquidToastOverlay>
 
     return GlassContainer(
       borderRadius: BorderRadius.circular(24),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.lg),
       child: Row(
         children: [
           Container(
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(AppSpacing.snug),
             decoration: BoxDecoration(
               color: color.withValues(alpha: 0.2),
               shape: BoxShape.circle,
@@ -149,7 +150,7 @@ class _LiquidToastOverlayState extends ConsumerState<LiquidToastOverlay>
             ),
             child: Icon(icon, color: color, size: 20),
           ).animate(onPlay: (c) => c.repeat()).shimmer(duration: 2.seconds),
-          const SizedBox(width: 16),
+          const SizedBox(width: AppSpacing.gridSpacing),
           Expanded(
             child: Column(
               mainAxisSize: MainAxisSize.min,

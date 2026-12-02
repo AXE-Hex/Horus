@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -45,13 +46,13 @@ class PremiumSuccessOverlay extends StatelessWidget {
       child: Center(
         child: GlassContainer(
           width: 300,
-          padding: const EdgeInsets.all(32),
+          padding: const EdgeInsets.all(AppSpacing.xxxl),
           borderRadius: BorderRadius.circular(30),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               Container(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(AppSpacing.xl),
                     decoration: BoxDecoration(
                       color: theme.primaryColor.withValues(alpha: 0.2),
                       shape: BoxShape.circle,
@@ -77,7 +78,7 @@ class PremiumSuccessOverlay extends StatelessWidget {
                   )
                   .shimmer(delay: 600.ms, duration: 1000.ms),
 
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.sectionSpacing),
 
               Text(
                 title,
