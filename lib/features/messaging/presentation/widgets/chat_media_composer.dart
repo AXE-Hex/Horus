@@ -402,7 +402,7 @@ class _MediaComposerState extends ConsumerState<_MediaComposer> {
           borderRadius: BorderRadius.circular(AppRadius.xs),
           child: Container(
             width: 60,
-            padding: const EdgeInsets.all(2),
+            padding: const EdgeInsets.all(AppSpacing.micro),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(AppRadius.xs),
               border: Border.all(

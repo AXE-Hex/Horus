@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -59,7 +60,7 @@ class _ChatGroupDetailsState extends ConsumerState<ChatGroupDetails> {
     return Scaffold(
       appBar: AppBar(title: Text(conversation.title ?? labels.groups)),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         children: [
           Text(
             t.messaging.participant_count(count: conversation.members.length),

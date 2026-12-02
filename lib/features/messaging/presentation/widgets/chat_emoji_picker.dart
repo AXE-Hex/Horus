@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 
@@ -49,7 +50,7 @@ Future<String?> showChatEmojiPanel(
             children: [
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                   child: Text(
                     t.messaging.emoji,
                     style: Theme.of(context).textTheme.titleLarge,
@@ -70,7 +71,7 @@ Future<String?> showChatEmojiPanel(
             child: TabBarView(
               children: [
                 GridView.builder(
-                  padding: const EdgeInsets.all(12),
+                  padding: const EdgeInsets.all(AppSpacing.md),
                   gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
                     maxCrossAxisExtent: 64,
                     mainAxisExtent: 56,
@@ -87,7 +88,7 @@ Future<String?> showChatEmojiPanel(
                 for (var i = 0; i < 2; i++)
                   Center(
                     child: Padding(
-                      padding: const EdgeInsets.all(20),
+                      padding: const EdgeInsets.all(AppSpacing.xl),
                       child: Text(t.shared.coming_soon),
                     ),
                   ),

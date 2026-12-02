@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/shared/widgets/horus_coming_soon.dart';
@@ -27,7 +28,7 @@ class _ChatEventPreviewState extends State<ChatEventPreview> {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),
         child: ListView(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           children: [
             Text(t.messaging.workspace.preview),
             TextField(

@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -101,17 +102,17 @@ class _ChatLockGateState extends ConsumerState<ChatLockGate>
       body: Center(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(AppSpacing.xxl),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 const Icon(Icons.lock_outline, size: 48),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.fieldSpacing),
                 Text(
                   t.messaging.locked_chat,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.fieldSpacing),
                 if (enabled.isLoading || _authenticating)
                   const CircularProgressIndicator()
                 else if (enabled.hasError)

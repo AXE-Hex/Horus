@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'chat_video_poster.dart';
 import '../providers/chat_playback_provider.dart';
 import 'chat_playback_controls.dart';
@@ -473,7 +474,7 @@ class _ChatBinaryPlayerState extends ConsumerState<ChatBinaryPlayer> {
       return Semantics(
         liveRegion: true,
         child: Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(AppSpacing.sm),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
