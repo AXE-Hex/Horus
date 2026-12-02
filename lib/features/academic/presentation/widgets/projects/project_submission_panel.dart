@@ -40,7 +40,7 @@ class _ProjectSubmissionPanelState extends ConsumerState<ProjectSubmissionPanel>
       ref.invalidate(academicProjectSubmissionsProvider(_scope));
       widget.onChanged();
     } catch (error) {
-      if (_current) apMessage(context, apError(error));
+      if (mounted && _current) apMessage(context, apError(error));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

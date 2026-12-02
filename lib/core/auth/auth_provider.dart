@@ -480,7 +480,9 @@ class AuthController extends _$AuthController {
       _subscribeToAuthorizationChanges(user.id);
     } catch (e) {
       if (!ref.mounted || generation != _loadGeneration ||
-          _client.auth.currentUser?.id != user.id) return;
+          _client.auth.currentUser?.id != user.id) {
+        return;
+      }
       _lastAuthorizationCheck = null;
       _nextRoleExpiryAt = null;
       _roleExpiryTimer?.cancel();

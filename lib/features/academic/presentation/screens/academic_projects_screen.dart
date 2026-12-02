@@ -103,7 +103,7 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
     try {
       final status = await ref.read(academicProjectRepositoryProvider)
           .respond(invitation.id, accept);
-      if (!_current) return;
+      if (!mounted || !_current) return;
       apMessage(context, apText('status_$status'));
       _refresh();
       if (status == 'accepted' && invitation.projectId != null) {
@@ -113,7 +113,7 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
         setState(() => _view = _ProjectView.myTeams);
       }
     } catch (error) {
-      if (_current) apMessage(context, apError(error));
+      if (mounted && _current) apMessage(context, apError(error));
     } finally {
       if (mounted) setState(() => _busyInvite = null);
     }

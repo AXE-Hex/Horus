@@ -390,9 +390,11 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
                         if (items.isEmpty && !project.canManage && project.myTeamId == null) {
                           return _createTeam(project);
                         }
-                        if (items.isEmpty) return ProjectPanel(
-                          title: apText('teams'), children: [Text(apText('no_teams'))],
-                        );
+                        if (items.isEmpty) {
+                          return ProjectPanel(
+                            title: apText('teams'), children: [Text(apText('no_teams'))],
+                          );
+                        }
                         return Column(children: [for (final team in items) _teamCard(project, team)]);
                       },
                       loading: () => const Padding(padding: EdgeInsets.all(AppSpacing.cardPadding), child: HorusLoadingState()),

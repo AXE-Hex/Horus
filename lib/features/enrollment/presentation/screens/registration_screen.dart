@@ -374,7 +374,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
 
   Future<void> _reconcileReceipt() async {
     if (!_scopeIsCurrent || _checkingReceipt || _loading ||
-        !ref.read(authControllerProvider).isReady) return;
+        !ref.read(authControllerProvider).isReady) {
+      return;
+    }
     _checkingReceipt = true;
     _lastReceiptCheck = DateTime.now();
     try {
@@ -469,7 +471,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
 
   Future<void> _confirm() async {
     if (_confirming || _selectionLocked || !_validCredits || !_priorityOpen ||
-        !_capacityAvailable || _timetableConflict || _timetable.isEmpty || _selectedCourseIds.isEmpty) return;
+        !_capacityAvailable || _timetableConflict || _timetable.isEmpty || _selectedCourseIds.isEmpty) {
+      return;
+    }
     if (!_scopeIsCurrent || !ref.read(authControllerProvider).isReady) return;
     final semesterId = _semesterId;
     final group = _selectedGroup;

@@ -55,10 +55,14 @@ class RegistrationReceiptPanel extends ConsumerWidget {
   }
 
   String get _scheduleLabel {
-    if (registered) return registrationReceiptText('schedule_confirmed',
-        t.ui.registration.registration_confirmed_and_locked);
-    if (needsVerification) return registrationReceiptText('checking_request',
-        t.ui.registration.registration_details_could_not_be_refreshed);
+    if (registered) {
+      return registrationReceiptText('schedule_confirmed',
+          t.ui.registration.registration_confirmed_and_locked);
+    }
+    if (needsVerification) {
+      return registrationReceiptText('checking_request',
+          t.ui.registration.registration_details_could_not_be_refreshed);
+    }
     return switch (status) {
       RegistrationConfirmationStatus.pendingPayment =>
         registrationReceiptText('schedule_waiting_payment',
