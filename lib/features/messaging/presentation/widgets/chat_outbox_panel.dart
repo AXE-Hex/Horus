@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:file_selector/file_selector.dart';
 import '../providers/chat_privacy_provider.dart';
 import '../../data/models/chat_attachment.dart';
@@ -210,7 +211,7 @@ class _ChatOutboxSheet extends ConsumerWidget {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.lg),
           child: Row(
             children: [
               Expanded(

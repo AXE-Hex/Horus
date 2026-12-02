@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/shared/widgets/horus_coming_soon.dart';
@@ -40,7 +41,7 @@ class _ChatPollComposerState extends State<ChatPollComposer> {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720),
           child: ListView(
-            padding: const EdgeInsets.all(20),
+            padding: const EdgeInsets.all(AppSpacing.xl),
             children: [
               Text(
                 labels.preview,
@@ -110,7 +111,7 @@ class _ChatPollComposerState extends State<ChatPollComposer> {
               ),
               Card(
                 child: Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [

@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -263,7 +264,7 @@ class _PresenceSettingsState extends ConsumerState<_PresenceSettings> {
               const SizedBox(height: 12),
               Text(labels.schedule),
               Wrap(
-                spacing: 8,
+                spacing: AppSpacing.itemSpacing,
                 children: [
                   TextButton(
                     onPressed: _busy ? null : () => _time(true),

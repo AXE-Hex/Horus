@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -79,13 +80,13 @@ class ChatCallsWorkspace extends StatelessWidget {
   const ChatCallsWorkspace({super.key});
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(16),
+    padding: const EdgeInsets.all(AppSpacing.lg),
     children: [
       Text(
         t.messaging.workspace.calls,
         style: Theme.of(context).textTheme.headlineSmall,
       ),
-      const SizedBox(height: 16),
+      const SizedBox(height: AppSpacing.fieldSpacing),
       for (final (icon, label, group, link) in [
         (Icons.add_call, t.messaging.workspace.new_call, false, false),
         (Icons.group_outlined, t.messaging.workspace.group_call, true, false),
@@ -100,7 +101,7 @@ class ChatCallsWorkspace extends StatelessWidget {
                 showChatCallFlow(context, label, group: group, link: link),
           ),
         ),
-      const SizedBox(height: 24),
+      const SizedBox(height: AppSpacing.sectionSpacing),
       Text(
         t.messaging.workspace.favorites,
         style: Theme.of(context).textTheme.titleMedium,
@@ -126,12 +127,12 @@ class ChatCallsWorkspace extends StatelessWidget {
       ),
       const Divider(),
       const Padding(
-        padding: EdgeInsets.all(24),
+        padding: EdgeInsets.all(AppSpacing.xxl),
         child: Icon(Icons.call_outlined, size: 56),
       ),
       Text(t.messaging.workspace.no_calls, textAlign: TextAlign.center),
       Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.lg),
         child: Text(
           t.messaging.workspace.calls_help,
           textAlign: TextAlign.center,
@@ -145,20 +146,20 @@ class ChatCommunitiesWorkspace extends StatelessWidget {
   const ChatCommunitiesWorkspace({super.key});
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(16),
+    padding: const EdgeInsets.all(AppSpacing.lg),
     children: [
       Text(
         t.messaging.workspace.my_communities,
         style: Theme.of(context).textTheme.headlineSmall,
       ),
       const Padding(
-        padding: EdgeInsets.all(32),
+        padding: EdgeInsets.all(AppSpacing.xxxl),
         child: Icon(Icons.diversity_3_outlined, size: 72),
       ),
       Text(t.messaging.workspace.no_communities, textAlign: TextAlign.center),
-      const SizedBox(height: 16),
+      const SizedBox(height: AppSpacing.fieldSpacing),
       Text(t.messaging.workspace.community_help, textAlign: TextAlign.center),
-      const SizedBox(height: 24),
+      const SizedBox(height: AppSpacing.sectionSpacing),
       FilledButton.icon(
         onPressed: () =>
             showChatFeature(context, const ChatCollectiveForm(community: true)),
@@ -202,13 +203,13 @@ class _ChatCollectiveFormState extends ConsumerState<ChatCollectiveForm> {
           child: Form(
             key: _form,
             child: ListView(
-              padding: const EdgeInsets.all(20),
+              padding: const EdgeInsets.all(AppSpacing.xl),
               children: [
                 Text(
                   labels.preview,
                   style: Theme.of(context).textTheme.labelLarge,
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: AppSpacing.sectionSpacing),
                 TextFormField(
                   controller: _name,
                   maxLength: 80,
@@ -224,7 +225,7 @@ class _ChatCollectiveFormState extends ConsumerState<ChatCollectiveForm> {
                   maxLines: 4,
                   decoration: InputDecoration(labelText: labels.description),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.fieldSpacing),
                 ListTile(
                   title: Text(labels.members),
                   subtitle: Text('${_people.length}'),
@@ -259,7 +260,7 @@ class _ChatCollectiveFormState extends ConsumerState<ChatCollectiveForm> {
                       final groups = rows.where((row) => row.isGroup).toList();
                       if (groups.isEmpty) {
                         return Padding(
-                          padding: const EdgeInsets.all(16),
+                          padding: const EdgeInsets.all(AppSpacing.lg),
                           child: Text(t.messaging.no_conversations),
                         );
                       }
@@ -280,7 +281,7 @@ class _ChatCollectiveFormState extends ConsumerState<ChatCollectiveForm> {
                     },
                   ),
                 ],
-                const SizedBox(height: 24),
+                const SizedBox(height: AppSpacing.sectionSpacing),
                 OutlinedButton(
                   onPressed: () {
                     if (_form.currentState!.validate()) {
@@ -342,16 +343,16 @@ class ChatCollectivePreview extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(name)),
       body: ListView(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppSpacing.xl),
         children: [
           Text(labels.preview, style: Theme.of(context).textTheme.labelLarge),
           const Padding(
-            padding: EdgeInsets.all(24),
+            padding: EdgeInsets.all(AppSpacing.xxl),
             child: Icon(Icons.diversity_3_outlined, size: 64),
           ),
           Text(name, style: Theme.of(context).textTheme.headlineMedium),
           Text(description),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           ListTile(
             leading: const Icon(Icons.people_outline),
             title: Text(labels.members),

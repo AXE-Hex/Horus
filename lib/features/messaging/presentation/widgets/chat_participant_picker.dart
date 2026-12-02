@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/widgets/horus_coming_soon.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -41,7 +42,7 @@ class _ChatParticipantPickerState extends ConsumerState<ChatParticipantPicker> {
           : Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(16),
+                  padding: const EdgeInsets.all(AppSpacing.lg),
                   child: TextField(
                     decoration: InputDecoration(
                       labelText: t.messaging.people_search,
@@ -120,7 +121,7 @@ class _ChatParticipantPickerState extends ConsumerState<ChatParticipantPicker> {
                 SafeArea(
                   top: false,
                   child: Padding(
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(AppSpacing.lg),
                     child: FilledButton.icon(
                       onPressed: _selected.isEmpty
                           ? null
