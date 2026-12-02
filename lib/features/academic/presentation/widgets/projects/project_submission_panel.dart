@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -110,7 +111,7 @@ class _ProjectSubmissionPanelState extends ConsumerState<ProjectSubmissionPanel>
                   child: ExpansionTile(
                     title: Text('${apText('version')} ${item.version}'),
                     subtitle: Text(apDate(context, item.submittedAt)),
-                    childrenPadding: const EdgeInsets.all(16),
+                    childrenPadding: const EdgeInsets.all(AppSpacing.cardPadding),
                     children: [
                       for (final answer in item.answers.entries)
                         ListTile(

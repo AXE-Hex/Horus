@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:horus/core/i18n/schedule_labels.dart';
 import 'package:horus/core/theme/app_colors.dart';
@@ -668,7 +669,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
   }
 
   Widget _builderTab(bool isGlass, Color fg) => ListView(
-    padding: const EdgeInsets.all(16),
+    padding: const EdgeInsets.all(AppSpacing.cardPadding),
     children: [
       if (_error != null) _errorCard(_error!),
       if (_isDean && _collegeId != null) _groupCreationCard(isGlass, fg),
@@ -1039,7 +1040,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
   }
 
   Widget _accessTab(bool isGlass, Color fg) => ListView(
-    padding: const EdgeInsets.all(16),
+    padding: const EdgeInsets.all(AppSpacing.cardPadding),
     children: [
       if (_error != null) _errorCard(_error!),
       Text(
@@ -1115,7 +1116,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
             : const Icon(LucideIcons.save),
         label: Text(t.ui.schedule_builder.save_registration_window),
       ),
-      const SizedBox(height: 24),
+      const SizedBox(height: AppSpacing.sectionSpacing),
       if (_isDean && _collegeId != null) ...[
         Text(
           t.ui.schedule_builder.college_gpa_priority_bands,

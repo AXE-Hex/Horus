@@ -282,7 +282,7 @@ class _CourseOverview extends ConsumerWidget {
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
               if (course.description?.trim().isNotEmpty == true) ...[
-                const SizedBox(height: AppSpacing.lg),
+                const SizedBox(height: AppSpacing.fieldSpacing),
                 Text(
                   course.description!,
                   textDirection: contentDirection(
@@ -590,7 +590,7 @@ class _CourseAttendanceState extends ConsumerState<_CourseAttendance> {
               children: [
                 HorusCard(
                   child: Wrap(
-                    spacing: AppSpacing.xl,
+                    spacing: AppSpacing.gridSpacing,
                     runSpacing: AppSpacing.sm,
                     children: [
                       _AttendanceCount(

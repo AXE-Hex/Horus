@@ -101,7 +101,7 @@ class ExamScheduleScreen extends HookConsumerWidget {
                       LucideIcons.calendarDays,
                       color: Theme.of(context).colorScheme.primary,
                     ),
-                    const SizedBox(width: 16),
+                    const SizedBox(width: AppSpacing.gridSpacing),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -142,7 +142,7 @@ class ExamScheduleScreen extends HookConsumerWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Expanded(child: summary),
-                              const SizedBox(width: 16),
+                              const SizedBox(width: AppSpacing.gridSpacing),
                               Expanded(child: countdown),
                             ],
                           );
@@ -201,7 +201,7 @@ class ExamScheduleScreen extends HookConsumerWidget {
                         );
                       },
                     ),
-                  const SliverToBoxAdapter(child: SizedBox(height: 24)),
+                  const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sectionSpacing)),
                 ],
               );
             },

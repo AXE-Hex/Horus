@@ -159,7 +159,7 @@ class GradesScreen extends HookConsumerWidget {
                   child: _GradeCard(grade: current[index]),
                 ),
               ),
-              const SliverToBoxAdapter(child: SizedBox(height: 24)),
+              const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sectionSpacing)),
             ],
           );
         },
@@ -236,7 +236,7 @@ class _GradeCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(child: identity),
-                  const SizedBox(width: 16),
+                  const SizedBox(width: AppSpacing.gridSpacing),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 120),
                     child: letter,
@@ -245,10 +245,10 @@ class _GradeCard extends StatelessWidget {
               );
             },
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           Wrap(
             spacing: 32,
-            runSpacing: 12,
+            runSpacing: AppSpacing.gridSpacing,
             children: [
               _GradeDetail(
                 label: t.academic.points,
@@ -265,7 +265,7 @@ class _GradeCard extends StatelessWidget {
             ],
           ),
           if (score != null) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.fieldSpacing),
             LinearProgressIndicator(
               value: (score / 100).clamp(0.0, 1.0),
               semanticsLabel: t.academic.score,

@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -133,7 +134,7 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
       Text('${apText('submission_deadline')}: ${apDate(context, project.submissionDeadline)}'),
       if (project.canManage) ...[
         const SizedBox(height: 12),
-        Wrap(spacing: 8, runSpacing: 8, children: [
+        Wrap(spacing: AppSpacing.itemSpacing, runSpacing: AppSpacing.itemSpacing, children: [
           if (project.lifecycle == 'draft') ...[
             if (widget.options != null)
               OutlinedButton(
@@ -238,7 +239,7 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
     return ProjectPanel(
       title: team.name,
       children: [
-        Wrap(spacing: 8, runSpacing: 4, children: [
+        Wrap(spacing: AppSpacing.itemSpacing, runSpacing: 4, children: [
           ProjectTag(apText('status_${team.status}')),
           ProjectTag('${team.members.length}/${project.maxMembers}', icon: Icons.groups_outlined),
         ]),
@@ -292,7 +293,7 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
           ] else
             Text(apText('team_full')),
           const SizedBox(height: 8),
-          Wrap(spacing: 8, runSpacing: 8, children: [
+          Wrap(spacing: AppSpacing.itemSpacing, runSpacing: AppSpacing.itemSpacing, children: [
             FilledButton(
               onPressed: _busy || !enough ? null : () => _teamAction(team, 'lock'),
               child: Text(apText('lock')),
@@ -363,7 +364,7 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 880),
         child: Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(AppSpacing.cardPadding),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -394,7 +395,7 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
                         );
                         return Column(children: [for (final team in items) _teamCard(project, team)]);
                       },
-                      loading: () => const Padding(padding: EdgeInsets.all(16), child: HorusLoadingState()),
+                      loading: () => const Padding(padding: EdgeInsets.all(AppSpacing.cardPadding), child: HorusLoadingState()),
                       error: (error, _) => HorusErrorState(message: apError(error), onRetry: _refresh),
                     ),
                   ],

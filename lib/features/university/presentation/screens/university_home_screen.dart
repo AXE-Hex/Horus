@@ -336,10 +336,10 @@ class _UniversityWorkspace extends StatelessWidget {
               ),
             if (showTodaySummary) const WorkspaceTodaySummary(),
             if (!servicesInSidebar) ...[
-              if (showTodaySummary) const SizedBox(height: AppSpacing.xl),
+              if (showTodaySummary) const SizedBox(height: AppSpacing.sectionSpacing),
               Wrap(
-                spacing: AppSpacing.xl,
-                runSpacing: AppSpacing.xxl,
+                spacing: AppSpacing.gridSpacing,
+                runSpacing: AppSpacing.gridSpacing,
                 children: [
                   for (final section in sections)
                     SizedBox(
