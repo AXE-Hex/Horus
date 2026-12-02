@@ -82,6 +82,7 @@ class RegistrationWindowStatus {
     this.registrationClosesAt,
     this.serverCreditRange,
     this.creditPolicyAdvertised = false,
+    this.courseFirstRegistration = false,
   });
 
   final String semesterId;
@@ -95,6 +96,7 @@ class RegistrationWindowStatus {
   final DateTime? registrationClosesAt;
   final RegistrationCreditRange? serverCreditRange;
   final bool creditPolicyAdvertised;
+  final bool courseFirstRegistration;
 
   RegistrationCreditRange? get _creditRange =>
       serverCreditRange ??
@@ -143,6 +145,7 @@ class RegistrationWindowStatus {
       priorityOpensAt: date('priority_opens_at'),
       registrationClosesAt: date('registration_closes_at'),
       serverCreditRange: creditRange,
+      courseFirstRegistration: row.boolOr('course_first_registration', false),
       creditPolicyAdvertised:
           json.containsKey('min_credits') || json.containsKey('max_credits'),
     );

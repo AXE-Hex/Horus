@@ -280,4 +280,101 @@ begin
 end $f$;
 revoke all on function public.confirm_paid_registration_timetable(uuid,uuid,uuid) from public,anon,authenticated;
 grant execute on function public.confirm_paid_registration_timetable(uuid,uuid,uuid) to authenticated;
+-- Paid-only option and preview reads. Existing catalog reads remain for legacy clients.
+create or replace function private.s1_my_paid_schedule_order(p_semester_id uuid)
+returns private.tuition_registration_orders language plpgsql stable security invoker set search_path=''
+as $f$
+declare order_row private.tuition_registration_orders%rowtype;
+begin
+ if auth.uid() is null or not public.is_active_university_member() or not public.has_permission('courses.enroll') then
+   raise exception using errcode='42501',message='forbidden';
+ end if;
+ select o.* into order_row from private.tuition_registration_orders o
+ join public.invoices i on i.id=o.invoice_id and i.student_id=o.student_id
+ where o.student_id=auth.uid() and o.semester_id=p_semester_id
+   and o.status='paid_pending_registration' and o.group_id is null and o.section_id is null
+   and i.status='paid' and i.amount=o.total_amount and i.currency='EGP';
+ if not found then raise exception using errcode='42501',message='payment_required'; end if;
+ return order_row;
+end $f$;
+revoke all on function private.s1_my_paid_schedule_order(uuid) from public,anon,authenticated;
+
+create or replace function public.get_paid_registration_groups(p_semester_id uuid)
+returns jsonb language plpgsql stable security definer set search_path=''
+as $f$
+declare o private.tuition_registration_orders%rowtype; result jsonb;
+begin
+ o:=private.s1_my_paid_schedule_order(p_semester_id);
+ select coalesce(jsonb_agg(jsonb_build_object(
+   'id',g.id,'semester_id',g.semester_id,'name',g.name,'capacity',g.capacity,'sections',ss.sections)
+   order by g.name,g.id),'[]'::jsonb) into result
+ from public.registration_groups g
+ join public.profiles p on p.id=o.student_id and p.college_id=g.college_id
+ cross join lateral (
+   select coalesce(jsonb_agg(jsonb_build_object(
+     'section_id',s.id,'group_id',g.id,'section_name',s.name,'capacity',s.capacity,
+     'registered_count',v.registered_count,
+     'available_seats',greatest(0,least(
+       s.capacity-v.registered_count-private.s1_pending_seat_count(g.id,s.id,null,o.student_id),
+       g.capacity-(select count(*)::integer from public.student_registrations sr where sr.registration_group_id=g.id)
+         -private.s1_pending_seat_count(g.id,null,null,o.student_id),
+       v.course_seats
+     ))) order by s.name,s.id),'[]'::jsonb) as sections
+   from public.registration_sections s
+   cross join lateral (
+     select (select count(*)::integer from public.student_registrations sr where sr.registration_section_id=s.id) as registered_count,
+       (select min(least(cs.max_students,css.max_students,g.capacity,s.capacity)
+         -(select count(*)::integer from public.student_course_registrations r
+           where r.course_id=cs.course_id and r.semester_id=p_semester_id and r.course_sub_section_id=css.id)
+         -private.s1_pending_seat_count(g.id,s.id,cs.course_id,o.student_id))
+        from public.course_sections cs join public.course_sub_sections css on css.section_id=cs.id
+        where cs.semester_id=p_semester_id and cs.registration_group_id=g.id
+          and css.registration_section_id=s.id and cs.course_id=any(o.course_ids)) as course_seats
+   ) v
+   where s.group_id=g.id and not exists(
+     select 1 from unnest(o.course_ids) c(id)
+     where not private.s1_student_course_matches_group(o.student_id,g.id,c.id)
+        or not private.s1_course_section_schedule_ready(p_semester_id,g.id,s.id,c.id)
+        or not exists(select 1 from public.course_sections cs join public.course_sub_sections css on css.section_id=cs.id
+           where cs.course_id=c.id and cs.semester_id=p_semester_id and cs.registration_group_id=g.id
+             and cs.name=g.name and css.registration_section_id=s.id and css.name=s.name)
+   )
+ ) ss
+ where g.semester_id=p_semester_id and private.s1_student_matches_group(o.student_id,g.id)
+   and jsonb_array_length(ss.sections)>0;
+ return result;
+end $f$;
+revoke all on function public.get_paid_registration_groups(uuid) from public,anon,authenticated;
+grant execute on function public.get_paid_registration_groups(uuid) to authenticated;
+
+create or replace function public.get_paid_registration_timetable(
+ p_semester_id uuid,p_group_id uuid,p_section_id uuid
+) returns jsonb language plpgsql stable security definer set search_path=''
+as $f$
+declare o private.tuition_registration_orders%rowtype; result jsonb;
+begin
+ o:=private.s1_my_paid_schedule_order(p_semester_id);
+ if not exists(
+   select 1 from jsonb_array_elements(public.get_paid_registration_groups(p_semester_id)) g
+   cross join lateral jsonb_array_elements(g->'sections') s
+   where g->>'id'=p_group_id::text and s->>'section_id'=p_section_id::text
+ ) then raise exception using errcode='42501',message='group_mismatch'; end if;
+ select coalesce(jsonb_agg(jsonb_build_object(
+   'id',s.id,'course_id',s.course_id,'day',s.day,'start_time',s.start_time,
+   'end_time',s.end_time,'schedule_type',s.schedule_type,'room',s.room,'building',s.building,
+   'registration_group_id',s.registration_group_id,'registration_section_id',s.registration_section_id,
+   'course',jsonb_build_object('id',c.id,'code',c.code,'name_en',c.name_en,'name_ar',c.name_ar),
+   'assigned_professor',jsonb_build_object('full_name',prof.full_name),
+   'teaching_assistant',jsonb_build_object('full_name',ta.full_name))
+   order by s.day,s.start_time,s.id),'[]'::jsonb) into result
+ from public.schedules s join public.courses c on c.id=s.course_id
+ left join public.profiles prof on prof.id=s.professor_id
+ left join public.profiles ta on ta.id=s.teaching_assistant_id
+ where s.semester_id=p_semester_id and s.registration_group_id=p_group_id
+   and (s.registration_section_id is null or s.registration_section_id=p_section_id)
+   and s.course_id=any(o.course_ids);
+ return result;
+end $f$;
+revoke all on function public.get_paid_registration_timetable(uuid,uuid,uuid) from public,anon,authenticated;
+grant execute on function public.get_paid_registration_timetable(uuid,uuid,uuid) to authenticated;
 commit;

@@ -175,12 +175,18 @@ class RegistrationPreviewController extends Notifier<RegistrationPreviewState> {
       if (group == null || section == null || ids.isEmpty) {
         timetable = const [];
       } else if (timetable == null) {
-        final rows = await repository.fetchSelectedTimetable(
-          semesterId: selection.semesterId,
-          groupId: group,
-          sectionId: section,
-          courseIds: ids,
-        );
+        final rows = status.courseFirstRegistration
+            ? await repository.fetchPaidRegistrationTimetable(
+                semesterId: selection.semesterId,
+                groupId: group,
+                sectionId: section,
+              )
+            : await repository.fetchSelectedTimetable(
+                semesterId: selection.semesterId,
+                groupId: group,
+                sectionId: section,
+                courseIds: ids,
+              );
         if (!_isCurrent(revision)) return;
         timetable = List.unmodifiable(
           rows.map(Map<String, dynamic>.unmodifiable),

@@ -27,6 +27,48 @@ void main() {
     expect(receipt.courses.single.code, 'CS101');
   });
 
+  test('paid course-first receipt awaits explicit schedule choice', () {
+    final receipt = TuitionRegistrationReceipt.fromRow(DbRow({
+      'status': 'paid_pending_registration',
+      'invoice_status': 'paid',
+      'schedule_selection_required': true,
+      'credits': 12,
+      'amount': 36000,
+      'courses': [
+        {'id': 'course', 'code': 'CS101', 'name_en': 'Course', 'credit_hours': 3},
+      ],
+    }));
+    expect(receipt.scheduleSelectionRequired, isTrue);
+    expect(receipt.registrationConfirmed, isFalse);
+    expect(receipt.groupName, isNull);
+    expect(receipt.sectionName, isNull);
+    expect(receipt.courses.single.id, 'course');
+  });
+
+  test('older receipts do not advertise manual schedule selection', () {
+    final receipt = TuitionRegistrationReceipt.fromRow(DbRow({
+      'status': 'registered',
+      'invoice_status': 'paid',
+      'group_name': 'B',
+      'section_name': 'B3',
+    }));
+    expect(receipt.scheduleSelectionRequired, isFalse);
+    expect(receipt.registrationConfirmed, isTrue);
+  });
+
+  test('course-first workflow requires explicit server capability', () {
+    final json = <String, dynamic>{
+      'semester_id': 'term',
+      'server_now': '2026-12-02T00:00:00Z',
+      'status': 'open',
+    };
+    expect(RegistrationWindowStatus.fromJson(json).courseFirstRegistration, isFalse);
+    expect(RegistrationWindowStatus.fromJson({
+      ...json,
+      'course_first_registration': true,
+    }).courseFirstRegistration, isTrue);
+  });
+
   test('weekly preview uses academic day order and chronological slots', () {
     final groups = RegistrationWeeklyPreview.groupByDay([
       {'day': 'tuesday', 'start_time': '11:00'},

@@ -25,6 +25,7 @@ class RegistrationReceiptPanel extends ConsumerWidget {
     required this.error,
     required this.onRefresh,
     required this.isArabic,
+    this.onChooseTimetable,
   });
 
   final TuitionRegistrationReceipt? receipt;
@@ -33,6 +34,7 @@ class RegistrationReceiptPanel extends ConsumerWidget {
   final String semesterName;
   final String? error;
   final Future<void> Function() onRefresh;
+  final Future<void> Function()? onChooseTimetable;
 
   String get _statusLabel {
     if (registered) {
@@ -178,6 +180,15 @@ class RegistrationReceiptPanel extends ConsumerWidget {
           child: Text(error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
         ),
       Wrap(spacing: AppSpacing.itemSpacing, runSpacing: AppSpacing.itemSpacing, children: [
+        if (data?.scheduleSelectionRequired == true &&
+            data?.invoiceStatus == 'paid' && !registered &&
+            onChooseTimetable != null)
+          FilledButton.icon(
+            onPressed: () => onChooseTimetable!(),
+            icon: const Icon(Icons.calendar_month_outlined),
+            label: Text(registrationReceiptText('timetable_selection',
+                t.ui.registration.weekly_timetable)),
+          ),
         if (canReadInvoice && data?.invoiceId != null && !registered)
           FilledButton.icon(
             onPressed: () async {

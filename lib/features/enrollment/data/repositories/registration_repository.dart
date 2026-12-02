@@ -234,6 +234,84 @@ class RegistrationRepository {
     }
   }
 
+  Future<RegistrationConfirmationStatus> beginCourseFirstRegistration({
+    required String semesterId,
+    required List<String> courseIds,
+  }) => _submitRegistrationPhase('begin_course_first_registration', {
+    'p_semester_id': semesterId,
+    'p_course_ids': courseIds,
+  });
+
+  Future<RegistrationConfirmationStatus> confirmPaidRegistrationTimetable({
+    required String semesterId,
+    required String groupId,
+    required String sectionId,
+  }) => _submitRegistrationPhase('confirm_paid_registration_timetable', {
+    'p_semester_id': semesterId,
+    'p_group_id': groupId,
+    'p_section_id': sectionId,
+  });
+
+  Future<RegistrationConfirmationStatus> _submitRegistrationPhase(
+    String rpc,
+    Map<String, dynamic> params,
+  ) async {
+    try {
+      final result = await _supabase.rpc(rpc, params: params);
+      return RegistrationConfirmationStatus.fromWire(
+        DbRow(result, context: rpc).requiredString('status'),
+      );
+    } on PostgrestException catch (error, stackTrace) {
+      Error.throwWithStackTrace(_registrationException(error), stackTrace);
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
+  Future<List<RegistrationGroupChoice>> fetchPaidRegistrationGroups(
+    String semesterId,
+  ) async {
+    try {
+      final rows = await _supabase.rpc(
+        'get_paid_registration_groups',
+        params: {'p_semester_id': semesterId},
+      );
+      return (rows as List).map((raw) {
+        final group = Map<String, dynamic>.from(raw as Map);
+        final sections = (group['sections'] as List).map((section) {
+          return RegistrationSectionChoice.fromJson(
+            Map<String, dynamic>.from(section as Map),
+          );
+        }).toList();
+        return RegistrationGroupChoice.fromJson(group, sections);
+      }).toList();
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
+  Future<List<Map<String, dynamic>>> fetchPaidRegistrationTimetable({
+    required String semesterId,
+    required String groupId,
+    required String sectionId,
+  }) async {
+    try {
+      final rows = await _supabase.rpc(
+        'get_paid_registration_timetable',
+        params: {
+          'p_semester_id': semesterId,
+          'p_group_id': groupId,
+          'p_section_id': sectionId,
+        },
+      );
+      return (rows as List)
+          .map((row) => Map<String, dynamic>.from(row as Map))
+          .toList();
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
   Future<List<Map<String, dynamic>>> fetchManagerCourses(
     String semesterId,
   ) async {
