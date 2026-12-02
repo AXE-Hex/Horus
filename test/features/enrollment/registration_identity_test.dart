@@ -325,23 +325,34 @@ void main() {
   }
 
   testWidgets(
-    'pending tuition status is recovered from the server on opening',
+    'pending tuition status restores a locked receipt instead of an editor',
     (tester) async {
       final harness = _RegistrationHarness();
-      harness.tuitionResponse = (request) async =>
-          harness.response(request, {'status': 'pending_payment'});
+      harness.tuitionResponse = (request) async {
+        if (!harness.loaded.isCompleted) harness.loaded.complete();
+        return harness.response(request, {
+          'status': 'pending_payment',
+          'invoice_id': 'invoice-fixture',
+          'credits': 3,
+          'amount': 9000,
+          'currency': 'EGP',
+          'group_name': 'Group B',
+          'section_name': 'B3',
+          'courses': [
+            {'id': 'course-a', 'code': 'CS101', 'name_en': 'Saved course', 'credit_hours': 3},
+          ],
+        });
+      };
       await harness.open(tester);
       await harness.settle(tester);
-
-      expect(
-        find.text(t.ui.registration.awaiting_tuition_payment),
-        findsOneWidget,
-      );
-      expect(find.text(t.ui.registration.choose_courses), findsOneWidget);
-      expect(
-        find.text(t.ui.registration.registration_confirmed_and_locked),
-        findsNothing,
-      );
+      expect(find.text(t.ui.registration.awaiting_tuition_payment), findsWidgets);
+      expect(find.text('Saved course'), findsOneWidget);
+      expect(find.text('B3'), findsOneWidget);
+      expect(find.byType(CheckboxListTile), findsNothing);
+      expect(find.text(t.ui.registration.submit_registration), findsNothing);
+      expect(find.text(t.ui.registration.review_registration), findsNothing);
+      expect(harness.courseRequests, 0);
+      expect(harness.statusRequests, 0);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox.shrink());
     },

@@ -10,6 +10,7 @@ import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/features/enrollment/data/models/registration_capacity.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
+import 'package:horus/features/enrollment/data/models/tuition_registration_receipt.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final registrationRepositoryProvider = Provider((ref) {
@@ -71,6 +72,22 @@ class RegistrationRepository {
       return RegistrationWindowStatus.fromJson(
         Map<String, dynamic>.from(result as Map),
       );
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
+  Future<TuitionRegistrationReceipt?> fetchMyTuitionRegistrationReceipt(
+    String semesterId,
+  ) async {
+    try {
+      final result = await _supabase.rpc(
+        'get_my_tuition_registration',
+        params: {'p_semester_id': semesterId},
+      );
+      final row = DbRow(result, context: 'get_my_tuition_registration');
+      if (row.requiredString('status') == 'not_submitted') return null;
+      return TuitionRegistrationReceipt.fromRow(row);
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }

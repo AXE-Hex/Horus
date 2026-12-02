@@ -3219,5 +3219,25 @@
     "status_expired": "已过期",
     "status_unavailable": "学生不可用或不符合资格",
     "status_rate_limited": "已达邀请限制"
+  },
+  "registration_receipt": {
+    "request_submitted": "选课申请已提交",
+    "checking_request": "正在确认申请是否收到，请勿重复提交。",
+    "schedule_confirmed": "课表已确认",
+    "schedule_waiting_payment": "课表选择正在等待账单付款。",
+    "schedule_payment_review": "课表在付款审核完成前保持锁定。",
+    "schedule_finalization": "已收到付款，等待最终确认课表。",
+    "schedule_hold_expired": "课表预留已过期，现有申请仍锁定。",
+    "course_selection": "课程选择",
+    "selection_locked": "本学期已提交的选择已锁定。",
+    "timetable_selection": "课表选择",
+    "hold_help": "请联系教务部门处理现有账单及选课申请。",
+    "view_invoice": "查看账单",
+    "check_status": "检查选课状态",
+    "request_details": "已提交的选课详情",
+    "credit_price": "每学分费用",
+    "submitted_at": "提交时间",
+    "hold_expires": "预留到期时间",
+    "submitted_courses": "已提交课程"
   }
 }

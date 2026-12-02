@@ -3219,5 +3219,25 @@
     "status_expired": "Expired",
     "status_unavailable": "Student unavailable or not eligible",
     "status_rate_limited": "Invitation limit reached"
+  },
+  "registration_receipt": {
+    "request_submitted": "Registration request submitted",
+    "checking_request": "Checking whether the request was received. Do not submit again.",
+    "schedule_confirmed": "Timetable confirmed",
+    "schedule_waiting_payment": "Timetable selection is awaiting invoice payment.",
+    "schedule_payment_review": "Timetable is locked until payment review is complete.",
+    "schedule_finalization": "Payment received; waiting for final timetable confirmation.",
+    "schedule_hold_expired": "Timetable hold expired; existing registration request remains locked.",
+    "course_selection": "Course selection",
+    "selection_locked": "Submitted choices are locked for this semester.",
+    "timetable_selection": "Timetable selection",
+    "hold_help": "Contact academic affairs to resolve the existing invoice and registration request before taking further action.",
+    "view_invoice": "View invoice",
+    "check_status": "Check registration status",
+    "request_details": "Submitted registration details",
+    "credit_price": "Price per credit hour",
+    "submitted_at": "Submitted at",
+    "hold_expires": "Reservation expires",
+    "submitted_courses": "Submitted courses"
   }
 }

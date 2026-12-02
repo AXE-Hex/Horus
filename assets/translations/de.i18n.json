@@ -3219,5 +3219,25 @@
     "status_expired": "Abgelaufen",
     "status_unavailable": "Studierende Person nicht verfügbar oder nicht berechtigt",
     "status_rate_limited": "Einladungslimit erreicht"
+  },
+  "registration_receipt": {
+    "request_submitted": "Registrierungsantrag eingereicht",
+    "checking_request": "Antrag wird geprüft. Nicht erneut einreichen.",
+    "schedule_confirmed": "Stundenplan bestätigt",
+    "schedule_waiting_payment": "Die Stundenplanauswahl wartet auf die Rechnungszahlung.",
+    "schedule_payment_review": "Stundenplan bleibt bis zur Zahlungsprüfung gesperrt.",
+    "schedule_finalization": "Zahlung eingegangen; endgültige Stundenplanbestätigung ausstehend.",
+    "schedule_hold_expired": "Stundenplanreservierung abgelaufen; Antrag bleibt gesperrt.",
+    "course_selection": "Kursauswahl",
+    "selection_locked": "Eingereichte Auswahl ist für dieses Semester gesperrt.",
+    "timetable_selection": "Stundenplanauswahl",
+    "hold_help": "Wenden Sie sich zur Klärung der Rechnung und des Antrags an die Studienverwaltung.",
+    "view_invoice": "Rechnung ansehen",
+    "check_status": "Registrierungsstatus prüfen",
+    "request_details": "Details des eingereichten Antrags",
+    "credit_price": "Preis pro Leistungspunkt",
+    "submitted_at": "Eingereicht am",
+    "hold_expires": "Reservierung läuft ab",
+    "submitted_courses": "Eingereichte Kurse"
   }
 }
