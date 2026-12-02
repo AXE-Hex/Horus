@@ -22,12 +22,13 @@ class ProjectEditorDialog extends ConsumerStatefulWidget {
 }
 
 class _DeliveryInput {
-  _DeliveryInput(this.id, {String title = '', this.kind = 'text', this.required = true})
+  _DeliveryInput(this.id, {String title = '', this.kind = 'text', this.required = true, this.fileConstraints})
     : title = TextEditingController(text: title);
   final String id;
   final TextEditingController title;
   String kind;
   bool required;
+  final ProjectFileConstraints? fileConstraints;
   void dispose() => title.dispose();
 }
 
@@ -77,7 +78,8 @@ class _ProjectEditorDialogState extends ConsumerState<ProjectEditorDialog> {
     _submissionDeadline = p?.submissionDeadline.toLocal() ?? _opens.add(const Duration(days: 14));
     for (final item in p?.deliverables ?? const <ProjectDeliverable>[]) {
       _deliverables.add(_DeliveryInput(item.id,
-          title: item.title, kind: item.kind, required: item.required));
+          title: item.title, kind: item.kind, required: item.required,
+          fileConstraints: item.fileConstraints));
     }
     for (final item in p?.rubric ?? const <ProjectRubricItem>[]) {
       _rubric.add(_RubricInput(item.id, title: item.title, points: '${item.points}'));
@@ -134,6 +136,7 @@ class _ProjectEditorDialogState extends ConsumerState<ProjectEditorDialog> {
     }
     final items = _deliverables.map((item) => ProjectDeliverable(
       id: item.id, title: item.title.text.trim(), kind: item.kind, required: item.required,
+      fileConstraints: item.kind == 'file' ? item.fileConstraints : null,
     )).toList();
     final rubric = _rubric.map((item) => ProjectRubricItem(
       id: item.id, title: item.title.text.trim(), points: double.parse(item.points.text),

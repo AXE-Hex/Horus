@@ -54,30 +54,88 @@ class ProjectCreationOptions {
   bool get canCreate => departments.isNotEmpty || courses.isNotEmpty;
 }
 
+/// Client-side file selection constraints, not server authorization.
+class ProjectFileConstraints {
+  ProjectFileConstraints({
+    required Iterable<String> allowedExtensions,
+    required this.maxBytes,
+  }) : allowedExtensions = List<String>.unmodifiable(
+         allowedExtensions.map((value) => value.trim().toLowerCase()).toSet(),
+       ) {
+    if (this.allowedExtensions.isEmpty ||
+        this.allowedExtensions.length > 30 ||
+        this.allowedExtensions.any(
+          (value) => !RegExp(r'^[a-z0-9]{1,12}$').hasMatch(value),
+        ) ||
+        maxBytes <= 0) {
+      throw const FormatException('Invalid project file constraints');
+    }
+  }
+
+  factory ProjectFileConstraints.fromRow(DbRow row) =>
+      ProjectFileConstraints(
+        allowedExtensions: row.stringsOrEmpty('allowed_extensions'),
+        maxBytes: row.requiredInt('max_bytes'),
+      );
+
+  final List<String> allowedExtensions;
+  final int maxBytes;
+
+  bool acceptsSelection(String fileName, int sizeBytes) {
+    if (fileName.isEmpty ||
+        fileName.contains('/') ||
+        fileName.contains('\\') ||
+        RegExp(r'[\x00-\x1f\x7f]').hasMatch(fileName) ||
+        sizeBytes <= 0 ||
+        sizeBytes > maxBytes) {
+      return false;
+    }
+    final separator = fileName.lastIndexOf('.');
+    if (separator <= 0 || separator == fileName.length - 1) return false;
+    return allowedExtensions.contains(
+      fileName.substring(separator + 1).toLowerCase(),
+    );
+  }
+
+  Map<String, Object> toJson() => {
+    'allowed_extensions': allowedExtensions,
+    'max_bytes': maxBytes,
+  };
+}
+
 class ProjectDeliverable {
   const ProjectDeliverable({
     required this.id,
     required this.title,
     required this.kind,
     required this.required,
+    this.fileConstraints,
   });
 
   ProjectDeliverable.fromRow(DbRow row)
     : id = row.requiredString('id'),
       title = row.requiredString('title'),
       kind = row.requiredString('kind'),
-      required = row.boolOr('required', false);
+      required = row.boolOr('required', false),
+      fileConstraints = row['kind'] == 'file' && row['file_constraints'] != null
+          ? ProjectFileConstraints.fromRow(
+              DbRow(row['file_constraints'], context: 'file_constraints'),
+            )
+          : null;
 
   final String id;
   final String title;
   final String kind;
   final bool required;
+  final ProjectFileConstraints? fileConstraints;
 
   Map<String, Object> toJson() => {
     'id': id,
     'title': title,
     'kind': kind,
     'required': required,
+    if (kind == 'file' && fileConstraints != null)
+      'file_constraints': fileConstraints!.toJson(),
   };
 }
 
