@@ -1,0 +1,261 @@
+# Horus — application-wide spacing source pass
+
+Date: 2026-12-02. Baseline: 3c09d8acca1e044c75d4dd5ae768abc70edaf224. Temporary branch: backup/horus-wip-2026-12-02.
+
+## Scope and verification boundary
+
+The pass inspected the standard screen and widget source inventory (228 files), including part files, and the shared theme/scaffold/card components. Additional authorization, college-catalog and navigation surfaces were inspected. It applied compact semantic gaps to matching layout separators, migrated selected literal spacing values to AppSpacing, and reduced shared page and card padding. A source pass is not proof of rendered appearance. Unchanged files may still have specific layout issues; they were not declared visually accepted. Media, fixed identity-card geometry and explicit touch target dimensions were intentionally retained. No backend, localization, authorization rules or navigation behavior was changed except explicit prior analyzer cleanup guards.
+
+## Spacing contract
+
+- Page gutter: 8 below 360 logical px; 12 from 360 to 599; 16 from 600 to 1023; 24 from 1024 onward, based on local workspace width.
+- Vertical page padding: 12; shared card padding: 12; panel padding: 16; item gap: 8; field and grid gap: 12; section gap: 16.
+- Keep explicit media/aspect-ratio geometry and touch target contract. Do not shrink icons/fonts to compensate for narrow layouts. Use actual local constraints and wrap/scroll where required.
+
+## Required local acceptance (not run here)
+
+Run dart format on changed Dart files, flutter analyze, flutter test. In addition to existing responsive tests, inspect 320/390/600/768/1024/1440/1920/3440 widths, light/dark, both application styles, ar/en/de/zh, RTL/LTR, normal and 200% text scaling; student, TA, professor, department head, dean, onboarding, empty/loading/error, forms, dialogs, sheets, navigation, keyboard, actual touch interactions. Do not mark the whole audit complete without screenshot and runtime evidence. The preceding nine analyzer findings have been addressed in source; rerun analysis to confirm.
+
+## Source inventory
+
+`Modified` means the file appears in the branch diff; `source-scanned / unchanged` means the targeted pass did not need a matching edit. Neither label is visual acceptance.
+
+- Modified: `lib/features/academic/presentation/screens/academic_progress_screen.dart`
+- Modified: `lib/features/academic/presentation/screens/academic_projects_screen.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/screens/action_plan_screen.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/screens/attendance_reference_screen.dart`
+- Modified: `lib/features/academic/presentation/screens/attendance_screen.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/screens/course_grades_scope_dialog.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/screens/course_grades_screen.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/screens/course_workspace_navigation.dart`
+- Modified: `lib/features/academic/presentation/screens/course_workspace_screen.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/screens/course_workspace_staff_attendance.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/screens/courses_screen.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/screens/daily_schedule_screen.dart`
+- Modified: `lib/features/academic/presentation/screens/exam_card.dart`
+- Modified: `lib/features/academic/presentation/screens/exam_countdown.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/screens/exam_date_scroller.dart`
+- Modified: `lib/features/academic/presentation/screens/exam_schedule_screen.dart`
+- Modified: `lib/features/academic/presentation/screens/grades_screen.dart`
+- Modified: `lib/features/academic/presentation/screens/manage_groups_screen.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/screens/manage_tas_screen.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/screens/professor_chat_screen.dart`
+- Modified: `lib/features/academic/presentation/screens/professor_profile_announcements.dart`
+- Modified: `lib/features/academic/presentation/screens/professor_profile_groups_files.dart`
+- Modified: `lib/features/academic/presentation/screens/professor_profile_header.dart`
+- Modified: `lib/features/academic/presentation/screens/professor_profile_screen.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/screens/professor_route_resolver.dart`
+- Modified: `lib/features/academic/presentation/screens/schedule_builder_screen.dart`
+- Modified: `lib/features/academic/presentation/screens/specialization_projects_screen.dart`
+- Modified: `lib/features/academic/presentation/screens/subject_results_screen.dart`
+- Modified: `lib/features/academic/presentation/screens/transcript_screen.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/academic_draft_archive_controls.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/academic_draft_destination_dialog.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/academic_draft_name_dialog.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/academic_draft_search.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_draft_files_dialog.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_draft_folders_dialog.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_draft_pdf_preview.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_draft_text_preview.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_draft_upload_dialog.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_file_actions.dart`
+- Modified: `lib/features/academic/presentation/widgets/course_file_upload_dialog.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_image_preview.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_material_archive_dialog.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_material_audience_folders.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_material_file_tile.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_material_folder_form.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_material_folder_menu.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_material_search.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_material_version_history_dialog.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_pdf_document.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_pdf_document_linux.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_pdf_document_stub.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_pdf_document_web.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/course_video_preview.dart`
+- Modified: `lib/features/academic/presentation/widgets/horus_schedule_view.dart`
+- Modified: `lib/features/academic/presentation/widgets/horus_weekly_timetable.dart`
+- Modified: `lib/features/academic/presentation/widgets/projects/project_detail_dialog.dart`
+- Modified: `lib/features/academic/presentation/widgets/projects/project_editor_dialog.dart`
+- Modified: `lib/features/academic/presentation/widgets/projects/project_submission_panel.dart`
+- Modified: `lib/features/academic/presentation/widgets/projects/project_ui.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/recorded_action_plan.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/schedule_presentation.dart`
+- Source-scanned / unchanged: `lib/features/academic/presentation/widgets/student_session_attendance.dart`
+- Modified: `lib/features/auth/presentation/screens/access_pending_screen.dart`
+- Modified: `lib/features/auth/presentation/screens/forgot_password_screen.dart`
+- Modified: `lib/features/auth/presentation/screens/guest_registration_screen.dart`
+- Modified: `lib/features/auth/presentation/screens/login_screen.dart`
+- Source-scanned / unchanged: `lib/features/colleges/presentation/screens/college_portal_departments.dart`
+- Modified: `lib/features/colleges/presentation/screens/college_portal_overview.dart`
+- Modified: `lib/features/colleges/presentation/screens/college_portal_screen.dart`
+- Source-scanned / unchanged: `lib/features/colleges/presentation/screens/college_portal_staff_sections.dart`
+- Source-scanned / unchanged: `lib/features/colleges/presentation/widgets/college_staff_panel.dart`
+- Modified: `lib/features/enrollment/presentation/screens/advisor_approval_screen.dart`
+- Source-scanned / unchanged: `lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart`
+- Source-scanned / unchanged: `lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart`
+- Modified: `lib/features/enrollment/presentation/screens/invoice_card_widget.dart`
+- Source-scanned / unchanged: `lib/features/enrollment/presentation/screens/invoice_list_widgets.dart`
+- Modified: `lib/features/enrollment/presentation/screens/invoice_summary_widgets.dart`
+- Source-scanned / unchanged: `lib/features/enrollment/presentation/screens/invoices_screen.dart`
+- Modified: `lib/features/enrollment/presentation/screens/payment_screen.dart`
+- Modified: `lib/features/enrollment/presentation/screens/registration_screen.dart`
+- Source-scanned / unchanged: `lib/features/enrollment/presentation/widgets/advisor_plan_note_editor.dart`
+- Source-scanned / unchanged: `lib/features/enrollment/presentation/widgets/advisor_plans_sheet.dart`
+- Modified: `lib/features/enrollment/presentation/widgets/registration_receipt_panel.dart`
+- Modified: `lib/features/enrollment/presentation/widgets/registration_weekly_preview.dart`
+- Source-scanned / unchanged: `lib/features/feed/presentation/screens/create_post_author_widgets.dart`
+- Modified: `lib/features/feed/presentation/screens/create_post_content_widgets.dart`
+- Modified: `lib/features/feed/presentation/screens/create_post_screen.dart`
+- Source-scanned / unchanged: `lib/features/feed/presentation/screens/create_post_toolbar_widgets.dart`
+- Source-scanned / unchanged: `lib/features/feed/presentation/screens/feed_comment_widgets.dart`
+- Source-scanned / unchanged: `lib/features/feed/presentation/screens/feed_comments.dart`
+- Source-scanned / unchanged: `lib/features/feed/presentation/screens/feed_post_card.dart`
+- Source-scanned / unchanged: `lib/features/feed/presentation/screens/feed_post_grid.dart`
+- Modified: `lib/features/feed/presentation/screens/feed_post_options.dart`
+- Source-scanned / unchanged: `lib/features/feed/presentation/screens/feed_reference_panels.dart`
+- Modified: `lib/features/feed/presentation/screens/feed_screen.dart`
+- Modified: `lib/features/feed/presentation/widgets/full_screen_gallery.dart`
+- Source-scanned / unchanged: `lib/features/feed/presentation/widgets/link_preview_widget.dart`
+- Modified: `lib/features/feed/presentation/widgets/media_grid.dart`
+- Modified: `lib/features/feed/presentation/widgets/video_feed_item.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/screens/college_people_picker.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/screens/conversation_list_screen.dart`
+- Modified: `lib/features/messaging/presentation/screens/conversation_thread_screen.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_attachment_menu.dart`
+- Modified: `lib/features/messaging/presentation/widgets/chat_binary_player.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_contact_privacy.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_conversation_header.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_conversation_menu.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_crop_selection.dart`
+- Modified: `lib/features/messaging/presentation/widgets/chat_emoji_picker.dart`
+- Modified: `lib/features/messaging/presentation/widgets/chat_event_preview.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_forward_picker.dart`
+- Modified: `lib/features/messaging/presentation/widgets/chat_group_details.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_image_drawing.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_image_editor.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_image_text.dart`
+- Modified: `lib/features/messaging/presentation/widgets/chat_lock_gate.dart`
+- Modified: `lib/features/messaging/presentation/widgets/chat_media_composer.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_media_presentation.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_message_attachments.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_message_info.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_message_menu.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_message_search.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_message_status.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_message_visibility.dart`
+- Modified: `lib/features/messaging/presentation/widgets/chat_outbox_panel.dart`
+- Modified: `lib/features/messaging/presentation/widgets/chat_participant_picker.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_playback_controls.dart`
+- Modified: `lib/features/messaging/presentation/widgets/chat_poll_composer.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_presence_activity.dart`
+- Modified: `lib/features/messaging/presentation/widgets/chat_presence_controls.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_presentation.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_report_dialog.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_video_poster.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/chat_voice_recorder.dart`
+- Modified: `lib/features/messaging/presentation/widgets/chat_workspace_flows.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/college_direct_message_button.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/platform/chat_video_controller.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/platform/chat_video_controller_io.dart`
+- Source-scanned / unchanged: `lib/features/messaging/presentation/widgets/platform/chat_video_controller_web.dart`
+- Modified: `lib/features/navigation/presentation/screens/domain_landing_screen.dart`
+- Modified: `lib/features/onboarding/presentation/screens/academic_staff_screen.dart`
+- Source-scanned / unchanged: `lib/features/onboarding/presentation/screens/college_departments_screen.dart`
+- Modified: `lib/features/onboarding/presentation/screens/college_details_screen.dart`
+- Modified: `lib/features/onboarding/presentation/screens/college_details_sections.dart`
+- Source-scanned / unchanged: `lib/features/onboarding/presentation/screens/colleges_screen.dart`
+- Modified: `lib/features/onboarding/presentation/screens/department_detail_screen.dart`
+- Source-scanned / unchanged: `lib/features/onboarding/presentation/screens/language_screen.dart`
+- Modified: `lib/features/onboarding/presentation/screens/staff_rating_detail_screen.dart`
+- Modified: `lib/features/onboarding/presentation/screens/style_screen.dart`
+- Modified: `lib/features/onboarding/presentation/screens/submit_rating_screen.dart`
+- Source-scanned / unchanged: `lib/features/onboarding/presentation/screens/theme_screen.dart`
+- Modified: `lib/features/settings/presentation/screens/about_screen.dart`
+- Modified: `lib/features/settings/presentation/screens/change_password_screen.dart`
+- Modified: `lib/features/settings/presentation/screens/my_access_screen.dart`
+- Modified: `lib/features/settings/presentation/screens/privacy_policy_screen.dart`
+- Modified: `lib/features/settings/presentation/screens/profile_display_sections.dart`
+- Source-scanned / unchanged: `lib/features/settings/presentation/screens/profile_editing_sections.dart`
+- Source-scanned / unchanged: `lib/features/settings/presentation/screens/profile_fields.dart`
+- Source-scanned / unchanged: `lib/features/settings/presentation/screens/profile_screen.dart`
+- Modified: `lib/features/settings/presentation/screens/settings_screen.dart`
+- Source-scanned / unchanged: `lib/features/settings/presentation/screens/settings_screen_dialogs.dart`
+- Source-scanned / unchanged: `lib/features/settings/presentation/screens/settings_screen_items.dart`
+- Source-scanned / unchanged: `lib/features/settings/presentation/screens/settings_screen_preferences.dart`
+- Source-scanned / unchanged: `lib/features/settings/presentation/screens/settings_screen_sections.dart`
+- Modified: `lib/features/settings/presentation/widgets/profile_more_workspace_shell.dart`
+- Source-scanned / unchanged: `lib/features/settings/presentation/widgets/reviewer_request_history.dart`
+- Source-scanned / unchanged: `lib/features/shared/presentation/screens/forums_screen.dart`
+- Source-scanned / unchanged: `lib/features/shared/presentation/screens/notifications_screen.dart`
+- Source-scanned / unchanged: `lib/features/shared/presentation/screens/security_screen.dart`
+- Source-scanned / unchanged: `lib/features/shared/presentation/screens/sessions_screen.dart`
+- Modified: `lib/features/shared/presentation/screens/support_screen.dart`
+- Source-scanned / unchanged: `lib/features/shared/presentation/screens/transition_screen.dart`
+- Source-scanned / unchanged: `lib/features/shared/presentation/screens/tutorials_screen.dart`
+- Source-scanned / unchanged: `lib/features/shared/presentation/widgets/animated_mesh_background.dart`
+- Source-scanned / unchanged: `lib/features/shared/presentation/widgets/glass_app_bar.dart`
+- Modified: `lib/features/shared/presentation/widgets/glass_container.dart`
+- Source-scanned / unchanged: `lib/features/shared/presentation/widgets/glass_scaffold.dart`
+- Source-scanned / unchanged: `lib/features/shared/presentation/widgets/horus_empty_state.dart`
+- Source-scanned / unchanged: `lib/features/shared/presentation/widgets/liquid_background.dart`
+- Modified: `lib/features/shared/presentation/widgets/liquid_toast_overlay.dart`
+- Modified: `lib/features/shared/presentation/widgets/premium_success_overlay.dart`
+- Modified: `lib/features/splash/presentation/screens/splash_screen.dart`
+- Source-scanned / unchanged: `lib/features/students/presentation/screens/digital_id_card_back.dart`
+- Source-scanned / unchanged: `lib/features/students/presentation/screens/digital_id_card_front.dart`
+- Source-scanned / unchanged: `lib/features/students/presentation/screens/digital_id_card_interaction.dart`
+- Source-scanned / unchanged: `lib/features/students/presentation/screens/digital_id_card_patterns.dart`
+- Modified: `lib/features/students/presentation/screens/digital_id_screen.dart`
+- Modified: `lib/features/students/presentation/screens/digital_id_screen_sections.dart`
+- Source-scanned / unchanged: `lib/features/students/presentation/widgets/horus_identity_card.dart`
+- Modified: `lib/features/university/presentation/screens/university_home_screen.dart`
+- Source-scanned / unchanged: `lib/features/university/presentation/widgets/workspace_today_summary.dart`
+- Modified: `lib/features/welcome/presentation/screens/welcome_screen.dart`
+- Source-scanned / unchanged: `lib/shared/layout/horus_app_shell.dart`
+- Modified: `lib/shared/layout/horus_auth_layout.dart`
+- Source-scanned / unchanged: `lib/shared/layout/horus_destination.dart`
+- Source-scanned / unchanged: `lib/shared/layout/horus_header_controls.dart`
+- Source-scanned / unchanged: `lib/shared/layout/horus_navigation.dart`
+- Source-scanned / unchanged: `lib/shared/layout/horus_page_body.dart`
+- Modified: `lib/shared/layout/horus_page_scaffold.dart`
+- Source-scanned / unchanged: `lib/shared/layout/horus_responsive_layout.dart`
+- Modified: `lib/shared/layout/horus_sidebar.dart`
+- Source-scanned / unchanged: `lib/shared/layout/horus_sidebar_account.dart`
+- Modified: `lib/shared/layout/horus_top_bar.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/app_badge.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/app_button.dart`
+- Modified: `lib/shared/widgets/app_card.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/app_progress_bar.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/app_section_header.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/app_skeleton.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/app_text_field.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/horus_app_bar.dart`
+- Modified: `lib/shared/widgets/horus_bottom_sheet.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/horus_brand_logo.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/horus_coming_soon.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/horus_dialog.dart`
+- Modified: `lib/shared/widgets/horus_empty_state.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/horus_entrance.dart`
+- Modified: `lib/shared/widgets/horus_error_state.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/horus_feature_banner.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/horus_glass_surface.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/horus_icon_button.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/horus_loading_state.dart`
+- Modified: `lib/shared/widgets/horus_offline_state.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/horus_reference_surface.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/horus_search_field.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/horus_status_chip.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/live_alert_banner.dart`
+- Source-scanned / unchanged: `lib/shared/widgets/press_feedback.dart`
+
+## Additional changed files
+
+- `lib/core/auth/auth_provider.dart`
+- `lib/core/router/route_arguments.dart`
+- `lib/core/theme/app_layout.dart`
+- `lib/core/theme/app_spacing.dart`
+- `lib/core/theme/app_theme.dart`
+- `lib/features/colleges/presentation/catalog/academic_catalog_screens.dart`
+- `lib/features/colleges/presentation/catalog/academic_catalog_widgets.dart`
+- `test/design_system/app_spacing_contract_test.dart`

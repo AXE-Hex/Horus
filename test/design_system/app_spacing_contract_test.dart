@@ -28,4 +28,34 @@ void main() {
     expect(tester.getSize(find.byKey(key)).width, 456);
     expect(tester.takeException(), isNull);
   });
+
+  for (final (width, gutter) in [
+    (320.0, 8.0),
+    (390.0, 12.0),
+    (768.0, 16.0),
+    (1440.0, 24.0),
+  ]) {
+    for (final direction in TextDirection.values) {
+      testWidgets('workspace gutters at $width in $direction', (tester) async {
+        tester.view.physicalSize = Size(width, 900);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        const key = ValueKey('workspace-content');
+        await tester.pumpWidget(MaterialApp(
+          builder: (context, child) => Directionality(
+            textDirection: direction,
+            child: child!,
+          ),
+          home: const HorusPageScaffold(
+            body: SizedBox(key: key, width: double.infinity, height: 40),
+          ),
+        ));
+        final rect = tester.getRect(find.byKey(key));
+        expect(rect.left, closeTo(gutter, 0.1));
+        expect(rect.right, closeTo(width - gutter, 0.1));
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
 }
