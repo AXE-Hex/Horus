@@ -211,6 +211,38 @@ class _PostCardState extends ConsumerState<_PostCard>
             ),
           ),
 
+          if (widget.post.type == PostType.announcement)
+            Padding(
+              padding: const EdgeInsetsDirectional.fromSTEB(
+                AppSpacing.lg,
+                0,
+                AppSpacing.lg,
+                AppSpacing.sm,
+              ),
+              child: Semantics(
+                header: true,
+                child: Row(
+                  children: [
+                    Icon(
+                      LucideIcons.megaphone,
+                      size: 18,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        t.feed.officialAnnouncement,
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          color: Theme.of(context).colorScheme.primary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+
           // ── Content ──────────────────────────────────────────────────────
           if (content.isNotEmpty)
             Padding(

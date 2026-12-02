@@ -26,12 +26,14 @@ class _AnnouncementBanner extends StatelessWidget {
         children: [
           const Icon(LucideIcons.megaphone, color: AppColors.gold500, size: 16),
           const SizedBox(width: 8),
-          Text(
-            t.feed.postingAsAnnouncement,
-            style: Theme.of(context).textTheme.titleMedium?.copyWith(
-              color: AppColors.gold500,
-              fontWeight: FontWeight.w600,
-              fontSize: 13,
+          Expanded(
+            child: Text(
+              t.feed.postingAsAnnouncement,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: AppColors.gold500,
+                fontWeight: FontWeight.w600,
+                fontSize: 13,
+              ),
             ),
           ),
         ],

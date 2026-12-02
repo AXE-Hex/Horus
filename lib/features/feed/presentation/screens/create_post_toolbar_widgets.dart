@@ -3,7 +3,8 @@ part of 'create_post_screen.dart';
 class _Toolbar extends StatelessWidget {
   final bool isDark;
   final bool enabled;
-  final PostType currentType;
+  final bool linkActive;
+  final bool announcementActive;
   final int selectedCount;
   final bool canPostAnnouncement;
   final VoidCallback onPickImage;
@@ -14,7 +15,8 @@ class _Toolbar extends StatelessWidget {
   const _Toolbar({
     required this.isDark,
     required this.enabled,
-    required this.currentType,
+    required this.linkActive,
+    required this.announcementActive,
     required this.selectedCount,
     required this.canPostAnnouncement,
     required this.onPickImage,
@@ -73,7 +75,7 @@ class _Toolbar extends StatelessWidget {
             label: t.feed.manualLinkHint,
             color: isDark ? AppColors.gold500 : AppColors.navy600,
             onTap: enabled ? onToggleLink : null,
-            isActive: currentType == PostType.link,
+            isActive: linkActive,
           ),
           if (canPostAnnouncement)
             _ToolBtn(
@@ -81,7 +83,7 @@ class _Toolbar extends StatelessWidget {
               label: t.feed.officialAnnouncement,
               color: AppColors.gold500,
               onTap: enabled ? onToggleAnnouncement : null,
-              isActive: currentType == PostType.announcement,
+              isActive: announcementActive,
             ),
         ],
       ),

@@ -53,7 +53,9 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
   String? _selectedDepartmentId;
 
   String? _detectedLink;
-  late PostType _currentType;
+  bool _announcementSelected = false;
+  bool _showLinkField = false;
+  bool get _isAnnouncement => _announcementSelected || _postAsCollege;
   bool _postAsCollege = false;
   bool _isLoading = false;
   bool _allowExit = false;
@@ -67,10 +69,9 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
     final canPostAnnouncement = ref
         .read(authControllerProvider)
         .hasPermission(RolePermission.createAnnouncements);
-    _currentType =
-        widget.initialType == PostType.announcement && !canPostAnnouncement
-        ? PostType.text
-        : widget.initialType;
+    _announcementSelected =
+        widget.initialType == PostType.announcement && canPostAnnouncement;
+    _showLinkField = widget.initialType == PostType.link;
     _contentController.addListener(() {
       setState(() {});
     });
@@ -137,25 +138,21 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
 
   Future<void> _submitPost() async {
     final content = _contentController.text.trim();
-    if ((content.isEmpty &&
-            _selectedMedia.isEmpty &&
-            !(_currentType == PostType.link &&
-                _linkController.text.trim().isNotEmpty)) ||
-        _isLoading) {
+    if (!_hasDraft || _isLoading) {
       return;
     }
     final identity = ref.read(authControllerProvider);
     final generation = ++_submitGeneration;
     final asCollege = _postAsCollege;
-    final type = _currentType;
-    final announcement = asCollege || type == PostType.announcement;
+    final announcement = _isAnnouncement;
     if (!mounted || !_canContinuePost(identity, generation, announcement)) {
       return;
     }
     final media = [..._selectedMedia];
-    final rawLink =
-        _detectedLink ??
-        (type == PostType.link ? _linkController.text.trim() : null);
+    final manualLink = _linkController.text.trim();
+    final rawLink = _showLinkField && manualLink.isNotEmpty
+        ? manualLink
+        : _detectedLink;
     final link = rawLink == null || rawLink.isEmpty
         ? null
         : normalizePostLink(rawLink);
@@ -165,6 +162,15 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
       ).showSnackBar(SnackBar(content: Text(t.feed.invalidPostLink)));
       return;
     }
+    final type = announcement
+        ? PostType.announcement
+        : media.any((item) => item.isVideo)
+        ? PostType.video
+        : media.isNotEmpty
+        ? PostType.image
+        : link != null
+        ? PostType.link
+        : PostType.text;
     final selectedCollege = _selectedCollegeId;
     final selectedDepartment = _selectedDepartmentId;
     HapticFeedback.mediumImpact();
@@ -215,7 +221,13 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
         if (!mounted || !_canContinuePost(identity, generation, announcement)) {
           return;
         }
-        collegeId = college?.id;
+        if (college == null) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text(t.academic.error)),
+          );
+          return;
+        }
+        collegeId = college.id;
       }
       if (!mounted || !_canContinuePost(identity, generation, announcement)) {
         return;
@@ -229,7 +241,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
         mediaUrls: uploadedUrls,
         linkUrl: link,
         collegeId: collegeId,
-        departmentId: selectedDepartment,
+        departmentId: asCollege ? null : selectedDepartment,
       );
       if (!mounted || !_canContinuePost(identity, generation, announcement)) {
         return;
@@ -275,7 +287,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
 
   bool get _hasDraft =>
       _contentController.text.trim().isNotEmpty ||
-      _linkController.text.trim().isNotEmpty ||
+      (_showLinkField && _linkController.text.trim().isNotEmpty) ||
       _selectedMedia.isNotEmpty;
 
   Future<void> _requestExit() async {
@@ -356,7 +368,8 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
           _selectedDepartmentId = null;
           _detectedLink = null;
           _postAsCollege = false;
-          _currentType = PostType.text;
+          _announcementSelected = false;
+          _showLinkField = false;
           _isLoading = false;
         });
       }
@@ -365,11 +378,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
       RolePermission.createAnnouncements,
     );
     final isArabic = t.$meta.locale.languageCode == 'ar';
-    final isEmpty =
-        _contentController.text.trim().isEmpty &&
-        _selectedMedia.isEmpty &&
-        !(_currentType == PostType.link &&
-            _linkController.text.trim().isNotEmpty);
+    final isEmpty = !_hasDraft;
 
     return PopScope(
       canPop: _allowExit || (!_hasDraft && !_isLoading),
@@ -394,7 +403,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         // ── Type selector banner ─────────────────────────────────
-                        if (_currentType == PostType.announcement)
+                        if (_isAnnouncement)
                           const _AnnouncementBanner(),
 
                         Padding(
@@ -413,9 +422,13 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                                 canPostAsCollege: canPostAsCollege,
                                 postAsCollege: _postAsCollege,
                                 isDark: isDark,
-                                onToggleCollege: () => setState(
-                                  () => _postAsCollege = !_postAsCollege,
-                                ),
+                                onToggleCollege: () {
+                                  if (!_isLoading) {
+                                    setState(
+                                      () => _postAsCollege = !_postAsCollege,
+                                    );
+                                  }
+                                },
                               ),
 
                               const SizedBox(height: AppSpacing.fieldSpacing),
@@ -472,8 +485,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                                 ).animate().fadeIn().slideY(begin: 0.1, end: 0),
 
                               // ── Manual Link Field ───────────────────────────────
-                              if (_currentType == PostType.link &&
-                                  _detectedLink == null)
+                              if (_showLinkField)
                                 _LinkField(
                                   controller: _linkController,
                                   isDark: isDark,
@@ -496,22 +508,23 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                         _Toolbar(
                           isDark: isDark,
                           enabled: !_isLoading,
-                          currentType: _currentType,
+                          linkActive: _showLinkField,
+                          announcementActive: _isAnnouncement,
                           selectedCount: _selectedMedia.length,
                           canPostAnnouncement: canPostAsCollege,
                           onPickImage: () => _pickMedia(false),
                           onPickVideo: () => _pickMedia(true),
                           onToggleLink: () => setState(
-                            () => _currentType = _currentType == PostType.link
-                                ? PostType.text
-                                : PostType.link,
+                            () => _showLinkField = !_showLinkField,
                           ),
-                          onToggleAnnouncement: () => setState(
-                            () => _currentType =
-                                _currentType == PostType.announcement
-                                ? PostType.text
-                                : PostType.announcement,
-                          ),
+                          onToggleAnnouncement: () => setState(() {
+                            if (_isAnnouncement) {
+                              _announcementSelected = false;
+                              _postAsCollege = false;
+                            } else {
+                              _announcementSelected = true;
+                            }
+                          }),
                         ),
                         const SizedBox(height: AppSpacing.fieldSpacing),
                       ],
