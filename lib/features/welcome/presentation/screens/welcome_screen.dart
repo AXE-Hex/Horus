@@ -57,7 +57,7 @@ class WelcomeScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: AppSpacing.xxl),
+          const SizedBox(height: AppSpacing.sectionSpacing),
           AppButton(
             text: auth.isAuthenticated
                 ? t.auth.experience.enter_app

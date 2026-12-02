@@ -97,7 +97,7 @@ class DepartmentDetailScreen extends ConsumerWidget {
                 ? department.code!
                 : t.colleges.details.departments,
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           LayoutBuilder(
             builder: (context, constraints) {
               if (constraints.maxWidth >= 1000 &&
@@ -106,7 +106,7 @@ class DepartmentDetailScreen extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(flex: 2, child: overview),
-                    const SizedBox(width: AppSpacing.lg),
+                    const SizedBox(width: AppSpacing.gridSpacing),
                     if (department.headId != null) Expanded(child: leadership),
                   ],
                 );
@@ -115,13 +115,13 @@ class DepartmentDetailScreen extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   overview,
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.fieldSpacing),
                   if (department.headId != null) leadership,
                 ],
               );
             },
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.fieldSpacing),
         ],
       ),
     );

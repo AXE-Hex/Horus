@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'dart:typed_data';
 
@@ -289,7 +290,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(copy.identity, style: Theme.of(context).textTheme.titleLarge),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.fieldSpacing),
             _field(
               _email,
               copy.email,
@@ -313,7 +314,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             Text(copy.image, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
             Text(copy.image_hint),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.fieldSpacing),
             if (_image != null)
               Image.memory(
                 _image!,
@@ -328,7 +329,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                 _image == null ? copy.choose_image : copy.replace_image,
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.fieldSpacing),
             _button(copy.send_code, _upload),
           ],
         );
@@ -339,7 +340,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             Text(copy.code, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
             Text(copy.code_hint),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.fieldSpacing),
             _field(
               _code,
               copy.code,
@@ -360,7 +361,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             Text(copy.password, style: Theme.of(context).textTheme.titleLarge),
             const SizedBox(height: 8),
             Text(t.auth.password_policy.requirements),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.fieldSpacing),
             _field(
               _password,
               copy.password,
@@ -385,7 +386,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               size: 64,
               color: HorusSemanticColors.of(context).success,
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.fieldSpacing),
             Text(
               copy.success_title,
               style: Theme.of(context).textTheme.titleLarge,
@@ -393,7 +394,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
             ),
             const SizedBox(height: 8),
             Text(copy.success_body, textAlign: TextAlign.center),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSpacing.sectionSpacing),
             _button(copy.login, () => context.go('/login')),
           ],
         );
@@ -426,7 +427,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                 minHeight: 6,
               ),
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSpacing.sectionSpacing),
           ],
           _content(),
           if (_error != null)
@@ -441,7 +442,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
               ),
             ),
           if (_step != 4) ...[
-            const SizedBox(height: 24),
+            const SizedBox(height: AppSpacing.sectionSpacing),
             ExpansionTile(
               tilePadding: EdgeInsets.zero,
               title: Text(

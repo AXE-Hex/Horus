@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/widgets/horus_brand_logo.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -57,7 +58,7 @@ class SplashScreen extends StatelessWidget {
                         duration: 2.seconds,
                         curve: Curves.easeInOut,
                       ),
-                  const SizedBox(height: 24),
+                  const SizedBox(height: AppSpacing.sectionSpacing),
                   ShaderMask(
                         shaderCallback: (bounds) => LinearGradient(
                           colors: [

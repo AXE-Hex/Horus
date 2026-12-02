@@ -58,7 +58,7 @@ extension _CollegeDetailsSections on _CollegeDetailsScreenState {
                     : null,
                 child: const Icon(LucideIcons.userRound),
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: AppSpacing.gridSpacing),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -183,8 +183,8 @@ extension _CollegeDetailsSections on _CollegeDetailsScreenState {
             : 2;
         final width = (constraints.maxWidth - 8 * (columns - 1)) / columns;
         return Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: AppSpacing.itemSpacing,
+          runSpacing: AppSpacing.itemSpacing,
           children: [
             for (final item in statItems)
               SizedBox(

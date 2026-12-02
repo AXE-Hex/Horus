@@ -37,14 +37,14 @@ class AccessPendingScreen extends ConsumerWidget {
                       size: 40,
                       color: Theme.of(context).colorScheme.primary,
                     ),
-                    const SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.fieldSpacing),
                     Text(
                       copy.title,
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     const SizedBox(height: AppSpacing.sm),
                     Text(detail, textAlign: TextAlign.center),
-                    const SizedBox(height: AppSpacing.xl),
+                    const SizedBox(height: AppSpacing.sectionSpacing),
                     AppButton(
                       text: copy.sign_out,
                       onPressed: () async {

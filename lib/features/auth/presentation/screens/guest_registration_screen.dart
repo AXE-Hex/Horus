@@ -121,7 +121,7 @@ class _GuestRegistrationScreenState
                     prefixIcon: const Icon(Icons.person_outline),
                     textInputAction: TextInputAction.next,
                   ),
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.fieldSpacing),
                   AppTextField(
                     label: copy.email,
                     controller: _email,
@@ -133,7 +133,7 @@ class _GuestRegistrationScreenState
                     keyboardType: TextInputType.emailAddress,
                     textInputAction: TextInputAction.next,
                   ),
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.fieldSpacing),
                   AppTextField(
                     label: copy.password,
                     controller: _password,
@@ -159,7 +159,7 @@ class _GuestRegistrationScreenState
                     t.auth.password_policy.requirements,
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.fieldSpacing),
                   AppTextField(
                     label: copy.confirm_password,
                     controller: _confirmation,
@@ -170,7 +170,7 @@ class _GuestRegistrationScreenState
                     textInputAction: TextInputAction.done,
                     onFieldSubmitted: (_) => _register(),
                   ),
-                  const SizedBox(height: AppSpacing.xl),
+                  const SizedBox(height: AppSpacing.sectionSpacing),
                   AppButton(
                     text: copy.submit,
                     isLoading: _submitting,

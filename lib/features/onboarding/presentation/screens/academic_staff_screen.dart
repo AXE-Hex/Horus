@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -68,7 +69,7 @@ class _AcademicStaffScreenState extends ConsumerState<AcademicStaffScreen> {
                   collegeTitle,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.fieldSpacing),
                 TextField(
                   key: const ValueKey('academic-staff-search'),
                   controller: _search,
@@ -87,7 +88,7 @@ class _AcademicStaffScreenState extends ConsumerState<AcademicStaffScreen> {
                           ),
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.fieldSpacing),
               ],
             ),
           ),
@@ -208,7 +209,7 @@ class _AcademicStaffScreenState extends ConsumerState<AcademicStaffScreen> {
                 : NetworkImage(avatarUrl),
             child: const Icon(LucideIcons.userRound),
           ),
-          const SizedBox(width: 16),
+          const SizedBox(width: AppSpacing.gridSpacing),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

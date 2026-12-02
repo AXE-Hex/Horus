@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/features/colleges/colleges.dart';
 import 'package:horus/core/router/back_navigation.dart';
@@ -73,7 +74,7 @@ class _CollegeDetailsScreenState extends ConsumerState<CollegeDetailsScreen> {
             title: title,
             subtitle: t.colleges.details.explore_majors,
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             child: Row(
@@ -98,7 +99,7 @@ class _CollegeDetailsScreenState extends ConsumerState<CollegeDetailsScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           if (_section == 0) ...[
             ref
                 .watch(academicCatalogProvider)
@@ -127,7 +128,7 @@ class _CollegeDetailsScreenState extends ConsumerState<CollegeDetailsScreen> {
               ),
               const SizedBox(height: 12),
               _buildStatsGrid(context, color),
-              const SizedBox(height: 24),
+              const SizedBox(height: AppSpacing.sectionSpacing),
             ],
             _buildSectionHeader(context, t.colleges.details.dean, color),
             const SizedBox(height: 12),
@@ -161,7 +162,7 @@ class _CollegeDetailsScreenState extends ConsumerState<CollegeDetailsScreen> {
             _buildStaffList(context, ref, color),
           ] else
             _buildDepartmentsButton(context, ref, collegeData, color),
-          const SizedBox(height: 24),
+          const SizedBox(height: AppSpacing.sectionSpacing),
         ],
       ),
     );

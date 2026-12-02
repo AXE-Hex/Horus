@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -49,7 +50,7 @@ class _SubmitRatingScreenState extends State<SubmitRatingScreen> {
             t.staff_ratings.experience_prompt(name: name),
             style: theme.textTheme.titleLarge,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.sectionSpacing),
           _RatingCategory(
             title: t.staff_ratings.general_performance,
             subtitle: t.staff_ratings.general_performance_help,
@@ -66,7 +67,7 @@ class _SubmitRatingScreenState extends State<SubmitRatingScreen> {
             onRatingUpdate: (value) =>
                 setState(() => _curriculumRating = value),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: AppSpacing.sectionSpacing),
           AppCard(
             variant: AppCardVariant.standard,
             child: Row(
@@ -94,7 +95,7 @@ class _SubmitRatingScreenState extends State<SubmitRatingScreen> {
               ],
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           TextField(
             controller: _commentController,
             maxLines: 4,
@@ -104,7 +105,7 @@ class _SubmitRatingScreenState extends State<SubmitRatingScreen> {
               enabled: false,
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           FilledButton(
             onPressed: null,
             child: Text(t.academic.reviews_unavailable),

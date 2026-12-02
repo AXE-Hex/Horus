@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -51,7 +52,7 @@ class _StyleScreenState extends ConsumerState<StyleScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const SizedBox(height: 20),
+                  const SizedBox(height: AppSpacing.sectionSpacing),
                   GestureDetector(
                     onTap: () {
                       HapticFeedback.lightImpact();
@@ -97,7 +98,7 @@ class _StyleScreenState extends ConsumerState<StyleScreen> {
                     ),
                   ).animate().fadeIn(delay: 200.ms).slideY(begin: 0.2, end: 0),
 
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.fieldSpacing),
 
                   Text(
                     t.onboarding.you_can_switch_styles_later_in,
@@ -127,7 +128,7 @@ class _StyleScreenState extends ConsumerState<StyleScreen> {
                     },
                   ).animate().fadeIn(delay: 600.ms).slideX(begin: 0.2, end: 0),
 
-                  const SizedBox(height: 20),
+                  const SizedBox(height: AppSpacing.sectionSpacing),
 
                   _StyleCard(
                     title: t.onboarding.modern_glass,

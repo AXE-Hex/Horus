@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -58,10 +59,10 @@ class StaffRatingDetailScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           Wrap(
-            spacing: 12,
-            runSpacing: 12,
+            spacing: AppSpacing.gridSpacing,
+            runSpacing: AppSpacing.gridSpacing,
             children: [
               _RatingValue(
                 title: t.academic.rating,
@@ -75,7 +76,7 @@ class StaffRatingDetailScreen extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           AppCard(
             variant: AppCardVariant.standard,
             child: Row(
@@ -99,7 +100,7 @@ class StaffRatingDetailScreen extends ConsumerWidget {
               ],
             ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           AppCard(
             variant: AppCardVariant.standard,
             padding: EdgeInsets.zero,
