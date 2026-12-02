@@ -4,11 +4,13 @@ part of 'course_workspace_screen.dart';
 class _CourseSectionNavigation extends StatefulWidget {
   const _CourseSectionNavigation({
     required this.section,
+    required this.visibleSections,
     required this.onSelected,
     required this.expanded,
   });
 
   final CourseWorkspaceSection section;
+  final List<CourseWorkspaceSection> visibleSections;
   final ValueChanged<CourseWorkspaceSection> onSelected;
   final bool expanded;
 
@@ -50,7 +52,7 @@ class _CourseSectionNavigationState extends State<_CourseSectionNavigation> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              for (final section in CourseWorkspaceSection.values)
+              for (final section in widget.visibleSections)
                 Padding(
                   padding: const EdgeInsets.only(bottom: AppSpacing.xs),
                   child: ListTile(
@@ -86,7 +88,7 @@ class _CourseSectionNavigationState extends State<_CourseSectionNavigation> {
       ),
       child: Row(
         children: [
-          for (final section in CourseWorkspaceSection.values)
+          for (final section in widget.visibleSections)
             Padding(
               padding: const EdgeInsetsDirectional.only(end: AppSpacing.sm),
               child: ChoiceChip(

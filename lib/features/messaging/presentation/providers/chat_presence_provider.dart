@@ -238,7 +238,9 @@ final chatPeerPresenceProvider = FutureProvider.autoDispose
       if (!ref.mounted || !identical(ref.read(authControllerProvider), actor)) {
         return null;
       }
-      final timer = Timer(const Duration(seconds: 20), ref.invalidateSelf);
+      final timer = Timer(const Duration(seconds: 20), () {
+        if (ref.mounted) ref.invalidateSelf();
+      });
       ref.onDispose(timer.cancel);
       return peers[peerId];
     }, retry: (_, _) => null);

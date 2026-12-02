@@ -149,7 +149,7 @@ class _ShareOption extends StatelessWidget {
           label,
           style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.outfit())
               .copyWith(
-                color: AppColors.white,
+                color: Theme.of(context).colorScheme.onSurface,
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
               ),

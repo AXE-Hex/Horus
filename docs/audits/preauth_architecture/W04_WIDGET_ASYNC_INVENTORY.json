@@ -1,0 +1,2253 @@
+{
+  "scope": "Non-generated presentation/shared/router Dart including part files; lexical candidates require semantic follow-up. No compliance claim from matching await.",
+  "files_with_markers": 88,
+  "files": [
+    {
+      "path": "lib/features/academic/presentation/providers/academic_summary_provider.dart",
+      "sha256": "2b8be66b63c252f142178747840c50ff2e03983d7ddc37f258dd5b537abae1b2",
+      "markers": [
+        {
+          "line": 42,
+          "source": "final grades = await ref.watch(studentGradesProvider.future);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/providers/course_catalog_provider.dart",
+      "sha256": "b21c192544ba122feee6ff437a5feafaa4e3a6de58a98ddd35d6acc181a41506",
+      "markers": [
+        {
+          "line": 45,
+          "source": "final courses = await coursesFuture;"
+        },
+        {
+          "line": 46,
+          "source": "final enrollments = await enrollmentsFuture;"
+        },
+        {
+          "line": 62,
+          "source": "final owned = await academic.getCoursesByProfessor(profileId);"
+        },
+        {
+          "line": 64,
+          "source": "final semester = await ref.watch(currentSemesterProvider.future);"
+        },
+        {
+          "line": 66,
+          "source": "final assigned = await academic.getCoursesForAssignedProfessor("
+        },
+        {
+          "line": 74,
+          "source": "final assigned = await academic.getCoursesForTeachingAssistant("
+        },
+        {
+          "line": 82,
+          "source": "final scoped = await academic.getCoursesByDepartment(departmentId);"
+        },
+        {
+          "line": 87,
+          "source": "final departments = await academic.getDepartments("
+        },
+        {
+          "line": 92,
+          "source": "final scoped = await academic.getCoursesByDepartment("
+        },
+        {
+          "line": 121,
+          "source": "await academic.getCoursesForTeachingAssistant(profileId),"
+        },
+        {
+          "line": 125,
+          "source": "assignedCourses.addAll(await academic.getCoursesByProfessor(profileId));"
+        },
+        {
+          "line": 126,
+          "source": "final semester = await ref.watch(currentSemesterProvider.future);"
+        },
+        {
+          "line": 129,
+          "source": "await academic.getCoursesForAssignedProfessor(profileId, semester.id),"
+        },
+        {
+          "line": 136,
+          "source": "await academic.getCoursesByDepartment(managedDepartmentId),"
+        },
+        {
+          "line": 143,
+          "source": "final departments = await academic.getDepartments("
+        },
+        {
+          "line": 149,
+          "source": "await academic.getCoursesByDepartment(departmentId),"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/providers/course_workspace_provider.dart",
+      "sha256": "fd9db2c569d2def1c8bf1df84ae76872457a9b512428386ab000455d0cc7161a",
+      "markers": [
+        {
+          "line": 43,
+          "source": "final studentSchedule = await ref.watch(studentScheduleProvider.future);"
+        },
+        {
+          "line": 48,
+          "source": "final semester = await ref.watch(currentSemesterProvider.future);"
+        },
+        {
+          "line": 59,
+          "source": "final semester = await ref.watch(currentSemesterProvider.future);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/providers/department_projects_provider.dart",
+      "sha256": "bb87ff8992ca11570f29095decb58c985aabe67d79d7659e63fa2bfcfc302d76",
+      "markers": [
+        {
+          "line": 18,
+          "source": "return await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/providers/exam_schedule_provider.dart",
+      "sha256": "bfa1a9b2144c906f60ab1545d42f4d48e7306397b6e9a38258972dedebe0f7a4",
+      "markers": [
+        {
+          "line": 13,
+          "source": "return await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/providers/professor_provider.dart",
+      "sha256": "194001bb597a7bc3b86112d6dee727f3fdd1143bcc06c3af6cc374a6adec3d00",
+      "markers": [
+        {
+          "line": 34,
+          "source": "final details = await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/providers/student_grades_provider.dart",
+      "sha256": "539d0cc85c5b320d1eebe0a8fe767becb59f736b77a398d3a6c2ad48fc0689d0",
+      "markers": [
+        {
+          "line": 9,
+          "source": "final records = await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/providers/student_schedule_provider.dart",
+      "sha256": "82cc85cbc8211da98deaa086904b945f1ec56633b20f872792750ef8c97c17c1",
+      "markers": [
+        {
+          "line": 42,
+          "source": "final semester = await ref.watch(currentSemesterProvider.future);"
+        },
+        {
+          "line": 48,
+          "source": "await repository.getStudentSchedule("
+        },
+        {
+          "line": 59,
+          "source": "await repository.getTeachingStaffSchedule("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/course_grades_screen.dart",
+      "sha256": "a9ac6fba88df36b5d0ffdb0eb87dc53f1d6c36535722cf7b4f73238c60defeb8",
+      "markers": [
+        {
+          "line": 148,
+          "source": "await ref"
+        },
+        {
+          "line": 184,
+          "source": "await repository.recordAbsence("
+        },
+        {
+          "line": 190,
+          "source": "await repository.clearAbsence("
+        },
+        {
+          "line": 209,
+          "source": "final confirmed = await showDialog<bool>("
+        },
+        {
+          "line": 227,
+          "source": "if (_drafts.isNotEmpty && !await _saveMarks(workspace)) return;"
+        },
+        {
+          "line": 231,
+          "source": "await ref.read(s2GradingRepositoryProvider).submit(workspace.contextId);"
+        },
+        {
+          "line": 895,
+          "source": "final result = await showDialog<bool>("
+        },
+        {
+          "line": 998,
+          "source": "await repository.createComponent("
+        },
+        {
+          "line": 1008,
+          "source": "await repository.updateComponent("
+        },
+        {
+          "line": 1041,
+          "source": "final confirmed = await showDialog<bool>("
+        },
+        {
+          "line": 1061,
+          "source": "await ref"
+        },
+        {
+          "line": 1082,
+          "source": "final result = await showDialog<Set<String>>("
+        },
+        {
+          "line": 1130,
+          "source": "await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/course_workspace_screen.dart",
+      "sha256": "f26d1310d94fc6e7dd4f4c7b407b89abdd4fed6de8d9259c611bb751db5f118b",
+      "markers": [
+        {
+          "line": 405,
+          "source": "final uploaded = await showDialog<bool>("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/course_workspace_staff_attendance.dart",
+      "sha256": "9c47b1a21cf05c70f4249c74ffd0a48852a0e9450dac7e59a3170f69409fa1dc",
+      "markers": [
+        {
+          "line": 23,
+          "source": "final selected = await showDatePicker("
+        },
+        {
+          "line": 40,
+          "source": "await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/exam_schedule_screen.dart",
+      "sha256": "9477bd8a90c05a2fa0143dc938d8b14e1d56c2d2934bbdeb99ab03433c5ac15e",
+      "markers": [
+        {
+          "line": 34,
+          "source": "final timer = Timer.periodic("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/manage_tas_screen.dart",
+      "sha256": "20dfee494aec0cf349dc5c66dec2d9548844d785a218d7805bfa3bc6253d8df7",
+      "markers": [
+        {
+          "line": 91,
+          "source": "final confirmed = await showDialog<bool>("
+        },
+        {
+          "line": 138,
+          "source": "await ref.read(professorRepositoryProvider).removeTA(ta.id);"
+        },
+        {
+          "line": 242,
+          "source": "await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "sha256": "6dae4af228ef792692e107827d97f7968db4a1e118e1d93423f90e772c12bbf4",
+      "markers": [
+        {
+          "line": 157,
+          "source": "final semester = await ref.read(currentSemesterProvider.future);"
+        },
+        {
+          "line": 162,
+          "source": "final results = await Future.wait(["
+        },
+        {
+          "line": 175,
+          "source": "await _loadGroupContext();"
+        },
+        {
+          "line": 176,
+          "source": "await _loadCourseContext();"
+        },
+        {
+          "line": 177,
+          "source": "await _loadPriorityBands();"
+        },
+        {
+          "line": 178,
+          "source": "await _refreshConflicts();"
+        },
+        {
+          "line": 194,
+          "source": "final values = await Future.wait(["
+        },
+        {
+          "line": 210,
+          "source": "final tas = await ref"
+        },
+        {
+          "line": 219,
+          "source": "await _refreshConflicts();"
+        },
+        {
+          "line": 233,
+          "source": "final bands = await ref"
+        },
+        {
+          "line": 285,
+          "source": "final result = await ref"
+        },
+        {
+          "line": 331,
+          "source": "await ref"
+        },
+        {
+          "line": 347,
+          "source": "await _loadGroupContext();"
+        },
+        {
+          "line": 362,
+          "source": "await _refreshConflicts();"
+        },
+        {
+          "line": 370,
+          "source": "await ref.read(registrationRepositoryProvider).deleteScheduleSlot(id);"
+        },
+        {
+          "line": 371,
+          "source": "await _loadGroupContext();"
+        },
+        {
+          "line": 386,
+          "source": "final date = await showDatePicker("
+        },
+        {
+          "line": 393,
+          "source": "final time = await showTimePicker("
+        },
+        {
+          "line": 442,
+          "source": "await ref"
+        },
+        {
+          "line": 489,
+          "source": "await ref"
+        },
+        {
+          "line": 516,
+          "source": "await ref"
+        },
+        {
+          "line": 553,
+          "source": "await ref"
+        },
+        {
+          "line": 563,
+          "source": "final groups = await ref"
+        },
+        {
+          "line": 572,
+          "source": "await _loadGroupContext();"
+        },
+        {
+          "line": 704,
+          "source": "await _loadGroupContext();"
+        },
+        {
+          "line": 705,
+          "source": "await _refreshConflicts();"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/widgets/course_file_actions.dart",
+      "sha256": "7e3a1b9ed8b2c9dc16b868ab614759fab6d7bbb9eaa3f932ac5e07e2fbee22db",
+      "markers": [
+        {
+          "line": 31,
+          "source": "final url = await ref"
+        },
+        {
+          "line": 41,
+          "source": "if (!await launchUrl(url, mode: LaunchMode.externalApplication)) {"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/widgets/course_file_upload_dialog.dart",
+      "sha256": "a363fa9cbfcc08a493acb5a131ea7c5681f41187b9650d36c11d5be71b4b7dfd",
+      "markers": [
+        {
+          "line": 53,
+          "source": "final file = await openFile();"
+        },
+        {
+          "line": 55,
+          "source": "final length = await file.length();"
+        },
+        {
+          "line": 83,
+          "source": "await ref"
+        },
+        {
+          "line": 89,
+          "source": "bytes: await _file!.readAsBytes(),"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/academic/presentation/widgets/horus_schedule_view.dart",
+      "sha256": "23ba70e2b805da31f72bf42542457b6c6e6391994a527a078e9615da6c977ef8",
+      "markers": [
+        {
+          "line": 34,
+          "source": "_clock = Timer.periodic(const Duration(minutes: 1), (_) {"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/auth/presentation/screens/access_pending_screen.dart",
+      "sha256": "54f9c0b07b33d6fdd5f509e6b8ca29506668872c08723cb8caa8ba3c5867a96e",
+      "markers": [
+        {
+          "line": 51,
+          "source": "await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/auth/presentation/screens/forgot_password_screen.dart",
+      "sha256": "5788948806f7791a3a2039c38593fc82b1f91480ec051cc4490ce7c8182ca2b1",
+      "markers": [
+        {
+          "line": 94,
+          "source": "await action();"
+        },
+        {
+          "line": 118,
+          "source": "await _perform(() async {"
+        },
+        {
+          "line": 119,
+          "source": "_ticket = await ref"
+        },
+        {
+          "line": 127,
+          "source": "await _perform(() async {"
+        },
+        {
+          "line": 128,
+          "source": "final picked = await ImagePicker().pickImage(source: ImageSource.gallery);"
+        },
+        {
+          "line": 130,
+          "source": "final bytes = await picked.readAsBytes();"
+        },
+        {
+          "line": 156,
+          "source": "await _perform(() async {"
+        },
+        {
+          "line": 157,
+          "source": "await ref"
+        },
+        {
+          "line": 176,
+          "source": "await _perform(() async {"
+        },
+        {
+          "line": 177,
+          "source": "await ref.read(passwordRecoveryRepositoryProvider).resend(_ticket!);"
+        },
+        {
+          "line": 188,
+          "source": "await _perform(() async {"
+        },
+        {
+          "line": 189,
+          "source": "_resetTicket = await ref"
+        },
+        {
+          "line": 212,
+          "source": "await _perform(() async {"
+        },
+        {
+          "line": 213,
+          "source": "await ref"
+        },
+        {
+          "line": 217,
+          "source": "await ref.read(authControllerProvider.notifier).signOut();"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/auth/presentation/screens/guest_registration_screen.dart",
+      "sha256": "71e896b1ce30ed6acfdf9b6243a357372cd5558c0f13b1b16f3cdb6250d08058",
+      "markers": [
+        {
+          "line": 57,
+          "source": "await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/auth/presentation/screens/login_screen.dart",
+      "sha256": "c6d45c2ab6c2350205941af377b82a24c4134cdb2195a26b0857a125c422491c",
+      "markers": [
+        {
+          "line": 58,
+          "source": "await ref.read(authControllerProvider.notifier).signIn(email, password);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/colleges/presentation/legacy_college_data.dart",
+      "sha256": "cf836d1fb2a419bfb7aa63504a107353a89e1aeb69e26b1ac878a019d45cf3e2",
+      "markers": [
+        {
+          "line": 25,
+          "source": "final colleges = await ref"
+        },
+        {
+          "line": 40,
+          "source": "final college = await ref.watch(legacyCollegeProvider(key).future);"
+        },
+        {
+          "line": 46,
+          "source": "final college = await ref.watch(legacyCollegeProvider(key).future);"
+        },
+        {
+          "line": 53,
+          "source": "final college = await ref.watch(legacyCollegeProvider(key).future);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/colleges/presentation/providers/academic_catalog_provider.dart",
+      "sha256": "5894bab903edf91dfaaee7ef93ab7df5333f327d5f569f7288fdb7a14a497380",
+      "markers": [
+        {
+          "line": 12,
+          "source": "final data = await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/providers/advisor_provider.dart",
+      "sha256": "da487657b0d41acccb1cc49e434bb6a80fc2aaf590a0c7df3dc1b09ed36c60fc",
+      "markers": [
+        {
+          "line": 21,
+          "source": "await future;"
+        },
+        {
+          "line": 26,
+          "source": "await ref"
+        },
+        {
+          "line": 30,
+          "source": "await refresh();"
+        },
+        {
+          "line": 36,
+          "source": "await ref"
+        },
+        {
+          "line": 40,
+          "source": "await refresh();"
+        },
+        {
+          "line": 92,
+          "source": "final students = await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/providers/invoice_provider.dart",
+      "sha256": "24964736a70f0675f9e1f0be229f7f8b09c5c11a3f35c2a7052885ab7a5a5a77",
+      "markers": [
+        {
+          "line": 20,
+          "source": "final invoices = await ref.watch(studentInvoicesProvider.future);"
+        },
+        {
+          "line": 39,
+          "source": "final all = await ref.watch(studentInvoicesProvider.future);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/advisor_approval_screen.dart",
+      "sha256": "bbbe60bb0c692ee34c8b5f5904ab5e0bc9f19e9dcb366b1e38b685da8a8146de",
+      "markers": [
+        {
+          "line": 246,
+          "source": "await ref"
+        },
+        {
+          "line": 261,
+          "source": "await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+      "sha256": "d399c151ca3f17d961bc2a6fa150c7d3d8ef984db16f8d7451df456986cf5a6f",
+      "markers": [
+        {
+          "line": 232,
+          "source": "await repo.removeAdvisorFromStudent(studentId);"
+        },
+        {
+          "line": 234,
+          "source": "await repo.assignAdvisorToStudent("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "sha256": "49a997513f4b46ee3a4498234122a460c4a10d0b063b667eab75f4d3e0f7f9da",
+      "markers": [
+        {
+          "line": 73,
+          "source": "StreamSubscription<List<RegistrationCapacity>>? _capacitySubscription;"
+        },
+        {
+          "line": 94,
+          "source": "_clock = Timer.periodic(const Duration(seconds: 1), (_) {"
+        },
+        {
+          "line": 194,
+          "source": "final semester = await ref.read(currentSemesterProvider.future);"
+        },
+        {
+          "line": 201,
+          "source": "final registered = await repo.hasStudentRegistration("
+        },
+        {
+          "line": 207,
+          "source": "final courses = await repo.fetchScheduledCourses(semester.id);"
+        },
+        {
+          "line": 209,
+          "source": "final missingPrerequisites = await repo.getUnsatisfiedPrerequisites("
+        },
+        {
+          "line": 218,
+          "source": "final groups = await repo.fetchRegistrationGroups(semester.id);"
+        },
+        {
+          "line": 220,
+          "source": "final status = await repo.fetchMyRegistrationStatus(semester.id);"
+        },
+        {
+          "line": 242,
+          "source": "await _refreshTimetableAndWindow();"
+        },
+        {
+          "line": 260,
+          "source": "final status = await repo.fetchMyRegistrationStatus("
+        },
+        {
+          "line": 267,
+          "source": ": await repo.fetchSelectedTimetable("
+        },
+        {
+          "line": 298,
+          "source": "await _refreshTimetableAndWindow();"
+        },
+        {
+          "line": 312,
+          "source": "await ref"
+        },
+        {
+          "line": 341,
+          "source": "await _refreshTimetableAndWindow();"
+        },
+        {
+          "line": 377,
+          "source": ".listen("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/feed/presentation/providers/feed_provider.dart",
+      "sha256": "afe741555ad9b25e4e636250955f33b75fc7f1f90e74a5025391c5bda2e6b181",
+      "markers": [
+        {
+          "line": 61,
+          "source": "final posts = await _fetchPage(0);"
+        },
+        {
+          "line": 76,
+          "source": "final result = await AsyncValue.guard(() => _fetchPage(0));"
+        },
+        {
+          "line": 95,
+          "source": "final refreshed = await AsyncValue.guard(() => _fetchPage(0));"
+        },
+        {
+          "line": 120,
+          "source": "final nextPage = await _fetchPage(_nextOffset);"
+        },
+        {
+          "line": 206,
+          "source": "await _repo.unlikePost(postId);"
+        },
+        {
+          "line": 208,
+          "source": "await _repo.likePost(postId);"
+        },
+        {
+          "line": 238,
+          "source": "await _repo.deletePost(postId);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/feed/presentation/providers/post_mentions_provider.dart",
+      "sha256": "aa9da00695ed9459f897e5660305601df17475e8f24a755149c00a36f28f6a40",
+      "markers": [
+        {
+          "line": 9,
+          "source": "final colleges = await ref"
+        },
+        {
+          "line": 19,
+          "source": "final departments = await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/feed/presentation/screens/create_post_content_widgets.dart",
+      "sha256": "d7defc3fd5671d34b02f74c98c67c3fabf7c363186c2c7b801525646e91c0d0b",
+      "markers": [
+        {
+          "line": 366,
+          "source": "await player.initialize();"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/feed/presentation/screens/create_post_screen.dart",
+      "sha256": "1ffd67f696c375041792b904f4cc222367c7434323cba60e0d9331521e55984a",
+      "markers": [
+        {
+          "line": 95,
+          "source": "final XFile? video = await _picker.pickVideo("
+        },
+        {
+          "line": 106,
+          "source": "final List<XFile> images = await _picker.pickMultiImage(limit: 10);"
+        },
+        {
+          "line": 184,
+          "source": "final size = await file.file.length();"
+        },
+        {
+          "line": 194,
+          "source": "final bytes = await file.bytes;"
+        },
+        {
+          "line": 198,
+          "source": "final url = await repository.uploadMediaBytes("
+        },
+        {
+          "line": 211,
+          "source": "final college = await ref"
+        },
+        {
+          "line": 222,
+          "source": "final post = await repository.createPost("
+        },
+        {
+          "line": 234,
+          "source": "await ref.read(feedProvider.notifier).addPost(post);"
+        },
+        {
+          "line": 244,
+          "source": "await WidgetsBinding.instance.endOfFrame;"
+        },
+        {
+          "line": 260,
+          "source": "await mediaRepository.deleteUploadedMedia(uploadedUrls);"
+        },
+        {
+          "line": 279,
+          "source": "final discard = await showDialog<bool>("
+        },
+        {
+          "line": 299,
+          "source": "await WidgetsBinding.instance.endOfFrame;"
+        },
+        {
+          "line": 310,
+          "source": "ref.listen(postMentionCollegesProvider, (_, next) {"
+        },
+        {
+          "line": 327,
+          "source": "ref.listen(postMentionDepartmentsProvider(collegeId), (_, next) {"
+        },
+        {
+          "line": 343,
+          "source": "ref.listen(authControllerProvider, (previous, next) {"
+        },
+        {
+          "line": 590,
+          "source": "if (await file.length() > 15 * 1024 * 1024) {"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/feed/presentation/screens/feed_comments.dart",
+      "sha256": "22a4c78b2fbca32b2cd2c1364ff3661e45ee9c88ec0ef8dd9243618bb549eb4f",
+      "markers": [
+        {
+          "line": 26,
+          "source": "ref.listen(authControllerProvider, (previous, next) {"
+        },
+        {
+          "line": 240,
+          "source": "await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/feed/presentation/screens/feed_post_card.dart",
+      "sha256": "d24c3ed99a6585bf589ba4c0f994a15d13080a65367581bd124b6ec4f246acc9",
+      "markers": [
+        {
+          "line": 380,
+          "source": "await ref.read(feedProvider.notifier).toggleLike(widget.post.id);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/feed/presentation/screens/feed_post_options.dart",
+      "sha256": "9f9e81d0ba12e80e399f6775847a4251a2d077d8299fe8b1614c298a6fa2afba",
+      "markers": [
+        {
+          "line": 125,
+          "source": "await ref"
+        },
+        {
+          "line": 144,
+          "source": "ref.listen(authControllerProvider, (_, next) {"
+        },
+        {
+          "line": 185,
+          "source": "ref.listen(authControllerProvider, (_, next) {"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/feed/presentation/widgets/link_preview_widget.dart",
+      "sha256": "53cfa612ee6162f97483ca2826f710912c03550f2f98475af0bffc62de1b8f91",
+      "markers": [
+        {
+          "line": 24,
+          "source": "if (uri != null && await canLaunchUrl(uri)) {"
+        },
+        {
+          "line": 25,
+          "source": "await launchUrl(uri, mode: LaunchMode.externalApplication);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/feed/presentation/widgets/media_grid.dart",
+      "sha256": "ece4ce8331c4a0763e7f183bcc3cbba381806a98e9bca1f97996b2c689360b99",
+      "markers": [
+        {
+          "line": 72,
+          "source": "await Navigator.of(context).push<void>("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/feed/presentation/widgets/video_feed_item.dart",
+      "sha256": "571b1da4072dd27658b95901244a1a782dcc40ca64083cc5ac6e8c5f2beb7f62",
+      "markers": [
+        {
+          "line": 60,
+          "source": "await player.initialize();"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/providers/chat_audio_kind_provider.dart",
+      "sha256": "97566e9b2b5eb62ef68efe27375e8e4f5277637e107036b5a4b2a13d447ca8a4",
+      "markers": [
+        {
+          "line": 8,
+          "source": "final bytes = await ref.watch(chatAttachmentBytesProvider(id).future);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/providers/chat_media_provider.dart",
+      "sha256": "7112c6af176ddb0a5798dac465077a340705aa6a951dbca48c3b16afc942be82",
+      "markers": [
+        {
+          "line": 21,
+          "source": "final bytes = await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/providers/chat_outbox_provider.dart",
+      "sha256": "edf3a91f1a05da757037bba68c22437abb30c995ec612890fe9cd9eee215fdbf",
+      "markers": [
+        {
+          "line": 99,
+          "source": "if (!await repository.supportsOutbox() || !_current(generation, actor)) {"
+        },
+        {
+          "line": 112,
+          "source": "final entries = await ref"
+        },
+        {
+          "line": 140,
+          "source": "final result = _mutations.then((_) => operation());"
+        },
+        {
+          "line": 153,
+          "source": "await ref.read(chatOutboxStoreProvider).write(_scope(actor), entries);"
+        },
+        {
+          "line": 186,
+          "source": "!await ref.read(chatMediaRepositoryProvider).supported()) {"
+        },
+        {
+          "line": 198,
+          "source": "await _serialize(() async {"
+        },
+        {
+          "line": 205,
+          "source": "await _commit([...current.entries, entry], generation, actor);"
+        },
+        {
+          "line": 218,
+          "source": "if (!await ref.read(conversationRepositoryProvider).supportsOutbox()) {"
+        },
+        {
+          "line": 221,
+          "source": "await _serialize(() async {"
+        },
+        {
+          "line": 231,
+          "source": "await _commit("
+        },
+        {
+          "line": 259,
+          "source": "final selected = await ref"
+        },
+        {
+          "line": 262,
+          "source": "await _serialize(() async {"
+        },
+        {
+          "line": 264,
+          "source": "await _commit("
+        },
+        {
+          "line": 292,
+          "source": "await _serialize(() async {"
+        },
+        {
+          "line": 302,
+          "source": "await _commit("
+        },
+        {
+          "line": 310,
+          "source": "await ref"
+        },
+        {
+          "line": 360,
+          "source": "await _serialize(() async {"
+        },
+        {
+          "line": 362,
+          "source": "await _commit("
+        },
+        {
+          "line": 376,
+          "source": "await ref"
+        },
+        {
+          "line": 385,
+          "source": "await _commit("
+        },
+        {
+          "line": 428,
+          "source": "await ref"
+        },
+        {
+          "line": 433,
+          "source": "await _serialize(() async {"
+        },
+        {
+          "line": 435,
+          "source": "await _commit("
+        },
+        {
+          "line": 450,
+          "source": "await _serialize(() async {"
+        },
+        {
+          "line": 452,
+          "source": "await _commit("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/providers/chat_playback_provider.dart",
+      "sha256": "0992850c44ae958634390b4a0c3d84e92472a3e10c57b082f027ae769aedb836",
+      "markers": [
+        {
+          "line": 13,
+          "source": "if (entry.key != key) await entry.value();"
+        },
+        {
+          "line": 21,
+          "source": "await pause();"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/providers/chat_presence_provider.dart",
+      "sha256": "d1c4cc60a97bc6d89cf90ec1724bbc6d36dea0a01425d11d75f1c059e94e7b37",
+      "markers": [
+        {
+          "line": 57,
+          "source": "final preferences = await repository.preferences().timeout("
+        },
+        {
+          "line": 114,
+          "source": "await ref"
+        },
+        {
+          "line": 120,
+          "source": "final preferences = await ref"
+        },
+        {
+          "line": 161,
+          "source": "final saved = await ref"
+        },
+        {
+          "line": 196,
+          "source": "final peers = await repository"
+        },
+        {
+          "line": 235,
+          "source": "final peers = await ref.watch(chatPresenceRepositoryProvider).peers(["
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/providers/chat_privacy_provider.dart",
+      "sha256": "92bfcdf41c007d5f3186c610bd1e42492ece1f4a07be6da75baca527e1a9387a",
+      "markers": [
+        {
+          "line": 57,
+          "source": "return await completion.future.timeout("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/providers/chat_private_read_provider.dart",
+      "sha256": "89ff7f3046d48329d8e945a2f4ed2fdb4272dd7e4fb96637b806a34ebbe22fbf",
+      "markers": [
+        {
+          "line": 22,
+          "source": "await repository.privateReadCutoffs("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/providers/chat_voice_provider.dart",
+      "sha256": "a82bc688b85b573352e30191fdb4ce5811fdb082654b9205e1560d70a8af7870",
+      "markers": [
+        {
+          "line": 59,
+          "source": "StreamSubscription<double>? _levels;"
+        },
+        {
+          "line": 65,
+          "source": "ref.listen(authControllerProvider, (_, next) {"
+        },
+        {
+          "line": 87,
+          "source": "await capture?.dispose();"
+        },
+        {
+          "line": 89,
+          "source": "if (delivery != null) await delivery;"
+        },
+        {
+          "line": 90,
+          "source": "if (!_adopted) await handle?.release();"
+        },
+        {
+          "line": 115,
+          "source": "_levels = capture.levels.listen((level) {"
+        },
+        {
+          "line": 129,
+          "source": "await ref.read(chatPlaybackSessionProvider).pauseAll();"
+        },
+        {
+          "line": 131,
+          "source": "await capture.dispose();"
+        },
+        {
+          "line": 134,
+          "source": "await capture"
+        },
+        {
+          "line": 154,
+          "source": "await capture.dispose();"
+        },
+        {
+          "line": 163,
+          "source": "if (_finishAfterStart) await finish();"
+        },
+        {
+          "line": 165,
+          "source": "await capture.dispose();"
+        },
+        {
+          "line": 195,
+          "source": "await _capture!.pause();"
+        },
+        {
+          "line": 197,
+          "source": "await _capture!.resume();"
+        },
+        {
+          "line": 209,
+          "source": "if (_current(epoch)) await finish();"
+        },
+        {
+          "line": 231,
+          "source": "final handle = await _capture!.stop();"
+        },
+        {
+          "line": 233,
+          "source": "await handle.release();"
+        },
+        {
+          "line": 237,
+          "source": "final bytes = await handle.file.readAsBytes();"
+        },
+        {
+          "line": 239,
+          "source": "await _capture?.dispose();"
+        },
+        {
+          "line": 248,
+          "source": "await _capture?.dispose();"
+        },
+        {
+          "line": 276,
+          "source": "await _delivery;"
+        },
+        {
+          "line": 281,
+          "source": "final attachment = await ref"
+        },
+        {
+          "line": 285,
+          "source": "await ref.read(chatOutboxProvider.future);"
+        },
+        {
+          "line": 287,
+          "source": "await ref"
+        },
+        {
+          "line": 321,
+          "source": "await levels?.cancel();"
+        },
+        {
+          "line": 322,
+          "source": "await capture?.dispose();"
+        },
+        {
+          "line": 324,
+          "source": "if (!_adopted) await handle?.release();"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/providers/conversation_provider.dart",
+      "sha256": "027ed6da3926a8bfe7c3886a73a526790ce67be8a505194cce08d3d215b01a87",
+      "markers": [
+        {
+          "line": 37,
+          "source": "ref.listen(inboxChangesProvider, (previous, next) {"
+        },
+        {
+          "line": 55,
+          "source": "final conversations = await ref"
+        },
+        {
+          "line": 97,
+          "source": "ref.listen(messageChangesProvider(id), (previous, next) {"
+        },
+        {
+          "line": 123,
+          "source": "ref.listen(receiptChangesProvider(id), (previous, next) {"
+        },
+        {
+          "line": 129,
+          "source": "final messages = await ref.watch(messagesProvider(id).future);"
+        },
+        {
+          "line": 141,
+          "source": "ref.listen(messageChangesProvider(message.conversationId), ("
+        },
+        {
+          "line": 149,
+          "source": "ref.listen(receiptChangesProvider(message.conversationId), ("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/college_people_picker.dart",
+      "sha256": "24cee8f642d2ed68fd1d02c2ff0d1dae1c3637ad5113fec0c8f7a8bc2bc854f7",
+      "markers": [
+        {
+          "line": 51,
+          "source": "final id = await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/conversation_list_screen.dart",
+      "sha256": "954a1733fb1211dbadf65caf5a4dde35c9e77aeb14c4b24492db153b96028101",
+      "markers": [
+        {
+          "line": 74,
+          "source": "final page = await ref"
+        },
+        {
+          "line": 238,
+          "source": "final id = await showModalBottomSheet<String>("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "sha256": "888e3b787bfa17d0cb67e9fc52ea41508a02428b540be882a53a3ee99a420d11",
+      "markers": [
+        {
+          "line": 256,
+          "source": "await _draftStorage.save(owner, widget.conversation.id, content);"
+        },
+        {
+          "line": 267,
+          "source": "final content = await _draftStorage.read("
+        },
+        {
+          "line": 363,
+          "source": "await ref"
+        },
+        {
+          "line": 386,
+          "source": "await ref"
+        },
+        {
+          "line": 418,
+          "source": "final anchor = await repository.getMessage(target);"
+        },
+        {
+          "line": 424,
+          "source": "final older = await repository.getMessages("
+        },
+        {
+          "line": 429,
+          "source": "final details = await repository.messageDetailsBatch("
+        },
+        {
+          "line": 454,
+          "source": "final target = await showDialog<MessageRecord>("
+        },
+        {
+          "line": 458,
+          "source": "if (target != null && _isCurrentIdentity(actor)) await _openMessage(target);"
+        },
+        {
+          "line": 470,
+          "source": "await repository.editMessage(_editing!, content);"
+        },
+        {
+          "line": 475,
+          "source": "final outbox = await ref.read(chatOutboxProvider.future);"
+        },
+        {
+          "line": 478,
+          "source": "await ref"
+        },
+        {
+          "line": 486,
+          "source": "await repository.replyToMessage(_replyTarget!, content);"
+        },
+        {
+          "line": 488,
+          "source": "await repository.sendMessage("
+        },
+        {
+          "line": 498,
+          "source": "await _saveLocalDraft();"
+        },
+        {
+          "line": 544,
+          "source": "final page = await ref"
+        },
+        {
+          "line": 554,
+          "source": "? await ref"
+        },
+        {
+          "line": 1484,
+          "source": "final opened = await launchUrl("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_binary_player.dart",
+      "sha256": "bb6d671b9913efbf583ce90aec3503cc1b15363d108fd0784020b9eb0e79bf7e",
+      "markers": [
+        {
+          "line": 116,
+          "source": "handle = await createChatLocalMedia("
+        },
+        {
+          "line": 122,
+          "source": "await handle.release();"
+        },
+        {
+          "line": 126,
+          "source": "await player.initialize().timeout(const Duration(seconds: 12));"
+        },
+        {
+          "line": 128,
+          "source": "await _disposePlayer(player, handle);"
+        },
+        {
+          "line": 136,
+          "source": "if ((widget.autoPlay || play) && widget.active) await _play();"
+        },
+        {
+          "line": 139,
+          "source": "await _disposePlayer(player, handle);"
+        },
+        {
+          "line": 162,
+          "source": "await player?.dispose().timeout(const Duration(seconds: 3));"
+        },
+        {
+          "line": 166,
+          "source": "await handle?.release();"
+        },
+        {
+          "line": 174,
+          "source": "if (await _session!.activate("
+        },
+        {
+          "line": 179,
+          "source": "await player.play();"
+        },
+        {
+          "line": 221,
+          "source": "await _disposePlayer(player, handle);"
+        },
+        {
+          "line": 225,
+          "source": "await _release();"
+        },
+        {
+          "line": 231,
+          "source": "await _load(play: !widget.poster);"
+        },
+        {
+          "line": 291,
+          "source": "await navigator.push(route);"
+        },
+        {
+          "line": 302,
+          "source": "await _load(play: true);"
+        },
+        {
+          "line": 306,
+          "source": "await player.pause();"
+        },
+        {
+          "line": 311,
+          "source": "await player.seekTo(Duration.zero);"
+        },
+        {
+          "line": 313,
+          "source": "await _play();"
+        },
+        {
+          "line": 452,
+          "source": "ref.listen(authControllerProvider, (_, next) {"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_contact_privacy.dart",
+      "sha256": "707e74b5444e903ef8203f0dcb6435432060a164f04bf7925b2bb105af0fb16b",
+      "markers": [
+        {
+          "line": 30,
+          "source": "final blocked = await repository.isContactBlocked(peerId);"
+        },
+        {
+          "line": 39,
+          "source": "final confirmed = await showDialog<bool>("
+        },
+        {
+          "line": 61,
+          "source": "await repository.blockContact(peerId, blocked: !blocked);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_conversation_menu.dart",
+      "sha256": "7ce76b89216359eb64b5a7094c63ab9faf4f2a1fa95985ef1f70f52ae0a68106",
+      "markers": [
+        {
+          "line": 29,
+          "source": "await showChatFeature(context, const ChatPollComposer());"
+        },
+        {
+          "line": 31,
+          "source": "await showChatFeature("
+        },
+        {
+          "line": 36,
+          "source": "await showChatCallFlow(context, labels.call_link, link: true);"
+        },
+        {
+          "line": 38,
+          "source": "await showChatCallFlow(context, labels.group_call, group: true);"
+        },
+        {
+          "line": 48,
+          "source": "await ChatContactPrivacy("
+        },
+        {
+          "line": 61,
+          "source": "await showDialog<void>("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_emoji_picker.dart",
+      "sha256": "58efb9f8799a8201851e23cc0077c0bdca15cc462ffdedfcaa80deb67537a911",
+      "markers": [
+        {
+          "line": 108,
+          "source": "final emoji = await showChatEmojiPanel(context);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_event_preview.dart",
+      "sha256": "a28482d278705236706c1a3887880f047f28f26229ab6ef04ee877316f0efd9e",
+      "markers": [
+        {
+          "line": 47,
+          "source": "final day = await showDatePicker("
+        },
+        {
+          "line": 60,
+          "source": "final time = await showTimePicker("
+        },
+        {
+          "line": 74,
+          "source": "await showHorusComingSoon("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_forward_picker.dart",
+      "sha256": "fc15773c340a0ab702dd3091e9715d824216c72c5096c66b35a892f05f9a6453",
+      "markers": [
+        {
+          "line": 33,
+          "source": "final page = await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_image_editor.dart",
+      "sha256": "5af9bc59b40ce9d548e531a9ed18c974114d36ec80eb77e7e0fbad1881027907",
+      "markers": [
+        {
+          "line": 63,
+          "source": "final size = await chatImageDimensions(_history[_cursor]);"
+        },
+        {
+          "line": 107,
+          "source": "final size = await chatImageDimensions(_history[_cursor]);"
+        },
+        {
+          "line": 132,
+          "source": "final size = await chatImageDimensions(_history[_cursor]);"
+        },
+        {
+          "line": 155,
+          "source": "final edited = await editChatImage("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_lock_gate.dart",
+      "sha256": "9abfc419b591640622dff156cc8c74a145a2ee59581eacedecfee490830337d0",
+      "markers": [
+        {
+          "line": 55,
+          "source": "final allowed = await ref"
+        },
+        {
+          "line": 162,
+          "source": "final changed = await service.setEnabled("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_media_composer.dart",
+      "sha256": "a12c4138f96efc57bdbe21a6c131330ae2ba792440d4b737028a3f892562433b",
+      "markers": [
+        {
+          "line": 35,
+          "source": "final photo = await ImagePicker().pickImage("
+        },
+        {
+          "line": 98,
+          "source": "final files = await ref.read(chatAttachmentPickerProvider)(kind);"
+        },
+        {
+          "line": 101,
+          "source": "!await awaitChatAuthorization(ref, actor)) {"
+        },
+        {
+          "line": 105,
+          "source": "await showDialog<void>("
+        },
+        {
+          "line": 137,
+          "source": "final selected = await Navigator.of(context).push<Set<String>>("
+        },
+        {
+          "line": 149,
+          "source": "await showHorusComingSoon("
+        },
+        {
+          "line": 155,
+          "source": "await Navigator.of(context).push<void>("
+        },
+        {
+          "line": 159,
+          "source": "await Navigator.of(context).push<void>("
+        },
+        {
+          "line": 163,
+          "source": "await showChatEmojiPanel(context, initialTab: 2);"
+        },
+        {
+          "line": 226,
+          "source": "final files = await ref.read(chatAttachmentPickerProvider)(kind);"
+        },
+        {
+          "line": 227,
+          "source": "if (_current) await _prepareFiles(files);"
+        },
+        {
+          "line": 240,
+          "source": "if (!await awaitChatAuthorization(ref, widget.actor) || !mounted) return;"
+        },
+        {
+          "line": 246,
+          "source": "final attachment = await ref"
+        },
+        {
+          "line": 253,
+          "source": "_previews[attachment.id] = await file.readAsBytes();"
+        },
+        {
+          "line": 269,
+          "source": "final bytes = await ref"
+        },
+        {
+          "line": 290,
+          "source": "await ref.read(chatOutboxProvider.future);"
+        },
+        {
+          "line": 292,
+          "source": "await ref"
+        },
+        {
+          "line": 318,
+          "source": "final edited = await showDialog<Uint8List>("
+        },
+        {
+          "line": 340,
+          "source": "handle = await createChatLocalMedia("
+        },
+        {
+          "line": 346,
+          "source": "final replacement = await ref"
+        },
+        {
+          "line": 359,
+          "source": "await deleteOwnedChatMedia("
+        },
+        {
+          "line": 367,
+          "source": "if (!adopted) await handle?.release();"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_message_attachments.dart",
+      "sha256": "311772b286fef17c24dd48bb52e1e383468594b45b6088a8850b2ca53c3c3c26",
+      "markers": [
+        {
+          "line": 248,
+          "source": "final approved = await showDialog<bool>("
+        },
+        {
+          "line": 274,
+          "source": "final bytes = await ref"
+        },
+        {
+          "line": 280,
+          "source": "await exportChatMedia("
+        },
+        {
+          "line": 301,
+          "source": "ref.listen(authControllerProvider, (previous, next) {"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_message_menu.dart",
+      "sha256": "23fc48ec7d774f20daacd762e0434d74547c5e3d6396cfb3e7a2ed7f67c67cdc",
+      "markers": [
+        {
+          "line": 74,
+          "source": "final details = await repository.messageDetails(message);"
+        },
+        {
+          "line": 89,
+          "source": "final action = await showMenu<_MessageAction>("
+        },
+        {
+          "line": 186,
+          "source": "await showDialog<void>("
+        },
+        {
+          "line": 205,
+          "source": "await showDialog<void>("
+        },
+        {
+          "line": 210,
+          "source": "await showDialog<bool>("
+        },
+        {
+          "line": 215,
+          "source": "await Clipboard.setData(ClipboardData(text: message.content));"
+        },
+        {
+          "line": 221,
+          "source": "await repository.pinMessage(message, pinned: !details.pinned);"
+        },
+        {
+          "line": 223,
+          "source": "final destination = await showDialog<String>("
+        },
+        {
+          "line": 233,
+          "source": "await showHorusComingSoon(context, feature: t.messaging.forward);"
+        },
+        {
+          "line": 236,
+          "source": "await repository.forwardMessage(message, destination);"
+        },
+        {
+          "line": 238,
+          "source": "await repository.starMessage(message, starred: !details.starred);"
+        },
+        {
+          "line": 242,
+          "source": "await _reaction(context, details.reactions.any((r) => r.mine));"
+        },
+        {
+          "line": 246,
+          "source": "await repository.reactToMessage("
+        },
+        {
+          "line": 252,
+          "source": "final confirmed = await _confirmDelete(context);"
+        },
+        {
+          "line": 254,
+          "source": "await repository.deleteMessage("
+        },
+        {
+          "line": 270,
+          "source": "await showDialog<bool>("
+        },
+        {
+          "line": 302,
+          "source": "final reaction = await showChatEmojiPanel(context);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_message_search.dart",
+      "sha256": "52afea77929d01b2be32a2eda468dc5f4f6e436840166cf10abb6c5568de2e2f",
+      "markers": [
+        {
+          "line": 58,
+          "source": "final page = await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_outbox_panel.dart",
+      "sha256": "cb702c29fffc386ba4b1d9c1db3215b98d50ef022096cda4b05df039a06a7a8d",
+      "markers": [
+        {
+          "line": 136,
+          "source": "final confirmed = await showDialog<bool>("
+        },
+        {
+          "line": 162,
+          "source": "await controller.removeLocal(entry);"
+        },
+        {
+          "line": 164,
+          "source": "await controller.retry(entry);"
+        },
+        {
+          "line": 184,
+          "source": "final file = await openFile();"
+        },
+        {
+          "line": 187,
+          "source": "!await awaitChatAuthorization(ref, actor)) {"
+        },
+        {
+          "line": 190,
+          "source": "await ref.read(chatOutboxProvider.future);"
+        },
+        {
+          "line": 191,
+          "source": "await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_participant_picker.dart",
+      "sha256": "0ba1b6aaff162f43163d3f14d22aade3b32ee887c734088dc55788a06c2b51fe",
+      "markers": [
+        {
+          "line": 31,
+          "source": "ref.listen(authControllerProvider, (before, after) {"
+        },
+        {
+          "line": 146,
+          "source": "final people = await Navigator.of(context).push<Set<String>>("
+        },
+        {
+          "line": 152,
+          "source": "await showHorusComingSoon(context, feature: title);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_playback_controls.dart",
+      "sha256": "82ce73495566805156987988b1cf0fd64c2d3cbf6c7b11b3b9f40b68a0f8fb73",
+      "markers": [
+        {
+          "line": 106,
+          "source": "await player!.setPlaybackSpeed("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_presence_controls.dart",
+      "sha256": "3b784d54d89bb2ebaa1973088e48877d3c8dc39f8c04675784d85af694ded9ff",
+      "markers": [
+        {
+          "line": 92,
+          "source": "await showDialog<void>("
+        },
+        {
+          "line": 134,
+          "source": "final picked = await showTimePicker("
+        },
+        {
+          "line": 157,
+          "source": "await ref"
+        },
+        {
+          "line": 348,
+          "source": "await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_report_dialog.dart",
+      "sha256": "303ee974e04112c089ca2d24fda5fa3746b590d911eb615b9a95f50b1726a8ec",
+      "markers": [
+        {
+          "line": 42,
+          "source": "await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_voice_recorder.dart",
+      "sha256": "3161f57dc352d6643da17bc80e75efc69305daac11c0bf3f47b8818023872891",
+      "markers": [
+        {
+          "line": 204,
+          "source": "await controller.cancel();"
+        },
+        {
+          "line": 205,
+          "source": "await controller.start(locked: true);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_workspace_flows.dart",
+      "sha256": "ace1c545ca2bd4514caebb264f7ac6c6ceff4a96226bd8b81e9c79e925a4eb1c",
+      "markers": [
+        {
+          "line": 49,
+          "source": "await showDialog<void>("
+        },
+        {
+          "line": 68,
+          "source": "final selected = await Navigator.of(context).push<Set<String>>("
+        },
+        {
+          "line": 74,
+          "source": "await showHorusComingSoon(context, feature: title);"
+        },
+        {
+          "line": 233,
+          "source": "final people = await Navigator.of(context)"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/college_direct_message_button.dart",
+      "sha256": "7d1c24ec839d12545a9071a9c9923eb5099335a10aa360623de238f7e37c2488",
+      "markers": [
+        {
+          "line": 48,
+          "source": "final id = await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/onboarding/presentation/screens/academic_staff_screen.dart",
+      "sha256": "5a37cdb9fe7ee9b38cef7cfc7a424e9d8130806bdea709c83184f490f8f3d560",
+      "markers": [
+        {
+          "line": 251,
+          "source": "final profile = await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/onboarding/presentation/screens/college_details_sections.dart",
+      "sha256": "76c86f36e94cd4b40d5485aed2534de342ce616602bffb766396ffd26c238b2f",
+      "markers": [
+        {
+          "line": 136,
+          "source": "final result = await ref.read("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/onboarding/presentation/screens/style_screen.dart",
+      "sha256": "555508baf4936ea2f178e1fbafb9d07bc0432938e28fa06bbcdf8cd101294d10",
+      "markers": [
+        {
+          "line": 24,
+          "source": "await ref.read(styleControllerProvider.notifier).setStyle(style);"
+        },
+        {
+          "line": 123,
+          "source": "await _selectStyle("
+        },
+        {
+          "line": 140,
+          "source": "await _selectStyle("
+        },
+        {
+          "line": 228,
+          "source": "await widget.onTap();"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/onboarding/presentation/screens/theme_screen.dart",
+      "sha256": "ce6fc0157b1bdfde8c6b268756ffb685c46b37f089eedbf9382e34161a998c68",
+      "markers": [
+        {
+          "line": 21,
+          "source": "await ref.read(themeControllerProvider.notifier).setTheme(mode);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/onboarding/presentation/staff_rating_route_resolver.dart",
+      "sha256": "6526f9ed8c29bc584a2aa9d59539b072222c9c28512fffb0ab42189740898198",
+      "markers": [
+        {
+          "line": 14,
+          "source": "final staff = await ref.watch("
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/settings/presentation/screens/change_password_screen.dart",
+      "sha256": "4156dbe663055106b29104aada92b8068bf12ed4d50ac6ca340d647eb639f96a",
+      "markers": [
+        {
+          "line": 56,
+          "source": "await ref.read(authControllerProvider.notifier).updatePassword(newPass);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/settings/presentation/screens/profile_editing_sections.dart",
+      "sha256": "5c0e88961da78d5b828a63789597ea7325fddf83aa7c7f0cb39387723610024a",
+      "markers": [
+        {
+          "line": 20,
+          "source": "await _pickFromSource(ImageSource.camera);"
+        },
+        {
+          "line": 31,
+          "source": "await _pickFromSource(ImageSource.gallery);"
+        },
+        {
+          "line": 78,
+          "source": "final picked = await picker.pickImage("
+        },
+        {
+          "line": 85,
+          "source": "final bytes = await picked.readAsBytes();"
+        },
+        {
+          "line": 91,
+          "source": "await _uploadAvatar();"
+        },
+        {
+          "line": 113,
+          "source": "final publicUrl = await repository.uploadAvatar("
+        },
+        {
+          "line": 120,
+          "source": "await repository.updateOwnProfile("
+        },
+        {
+          "line": 165,
+          "source": "await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/settings/presentation/screens/settings_screen.dart",
+      "sha256": "0005f7c748baa7212e0fc6913b7077f5e43ac43a532810de1aaebeb503b678fe",
+      "markers": [
+        {
+          "line": 44,
+          "source": "final prefs = await SharedPreferences.getInstance();"
+        },
+        {
+          "line": 52,
+          "source": "final prefs = await SharedPreferences.getInstance();"
+        },
+        {
+          "line": 53,
+          "source": "await prefs.setBool('notifications_enabled', val);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/settings/presentation/screens/settings_screen_items.dart",
+      "sha256": "f01639e7ad5301c9a4173debde2d5e94e5bd37400408ca8bcc41d7cbd123989f",
+      "markers": [
+        {
+          "line": 40,
+          "source": "await ref.read(authControllerProvider.notifier).signOut();"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/shared/presentation/providers/notification_provider.dart",
+      "sha256": "1cc2f242197c484524c66c5369b52a0c4296b62486781453ac91da0fbd1d81a6",
+      "markers": [
+        {
+          "line": 170,
+          "source": "final rows = await _repository.getNotifications("
+        },
+        {
+          "line": 202,
+          "source": "final rows = await _repository.getNotifications("
+        },
+        {
+          "line": 254,
+          "source": "? await _repository.markAllAsRead(userId)"
+        },
+        {
+          "line": 255,
+          "source": ": await _repository.markAsRead(id, userId);"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/shared/presentation/screens/notifications_screen.dart",
+      "sha256": "9a191ad5f3d0f4628562b7557199895ee13518aa20f08f711fa7d4f445a89117",
+      "markers": [
+        {
+          "line": 79,
+          "source": "final acknowledged = await controller"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/shared/presentation/screens/transition_screen.dart",
+      "sha256": "f825f63790328c5a193dc3456284d942bdad35e0c483a031d658675a1649aa94",
+      "markers": [
+        {
+          "line": 129,
+          "source": ".then()"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/shared/presentation/widgets/liquid_toast_overlay.dart",
+      "sha256": "fbd1e6107cac889027c9e12c3189b47ecbe624fa8ee7a79971818723180fb37b",
+      "markers": [
+        {
+          "line": 57,
+          "source": "_controller.forward(from: 0).then((_) {"
+        },
+        {
+          "line": 60,
+          "source": "_controller.reverse().then((_) {"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/splash/presentation/screens/splash_screen.dart",
+      "sha256": "02d147e70b94dea1c5c64f7bcd39909d7fb54b7b6bbbda02c800c9a969e129cb",
+      "markers": [
+        {
+          "line": 44,
+          "source": "ref.listen(authControllerProvider, (_, next) {"
+        },
+        {
+          "line": 89,
+          "source": ".then()"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/features/university/presentation/widgets/workspace_today_summary.dart",
+      "sha256": "9c79caed3d659c7eb1df2aab5fd1ed24f6a93d2720aa19b71d2bd126d9536af9",
+      "markers": [
+        {
+          "line": 26,
+          "source": "_clock = Timer.periodic(const Duration(minutes: 1), (_) {"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/shared/layout/horus_header_controls.dart",
+      "sha256": "e1f75a5abe64d7fde8f02223206c58b579672914e0b85c6cd938a0c0e6a25032",
+      "markers": [
+        {
+          "line": 30,
+          "source": "await LocalePreferences.set(value);"
+        },
+        {
+          "line": 80,
+          "source": "await ref.read(themeControllerProvider.future);"
+        },
+        {
+          "line": 82,
+          "source": "await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/shared/layout/horus_sidebar_account.dart",
+      "sha256": "185a9a58f70499ad5cb1204c3ca15a4dd80f47c6a2e26600c3a4aec1120e1e4f",
+      "markers": [
+        {
+          "line": 77,
+          "source": "await ref.read(authControllerProvider.notifier).signOut();"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    },
+    {
+      "path": "lib/shared/layout/horus_top_bar.dart",
+      "sha256": "855fe5b0d9e700a9e93dfddecab9700ec9b705581648fa06efc3e19861666e7f",
+      "markers": [
+        {
+          "line": 53,
+          "source": "final route = await showSearch<String>("
+        },
+        {
+          "line": 278,
+          "source": "await ref"
+        }
+      ],
+      "classification": "LEXICAL_CANDIDATE_NOT_SEMANTIC_SIGNOFF"
+    }
+  ],
+  "freshness": {
+    "date": "2026-11-10",
+    "status": "HISTORICAL_LEXICAL_CANDIDATES_USE_CURRENT_RESOLVED_AST",
+    "changed_paths": [
+      "lib/features/academic/presentation/screens/course_grades_screen.dart",
+      "lib/features/academic/presentation/screens/course_workspace_screen.dart",
+      "lib/features/academic/presentation/screens/course_workspace_staff_attendance.dart",
+      "lib/features/academic/presentation/screens/manage_tas_screen.dart",
+      "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "lib/features/academic/presentation/widgets/course_file_actions.dart",
+      "lib/features/academic/presentation/widgets/course_file_upload_dialog.dart",
+      "lib/features/auth/presentation/screens/forgot_password_screen.dart",
+      "lib/features/colleges/presentation/legacy_college_data.dart",
+      "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+      "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "lib/features/feed/presentation/providers/post_mentions_provider.dart",
+      "lib/features/messaging/presentation/screens/college_people_picker.dart",
+      "lib/features/messaging/presentation/widgets/chat_report_dialog.dart",
+      "lib/features/messaging/presentation/widgets/college_direct_message_button.dart",
+      "lib/features/onboarding/presentation/screens/academic_staff_screen.dart"
+    ],
+    "note": "Original marker lines and hashes retained. Does not enumerate new files or certify current source."
+  }
+}

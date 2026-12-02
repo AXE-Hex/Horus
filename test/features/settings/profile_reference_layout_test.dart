@@ -139,6 +139,10 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text(t.extracted.choose_from_gallery), findsOneWidget);
         expect(find.text(t.extracted.take_photo), findsOneWidget);
+        expect(
+          tester.getSize(find.byType(BottomSheet).last).height,
+          lessThan(scenario.$2 / 2),
+        );
         expect(tester.takeException(), isNull);
       },
     );

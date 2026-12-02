@@ -4,10 +4,13 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_colors.dart';
+import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/features/academic/presentation/legacy_academic_view_data.dart';
 import 'package:horus/features/academic/presentation/providers/student_grades_provider.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/utils/content_direction.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
@@ -65,21 +68,26 @@ class GradesScreen extends HookConsumerWidget {
                         t.academic.credits_1,
                         summary.recordedCredits.toString(),
                       ),
-                      (t.academic.rank, '—'),
                     ];
-                    final columns =
-                        constraints.maxWidth >= 700 &&
-                            MediaQuery.textScalerOf(context).scale(16) <= 24
-                        ? 3
-                        : 1;
+                    final textScale =
+                        MediaQuery.textScalerOf(context).scale(16) / 16;
+                    const gap = AppSpacing.md;
+                    final columns = AppLayout.columnsFor(
+                      constraints.maxWidth,
+                      minimumWidth:
+                          AppLayout.minimumCardWidth *
+                          textScale.clamp(1.0, 2.0),
+                      gap: gap,
+                      maximumColumns: values.length,
+                    );
                     return Wrap(
-                      spacing: 12,
-                      runSpacing: 12,
+                      spacing: gap,
+                      runSpacing: gap,
                       children: [
                         for (final value in values)
                           SizedBox(
                             width:
-                                (constraints.maxWidth - 12 * (columns - 1)) /
+                                (constraints.maxWidth - gap * (columns - 1)) /
                                 columns,
                             child: AppCard(
                               child: Column(
@@ -199,8 +207,13 @@ class _GradeCard extends StatelessWidget {
                   ),
                 ],
               );
+              final gradeLabel = grade['grade'] as String;
               final letter = Text(
-                grade['grade'] as String,
+                gradeLabel,
+                textDirection: contentDirection(
+                  gradeLabel,
+                  Directionality.of(context),
+                ),
                 style: theme.textTheme.titleLarge?.copyWith(
                   color: theme.colorScheme.primary,
                 ),

@@ -209,53 +209,61 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
   }
-  testWidgets('removed header and navigation leave the switcher at the top', (
-    tester,
-  ) async {
-    await tester.runAsync(
-      () => LocaleSettings.setLocale(AppLocale.en, listenToDeviceLocale: false),
-    );
-    await tester.pumpWidget(
-      TranslationProvider(
-        child: ProviderScope(
-          overrides: [
-            studentScheduleProvider.overrideWith((ref) async => _meetings),
-          ],
-          child: MaterialApp(
-            locale: const Locale('en'),
-            supportedLocales: AppLocaleUtils.supportedLocales,
-            localizationsDelegates: GlobalMaterialLocalizations.delegates,
-            home: const DailyScheduleScreen(),
+  testWidgets(
+    'timetable stays header-free with only the approved display modes',
+    (tester) async {
+      await tester.runAsync(
+        () =>
+            LocaleSettings.setLocale(AppLocale.en, listenToDeviceLocale: false),
+      );
+      await tester.pumpWidget(
+        TranslationProvider(
+          child: ProviderScope(
+            overrides: [
+              studentScheduleProvider.overrideWith((ref) async => _meetings),
+            ],
+            child: MaterialApp(
+              locale: const Locale('en'),
+              supportedLocales: AppLocaleUtils.supportedLocales,
+              localizationsDelegates: GlobalMaterialLocalizations.delegates,
+              home: const DailyScheduleScreen(),
+            ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    expect(find.byType(AppBar), findsNothing);
-    expect(find.text(t.schedule.title), findsNothing);
-    expect(find.byTooltip(t.navigation.university_scheduling), findsNothing);
-    expect(find.byKey(const ValueKey('schedule-mode-true')), findsNothing);
-    expect(find.byKey(const ValueKey('schedule-mode-false')), findsNothing);
-    expect(find.byTooltip(t.glass_ui.previous_week), findsNothing);
-    expect(find.byTooltip(t.glass_ui.next_week), findsNothing);
-    expect(find.widgetWithText(TextButton, t.glass_ui.today), findsNothing);
-    expect(find.byType(CalendarDatePicker), findsNothing);
-    expect(find.byType(ChoiceChip), findsNWidgets(2));
-    final fullWeek = find.byKey(const ValueKey('schedule-week-cards-false'));
-    final cards = find.byKey(const ValueKey('schedule-week-cards-true'));
-    final firstDay = find.byKey(const ValueKey('schedule-day-6'));
-    expect(tester.getTopLeft(fullWeek).dy, lessThanOrEqualTo(32));
-    expect(
-      tester.getTopLeft(firstDay).dy - tester.getBottomLeft(fullWeek).dy,
-      lessThanOrEqualTo(32),
-    );
-    await tester.tap(cards);
-    await tester.pumpAndSettle();
-    expect(tester.widget<ChoiceChip>(cards).selected, isTrue);
-    await tester.tap(fullWeek);
-    await tester.pumpAndSettle();
-    expect(tester.widget<ChoiceChip>(fullWeek).selected, isTrue);
-    expect(tester.takeException(), isNull);
-    await tester.pumpWidget(const SizedBox.shrink());
-  });
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(AppBar), findsNothing);
+      expect(find.byType(BackButton), findsNothing);
+      expect(find.text(t.schedule.title), findsNothing);
+      expect(find.byTooltip(t.navigation.university_scheduling), findsNothing);
+      expect(find.byKey(const ValueKey('schedule-mode-true')), findsNothing);
+      expect(find.byKey(const ValueKey('schedule-mode-false')), findsNothing);
+      expect(find.byTooltip(t.glass_ui.previous_week), findsNothing);
+      expect(find.byTooltip(t.glass_ui.next_week), findsNothing);
+      expect(find.widgetWithText(TextButton, t.glass_ui.today), findsNothing);
+      expect(find.byType(CalendarDatePicker), findsNothing);
+      expect(find.byType(ChoiceChip), findsNWidgets(2));
+      final fullWeek = find.byKey(const ValueKey('schedule-week-cards-false'));
+      final cards = find.byKey(const ValueKey('schedule-week-cards-true'));
+      final firstDay = find.byKey(const ValueKey('schedule-day-6'));
+      expect(
+        tester.getTopLeft(fullWeek).dy -
+            tester.getTopLeft(find.byType(HorusScheduleView)).dy,
+        lessThanOrEqualTo(32),
+      );
+      expect(
+        tester.getTopLeft(firstDay).dy - tester.getBottomLeft(fullWeek).dy,
+        lessThanOrEqualTo(32),
+      );
+      expect(find.byKey(const ValueKey('schedule-period-label')), findsNothing);
+      await tester.tap(cards);
+      await tester.pumpAndSettle();
+      expect(tester.widget<ChoiceChip>(cards).selected, isTrue);
+      await tester.tap(fullWeek);
+      await tester.pumpAndSettle();
+      expect(tester.widget<ChoiceChip>(fullWeek).selected, isTrue);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
 }

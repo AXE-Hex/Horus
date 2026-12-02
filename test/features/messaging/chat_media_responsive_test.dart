@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -77,21 +78,33 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.byTooltip(t.messaging.media.attach));
         await tester.pumpAndSettle();
-        expect(find.text(t.messaging.media.preview), findsOneWidget);
-        expect(find.text(t.messaging.media.images), findsOneWidget);
-        expect(find.text(t.messaging.media.videos), findsOneWidget);
-        expect(find.text(t.messaging.media.record_voice), findsOneWidget);
-        final send = find.widgetWithText(FilledButton, t.academic.send_message);
-        expect(send, findsOneWidget);
+        final choices = [
+          t.messaging.media.document,
+          t.messaging.media.photos_videos,
+          t.messaging.media.camera,
+          t.messaging.media.audio,
+          t.messaging.media.contact,
+          t.messaging.media.poll,
+          t.messaging.media.event,
+          t.messaging.media.new_sticker,
+        ];
+        for (final label in choices) {
+          expect(find.text(label), findsOneWidget);
+        }
+        expect(find.byType(MenuItemButton), findsNWidgets(8));
+        expect(find.text(t.messaging.media.record_voice), findsNothing);
         expect(
-          tester.widget<FilledButton>(send).onPressed,
-          isNull,
-          reason: 'No implicit send before an explicit selection',
+          find.widgetWithText(FilledButton, t.academic.send_message),
+          findsNothing,
+          reason: 'No send or empty preview until selection',
         );
         expect(tester.takeException(), isNull);
-        await tester.tap(find.byTooltip(t.shared.close));
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
         await tester.pumpAndSettle();
-        expect(find.text(t.messaging.media.preview), findsNothing);
+        expect(
+          find.byKey(const ValueKey('chat-attach-document')),
+          findsNothing,
+        );
         expect(tester.takeException(), isNull);
       },
     );

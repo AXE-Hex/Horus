@@ -1,15 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
+import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:horus/features/enrollment/presentation/providers/advisor_provider.dart';
+import 'package:horus/features/enrollment/presentation/widgets/advisor_plans_sheet.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_button.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
+import 'package:horus/shared/widgets/horus_bottom_sheet.dart';
+import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 class AdvisorApprovalScreen extends ConsumerStatefulWidget {
@@ -27,13 +34,31 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
   Widget build(BuildContext context) {
     final isArabic = t.$meta.locale.languageCode == 'ar';
     final requestsAsync = ref.watch(advisorRequestsProvider);
+    final canAdvise = ref.watch(
+      authControllerProvider.select(
+        (auth) => auth.hasPermission(RolePermission.adviseStudents),
+      ),
+    );
+    final scope = ref.watch(authenticatedUiScopeProvider);
 
     final scaffoldBody = CustomScrollView(
       slivers: [
         SliverAppBar(
           pinned: true,
+          leading: BackButton(onPressed: () => context.backToHorus()),
           title: Text(t.enrollment.registration_requests),
           centerTitle: true,
+          actions: [
+            if (canAdvise)
+              IconButton(
+                tooltip: t.enrollment.assigned_students,
+                icon: const Icon(LucideIcons.users),
+                onPressed: () => showHorusBottomSheet<void>(
+                  context: context,
+                  builder: (_) => const AdvisorPlansSheet(),
+                ),
+              ),
+          ],
         ),
 
         SliverToBoxAdapter(
@@ -66,8 +91,12 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
               padding: const EdgeInsetsDirectional.fromSTEB(20, 8, 20, 24),
               sliver: SliverList(
                 delegate: SliverChildBuilderDelegate(
-                  (context, index) =>
-                      _buildRequestCard(context, filtered[index], isArabic),
+                  (context, index) => _buildRequestCard(
+                    context,
+                    filtered[index],
+                    isArabic,
+                    scope,
+                  ),
                   childCount: filtered.length,
                 ),
               ),
@@ -107,10 +136,12 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
     BuildContext context,
     RegistrationRequest request,
     bool isArabic,
+    AuthenticatedUiScope scope,
   ) {
     final statusColor = _statusColor(context, request.status);
     final studentName = request.studentProfile?.fullName ?? '—';
     final studentIdNum = request.studentProfile?.studentNumber ?? '';
+    final reviewedAt = request.reviewedAt;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
@@ -142,7 +173,10 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
                   ),
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
-              Row(
+              Wrap(
+                spacing: 8,
+                runSpacing: 4,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Container(
                     padding: const EdgeInsets.symmetric(
@@ -155,7 +189,6 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
                     ),
                     child: Text(request.status.label(isArabic: isArabic)),
                   ),
-                  const SizedBox(width: 8),
                   Text(
                     request.semester,
                     style: Theme.of(context).textTheme.bodySmall,
@@ -198,6 +231,18 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
             }),
             const SizedBox(height: 12),
 
+            if (!request.isPending && reviewedAt != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Text(
+                  t.enrollment.request_reviewed_at(
+                    value: DateFormat.yMMMd(
+                      Localizations.localeOf(context).toLanguageTag(),
+                    ).add_jm().format(reviewedAt.toLocal()),
+                  ),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+              ),
             if (request.advisorNotes != null &&
                 request.advisorNotes!.isNotEmpty)
               Container(
@@ -216,75 +261,14 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
                 ),
               ),
 
-            if (request.isPending) _buildActionButtons(request),
+            if (request.isPending)
+              _ReviewActions(
+                key: ValueKey((scope, request.id)),
+                requestId: request.id,
+              ),
           ],
         ),
       ),
-    );
-  }
-
-  Widget _buildActionButtons(RegistrationRequest request) {
-    final notesController = TextEditingController();
-
-    return Column(
-      children: [
-        TextField(
-          controller: notesController,
-          decoration: InputDecoration(hintText: t.enrollment.notes_optional),
-          maxLines: 2,
-        ),
-        const SizedBox(height: 10),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final buttons = [
-              AppButton(
-                expandToFill: constraints.maxWidth < 440,
-                variant: AppButtonVariant.destructive,
-                icon: const Icon(LucideIcons.x, size: 16),
-                text: t.enrollment.reject,
-                onPressed: () async {
-                  await ref
-                      .read(advisorRequestsProvider.notifier)
-                      .reject(request.id, notes: notesController.text.trim());
-                  if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text(t.enrollment.request_rejected)),
-                  );
-                },
-              ),
-              AppButton(
-                expandToFill: constraints.maxWidth < 440,
-                variant: AppButtonVariant.primary,
-                icon: const Icon(LucideIcons.check, size: 16),
-                text: t.enrollment.approve,
-                onPressed: () async {
-                  await ref
-                      .read(advisorRequestsProvider.notifier)
-                      .approve(request.id, notes: notesController.text.trim());
-                  if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(
-                      content: Text(t.enrollment.approved_courses_registered),
-                    ),
-                  );
-                },
-              ),
-            ];
-            if (constraints.maxWidth < 440) {
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final button in buttons) ...[
-                    button,
-                    const SizedBox(height: 8),
-                  ],
-                ],
-              );
-            }
-            return Wrap(spacing: 12, runSpacing: 8, children: buttons);
-          },
-        ),
-      ],
     );
   }
 
@@ -320,5 +304,97 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
       default:
         return LucideIcons.info;
     }
+  }
+}
+
+class _ReviewActions extends ConsumerStatefulWidget {
+  const _ReviewActions({required super.key, required this.requestId});
+
+  final String requestId;
+
+  @override
+  ConsumerState<_ReviewActions> createState() => _ReviewActionsState();
+}
+
+class _ReviewActionsState extends ConsumerState<_ReviewActions> {
+  String _notes = '';
+  RegistrationStatus? _submitting;
+
+  Future<void> _submit(RegistrationStatus decision) async {
+    if (_submitting != null) return;
+    final scope = ref.read(authenticatedUiScopeProvider);
+    final messenger = ScaffoldMessenger.of(context);
+    final notifier = ref.read(advisorRequestsProvider.notifier);
+    final approved = decision == RegistrationStatus.approved;
+    setState(() => _submitting = decision);
+    try {
+      final notes = _notes.trim();
+      final review = approved ? notifier.approve : notifier.reject;
+      await review(widget.requestId, notes: notes.isEmpty ? null : notes);
+      if (!mounted || ref.read(authenticatedUiScopeProvider) != scope) return;
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            approved ? t.enrollment.approved_1 : t.enrollment.request_rejected,
+          ),
+        ),
+      );
+    } catch (error) {
+      if (!mounted || ref.read(authenticatedUiScopeProvider) != scope) return;
+      messenger.showSnackBar(
+        SnackBar(content: Text(AppErrorMapper.safeMessage(error))),
+      );
+    } finally {
+      if (mounted) setState(() => _submitting = null);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        TextField(
+          enabled: _submitting == null,
+          onChanged: (value) => _notes = value,
+          decoration: InputDecoration(labelText: t.enrollment.notes_optional),
+          maxLines: 2,
+        ),
+        const SizedBox(height: 10),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final compact = constraints.maxWidth < 440;
+            final buttons = [
+              AppButton(
+                expandToFill: compact,
+                variant: AppButtonVariant.destructive,
+                icon: const Icon(LucideIcons.x, size: 16),
+                text: t.enrollment.reject,
+                isLoading: _submitting == RegistrationStatus.rejected,
+                onPressed: _submitting == null
+                    ? () => _submit(RegistrationStatus.rejected)
+                    : null,
+              ),
+              AppButton(
+                expandToFill: compact,
+                variant: AppButtonVariant.primary,
+                icon: const Icon(LucideIcons.check, size: 16),
+                text: t.enrollment.approve,
+                isLoading: _submitting == RegistrationStatus.approved,
+                onPressed: _submitting == null
+                    ? () => _submit(RegistrationStatus.approved)
+                    : null,
+              ),
+            ];
+            return compact
+                ? Column(
+                    spacing: 8,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: buttons,
+                  )
+                : Wrap(spacing: 12, runSpacing: 8, children: buttons);
+          },
+        ),
+      ],
+    );
   }
 }

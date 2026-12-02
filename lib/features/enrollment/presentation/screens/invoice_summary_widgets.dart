@@ -76,7 +76,7 @@ class _FinancialSummaryCard extends ConsumerWidget {
             ),
             const SizedBox(height: AppSpacing.xxl),
             Text(
-              _formatAmount(summary.totalBalance),
+              formatInvoiceAmount(summary.totalBalance),
               style: theme.textTheme.headlineMedium?.copyWith(
                 color: summary.totalBalance > 0
                     ? semantic?.danger ?? theme.colorScheme.error
@@ -103,7 +103,7 @@ class _FinancialSummaryCard extends ConsumerWidget {
                     _MiniStat(
                       width: itemWidth,
                       label: t.enrollment.paid,
-                      value: _formatAmount(summary.paidTotal),
+                      value: formatInvoiceAmount(summary.paidTotal),
                       color: semantic?.success ?? theme.colorScheme.primary,
                     ),
                     _MiniStat(
@@ -182,7 +182,3 @@ class _MiniStat extends StatelessWidget {
     ),
   );
 }
-
-String _formatAmount(double amount) => t.ui.formats.invoice_amount(
-  value: (NumberFormat('#,##0', 'en').format(amount)).toString(),
-);

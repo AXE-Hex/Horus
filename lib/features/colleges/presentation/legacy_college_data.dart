@@ -52,7 +52,5 @@ final legacyCollegeDepartmentsProvider =
     FutureProvider.family<List<DepartmentModel>, String>((ref, key) async {
       final college = await ref.watch(legacyCollegeProvider(key).future);
       if (college == null) return const [];
-      return ref
-          .watch(institutionalRepositoryProvider)
-          .getDepartments(collegeId: college.id);
+      return ref.watch(collegeDepartmentsProvider(college.id).future);
     });

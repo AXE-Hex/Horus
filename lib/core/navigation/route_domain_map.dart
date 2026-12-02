@@ -50,6 +50,7 @@ const Map<String, HorusPrimaryDestination?> currentRouteDomains = {
   '/manage-groups': HorusPrimaryDestination.courses,
   '/manage-tas': HorusPrimaryDestination.courses,
   '/notifications': HorusPrimaryDestination.more,
+  '/my-access': HorusPrimaryDestination.more,
   '/payment': HorusPrimaryDestination.university,
   '/privacy-policy': HorusPrimaryDestination.more,
   '/professor-chat': HorusPrimaryDestination.messages,

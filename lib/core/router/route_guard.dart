@@ -114,6 +114,7 @@ const Map<String, Set<RolePermission>> routeCapabilities = {
   '/create-post': {RolePermission.createPost},
   '/forums': {RolePermission.accessForums},
   '/settings': {RolePermission.editOwnProfile},
+  '/my-access': {},
   '/profile': {RolePermission.editOwnProfile},
   '/change-password': {RolePermission.editOwnProfile},
   '/about': {RolePermission.viewProfile},
@@ -142,6 +143,7 @@ Set<RolePermission>? requiredCapabilitiesForRoute(String path) =>
 bool canAccessRoute(String path, Set<String> permissionCodes) {
   // These routes need the live identity, not permission codes alone.
   if (const {
+    '/my-access',
     '/digital-id',
     '/specialization-projects',
     '/support',
@@ -160,6 +162,7 @@ bool canAccessRouteForState(String path, AuthState authState) {
   if (!authState.hasRole) return false;
   if (path == '/support') return true;
   if (authState.isGuestOnly) return false;
+  if (path == '/my-access') return true;
   if (path == '/digital-id') {
     final profile = authState.profile!;
     return authState.hasPermission(RolePermission.viewProfile) &&

@@ -18,7 +18,7 @@ import 'package:horus/core/router/routes/onboarding_routes.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/colleges/presentation/catalog/academic_artwork.dart';
-import 'package:horus/features/colleges/presentation/catalog/academic_catalog.dart';
+import 'package:horus/features/colleges/colleges.dart';
 import 'package:horus/features/colleges/presentation/catalog/academic_catalog_screens.dart';
 import 'package:horus/features/colleges/presentation/catalog/academic_catalog_widgets.dart';
 import 'package:horus/features/colleges/presentation/legacy_college_data.dart';
@@ -345,7 +345,7 @@ void main() {
     await _pump(
       tester,
       academicProgramsLocation('ai'),
-      identity: const AuthState(),
+      identity: AuthState(),
       load: () async {
         calls++;
         return _catalog;

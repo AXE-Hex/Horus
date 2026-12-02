@@ -1,3 +1,5 @@
+import 'package:horus/shared/widgets/horus_brand_logo.dart';
+import 'package:horus/shared/widgets/horus_reference_surface.dart';
 import 'package:flutter/material.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_colors.dart';
@@ -84,157 +86,162 @@ class _HorusSidebarState extends State<HorusSidebar> {
       duration: duration,
       curve: Curves.easeOutCubic,
       width: _expanded ? 208 : 76,
-      child: Material(
-        color: Theme.of(context).brightness == Brightness.dark
-            ? AppColors.darkBackground
-            : AppColors.white,
-        child: SafeArea(
-          child: Column(
-            children: [
-              if (widget.showBrand)
-                Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: Image.asset(
-                    Theme.of(context).brightness == Brightness.dark
-                        ? 'assets/images/Logo_dark.png'
-                        : 'assets/images/Logo_light.png',
-                    width: _expanded ? 144 : 60,
-                    height: 56,
-                    fit: BoxFit.contain,
-                    semanticLabel: t.ui.welcome.horus_university_egypt,
+      child: HorusReferenceSurface(
+        child: Material(
+          color: AppColors.transparent,
+          child: SafeArea(
+            child: Column(
+              children: [
+                if (widget.showBrand)
+                  Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: HorusBrandLogo(
+                      width: _expanded ? 144 : 60,
+                      height: 56,
+                    ),
                   ),
-                ),
-              if (widget.showBrand)
-                IconButton(
-                  tooltip: _expanded
-                      ? t.navigation.collapse
-                      : t.navigation.expand,
-                  onPressed: _toggleExpanded,
-                  icon: Icon(
-                    _expanded ? Icons.menu_open_rounded : Icons.menu_rounded,
+                if (widget.showBrand)
+                  IconButton(
+                    tooltip: _expanded
+                        ? t.navigation.collapse
+                        : t.navigation.expand,
+                    onPressed: _toggleExpanded,
+                    icon: Icon(
+                      _expanded ? Icons.menu_open_rounded : Icons.menu_rounded,
+                    ),
                   ),
-                ),
-              const SizedBox(height: 12),
-              Expanded(
-                child: ListView(
-                  controller: _scroll,
-                  primary: false,
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  children: [
-                    for (
-                      var index = 0;
-                      index < widget.destinations.length;
-                      index++
-                    )
-                      if (index != profileIndex) ...[
-                        if (widget.destinations[index].route == '/university' &&
-                            children.isNotEmpty)
-                          Flex(
-                            direction: _expanded
-                                ? Axis.horizontal
-                                : Axis.vertical,
-                            children: [
-                              if (_expanded)
-                                Expanded(
-                                  child: _tile(
+                const SizedBox(height: 12),
+                Expanded(
+                  child: ListView(
+                    controller: _scroll,
+                    primary: false,
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    children: [
+                      for (
+                        var index = 0;
+                        index < widget.destinations.length;
+                        index++
+                      )
+                        if (index != profileIndex) ...[
+                          if (widget.destinations[index].route ==
+                                  '/university' &&
+                              children.isNotEmpty)
+                            Flex(
+                              direction: _expanded
+                                  ? Axis.horizontal
+                                  : Axis.vertical,
+                              children: [
+                                if (_expanded)
+                                  Expanded(
+                                    child: _tile(
+                                      widget.destinations[index],
+                                      index == widget.selectedIndex &&
+                                          !_nestedSelected,
+                                      () => widget.onSelected(index),
+                                    ),
+                                  )
+                                else
+                                  _tile(
                                     widget.destinations[index],
                                     index == widget.selectedIndex &&
                                         !_nestedSelected,
                                     () => widget.onSelected(index),
                                   ),
-                                )
-                              else
-                                _tile(
-                                  widget.destinations[index],
-                                  index == widget.selectedIndex &&
-                                      !_nestedSelected,
-                                  () => widget.onSelected(index),
-                                ),
-                              IconButton(
-                                key: const ValueKey('dashboard-disclosure'),
-                                tooltip: _dashboardExpanded
-                                    ? t.navigation.collapseDashboard
-                                    : t.navigation.expandDashboard,
-                                constraints: const BoxConstraints(
-                                  minWidth: 32,
-                                  minHeight: 48,
-                                ),
-                                padding: EdgeInsets.zero,
-                                onPressed: () => setState(() {
-                                  if (!_expanded) {
-                                    _expanded = true;
-                                    _dashboardExpanded = true;
-                                  } else {
-                                    _dashboardExpanded = !_dashboardExpanded;
-                                  }
-                                }),
-                                icon: Icon(
-                                  _dashboardExpanded && _expanded
-                                      ? Icons.expand_less
-                                      : Icons.expand_more,
-                                  size: 18,
-                                ),
-                              ),
-                            ],
-                          )
-                        else
-                          _tile(
-                            widget.destinations[index],
-                            index == widget.selectedIndex && !_nestedSelected,
-                            () => widget.onSelected(index),
-                          ),
-                        if (widget.destinations[index].route == '/university')
-                          AnimatedSize(
-                            duration: duration,
-                            alignment: AlignmentDirectional.topStart,
-                            child: !_dashboardExpanded || !_expanded
-                                ? const SizedBox.shrink()
-                                : Padding(
-                                    padding: const EdgeInsetsDirectional.only(
-                                      start: 12,
-                                    ),
-                                    child: Column(
-                                      children: [
-                                        for (final entry in children)
-                                          _tile(
-                                            entry,
-                                            widget.currentRoute == entry.route,
-                                            () => widget.onDashboardSelected
-                                                ?.call(entry.route),
-                                            nested: true,
-                                          ),
-                                      ],
-                                    ),
+                                IconButton(
+                                  key: const ValueKey('dashboard-disclosure'),
+                                  tooltip: _dashboardExpanded
+                                      ? t.navigation.collapseDashboard
+                                      : t.navigation.expandDashboard,
+                                  constraints: const BoxConstraints(
+                                    minWidth: 32,
+                                    minHeight: 48,
                                   ),
-                          ),
-                        const SizedBox(height: 4),
-                      ],
-                  ],
-                ),
-              ),
-              if (!widget.showBrand)
-                IconButton(
-                  tooltip: _expanded
-                      ? t.navigation.collapse
-                      : t.navigation.expand,
-                  onPressed: _toggleExpanded,
-                  icon: Icon(
-                    _expanded ? Icons.menu_open_rounded : Icons.menu_rounded,
+                                  padding: EdgeInsets.zero,
+                                  onPressed: () => setState(() {
+                                    if (!_expanded) {
+                                      _expanded = true;
+                                      _dashboardExpanded = true;
+                                    } else {
+                                      _dashboardExpanded = !_dashboardExpanded;
+                                    }
+                                  }),
+                                  icon: Icon(
+                                    _dashboardExpanded && _expanded
+                                        ? Icons.expand_less
+                                        : Icons.expand_more,
+                                    size: 18,
+                                  ),
+                                ),
+                              ],
+                            )
+                          else
+                            _tile(
+                              widget.destinations[index],
+                              index == widget.selectedIndex && !_nestedSelected,
+                              () => widget.onSelected(index),
+                            ),
+                          if (widget.destinations[index].route == '/university')
+                            AnimatedSize(
+                              duration: duration,
+                              alignment: AlignmentDirectional.topStart,
+                              child: !_dashboardExpanded || !_expanded
+                                  ? const SizedBox.shrink()
+                                  : Padding(
+                                      padding: const EdgeInsetsDirectional.only(
+                                        start: 12,
+                                      ),
+                                      child: Column(
+                                        children: [
+                                          for (final entry in children)
+                                            _tile(
+                                              entry,
+                                              widget.currentRoute ==
+                                                  entry.route,
+                                              () => widget.onDashboardSelected
+                                                  ?.call(entry.route),
+                                              nested: true,
+                                            ),
+                                        ],
+                                      ),
+                                    ),
+                            ),
+                          const SizedBox(height: 4),
+                        ],
+                    ],
                   ),
                 ),
-              if (profileIndex >= 0)
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
-                  child:
-                      widget.profileBuilder?.call(_expanded) ??
-                      _ProfileNavigationItem(
-                        destination: widget.destinations[profileIndex],
-                        selected: widget.selectedIndex == profileIndex,
-                        expanded: _expanded,
-                        onTap: () => widget.onSelected(profileIndex),
+                if (!widget.showBrand)
+                  IconButton(
+                    tooltip: _expanded
+                        ? t.navigation.collapse
+                        : t.navigation.expand,
+                    onPressed: _toggleExpanded,
+                    icon: Icon(
+                      _expanded ? Icons.menu_open_rounded : Icons.menu_rounded,
+                    ),
+                  ),
+                if (profileIndex >= 0)
+                  HorusReferenceSurface(
+                    waves: _expanded,
+                    child: Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        12,
+                        _expanded ? 48 : 8,
+                        12,
+                        12,
                       ),
-                ),
-            ],
+                      child:
+                          widget.profileBuilder?.call(_expanded) ??
+                          _ProfileNavigationItem(
+                            destination: widget.destinations[profileIndex],
+                            selected: widget.selectedIndex == profileIndex,
+                            expanded: _expanded,
+                            onTap: () => widget.onSelected(profileIndex),
+                          ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

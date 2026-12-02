@@ -44,39 +44,44 @@ final courseCatalogProvider = FutureProvider.family<CourseCatalogState, String>(
           .getStudentEnrollments(profileId, limit: 100);
       final courses = await coursesFuture;
       final enrollments = await enrollmentsFuture;
-      final enrolledIds = enrollments
-          .where(
-            (record) =>
-                record.status == EnrollmentStatus.approved ||
-                record.status == EnrollmentStatus.pending,
-          )
+      final activeEnrollments = enrollments.where(
+        (record) =>
+            record.status == EnrollmentStatus.approved ||
+            record.status == EnrollmentStatus.pending,
+      );
+      final enrolledIds = activeEnrollments
           .map((record) => record.courseId)
           .toSet();
       final workspaceIds = enrollments
           .where((record) => record.status == EnrollmentStatus.approved)
           .map((record) => record.courseId)
           .toSet();
+      final assignedCourses = <Course>[];
       if (canManageGrades) {
+        // The course owner is a valid teaching assignment even when the
+        // current semester has not been configured for the demo environment.
+        final owned = await academic.getCoursesByProfessor(profileId);
+        assignedCourses.addAll(owned);
         final semester = await ref.watch(currentSemesterProvider.future);
         if (semester != null) {
           final assigned = await academic.getCoursesForAssignedProfessor(
             profileId,
             semester.id,
           );
-          workspaceIds.addAll(assigned.map((course) => course.id));
+          assignedCourses.addAll(assigned);
         }
       }
       if (isTeachingAssistant) {
         final assigned = await academic.getCoursesForTeachingAssistant(
           profileId,
         );
-        workspaceIds.addAll(assigned.map((course) => course.id));
+        assignedCourses.addAll(assigned);
       }
       if (canManageCourses) {
         final profile = auth.profile;
         if (profile?.departmentId case final departmentId?) {
           final scoped = await academic.getCoursesByDepartment(departmentId);
-          workspaceIds.addAll(scoped.map((course) => course.id));
+          assignedCourses.addAll(scoped);
         }
         if (profile?.collegeId case final collegeId?) {
           if (auth.hasPermission(RolePermission.manageDepartments)) {
@@ -84,19 +89,28 @@ final courseCatalogProvider = FutureProvider.family<CourseCatalogState, String>(
               collegeId: collegeId,
             );
             for (final department in departments) {
-              final departmentId = department['id'] as String?;
-              if (departmentId != null) {
-                final scoped = await academic.getCoursesByDepartment(
-                  departmentId,
-                );
-                workspaceIds.addAll(scoped.map((course) => course.id));
-              }
+              final departmentId = department.id;
+              final scoped = await academic.getCoursesByDepartment(
+                departmentId,
+              );
+              assignedCourses.addAll(scoped);
             }
           }
         }
       }
+      final visibleCourses = {for (final course in courses) course.id: course};
+      for (final record in activeEnrollments) {
+        final course = record.course;
+        if (course != null && course.id == record.courseId) {
+          visibleCourses.putIfAbsent(course.id, () => course);
+        }
+      }
+      for (final course in assignedCourses) {
+        visibleCourses.putIfAbsent(course.id, () => course);
+        workspaceIds.add(course.id);
+      }
       return CourseCatalogState(
-        courses: courses,
+        courses: visibleCourses.values.toList(growable: false),
         enrolledCourseIds: enrolledIds,
         workspaceCourseIds: workspaceIds,
         showCatalog: true,
@@ -120,6 +134,7 @@ final courseCatalogProvider = FutureProvider.family<CourseCatalogState, String>(
       );
     }
     if (canManageGrades) {
+      assignedCourses.addAll(await academic.getCoursesByProfessor(profileId));
       final semester = await ref.watch(currentSemesterProvider.future);
       if (semester != null) {
         assignedCourses.addAll(
@@ -141,12 +156,10 @@ final courseCatalogProvider = FutureProvider.family<CourseCatalogState, String>(
         collegeId: managedCollegeId,
       );
       for (final department in departments) {
-        final departmentId = department['id'] as String?;
-        if (departmentId != null) {
-          assignedCourses.addAll(
-            await academic.getCoursesByDepartment(departmentId),
-          );
-        }
+        final departmentId = department.id;
+        assignedCourses.addAll(
+          await academic.getCoursesByDepartment(departmentId),
+        );
       }
     }
 

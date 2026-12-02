@@ -274,7 +274,7 @@ void main() {
       ]) {
         expect(permittedNotificationAction(invalid, identity('first')), isNull);
       }
-      expect(permittedNotificationAction('/feed', const AuthState()), isNull);
+      expect(permittedNotificationAction('/feed', AuthState()), isNull);
     },
   );
 }

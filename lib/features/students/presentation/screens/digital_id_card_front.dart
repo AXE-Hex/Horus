@@ -315,7 +315,7 @@ class _FrontCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: theme.secondaryColor.withValues(alpha: 0.15),
+        color: AppColors.navy950,
         borderRadius: BorderRadius.circular(
           theme.designStyle == DigitalIDDesignStyle.organic ? 20 : 8,
         ),
@@ -325,7 +325,7 @@ class _FrontCard extends StatelessWidget {
         studentData['specializationName']?.toString().toUpperCase() ?? '—',
         style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.outfit())
             .copyWith(
-              color: theme.secondaryColor,
+              color: AppColors.white,
               fontSize: 8,
               fontWeight: FontWeight.w900,
               letterSpacing: 1.2,

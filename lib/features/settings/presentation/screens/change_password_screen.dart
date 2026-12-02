@@ -26,15 +26,45 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
   bool _isLoading = false;
   bool _obscureNew = true;
   bool _obscureConfirm = true;
+  int _ownerRevision = 0;
+  late final ProviderSubscription<String?> _identitySubscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _identitySubscription = ref.listenManual(
+      authControllerProvider.select((actor) => actor.user?.id),
+      (previous, next) {
+        if (previous == next) return;
+        _ownerRevision++;
+        setState(() {
+          _newPasswordController.clear();
+          _confirmPasswordController.clear();
+          _isLoading = false;
+          _obscureNew = true;
+          _obscureConfirm = true;
+        });
+      },
+    );
+  }
 
   @override
   void dispose() {
+    _identitySubscription.close();
     _newPasswordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
   }
 
   Future<void> _changePassword() async {
+    if (_isLoading) return;
+    final ownerId = ref.read(authControllerProvider).user?.id;
+    if (ownerId == null) {
+      _showMessage(t.auth.password_policy.sign_in_again, isError: true);
+      return;
+    }
+    final ownerRevision = _ownerRevision;
+    final ownerRoute = ModalRoute.of(context);
     final newPass = _newPasswordController.text;
     final confirmPass = _confirmPasswordController.text;
 
@@ -55,14 +85,29 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
     try {
       await ref.read(authControllerProvider.notifier).updatePassword(newPass);
       if (!mounted) return;
+      if (!_ownsOperation(ownerId, ownerRevision) ||
+          ownerRoute?.isCurrent != true) {
+        return;
+      }
       _showMessage(t.settings.password_changed_successfully);
       context.backToHorus();
     } catch (error) {
+      if (!_ownsOperation(ownerId, ownerRevision) ||
+          ownerRoute?.isCurrent != true) {
+        return;
+      }
       _showMessage(_passwordFailureMessage(error), isError: true);
     } finally {
-      if (mounted) setState(() => _isLoading = false);
+      if (_ownsOperation(ownerId, ownerRevision)) {
+        setState(() => _isLoading = false);
+      }
     }
   }
+
+  bool _ownsOperation(String ownerId, int revision) =>
+      mounted &&
+      revision == _ownerRevision &&
+      ref.read(authControllerProvider).user?.id == ownerId;
 
   String _passwordFailureMessage(Object error) {
     final failure = AppErrorMapper.map(error);

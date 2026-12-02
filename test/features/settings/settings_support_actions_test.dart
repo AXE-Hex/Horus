@@ -14,7 +14,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class _SettingsTestAuth extends AuthController {
   @override
-  AuthState build() => const AuthState();
+  AuthState build() => AuthState();
 }
 
 class _SettingsReadyAuth extends AuthController {

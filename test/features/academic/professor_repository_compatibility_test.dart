@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 import 'package:horus/core/auth/roles.dart';
 import 'package:http/http.dart' as http;
@@ -16,35 +17,29 @@ http.Response response(http.Request request, String body, int status) =>
     );
 
 void main() {
-  test(
-    'TA candidate lookup requires the authenticated faculty filter',
-    () async {
-      final client = SupabaseClient(
-        'http://localhost:54321',
-        'test-public-key',
-        httpClient: MockClient((request) async {
-          expect(request.url.pathSegments.last, 'profile_directory');
-          expect(request.url.queryParameters['college_id'], 'eq.faculty-a');
-          expect(
-            request.url.queryParameters['role_codes'],
-            'cs.{"teaching_assistant"}',
-          );
-          return http.Response(
-            '[{"id":"assistant-1","full_name":"Faculty assistant"}]',
-            200,
-            request: request,
-            headers: {'content-type': 'application/json'},
-          );
-        }),
-      );
-      addTearDown(client.dispose);
-      final candidates = await ProfessorRepository(
-        client,
-      ).getAvailableTAs(collegeId: 'faculty-a');
-      expect(candidates.single.id, 'assistant-1');
-      expect(candidates.single.name, 'Faculty assistant');
-    },
-  );
+  test('TA candidate lookup requires the authenticated faculty filter', () async {
+    final client = SupabaseClient(
+      'http://localhost:54321',
+      'test-public-key',
+      httpClient: MockClient((request) async {
+        expect(request.url.pathSegments.last, 'profile_directory');
+        expect(request.url.queryParameters['college_id'], 'eq.faculty-a');
+        expect(request.url.queryParameters['role_codes'], 'cs.{"teaching_assistant"}');
+        return http.Response(
+          '[{"id":"assistant-1","full_name":"Faculty assistant"}]',
+          200,
+          request: request,
+          headers: {'content-type': 'application/json'},
+        );
+      }),
+    );
+    addTearDown(client.dispose);
+    final candidates = await ProfessorRepository(
+      client,
+    ).getAvailableTAs(collegeId: 'faculty-a');
+    expect(candidates.single.id, 'assistant-1');
+    expect(candidates.single.name, 'Faculty assistant');
+  });
 
   for (final denied in [true, false]) {
     test(
@@ -133,6 +128,46 @@ void main() {
     );
   }
 
+  test(
+    'profile denial crosses the repository as a safe typed failure',
+    () async {
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-public-key',
+        httpClient: MockClient(
+          (request) async => response(
+            request,
+            '{"code":"42501","message":"private profile policy diagnostics"}',
+            403,
+          ),
+        ),
+      );
+      addTearDown(client.dispose);
+      await expectLater(
+        ProfessorRepository(client).getFullProfessorProfile('professor-1'),
+        throwsA(
+          isA<AppException>()
+              .having((failure) => failure.kind, 'kind', AppErrorKind.forbidden)
+              .having(
+                (failure) => failure.cause,
+                'cause',
+                isA<PostgrestException>(),
+              )
+              .having(
+                (failure) => failure.message,
+                'safe message',
+                isNot(contains('private profile')),
+              )
+              .having(
+                (failure) => failure.toString(),
+                'safe diagnostics',
+                isNot(contains('private profile')),
+              ),
+        ),
+      );
+    },
+  );
+
   test('other professor details failures remain errors', () async {
     final client = SupabaseClient(
       'http://localhost:54321',
@@ -160,7 +195,24 @@ void main() {
     addTearDown(client.dispose);
     await expectLater(
       ProfessorRepository(client).getFullProfessorProfile('professor-1'),
-      throwsA(isA<PostgrestException>()),
+      throwsA(
+        isA<AppException>()
+            .having((failure) => failure.kind, 'kind', AppErrorKind.unknown)
+            .having(
+              (failure) => failure.cause,
+              'preserved SQL failure',
+              isA<PostgrestException>().having(
+                (cause) => cause.code,
+                'SQLSTATE',
+                '42703',
+              ),
+            )
+            .having(
+              (failure) => failure.message,
+              'safe message',
+              isNot(contains('invalid projection')),
+            ),
+      ),
     );
   });
 }

@@ -71,6 +71,7 @@ dev_dependencies:
   custom_lint: ^0.8.1
   riverpod_lint: ^3.1.0
   slang_build_runner: ^4.12.1
+  video_player_platform_interface: 6.7.0
 
 flutter:
   uses-material-design: true
@@ -89,6 +90,10 @@ flutter:
     - assets/images/programs/ENG/
     - assets/fonts/
   fonts:
+    - family: NotoSansSC
+      fonts:
+        - asset: assets/fonts/NotoSansSC-Regular.ttf
+          weight: 400
     - family: Cairo
       fonts:
         - asset: assets/fonts/Cairo-ExtraLight.ttf

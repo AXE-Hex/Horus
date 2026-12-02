@@ -103,6 +103,31 @@ Future<void> _flush(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('same-frame repeated open creates one request and route', (
+    tester,
+  ) async {
+    final backend = _Backend()..pendingOpen = Completer<void>();
+    await _pump(tester, backend);
+    try {
+      final action = find.text(t.messaging.new_message);
+      await tester.tap(action);
+      await tester.tap(action);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      expect(backend.opens, 1);
+      backend.pendingOpen!.complete();
+      await _flush(tester);
+      expect(find.text('Opened thread-id'), findsOneWidget);
+      GoRouter.of(tester.element(find.text('Opened thread-id'))).pop();
+      await _flush(tester);
+      expect(find.text(t.messaging.new_message), findsOneWidget);
+      expect(find.text('Opened thread-id'), findsNothing);
+      expect(tester.takeException(), isNull);
+    } finally {
+      if (!backend.pendingOpen!.isCompleted) backend.pendingOpen!.complete();
+    }
+  });
   testWidgets(
     'directory profile denied by backend has no direct message action',
     (tester) async {

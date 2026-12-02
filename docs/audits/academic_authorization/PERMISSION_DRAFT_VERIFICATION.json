@@ -1,0 +1,59 @@
+{
+  "sql_suites": 38,
+  "sql_assertions": 1340,
+  "focused_definition": 17,
+  "focused_request": 19,
+  "concurrency": {
+    "scenarios": [
+      {
+        "case": "concurrent identical permission revision",
+        "lock_wait_observed": true,
+        "second_sqlstate": null,
+        "status": "PASS"
+      },
+      {
+        "case": "concurrent conflicting permission revision",
+        "lock_wait_observed": true,
+        "second_sqlstate": "40001",
+        "status": "PASS"
+      },
+      {
+        "case": "concurrent identical applicant submission",
+        "lock_wait_observed": true,
+        "second_sqlstate": null,
+        "status": "PASS"
+      },
+      {
+        "case": "concurrent competing withdrawals",
+        "lock_wait_observed": true,
+        "second_sqlstate": "40001",
+        "status": "PASS"
+      }
+    ],
+    "scratch_database_removed": true
+  },
+  "sources": [
+    {
+      "path": "supabase/migrations/20261111075844_h13_versioned_permission_definitions.sql",
+      "sha256": "e63c470294832b4679c5a4cc405ab876f7c06c37dba1dff19af9bb20d90e9630",
+      "bytes": 7197
+    },
+    {
+      "path": "supabase/migrations/20261111080046_h13_permission_request_draft_lifecycle.sql",
+      "sha256": "1bdb6e4166fe3926051fc96e1edfe3d67a4667f0f55e3fbf41569fc57292f120",
+      "bytes": 7494
+    },
+    {
+      "path": "supabase/tests/h13_permission_definition_revisions.test.sql",
+      "sha256": "706b99bd12799ab0b093109023b48395b0d1ae2afce7fbc986f4abb7d9331805",
+      "bytes": 5274
+    },
+    {
+      "path": "supabase/tests/h13_permission_request_lifecycle.test.sql",
+      "sha256": "2fe323ff7d68161967b95726275250162571a811ec7d58cba412c6fbbfc72d92",
+      "bytes": 6498
+    }
+  ],
+  "sql_results": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/permission-draft-batch/sql-final/results.json",
+  "concurrency_runner": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/permission-draft-batch/verify_concurrency.py"
+}

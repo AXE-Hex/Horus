@@ -1,7 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/error/app_error_mapper.dart';
+import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/data/db_row.dart';
+import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -42,34 +44,58 @@ class AdvisorRepository {
     }
   }
 
-  Future<void> approveRequest(String requestId, {String? notes}) async {
-    await _supabase
-        .from('registration_requests')
-        .update({
-          'status': 'approved',
-          'advisor_notes': notes,
-          'reviewed_at': DateTime.now().toIso8601String(),
-        })
-        .eq('id', requestId);
+  Future<void> approveRequest(String requestId, {String? notes}) =>
+      _reviewRequest(requestId, RegistrationStatus.approved, notes);
+
+  Future<void> rejectRequest(String requestId, {String? notes}) =>
+      _reviewRequest(requestId, RegistrationStatus.rejected, notes);
+
+  Future<void> _reviewRequest(
+    String requestId,
+    RegistrationStatus decision,
+    String? notes,
+  ) async {
+    final actorId = _supabase.auth.currentUser?.id;
+    if (actorId == null) {
+      throw const RegistrationAppException(
+        failure: RegistrationFailure.forbidden,
+        kind: AppErrorKind.unauthorized,
+        message: null,
+        code: 'REGISTRATION_REVIEW_SIGN_IN',
+      );
+    }
+
+    try {
+      final updated = await _supabase
+          .from('registration_requests')
+          .update({
+            'status': decision.name,
+            'advisor_notes': notes,
+            'reviewed_at': DateTime.now().toUtc().toIso8601String(),
+          })
+          .eq('id', requestId)
+          .eq('advisor_id', actorId)
+          .eq('status', RegistrationStatus.pending.name)
+          .select('id');
+      if (updated.isEmpty) {
+        throw const RegistrationAppException(
+          failure: RegistrationFailure.conflict,
+          kind: AppErrorKind.conflict,
+          message: null,
+          code: 'REGISTRATION_REVIEW_UNAVAILABLE',
+        );
+      }
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
   }
 
-  Future<void> rejectRequest(String requestId, {String? notes}) async {
-    await _supabase
-        .from('registration_requests')
-        .update({
-          'status': 'rejected',
-          'advisor_notes': notes,
-          'reviewed_at': DateTime.now().toIso8601String(),
-        })
-        .eq('id', requestId);
-  }
-
-  Future<List<AdvisorStudent>> getAdvisorStudents() async {
+  Future<List<AdvisorStudent>> getAdvisorStudents(String collegeId) async {
     try {
       final response = await _supabase.rpc(
         'get_advisor_directory',
         params: {
-          'p_college_id': null,
+          'p_college_id': collegeId,
           'p_assigned_to_me': true,
           'p_unassigned_only': false,
         },
@@ -77,6 +103,59 @@ class AdvisorRepository {
       return (response as List)
           .map((row) => AdvisorStudent.fromJson(Map<String, dynamic>.from(row)))
           .toList();
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
+  Future<List<ActionPlanItemRecord>> getAssignedActionPlan(
+    String studentId,
+  ) async {
+    try {
+      final response = await _supabase.rpc(
+        'get_assigned_advisor_action_plan',
+        params: {'p_student_id': studentId},
+      );
+      return (response as List)
+          .map(
+            (row) => ActionPlanItemRecord.fromJson(
+              Map<String, dynamic>.from(row as Map),
+            ),
+          )
+          .toList();
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
+  Future<void> saveAssignedPlanNote({
+    required String studentId,
+    required String itemId,
+    required int expectedRevision,
+    required String note,
+  }) async {
+    try {
+      await _supabase.rpc(
+        'save_assigned_advisor_plan_note',
+        params: {
+          'p_student_id': studentId,
+          'p_item_id': itemId,
+          'p_expected_revision': expectedRevision,
+          'p_note': note,
+        },
+      );
+    } on PostgrestException catch (error, stackTrace) {
+      if (error.code == 'PT409') {
+        Error.throwWithStackTrace(
+          const MappedAppException(
+            kind: AppErrorKind.conflict,
+            code: 'ADVISOR_PLAN_NOTE_CHANGED',
+            message: null,
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }

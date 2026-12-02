@@ -9,12 +9,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_theme.dart';
+import 'package:horus/features/onboarding/presentation/screens/language_screen.dart';
 import 'package:horus/features/settings/presentation/screens/settings_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class _EmptyAuthController extends AuthController {
   @override
-  AuthState build() => const AuthState();
+  AuthState build() => AuthState();
 }
 
 void main() {
@@ -109,5 +110,45 @@ void main() {
       );
       expect(scroll.size.width, lessThanOrEqualTo(width.toDouble()));
     });
+  }
+  for (final inSettings in [true, false]) {
+    testWidgets(
+      'Chinese is named in the language picker (settings: $inSettings)',
+      (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        await tester.runAsync(
+          () => LocaleSettings.setLocale(
+            AppLocale.en,
+            listenToDeviceLocale: false,
+          ),
+        );
+        await tester.pumpWidget(
+          TranslationProvider(
+            child: ProviderScope(
+              overrides: [
+                authControllerProvider.overrideWith(_EmptyAuthController.new),
+              ],
+              child: MaterialApp(
+                theme: AppTheme.lightTheme,
+                home: inSettings
+                    ? const SettingsScreen()
+                    : const LanguageScreen(),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        if (inSettings) {
+          await tester.tap(find.byKey(ValueKey(t.extracted.language_region)));
+          await tester.pumpAndSettle();
+          final appLanguage = find.text(t.extracted.app_language);
+          await tester.ensureVisible(appLanguage);
+          await tester.tap(appLanguage);
+          await tester.pumpAndSettle();
+        }
+        expect(find.text(t.ui.languages.chinese), findsOneWidget);
+        expect(find.text(t.ui.languages.german), findsOneWidget);
+      },
+    );
   }
 }

@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/constants/colleges_data.dart';
-import 'package:horus/features/colleges/presentation/catalog/academic_catalog.dart';
+import 'package:horus/features/colleges/colleges.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/features/institutional/institutional.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
@@ -51,7 +51,7 @@ class CollegeDepartmentsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isArabic = t.$meta.locale.languageCode == 'ar';
-    final repository = ref.watch(institutionalRepositoryProvider);
+    final departmentsAsync = ref.watch(collegeDepartmentsProvider(college.id));
     final catalog = ref.watch(academicCatalogProvider).asData?.value;
     final collegeTitle = isArabic ? college.nameAr : college.nameEn;
 
@@ -61,77 +61,65 @@ class CollegeDepartmentsScreen extends ConsumerWidget {
         title: Text(t.colleges.details.departments),
         leading: BackButton(onPressed: () => context.backToHorus()),
       ),
-      body: FutureBuilder<List<DepartmentModel>>(
-        future: repository.getDepartments(collegeId: college.id),
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return const HorusLoadingState();
-          }
-          if (snapshot.hasError) {
-            return HorusErrorState(
-              message: t.enrollment.error_loading,
-              onRetry: () => ref.invalidate(institutionalRepositoryProvider),
-            );
-          }
-          final departments = snapshot.data ?? const <DepartmentModel>[];
-          return CustomScrollView(
-            slivers: [
-              SliverPadding(
-                padding: const EdgeInsets.all(16),
-                sliver: SliverToBoxAdapter(
-                  child: AcademicCatalogHero(
-                    facultyId: college.id,
-                    title: collegeTitle,
-                    subtitle: t.colleges.details.departments,
-                  ),
+      body: departmentsAsync.when(
+        loading: () => const HorusLoadingState(),
+        error: (_, _) => HorusErrorState(
+          message: t.enrollment.error_loading,
+          onRetry: () => ref.invalidate(collegeDepartmentsProvider(college.id)),
+        ),
+        data: (departments) => CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.all(16),
+              sliver: SliverToBoxAdapter(
+                child: AcademicCatalogHero(
+                  facultyId: college.id,
+                  title: collegeTitle,
+                  subtitle: t.colleges.details.departments,
                 ),
               ),
-              if (departments.isEmpty)
-                SliverFillRemaining(
-                  hasScrollBody: false,
-                  child: HorusEmptyState(
-                    icon: LucideIcons.building,
-                    title: t.academic.no_data,
-                  ),
-                )
-              else
-                SliverPadding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 24),
-                  sliver: AcademicCardSliver(
-                    itemCount: departments.length,
-                    itemBuilder: (context, index) {
-                      final department = departments[index];
-                      final name = isArabic
-                          ? department.nameAr
-                          : department.nameEn;
-                      return AcademicEntityCard(
-                        entityId: catalog == null
-                            ? department.id
-                            : departmentArtworkId(
-                                    catalog,
-                                    college,
-                                    department,
-                                  ) ??
-                                  department.id,
-                        facultyId: department.collegeId,
-                        title: name,
-                        subtitle: department.code?.trim().isNotEmpty == true
-                            ? department.code!
-                            : t.academic_catalog.department,
-                        onTap: () => context.push(
-                          Uri(
-                            path: '/department-detail',
-                            queryParameters: {'departmentId': department.id},
-                          ).toString(),
-                          extra: {'department': department, 'color': color},
-                        ),
-                      );
-                    },
-                  ),
+            ),
+            if (departments.isEmpty)
+              SliverFillRemaining(
+                hasScrollBody: false,
+                child: HorusEmptyState(
+                  icon: LucideIcons.building,
+                  title: t.academic.no_data,
                 ),
-            ],
-          );
-        },
+              )
+            else
+              SliverPadding(
+                padding: const EdgeInsetsDirectional.fromSTEB(16, 0, 16, 24),
+                sliver: AcademicCardSliver(
+                  itemCount: departments.length,
+                  itemBuilder: (context, index) {
+                    final department = departments[index];
+                    final name = isArabic
+                        ? department.nameAr
+                        : department.nameEn;
+                    return AcademicEntityCard(
+                      entityId: catalog == null
+                          ? department.id
+                          : departmentArtworkId(catalog, college, department) ??
+                                department.id,
+                      facultyId: department.collegeId,
+                      title: name,
+                      subtitle: department.code?.trim().isNotEmpty == true
+                          ? department.code!
+                          : t.academic_catalog.department,
+                      onTap: () => context.push(
+                        Uri(
+                          path: '/department-detail',
+                          queryParameters: {'departmentId': department.id},
+                        ).toString(),
+                        extra: {'department': department, 'color': color},
+                      ),
+                    );
+                  },
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

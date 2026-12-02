@@ -1,3 +1,4 @@
+import 'package:horus/features/messaging/domain/chat_message_limits.dart';
 import 'chat_attachment.dart';
 
 /// Persisted user-initiated send intent, distinct from a draft or sent message.
@@ -54,7 +55,9 @@ class ChatPendingMessage {
   factory ChatPendingMessage.fromJson(Map<String, dynamic> row) {
     final content = row['content'] as String;
     final attempts = row['attempts'] as int;
-    if (content.trim().isEmpty || content.length > 10000 || attempts < 0) {
+    if (content.trim().isEmpty ||
+        content.length > ChatMessageLimits.textCharacters ||
+        attempts < 0) {
       throw const FormatException('Invalid pending message');
     }
     return ChatPendingMessage(

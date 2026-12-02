@@ -40,6 +40,7 @@ class _CollegePeoplePickerState extends ConsumerState<CollegePeoplePicker> {
   }
 
   Future<void> _open(DirectoryProfileModel person) async {
+    if (_opening != null) return;
     final identity = ref.read(authControllerProvider);
     setState(() {
       _opening = person.id;

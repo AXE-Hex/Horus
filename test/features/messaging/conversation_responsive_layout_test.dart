@@ -11,7 +11,7 @@ import 'package:horus/features/shared/data/models/shared_records.dart';
 
 class _EmptyAuthController extends AuthController {
   @override
-  AuthState build() => const AuthState();
+  AuthState build() => AuthState();
 }
 
 ConversationRecord _conversation() {

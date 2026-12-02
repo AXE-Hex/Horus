@@ -1,21 +1,35 @@
+import 'package:horus/features/academic/data/repositories/academic_repository.dart';
+import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
+import 'package:horus/features/academic/presentation/providers/student_attendance_provider.dart';
+import 'dart:async';
+import 'dart:convert';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:horus/features/academic/presentation/providers/staff_attendance_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/core/theme/app_theme.dart';
-import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
 import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
 import 'package:horus/features/academic/domain/course_material_audience.dart';
 import 'package:horus/features/academic/presentation/providers/course_workspace_provider.dart';
+import 'package:horus/features/academic/data/repositories/staff_attendance_repository.dart';
 import 'package:horus/features/academic/presentation/screens/course_workspace_screen.dart';
+import 'package:horus/features/academic/presentation/widgets/course_draft_folders_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/providers/course_catalog_provider.dart';
 import 'package:horus/features/academic/presentation/screens/courses_screen.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
-import 'package:supabase_flutter/supabase_flutter.dart' show User;
+import 'package:horus/features/shared/data/models/shared_records.dart';
+import 'package:horus/features/messaging/presentation/providers/conversation_provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show User, SupabaseClient, AuthClientOptions;
 
 class _FixtureMaterials implements CourseMaterialAudienceRepository {
   _FixtureMaterials({required this.hasFolders, this.writable = false});
@@ -322,13 +336,25 @@ class _FixtureAuth extends AuthController {
 
   final AuthState value;
 
+  void restoreCollege() => state = value;
+
+  void changeCollege() => state = _auth(
+    role: UserRole.professor,
+    collegeId: 'new-college',
+    permissionCodes: {RolePermission.manageAttendance.code},
+  );
+
   @override
   AuthState build() => value;
 
-  void signOutForTest() => state = const AuthState();
+  void signOutForTest() => state = AuthState();
 }
 
-AuthState _auth({bool managesMaterials = false}) {
+AuthState _auth({
+  UserRole role = UserRole.student,
+  String? collegeId,
+  Set<String>? permissionCodes,
+}) {
   final user = User(
     id: 'course-workspace-test-user',
     appMetadata: const {},
@@ -342,16 +368,15 @@ AuthState _auth({bool managesMaterials = false}) {
       id: user.id,
       email: 'courses@example.invalid',
       fullName: 'Course Test',
-      roles: [managesMaterials ? UserRole.professor : UserRole.student],
+      roles: [role],
+      collegeId: collegeId,
       isActive: true,
       createdAt: DateTime.utc(2026),
       updatedAt: DateTime.utc(2026),
     ),
-    permissionCodes: {
-      RolePermission.viewProfile.code,
-      RolePermission.enrollCourses.code,
-      if (managesMaterials) RolePermission.uploadMaterials.code,
-    },
+    permissionCodes:
+        permissionCodes ??
+        {RolePermission.viewProfile.code, RolePermission.enrollCourses.code},
   );
 }
 
@@ -368,11 +393,21 @@ Course _course() => Course(
 Future<void> _pumpWorkspace(
   WidgetTester tester, {
   AppLocale locale = AppLocale.en,
+  double textScale = 1,
   CourseWorkspaceSection section = CourseWorkspaceSection.overview,
   bool courseAllowed = true,
   bool hasMaterialFolders = false,
-  _FixtureMaterials? materials,
-  AcademicDraftFolderRepository? renameRepository,
+  _FixtureMaterials? directMaterials,
+  _FixtureAuth? identity,
+  StaffAttendanceRepository? attendanceRepository,
+  AcademicDraftFolderRepository? draftFolders,
+  Future<bool> Function(String)? canMessage,
+  AcademicRepository? studentRepository,
+  VoidCallback? onAttendanceLoad,
+  UserRole role = UserRole.student,
+  Set<String>? permissionCodes,
+  List<SharedFileRecord> materials = const [],
+  bool legacyDraftFixture = false,
 }) async {
   await tester.runAsync(
     () => LocaleSettings.setLocale(locale, listenToDeviceLocale: false),
@@ -390,12 +425,31 @@ Future<void> _pumpWorkspace(
         routes: [
           GoRoute(
             path: ':section',
-            builder: (context, state) => CourseWorkspaceScreen(
-              courseId: state.pathParameters['courseId']!,
-              section: CourseWorkspaceSectionX.parse(
-                state.pathParameters['section'],
-              ),
-            ),
+            builder: (context, state) {
+              final courseId = state.pathParameters['courseId']!;
+              if (legacyDraftFixture) {
+                return Scaffold(
+                  body: Consumer(
+                    builder: (context, ref, _) => TextButton(
+                      onPressed: () => showDialog<void>(
+                        context: context,
+                        builder: (_) => CourseDraftFoldersDialog(
+                          courseId: courseId,
+                          scope: ref.read(authenticatedUiScopeProvider),
+                        ),
+                      ),
+                      child: Text(t.course_workspace.draft_folders),
+                    ),
+                  ),
+                );
+              }
+              return CourseWorkspaceScreen(
+                courseId: courseId,
+                section: CourseWorkspaceSectionX.parse(
+                  state.pathParameters['section'],
+                ),
+              );
+            },
           ),
         ],
       ),
@@ -406,17 +460,15 @@ Future<void> _pumpWorkspace(
     TranslationProvider(
       child: ProviderScope(
         overrides: [
-          if (renameRepository != null)
-            academicDraftFolderRepositoryProvider.overrideWithValue(
-              renameRepository,
-            ),
           courseMaterialAudienceRepositoryProvider.overrideWithValue(
-            materials ?? _FixtureMaterials(hasFolders: hasMaterialFolders),
+            directMaterials ?? _FixtureMaterials(hasFolders: hasMaterialFolders),
           ),
           authControllerProvider.overrideWith(
-            () => _FixtureAuth(
-              _auth(managesMaterials: materials?.writable == true),
-            ),
+            () =>
+                identity ??
+                _FixtureAuth(
+                  _auth(role: role, permissionCodes: permissionCodes),
+                ),
           ),
           courseWorkspaceCourseProvider.overrideWith((ref, courseId) async {
             expect(courseId, 'course-123');
@@ -435,18 +487,60 @@ Future<void> _pumpWorkspace(
           }),
           courseWorkspaceMaterialsProvider.overrideWith((ref, courseId) async {
             expect(courseId, 'course-123');
-            return const [];
+            return materials;
           }),
           courseWorkspaceExamsProvider.overrideWith((ref, courseId) async {
             expect(courseId, 'course-123');
             return const [];
+          }),
+          if (studentRepository != null) ...[
+            academicRepositoryProvider.overrideWithValue(studentRepository),
+            studentAttendanceProvider.overrideWith(
+              (ref, query) async => const [],
+            ),
+          ],
+          if (draftFolders != null)
+            academicDraftFolderRepositoryProvider.overrideWithValue(
+              draftFolders,
+            ),
+          if (canMessage != null)
+            canMessageCollegeMemberProvider.overrideWith(
+              (ref, peerId) => canMessage(peerId),
+            ),
+          if (attendanceRepository != null)
+            staffAttendanceRepositoryProvider.overrideWithValue(
+              attendanceRepository,
+            ),
+          staffCourseAttendanceProvider.overrideWith((ref, query) async {
+            expect(query.courseId, 'course-123');
+            onAttendanceLoad?.call();
+            return const [
+              StaffAttendanceStudent(
+                studentId: 'student-123',
+                name: 'Test Student',
+                status: 'present',
+              ),
+            ];
           }),
         ],
         child: MaterialApp.router(
           theme: AppTheme.lightTheme,
           darkTheme: AppTheme.darkTheme,
           locale: locale.flutterLocale,
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
+          supportedLocales: AppLocaleUtils.supportedLocales,
           routerConfig: router,
+          builder: (context, child) => Directionality(
+            textDirection: locale == AppLocale.ar
+                ? TextDirection.rtl
+                : TextDirection.ltr,
+            child: MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(textScale)),
+              child: child!,
+            ),
+          ),
         ),
       ),
     ),
@@ -458,11 +552,17 @@ void main() {
   testWidgets('material filters use the current folder and background query', (
     tester,
   ) async {
+    tester.view.physicalSize = const Size(320, 760);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     final materials = _FixtureMaterials(hasFolders: true);
     await _pumpWorkspace(
       tester,
       section: CourseWorkspaceSection.materials,
-      materials: materials,
+      directMaterials: materials,
+      locale: AppLocale.ar,
+      textScale: 2,
     );
     await tester.tap(find.text('Handouts'));
     await tester.pumpAndSettle();
@@ -507,7 +607,12 @@ void main() {
     await _pumpWorkspace(
       tester,
       section: CourseWorkspaceSection.materials,
-      materials: materials,
+      directMaterials: materials,
+      role: UserRole.professor,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.uploadMaterials.code,
+      },
     );
     await tester.tap(find.text(t.course_workspace.new_folder));
     await tester.pumpAndSettle();
@@ -553,7 +658,12 @@ void main() {
       await _pumpWorkspace(
         tester,
         section: CourseWorkspaceSection.materials,
-        materials: materials,
+        directMaterials: materials,
+      role: UserRole.professor,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.uploadMaterials.code,
+      },
       );
       await tester.tap(find.text('Handouts'));
       await tester.pumpAndSettle();
@@ -583,6 +693,7 @@ void main() {
     },
   );
 
+
   testWidgets('direct upload is offered inside the selected writable folder', (
     tester,
   ) async {
@@ -590,7 +701,12 @@ void main() {
     await _pumpWorkspace(
       tester,
       section: CourseWorkspaceSection.materials,
-      materials: materials,
+      directMaterials: materials,
+      role: UserRole.professor,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.uploadMaterials.code,
+      },
     );
     expect(find.text(t.course_workspace.draft_folders), findsNothing);
     expect(find.text(t.course_workspace.new_folder), findsOneWidget);
@@ -621,8 +737,13 @@ void main() {
     await _pumpWorkspace(
       tester,
       section: CourseWorkspaceSection.materials,
-      materials: materials,
-      renameRepository: _FixtureFileRepository(materials),
+      directMaterials: materials,
+      role: UserRole.professor,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.uploadMaterials.code,
+      },
+      draftFolders: _FixtureFileRepository(materials),
     );
     await tester.tap(find.text('Handouts'));
     await tester.pumpAndSettle();
@@ -657,8 +778,15 @@ void main() {
     await _pumpWorkspace(
       tester,
       section: CourseWorkspaceSection.materials,
-      materials: materials,
-      renameRepository: _FixtureFileRepository(materials),
+      directMaterials: materials,
+      draftFolders: _FixtureFileRepository(materials),
+      role: UserRole.professor,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.uploadMaterials.code,
+      },
+      locale: AppLocale.ar,
+      textScale: 2,
     );
     await tester.tap(find.text('Handouts'));
     await tester.pumpAndSettle();
@@ -690,8 +818,13 @@ void main() {
     await _pumpWorkspace(
       tester,
       section: CourseWorkspaceSection.materials,
-      materials: materials,
-      renameRepository: repo,
+      directMaterials: materials,
+        role: UserRole.professor,
+        permissionCodes: {
+          RolePermission.viewProfile.code,
+          RolePermission.uploadMaterials.code,
+        },
+      draftFolders: repo,
     );
     await tester.tap(find.text('Handouts'));
     await tester.pumpAndSettle();
@@ -718,8 +851,13 @@ void main() {
       await _pumpWorkspace(
         tester,
         section: CourseWorkspaceSection.materials,
-        materials: materials,
-        renameRepository: _FixtureFileRepository(materials),
+        directMaterials: materials,
+        role: UserRole.professor,
+        permissionCodes: {
+          RolePermission.viewProfile.code,
+          RolePermission.uploadMaterials.code,
+        },
+        draftFolders: _FixtureFileRepository(materials),
       );
       await tester.tap(find.text('Handouts'));
       await tester.pumpAndSettle();
@@ -731,9 +869,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(materials.archived, isTrue);
       expect(find.text('Reading notes'), findsNothing);
-      await tester.tap(
-        find.byTooltip(t.course_workspace.draft_show_archive).hitTestable(),
-      );
+      await tester.tap(find.byTooltip(t.course_workspace.draft_show_archive).hitTestable());
       await tester.pumpAndSettle();
       expect(find.text('Reading notes'), findsOneWidget);
       await tester.tap(
@@ -755,8 +891,13 @@ void main() {
     await _pumpWorkspace(
       tester,
       section: CourseWorkspaceSection.materials,
-      materials: materials,
-      renameRepository: _FixtureFileRepository(materials),
+      directMaterials: materials,
+      role: UserRole.professor,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.uploadMaterials.code,
+      },
+      draftFolders: _FixtureFileRepository(materials),
     );
     await tester.tap(find.text('Handouts'));
     await tester.pumpAndSettle();
@@ -797,8 +938,13 @@ void main() {
     await _pumpWorkspace(
       tester,
       section: CourseWorkspaceSection.materials,
-      materials: materials,
-      renameRepository: _FixtureFileRepository(materials),
+      directMaterials: materials,
+      role: UserRole.professor,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.uploadMaterials.code,
+      },
+      draftFolders: _FixtureFileRepository(materials),
     );
     await tester.tap(find.text('Handouts'));
     await tester.pumpAndSettle();
@@ -826,7 +972,12 @@ void main() {
       await _pumpWorkspace(
         tester,
         section: CourseWorkspaceSection.materials,
-        materials: materials,
+        directMaterials: materials,
+        role: UserRole.professor,
+        permissionCodes: {
+          RolePermission.viewProfile.code,
+          RolePermission.uploadMaterials.code,
+        },
       );
       await tester.tap(find.text('Handouts'));
       await tester.pumpAndSettle();
@@ -870,8 +1021,13 @@ void main() {
       await _pumpWorkspace(
         tester,
         section: CourseWorkspaceSection.materials,
-        materials: materials,
-        renameRepository: _FixtureFileRepository(materials),
+        directMaterials: materials,
+        role: UserRole.professor,
+        permissionCodes: {
+          RolePermission.viewProfile.code,
+          RolePermission.uploadMaterials.code,
+        },
+        draftFolders: _FixtureFileRepository(materials),
       );
       await tester.tap(find.text('Handouts'));
       await tester.pumpAndSettle();
@@ -902,8 +1058,13 @@ void main() {
     await _pumpWorkspace(
       tester,
       section: CourseWorkspaceSection.materials,
-      materials: materials,
-      renameRepository: _FixtureFileRepository(materials),
+      directMaterials: materials,
+        role: UserRole.professor,
+        permissionCodes: {
+          RolePermission.viewProfile.code,
+          RolePermission.uploadMaterials.code,
+        },
+      draftFolders: _FixtureFileRepository(materials),
     );
     await tester.tap(find.text('Handouts'));
     await tester.pumpAndSettle();
@@ -978,6 +1139,896 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('draft organization fits Arabic at 320px and 200%', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 900);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final creates = <Map<String, dynamic>>[];
+    final fileRequests = <Map<String, dynamic>>[];
+    final renames = <Map<String, dynamic>>[];
+    final moves = <Map<String, dynamic>>[];
+    final copies = <Map<String, dynamic>>[];
+    final folderCopies = <Map<String, dynamic>>[];
+    String? copiedId;
+    var fileTitle = 'Fixture diagram';
+    var childName = 'Week 01';
+    var childParent = 'root';
+    var fileFolder = 'child';
+    final client = (await tester.runAsync(
+      () async => SupabaseClient(
+        'http://localhost:56321',
+        'test-key',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+        httpClient: MockClient((request) async {
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          expect(body['p_course_id'], 'course-123');
+          final endpoint = request.url.pathSegments.last;
+          final Object response;
+          if (endpoint == 'create_academic_draft_folder') {
+            creates.add(body);
+            response = 'child';
+          } else if (endpoint == 'rename_academic_draft_file') {
+            renames.add(body);
+            fileTitle = body['p_title'] as String;
+            return http.Response(
+              'null',
+              200,
+              request: request,
+              headers: {'content-type': 'application/json'},
+            );
+          } else if (endpoint == 'rename_academic_draft_folder') {
+            renames.add(body);
+            childName = body['p_name'] as String;
+            return http.Response(
+              'null',
+              200,
+              request: request,
+              headers: {'content-type': 'application/json'},
+            );
+          } else if (endpoint.startsWith('move_academic_draft_')) {
+            moves.add(body);
+            if (endpoint == 'move_academic_draft_file') {
+              fileFolder = body['p_destination_id'] as String;
+            } else {
+              expect(endpoint, 'move_academic_draft_folder');
+              childParent = body['p_destination_id'] as String;
+            }
+            return http.Response(
+              'null',
+              200,
+              request: request,
+              headers: {'content-type': 'application/json'},
+            );
+          } else if (endpoint == 'copy_academic_draft_file') {
+            copies.add(body);
+            if (copies.length == 1) {
+              return http.Response(
+                jsonEncode({'code': '503', 'message': 'Response uncertain'}),
+                503,
+                request: request,
+                headers: {'content-type': 'application/json'},
+              );
+            }
+            copiedId = body['p_copy_id'] as String;
+            response = copiedId!;
+          } else if (endpoint == 'copy_academic_draft_folder') {
+            folderCopies.add(body);
+            response = body['p_copy_id'] as String;
+          } else if (endpoint == 'list_academic_draft_files') {
+            fileRequests.add(body);
+            response = [
+              if (body['p_folder_id'] == fileFolder)
+                {'id': 'diagram', 'title': fileTitle},
+              if (body['p_folder_id'] == 'root' && copiedId != null)
+                {'id': copiedId!, 'title': fileTitle},
+            ];
+          } else {
+            expect(endpoint, 'list_academic_draft_folders');
+            response = body['p_parent_id'] == null
+                ? [
+                    {'id': 'root', 'name': 'Fixture lectures'},
+                    {'id': 'other', 'name': 'Other draft folder'},
+                  ]
+                : [
+                    if (creates.isNotEmpty &&
+                        body['p_parent_id'] == childParent)
+                      {'id': 'child', 'name': childName},
+                  ];
+          }
+          return http.Response(
+            jsonEncode(response),
+            200,
+            request: request,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      ),
+    ))!;
+    addTearDown(() => tester.runAsync(client.dispose));
+    await _pumpWorkspace(
+      tester,
+      locale: AppLocale.ar,
+      textScale: 2,
+      section: CourseWorkspaceSection.materials,
+      role: UserRole.teachingAssistant,
+      permissionCodes: {RolePermission.uploadMaterials.code},
+      draftFolders: AcademicDraftFolderRepository(client),
+      legacyDraftFixture: true,
+    );
+    await tester.tap(find.text(t.course_workspace.draft_folders));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Fixture lectures'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.new_folder));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextField).hitTestable(),
+      'Week 01',
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.widgetWithText(FilledButton, t.course_workspace.new_folder).last,
+    );
+    await tester.pumpAndSettle();
+    expect(creates.single, {
+      'p_course_id': 'course-123',
+      'p_parent_id': 'root',
+      'p_name': 'Week 01',
+    });
+    expect(find.text('Week 01'), findsOneWidget);
+    expect(fileRequests, isEmpty);
+
+    await tester.tap(find.text('Week 01'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.draft_files));
+    await tester.pumpAndSettle();
+    expect(fileRequests.single, {
+      'p_course_id': 'course-123',
+      'p_folder_id': 'child',
+      'p_offset': 0,
+      'p_limit': AcademicDraftFolderRepository.pageSize,
+    });
+    expect(find.text('Fixture diagram'), findsOneWidget);
+    expect(find.text(t.course_workspace.upload_draft_image), findsOneWidget);
+
+    await tester.tap(find.text(t.course_workspace.upload_draft_image));
+    await tester.pumpAndSettle();
+    expect(find.text(t.course_workspace.choose_draft_image), findsOneWidget);
+    final upload = tester.widget<FilledButton>(
+      find.widgetWithText(FilledButton, t.academic.upload),
+    );
+    expect(upload.onPressed, isNull);
+    await tester.tap(find.text(t.shared.cancel));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byTooltip(t.navigation.more).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.rename_draft).last);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextField).hitTestable(),
+      'New diagram title',
+    );
+    await tester.tap(
+      find.widgetWithText(FilledButton, t.course_workspace.rename_draft),
+    );
+    await tester.pumpAndSettle();
+    expect(renames.single['p_folder_id'], 'child');
+    expect(renames.single['p_expected_title'], 'Fixture diagram');
+    expect(find.text('New diagram title'), findsOneWidget);
+
+    await tester.tap(find.byTooltip(t.navigation.more).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.draft_move).last);
+    await tester.pumpAndSettle();
+    final moveHere = find.widgetWithText(
+      FilledButton,
+      t.course_workspace.draft_move_here,
+    );
+    expect(tester.widget<FilledButton>(moveHere).onPressed, isNull);
+    final picker = find.ancestor(
+      of: find.text(t.course_workspace.draft_move_destination),
+      matching: find.byType(AlertDialog),
+    );
+    Finder inPicker(Finder child) =>
+        find.descendant(of: picker, matching: child);
+    final destinationList = find.descendant(
+      of: inPicker(find.byType(ListView)),
+      matching: find.byType(Scrollable),
+    );
+    final otherFolder = inPicker(find.text('Other draft folder'));
+    await tester.scrollUntilVisible(
+      otherFolder,
+      100,
+      scrollable: destinationList,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(otherFolder.hitTestable());
+    await tester.pumpAndSettle();
+    await tester.tap(moveHere);
+    await tester.pumpAndSettle();
+    expect(moves.single, {
+      'p_course_id': 'course-123',
+      'p_file_id': 'diagram',
+      'p_expected_folder_id': 'child',
+      'p_destination_id': 'other',
+    });
+    expect(find.text('New diagram title'), findsNothing);
+
+    await tester.tap(find.text(t.shared.close).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(t.navigation.more).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.rename_draft).last);
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextField).hitTestable(),
+      'New folder name',
+    );
+    await tester.tap(
+      find.widgetWithText(FilledButton, t.course_workspace.rename_draft),
+    );
+    await tester.pumpAndSettle();
+    expect(renames.last['p_folder_id'], 'child');
+    expect(renames.last['p_expected_name'], 'Week 01');
+    expect(find.text('New folder name'), findsOneWidget);
+
+    await tester.tap(find.byTooltip(t.navigation.more).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.draft_move).last);
+    await tester.pumpAndSettle();
+    await tester.tap(inPicker(find.text('Fixture lectures')));
+    await tester.pumpAndSettle();
+    expect(inPicker(find.text('New folder name')), findsNothing);
+    expect(tester.widget<FilledButton>(moveHere).onPressed, isNull);
+    await tester.tap(inPicker(find.byTooltip(t.extracted.previous)));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      otherFolder,
+      100,
+      scrollable: destinationList,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(otherFolder.hitTestable());
+    await tester.pumpAndSettle();
+    await tester.tap(moveHere);
+    await tester.pumpAndSettle();
+    expect(moves.last, {
+      'p_course_id': 'course-123',
+      'p_folder_id': 'child',
+      'p_expected_parent_id': 'root',
+      'p_destination_id': 'other',
+    });
+    expect(find.text('New folder name'), findsOneWidget);
+
+    await tester.tap(find.text(t.course_workspace.draft_files));
+    await tester.pumpAndSettle();
+    expect(find.text('New diagram title'), findsOneWidget);
+
+    Future<void> copyToFixtureLectures() async {
+      final menu = find.byTooltip(t.navigation.more).last;
+      final fileList = find.descendant(
+        of: find.byType(ListView).last,
+        matching: find.byType(Scrollable),
+      );
+      await tester.scrollUntilVisible(menu, 100, scrollable: fileList);
+      await tester.pumpAndSettle();
+      await tester.tap(menu.hitTestable());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.course_workspace.draft_copy).last);
+      await tester.pumpAndSettle();
+      await tester.tap(inPicker(find.text('Fixture lectures')));
+      await tester.pumpAndSettle();
+      await tester.tap(
+        find.widgetWithText(FilledButton, t.course_workspace.draft_copy_here),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await copyToFixtureLectures();
+    expect(find.text(t.resource_errors.server), findsOneWidget);
+    await copyToFixtureLectures();
+    expect(copies.length, 2);
+    expect(copies.first, copies.last);
+    expect(copies.last['p_source_folder_id'], 'other');
+    expect(copies.last['p_destination_id'], 'root');
+    expect(find.text('New diagram title'), findsOneWidget);
+
+    await tester.tap(find.text(t.shared.close).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(t.navigation.more).last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.draft_copy_folder).last);
+    await tester.pumpAndSettle();
+    expect(inPicker(find.text('Other draft folder')), findsNothing);
+    await tester.tap(
+      find.widgetWithText(FilledButton, t.course_workspace.draft_copy_here),
+    );
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextField).hitTestable(),
+      'Organization copy',
+    );
+    await tester.tap(
+      find.widgetWithText(FilledButton, t.course_workspace.draft_copy_folder),
+    );
+    await tester.pumpAndSettle();
+    final folderRequest = folderCopies.single;
+    expect(folderRequest['p_source_id'], 'other');
+    expect(folderRequest['p_destination_id'], isNull);
+    expect(folderRequest['p_name'], 'Organization copy');
+    expect(find.text('Organization copy'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('bulk private archive and restore are reachable on narrow RTL', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 900);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final folders = <String, String>{'a': 'Folder A', 'b': 'Folder B'};
+    final files = <String, String>{'x': 'Drawing A', 'y': 'Drawing B'};
+    final archivedFolders = <String>{};
+    final archivedFiles = <String>{};
+    final writes = <Map<String, dynamic>>[];
+
+    final client = (await tester.runAsync(
+      () async => SupabaseClient(
+        'http://localhost:56321',
+        'test-key',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+        httpClient: MockClient((request) async {
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          expect(body['p_course_id'], 'course-123');
+          final endpoint = request.url.pathSegments.last;
+          final isFile = endpoint.contains('_files');
+          final entries = isFile ? files : folders;
+          final archive = isFile ? archivedFiles : archivedFolders;
+          final folderScope = body[isFile ? 'p_folder_id' : 'p_parent_id'];
+          final Object response;
+          if (endpoint.startsWith('set_academic_draft_')) {
+            expect(folderScope, isFile ? 'a' : null);
+            writes.add(body);
+            final ids = (body['p_ids'] as List).cast<String>();
+            if (body['p_archived'] == true) {
+              archive.addAll(ids);
+            } else {
+              archive.removeAll(ids);
+            }
+            response = ids.length;
+          } else {
+            expect(endpoint, startsWith('list_'));
+            final showArchived = endpoint.startsWith('list_archived');
+            response = [
+              for (final entry in entries.entries)
+                if ((isFile || folderScope == null) &&
+                    archive.contains(entry.key) == showArchived)
+                  {'id': entry.key, isFile ? 'title' : 'name': entry.value},
+            ];
+          }
+          return http.Response(
+            jsonEncode(response),
+            200,
+            request: request,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      ),
+    ))!;
+    addTearDown(() => tester.runAsync(client.dispose));
+    await _pumpWorkspace(
+      tester,
+      locale: AppLocale.ar,
+      textScale: 2,
+      section: CourseWorkspaceSection.materials,
+      role: UserRole.teachingAssistant,
+      permissionCodes: {RolePermission.uploadMaterials.code},
+      draftFolders: AcademicDraftFolderRepository(client),
+      legacyDraftFixture: true,
+    );
+    await tester.tap(find.text(t.course_workspace.draft_folders));
+    await tester.pumpAndSettle();
+
+    Finder inDialog(Finder target) =>
+        find.descendant(of: find.byType(AlertDialog).last, matching: target);
+    Future<void> tapTop(Finder target) async {
+      final scoped = inDialog(target);
+      await tester.ensureVisible(scoped);
+      await tester.pumpAndSettle();
+      await tester.tap(scoped.hitTestable());
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> archiveAndRestore(String first, String second) async {
+      await tapTop(find.byTooltip(t.course_workspace.draft_select_items));
+      final archiveButton = find.widgetWithText(
+        FilledButton,
+        t.course_workspace.draft_archive_selected,
+      );
+      expect(
+        tester.widget<FilledButton>(inDialog(archiveButton)).onPressed,
+        isNull,
+      );
+      await tapTop(find.widgetWithText(CheckboxListTile, first));
+      await tapTop(find.widgetWithText(CheckboxListTile, second));
+      await tapTop(archiveButton);
+      expect(inDialog(find.text(first)), findsNothing);
+      expect(inDialog(find.text(second)), findsNothing);
+      await tapTop(find.byTooltip(t.course_workspace.draft_show_archive));
+      await tapTop(find.widgetWithText(CheckboxListTile, first));
+      await tapTop(find.widgetWithText(CheckboxListTile, second));
+      await tapTop(
+        find.widgetWithText(
+          FilledButton,
+          t.course_workspace.draft_restore_selected,
+        ),
+      );
+      expect(
+        inDialog(find.text(t.course_workspace.draft_archive_empty)),
+        findsOneWidget,
+      );
+      await tapTop(find.byTooltip(t.course_workspace.draft_show_active));
+      expect(inDialog(find.text(first)), findsOneWidget);
+      expect(inDialog(find.text(second)), findsOneWidget);
+    }
+
+    await archiveAndRestore('Folder A', 'Folder B');
+    await tapTop(find.text('Folder A'));
+    await tapTop(find.text(t.course_workspace.draft_files));
+    await archiveAndRestore('Drawing A', 'Drawing B');
+    expect(writes.map((write) => write['p_ids']), [
+      ['a', 'b'],
+      ['a', 'b'],
+      ['x', 'y'],
+      ['x', 'y'],
+    ]);
+    expect(writes.map((write) => write['p_archived']), [
+      true,
+      false,
+      true,
+      false,
+    ]);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('material sizes distinguish bytes from missing metadata', (
+    tester,
+  ) async {
+    SharedFileRecord material(String id, int? bytes) => SharedFileRecord(
+      id: id,
+      uploaderId: 'staff',
+      title: id,
+      path: 'course-123/staff/$id.pdf',
+      fileType: SharedFileType.pdf,
+      fileSizeBytes: bytes,
+      downloadCount: 0,
+      isPublic: true,
+      createdAt: DateTime.utc(2026),
+      courseId: 'course-123',
+    );
+
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      materials: [
+        material('Small handout', 94),
+        material('Larger handout', 1536),
+        material('Imported handout', null),
+      ],
+    );
+    expect(find.text('Small handout'), findsOneWidget);
+    expect(find.textContaining('94 B'), findsOneWidget);
+    expect(find.textContaining('1.5 KiB'), findsOneWidget);
+    expect(find.text('Imported handout'), findsOneWidget);
+    expect(find.textContaining('0 KB'), findsNothing);
+  });
+
+  testWidgets(
+    'student course attendance shows separate same-day session times',
+    (tester) async {
+      final requestParams = <Map<String, dynamic>>[];
+      final client = (await tester.runAsync(
+        () async => SupabaseClient(
+          'http://localhost:56321',
+          'test-key',
+          authOptions: const AuthClientOptions(autoRefreshToken: false),
+          httpClient: MockClient((request) async {
+            expect(
+              request.url.pathSegments.last,
+              'list_my_attendance_session_marks',
+            );
+            requestParams.add(jsonDecode(request.body) as Map<String, dynamic>);
+            return http.Response(
+              jsonEncode([
+                {
+                  'id': 'first',
+                  'occurrence_date': '2026-11-16',
+                  'status': 'present',
+                  'start_time': '10:00:00',
+                  'end_time': '11:00:00',
+                },
+                {
+                  'id': 'second',
+                  'occurrence_date': '2026-11-16',
+                  'status': 'late',
+                  'start_time': '13:00:00',
+                  'end_time': '14:00:00',
+                },
+              ]),
+              200,
+              request: request,
+              headers: {'content-type': 'application/json'},
+            );
+          }),
+        ),
+      ))!;
+      addTearDown(() => tester.runAsync(client.dispose));
+      await _pumpWorkspace(
+        tester,
+        section: CourseWorkspaceSection.attendance,
+        permissionCodes: {
+          RolePermission.enrollCourses.code,
+          RolePermission.viewAttendance.code,
+        },
+        studentRepository: AcademicRepository(client),
+      );
+      expect(requestParams, isEmpty);
+      await tester.tap(find.text(t.course_workspace.scheduled_session));
+      await tester.pumpAndSettle();
+      expect(requestParams.single, {
+        'p_course_id': 'course-123',
+        'p_offset': 0,
+        'p_limit': 50,
+      });
+      expect(find.textContaining('10:00 AM'), findsOneWidget);
+      expect(find.textContaining('1:00 PM'), findsOneWidget);
+      expect(find.text(t.attendance.present), findsOneWidget);
+      expect(find.text(t.attendance.late), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  for (final (width, locale, scale) in [
+    (320.0, AppLocale.ar, 2.0),
+    (1024.0, AppLocale.en, 1.0),
+  ]) {
+    testWidgets('scheduled attendance targets the selected occurrence at $width', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 900);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final payloads = <Map<String, dynamic>>[];
+      final locationRequests = <String>[];
+      final recipients = <String>[];
+      final delayedLocation = Completer<void>();
+      final mock = MockClient((request) async {
+        if (request.method == 'GET') {
+          expect(request.url.path, '/rest/v1/schedules');
+          final query = request.url.queryParameters;
+          expect(query['select'], 'room,building,professor_id');
+          expect(query['course_id'], 'eq.course-123');
+          final sessionId = query['id'];
+          expect(sessionId, anyOf('eq.lab-a', 'eq.lab-b'));
+          locationRequests.add(sessionId!);
+          final firstLab = sessionId == 'eq.lab-a';
+          final shouldDelay = !firstLab && locale == AppLocale.en;
+          if (shouldDelay) await delayedLocation.future;
+          return http.Response(
+            firstLab
+                ? '[{"room":"Lab 03","building":"Science Building","professor_id":"assigned-professor"}]'
+                : shouldDelay
+                ? '[{"room":"Lab 04","building":"Science Building","professor_id":"other-professor"}]'
+                : '{"code":"42501","message":"forbidden"}',
+            firstLab || shouldDelay ? 200 : 403,
+            request: request,
+            headers: {'content-type': 'application/json'},
+          );
+        }
+        final parameters = jsonDecode(request.body) as Map<String, dynamic>;
+        final endpoint = request.url.pathSegments.last;
+        final rows = switch (endpoint) {
+          'list_staff_attendance_sessions' => [
+            {
+              'schedule_id': 'lab-a',
+              'schedule_type': 'lab',
+              'section_name': 'Academic Group',
+              'sub_section_name': 'B1',
+              'start_time': '10:00:00',
+              'end_time': '11:00:00',
+              'can_mark': true,
+            },
+            {
+              'schedule_id': 'lab-b',
+              'schedule_type': 'lab',
+              'section_name': 'Academic Group',
+              'sub_section_name': 'B2',
+              'start_time': '12:00:00',
+              'end_time': '13:00:00',
+              'can_mark': false,
+            },
+          ],
+          'list_staff_attendance_session_marks' => [
+            {
+              'student_id': 'synthetic-student',
+              'full_name': 'Synthetic Learner',
+              'full_name_ar': 'طالب تجريبي',
+              'status': payloads.isEmpty ? 'present' : 'late',
+              'revision': payloads.isEmpty ? 4 : 5,
+            },
+          ],
+          'save_staff_attendance_session_mark' => [
+            {'status': 'late', 'revision': 5},
+          ],
+          _ => throw StateError('Unexpected attendance endpoint: $endpoint'),
+        };
+        if (endpoint == 'save_staff_attendance_session_mark') {
+          payloads.add(parameters);
+        }
+        return http.Response(
+          jsonEncode(rows),
+          200,
+          request: request,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      });
+      final client = (await tester.runAsync(
+        () async => SupabaseClient(
+          'http://localhost:56321',
+          'test-key',
+          httpClient: mock,
+          authOptions: const AuthClientOptions(autoRefreshToken: false),
+        ),
+      ))!;
+      addTearDown(() => tester.runAsync(client.dispose));
+      await _pumpWorkspace(
+        tester,
+        locale: locale,
+        textScale: scale,
+        section: CourseWorkspaceSection.attendance,
+        role: UserRole.teachingAssistant,
+        permissionCodes: {
+          RolePermission.manageAttendance.code,
+          if (locale == AppLocale.en) RolePermission.accessMessaging.code,
+        },
+        canMessage: (peerId) async {
+          recipients.add(peerId);
+          return peerId == 'assigned-professor';
+        },
+        attendanceRepository: StaffAttendanceRepository(client),
+      );
+      await tester.tap(find.text(t.course_workspace.scheduled_session));
+      await tester.pumpAndSettle();
+      final picker = find.byKey(const ValueKey('attendance-session-picker'));
+      expect(picker, findsOneWidget);
+      expect(locationRequests, isEmpty);
+      final status = find.byType(DropdownButton<String>).last;
+      await tester.tap(picker);
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('B2').last);
+      await tester.pumpAndSettle();
+      expect(tester.widget<DropdownButton<String>>(status).onChanged, isNull);
+      expect(find.text('Lab 03 · Science Building'), findsNothing);
+      expect(find.text(t.course_workspace.session_not_started), findsOneWidget);
+      await tester.tap(picker);
+      await tester.pumpAndSettle();
+      await tester.tap(find.textContaining('B1').last);
+      await tester.pumpAndSettle();
+      expect(
+        find.text(locale == AppLocale.ar ? 'طالب تجريبي' : 'Synthetic Learner'),
+        findsOneWidget,
+      );
+      expect(find.text('Lab 03 · Science Building'), findsOneWidget);
+      expect(locationRequests, ['eq.lab-b', 'eq.lab-a']);
+      delayedLocation.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Lab 03 · Science Building'), findsOneWidget);
+      expect(find.text('Lab 04 · Science Building'), findsNothing);
+      expect(
+        recipients,
+        locale == AppLocale.en ? ['assigned-professor'] : isEmpty,
+      );
+      expect(
+        find.text(t.course_workspace.message_session_professor),
+        locale == AppLocale.en ? findsOneWidget : findsNothing,
+      );
+      await tester.ensureVisible(status);
+      await tester.pumpAndSettle();
+      await tester.tap(status.hitTestable());
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.attendance.late).last);
+      await tester.pumpAndSettle();
+      expect(payloads.single, {
+        'p_schedule_id': 'lab-a',
+        'p_occurrence_date': matches(RegExp(r'^\d{4}-\d{2}-\d{2}$')),
+        'p_student_id': 'synthetic-student',
+        'p_expected_revision': 4,
+        'p_status': 'late',
+      });
+      expect(tester.widget<DropdownButton<String>>(status).value, 'late');
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  for (final transition in ['none', 'college', 'roundtrip']) {
+    testWidgets('attendance menu belongs to $transition context', (
+      tester,
+    ) async {
+      var writes = 0;
+      final client = (await tester.runAsync(() async {
+        final client = SupabaseClient(
+          'http://localhost:56321',
+          'test-key',
+          authOptions: const AuthClientOptions(autoRefreshToken: false),
+          httpClient: MockClient((request) async {
+            expect(request.method, 'PATCH');
+            expect(request.url.path, endsWith('/attendance'));
+            expect(jsonDecode(request.body), {'status': 'absent'});
+            expect(request.url.queryParameters['status'], 'eq.present');
+            expect(request.url.queryParameters['select'], 'id');
+            writes++;
+            return http.Response(
+              '[{"id":"recorded-attendance"}]',
+              200,
+              request: request,
+              headers: {'content-type': 'application/json'},
+            );
+          }),
+        );
+        await client.auth.setInitialSession(
+          jsonEncode({
+            'access_token': 'test-token',
+            'token_type': 'bearer',
+            'user': {
+              'id': 'course-workspace-test-user',
+              'app_metadata': {},
+              'user_metadata': {},
+              'aud': 'authenticated',
+              'created_at': '2026-01-01T00:00:00Z',
+            },
+          }),
+        );
+        return client;
+      }))!;
+      addTearDown(() => tester.runAsync(client.dispose));
+      final identity = _FixtureAuth(
+        _auth(
+          role: UserRole.professor,
+          permissionCodes: {RolePermission.manageAttendance.code},
+        ),
+      );
+      await _pumpWorkspace(
+        tester,
+        section: CourseWorkspaceSection.attendance,
+        identity: identity,
+        attendanceRepository: StaffAttendanceRepository(client),
+      );
+      await tester.tap(find.byType(DropdownButton<String>));
+      await tester.pumpAndSettle();
+      if (transition != 'none') {
+        identity.changeCollege();
+        if (transition == 'roundtrip') identity.restoreCollege();
+        await tester.pumpAndSettle();
+      }
+      final oldOption = find.text(t.attendance.absent);
+      if (oldOption.evaluate().isNotEmpty) {
+        await tester.tap(oldOption.last);
+        await tester.runAsync(() async {
+          await Future<void>.delayed(Duration.zero);
+        });
+        await tester.pumpAndSettle();
+      }
+      expect(writes, transition == 'none' ? 1 : 0);
+      if (transition != 'none') {
+        expect(find.text(t.attendance.absent), findsNothing);
+        // A fresh, authorized menu must still submit through the real repository.
+        await tester.tap(find.byType(DropdownButton<String>));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(t.attendance.absent).last);
+        await tester.runAsync(() async {
+          await Future<void>.delayed(Duration.zero);
+        });
+        await tester.pumpAndSettle();
+        expect(writes, 1);
+      }
+      expect(tester.takeException(), isNull);
+    });
+  }
+  for (final (transition, statusCode) in [
+    for (final transition in ['none', 'college', 'roundtrip'])
+      for (final statusCode in [200, 403]) (transition, statusCode),
+  ]) {
+    final changeScope = transition != 'none';
+    testWidgets(
+      'attendance completion owns $transition context with HTTP $statusCode',
+      (tester) async {
+        final response = Completer<http.Response>();
+        final requestStarted = Completer<http.Request>();
+        final client = (await tester.runAsync(() async {
+          final client = SupabaseClient(
+            'http://localhost:56321',
+            'test-key',
+            authOptions: const AuthClientOptions(autoRefreshToken: false),
+            httpClient: MockClient((request) async {
+              expect(request.method, 'PATCH');
+              expect(request.url.path, endsWith('/attendance'));
+              expect(jsonDecode(request.body), {'status': 'absent'});
+              expect(request.url.queryParameters['status'], 'eq.present');
+              expect(request.url.queryParameters['select'], 'id');
+              requestStarted.complete(request);
+              return response.future;
+            }),
+          );
+          await client.auth.setInitialSession(
+            jsonEncode({
+              'access_token': 'test-token',
+              'token_type': 'bearer',
+              'user': {
+                'id': 'course-workspace-test-user',
+                'app_metadata': {},
+                'user_metadata': {},
+                'aud': 'authenticated',
+                'created_at': '2026-01-01T00:00:00Z',
+              },
+            }),
+          );
+          return client;
+        }))!;
+        addTearDown(() => tester.runAsync(client.dispose));
+        final identity = _FixtureAuth(
+          _auth(
+            role: UserRole.professor,
+            permissionCodes: {RolePermission.manageAttendance.code},
+          ),
+        );
+        var rosterLoads = 0;
+        await _pumpWorkspace(
+          tester,
+          section: CourseWorkspaceSection.attendance,
+          onAttendanceLoad: () => rosterLoads++,
+          identity: identity,
+          attendanceRepository: StaffAttendanceRepository(client),
+        );
+        await tester.tap(find.byType(DropdownButton<String>));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(t.attendance.absent).last);
+        await tester.pump();
+        final request = await tester.runAsync(() => requestStarted.future);
+        if (changeScope) {
+          identity.changeCollege();
+          if (transition == 'roundtrip') identity.restoreCollege();
+          await tester.pump();
+        }
+        response.complete(
+          http.Response(
+            statusCode == 200
+                ? '[{"id":"recorded-attendance"}]'
+                : jsonEncode({'code': '42501', 'message': 'Fixture denial'}),
+            statusCode,
+            request: request,
+            headers: {'content-type': 'application/json'},
+          ),
+        );
+        await tester.runAsync(() async {
+          await Future<void>.delayed(Duration.zero);
+        });
+        await tester.pumpAndSettle();
+        expect(
+          find.text(t.academic.error),
+          !changeScope && statusCode == 403 ? findsOneWidget : findsNothing,
+        );
+        expect(rosterLoads, !changeScope && statusCode == 200 ? 2 : 1);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   for (final width in [390.0, 1200.0]) {
     testWidgets('course sections navigate and retain context at $width px', (
       tester,
@@ -987,15 +2038,17 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
       await _pumpWorkspace(tester);
-      final assignments = find.text('Assignments').first;
-      await tester.ensureVisible(assignments);
-      await tester.tap(assignments);
-      await tester.pumpAndSettle();
-      expect(
-        find.text('This course area is not available in the current release.'),
-        findsOneWidget,
+      expect(find.widgetWithText(ChoiceChip, 'Assignments'), findsNothing);
+      expect(find.widgetWithText(ChoiceChip, 'Groups'), findsNothing);
+      final materials = find.widgetWithText(
+        ChoiceChip,
+        t.course_workspace.materials,
       );
+      await tester.ensureVisible(materials);
+      await tester.tap(materials);
+      await tester.pumpAndSettle();
       expect(find.text('BIO101 · Biology'), findsOneWidget);
+      expect(find.text('An introduction to biology.'), findsNothing);
       final overview = find.text('Overview').first;
       await tester.ensureVisible(overview);
       await tester.tap(overview);
@@ -1026,12 +2079,96 @@ void main() {
     tester,
   ) async {
     await _pumpWorkspace(tester, section: CourseWorkspaceSection.assignments);
-    expect(find.text('Assignments'), findsWidgets);
+    expect(find.widgetWithText(ChoiceChip, 'Assignments'), findsNothing);
     expect(
       find.text('This course area is not available in the current release.'),
       findsOneWidget,
     );
   });
+
+  testWidgets('teaching staff only see implemented and authorized tools', (
+    tester,
+  ) async {
+    await _pumpWorkspace(
+      tester,
+      role: UserRole.professor,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.manageGrades.code,
+        RolePermission.manageAttendance.code,
+        RolePermission.uploadMaterials.code,
+        RolePermission.manageGroups.code,
+        RolePermission.manageTAs.code,
+      },
+    );
+    expect(find.widgetWithText(ChoiceChip, 'Grades'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'People'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'Groups'), findsNothing);
+    expect(find.widgetWithText(ChoiceChip, 'Assignments'), findsNothing);
+    expect(find.widgetWithText(ChoiceChip, 'Attendance'), findsOneWidget);
+  });
+
+  testWidgets('staff attendance shows the scoped enrolled roster', (
+    tester,
+  ) async {
+    await _pumpWorkspace(
+      tester,
+      role: UserRole.professor,
+      section: CourseWorkspaceSection.attendance,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.manageAttendance.code,
+      },
+    );
+    expect(find.text('Test Student'), findsOneWidget);
+    expect(find.text(t.attendance.present), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('TA does not get group management or automatic grade rights', (
+    tester,
+  ) async {
+    await _pumpWorkspace(
+      tester,
+      role: UserRole.teachingAssistant,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.manageAttendance.code,
+        RolePermission.uploadMaterials.code,
+      },
+    );
+    expect(find.widgetWithText(ChoiceChip, 'People'), findsNothing);
+    expect(find.widgetWithText(ChoiceChip, 'Groups'), findsNothing);
+    // This entry may resolve delegated marks; the server decides per course.
+    expect(find.widgetWithText(ChoiceChip, 'Grades'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'Assignments'), findsNothing);
+  });
+
+  testWidgets('student grade deep-link cannot fetch the staff workspace', (
+    tester,
+  ) async {
+    await _pumpWorkspace(tester, section: CourseWorkspaceSection.grades);
+    expect(find.widgetWithText(ChoiceChip, 'Grades'), findsNothing);
+    expect(
+      find.text('This course area is not available in the current release.'),
+      findsOneWidget,
+    );
+  });
+
+  for (final locale in [AppLocale.en, AppLocale.ar]) {
+    testWidgets(
+      'course workspace remains usable at 320 pixels and 200 percent text $locale',
+      (tester) async {
+        tester.view.physicalSize = const Size(320, 740);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await _pumpWorkspace(tester, locale: locale, textScale: 2);
+        expect(find.text('An introduction to biology.'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
 
   testWidgets('Arabic course name is selected when Arabic is active', (
     tester,
@@ -1039,6 +2176,17 @@ void main() {
     await _pumpWorkspace(tester, locale: AppLocale.ar);
     expect(find.text('الأحياء'), findsOneWidget);
   });
+
+  testWidgets(
+    'Arabic workspace keeps English course descriptions left-to-right',
+    (tester) async {
+      await _pumpWorkspace(tester, locale: AppLocale.ar);
+      final description = tester.widget<Text>(
+        find.text('An introduction to biology.'),
+      );
+      expect(description.textDirection, TextDirection.ltr);
+    },
+  );
 
   testWidgets('inaccessible course shows a safe unavailable state', (
     tester,

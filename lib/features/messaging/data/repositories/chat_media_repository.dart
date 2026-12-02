@@ -1,3 +1,4 @@
+import 'package:horus/features/messaging/domain/chat_message_limits.dart';
 import '../services/chat_local_media_file.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -46,7 +47,7 @@ class ChatMediaRepository {
   final _sources = <String, XFile>{};
   late final StreamSubscription<AuthState> _authSubscription;
   String? _identity;
-  static const maxBytes = 25 * 1024 * 1024;
+  static const maxBytes = ChatMessageLimits.attachmentBytes;
   static const _types = {
     'jpg': 'image/jpeg',
     'jpeg': 'image/jpeg',

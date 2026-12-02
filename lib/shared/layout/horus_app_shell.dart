@@ -1,6 +1,6 @@
+import 'package:horus/shared/widgets/horus_brand_logo.dart';
 import 'horus_navigation.dart';
 import 'package:horus/core/theme/app_colors.dart';
-import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
 import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/utils/responsive_helper.dart';
@@ -345,7 +345,8 @@ class HorusAppShell extends StatelessWidget {
             ),
             const VerticalDivider(width: 1),
           ],
-          Expanded(child: workspace),
+          // Keep route barriers inside the workspace's semantics container.
+          Expanded(child: Semantics(container: true, child: workspace)),
           if (detailPane != null && width >= 900)
             SizedBox(
               width: AppLayout.detailPanelWidth * .72,
@@ -401,7 +402,7 @@ class HorusAppShell extends StatelessWidget {
         Expanded(
           child: DashboardNavigationScope(
             inSidebar: dashboardDestinations.isNotEmpty,
-            child: workspace,
+            child: Semantics(container: true, child: workspace),
           ),
         ),
         if (showDetail && detailPane != null)
@@ -426,13 +427,6 @@ class _HorusShellBrand extends StatelessWidget {
   final bool compact;
 
   @override
-  Widget build(BuildContext context) => Image.asset(
-    Theme.of(context).brightness == Brightness.dark
-        ? 'assets/images/Logo_dark.png'
-        : 'assets/images/Logo_light.png',
-    width: compact ? 64 : 148,
-    height: compact ? 52 : 76,
-    fit: BoxFit.contain,
-    semanticLabel: t.ui.welcome.horus_university_egypt,
-  );
+  Widget build(BuildContext context) =>
+      HorusBrandLogo(width: compact ? 64 : 148, height: compact ? 52 : 76);
 }

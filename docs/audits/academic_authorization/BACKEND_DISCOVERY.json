@@ -1,0 +1,1295 @@
+{
+  "environment": "Only local supabase_db_HorusPreauth20261103; no hosted verification",
+  "tables_views_and_partitions": 139,
+  "policies": 262,
+  "public_functions": 115,
+  "applied_migrations": 51,
+  "legacy_roles": [
+    "academic_advisor",
+    "academic_coordinator",
+    "alumni",
+    "assistant_hod",
+    "class_representative",
+    "dean",
+    "department_head",
+    "dorm_supervisor",
+    "freshman",
+    "guest",
+    "lecturer",
+    "librarian",
+    "parent",
+    "professor",
+    "recruiter",
+    "rector",
+    "registrar_officer",
+    "regular_student",
+    "security_officer",
+    "student",
+    "teaching_assistant"
+  ],
+  "legacy_permissions": [
+    "announcements.create",
+    "attendance.manage",
+    "attendance.read",
+    "colleges.manage",
+    "courses.enroll",
+    "courses.manage",
+    "departments.manage",
+    "finance.read",
+    "forums.access",
+    "grades.manage",
+    "grades.read",
+    "groups.manage",
+    "jobs.read",
+    "library.manage",
+    "materials.read",
+    "materials.upload",
+    "notifications.read",
+    "posts.create",
+    "profiles.read",
+    "profiles.self_edit",
+    "ratings.submit",
+    "registration.manage",
+    "registration.review",
+    "schedule.read",
+    "schedules.manage",
+    "students.advise",
+    "students.assign_advisor",
+    "students.progress.read",
+    "support.submit",
+    "teaching_assistants.manage"
+  ],
+  "crosswalk_exact_key_coverage": "30/30 local codes match supplied legacy register; semantic equivalence and authority NOT_VERIFIED",
+  "private_metadata": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/local-schema-metadata.json",
+  "metadata_sha256": "922d7b51937b963150e16458d7fdc9883fe646082c259ad0742a94056a757a9d",
+  "source_records": [
+    {
+      "path": "supabase/config.toml",
+      "sha256": "e8fabf51e047671ef6f55de739ec9069f6553393be86321152625115a8a35b66",
+      "bytes": 15719,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/chat-media/content.ts",
+      "sha256": "45caf4d24981cef9533800aff43276e9e41019aa546125d567f7ce6294eac593",
+      "bytes": 6126,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/chat-media/content_test.ts",
+      "sha256": "b71c1fad740114c2303ea1cbe4adf5788472d91d1828cb6e85d31900eb70729f",
+      "bytes": 2943,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/chat-media/image_content.ts",
+      "sha256": "d51866c67fdb0bd01e9242df431a1e559b22fd62f28e0acc135b491d632fe89b",
+      "bytes": 3292,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/chat-media/index.ts",
+      "sha256": "073cfe2106be16e459c98ae1209880258e7db0e9ed0e55750672e80d3bb26f79",
+      "bytes": 255,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/chat-media/integration_test.ts",
+      "sha256": "6a776ae6cf57eb197ff55031c345b39031491202ce056811402443bb30e2d77f",
+      "bytes": 7888,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/chat-media/server.ts",
+      "sha256": "cb852c94cc116ba23e396d9b32d9753ae7559a7d65bf1430b5468b7c23b5ebdc",
+      "bytes": 10320,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/password-recovery/index.ts",
+      "sha256": "8088d8903b45337b6a1852ce8679dc1704209c31fa376ccdc111e58981121592",
+      "bytes": 12415,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/001_reset.sql",
+      "sha256": "dfdde28c6c3e721744a539b780ae73e3a59ccf69fad7502f5b882a80798cb46c",
+      "bytes": 15735,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/002_extensions.sql",
+      "sha256": "d9880fbcae353ff2ad12e5f2c858ed162e6e19e071d33eb82f133e24e48bbadf",
+      "bytes": 1127,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/003_types.sql",
+      "sha256": "e6650c23369e59d5e0c94e7c1026a14bf24f966f0059686bbf6b17e5219f2e01",
+      "bytes": 13304,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/004_identity.sql",
+      "sha256": "56c30d365cea2c2adceeeeba5bddf5e4f5c3614052801cad974b6ec64cf6d7fe",
+      "bytes": 12050,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/005_institution.sql",
+      "sha256": "df19cdf85c6600c82a64def16497576546221d65b9f356882aa6332cb4eb4c01",
+      "bytes": 7845,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/006_academic.sql",
+      "sha256": "8503ff719db8f1eb35e83c2a2328fe49dba38074b827634c034a46dfd42e8f86",
+      "bytes": 18908,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/007_registration.sql",
+      "sha256": "746f246ab0a5a7a20f324a6bf1b38afd9b51f2eda9b6eb61a088e5b234af7fa5",
+      "bytes": 10966,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/008_grading.sql",
+      "sha256": "1c905b17d15e440e89d3ce795e0d4705c218408b1ed9505337ed9b9f754edc0f",
+      "bytes": 6884,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/009_social.sql",
+      "sha256": "5882174a9702c70492f45a1aa6ccb370eecb7ab612a8c5c7d55c5950ccfb2882",
+      "bytes": 12091,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/010_messaging.sql",
+      "sha256": "724347370905e229377829657ab257b985b5950e096f83ea6cf64ed6f6906aff",
+      "bytes": 9194,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/011_financial.sql",
+      "sha256": "06a412c39ba7c6081a3690a7241fe8c8d9dabeeb12f67f0cba59f69f76d14fad",
+      "bytes": 9520,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/012_exams.sql",
+      "sha256": "12378272827e1746ee266b7490fdfacfb317e208d85ff5f87d31ad92976a5a78",
+      "bytes": 12096,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/013_library.sql",
+      "sha256": "a36a215f9c95311b2bd4c1ef5a5b3ebf808ca521c534d966d39db729a44ce58f",
+      "bytes": 8057,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/014_system.sql",
+      "sha256": "c3300d82f30a33e6a79e329623599838550a2b4dc5ce3105e6f411235d1b85f6",
+      "bytes": 9682,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/015_functions_triggers_rls.sql",
+      "sha256": "0f01577511c02b5c81dac2507f44da4849fd06803e9d02e1fdad584a1e8b3c59",
+      "bytes": 14610,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260928152302_database_contract_repair.sql",
+      "sha256": "0d3a58cd6c61a322632078822fd38c05a4cedf481ce77d9a9c2f80d6d1fd95a9",
+      "bytes": 2048,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260928160000_rbac_profile_security.sql",
+      "sha256": "242968ec440dcb6bced0efc1693bc77647180b2d0e1a121ae2b06ccf3f9bb42f",
+      "bytes": 21715,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260928170000_rls_database_authorization.sql",
+      "sha256": "4e962f8592fff401e9d70223e94b8f961c70e28f83ef00224cd6eb196cca9cd4",
+      "bytes": 57079,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260928180000_storage_access.sql",
+      "sha256": "e92606a89d4d3919c328ba3d8f588bb305d3ec890b1a19fbe9b1383c70f64edb",
+      "bytes": 10638,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260928222244_close_audit_authorization_findings.sql",
+      "sha256": "84b7f2fccc74680ec5914cc5027b679b07dccbd4cdcb013584da5b01cb1545d9",
+      "bytes": 17066,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260929192617_secure_guest_signup_and_permissions.sql",
+      "sha256": "b938c29b21c2503e40dca2c08b038bf06eca8887f1b3dd6bbc17780792266804",
+      "bytes": 2982,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260929205234_complete_database_hardening.sql",
+      "sha256": "d8395b4969b3c6f97073e87039b399e7407daff9b40637c482ddd5f1d934c60a",
+      "bytes": 27364,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260929205453_require_academic_permissions_for_owned_records.sql",
+      "sha256": "31cb0ba36904701c064a6b6134edc1fb83173fcfcb70a1fa0e5e027290db6f1f",
+      "bytes": 2905,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261001221538_s1_student_registration_and_schedule_builder.sql",
+      "sha256": "cde4c1e02da7e595a91927b1f93eef1f72b2b17198e98b8ffd7460f84ad473be",
+      "bytes": 66196,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261003192709_s2_1_grading_foundation.sql",
+      "sha256": "f2f6c4d0e4697dea00fb57c9bf979a5587b3436a18ae6f03c82ef76a4e8967a1",
+      "bytes": 47334,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261003225939_s2_2_grade_entry.sql",
+      "sha256": "aaa9c49e60c2750dfe4a35b82d18398fa83be2a19208fcc85775e522b7cccad3",
+      "bytes": 44651,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261004043811_s2_r1_canonical_grading_authorization.sql",
+      "sha256": "9c3f82197fedb6fdf3c480b9552f374842f7e1bba8a7493cd001d85e3c779a11",
+      "bytes": 4846,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261008215629_restrict_department_project_reads.sql",
+      "sha256": "139e4c892412143810c293339c6bb6e81d431ea4206c4f780555925632b36ae3",
+      "bytes": 1678,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261009065901_password_recovery.sql",
+      "sha256": "86d92ce1b2676193e8286b8002822ca47b13766f90ef025fbe6d4adb9b7e85a5",
+      "bytes": 11825,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261026114228_restore_private_profile_select_boundary.sql",
+      "sha256": "e704a938c097ff32d0c460cf39193e7f3c76ab0a406a0cf6ad88467488607484",
+      "bytes": 871,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261028123530_allow_video_post_media.sql",
+      "sha256": "fb1eb769d807ae71606c61b0d268ef2e156a30b27e45bb58fc53a9427bec5f9e",
+      "bytes": 352,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261029090000_staff_schedule_role_alignment.sql",
+      "sha256": "5c83b199d2e45fc96a131aa496cbace8de989518dade8d88e7a763c99c333e20",
+      "bytes": 3649,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261029120000_college_direct_messaging.sql",
+      "sha256": "1b946ac3eb53be0b90b5bfb94870ccf25c5ee1ca9412b454eb564f247a2cf349",
+      "bytes": 4947,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261029130000_publish_partitioned_message_changes.sql",
+      "sha256": "69542a75b06c9af43c9b1bb0a9e4ecb1ce1f41c50418231ebc2a72e40cad9c76",
+      "bytes": 1479,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261029140000_trusted_conversation_read_receipts.sql",
+      "sha256": "4998e1a6edea7df59578933ec0c48ee18b52be49d5c4e3a7a5a41b332db7ad22",
+      "bytes": 1604,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261029170309_timetable_client_contract_compatibility.sql",
+      "sha256": "8a194dcc54ce7cae26084b0a289f0e9c8f0882a948bfe54dc7b4da11cb8ab298",
+      "bytes": 4042,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261029214331_scoped_messaging_all_internal_roles.sql",
+      "sha256": "0ae867f5daeefd30fb560c5ee950870d3383ffd466a2aff2472a53a7534a7446",
+      "bytes": 14662,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261030081744_messaging_message_actions.sql",
+      "sha256": "778c356ed77da9911be7b25f2453f71c9d38d59044cf03a2c6a677f118be6c61",
+      "bytes": 10580,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261030082752_messaging_pins_and_forwarding.sql",
+      "sha256": "530ee85f92768b1d9efc2ea7ee68bd6e37f36ea27a7e81900613ff38caccf8b1",
+      "bytes": 5859,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261030083632_messaging_blocking_and_reports.sql",
+      "sha256": "e254eaef8f5f2415f02722445497e62676c805c7a8ea860dc8c03f857d21c58e",
+      "bytes": 8308,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101013551_messaging_recipient_receipts.sql",
+      "sha256": "8a1acd20be1e58ac8ee93f5570e9ad94f94816b17a686065b39201e621153d8b",
+      "bytes": 10238,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101083947_messaging_durable_outbox.sql",
+      "sha256": "45bff5a55d2dc44c0e6f1a57d9dba0ad8a8a3ef3ce86c50dc2e8d07a593b6011",
+      "bytes": 3875,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101142303_messaging_private_presence.sql",
+      "sha256": "83db37348cb138f627eacb32958518f6d246de2e1b22e07ab8d99d14f41b9536",
+      "bytes": 10417,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101144000_messaging_private_attachments.sql",
+      "sha256": "50ec3519d9171d3ee6abcc5a751fa8de2a7dc5c5d9ad6e27eed4fb92e0aab403",
+      "bytes": 13782,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101144349_messaging_attachment_cleanup_claim.sql",
+      "sha256": "134412cb62f7397482c0b9c6807b8d5242f93931fb91be440c0be57d483fc8bb",
+      "bytes": 1633,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101150522_messaging_media_orphan_retention.sql",
+      "sha256": "6a873224b28cc3f1427199d3f323a1b294812020999b701ccc7e01f0d169353a",
+      "bytes": 4330,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101152854_messaging_media_batch_reads.sql",
+      "sha256": "2e9b463df7a7a3d37a8cdd3499d7f569ed064c8d487893bcc7a08eda2903cf4a",
+      "bytes": 1210,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101164116_messaging_invisible_activity_boundary.sql",
+      "sha256": "bfa4c6404feb25e858f9b401109ff6532181558e89afd9fc53fe0a2b827e4c7c",
+      "bytes": 5209,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101164216_messaging_invisible_read_cutoff_rpc.sql",
+      "sha256": "ee25e72a58df5d9ec90de61725adf144528bc1451f41c9090b70417cebb5bee0",
+      "bytes": 1680,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101193411_messaging_media_forward_boundary.sql",
+      "sha256": "6a6cea1e46bcc0b7272d4fabb74e57f63f7e9f6d471287d3fec8ecddd1849ba1",
+      "bytes": 1111,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101193945_messaging_attachment_metadata_session_guard.sql",
+      "sha256": "b51b2da895d4ad2c5862f7f352d448b2d174b310f4def67c940f8b6d77f91a82",
+      "bytes": 590,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261110062933_h13_private_authority_foundation.sql",
+      "sha256": "253cd0c8bac4a59ad6f8bc54f591c16fb1371825413349853b70a785fc6d89e1",
+      "bytes": 5278,
+      "review": "SEE_BOUNDED_H13_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261110064024_h13_inactive_source_catalogs.sql",
+      "sha256": "4e81402e9233d0f77f099f681640a0db33db2ad437d2e8c6b70544f9fed59843",
+      "bytes": 154111,
+      "review": "SEE_BOUNDED_H13_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261110065858_h13_nominal_rank_components.sql",
+      "sha256": "453cdfdf069373d3153b39029d819d089c4679875f1105851de1b887fe65bd60",
+      "bytes": 3960,
+      "review": "SEE_BOUNDED_H13_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261110073150_h13_nominal_title_dimensions.sql",
+      "sha256": "13007dcb7af9282d867763ab294fd31710f29b7124531c85ac0d37d3dfac3c1d",
+      "bytes": 7440,
+      "review": "SEE_BOUNDED_H13_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261110074255_h13_private_academic_ancestry.sql",
+      "sha256": "2e6d8d42aa26098448eebdc66f122b04be9a6635e5d59503ceed02457d848e23",
+      "bytes": 2607,
+      "review": "SEE_BOUNDED_H13_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261110120722_h13_authority_source_restrictions.sql",
+      "sha256": "5210392888f4b560a2f855ad90a703344182bc0fe62bcdc61dba81a8afba5ff2",
+      "bytes": 3778,
+      "review": "SEE_BOUNDED_H13_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261110121205_h13_authority_source_scope_identity.sql",
+      "sha256": "43f16e9a6982a2e7dc68f0bc5bd8e2a088a07390feeeb71282d619e3e7ec82c7",
+      "bytes": 2683,
+      "review": "SEE_BOUNDED_H13_EVIDENCE"
+    },
+    {
+      "path": "supabase/seed.sql",
+      "sha256": "dea46a8a62baa52ca2140417da79a03763ae81977bc84daf7bcbaabca78f2a77",
+      "bytes": 51058,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/academic_staff_schedule_role_alignment.test.sql",
+      "sha256": "65c464bd8f2cc464bd625ce36499e67e2ba6b8e80a7bf2819933b88ae6d7b0bf",
+      "bytes": 6116,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/audit_remediation_regressions.test.sql",
+      "sha256": "2355577058f24739d811ca1b48882a1d6c97fd7fbb5580bf8a15422e34672940",
+      "bytes": 17905,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/college_direct_messaging.test.sql",
+      "sha256": "224cb5f58d1a14d7b780989d13775bee0c43f8446a557719d9ea6545b088df83",
+      "bytes": 12957,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/complete_hardening.test.sql",
+      "sha256": "6676769cf05dd7bdb7ddc14411696e756366f887a8341e15a67ae72e13f0c775",
+      "bytes": 26328,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/department_projects_read_scope.test.sql",
+      "sha256": "f425d76b24323dc1ff9de6d74b4006dae509f2cbbdb5bc45fb18af868645aece",
+      "bytes": 16453,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/guest_access_regressions.test.sql",
+      "sha256": "6a3d8ea21e8fcbabe7bb9db01e6897f16bf76c62c0b870f27ec5f035faeb2214",
+      "bytes": 5202,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/h13_authority_source_identity.test.sql",
+      "sha256": "675fc4abcf77f681ed5225f87eec7416070ae8775235a866ee18618c4fa59834",
+      "bytes": 4862,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/h13_authority_source_lifecycle.test.sql",
+      "sha256": "6f755d3a1427d6e690b89b900985f9809be56a6ce08fcfc5ff2624b39dd406b1",
+      "bytes": 10633,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/h13_inactive_source_catalogs.test.sql",
+      "sha256": "085316399e16534fcf92804399e9f292cb3ed2fd6c8544903ad4fd224778f608",
+      "bytes": 4610,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/h13_nominal_rank_components.test.sql",
+      "sha256": "c6443306fb515b0fd0b4b65cded65f684ed2c6d6bc168af14687119c1a6444f0",
+      "bytes": 4400,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/h13_nominal_title_dimensions.test.sql",
+      "sha256": "d9a17d6bd1b431321a88e51f16ef0f2d53600ca989bdcaabb775eddc491e0d92",
+      "bytes": 2817,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/h13_private_academic_ancestry.test.sql",
+      "sha256": "9917b4c11177198b824968a21ef505272cec265922c3868e3eb28c9e2815d2d5",
+      "bytes": 6550,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/h13_private_authority_foundation.test.sql",
+      "sha256": "8bd712ca552732990e7f33010f3453f48a62f628c9f8919895616118aa0c1c51",
+      "bytes": 8366,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_durable_outbox.test.sql",
+      "sha256": "0aa753c3235a3954670a55d7413fcb84fdf094325ecb64c8c985f56ff1db94a9",
+      "bytes": 9602,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_message_actions.test.sql",
+      "sha256": "15076fc19a6f6cda72559af218c4ef19ddf7e0420828d129f5b75c7758b43686",
+      "bytes": 11231,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_privacy_controls.test.sql",
+      "sha256": "11506d34210f3a597ccc18757096cd7efcb481cad14ab232b9f1e3d8220a70be",
+      "bytes": 8369,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_private_attachments.test.sql",
+      "sha256": "0983b091fd12e98c9ac2b2e5a53a8ff5e5aca37fd99601074813b821be9acc3b",
+      "bytes": 14052,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_private_presence.test.sql",
+      "sha256": "fe32812437bdebb8810c6d60aba9d0bfe2e14c5a44fd6138c98d96a35e1eb28f",
+      "bytes": 14855,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_recipient_receipts.test.sql",
+      "sha256": "7103154c6f0d4db7264b673018fe3572812ebfeefd2e0a8df8e0c6ebf4e7d528",
+      "bytes": 10673,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_role_access.test.sql",
+      "sha256": "5d0f0ad635fb0b7b8baf3da809edf1726253b6b73b07287ac72143067af063c3",
+      "bytes": 6099,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/password_recovery.test.sql",
+      "sha256": "3e6b791695e2441b0a7b0586f22a720264b1d7aa51911aa2678022ac3ca65e3e",
+      "bytes": 10511,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/phase01_profile_projection.test.sql",
+      "sha256": "7a01c300d0e777847cf83abef4a8b94cab7a0150a73c137a936364739c7f651b",
+      "bytes": 2733,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/phase2_contract_regressions.test.sql",
+      "sha256": "9745cba00f7fdd0d0972219b0814f63051bfad5f003d53d431fe41b573bffd68",
+      "bytes": 4259,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/phase3_profile_security.test.sql",
+      "sha256": "3c574ce5f3612eb26bfb3e0ae697fa25af71e2d73be093e399ce513d620af720",
+      "bytes": 3315,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/phase4_rls_authorization.test.sql",
+      "sha256": "058aed72555c6d0be7500d4e19d44bee0f51dee68ada6885d0cc62e4705bd9a0",
+      "bytes": 19235,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/phase5_storage_authorization.test.sql",
+      "sha256": "ef68b471e1ebca65cf3ff4a7709361823b7f7ec2bdf694b3e41edcb01d2ffb61",
+      "bytes": 13207,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/s1_registration.test.sql",
+      "sha256": "0462c7bf01a36e24adbd1b326edf2d6b76c73b2d9bbf3bc3df7d02cb8fcaa810",
+      "bytes": 29416,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/s2_1_grading_foundation.test.sql",
+      "sha256": "b488487a8a5950061392d4d2d3f9220ce44616c1a5818c25d20bc511b47e84a8",
+      "bytes": 21949,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/s2_2_grade_entry.test.sql",
+      "sha256": "2fa2a8f1f92d7bbbcd3b556920058c5d2e3f49f89441c89b0e3dd24ba0dd2ffa",
+      "bytes": 39700,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/s2_r1_authorization_repair.test.sql",
+      "sha256": "17fe30548723c219ac0b0f2688323d2b69a7113db97eeef7ed0f52968eb5899a",
+      "bytes": 11468,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/storage_hardening.test.sql",
+      "sha256": "5714d7aa33860e47891f13d5d4f9b06d60f767f33d8dac09b92178d02cda035e",
+      "bytes": 3558,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261110122435_h13_authority_decision_requirements.sql",
+      "sha256": "4fa15beb5349a8a3835b1c5dc6060336dd79467387453c67350e67654f1d564f",
+      "bytes": 7265,
+      "review": "SEE_BOUNDED_H13_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261110123206_h13_independent_person_attribute_claims.sql",
+      "sha256": "32131aa7d0736f2a126682d9cec5aeafbe0b1a1eff93a492384b2325e4a06169",
+      "bytes": 4231,
+      "review": "SEE_BOUNDED_H13_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261110124412_h13_pending_reviewer_requests.sql",
+      "sha256": "b2def0ed3fa20e6e5b8c0851406e75fab7a700942d0909b6f77f0490ce44e423",
+      "bytes": 9761,
+      "review": "VERIFIED_BOUNDED_LOCAL_PRIVATE_H13"
+    },
+    {
+      "path": "supabase/migrations/20261110201258_h13_scoped_relationship_claims.sql",
+      "sha256": "9979f2b494182e4c70dc265f4922775af78ea785db6a73a392b8c33aad66b362",
+      "bytes": 10322,
+      "review": "VERIFIED_BOUNDED_LOCAL_PRIVATE_H13"
+    },
+    {
+      "path": "supabase/migrations/20261110220935_h13_canonical_registration_term_scope.sql",
+      "sha256": "7b98526f006fa999bdc7b452eb1a3d9cdd53b51c6428ad0c2b8be0407e9dbb8f",
+      "bytes": 2929,
+      "review": "VERIFIED_BOUNDED_LOCAL_PRIVATE_H13"
+    },
+    {
+      "path": "supabase/migrations/20261110221112_h13_live_student_membership.sql",
+      "sha256": "ea78d67d52150240e6d47334afad1d164753aed7a433ae356dd36270e6e25efb",
+      "bytes": 3156,
+      "review": "VERIFIED_BOUNDED_LOCAL_PRIVATE_H13"
+    },
+    {
+      "path": "supabase/migrations/20261110221538_h13_own_reviewer_request_api.sql",
+      "sha256": "f104b89a97f9090f358823c9d4c0dac8bb75365740a30aa8bb9145a667dfeafa",
+      "bytes": 3520,
+      "review": "VERIFIED_BOUNDED_LOCAL_POSTGREST_H13_OWNER_ONLY"
+    },
+    {
+      "path": "supabase/migrations/20261111074030_h13_independent_source_review.sql",
+      "sha256": "01f005e7c7a5641f67f8e34c7161a9137c038df17c1acfd24f0c658b2757a630",
+      "bytes": 9090,
+      "review": "VERIFIED_BOUNDED_PRIVATE_H13_REVIEW_WORKFLOW"
+    },
+    {
+      "path": "supabase/migrations/20261111074314_h13_source_reviewer_revocation.sql",
+      "sha256": "33be47fc23cc4dea64c5286803f8bbb59d45ffce37c329296e8e2a5ee825bf72",
+      "bytes": 3314,
+      "review": "VERIFIED_BOUNDED_PRIVATE_H13_REVIEW_WORKFLOW"
+    },
+    {
+      "path": "supabase/migrations/20261111074719_h13_source_review_transaction_fence.sql",
+      "sha256": "9918dda70b7a661f079295f92af05366a25a4e55cddaabeb222af0ed8098e298",
+      "bytes": 3403,
+      "review": "VERIFIED_BOUNDED_PRIVATE_H13_REVIEW_WORKFLOW"
+    },
+    {
+      "path": "supabase/migrations/20261111074847_h13_exact_source_review_prerequisite.sql",
+      "sha256": "a08767b11fe6bc1e660cc50ef8ed4c0cffb9c1fcc4469e0a8ef97f0644e1e8f5",
+      "bytes": 2363,
+      "review": "VERIFIED_BOUNDED_PRIVATE_H13_REVIEW_WORKFLOW"
+    },
+    {
+      "path": "supabase/migrations/20261111075844_h13_versioned_permission_definitions.sql",
+      "sha256": "e63c470294832b4679c5a4cc405ab876f7c06c37dba1dff19af9bb20d90e9630",
+      "bytes": 7197,
+      "review": "VERIFIED_BOUNDED_PRIVATE_H13_DRAFT_CONTRACT"
+    },
+    {
+      "path": "supabase/migrations/20261111080046_h13_permission_request_draft_lifecycle.sql",
+      "sha256": "1bdb6e4166fe3926051fc96e1edfe3d67a4667f0f55e3fbf41569fc57292f120",
+      "bytes": 7494,
+      "review": "VERIFIED_BOUNDED_PRIVATE_H13_DRAFT_CONTRACT"
+    },
+    {
+      "path": "supabase/migrations/20261111080942_h13_template_and_legacy_catalog_reconciliation.sql",
+      "sha256": "3c5f8e77a39826b547cea62a3b2d7e81749a24bf2d0090d53143f64527eb8c73",
+      "bytes": 20273,
+      "review": "VERIFIED_BOUNDED_LOCAL_H13"
+    },
+    {
+      "path": "supabase/migrations/20261111081311_h13_permission_request_independent_assessment.sql",
+      "sha256": "3248ef3b2cb1813a94f124dae7fbcca237203ce547c54d5987a776e723a985fe",
+      "bytes": 6129,
+      "review": "VERIFIED_BOUNDED_LOCAL_H13"
+    },
+    {
+      "path": "supabase/migrations/20261111081627_h13_permission_request_revision_fence.sql",
+      "sha256": "8779ed8e1130bed3195df4528ab1cb7e0c6537e41efbe54623a9c446381f101d",
+      "bytes": 2551,
+      "review": "VERIFIED_BOUNDED_LOCAL_H13"
+    }
+  ],
+  "initial_h13_migration_note": "Not applied; rollback-only tests",
+  "source_records_at_initial_discovery": [
+    {
+      "path": "supabase/config.toml",
+      "sha256": "e8fabf51e047671ef6f55de739ec9069f6553393be86321152625115a8a35b66",
+      "bytes": 15719,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/chat-media/content.ts",
+      "sha256": "45caf4d24981cef9533800aff43276e9e41019aa546125d567f7ce6294eac593",
+      "bytes": 6126,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/chat-media/content_test.ts",
+      "sha256": "b71c1fad740114c2303ea1cbe4adf5788472d91d1828cb6e85d31900eb70729f",
+      "bytes": 2943,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/chat-media/image_content.ts",
+      "sha256": "d51866c67fdb0bd01e9242df431a1e559b22fd62f28e0acc135b491d632fe89b",
+      "bytes": 3292,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/chat-media/index.ts",
+      "sha256": "073cfe2106be16e459c98ae1209880258e7db0e9ed0e55750672e80d3bb26f79",
+      "bytes": 255,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/chat-media/integration_test.ts",
+      "sha256": "6a776ae6cf57eb197ff55031c345b39031491202ce056811402443bb30e2d77f",
+      "bytes": 7888,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/chat-media/server.ts",
+      "sha256": "cb852c94cc116ba23e396d9b32d9753ae7559a7d65bf1430b5468b7c23b5ebdc",
+      "bytes": 10320,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/functions/password-recovery/index.ts",
+      "sha256": "8088d8903b45337b6a1852ce8679dc1704209c31fa376ccdc111e58981121592",
+      "bytes": 12415,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/001_reset.sql",
+      "sha256": "dfdde28c6c3e721744a539b780ae73e3a59ccf69fad7502f5b882a80798cb46c",
+      "bytes": 15735,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/002_extensions.sql",
+      "sha256": "d9880fbcae353ff2ad12e5f2c858ed162e6e19e071d33eb82f133e24e48bbadf",
+      "bytes": 1127,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/003_types.sql",
+      "sha256": "e6650c23369e59d5e0c94e7c1026a14bf24f966f0059686bbf6b17e5219f2e01",
+      "bytes": 13304,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/004_identity.sql",
+      "sha256": "56c30d365cea2c2adceeeeba5bddf5e4f5c3614052801cad974b6ec64cf6d7fe",
+      "bytes": 12050,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/005_institution.sql",
+      "sha256": "df19cdf85c6600c82a64def16497576546221d65b9f356882aa6332cb4eb4c01",
+      "bytes": 7845,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/006_academic.sql",
+      "sha256": "8503ff719db8f1eb35e83c2a2328fe49dba38074b827634c034a46dfd42e8f86",
+      "bytes": 18908,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/007_registration.sql",
+      "sha256": "746f246ab0a5a7a20f324a6bf1b38afd9b51f2eda9b6eb61a088e5b234af7fa5",
+      "bytes": 10966,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/008_grading.sql",
+      "sha256": "1c905b17d15e440e89d3ce795e0d4705c218408b1ed9505337ed9b9f754edc0f",
+      "bytes": 6884,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/009_social.sql",
+      "sha256": "5882174a9702c70492f45a1aa6ccb370eecb7ab612a8c5c7d55c5950ccfb2882",
+      "bytes": 12091,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/010_messaging.sql",
+      "sha256": "724347370905e229377829657ab257b985b5950e096f83ea6cf64ed6f6906aff",
+      "bytes": 9194,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/011_financial.sql",
+      "sha256": "06a412c39ba7c6081a3690a7241fe8c8d9dabeeb12f67f0cba59f69f76d14fad",
+      "bytes": 9520,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/012_exams.sql",
+      "sha256": "12378272827e1746ee266b7490fdfacfb317e208d85ff5f87d31ad92976a5a78",
+      "bytes": 12096,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/013_library.sql",
+      "sha256": "a36a215f9c95311b2bd4c1ef5a5b3ebf808ca521c534d966d39db729a44ce58f",
+      "bytes": 8057,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/014_system.sql",
+      "sha256": "c3300d82f30a33e6a79e329623599838550a2b4dc5ce3105e6f411235d1b85f6",
+      "bytes": 9682,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/015_functions_triggers_rls.sql",
+      "sha256": "0f01577511c02b5c81dac2507f44da4849fd06803e9d02e1fdad584a1e8b3c59",
+      "bytes": 14610,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260928152302_database_contract_repair.sql",
+      "sha256": "0d3a58cd6c61a322632078822fd38c05a4cedf481ce77d9a9c2f80d6d1fd95a9",
+      "bytes": 2048,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260928160000_rbac_profile_security.sql",
+      "sha256": "242968ec440dcb6bced0efc1693bc77647180b2d0e1a121ae2b06ccf3f9bb42f",
+      "bytes": 21715,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260928170000_rls_database_authorization.sql",
+      "sha256": "4e962f8592fff401e9d70223e94b8f961c70e28f83ef00224cd6eb196cca9cd4",
+      "bytes": 57079,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260928180000_storage_access.sql",
+      "sha256": "e92606a89d4d3919c328ba3d8f588bb305d3ec890b1a19fbe9b1383c70f64edb",
+      "bytes": 10638,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260928222244_close_audit_authorization_findings.sql",
+      "sha256": "84b7f2fccc74680ec5914cc5027b679b07dccbd4cdcb013584da5b01cb1545d9",
+      "bytes": 17066,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260929192617_secure_guest_signup_and_permissions.sql",
+      "sha256": "b938c29b21c2503e40dca2c08b038bf06eca8887f1b3dd6bbc17780792266804",
+      "bytes": 2982,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260929205234_complete_database_hardening.sql",
+      "sha256": "d8395b4969b3c6f97073e87039b399e7407daff9b40637c482ddd5f1d934c60a",
+      "bytes": 27364,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20260929205453_require_academic_permissions_for_owned_records.sql",
+      "sha256": "31cb0ba36904701c064a6b6134edc1fb83173fcfcb70a1fa0e5e027290db6f1f",
+      "bytes": 2905,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261001221538_s1_student_registration_and_schedule_builder.sql",
+      "sha256": "cde4c1e02da7e595a91927b1f93eef1f72b2b17198e98b8ffd7460f84ad473be",
+      "bytes": 66196,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261003192709_s2_1_grading_foundation.sql",
+      "sha256": "f2f6c4d0e4697dea00fb57c9bf979a5587b3436a18ae6f03c82ef76a4e8967a1",
+      "bytes": 47334,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261003225939_s2_2_grade_entry.sql",
+      "sha256": "aaa9c49e60c2750dfe4a35b82d18398fa83be2a19208fcc85775e522b7cccad3",
+      "bytes": 44651,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261004043811_s2_r1_canonical_grading_authorization.sql",
+      "sha256": "9c3f82197fedb6fdf3c480b9552f374842f7e1bba8a7493cd001d85e3c779a11",
+      "bytes": 4846,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261008215629_restrict_department_project_reads.sql",
+      "sha256": "139e4c892412143810c293339c6bb6e81d431ea4206c4f780555925632b36ae3",
+      "bytes": 1678,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261009065901_password_recovery.sql",
+      "sha256": "86d92ce1b2676193e8286b8002822ca47b13766f90ef025fbe6d4adb9b7e85a5",
+      "bytes": 11825,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261026114228_restore_private_profile_select_boundary.sql",
+      "sha256": "e704a938c097ff32d0c460cf39193e7f3c76ab0a406a0cf6ad88467488607484",
+      "bytes": 871,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261028123530_allow_video_post_media.sql",
+      "sha256": "fb1eb769d807ae71606c61b0d268ef2e156a30b27e45bb58fc53a9427bec5f9e",
+      "bytes": 352,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261029090000_staff_schedule_role_alignment.sql",
+      "sha256": "5c83b199d2e45fc96a131aa496cbace8de989518dade8d88e7a763c99c333e20",
+      "bytes": 3649,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261029120000_college_direct_messaging.sql",
+      "sha256": "1b946ac3eb53be0b90b5bfb94870ccf25c5ee1ca9412b454eb564f247a2cf349",
+      "bytes": 4947,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261029130000_publish_partitioned_message_changes.sql",
+      "sha256": "69542a75b06c9af43c9b1bb0a9e4ecb1ce1f41c50418231ebc2a72e40cad9c76",
+      "bytes": 1479,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261029140000_trusted_conversation_read_receipts.sql",
+      "sha256": "4998e1a6edea7df59578933ec0c48ee18b52be49d5c4e3a7a5a41b332db7ad22",
+      "bytes": 1604,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261029170309_timetable_client_contract_compatibility.sql",
+      "sha256": "8a194dcc54ce7cae26084b0a289f0e9c8f0882a948bfe54dc7b4da11cb8ab298",
+      "bytes": 4042,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261029214331_scoped_messaging_all_internal_roles.sql",
+      "sha256": "0ae867f5daeefd30fb560c5ee950870d3383ffd466a2aff2472a53a7534a7446",
+      "bytes": 14662,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261030081744_messaging_message_actions.sql",
+      "sha256": "778c356ed77da9911be7b25f2453f71c9d38d59044cf03a2c6a677f118be6c61",
+      "bytes": 10580,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261030082752_messaging_pins_and_forwarding.sql",
+      "sha256": "530ee85f92768b1d9efc2ea7ee68bd6e37f36ea27a7e81900613ff38caccf8b1",
+      "bytes": 5859,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261030083632_messaging_blocking_and_reports.sql",
+      "sha256": "e254eaef8f5f2415f02722445497e62676c805c7a8ea860dc8c03f857d21c58e",
+      "bytes": 8308,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101013551_messaging_recipient_receipts.sql",
+      "sha256": "8a1acd20be1e58ac8ee93f5570e9ad94f94816b17a686065b39201e621153d8b",
+      "bytes": 10238,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101083947_messaging_durable_outbox.sql",
+      "sha256": "45bff5a55d2dc44c0e6f1a57d9dba0ad8a8a3ef3ce86c50dc2e8d07a593b6011",
+      "bytes": 3875,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101142303_messaging_private_presence.sql",
+      "sha256": "83db37348cb138f627eacb32958518f6d246de2e1b22e07ab8d99d14f41b9536",
+      "bytes": 10417,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101144000_messaging_private_attachments.sql",
+      "sha256": "50ec3519d9171d3ee6abcc5a751fa8de2a7dc5c5d9ad6e27eed4fb92e0aab403",
+      "bytes": 13782,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101144349_messaging_attachment_cleanup_claim.sql",
+      "sha256": "134412cb62f7397482c0b9c6807b8d5242f93931fb91be440c0be57d483fc8bb",
+      "bytes": 1633,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101150522_messaging_media_orphan_retention.sql",
+      "sha256": "6a873224b28cc3f1427199d3f323a1b294812020999b701ccc7e01f0d169353a",
+      "bytes": 4330,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101152854_messaging_media_batch_reads.sql",
+      "sha256": "2e9b463df7a7a3d37a8cdd3499d7f569ed064c8d487893bcc7a08eda2903cf4a",
+      "bytes": 1210,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101164116_messaging_invisible_activity_boundary.sql",
+      "sha256": "bfa4c6404feb25e858f9b401109ff6532181558e89afd9fc53fe0a2b827e4c7c",
+      "bytes": 5209,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101164216_messaging_invisible_read_cutoff_rpc.sql",
+      "sha256": "ee25e72a58df5d9ec90de61725adf144528bc1451f41c9090b70417cebb5bee0",
+      "bytes": 1680,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101193411_messaging_media_forward_boundary.sql",
+      "sha256": "6a6cea1e46bcc0b7272d4fabb74e57f63f7e9f6d471287d3fec8ecddd1849ba1",
+      "bytes": 1111,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261101193945_messaging_attachment_metadata_session_guard.sql",
+      "sha256": "b51b2da895d4ad2c5862f7f352d448b2d174b310f4def67c940f8b6d77f91a82",
+      "bytes": 590,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261110062933_h13_private_authority_foundation.sql",
+      "sha256": "253cd0c8bac4a59ad6f8bc54f591c16fb1371825413349853b70a785fc6d89e1",
+      "bytes": 5278,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261110064024_h13_inactive_source_catalogs.sql",
+      "sha256": "4e81402e9233d0f77f099f681640a0db33db2ad437d2e8c6b70544f9fed59843",
+      "bytes": 154111,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/migrations/20261110065858_h13_nominal_rank_components.sql",
+      "sha256": "453cdfdf069373d3153b39029d819d089c4679875f1105851de1b887fe65bd60",
+      "bytes": 3960,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/seed.sql",
+      "sha256": "dea46a8a62baa52ca2140417da79a03763ae81977bc84daf7bcbaabca78f2a77",
+      "bytes": 51058,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/academic_staff_schedule_role_alignment.test.sql",
+      "sha256": "65c464bd8f2cc464bd625ce36499e67e2ba6b8e80a7bf2819933b88ae6d7b0bf",
+      "bytes": 6116,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/audit_remediation_regressions.test.sql",
+      "sha256": "2355577058f24739d811ca1b48882a1d6c97fd7fbb5580bf8a15422e34672940",
+      "bytes": 17905,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/college_direct_messaging.test.sql",
+      "sha256": "224cb5f58d1a14d7b780989d13775bee0c43f8446a557719d9ea6545b088df83",
+      "bytes": 12957,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/complete_hardening.test.sql",
+      "sha256": "6676769cf05dd7bdb7ddc14411696e756366f887a8341e15a67ae72e13f0c775",
+      "bytes": 26328,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/department_projects_read_scope.test.sql",
+      "sha256": "f425d76b24323dc1ff9de6d74b4006dae509f2cbbdb5bc45fb18af868645aece",
+      "bytes": 16453,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/guest_access_regressions.test.sql",
+      "sha256": "6a3d8ea21e8fcbabe7bb9db01e6897f16bf76c62c0b870f27ec5f035faeb2214",
+      "bytes": 5202,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/h13_inactive_source_catalogs.test.sql",
+      "sha256": "085316399e16534fcf92804399e9f292cb3ed2fd6c8544903ad4fd224778f608",
+      "bytes": 4610,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/h13_nominal_rank_components.test.sql",
+      "sha256": "c6443306fb515b0fd0b4b65cded65f684ed2c6d6bc168af14687119c1a6444f0",
+      "bytes": 4400,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/h13_private_authority_foundation.test.sql",
+      "sha256": "8bd712ca552732990e7f33010f3453f48a62f628c9f8919895616118aa0c1c51",
+      "bytes": 8366,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_durable_outbox.test.sql",
+      "sha256": "0aa753c3235a3954670a55d7413fcb84fdf094325ecb64c8c985f56ff1db94a9",
+      "bytes": 9602,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_message_actions.test.sql",
+      "sha256": "15076fc19a6f6cda72559af218c4ef19ddf7e0420828d129f5b75c7758b43686",
+      "bytes": 11231,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_privacy_controls.test.sql",
+      "sha256": "11506d34210f3a597ccc18757096cd7efcb481cad14ab232b9f1e3d8220a70be",
+      "bytes": 8369,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_private_attachments.test.sql",
+      "sha256": "0983b091fd12e98c9ac2b2e5a53a8ff5e5aca37fd99601074813b821be9acc3b",
+      "bytes": 14052,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_private_presence.test.sql",
+      "sha256": "fe32812437bdebb8810c6d60aba9d0bfe2e14c5a44fd6138c98d96a35e1eb28f",
+      "bytes": 14855,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_recipient_receipts.test.sql",
+      "sha256": "7103154c6f0d4db7264b673018fe3572812ebfeefd2e0a8df8e0c6ebf4e7d528",
+      "bytes": 10673,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/messaging_role_access.test.sql",
+      "sha256": "5d0f0ad635fb0b7b8baf3da809edf1726253b6b73b07287ac72143067af063c3",
+      "bytes": 6099,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/password_recovery.test.sql",
+      "sha256": "3e6b791695e2441b0a7b0586f22a720264b1d7aa51911aa2678022ac3ca65e3e",
+      "bytes": 10511,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/phase01_profile_projection.test.sql",
+      "sha256": "7a01c300d0e777847cf83abef4a8b94cab7a0150a73c137a936364739c7f651b",
+      "bytes": 2733,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/phase2_contract_regressions.test.sql",
+      "sha256": "9745cba00f7fdd0d0972219b0814f63051bfad5f003d53d431fe41b573bffd68",
+      "bytes": 4259,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/phase3_profile_security.test.sql",
+      "sha256": "3c574ce5f3612eb26bfb3e0ae697fa25af71e2d73be093e399ce513d620af720",
+      "bytes": 3315,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/phase4_rls_authorization.test.sql",
+      "sha256": "058aed72555c6d0be7500d4e19d44bee0f51dee68ada6885d0cc62e4705bd9a0",
+      "bytes": 19235,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/phase5_storage_authorization.test.sql",
+      "sha256": "ef68b471e1ebca65cf3ff4a7709361823b7f7ec2bdf694b3e41edcb01d2ffb61",
+      "bytes": 13207,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/s1_registration.test.sql",
+      "sha256": "0462c7bf01a36e24adbd1b326edf2d6b76c73b2d9bbf3bc3df7d02cb8fcaa810",
+      "bytes": 29416,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/s2_1_grading_foundation.test.sql",
+      "sha256": "b488487a8a5950061392d4d2d3f9220ce44616c1a5818c25d20bc511b47e84a8",
+      "bytes": 21949,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/s2_2_grade_entry.test.sql",
+      "sha256": "2fa2a8f1f92d7bbbcd3b556920058c5d2e3f49f89441c89b0e3dd24ba0dd2ffa",
+      "bytes": 39700,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/s2_r1_authorization_repair.test.sql",
+      "sha256": "17fe30548723c219ac0b0f2688323d2b69a7113db97eeef7ed0f52968eb5899a",
+      "bytes": 11468,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    },
+    {
+      "path": "supabase/tests/storage_hardening.test.sql",
+      "sha256": "5714d7aa33860e47891f13d5d4f9b06d60f767f33d8dac09b92178d02cda035e",
+      "bytes": 3558,
+      "review": "NOT_INSPECTED_FOR_H13_UNLESS_SEPARATE_EVIDENCE"
+    }
+  ],
+  "current_local_h13_proof": "PERSON_CLAIMS_VERIFICATION.json; original compiled counts remain a baseline snapshot"
+}

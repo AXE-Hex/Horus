@@ -9,11 +9,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/router/routes/academic_routes.dart';
+import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/providers/student_attendance_provider.dart';
 import 'package:horus/features/academic/presentation/screens/attendance_reference_screen.dart';
+
+class _StudentAuth extends AuthController {
+  @override
+  AuthState build() => AuthState();
+}
 
 AttendanceRecord _record(int index) => AttendanceRecord(
   id: 'record-$index',
@@ -54,6 +60,7 @@ void main() {
       TranslationProvider(
         child: ProviderScope(
           overrides: [
+            authControllerProvider.overrideWith(_StudentAuth.new),
             studentAttendanceProvider.overrideWith((ref, query) async {
               if (fail) throw StateError('fixture error');
               return [_record(0)];
@@ -101,6 +108,7 @@ void main() {
         TranslationProvider(
           child: ProviderScope(
             overrides: [
+              authControllerProvider.overrideWith(_StudentAuth.new),
               studentAttendanceProvider.overrideWith(
                 (ref, query) async => [
                   for (

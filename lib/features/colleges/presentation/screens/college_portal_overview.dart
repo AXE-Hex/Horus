@@ -134,9 +134,15 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
               style: Theme.of(context).textTheme.titleLarge,
             ),
             const SizedBox(height: 12),
-            AcademicCatalogNotice(
-              note: college.id == 'nursing' ? 'nursing_unknown' : null,
-            ),
+            if (college.id == 'nursing') ...[
+              const AcademicCatalogNotice(note: 'nursing_unknown'),
+              const SizedBox(height: 12),
+            ],
+            if (catalog.facultyContent[college.id] case final content?)
+              AcademicEducationalSection(
+                key: ValueKey('academic-education-${college.id}'),
+                content: content,
+              ),
             const SizedBox(height: 12),
             AppCard(
               padding: EdgeInsets.zero,

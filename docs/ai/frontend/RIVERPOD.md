@@ -1,13 +1,13 @@
 # HORUS — Riverpod 3 and Dependency Lifecycle
 
-**Decision:** Riverpod 3 / `flutter_riverpod` is the approved HORUS application and feature state-management framework. This reference is not an instruction to rewrite already-working features without need.
+**Final owner decision:** Riverpod 3 / `flutter_riverpod` is the **ONLY** approved HORUS application and feature state-management framework. Do not migrate to BLoC/Cubit or any competing framework. This reference is not an instruction to rewrite already-working features without need.
 
 ## State ownership
 
 - Use `Provider` for stable dependencies and derived immutable read models; `FutureProvider`/`StreamProvider` where their cancellation/lifecycle and access pattern fit; `Notifier`/`AsyncNotifier` for application workflows that own mutations and state transitions.
 - Prefer the existing codebase's manual/generated Riverpod patterns; do not mix incompatible code-generation conventions accidentally.
 - `StatefulWidget`, Flutter hooks and `setState` are allowed for **strictly widget-local** transient state (focus, animation, selection affordance), not duplicated authoritative application state.
-- **Do not introduce** BLoC/Cubit, GetX, MobX, Signals, a standalone Provider-based application architecture, or a second dependency-injection container.
+- **Do not introduce or adopt** `bloc`, `flutter_bloc`, BLoC/Cubit, GetX, MobX, Signals, a standalone Provider-based application architecture, or a second dependency-injection container. If competing state code already exists, replace it only through a tested, behavior-preserving Riverpod 3 refactor.
 - A transitive dependency on `provider` inside `pubspec.lock` is not proof that the project has adopted it.
 
 ## Canonical dependency graph

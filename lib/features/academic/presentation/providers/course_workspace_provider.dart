@@ -36,33 +36,24 @@ final courseWorkspaceMaterialsProvider = FutureProvider.autoDispose
     });
 
 final courseWorkspaceScheduleProvider = FutureProvider.autoDispose
-    .family<List<Map<String, dynamic>>, String>((ref, courseId) async {
+    .family<List<StudentScheduleRecord>, String>((ref, courseId) async {
       final auth = ref.watch(authControllerProvider);
       if (!auth.isReady) return const [];
       if (auth.hasPermission(RolePermission.enrollCourses)) {
         final studentSchedule = await ref.watch(studentScheduleProvider.future);
         return studentSchedule
             .where((item) => item.courseId == courseId)
-            .map(
-              (item) => <String, dynamic>{
-                'day': item.day.name,
-                'start_time': item.startTime,
-                'end_time': item.endTime,
-                'room': item.room,
-                'building': item.building,
-                'section_name': item.sectionName,
-                'sub_section_name': item.subSectionName,
-                'professor_name': item.professorName,
-                'teaching_assistant_name': item.teachingAssistantName,
-              },
-            )
             .toList(growable: false);
       }
       final semester = await ref.watch(currentSemesterProvider.future);
       if (semester == null) return const [];
       return ref
           .watch(academicRepositoryProvider)
-          .getSchedule(semester: semester.code, courseId: courseId);
+          .getSchedule(
+            semester: semester.code,
+            semesterId: semester.id,
+            courseId: courseId,
+          );
     });
 
 final courseWorkspaceExamsProvider = FutureProvider.autoDispose

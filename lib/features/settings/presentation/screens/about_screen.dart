@@ -1,3 +1,4 @@
+import 'package:horus/shared/widgets/horus_brand_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_spacing.dart';
@@ -13,16 +14,7 @@ class AboutScreen extends StatelessWidget {
     appBar: HorusAppBar(title: Text(t.settings.about_app)),
     body: ListView(
       children: [
-        Center(
-          child: Image.asset(
-            Theme.of(context).brightness == Brightness.dark
-                ? 'assets/images/Logo_dark.png'
-                : 'assets/images/Logo_light.png',
-            width: 96,
-            height: 96,
-            fit: BoxFit.contain,
-          ),
-        ),
+        Center(child: HorusBrandLogo(width: 96, height: 96)),
         const SizedBox(height: AppSpacing.md),
         Center(
           child: Text(

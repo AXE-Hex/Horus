@@ -74,7 +74,7 @@ List<HorusDestination> serviceDestinations(AuthState auth) => _authorized([
   ),
   HorusDestination(
     route: '/transcript',
-    label: t.academic.transcript_title,
+    label: t.transcript.title,
     icon: Icons.receipt_long_outlined,
   ),
   HorusDestination(

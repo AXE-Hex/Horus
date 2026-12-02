@@ -551,10 +551,8 @@ class _DigitalIDScreenState extends ConsumerState<DigitalIDScreen> {
         backgroundColor: AppColors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: Icon(
-            LucideIcons.arrowLeft,
-            color: Theme.of(context).colorScheme.onSurface,
-          ),
+          tooltip: t.common.back,
+          icon: const BackButtonIcon(),
           onPressed: () => context.backToHorus(),
         ),
         title: Text(
@@ -569,6 +567,7 @@ class _DigitalIDScreenState extends ConsumerState<DigitalIDScreen> {
         centerTitle: true,
         actions: [
           IconButton(
+            tooltip: t.students.share_identity,
             icon: Icon(
               LucideIcons.share2,
               color: Theme.of(context).colorScheme.onSurface,

@@ -17,9 +17,9 @@ class Course {
     this.description,
     required this.credits,
     required this.departmentId,
-    this.prerequisites = const [],
+    List<CoursePrerequisite> prerequisites = const [],
     this.isActive = true,
-  });
+  }) : prerequisites = List.unmodifiable(prerequisites);
 }
 
 class CoursePrerequisite {

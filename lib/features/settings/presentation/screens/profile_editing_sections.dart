@@ -8,48 +8,51 @@ extension _ProfileEditingSections on _ProfileScreenState {
       context: context,
       builder: (ctx) => HorusBottomSheet(
         title: Text(t.extracted.change_profile_photo),
-        child: Column(
-          children: [
-            _imagePickerOption(
-              ctx,
-              icon: LucideIcons.camera,
-              label: t.extracted.take_photo,
-              color: Theme.of(context).colorScheme.primary,
-              onTap: () async {
-                Navigator.pop(ctx);
-                await _pickFromSource(ImageSource.camera);
-              },
-            ),
-            SizedBox(height: 12),
-            _imagePickerOption(
-              ctx,
-              icon: LucideIcons.image,
-              label: t.extracted.choose_from_gallery,
-              color: Theme.of(context).colorScheme.primary,
-              onTap: () async {
-                Navigator.pop(ctx);
-                await _pickFromSource(ImageSource.gallery);
-              },
-            ),
-            if (_selectedImage != null ||
-                ref.read(authControllerProvider).profile?.avatarUrl !=
-                    null) ...[
-              const SizedBox(height: 12),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
               _imagePickerOption(
                 ctx,
-                icon: LucideIcons.trash2,
-                label: t.extracted.remove_photo,
-                color: HorusSemanticColors.of(context).danger,
-                onTap: () {
+                icon: LucideIcons.camera,
+                label: t.extracted.take_photo,
+                color: Theme.of(context).colorScheme.primary,
+                onTap: () async {
                   Navigator.pop(ctx);
-                  _updateState(() {
-                    _selectedImage = null;
-                    _selectedImageBytes = null;
-                  });
+                  await _pickFromSource(ImageSource.camera);
                 },
               ),
+              SizedBox(height: 12),
+              _imagePickerOption(
+                ctx,
+                icon: LucideIcons.image,
+                label: t.extracted.choose_from_gallery,
+                color: Theme.of(context).colorScheme.primary,
+                onTap: () async {
+                  Navigator.pop(ctx);
+                  await _pickFromSource(ImageSource.gallery);
+                },
+              ),
+              if (_selectedImage != null ||
+                  ref.read(authControllerProvider).profile?.avatarUrl !=
+                      null) ...[
+                const SizedBox(height: 12),
+                _imagePickerOption(
+                  ctx,
+                  icon: LucideIcons.trash2,
+                  label: t.extracted.remove_photo,
+                  color: HorusSemanticColors.of(context).danger,
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    _updateState(() {
+                      _selectedImage = null;
+                      _selectedImageBytes = null;
+                    });
+                  },
+                ),
+              ],
             ],
-          ],
+          ),
         ),
       ),
     );

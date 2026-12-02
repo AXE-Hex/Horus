@@ -166,6 +166,9 @@ SELECT public.save_schedule_slot(NULL,'a3000000-0000-4000-8000-000000000004','a2
 
 SELECT set_config('request.jwt.claim.sub','a1000000-0000-4000-8000-000000000010',true);
 SELECT extensions.is((public.get_my_registration_status('a2200000-0000-4000-8000-000000000001')->>'priority_tier')::int,1,'student receives their stored Tier 1 status');
+SELECT extensions.is((public.get_my_registration_status(
+ 'a2200000-0000-4000-8000-000000000001')->>'has_official_gpa')::boolean,true,
+ 'a sourced GPA remains reportable when calculating registration priority');
 SELECT extensions.is((public.get_my_registration_status('a2200000-0000-4000-8000-000000000001')->>'status'),'open','GPA 3.50+ window opens before GPA 2.00');
 SELECT extensions.ok(NOT has_table_privilege('authenticated','public.student_registrations','INSERT'),'student has no direct registration insert privilege');
 SELECT extensions.ok(NOT has_table_privilege('authenticated','public.student_course_registrations','DELETE'),'student cannot use direct delete as add/drop');
@@ -228,5 +231,311 @@ SELECT extensions.throws_ok($$SELECT public.save_schedule_slot(NULL,'a3000000-00
 SELECT public.save_schedule_slot(NULL,'a3000000-0000-4000-8000-000000000001','a2200000-0000-4000-8000-000000000001',current_setting('s1.group_c')::uuid,(SELECT id FROM public.registration_sections WHERE group_id=current_setting('s1.group_c')::uuid AND name='C2'),'thursday','12:00','13:00','lecture','a1000000-0000-4000-8000-000000000021',NULL,'Hall 12','Main');
 
 RESET ROLE;
+-- Reuse the real S1 confirmation above as the membership source. These
+-- synthetic Auth sessions exercise database checks, not JWT signature parsing.
+INSERT INTO auth.sessions(id,user_id,not_after) VALUES
+ ('a1000000-0000-4000-8000-000000000101','a1000000-0000-4000-8000-000000000010',now()+interval '1 day'),
+ ('a1000000-0000-4000-8000-000000000110','a1000000-0000-4000-8000-000000000001',now()+interval '1 day');
+CREATE TEMP TABLE h13_confirmed_scope AS
+ SELECT course_id,course_section_id,course_sub_section_id,semester_id
+ FROM public.student_course_registrations
+ WHERE student_id='a1000000-0000-4000-8000-000000000010'
+   AND course_id='a3000000-0000-4000-8000-000000000001';
+CREATE FUNCTION pg_temp.s1_h13_claims(p_user uuid,p_session uuid)
+RETURNS void LANGUAGE plpgsql AS $$
+BEGIN
+ PERFORM set_config('request.jwt.claim.sub',p_user::text,true);
+ PERFORM set_config('request.jwt.claims',jsonb_build_object('sub',p_user,'session_id',p_session)::text,true);
+END;
+$$;
+CREATE FUNCTION pg_temp.s1_h13_own_subsection() RETURNS boolean LANGUAGE sql AS $$
+ SELECT academic_authz.has_live_student_membership('course_sub_section',course_sub_section_id,semester_id)
+ FROM h13_confirmed_scope;
+$$;
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000010','a1000000-0000-4000-8000-000000000101');
+SELECT extensions.ok((SELECT academic_authz.has_live_student_membership('course',course_id,semester_id) FROM h13_confirmed_scope),'actual S1 confirmation establishes course membership even without a course default term');
+SELECT extensions.ok((SELECT academic_authz.has_live_student_membership('course_section',course_section_id,semester_id) FROM h13_confirmed_scope),'registered subsection establishes the exact parent section relationship');
+SELECT extensions.ok(pg_temp.s1_h13_own_subsection(),'actual S1 confirmation establishes exact subsection membership');
+
+
+-- Attendance uses two actual slots from the same course and weekday. Only the
+-- slot with the learner's exact subsection assignment can include them.
+SAVEPOINT s1_session_attendance;
+INSERT INTO auth.sessions(id,user_id,not_after) VALUES
+ ('a1000000-0000-4000-8000-000000000121','a1000000-0000-4000-8000-000000000021',now()+interval '1 day'),
+ ('a1000000-0000-4000-8000-000000000122','a1000000-0000-4000-8000-000000000022',now()+interval '1 day'),
+ ('a1000000-0000-4000-8000-000000000123','a1000000-0000-4000-8000-000000000023',now()+interval '1 day');
+INSERT INTO public.schedules(
+ id,course_id,day,start_time,end_time,schedule_type,semester,semester_id,
+ course_section_id,course_sub_section_id,section_name,sub_section_name,professor_id,teaching_assistant_id)
+SELECT slot.id,scope.course_id,'monday',slot.start_time,slot.start_time+interval '1 hour',
+       slot.kind,'s1-fall-2026',scope.semester_id,parent.id,sub.id,parent.name,sub.name,
+       'a1000000-0000-4000-8000-000000000021',slot.assistant
+FROM h13_confirmed_scope scope
+JOIN public.course_sections parent ON parent.id=scope.course_section_id
+CROSS JOIN (VALUES
+ ('a2300000-0000-4000-8000-000000000101'::uuid,time '10:00','lab',
+  current_setting('s1.section_b1')::uuid,'a1000000-0000-4000-8000-000000000023'::uuid),
+ ('a2300000-0000-4000-8000-000000000102'::uuid,time '12:00','tutorial',
+  current_setting('s1.section_b2')::uuid,NULL::uuid),
+ ('a2300000-0000-4000-8000-000000000103'::uuid,time '13:00','lecture',NULL::uuid,NULL::uuid)
+) slot(id,start_time,kind,registration_section,assistant)
+LEFT JOIN public.course_sub_sections sub ON sub.section_id=parent.id
+ AND sub.registration_section_id=slot.registration_section;
+INSERT INTO public.schedules(
+ id,course_id,day,start_time,end_time,schedule_type,semester,semester_id,professor_id)
+SELECT 'a2300000-0000-4000-8000-000000000104',course_id,'monday','14:00','15:00',
+ 'lecture','s1-fall-2026',semester_id,'a1000000-0000-4000-8000-000000000021' FROM h13_confirmed_scope;
+
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000021','a1000000-0000-4000-8000-000000000121');
+SELECT extensions.is((SELECT starts_at FROM academic_authz.resolve_staff_attendance_session(
+  'a2300000-0000-4000-8000-000000000101','2026-11-23')),'2026-11-23 08:00:00+00'::timestamptz,
+  'the exact occurrence uses the Cairo timetable time');
+SELECT extensions.is((SELECT ends_at FROM academic_authz.resolve_staff_attendance_session(
+  'a2300000-0000-4000-8000-000000000102','2026-11-23')),'2026-11-23 11:00:00+00'::timestamptz,
+  'another slot on the same day has its own occurrence window');
+SELECT extensions.ok(EXISTS (SELECT 1 FROM academic_authz.list_staff_attendance_session_roster(
+  'a2300000-0000-4000-8000-000000000101','2026-11-23')
+  WHERE student_id='a1000000-0000-4000-8000-000000000010'),
+  'the assigned professor sees the registered learner in the exact subsection');
+SELECT extensions.ok(NOT EXISTS (SELECT 1 FROM academic_authz.list_staff_attendance_session_roster(
+  'a2300000-0000-4000-8000-000000000102','2026-11-23')
+  WHERE student_id='a1000000-0000-4000-8000-000000000010'),
+  'an approved enrollment cannot carry the learner into a sibling subsection');
+SELECT extensions.ok(EXISTS (SELECT 1 FROM academic_authz.list_staff_attendance_session_roster(
+  'a2300000-0000-4000-8000-000000000103','2026-11-23')
+  WHERE student_id='a1000000-0000-4000-8000-000000000010'),
+  'the typed parent section includes its matching subsection registrations');
+SELECT extensions.throws_ok(
+  $$SELECT * FROM academic_authz.list_staff_attendance_session_roster('a2300000-0000-4000-8000-000000000104','2026-11-23')$$,
+  '42501','ATTENDANCE_SESSION_UNAVAILABLE','a legacy slot without a typed section fails closed');
+SELECT extensions.throws_ok(
+  $$SELECT * FROM academic_authz.resolve_staff_attendance_session('a2300000-0000-4000-8000-000000000101','2026-11-24')$$,
+  '42501','ATTENDANCE_SESSION_UNAVAILABLE','a different weekday cannot identify the occurrence');
+SELECT extensions.throws_ok(
+  $$SELECT * FROM academic_authz.resolve_staff_attendance_session('a2300000-0000-4000-8000-000000000101','2027-02-08')$$,
+  '42501','ATTENDANCE_SESSION_UNAVAILABLE','a date outside the slot term fails closed');
+
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000022','a1000000-0000-4000-8000-000000000122');
+SELECT extensions.throws_ok(
+  $$SELECT * FROM academic_authz.list_staff_attendance_session_roster('a2300000-0000-4000-8000-000000000101','2026-11-23')$$,
+  '42501','ATTENDANCE_SESSION_UNAVAILABLE','an unrelated professor cannot inspect an assigned roster');
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000023','a1000000-0000-4000-8000-000000000123');
+SELECT extensions.ok(EXISTS (SELECT 1 FROM academic_authz.list_staff_attendance_session_roster(
+  'a2300000-0000-4000-8000-000000000101','2026-11-23')
+  WHERE student_id='a1000000-0000-4000-8000-000000000010'),
+  'the assigned TA with an active matching role sees their subsection roster');
+SELECT extensions.throws_ok(
+  $$SELECT * FROM academic_authz.list_staff_attendance_session_roster('a2300000-0000-4000-8000-000000000102','2026-11-23')$$,
+  '42501','ATTENDANCE_SESSION_UNAVAILABLE','an active TA course assignment does not authorize an unassigned slot');
+SELECT extensions.results_eq($$SELECT schedule_id FROM public.list_staff_attendance_sessions(
+  'a3000000-0000-4000-8000-000000000001','2026-11-16')
+  WHERE schedule_id BETWEEN 'a2300000-0000-4000-8000-000000000101' AND 'a2300000-0000-4000-8000-000000000104'$$,
+  $$VALUES ('a2300000-0000-4000-8000-000000000101'::uuid)$$,
+  'TA session discovery only lists the assigned typed slot');
+SELECT extensions.ok(EXISTS (SELECT 1 FROM public.list_staff_attendance_session_marks(
+  'a2300000-0000-4000-8000-000000000101','2026-11-16')
+  WHERE student_id='a1000000-0000-4000-8000-000000000010' AND status IS NULL AND revision=0),
+  'an unmarked roster member has revision zero');
+SELECT extensions.ok(NOT EXISTS (SELECT 1 FROM public.list_staff_attendance_session_marks(
+  'a2300000-0000-4000-8000-000000000101','2026-11-16','a1000000-0000-4000-8000-000000000010')
+  WHERE student_id<='a1000000-0000-4000-8000-000000000010'),
+  'roster pages do not repeat the cursor identity');
+-- A course assignment cannot survive a change to the TA's institutional scope.
+SAVEPOINT s1_ta_college_change;
+INSERT INTO public.colleges(id,code,name_en,name_ar)
+VALUES ('a2000000-0000-4000-8000-000000000003','S1-H13-ATTENDANCE-OTHER',
+        'Synthetic attendance college','Synthetic attendance college');
+UPDATE public.profiles
+SET college_id='a2000000-0000-4000-8000-000000000003', department_id=NULL
+WHERE id=auth.uid();
+SET LOCAL ROLE authenticated;
+SELECT extensions.is((SELECT count(*) FROM public.list_staff_attendance_sessions(
+  'a3000000-0000-4000-8000-000000000001','2026-11-16')),0::bigint,
+  'a live TA session in another college cannot discover sessions through an existing assignment');
+SELECT extensions.throws_ok($$SELECT * FROM public.list_staff_attendance_session_marks(
+  'a2300000-0000-4000-8000-000000000101','2026-11-16')$$,
+  '42501','ATTENDANCE_SESSION_UNAVAILABLE','a TA in another college cannot read the previous roster');
+RESET ROLE;
+ROLLBACK TO s1_ta_college_change;
+-- Mark two distinct sessions on the same date without touching daily records.
+SELECT extensions.is((SELECT revision FROM public.save_staff_attendance_session_mark(
+  'a2300000-0000-4000-8000-000000000101','2026-11-16',
+  'a1000000-0000-4000-8000-000000000010',0,'present')),1,'the assigned TA records first exact mark');
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000021','a1000000-0000-4000-8000-000000000121');
+SELECT extensions.is((SELECT revision FROM public.save_staff_attendance_session_mark(
+  'a2300000-0000-4000-8000-000000000103','2026-11-16',
+  'a1000000-0000-4000-8000-000000000010',0,'absent')),1,'another slot persists an independent mark');
+SELECT extensions.is((SELECT revision FROM public.save_staff_attendance_session_mark(
+  'a2300000-0000-4000-8000-000000000101','2026-11-16',
+  'a1000000-0000-4000-8000-000000000010',1,'late')),2,'the assigned professor corrects the exact mark');
+SELECT extensions.is((SELECT revision FROM public.save_staff_attendance_session_mark(
+  'a2300000-0000-4000-8000-000000000101','2026-11-16',
+  'a1000000-0000-4000-8000-000000000010',2,'late')),2,'same status at the matching revision creates no extra change');
+SELECT extensions.results_eq($$SELECT mark.status::text,mark.revision,mark.recorded_by
+  FROM academic_authz.attendance_session_marks mark
+  JOIN academic_authz.attendance_session_occurrences occurrence ON occurrence.id=mark.occurrence_id
+  WHERE occurrence.occurrence_date='2026-11-16' AND mark.student_id='a1000000-0000-4000-8000-000000000010'
+  ORDER BY occurrence.starts_at$$,
+  $$VALUES ('late',2,'a1000000-0000-4000-8000-000000000023'::uuid),
+    ('absent',1,'a1000000-0000-4000-8000-000000000021'::uuid)$$,
+  'two marks have independent status and retain the original recorder');
+SELECT extensions.ok(EXISTS (SELECT 1 FROM public.list_staff_attendance_session_marks(
+  'a2300000-0000-4000-8000-000000000101','2026-11-16')
+  WHERE student_id='a1000000-0000-4000-8000-000000000010' AND status='late' AND revision=2),
+  'roster readback returns the persisted mark and revision to assigned staff');
+SELECT extensions.is((SELECT count(*) FROM public.audit_logs audit
+  JOIN academic_authz.attendance_session_marks mark ON mark.id=audit.record_id
+  WHERE audit.table_name='attendance_session_marks'),3::bigint,'one audit receipt per committed change');
+SELECT extensions.ok(EXISTS (SELECT 1 FROM public.audit_logs audit
+  JOIN academic_authz.attendance_session_marks mark ON mark.id=audit.record_id
+  WHERE audit.table_name='attendance_session_marks' AND audit.action='update' AND audit.performed_by=auth.uid()
+    AND audit.old_data->>'status'='present' AND audit.new_data->>'status'='late'),
+  'the protected correction receipt attributes the actual actor and transition');
+SELECT extensions.ok(NOT EXISTS (SELECT 1 FROM public.attendance mark
+  WHERE mark.student_id='a1000000-0000-4000-8000-000000000010' AND mark.date='2026-11-16'),
+  'exact session writes create no legacy course-day record');
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000010','a1000000-0000-4000-8000-000000000101');
+SELECT extensions.results_eq($$SELECT status::text,start_time FROM public.list_my_attendance_session_marks()$$,
+  $$VALUES ('absent',time '13:00'),('late',time '10:00')$$,
+  'student sees both own same-day session marks in descending time order');
+SELECT extensions.is((SELECT status FROM public.list_my_attendance_session_marks(
+  'a3000000-0000-4000-8000-000000000001',1,1)),'late'::public.attendance_status,
+  'the course filter and page preserve separate chronological marks');
+SELECT extensions.is((SELECT count(*) FROM public.list_my_attendance_session_marks(
+  'a3000000-0000-4000-8000-000000000002')),0::bigint,'another subject does not carry a mark from the enrolled course');
+SELECT extensions.throws_ok($$SELECT * FROM public.list_my_attendance_session_marks(NULL,0,101)$$,
+  '22023','ATTENDANCE_PAGE_INVALID','history page size is bounded');
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000110');
+SELECT extensions.is((SELECT count(*) FROM public.list_my_attendance_session_marks(
+  'a3000000-0000-4000-8000-000000000001')),0::bigint,'another learner never sees a marked classmate');
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000021','a1000000-0000-4000-8000-000000000121');
+
+SELECT extensions.throws_ok($$SELECT * FROM public.save_staff_attendance_session_mark(
+  'a2300000-0000-4000-8000-000000000101','2026-11-16',
+  'a1000000-0000-4000-8000-000000000010',1,'excused')$$,
+  'PT409','ATTENDANCE_MARK_CHANGED','a stale correction cannot replace the current revision');
+SELECT extensions.throws_ok($$SELECT * FROM public.save_staff_attendance_session_mark(
+  'a2300000-0000-4000-8000-000000000101','2026-11-09',
+  'a1000000-0000-4000-8000-000000000010',1,'excused')$$,
+  'PT409','ATTENDANCE_MARK_CHANGED','a nonexistent mark cannot be changed with a positive revision');
+SELECT extensions.ok(NOT EXISTS (SELECT 1 FROM academic_authz.attendance_session_occurrences occurrence
+  WHERE occurrence.schedule_source_id='a2300000-0000-4000-8000-000000000101'
+    AND occurrence.occurrence_date='2026-11-09'), 'a rejected write rolls back its unmarked occurrence');
+SELECT extensions.throws_ok($$SELECT * FROM public.save_staff_attendance_session_mark(
+  'a2300000-0000-4000-8000-000000000102','2026-11-16',
+  'a1000000-0000-4000-8000-000000000010',0,'excused')$$,
+  '42501','ATTENDANCE_SESSION_UNAVAILABLE','staff cannot mark a learner in a sibling subsection');
+UPDATE public.semesters SET end_date=greatest(end_date,current_date+14)
+WHERE id=(SELECT semester_id FROM h13_confirmed_scope);
+SELECT extensions.throws_ok($$SELECT * FROM public.save_staff_attendance_session_mark(
+  'a2300000-0000-4000-8000-000000000101',date_trunc('week',current_date)::date+7,
+  'a1000000-0000-4000-8000-000000000010',0,'excused')$$,
+  '42501','ATTENDANCE_SESSION_UNAVAILABLE','attendance cannot be marked before its occurrence starts');
+SAVEPOINT s1_rescheduled_mark;
+UPDATE public.schedules SET end_time='11:30' WHERE id='a2300000-0000-4000-8000-000000000101';
+SELECT extensions.throws_ok($$SELECT * FROM public.save_staff_attendance_session_mark(
+  'a2300000-0000-4000-8000-000000000101','2026-11-16',
+  'a1000000-0000-4000-8000-000000000010',2,'excused')$$,
+  'PT409','ATTENDANCE_SESSION_CHANGED','rescheduling cannot silently reinterpret the original marks');
+SELECT extensions.throws_ok($$SELECT * FROM public.list_staff_attendance_session_marks(
+  'a2300000-0000-4000-8000-000000000101','2026-11-16')$$,
+  'PT409','ATTENDANCE_SESSION_CHANGED','a changed timetable does not read the original occurrence as a new roster');
+ROLLBACK TO s1_rescheduled_mark;
+SELECT extensions.ok(
+  NOT has_table_privilege(role_name,'academic_authz.attendance_session_occurrences','SELECT,INSERT,UPDATE,DELETE')
+  AND NOT has_table_privilege(role_name,'academic_authz.attendance_session_marks','SELECT,INSERT,UPDATE,DELETE'),
+  'attendance storage has no direct CRUD privilege for '||role_name)
+FROM (VALUES ('anon'),('authenticated'),('service_role')) roles(role_name);
+SELECT extensions.is(
+  has_function_privilege(role_name,'public.save_staff_attendance_session_mark(uuid,date,uuid,integer,public.attendance_status)','EXECUTE'),
+  role_name='authenticated','only authenticated callers can invoke the guarded mark RPC: '||role_name)
+FROM (VALUES ('anon'),('authenticated'),('service_role')) roles(role_name);
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000023','a1000000-0000-4000-8000-000000000123');
+
+UPDATE public.enrollments SET status='withdrawn'
+WHERE student_id='a1000000-0000-4000-8000-000000000010' AND course_id=(SELECT course_id FROM h13_confirmed_scope)
+AND semester_id=(SELECT semester_id FROM h13_confirmed_scope);
+SELECT extensions.ok(NOT EXISTS (SELECT 1 FROM academic_authz.list_staff_attendance_session_roster(
+  'a2300000-0000-4000-8000-000000000101','2026-11-23')
+  WHERE student_id='a1000000-0000-4000-8000-000000000010'),
+  'an enrolled roster loses the student immediately after withdrawal');
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000010','a1000000-0000-4000-8000-000000000101');
+SELECT extensions.is((SELECT count(*) FROM public.list_my_attendance_session_marks()),2::bigint,
+  'the student retains private academic history after withdrawal');
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000023','a1000000-0000-4000-8000-000000000123');
+
+UPDATE public.teaching_assistants SET is_active=false
+WHERE profile_id=auth.uid() AND course_id=(SELECT course_id FROM h13_confirmed_scope);
+SELECT extensions.throws_ok(
+  $$SELECT * FROM academic_authz.list_staff_attendance_session_roster('a2300000-0000-4000-8000-000000000101','2026-11-23')$$,
+  '42501','ATTENDANCE_SESSION_UNAVAILABLE','revoking the course TA assignment defeats the old schedule');
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000021','a1000000-0000-4000-8000-000000000121');
+UPDATE public.user_roles SET granted_at=now()-interval '2 days',expires_at=now()-interval '1 day'
+WHERE user_id=auth.uid();
+SELECT extensions.throws_ok(
+  $$SELECT * FROM academic_authz.list_staff_attendance_session_roster('a2300000-0000-4000-8000-000000000101','2026-11-23')$$,
+  '42501','ATTENDANCE_SESSION_UNAVAILABLE','a schedule assignment cannot substitute for an expired role');
+DELETE FROM auth.sessions WHERE id='a1000000-0000-4000-8000-000000000121';
+SELECT extensions.throws_ok(
+  $$SELECT * FROM academic_authz.resolve_staff_attendance_session('a2300000-0000-4000-8000-000000000101','2026-11-23')$$,
+  '42501','AUTH_REQUEST_UNAVAILABLE','a revoked Auth session cannot resolve a slot');
+SELECT extensions.ok(
+  NOT has_function_privilege(role_name,'academic_authz.list_staff_attendance_session_roster(uuid,date)','EXECUTE')
+  AND NOT has_function_privilege(role_name,'academic_authz.resolve_staff_attendance_session(uuid,date,boolean,timestamptz)','EXECUTE')
+  AND NOT has_function_privilege(role_name,'academic_authz.student_matches_live_membership(uuid,text,uuid,uuid)','EXECUTE'),
+  'attendance scope helpers have no direct execution for '||role_name)
+FROM (VALUES ('anon'),('authenticated'),('service_role')) roles(role_name);
+ROLLBACK TO s1_session_attendance;
+INSERT INTO public.colleges(id,code,name_en,name_ar)
+VALUES ('a2000000-0000-4000-8000-000000000002','S1-H13-OTHER','Synthetic other college','Synthetic other college');
+UPDATE public.profiles SET college_id='a2000000-0000-4000-8000-000000000002',department_id=NULL
+WHERE id=auth.uid();
+SELECT extensions.ok(NOT pg_temp.s1_h13_own_subsection(),'old enrollment cannot cross the current profile college');
+UPDATE public.profiles SET college_id='a2000000-0000-4000-8000-000000000001',department_id='a2100000-0000-4000-8000-000000000001'
+WHERE id=auth.uid();
+UPDATE public.semesters SET is_active=false WHERE id=(SELECT semester_id FROM h13_confirmed_scope);
+SELECT extensions.ok(NOT pg_temp.s1_h13_own_subsection(),'inactive term invalidates current membership evidence');
+UPDATE public.semesters SET is_active=true WHERE id=(SELECT semester_id FROM h13_confirmed_scope);
+
+SELECT extensions.is((
+ SELECT academic_authz.has_live_student_membership('course_sub_section',s.id,t.semester_id)
+ FROM h13_confirmed_scope t JOIN public.course_sub_sections s ON s.section_id=t.course_section_id
+ WHERE s.registration_section_id=current_setting('s1.section_b2')::uuid
+),false,'existing sibling subsection in same course is denied');
+SELECT extensions.ok(NOT (SELECT academic_authz.has_live_student_membership('course_section',course_section_id,'a2200000-0000-4000-8000-000000000002') FROM h13_confirmed_scope),'a different semester cannot reuse the registration');
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000001','a1000000-0000-4000-8000-000000000110');
+SELECT extensions.ok(NOT pg_temp.s1_h13_own_subsection(),'another live student cannot reuse another account roster');
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000010','a1000000-0000-4000-8000-000000000110');
+SELECT extensions.throws_ok('SELECT pg_temp.s1_h13_own_subsection()','42501','AUTH_REQUEST_UNAVAILABLE','a switched identity cannot reuse the previous session');
+SELECT pg_temp.s1_h13_claims('a1000000-0000-4000-8000-000000000010','a1000000-0000-4000-8000-000000000101');
+INSERT INTO public.enrollments(student_id,course_id,status,semester,semester_id)
+SELECT auth.uid(),course_id,'withdrawn','s1-conflicting-legacy-label',semester_id FROM h13_confirmed_scope;
+SELECT extensions.ok(NOT pg_temp.s1_h13_own_subsection(),'conflicting canonical enrollment rows fail closed');
+DELETE FROM public.enrollments WHERE student_id=auth.uid() AND semester='s1-conflicting-legacy-label';
+UPDATE public.enrollments e SET status='withdrawn' FROM h13_confirmed_scope t
+WHERE e.student_id=auth.uid() AND e.course_id=t.course_id AND e.semester_id=t.semester_id;
+SELECT extensions.ok(NOT pg_temp.s1_h13_own_subsection(),'withdrawal defeats old roster records');
+UPDATE public.enrollments e SET status='approved' FROM h13_confirmed_scope t
+WHERE e.student_id=auth.uid() AND e.course_id=t.course_id AND e.semester_id=t.semester_id;
+UPDATE public.student_registrations SET registration_section_id=current_setting('s1.section_b2')::uuid
+WHERE student_id=auth.uid() AND semester_id='a2200000-0000-4000-8000-000000000001';
+SELECT extensions.ok(NOT pg_temp.s1_h13_own_subsection(),'contradictory semester and course rosters cannot establish section membership');
+SELECT extensions.ok((SELECT academic_authz.has_live_student_membership('course',course_id,semester_id) FROM h13_confirmed_scope),'independent course enrollment remains valid when section membership is unresolved');
+DELETE FROM auth.sessions WHERE id='a1000000-0000-4000-8000-000000000101';
+SELECT extensions.throws_ok('SELECT pg_temp.s1_h13_own_subsection()','42501','AUTH_REQUEST_UNAVAILABLE','session revocation defeats the existing database relationship');
+SELECT extensions.ok(NOT has_function_privilege(role_name,'academic_authz.has_live_student_membership(text,uuid,uuid)','EXECUTE'),'no direct membership probe for '||role_name)
+FROM (VALUES ('anon'),('authenticated'),('service_role')) roles(role_name);
+SET LOCAL ROLE authenticated;
+SELECT extensions.throws_ok($sql$SELECT academic_authz.has_live_student_membership('course','a3000000-0000-4000-8000-000000000001','a2200000-0000-4000-8000-000000000001')$sql$,'42501',NULL,'direct authenticated invocation denied');
+RESET ROLE;
+
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','d0000000-0000-4000-8000-000000000009',true);
+SELECT extensions.is((public.get_my_registration_status(
+ 'a2200000-0000-4000-8000-000000000001')->>'has_official_gpa')::boolean,false,
+ 'a student without a scoped snapshot has no official GPA to display');
+RESET ROLE;
+
 SELECT * FROM extensions.finish();
 ROLLBACK;

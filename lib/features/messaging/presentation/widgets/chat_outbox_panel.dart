@@ -44,13 +44,56 @@ class ChatOutboxPanel extends ConsumerWidget {
             .toList() ??
         [];
     if (entries.isEmpty) return const SizedBox.shrink();
-    return Align(
-      alignment: AlignmentDirectional.centerStart,
-      child: TextButton.icon(
-        onPressed: () =>
-            showChatOutbox(context, conversationId: conversationId),
-        icon: const Icon(Icons.outbox_outlined),
-        label: Text(t.messaging.outbox_count(count: entries.length)),
+    final value = queue.asData?.value;
+    final uploading = value?.phase == ChatOutboxPhase.uploading;
+    final active = entries
+        .where((entry) => entry.operationId == value?.sendingOperation)
+        .firstOrNull;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+      child: Row(
+        children: [
+          if (active != null)
+            SizedBox.square(
+              dimension: 48,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  CircularProgressIndicator(
+                    value: uploading ? value!.uploadProgress : null,
+                    strokeWidth: 2,
+                  ),
+                  if (uploading)
+                    IconButton(
+                      padding: EdgeInsets.zero,
+                      tooltip: t.messaging.media.cancel_upload,
+                      onPressed: () {
+                        try {
+                          ref
+                              .read(chatOutboxProvider.notifier)
+                              .cancelUpload(active);
+                        } catch (_) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(t.messaging.outbox_unavailable),
+                            ),
+                          );
+                        }
+                      },
+                      icon: const Icon(Icons.close, size: 16),
+                    ),
+                ],
+              ),
+            ),
+          Expanded(
+            child: TextButton.icon(
+              onPressed: () =>
+                  showChatOutbox(context, conversationId: conversationId),
+              icon: const Icon(Icons.outbox_outlined),
+              label: Text(t.messaging.outbox_count(count: entries.length)),
+            ),
+          ),
+        ],
       ),
     );
   }

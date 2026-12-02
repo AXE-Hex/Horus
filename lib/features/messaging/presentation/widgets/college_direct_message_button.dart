@@ -9,9 +9,14 @@ import 'package:horus/features/messaging/presentation/providers/conversation_pro
 /// A directory profile is discoverable without necessarily being messageable.
 /// The server checks eligibility again when atomically opening the conversation.
 class CollegeDirectMessageButton extends ConsumerStatefulWidget {
-  const CollegeDirectMessageButton({super.key, required this.peerId});
+  const CollegeDirectMessageButton({
+    super.key,
+    required this.peerId,
+    this.label,
+  });
 
   final String peerId;
+  final String? label;
 
   @override
   ConsumerState<CollegeDirectMessageButton> createState() =>
@@ -34,6 +39,7 @@ class _CollegeDirectMessageButtonState
   }
 
   Future<void> _open() async {
+    if (_opening) return;
     final actor = ref.read(authControllerProvider);
     final peerId = widget.peerId;
     bool current() =>
@@ -93,7 +99,7 @@ class _CollegeDirectMessageButtonState
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : const Icon(Icons.chat_bubble_outline, size: 18),
-          label: Text(t.messaging.new_message),
+          label: Text(widget.label ?? t.messaging.new_message),
         ),
         if (_failed)
           Text(

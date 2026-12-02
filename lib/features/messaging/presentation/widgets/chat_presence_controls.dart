@@ -316,3 +316,63 @@ class _PresenceSettingsState extends ConsumerState<_PresenceSettings> {
     );
   }
 }
+
+/// Direct control of the existing private preference; DND is preserved separately.
+class ChatInvisibleToggle extends ConsumerStatefulWidget {
+  const ChatInvisibleToggle({super.key});
+  @override
+  ConsumerState<ChatInvisibleToggle> createState() =>
+      _ChatInvisibleToggleState();
+}
+
+class _ChatInvisibleToggleState extends ConsumerState<ChatInvisibleToggle> {
+  bool _busy = false;
+  bool _failed = false;
+  @override
+  Widget build(BuildContext context) {
+    final preferences = ref.watch(chatPresenceProvider).asData?.value;
+    if (preferences == null) return const SizedBox.shrink();
+    return Semantics(
+      toggled: preferences.invisible,
+      child: IconButton(
+        key: const ValueKey('chat-invisible-toggle'),
+        tooltip: _failed ? t.shared.retry : t.messaging.presence.invisible,
+        onPressed: _busy
+            ? null
+            : () async {
+                setState(() {
+                  _busy = true;
+                  _failed = false;
+                });
+                try {
+                  await ref
+                      .read(chatPresenceProvider.notifier)
+                      .save(
+                        ChatPresencePreferences(
+                          showOnline: preferences.showOnline,
+                          showLastSeen: preferences.showLastSeen,
+                          invisible: !preferences.invisible,
+                          dndEnabled: preferences.dndEnabled,
+                          dndUntil: preferences.dndUntil,
+                          dndStart: preferences.dndStart,
+                          dndEnd: preferences.dndEnd,
+                          dndZone: preferences.dndZone,
+                        ),
+                      );
+                } catch (_) {
+                  if (mounted) setState(() => _failed = true);
+                } finally {
+                  if (mounted) setState(() => _busy = false);
+                }
+              },
+        icon: Icon(
+          _failed
+              ? Icons.refresh
+              : preferences.invisible
+              ? Icons.visibility_off_outlined
+              : Icons.visibility_outlined,
+        ),
+      ),
+    );
+  }
+}

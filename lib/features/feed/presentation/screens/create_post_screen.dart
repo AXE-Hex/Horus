@@ -21,6 +21,7 @@ import 'package:horus/features/feed/domain/models/post_model.dart';
 import 'package:horus/features/feed/domain/post_link.dart';
 import 'package:horus/features/institutional/institutional.dart';
 import 'package:horus/features/feed/presentation/providers/feed_provider.dart';
+import 'package:horus/features/feed/presentation/providers/post_mentions_provider.dart';
 import 'package:horus/features/feed/presentation/widgets/link_preview_widget.dart';
 import 'package:horus/features/shared/presentation/widgets/premium_success_overlay.dart';
 import 'package:horus/shared/layout/horus_page_body.dart';
@@ -50,8 +51,6 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
 
   String? _selectedCollegeId;
   String? _selectedDepartmentId;
-  List<CollegeModel> _colleges = [];
-  List<DepartmentModel> _departments = [];
 
   String? _detectedLink;
   late PostType _currentType;
@@ -76,38 +75,6 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
       setState(() {});
     });
     _linkController.addListener(() => setState(() {}));
-    _loadInitialData();
-  }
-
-  Future<void> _loadInitialData() async {
-    try {
-      final colleges = await ref
-          .read(institutionalRepositoryProvider)
-          .getColleges();
-      if (mounted) setState(() => _colleges = colleges);
-    } catch (_) {
-      // The optional college mention list can be loaded again next visit.
-    }
-  }
-
-  Future<void> _loadDepartments(String collegeId) async {
-    try {
-      final depts = await ref
-          .read(institutionalRepositoryProvider)
-          .getDepartments(collegeId: collegeId);
-      if (mounted) {
-        setState(() {
-          _departments = depts;
-          _selectedDepartmentId = null;
-        });
-      }
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(t.academic.error)));
-      }
-    }
   }
 
   @override
@@ -337,6 +304,42 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final authState = ref.watch(authControllerProvider);
+    final colleges =
+        ref.watch(postMentionCollegesProvider).asData?.value ??
+        const <CollegeModel>[];
+    ref.listen(postMentionCollegesProvider, (_, next) {
+      final available = next.asData?.value;
+      if (available != null &&
+          _selectedCollegeId != null &&
+          !available.any((college) => college.id == _selectedCollegeId)) {
+        setState(() {
+          _selectedCollegeId = null;
+          _selectedDepartmentId = null;
+        });
+      }
+    });
+    final collegeId = _selectedCollegeId;
+    final departments = collegeId == null
+        ? const <DepartmentModel>[]
+        : ref.watch(postMentionDepartmentsProvider(collegeId)).asData?.value ??
+              const <DepartmentModel>[];
+    if (collegeId != null) {
+      ref.listen(postMentionDepartmentsProvider(collegeId), (_, next) {
+        if (next.hasError && authState.isReady) {
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(t.academic.error)));
+        }
+        final available = next.asData?.value;
+        if (available != null &&
+            _selectedDepartmentId != null &&
+            !available.any(
+              (department) => department.id == _selectedDepartmentId,
+            )) {
+          setState(() => _selectedDepartmentId = null);
+        }
+      });
+    }
     ref.listen(authControllerProvider, (previous, next) {
       if (previous?.user?.id != next.user?.id) {
         _submitGeneration++;
@@ -346,7 +349,6 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
           _selectedMedia.clear();
           _selectedCollegeId = null;
           _selectedDepartmentId = null;
-          _departments = [];
           _detectedLink = null;
           _postAsCollege = false;
           _currentType = PostType.text;
@@ -414,10 +416,10 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                               const SizedBox(height: 16),
 
                               // ── Mentions ────────────────────────────────────────
-                              if (!_postAsCollege && _colleges.isNotEmpty)
+                              if (!_postAsCollege && colleges.isNotEmpty)
                                 _MentionsRow(
-                                  colleges: _colleges,
-                                  departments: _departments,
+                                  colleges: colleges,
+                                  departments: departments,
                                   selectedCollegeId: _selectedCollegeId,
                                   selectedDepartmentId: _selectedDepartmentId,
                                   isDark: isDark,
@@ -427,9 +429,10 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                                       setState(() {
                                         _selectedCollegeId = val;
                                         _selectedDepartmentId = null;
-                                        _departments = [];
                                       });
-                                      _loadDepartments(val);
+                                      ref.invalidate(
+                                        postMentionDepartmentsProvider(val),
+                                      );
                                     }
                                   },
                                   onDeptChanged: (val) => setState(

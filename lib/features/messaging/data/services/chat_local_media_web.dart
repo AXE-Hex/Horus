@@ -15,7 +15,7 @@ Future<ChatLocalMediaHandle> createChatLocalMedia(
   final file = XFile.fromData(
     bytes,
     mimeType: mime,
-    name: '${const Uuid().v4()}.media',
+    name: '${const Uuid().v4()}.${chatLocalMediaExtension(mime)}',
   );
   final url = file.path;
   _owners[url] = owner;

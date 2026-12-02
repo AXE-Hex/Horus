@@ -1,0 +1,50 @@
+{
+  "source_records": [
+    {
+      "path": "supabase/migrations/20261110220935_h13_canonical_registration_term_scope.sql",
+      "sha256": "7b98526f006fa999bdc7b452eb1a3d9cdd53b51c6428ad0c2b8be0407e9dbb8f",
+      "bytes": 2929
+    },
+    {
+      "path": "supabase/migrations/20261110221112_h13_live_student_membership.sql",
+      "sha256": "ea78d67d52150240e6d47334afad1d164753aed7a433ae356dd36270e6e25efb",
+      "bytes": 3156
+    },
+    {
+      "path": "supabase/tests/h13_scoped_relationship_claims.test.sql",
+      "sha256": "9773026df0f04608aa65563909251bc32fe435f87028d9ff058e56fbf21bfce9",
+      "bytes": 19379
+    },
+    {
+      "path": "supabase/tests/s1_registration.test.sql",
+      "sha256": "bcb57853593bafc90f6e3a576126672dd313383c29765037f3f6e9417b160613",
+      "bytes": 35495
+    }
+  ],
+  "term_scope_regression": {
+    "failed_before": 7,
+    "passed_after": 67,
+    "full_sql_results": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/term-scope-batch/sql-full-verified/results.json"
+  },
+  "live_membership_regression": {
+    "new_assertions": 18,
+    "s1_total_assertions": 72,
+    "full_sql_results": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/membership-batch/sql-full-verified/results.json"
+  },
+  "sql_suites": 35,
+  "sql_assertions": 1244,
+  "replay": "62 fresh application migrations plus two incremental local migrations in canonical order. PostgreSQL schema fixture only, with no HTTP or Realtime services attached.",
+  "unchanged_flutter_gate": 1097,
+  "python_tests": 44,
+  "original_baseline": {
+    "migrations": 51,
+    "auth_users": 12,
+    "h13_schema": false
+  },
+  "isolated_rollback": {
+    "office_claims": 0,
+    "teaching_claims": 0,
+    "reviewer_requests": 0,
+    "unverified_decisions": 21
+  }
+}

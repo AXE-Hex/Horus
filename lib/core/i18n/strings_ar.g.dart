@@ -81,6 +81,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsAcademicCatalogAr academic_catalog = _TranslationsAcademicCatalogAr._(_root);
 	@override late final _TranslationsResourceErrorsAr resource_errors = _TranslationsResourceErrorsAr._(_root);
 	@override late final _TranslationsRegistrationFailuresAr registration_failures = _TranslationsRegistrationFailuresAr._(_root);
+	@override late final _TranslationsAccessAr access = _TranslationsAccessAr._(_root);
 }
 
 // Path: common
@@ -267,6 +268,7 @@ class _TranslationsFeedAr extends TranslationsFeedEn {
 	@override String get like => 'إعجاب';
 	@override String get comment => 'تعليق';
 	@override String get comments => 'تعليقات';
+	@override String commentCount({required Object count}) => 'التعليقات: ${count}';
 	@override String get shareUnavailable => 'المشاركة غير متاحة حالياً';
 	@override String get nonAuthorOptionsUnavailable => 'خيارات هذا المنشور غير متاحة.';
 	@override String get share => 'مشاركة';
@@ -456,6 +458,7 @@ class _TranslationsActionPlanAr extends TranslationsActionPlanEn {
 	@override String get year_2 => 'السنة الثانية';
 	@override String get year_3 => 'السنة الثالثة';
 	@override String get year_4 => 'السنة الرابعة';
+	@override late final _TranslationsActionPlanStatusAr status = _TranslationsActionPlanStatusAr._(_root);
 }
 
 // Path: courses
@@ -480,6 +483,30 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
+	@override String get course_day => 'يوم المقرر';
+	@override String get scheduled_session => 'لقاء مجدول';
+	@override String get choose_session => 'اختر لقاءً مجدولًا';
+	@override String get message_session_professor => 'راسل أستاذ الجلسة';
+	@override String get no_sessions => 'لا توجد لقاءات مسندة إليك في هذا التاريخ.';
+	@override String get session_time_zone => 'الأوقات حسب التوقيت المحلي للقاهرة.';
+	@override String get session_not_started => 'يتاح تسجيل الحضور عند بدء اللقاء.';
+	@override String get overview => 'نظرة عامة';
+	@override String get posts => 'المنشورات والإعلانات';
+	@override String get materials => 'المحتوى التعليمي';
+	@override String get assignments => 'الواجبات';
+	@override String get attendance => 'الحضور';
+	@override String get grades => 'الدرجات';
+	@override String get schedule => 'جدول المقرر';
+	@override String get exams => 'اختبارات المقرر';
+	@override String get people => 'الأشخاص';
+	@override String get groups => 'المجموعات والشعب';
+	@override String get not_available => 'هذا القسم من المقرر غير متاح في الإصدار الحالي.';
+	@override String get access_denied => 'المقرر غير متاح أو ليس لديك صلاحية الوصول إليه.';
+	@override String get no_announcements => 'لا توجد إعلانات لهذا المقرر بعد.';
+	@override String get no_materials => 'لا توجد مواد لهذا المقرر بعد.';
+	@override String get no_schedule => 'لا توجد محاضرات مجدولة لهذا المقرر في الفصل الحالي.';
+	@override String get no_exams => 'لا توجد اختبارات مجدولة لهذا المقرر في الفصل الحالي.';
+	@override String get upload_material => 'رفع مادة';
 	@override String get draft_folders => 'مجلدات المسودات';
 	@override String get new_folder => 'مجلد جديد';
 	@override String get material_audience => 'الجمهور';
@@ -550,12 +577,12 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get draft_sort_recent => 'الأحدث';
 	@override String get draft_sort_title => 'العنوان';
 	@override String get draft_search_empty => 'لا توجد ملفات مسودة مطابقة';
-	@override String get draft_search_folders => 'ابحث في مجلدات المسودة';
-	@override String get draft_folder_search_empty => 'لا توجد مجلدات مسودة مطابقة';
-	@override String get draft_sort_created => 'تاريخ الإنشاء';
-	@override String get draft_sort_modified => 'تاريخ التعديل';
-	@override String get draft_sort_size => 'حجم الملف';
 	@override String get draft_sort_type => 'نوع الملف';
+	@override String get draft_sort_size => 'حجم الملف';
+	@override String get draft_sort_modified => 'تاريخ التعديل';
+	@override String get draft_sort_created => 'تاريخ الإنشاء';
+	@override String get draft_folder_search_empty => 'لا توجد مجلدات مسودة مطابقة';
+	@override String get draft_search_folders => 'ابحث في مجلدات المسودة';
 	@override String get upload_draft_pdf => 'رفع PDF للمسودة';
 	@override String get upload_draft_text => 'رفع مستند نصي';
 	@override String get choose_draft_text => 'اختر ملف TXT أو CSV أو Markdown';
@@ -572,6 +599,16 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get draft_image_size_error => 'اختر صورة غير فارغة بحجم لا يتجاوز 5 ميغابايت.';
 	@override String get draft_image_format_error => 'اختر صورة PNG أو JPEG أو WebP ثابتة صالحة.';
 	@override String get folder_save_failed => 'تعذر إنشاء المجلد. تحقق من الاسم وحاول مجددًا.';
+	@override String get legacy_scope_notice => 'تستخدم شاشات الإدارة الحالية نطاق ملفك التدريسي ولا تصفي السجلات حسب هذا المقرر بعد.';
+	@override String get registered_section => 'المجموعة والشعبة المسجل بهما';
+	@override String get exam_midterm => 'اختبار منتصف الفصل';
+	@override String get exam_final => 'الاختبار النهائي';
+	@override String get exam_quiz => 'اختبار قصير';
+	@override String get exam_makeup => 'اختبار تعويضي';
+	@override String get exam_unknown => 'اختبار';
+	@override String get no_courses => 'لا توجد مقررات متاحة لحسابك حالياً.';
+	@override late final _TranslationsCourseWorkspaceS2GradesAr s2_grades = _TranslationsCourseWorkspaceS2GradesAr._(_root);
+	@override String get open_material => 'فتح الملف';
 	@override String get preview_image => 'معاينة الصورة';
 	@override String get preview_pdf => 'معاينة ملف PDF';
 	@override String get pdf_preview_error => 'تعذّر فتح ملف PDF.';
@@ -587,33 +624,6 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get preview_video => 'معاينة الفيديو';
 	@override String get video_volume => 'مستوى صوت الفيديو';
 	@override String get video_exit_fullscreen => 'الخروج من ملء الشاشة';
-	@override String get overview => 'نظرة عامة';
-	@override String get posts => 'المنشورات والإعلانات';
-	@override String get materials => 'المحتوى التعليمي';
-	@override String get assignments => 'الواجبات';
-	@override String get attendance => 'الحضور';
-	@override String get grades => 'الدرجات';
-	@override String get schedule => 'جدول المقرر';
-	@override String get exams => 'اختبارات المقرر';
-	@override String get people => 'الأشخاص';
-	@override String get groups => 'المجموعات والشعب';
-	@override String get not_available => 'هذا القسم من المقرر غير متاح في الإصدار الحالي.';
-	@override String get access_denied => 'المقرر غير متاح أو ليس لديك صلاحية الوصول إليه.';
-	@override String get no_announcements => 'لا توجد إعلانات لهذا المقرر بعد.';
-	@override String get no_materials => 'لا توجد مواد لهذا المقرر بعد.';
-	@override String get no_schedule => 'لا توجد محاضرات مجدولة لهذا المقرر في الفصل الحالي.';
-	@override String get no_exams => 'لا توجد اختبارات مجدولة لهذا المقرر في الفصل الحالي.';
-	@override String get upload_material => 'رفع مادة';
-	@override String get legacy_scope_notice => 'تستخدم شاشات الإدارة الحالية نطاق ملفك التدريسي ولا تصفي السجلات حسب هذا المقرر بعد.';
-	@override String get registered_section => 'المجموعة والشعبة المسجل بهما';
-	@override String get exam_midterm => 'اختبار منتصف الفصل';
-	@override String get exam_final => 'الاختبار النهائي';
-	@override String get exam_quiz => 'اختبار قصير';
-	@override String get exam_makeup => 'اختبار تعويضي';
-	@override String get exam_unknown => 'اختبار';
-	@override String get no_courses => 'لا توجد مقررات متاحة لحسابك حالياً.';
-	@override late final _TranslationsCourseWorkspaceS2GradesAr s2_grades = _TranslationsCourseWorkspaceS2GradesAr._(_root);
-	@override String get open_material => 'فتح الملف';
 	@override String get download_material => 'تنزيل الملف';
 	@override String get file_action_failed => 'تعذر فتح الملف أو تنزيله. حاول مجددًا.';
 }
@@ -1100,7 +1110,7 @@ class _TranslationsExtractedAr extends TranslationsExtractedEn {
 	@override String get manage_courses => 'Manage Courses';
 	@override String get manage_schedules => 'Manage Schedules';
 	@override String get approve_enrollments => 'Approve Enrollments';
-	@override String get announcements => 'Announcements';
+	@override String get announcements => 'إعلانات';
 	@override String get manage_enrollments => 'Manage Enrollments';
 	@override String get academic_advising => 'Academic Advising';
 	@override String get manage_library => 'Manage Library';
@@ -1180,7 +1190,6 @@ class _TranslationsAcademicAr extends TranslationsAcademicEn {
 	@override String get grades_title => 'الدرجات';
 	@override String get exam_schedule_title => 'جدول الامتحانات';
 	@override String get subject_results_title => 'نتائج الموضوع';
-	@override String get transcript_title => 'النص الأكاديمي';
 	@override String get attendance_title => 'حضور';
 	@override String get schedule_title => 'جدول';
 	@override String get schedule_builder => 'تحرير الجدول الدراسي';
@@ -1326,7 +1335,7 @@ class _TranslationsAcademicAr extends TranslationsAcademicEn {
 	@override String get no_available_tas_currently => 'لا توجد مساعدات مساعدة متاحة حاليًا';
 	@override String get overall_attendance => 'الحضور الشامل';
 	@override String get no_tas_assigned_yet => 'لم يتم تعيين مساعدات فنية حتى الآن';
-	@override String get no_exams_on_this_day => 'لا يوجد امتحانات في هذا اليوم';
+	@override String get no_exams_scheduled => 'لا توجد اختبارات مجدولة لهذا الفصل الدراسي.';
 	@override String get performance_distribution => 'توزيع الأداء';
 	@override String get points => 'نقاط';
 	@override String get practical_project => 'مشروع عملي';
@@ -1367,6 +1376,7 @@ class _TranslationsAcademicAr extends TranslationsAcademicEn {
 	@override String get reviews_unavailable_description => 'تقييمات أعضاء هيئة التدريس غير مفعّلة حالياً. لم يتم إرسال أي تقييم.';
 	@override String get select_file => 'اختيار ملف';
 	@override String get upload_file_size_error => 'اختر ملفاً غير فارغ بحجم لا يتجاوز ٥٠ ميجابايت.';
+	@override String get upload_file_type_error => 'نوع الملف غير مدعوم. اختر ملفًا آخر.';
 }
 
 // Path: enrollment
@@ -1455,7 +1465,7 @@ class _TranslationsEnrollmentAr extends TranslationsEnrollmentEn {
 	@override String get cr => 'سي آر';
 	@override String get download => 'تحميل';
 	@override String get dormitory_fee => 'رسوم السكن';
-	@override String get due => 'حق';
+	@override String invoice_due_date({required Object date}) => 'تاريخ الاستحقاق: ${date}';
 	@override String get error_loading_summary => 'حدث خطأ أثناء تحميل الملخص';
 	@override String get financial_portal => 'البوابة المالية';
 	@override String get exam_fee => 'رسوم الامتحان';
@@ -1471,6 +1481,9 @@ class _TranslationsEnrollmentAr extends TranslationsEnrollmentEn {
 	@override String get no_advisor => 'لا مستشار';
 	@override String get no_invoices_found => 'لم يتم العثور على فواتير';
 	@override String get no_requests_found => 'لم يتم العثور على أي طلبات';
+	@override String get edit_plan_note => 'تعديل ملاحظة الخطة';
+	@override String get plan_note_visibility => 'يمكن للطالب قراءة هذه الملاحظة في خطته الدراسية.';
+	@override String get assigned_students => 'الطلاب المعيّنون لي';
 	@override String get no_students_found => 'لم يتم العثور على أي طلاب';
 	@override String get notes_optional => 'ملاحظات (اختياري)';
 	@override String get other => 'آخر';
@@ -1486,6 +1499,7 @@ class _TranslationsEnrollmentAr extends TranslationsEnrollmentEn {
 	@override String get remaining => 'متبقي';
 	@override String get registration_requests => 'طلبات التسجيل';
 	@override String get request_rejected => 'تم رفض الطلب';
+	@override String request_reviewed_at({required Object value}) => 'تمت المراجعة في ${value}';
 	@override String get reregister => 'إعادة التسجيل';
 	@override String get review_final_timetable => 'مراجعة الجدول الزمني النهائي';
 	@override String get sec => 'ثانية';
@@ -1695,7 +1709,9 @@ class _TranslationsMessagingAr extends TranslationsMessagingEn {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsMessagingWorkspaceAr workspace = _TranslationsMessagingWorkspaceAr._(_root);
+	@override String get gifs => 'صور متحركة';
+	@override String get voice_call => 'مكالمة صوتية';
+	@override String get video_call => 'مكالمة فيديو';
 	@override String get title => 'المحادثات';
 	@override String get no_conversations => 'ستظهر محادثاتك هنا.';
 	@override String get unavailable => 'هذه المحادثة غير متاحة أو لم تعد عضوًا فيها.';
@@ -1787,6 +1803,7 @@ class _TranslationsMessagingAr extends TranslationsMessagingEn {
 	@override String get outbox_empty => 'لا توجد رسائل معلقة';
 	@override late final _TranslationsMessagingPresenceAr presence = _TranslationsMessagingPresenceAr._(_root);
 	@override late final _TranslationsMessagingMediaAr media = _TranslationsMessagingMediaAr._(_root);
+	@override late final _TranslationsMessagingWorkspaceAr workspace = _TranslationsMessagingWorkspaceAr._(_root);
 }
 
 // Path: glass_ui
@@ -1952,6 +1969,84 @@ class _TranslationsRegistrationFailuresAr extends TranslationsRegistrationFailur
 	@override String get conflict => 'تغير التسجيل. حدّث الصفحة وراجع اختيارك.';
 	@override String get network => 'تحقق من اتصالك وحاول مجددًا.';
 	@override String get unknown => 'تعذر إكمال التسجيل. حاول مجددًا.';
+}
+
+// Path: access
+class _TranslationsAccessAr extends TranslationsAccessEn {
+	_TranslationsAccessAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get permission_requests => 'طلبات الصلاحيات';
+	@override String get permission_requests_empty => 'لا توجد لديك طلبات صلاحيات.';
+	@override String get permission_request_draft => 'مسودة';
+	@override String get permission_request_submitted => 'تم الإرسال';
+	@override String get permission_request_withdrawn => 'مسحوب';
+	@override String get permission_request_expired => 'منتهي الصلاحية';
+	@override String role_parent_add_for({required Object role}) => 'إضافة ${role} بصفته دورًا أصلًا';
+	@override String role_parent_remove_for({required Object role}) => 'إزالة ${role} من الأدوار الأصل';
+	@override String get role_hierarchy => 'توارث الأدوار';
+	@override String get role_parent_empty => 'لا توجد أدوار أصل مؤهلة في هذا النطاق.';
+	@override String get role_parent_inherited => 'موروث';
+	@override String get role_parent_add => 'إضافة دور أصل';
+	@override String get role_parent_remove => 'إزالة دور أصل';
+	@override String get role_catalog => 'دليل الأدوار';
+	@override String get role_catalog_empty => 'لا توجد تعريفات للأدوار في هذا النطاق.';
+	@override String get role_catalog_next => 'الصفحة التالية';
+	@override String get role_catalog_previous => 'الصفحة السابقة';
+	@override String get role_catalog_active => 'نشط';
+	@override String get role_catalog_inactive => 'غير نشط';
+	@override String get transfer_title => 'نقل ملكية المنصة';
+	@override String get transfer_request => 'طلب نقل الملكية';
+	@override String get transfer_accept => 'قبول الملكية';
+	@override String get transfer_cancel => 'إلغاء النقل';
+	@override String get transfer_request_description => 'أدخل معرّف الحساب المتحقق منه للمستلم المقصود. يجب على المستلم قبول الطلب بعد التحقق من تطبيق المصادقة.';
+	@override String get transfer_accept_description => 'عند القبول تصبح مالك النظام وتنتهي سلطة المالك السابق على المنصة.';
+	@override String get transfer_cancel_description => 'لن يتمكن المستلم من قبول هذا الطلب بعد الآن.';
+	@override String get transfer_account_id => 'معرّف حساب المستلم';
+	@override String get transfer_account_invalid => 'أدخل معرّفًا صالحًا لحساب آخر.';
+	@override String get transfer_incoming => 'طلب نقل وارد';
+	@override String get transfer_outgoing => 'طلب نقل صادر';
+	@override String get transfer_pending => 'بانتظار المستلم';
+	@override String get transfer_accepted => 'تم القبول';
+	@override String get transfer_cancelled => 'تم الإلغاء';
+	@override String get transfer_expired => 'انتهت الصلاحية';
+	@override String transfer_deadline({required Object date}) => 'تنتهي الصلاحية في ${date}';
+	@override String get verify_authenticator => 'التحقق من تطبيق المصادقة';
+	@override String get authenticator => 'تطبيق المصادقة';
+	@override String get authenticator_code => 'رمز تطبيق المصادقة';
+	@override String get no_verified_authenticator => 'لا يتوفر تطبيق مصادقة مُتحقق منه لهذا الحساب.';
+	@override String get authenticator_failed => 'تعذر التحقق. جرّب رمزًا جديدًا.';
+	@override String get create_role => 'إنشاء دور';
+	@override String get create_role_inactive_description => 'تظل الأدوار الجديدة غير مفعّلة حتى اعتمادها وتعيينها بشكل منفصل.';
+	@override String get technical_authority => 'السلطة التقنية';
+	@override String get academic_authority => 'السلطة الأكاديمية';
+	@override String get role_domain => 'مجال السلطة';
+	@override String get role_code => 'معرّف الدور';
+	@override String get role_code_invalid => 'استخدم ٢ إلى ٦٣ حرفًا إنجليزيًا صغيرًا أو رقمًا أو شرطة سفلية، وابدأ بحرف. اختر اسمًا غير system_owner.';
+	@override String get role_created => 'تم إنشاء الدور غير المفعّل.';
+	@override String get role_step_up_required => 'يتطلب إنشاء الأدوار جلسة تم التحقق من تطبيق المصادقة فيها مؤخرًا.';
+	@override String get platform_authority => 'سلطة المنصة';
+	@override String get system_owner => 'مالك النظام';
+	@override String get reviewer_requests => 'طلبات تعيين المراجعين';
+	@override String get no_reviewer_requests => 'ليس لديك طلبات لتعيين مراجع.';
+	@override String get reviewer_request_pending => 'مقدّم للمراجعة';
+	@override String get reviewer_request_withdrawn => 'تم السحب';
+	@override String get withdraw_title => 'سحب الطلب';
+	@override String get withdraw_confirmation => 'هل تريد سحب طلب التعيين هذا؟';
+	@override String get withdraw_failed => 'تعذّر سحب الطلب. حاول مرة أخرى.';
+	@override String get previous_requests => 'الطلبات السابقة';
+	@override String get next_requests => 'الطلبات التالية';
+	@override String get title => 'صلاحياتي';
+	@override String get subtitle => 'أدوار حسابك الحالية ومفاتيح الصلاحيات.';
+	@override String get roles_title => 'أدوار الحساب';
+	@override String get permissions_title => 'مفاتيح الصلاحيات الحالية';
+	@override String get scope_title => 'كيف يعمل الوصول';
+	@override String get scope_description => 'لا تضمن أدوار الحساب ومفاتيح الصلاحيات الوصول إلى كل سجل. يتحقق الخادم من كل إجراء ونطاقه. وتتطلب السلطة الأكاديمية الرسمية أدلة مؤسسية موثقة بشكل مستقل.';
+	@override String get no_permissions => 'لم يتم إرجاع مفاتيح صلاحيات لهذا الحساب.';
+	@override String get unavailable_title => 'معلومات وصول الحساب غير متاحة';
+	@override String get unavailable_description => 'يجب اكتمال تحميل معلومات حسابك واجتياز فحوصات الوصول الحالية.';
 }
 
 // Path: onboarding.language
@@ -2403,6 +2498,21 @@ class _TranslationsAcademicProgressStatusAr extends TranslationsAcademicProgress
 	@override String get requirement_met => 'تم استيفاء المتطلب';
 }
 
+// Path: action_plan.status
+class _TranslationsActionPlanStatusAr extends TranslationsActionPlanStatusEn {
+	_TranslationsActionPlanStatusAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get planned => 'مخطط له';
+	@override String get enrolled => 'مسجل';
+	@override String get passed => 'ناجح';
+	@override String get failed => 'راسب';
+	@override String get withdrawn => 'منسحب';
+	@override String get unknown => 'الحالة غير متاحة';
+}
+
 // Path: course_workspace.s2_grades
 class _TranslationsCourseWorkspaceS2GradesAr extends TranslationsCourseWorkspaceS2GradesEn {
 	_TranslationsCourseWorkspaceS2GradesAr._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -2437,9 +2547,9 @@ class _TranslationsCourseWorkspaceS2GradesAr extends TranslationsCourseWorkspace
 	@override String get absent => 'غياب عن الاختبار النهائي';
 	@override String get clear_absence => 'إلغاء الغياب';
 	@override String get save_marks => 'حفظ الدرجات';
-	@override String get submit => 'إرسال لمراجعة العميد';
-	@override String get resubmit => 'إعادة الإرسال لمراجعة العميد';
-	@override String get submit_confirm => 'إرسال درجات المقرر والفصل كاملة؟ سيُقفل التعديل حتى يعيدها العميد أو ينشرها.';
+	@override String get submit => 'إرسال للمراجعة الأكاديمية';
+	@override String get resubmit => 'إعادة الإرسال للمراجعة الأكاديمية';
+	@override String get submit_confirm => 'هل تريد إرسال جميع درجات هذا المقرر والفصل الدراسي؟ سيُقفل تعديل الدرجات بعد الإرسال.';
 	@override String get cancel => 'إلغاء';
 	@override String get confirm => 'تأكيد الإرسال';
 	@override String get incomplete => 'غير مكتمل — يلزم إدخال درجة لكل مكوّن أو تسجيل غياب مصرح به عن النهائي.';
@@ -2619,16 +2729,6 @@ class _TranslationsSharedTutorialGuidesAr extends TranslationsSharedTutorialGuid
 	@override String get more => 'افتح الملف الشخصي / المزيد للوصول إلى حسابك وتفضيلاتك والمساعدة. اختر النظام أو الفاتح أو الداكن من المظهر، وغيّر لغة التطبيق من اللغة.';
 }
 
-// Path: messaging.workspace
-class _TranslationsMessagingWorkspaceAr extends TranslationsMessagingWorkspaceEn {
-	_TranslationsMessagingWorkspaceAr._(TranslationsAr root) : this._root = root, super.internal(root);
-
-	final TranslationsAr _root; // ignore: unused_field
-
-	// Translations
-	@override String get playback_speed => 'سرعة التشغيل';
-}
-
 // Path: messaging.presence
 class _TranslationsMessagingPresenceAr extends TranslationsMessagingPresenceEn {
 	_TranslationsMessagingPresenceAr._(TranslationsAr root) : this._root = root, super.internal(root);
@@ -2663,13 +2763,26 @@ class _TranslationsMessagingMediaAr extends TranslationsMessagingMediaEn {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String get playback_unsupported => 'لا يتوفر على هذا الجهاز برنامج فك ترميز متوافق مع هذه الوسائط.';
-	@override String get playback_timeout => 'لم تصبح الوسائط جاهزة. تحقق من الاتصال ثم أعد المحاولة.';
-	@override String get playback_error => 'تعذر فك ترميز الوسائط أو تشغيلها. أعد المحاولة أو اختر تنسيق فيديو مدعومًا.';
-	@override String get buffering => 'جارٍ تحميل الفيديو…';
-	@override String get mute => 'كتم الصوت';
-	@override String get unmute => 'تشغيل الصوت';
-	@override String get fullscreen => 'ملء الشاشة';
+	@override String get text_on_image => 'نص على الصورة';
+	@override String get draw_image => 'الرسم على الصورة';
+	@override String get crop_image => 'اقتصاص الصورة';
+	@override String get crop_horizontal => 'الاقتصاص الأفقي';
+	@override String get crop_vertical => 'الاقتصاص الرأسي';
+	@override String get edit_image => 'تعديل الصورة';
+	@override String get apply_edits => 'تطبيق التعديلات';
+	@override String get undo_edit => 'تراجع عن التعديل';
+	@override String get redo_edit => 'إعادة التعديل';
+	@override String get rotate_image => 'تدوير باتجاه عقارب الساعة';
+	@override String get mirror_image => 'عكس الصورة';
+	@override String get crop_square => 'اقتصاص مربع';
+	@override String get photos_videos => 'الصور والفيديوهات';
+	@override String get documents => 'المستندات';
+	@override String get audio => 'الصوتيات';
+	@override String get hold_to_record => 'اضغط باستمرار لتسجيل رسالة صوتية';
+	@override String get recording => 'جارٍ التسجيل';
+	@override String get recording_locked => 'التسجيل مقفل';
+	@override String get swipe_guidance => 'اسحب لأعلى للقفل · اسحب لليمين للإلغاء';
+	@override String get lock_recording => 'قفل التسجيل';
 	@override String get attach => 'إرفاق وسائط';
 	@override String get images => 'صور';
 	@override String get videos => 'فيديو';
@@ -2700,6 +2813,101 @@ class _TranslationsMessagingMediaAr extends TranslationsMessagingMediaEn {
 	@override String get export_notice => 'يتم تصدير نسخة خاصة خارج HORUS، ولا يمكن إلغاء الوصول إلى النسخة المصدرة.';
 	@override String get not_scanned => 'تم التحقق من نوع الملف. فحص البرمجيات الخبيثة غير مهيأ.';
 	@override String get export_failed => 'تعذر تصدير الملف. تحقق من صلاحية الوصول وأعد المحاولة.';
+	@override String get document => 'مستند';
+	@override String get camera => 'الكاميرا';
+	@override String get contact => 'جهة اتصال';
+	@override String get poll => 'استطلاع رأي';
+	@override String get event => 'حدث';
+	@override String get new_sticker => 'ملصق جديد';
+	@override String get buffering => 'جارٍ تحميل الفيديو…';
+	@override String get buffered => 'الوسائط المحمّلة';
+	@override String get mute => 'كتم الصوت';
+	@override String get unmute => 'تشغيل الصوت';
+	@override String get fullscreen => 'ملء الشاشة';
+	@override String get playback_timeout => 'لم تصبح الوسائط جاهزة. تحقق من الاتصال ثم أعد المحاولة.';
+	@override String get playback_unsupported => 'لا يتوفر على هذا الجهاز برنامج فك ترميز متوافق مع هذه الوسائط.';
+	@override String get playback_error => 'تعذر فك ترميز الوسائط أو تشغيلها. أعد المحاولة أو اختر تنسيق فيديو مدعومًا.';
+	@override String get permission_denied => 'رُفض إذن الميكروفون. اسمح لتطبيق HORUS باستخدام الميكروفون ثم أعد المحاولة.';
+	@override String get device_unavailable => 'لا يتوفر ميكروفون. صِل جهاز إدخال ثم أعد المحاولة.';
+	@override String get no_signal => 'لم تُلتقط إشارة من الميكروفون. تحقق من كتم الصوت في الجهاز ومصدر الإدخال ثم أعد التسجيل.';
+	@override String get recording_failed => 'توقف التسجيل بشكل غير متوقع. تحقق من الميكروفون ثم أعد المحاولة.';
+	@override String get format_unsupported => 'لا تدعم بيئة التشغيل هذه تسجيل تنسيق الصوت المطلوب.';
+	@override String get requesting_permission => 'في انتظار إذن الميكروفون وجاهزية التسجيل…';
+	@override String get cancel_recording => 'إلغاء التسجيل';
+	@override String get attachment_unavailable => 'ميزة المشاركة هذه غير متصلة بعد. لم يُرسل أي محتوى.';
+	@override String get camera_unavailable => 'التصوير بالكاميرا غير متاح هنا. استخدم الصور والفيديوهات لاختيار وسائط موجودة.';
+}
+
+// Path: messaging.workspace
+class _TranslationsMessagingWorkspaceAr extends TranslationsMessagingWorkspaceEn {
+	_TranslationsMessagingWorkspaceAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get favorites => 'المفضلة';
+	@override String get groups => 'المجموعات';
+	@override String get communities => 'المجتمعات';
+	@override String get my_communities => 'مجتمعاتي';
+	@override String get calls => 'المكالمات';
+	@override String get new_call => 'مكالمة جديدة';
+	@override String get group_call => 'مكالمة جماعية جديدة';
+	@override String get call_link => 'إرسال رابط مكالمة';
+	@override String get new_group => 'إنشاء مجموعة';
+	@override String get new_community => 'إنشاء مجتمع';
+	@override String get name => 'الاسم';
+	@override String get description => 'الوصف';
+	@override String get members => 'الأعضاء';
+	@override String get manage_members => 'إدارة الأعضاء';
+	@override String get manage_groups => 'إدارة المجموعات';
+	@override String get preview => 'معاينة محلية · غير منشورة';
+	@override String get no_calls => 'لا يوجد سجل مكالمات متاح';
+	@override String get no_communities => 'لا توجد مجتمعات متاحة';
+	@override String get no_favorites => 'مفضلة المحادثات قريبًا';
+	@override String get create_poll => 'إنشاء استطلاع';
+	@override String get question => 'السؤال';
+	@override String get option => 'خيار الإجابة';
+	@override String get add_option => 'إضافة خيار';
+	@override String get poll_validation => 'أدخل سؤالًا وخيارين مختلفين على الأقل.';
+	@override String get publish => 'نشر';
+	@override String get vote => 'تصويت';
+	@override String get paused => 'تم إيقاف التسجيل مؤقتًا';
+	@override String get resume => 'استئناف التسجيل';
+	@override String get view_once => 'عرض مرة واحدة';
+	@override String get privacy_unavailable => 'الوصول المحمي لمرة واحدة وانتهاء الصلاحية غير متاحين بعد. هذه المعاينة لا تفعّلهما.';
+	@override String get select_messages => 'تحديد الرسائل';
+	@override String get mute => 'كتم الإشعارات';
+	@override String get disappearing => 'الرسائل ذاتية الاختفاء';
+	@override String get clear_chat => 'مسح المحادثة';
+	@override String get delete_chat => 'حذف المحادثة';
+	@override String get confirm_unavailable => 'هذا الإجراء غير متاح بعد. لن تتغير الرسائل أو العضويات.';
+	@override String get stickers => 'الملصقات';
+	@override String get gifs => 'صور GIF';
+	@override String get selected => 'الرسائل المحددة';
+	@override String get choose_people => 'اختيار المشاركين';
+	@override String get no_people => 'لا يوجد مشاركون مخولون متاحون';
+	@override String get call_link_help => 'جهّز رابط مكالمة. إنشاء الروابط سيتاح عند تفعيل خدمة المكالمات.';
+	@override String get calls_help => 'المكالمات غير متصلة بالخدمة بعد. لا يتم إنشاء سجل مكالمات أو روابط.';
+	@override String get community_help => 'نظّم المجموعات في مكان واحد. عاين مجتمعًا محليًا؛ النشر سيتاح قريبًا.';
+	@override String get name_required => 'أدخل اسمًا.';
+	@override String get group_admin => 'مسؤول المجموعة';
+	@override String get conversation_menu => 'قائمة المحادثة';
+	@override String get group_details => 'تفاصيل المجموعة';
+	@override String get report_conversation => 'الإبلاغ عن المحادثة';
+	@override String get poll_open => 'استطلاع مفتوح';
+	@override String get poll_closed => 'الاستطلاع مغلق';
+	@override String get poll_expired => 'انتهت صلاحية الاستطلاع';
+	@override String get playback_speed => 'سرعة التشغيل';
+	@override String more_media({required Object count}) => 'مرفقات إضافية: ${count}';
+	@override String selection_count({required Object count}) => 'المرفقات المحددة: ${count}';
+	@override String get call_incoming => 'مكالمة واردة';
+	@override String get call_outgoing => 'مكالمة صادرة';
+	@override String get call_missed => 'مكالمة فائتة';
+	@override String get off => 'إيقاف';
+	@override String get one_day => '٢٤ ساعة';
+	@override String get one_week => '٧ أيام';
+	@override String get one_month => '٣٠ يومًا';
+	@override String get quarter => '٩٠ يومًا';
 }
 
 // Path: ui.welcome
@@ -2776,6 +2984,8 @@ class _TranslationsUiScheduleBuilderAr extends TranslationsUiScheduleBuilderEn {
 	@override String get the_schedule_item_could_not_be_saved => 'تعذّر حفظ نشاط الجدول.';
 	@override String get the_schedule_item_could_not_be_removed => 'تعذّر حذف نشاط الجدول.';
 	@override String get choose_a_valid_opening_and_closing_time => 'اختر وقتي فتح وإغلاق صالحين.';
+	@override String get registration_window_has_started => 'بدأت فترة التسجيل هذه بالفعل. لا يمكن تعديلها عبر هذا الإجراء.';
+	@override String get registration_window_prerequisite => 'اختر فصلاً نشطاً وانشر شرائح الأولوية قبل حفظ فترة التسجيل.';
 	@override String get registration_window_saved => 'تم حفظ فترة التسجيل.';
 	@override String get the_registration_window_could_not_be_saved => 'تعذّر حفظ فترة التسجيل.';
 	@override String get gpa_priority_policy_saved => 'تم حفظ سياسة أولوية المعدل التراكمي.';
@@ -2843,6 +3053,7 @@ class _TranslationsUiRegistrationAr extends TranslationsUiRegistrationEn {
 
 	// Translations
 	@override String get registration_could_not_be_loaded_try_again => 'تعذّر تحميل التسجيل. حاول مجددًا.';
+	@override String get refreshing_registration_details => 'جارٍ تحديث تفاصيل التسجيل';
 	@override String get registration_details_could_not_be_refreshed => 'تعذّر تحديث تفاصيل التسجيل.';
 	@override String get awaiting_tuition_payment => 'التسجيل بانتظار سداد الرسوم الدراسية.';
 	@override String get paid_registration_pending => 'تم استلام الدفعة. التسجيل النهائي قيد الانتظار.';
@@ -2971,8 +3182,6 @@ class _TranslationsUiFormatsAr extends TranslationsUiFormatsEn {
 	final TranslationsAr _root; // ignore: unused_field
 
 	// Translations
-	@override String file_size_bytes({required Object value}) => '${value} بايت';
-	@override String file_size_kibibytes({required Object value}) => '${value} كيبيبايت';
 	@override String section_seats({required Object value1, required Object value2}) => '${value1} (${value2} مقعدًا)';
 	@override String duration_minutes({required Object value}) => '${value} دقيقة';
 	@override String selected_time({required Object value1, required Object value2}) => 'المحدد: ${value1}–${value2}';
@@ -2985,6 +3194,8 @@ class _TranslationsUiFormatsAr extends TranslationsUiFormatsEn {
 	@override String staff_action({required Object value}) => 'إجراء: ${value}';
 	@override String invoice_amount({required Object value}) => '${value} ج.م.';
 	@override String student_identifier({required Object value}) => 'الرقم: ${value}';
+	@override String file_size_bytes({required Object value}) => '${value} بايت';
+	@override String file_size_kibibytes({required Object value}) => '${value} كيبيبايت';
 	@override String balance_amount({required Object value}) => '${value} ج.م.';
 	@override String registration_window_date_time({required Object date, required Object time}) => '${date}، ${time}';
 	@override String registration_opens_in({required Object value}) => 'يفتح التسجيل بعد ${value}';
@@ -4777,6 +4988,7 @@ extension on TranslationsAr {
 			'feed.like' => 'إعجاب',
 			'feed.comment' => 'تعليق',
 			'feed.comments' => 'تعليقات',
+			'feed.commentCount' => ({required Object count}) => 'التعليقات: ${count}',
 			'feed.shareUnavailable' => 'المشاركة غير متاحة حالياً',
 			'feed.nonAuthorOptionsUnavailable' => 'خيارات هذا المنشور غير متاحة.',
 			'feed.share' => 'مشاركة',
@@ -5008,16 +5220,48 @@ extension on TranslationsAr {
 			'action_plan.year_2' => 'السنة الثانية',
 			'action_plan.year_3' => 'السنة الثالثة',
 			'action_plan.year_4' => 'السنة الرابعة',
+			'action_plan.status.planned' => 'مخطط له',
+			'action_plan.status.enrolled' => 'مسجل',
+			'action_plan.status.passed' => 'ناجح',
+			'action_plan.status.failed' => 'راسب',
+			'action_plan.status.withdrawn' => 'منسحب',
+			'action_plan.status.unknown' => 'الحالة غير متاحة',
 			'courses.title' => 'مقرراتي',
 			'courses.no_courses_available' => 'لا توجد مقررات متاحة حالياً.',
 			'courses.enrolled' => 'المسجلة',
 			'courses.available' => 'المتاحة',
 			'courses.instructor' => 'المحاضر',
 			'courses.schedule' => 'الموعد',
+			'course_workspace.course_day' => 'يوم المقرر',
+			'course_workspace.scheduled_session' => 'لقاء مجدول',
+			'course_workspace.choose_session' => 'اختر لقاءً مجدولًا',
+			'course_workspace.message_session_professor' => 'راسل أستاذ الجلسة',
+			'course_workspace.no_sessions' => 'لا توجد لقاءات مسندة إليك في هذا التاريخ.',
+			'course_workspace.session_time_zone' => 'الأوقات حسب التوقيت المحلي للقاهرة.',
+			'course_workspace.session_not_started' => 'يتاح تسجيل الحضور عند بدء اللقاء.',
+			'course_workspace.overview' => 'نظرة عامة',
+			'course_workspace.posts' => 'المنشورات والإعلانات',
+			'course_workspace.materials' => 'المحتوى التعليمي',
+			'course_workspace.assignments' => 'الواجبات',
+			'course_workspace.attendance' => 'الحضور',
+			'course_workspace.grades' => 'الدرجات',
+			'course_workspace.schedule' => 'جدول المقرر',
+			'course_workspace.exams' => 'اختبارات المقرر',
+			'course_workspace.people' => 'الأشخاص',
+			'course_workspace.groups' => 'المجموعات والشعب',
+			'course_workspace.not_available' => 'هذا القسم من المقرر غير متاح في الإصدار الحالي.',
+			'course_workspace.access_denied' => 'المقرر غير متاح أو ليس لديك صلاحية الوصول إليه.',
+			'course_workspace.no_announcements' => 'لا توجد إعلانات لهذا المقرر بعد.',
+			'course_workspace.no_materials' => 'لا توجد مواد لهذا المقرر بعد.',
+			'course_workspace.no_schedule' => 'لا توجد محاضرات مجدولة لهذا المقرر في الفصل الحالي.',
+			'course_workspace.no_exams' => 'لا توجد اختبارات مجدولة لهذا المقرر في الفصل الحالي.',
+			'course_workspace.upload_material' => 'رفع مادة',
 			'course_workspace.draft_folders' => 'مجلدات المسودات',
 			'course_workspace.new_folder' => 'مجلد جديد',
 			'course_workspace.material_audience' => 'الجمهور',
 			'course_workspace.material_audience_course' => 'جميع الطلاب المسجلين',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.material_choose_section' => 'اختر شعبة',
 			'course_workspace.material_choose_group' => 'اختر مجموعة',
 			'course_workspace.material_choose_student' => 'اختر طالبًا',
@@ -5049,8 +5293,6 @@ extension on TranslationsAr {
 			'course_workspace.draft_files' => 'ملفات المسودة',
 			'course_workspace.no_draft_files' => 'لا توجد ملفات في هذا المجلد.',
 			'course_workspace.rename_draft' => 'إعادة تسمية',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.draft_move' => 'نقل',
 			'course_workspace.draft_move_destination' => 'اختر الوجهة',
 			'course_workspace.draft_move_here' => 'نقل إلى هنا',
@@ -5086,12 +5328,12 @@ extension on TranslationsAr {
 			'course_workspace.draft_sort_recent' => 'الأحدث',
 			'course_workspace.draft_sort_title' => 'العنوان',
 			'course_workspace.draft_search_empty' => 'لا توجد ملفات مسودة مطابقة',
-			'course_workspace.draft_search_folders' => 'ابحث في مجلدات المسودة',
-			'course_workspace.draft_folder_search_empty' => 'لا توجد مجلدات مسودة مطابقة',
-			'course_workspace.draft_sort_created' => 'تاريخ الإنشاء',
-			'course_workspace.draft_sort_modified' => 'تاريخ التعديل',
-			'course_workspace.draft_sort_size' => 'حجم الملف',
 			'course_workspace.draft_sort_type' => 'نوع الملف',
+			'course_workspace.draft_sort_size' => 'حجم الملف',
+			'course_workspace.draft_sort_modified' => 'تاريخ التعديل',
+			'course_workspace.draft_sort_created' => 'تاريخ الإنشاء',
+			'course_workspace.draft_folder_search_empty' => 'لا توجد مجلدات مسودة مطابقة',
+			'course_workspace.draft_search_folders' => 'ابحث في مجلدات المسودة',
 			'course_workspace.upload_draft_pdf' => 'رفع PDF للمسودة',
 			'course_workspace.upload_draft_text' => 'رفع مستند نصي',
 			'course_workspace.choose_draft_text' => 'اختر ملف TXT أو CSV أو Markdown',
@@ -5108,38 +5350,6 @@ extension on TranslationsAr {
 			'course_workspace.draft_image_size_error' => 'اختر صورة غير فارغة بحجم لا يتجاوز 5 ميغابايت.',
 			'course_workspace.draft_image_format_error' => 'اختر صورة PNG أو JPEG أو WebP ثابتة صالحة.',
 			'course_workspace.folder_save_failed' => 'تعذر إنشاء المجلد. تحقق من الاسم وحاول مجددًا.',
-			'course_workspace.preview_image' => 'معاينة الصورة',
-			'course_workspace.preview_pdf' => 'معاينة ملف PDF',
-			'course_workspace.pdf_preview_error' => 'تعذّر فتح ملف PDF.',
-			'course_workspace.pdf_go_to_page' => 'الانتقال إلى صفحة',
-			'course_workspace.pdf_search' => 'البحث في ملف PDF',
-			'course_workspace.pdf_page_count' => ({required Object current, required Object total}) => 'صفحة ${current} من ${total}',
-			'course_workspace.pdf_zoom_in' => 'تكبير',
-			'course_workspace.pdf_zoom_out' => 'تصغير',
-			'course_workspace.pdf_fit_page' => 'ملاءمة الصفحة',
-			'course_workspace.pdf_fit_width' => 'ملاءمة العرض',
-			'course_workspace.pdf_no_match' => 'لا توجد نتائج مطابقة في ملف PDF.',
-			'course_workspace.pdf_invalid_input' => 'أدخل قيمة صالحة.',
-			'course_workspace.preview_video' => 'معاينة الفيديو',
-			'course_workspace.video_volume' => 'مستوى صوت الفيديو',
-			'course_workspace.video_exit_fullscreen' => 'الخروج من ملء الشاشة',
-			'course_workspace.overview' => 'نظرة عامة',
-			'course_workspace.posts' => 'المنشورات والإعلانات',
-			'course_workspace.materials' => 'المحتوى التعليمي',
-			'course_workspace.assignments' => 'الواجبات',
-			'course_workspace.attendance' => 'الحضور',
-			'course_workspace.grades' => 'الدرجات',
-			'course_workspace.schedule' => 'جدول المقرر',
-			'course_workspace.exams' => 'اختبارات المقرر',
-			'course_workspace.people' => 'الأشخاص',
-			'course_workspace.groups' => 'المجموعات والشعب',
-			'course_workspace.not_available' => 'هذا القسم من المقرر غير متاح في الإصدار الحالي.',
-			'course_workspace.access_denied' => 'المقرر غير متاح أو ليس لديك صلاحية الوصول إليه.',
-			'course_workspace.no_announcements' => 'لا توجد إعلانات لهذا المقرر بعد.',
-			'course_workspace.no_materials' => 'لا توجد مواد لهذا المقرر بعد.',
-			'course_workspace.no_schedule' => 'لا توجد محاضرات مجدولة لهذا المقرر في الفصل الحالي.',
-			'course_workspace.no_exams' => 'لا توجد اختبارات مجدولة لهذا المقرر في الفصل الحالي.',
-			'course_workspace.upload_material' => 'رفع مادة',
 			'course_workspace.legacy_scope_notice' => 'تستخدم شاشات الإدارة الحالية نطاق ملفك التدريسي ولا تصفي السجلات حسب هذا المقرر بعد.',
 			'course_workspace.registered_section' => 'المجموعة والشعبة المسجل بهما',
 			'course_workspace.exam_midterm' => 'اختبار منتصف الفصل',
@@ -5175,9 +5385,9 @@ extension on TranslationsAr {
 			'course_workspace.s2_grades.absent' => 'غياب عن الاختبار النهائي',
 			'course_workspace.s2_grades.clear_absence' => 'إلغاء الغياب',
 			'course_workspace.s2_grades.save_marks' => 'حفظ الدرجات',
-			'course_workspace.s2_grades.submit' => 'إرسال لمراجعة العميد',
-			'course_workspace.s2_grades.resubmit' => 'إعادة الإرسال لمراجعة العميد',
-			'course_workspace.s2_grades.submit_confirm' => 'إرسال درجات المقرر والفصل كاملة؟ سيُقفل التعديل حتى يعيدها العميد أو ينشرها.',
+			'course_workspace.s2_grades.submit' => 'إرسال للمراجعة الأكاديمية',
+			'course_workspace.s2_grades.resubmit' => 'إعادة الإرسال للمراجعة الأكاديمية',
+			'course_workspace.s2_grades.submit_confirm' => 'هل تريد إرسال جميع درجات هذا المقرر والفصل الدراسي؟ سيُقفل تعديل الدرجات بعد الإرسال.',
 			'course_workspace.s2_grades.cancel' => 'إلغاء',
 			'course_workspace.s2_grades.confirm' => 'تأكيد الإرسال',
 			'course_workspace.s2_grades.incomplete' => 'غير مكتمل — يلزم إدخال درجة لكل مكوّن أو تسجيل غياب مصرح به عن النهائي.',
@@ -5212,6 +5422,21 @@ extension on TranslationsAr {
 			'course_workspace.s2_grades.no_assigned_tas' => 'لا يوجد معيدون مكلفون بهذا المقرر والفصل.',
 			'course_workspace.s2_grades.ta_access_saved' => 'تم تحديث صلاحيات المعيد للمكوّن.',
 			'course_workspace.open_material' => 'فتح الملف',
+			'course_workspace.preview_image' => 'معاينة الصورة',
+			'course_workspace.preview_pdf' => 'معاينة ملف PDF',
+			'course_workspace.pdf_preview_error' => 'تعذّر فتح ملف PDF.',
+			'course_workspace.pdf_go_to_page' => 'الانتقال إلى صفحة',
+			'course_workspace.pdf_search' => 'البحث في ملف PDF',
+			'course_workspace.pdf_page_count' => ({required Object current, required Object total}) => 'صفحة ${current} من ${total}',
+			'course_workspace.pdf_zoom_in' => 'تكبير',
+			'course_workspace.pdf_zoom_out' => 'تصغير',
+			'course_workspace.pdf_fit_page' => 'ملاءمة الصفحة',
+			'course_workspace.pdf_fit_width' => 'ملاءمة العرض',
+			'course_workspace.pdf_no_match' => 'لا توجد نتائج مطابقة في ملف PDF.',
+			'course_workspace.pdf_invalid_input' => 'أدخل قيمة صالحة.',
+			'course_workspace.preview_video' => 'معاينة الفيديو',
+			'course_workspace.video_volume' => 'مستوى صوت الفيديو',
+			'course_workspace.video_exit_fullscreen' => 'الخروج من ملء الشاشة',
 			'course_workspace.download_material' => 'تنزيل الملف',
 			'course_workspace.file_action_failed' => 'تعذر فتح الملف أو تنزيله. حاول مجددًا.',
 			'schedule.title' => 'جدول المحاضرات',
@@ -5549,6 +5774,8 @@ extension on TranslationsAr {
 			'extracted.quick_actions' => 'إجراءات سريعة',
 			'extracted.verification' => 'التوثيق',
 			'extracted.ban_management' => 'الحظر',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.tags' => 'العلامات',
 			'extracted.warning_level' => 'مستوى التحذير',
 			'extracted.danger_zone' => 'منطقة الخطر',
@@ -5563,8 +5790,6 @@ extension on TranslationsAr {
 			'extracted.account_verified' => 'الحساب موثق',
 			'extracted.not_verified' => 'الحساب غير موثق',
 			'extracted.user_identity_has_been_verified' => 'تم التحقق من هوية المستخدم',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.identity_not_yet_verified' => 'لم يتم التحقق بعد',
 			'extracted.user_banned' => 'المستخدم محظور',
 			'extracted.not_banned' => 'غير محظور',
@@ -5624,7 +5849,7 @@ extension on TranslationsAr {
 			'extracted.manage_courses' => 'Manage Courses',
 			'extracted.manage_schedules' => 'Manage Schedules',
 			'extracted.approve_enrollments' => 'Approve Enrollments',
-			'extracted.announcements' => 'Announcements',
+			'extracted.announcements' => 'إعلانات',
 			'extracted.manage_enrollments' => 'Manage Enrollments',
 			'extracted.academic_advising' => 'Academic Advising',
 			'extracted.manage_library' => 'Manage Library',
@@ -5695,7 +5920,6 @@ extension on TranslationsAr {
 			'academic.grades_title' => 'الدرجات',
 			'academic.exam_schedule_title' => 'جدول الامتحانات',
 			'academic.subject_results_title' => 'نتائج الموضوع',
-			'academic.transcript_title' => 'النص الأكاديمي',
 			'academic.attendance_title' => 'حضور',
 			'academic.schedule_title' => 'جدول',
 			'academic.schedule_builder' => 'تحرير الجدول الدراسي',
@@ -5841,7 +6065,7 @@ extension on TranslationsAr {
 			'academic.no_available_tas_currently' => 'لا توجد مساعدات مساعدة متاحة حاليًا',
 			'academic.overall_attendance' => 'الحضور الشامل',
 			'academic.no_tas_assigned_yet' => 'لم يتم تعيين مساعدات فنية حتى الآن',
-			'academic.no_exams_on_this_day' => 'لا يوجد امتحانات في هذا اليوم',
+			'academic.no_exams_scheduled' => 'لا توجد اختبارات مجدولة لهذا الفصل الدراسي.',
 			'academic.performance_distribution' => 'توزيع الأداء',
 			'academic.points' => 'نقاط',
 			'academic.practical_project' => 'مشروع عملي',
@@ -5882,6 +6106,7 @@ extension on TranslationsAr {
 			'academic.reviews_unavailable_description' => 'تقييمات أعضاء هيئة التدريس غير مفعّلة حالياً. لم يتم إرسال أي تقييم.',
 			'academic.select_file' => 'اختيار ملف',
 			'academic.upload_file_size_error' => 'اختر ملفاً غير فارغ بحجم لا يتجاوز ٥٠ ميجابايت.',
+			'academic.upload_file_type_error' => 'نوع الملف غير مدعوم. اختر ملفًا آخر.',
 			'enrollment.registration_title' => 'تسجيل الدورة',
 			'enrollment.invoices_title' => 'الفواتير المالية',
 			'enrollment.payment_title' => 'دفع الرسوم الدراسية',
@@ -5961,7 +6186,7 @@ extension on TranslationsAr {
 			'enrollment.cr' => 'سي آر',
 			'enrollment.download' => 'تحميل',
 			'enrollment.dormitory_fee' => 'رسوم السكن',
-			'enrollment.due' => 'حق',
+			'enrollment.invoice_due_date' => ({required Object date}) => 'تاريخ الاستحقاق: ${date}',
 			'enrollment.error_loading_summary' => 'حدث خطأ أثناء تحميل الملخص',
 			'enrollment.financial_portal' => 'البوابة المالية',
 			'enrollment.exam_fee' => 'رسوم الامتحان',
@@ -5977,6 +6202,9 @@ extension on TranslationsAr {
 			'enrollment.no_advisor' => 'لا مستشار',
 			'enrollment.no_invoices_found' => 'لم يتم العثور على فواتير',
 			'enrollment.no_requests_found' => 'لم يتم العثور على أي طلبات',
+			'enrollment.edit_plan_note' => 'تعديل ملاحظة الخطة',
+			'enrollment.plan_note_visibility' => 'يمكن للطالب قراءة هذه الملاحظة في خطته الدراسية.',
+			'enrollment.assigned_students' => 'الطلاب المعيّنون لي',
 			'enrollment.no_students_found' => 'لم يتم العثور على أي طلاب',
 			'enrollment.notes_optional' => 'ملاحظات (اختياري)',
 			'enrollment.other' => 'آخر',
@@ -5992,6 +6220,7 @@ extension on TranslationsAr {
 			'enrollment.remaining' => 'متبقي',
 			'enrollment.registration_requests' => 'طلبات التسجيل',
 			'enrollment.request_rejected' => 'تم رفض الطلب',
+			'enrollment.request_reviewed_at' => ({required Object value}) => 'تمت المراجعة في ${value}',
 			'enrollment.reregister' => 'إعادة التسجيل',
 			'enrollment.review_final_timetable' => 'مراجعة الجدول الزمني النهائي',
 			'enrollment.sec' => 'ثانية',
@@ -6059,6 +6288,8 @@ extension on TranslationsAr {
 			'shared.delete' => 'يمسح',
 			'shared.active_sessions' => 'الجلسات النشطة',
 			'shared.authentication' => 'المصادقة',
+			_ => null,
+		} ?? switch (path) {
 			'shared.call_hotline' => 'اتصل بالخط الساخن',
 			'shared.edit' => 'يحرر',
 			'shared.change_password' => 'تغيير كلمة المرور',
@@ -6077,8 +6308,6 @@ extension on TranslationsAr {
 			'shared.security' => 'حماية',
 			'shared.this_feature_is_under_developm' => 'هذه الميزة قيد التطوير',
 			'shared.support' => 'يدعم',
-			_ => null,
-		} ?? switch (path) {
 			'shared.tutorials' => 'دروس',
 			'shared.threads' => 'المواضيع',
 			'shared.update_your_login_credentials' => 'قم بتحديث بيانات اعتماد تسجيل الدخول الخاصة بك',
@@ -6181,7 +6410,9 @@ extension on TranslationsAr {
 			'students.smart_digital_id' => 'الهوية الرقمية الذكية',
 			'students.id_unavailable' => 'بيانات الهوية الرقمية غير متاحة لهذا الحساب.',
 			'students.utilities' => 'المرافق',
-			'messaging.workspace.playback_speed' => 'سرعة التشغيل',
+			'messaging.gifs' => 'صور متحركة',
+			'messaging.voice_call' => 'مكالمة صوتية',
+			'messaging.video_call' => 'مكالمة فيديو',
 			'messaging.title' => 'المحادثات',
 			'messaging.no_conversations' => 'ستظهر محادثاتك هنا.',
 			'messaging.unavailable' => 'هذه المحادثة غير متاحة أو لم تعد عضوًا فيها.',
@@ -6289,13 +6520,26 @@ extension on TranslationsAr {
 			'messaging.presence.timezone' => 'المنطقة الزمنية (IANA مثل UTC)',
 			'messaging.presence.last_seen' => ({required Object time}) => 'آخر ظهور ${time}',
 			'messaging.presence.clear_schedule' => 'مسح الجدول',
-			'messaging.media.playback_unsupported' => 'لا يتوفر على هذا الجهاز برنامج فك ترميز متوافق مع هذه الوسائط.',
-			'messaging.media.playback_timeout' => 'لم تصبح الوسائط جاهزة. تحقق من الاتصال ثم أعد المحاولة.',
-			'messaging.media.playback_error' => 'تعذر فك ترميز الوسائط أو تشغيلها. أعد المحاولة أو اختر تنسيق فيديو مدعومًا.',
-			'messaging.media.buffering' => 'جارٍ تحميل الفيديو…',
-			'messaging.media.mute' => 'كتم الصوت',
-			'messaging.media.unmute' => 'تشغيل الصوت',
-			'messaging.media.fullscreen' => 'ملء الشاشة',
+			'messaging.media.text_on_image' => 'نص على الصورة',
+			'messaging.media.draw_image' => 'الرسم على الصورة',
+			'messaging.media.crop_image' => 'اقتصاص الصورة',
+			'messaging.media.crop_horizontal' => 'الاقتصاص الأفقي',
+			'messaging.media.crop_vertical' => 'الاقتصاص الرأسي',
+			'messaging.media.edit_image' => 'تعديل الصورة',
+			'messaging.media.apply_edits' => 'تطبيق التعديلات',
+			'messaging.media.undo_edit' => 'تراجع عن التعديل',
+			'messaging.media.redo_edit' => 'إعادة التعديل',
+			'messaging.media.rotate_image' => 'تدوير باتجاه عقارب الساعة',
+			'messaging.media.mirror_image' => 'عكس الصورة',
+			'messaging.media.crop_square' => 'اقتصاص مربع',
+			'messaging.media.photos_videos' => 'الصور والفيديوهات',
+			'messaging.media.documents' => 'المستندات',
+			'messaging.media.audio' => 'الصوتيات',
+			'messaging.media.hold_to_record' => 'اضغط باستمرار لتسجيل رسالة صوتية',
+			'messaging.media.recording' => 'جارٍ التسجيل',
+			'messaging.media.recording_locked' => 'التسجيل مقفل',
+			'messaging.media.swipe_guidance' => 'اسحب لأعلى للقفل · اسحب لليمين للإلغاء',
+			'messaging.media.lock_recording' => 'قفل التسجيل',
 			'messaging.media.attach' => 'إرفاق وسائط',
 			'messaging.media.images' => 'صور',
 			'messaging.media.videos' => 'فيديو',
@@ -6326,6 +6570,92 @@ extension on TranslationsAr {
 			'messaging.media.export_notice' => 'يتم تصدير نسخة خاصة خارج HORUS، ولا يمكن إلغاء الوصول إلى النسخة المصدرة.',
 			'messaging.media.not_scanned' => 'تم التحقق من نوع الملف. فحص البرمجيات الخبيثة غير مهيأ.',
 			'messaging.media.export_failed' => 'تعذر تصدير الملف. تحقق من صلاحية الوصول وأعد المحاولة.',
+			'messaging.media.document' => 'مستند',
+			'messaging.media.camera' => 'الكاميرا',
+			'messaging.media.contact' => 'جهة اتصال',
+			'messaging.media.poll' => 'استطلاع رأي',
+			'messaging.media.event' => 'حدث',
+			'messaging.media.new_sticker' => 'ملصق جديد',
+			'messaging.media.buffering' => 'جارٍ تحميل الفيديو…',
+			'messaging.media.buffered' => 'الوسائط المحمّلة',
+			'messaging.media.mute' => 'كتم الصوت',
+			'messaging.media.unmute' => 'تشغيل الصوت',
+			'messaging.media.fullscreen' => 'ملء الشاشة',
+			'messaging.media.playback_timeout' => 'لم تصبح الوسائط جاهزة. تحقق من الاتصال ثم أعد المحاولة.',
+			'messaging.media.playback_unsupported' => 'لا يتوفر على هذا الجهاز برنامج فك ترميز متوافق مع هذه الوسائط.',
+			'messaging.media.playback_error' => 'تعذر فك ترميز الوسائط أو تشغيلها. أعد المحاولة أو اختر تنسيق فيديو مدعومًا.',
+			'messaging.media.permission_denied' => 'رُفض إذن الميكروفون. اسمح لتطبيق HORUS باستخدام الميكروفون ثم أعد المحاولة.',
+			'messaging.media.device_unavailable' => 'لا يتوفر ميكروفون. صِل جهاز إدخال ثم أعد المحاولة.',
+			'messaging.media.no_signal' => 'لم تُلتقط إشارة من الميكروفون. تحقق من كتم الصوت في الجهاز ومصدر الإدخال ثم أعد التسجيل.',
+			'messaging.media.recording_failed' => 'توقف التسجيل بشكل غير متوقع. تحقق من الميكروفون ثم أعد المحاولة.',
+			'messaging.media.format_unsupported' => 'لا تدعم بيئة التشغيل هذه تسجيل تنسيق الصوت المطلوب.',
+			'messaging.media.requesting_permission' => 'في انتظار إذن الميكروفون وجاهزية التسجيل…',
+			'messaging.media.cancel_recording' => 'إلغاء التسجيل',
+			'messaging.media.attachment_unavailable' => 'ميزة المشاركة هذه غير متصلة بعد. لم يُرسل أي محتوى.',
+			'messaging.media.camera_unavailable' => 'التصوير بالكاميرا غير متاح هنا. استخدم الصور والفيديوهات لاختيار وسائط موجودة.',
+			'messaging.workspace.favorites' => 'المفضلة',
+			'messaging.workspace.groups' => 'المجموعات',
+			'messaging.workspace.communities' => 'المجتمعات',
+			'messaging.workspace.my_communities' => 'مجتمعاتي',
+			'messaging.workspace.calls' => 'المكالمات',
+			'messaging.workspace.new_call' => 'مكالمة جديدة',
+			'messaging.workspace.group_call' => 'مكالمة جماعية جديدة',
+			'messaging.workspace.call_link' => 'إرسال رابط مكالمة',
+			'messaging.workspace.new_group' => 'إنشاء مجموعة',
+			'messaging.workspace.new_community' => 'إنشاء مجتمع',
+			'messaging.workspace.name' => 'الاسم',
+			'messaging.workspace.description' => 'الوصف',
+			'messaging.workspace.members' => 'الأعضاء',
+			'messaging.workspace.manage_members' => 'إدارة الأعضاء',
+			'messaging.workspace.manage_groups' => 'إدارة المجموعات',
+			'messaging.workspace.preview' => 'معاينة محلية · غير منشورة',
+			'messaging.workspace.no_calls' => 'لا يوجد سجل مكالمات متاح',
+			'messaging.workspace.no_communities' => 'لا توجد مجتمعات متاحة',
+			'messaging.workspace.no_favorites' => 'مفضلة المحادثات قريبًا',
+			'messaging.workspace.create_poll' => 'إنشاء استطلاع',
+			'messaging.workspace.question' => 'السؤال',
+			'messaging.workspace.option' => 'خيار الإجابة',
+			'messaging.workspace.add_option' => 'إضافة خيار',
+			'messaging.workspace.poll_validation' => 'أدخل سؤالًا وخيارين مختلفين على الأقل.',
+			'messaging.workspace.publish' => 'نشر',
+			'messaging.workspace.vote' => 'تصويت',
+			'messaging.workspace.paused' => 'تم إيقاف التسجيل مؤقتًا',
+			'messaging.workspace.resume' => 'استئناف التسجيل',
+			'messaging.workspace.view_once' => 'عرض مرة واحدة',
+			'messaging.workspace.privacy_unavailable' => 'الوصول المحمي لمرة واحدة وانتهاء الصلاحية غير متاحين بعد. هذه المعاينة لا تفعّلهما.',
+			'messaging.workspace.select_messages' => 'تحديد الرسائل',
+			'messaging.workspace.mute' => 'كتم الإشعارات',
+			'messaging.workspace.disappearing' => 'الرسائل ذاتية الاختفاء',
+			'messaging.workspace.clear_chat' => 'مسح المحادثة',
+			'messaging.workspace.delete_chat' => 'حذف المحادثة',
+			'messaging.workspace.confirm_unavailable' => 'هذا الإجراء غير متاح بعد. لن تتغير الرسائل أو العضويات.',
+			'messaging.workspace.stickers' => 'الملصقات',
+			'messaging.workspace.gifs' => 'صور GIF',
+			'messaging.workspace.selected' => 'الرسائل المحددة',
+			'messaging.workspace.choose_people' => 'اختيار المشاركين',
+			'messaging.workspace.no_people' => 'لا يوجد مشاركون مخولون متاحون',
+			'messaging.workspace.call_link_help' => 'جهّز رابط مكالمة. إنشاء الروابط سيتاح عند تفعيل خدمة المكالمات.',
+			'messaging.workspace.calls_help' => 'المكالمات غير متصلة بالخدمة بعد. لا يتم إنشاء سجل مكالمات أو روابط.',
+			'messaging.workspace.community_help' => 'نظّم المجموعات في مكان واحد. عاين مجتمعًا محليًا؛ النشر سيتاح قريبًا.',
+			'messaging.workspace.name_required' => 'أدخل اسمًا.',
+			'messaging.workspace.group_admin' => 'مسؤول المجموعة',
+			'messaging.workspace.conversation_menu' => 'قائمة المحادثة',
+			'messaging.workspace.group_details' => 'تفاصيل المجموعة',
+			'messaging.workspace.report_conversation' => 'الإبلاغ عن المحادثة',
+			'messaging.workspace.poll_open' => 'استطلاع مفتوح',
+			'messaging.workspace.poll_closed' => 'الاستطلاع مغلق',
+			'messaging.workspace.poll_expired' => 'انتهت صلاحية الاستطلاع',
+			'messaging.workspace.playback_speed' => 'سرعة التشغيل',
+			'messaging.workspace.more_media' => ({required Object count}) => 'مرفقات إضافية: ${count}',
+			'messaging.workspace.selection_count' => ({required Object count}) => 'المرفقات المحددة: ${count}',
+			'messaging.workspace.call_incoming' => 'مكالمة واردة',
+			'messaging.workspace.call_outgoing' => 'مكالمة صادرة',
+			'messaging.workspace.call_missed' => 'مكالمة فائتة',
+			'messaging.workspace.off' => 'إيقاف',
+			'messaging.workspace.one_day' => '٢٤ ساعة',
+			'messaging.workspace.one_week' => '٧ أيام',
+			'messaging.workspace.one_month' => '٣٠ يومًا',
+			'messaging.workspace.quarter' => '٩٠ يومًا',
 			'glass_ui.courses_title' => 'كل مقرر، مساحة لتقدّمك.',
 			'glass_ui.courses_subtitle' => 'المحاضرات والملفات وفريق التدريس والمجموعات، في سياق واحد واضح.',
 			'glass_ui.university_title' => 'الجامعة، أقرب إليك.',
@@ -6369,6 +6699,8 @@ extension on TranslationsAr {
 			'ui.schedule_builder.the_schedule_item_could_not_be_saved' => 'تعذّر حفظ نشاط الجدول.',
 			'ui.schedule_builder.the_schedule_item_could_not_be_removed' => 'تعذّر حذف نشاط الجدول.',
 			'ui.schedule_builder.choose_a_valid_opening_and_closing_time' => 'اختر وقتي فتح وإغلاق صالحين.',
+			'ui.schedule_builder.registration_window_has_started' => 'بدأت فترة التسجيل هذه بالفعل. لا يمكن تعديلها عبر هذا الإجراء.',
+			'ui.schedule_builder.registration_window_prerequisite' => 'اختر فصلاً نشطاً وانشر شرائح الأولوية قبل حفظ فترة التسجيل.',
 			'ui.schedule_builder.registration_window_saved' => 'تم حفظ فترة التسجيل.',
 			'ui.schedule_builder.the_registration_window_could_not_be_saved' => 'تعذّر حفظ فترة التسجيل.',
 			'ui.schedule_builder.gpa_priority_policy_saved' => 'تم حفظ سياسة أولوية المعدل التراكمي.',
@@ -6418,6 +6750,7 @@ extension on TranslationsAr {
 			'ui.schedule_builder.available_time_slot' => 'الفترة الزمنية المتاحة',
 			'ui.course_file_actions.file_launcher_unavailable' => 'فتح الملفات غير متاح.',
 			'ui.registration.registration_could_not_be_loaded_try_again' => 'تعذّر تحميل التسجيل. حاول مجددًا.',
+			'ui.registration.refreshing_registration_details' => 'جارٍ تحديث تفاصيل التسجيل',
 			'ui.registration.registration_details_could_not_be_refreshed' => 'تعذّر تحديث تفاصيل التسجيل.',
 			'ui.registration.awaiting_tuition_payment' => 'التسجيل بانتظار سداد الرسوم الدراسية.',
 			'ui.registration.paid_registration_pending' => 'تم استلام الدفعة. التسجيل النهائي قيد الانتظار.',
@@ -6469,6 +6802,8 @@ extension on TranslationsAr {
 			'ui.digital_id_theme_repository.respiratory_care' => 'الرعاية التنفسية',
 			'ui.digital_id_theme_repository.dental_prosthetics' => 'الاستعاضة الصناعية للأسنان',
 			'ui.digital_id_theme_repository.health_admin' => 'الإدارة الصحية',
+			_ => null,
+		} ?? switch (path) {
 			'ui.digital_id_theme_repository.management' => 'الإدارة',
 			'ui.digital_id_theme_repository.accounting_en' => 'المحاسبة (بالإنجليزية)',
 			'ui.digital_id_theme_repository.business_en' => 'إدارة الأعمال (بالإنجليزية)',
@@ -6510,8 +6845,6 @@ extension on TranslationsAr {
 			'ui.digital_id_theme_repository.biomedical_computing' => 'الحوسبة الطبية الحيوية',
 			'ui.digital_id_theme_repository.data_science' => 'علم البيانات',
 			'ui.digital_id_theme_repository.robotics' => 'الروبوتات',
-			'ui.formats.file_size_bytes' => ({required Object value}) => '${value} بايت',
-			'ui.formats.file_size_kibibytes' => ({required Object value}) => '${value} كيبيبايت',
 			'ui.formats.section_seats' => ({required Object value1, required Object value2}) => '${value1} (${value2} مقعدًا)',
 			'ui.formats.duration_minutes' => ({required Object value}) => '${value} دقيقة',
 			'ui.formats.selected_time' => ({required Object value1, required Object value2}) => 'المحدد: ${value1}–${value2}',
@@ -6524,6 +6857,8 @@ extension on TranslationsAr {
 			'ui.formats.staff_action' => ({required Object value}) => 'إجراء: ${value}',
 			'ui.formats.invoice_amount' => ({required Object value}) => '${value} ج.م.',
 			'ui.formats.student_identifier' => ({required Object value}) => 'الرقم: ${value}',
+			'ui.formats.file_size_bytes' => ({required Object value}) => '${value} بايت',
+			'ui.formats.file_size_kibibytes' => ({required Object value}) => '${value} كيبيبايت',
 			'ui.formats.balance_amount' => ({required Object value}) => '${value} ج.م.',
 			'ui.formats.registration_window_date_time' => ({required Object date, required Object time}) => '${date}، ${time}',
 			'ui.formats.registration_opens_in' => ({required Object value}) => 'يفتح التسجيل بعد ${value}',
@@ -6591,8 +6926,6 @@ extension on TranslationsAr {
 			'reference_copy.colleges.pharmacy.about.goals_en.1' => 'Support drug research projects',
 			'reference_copy.colleges.pharmacy.about.goals_en.2' => 'Achieve international academic standards',
 			'reference_copy.colleges.pharmacy.departments_ar.0' => 'قسم الكيمياء الصيدلية',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
 			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
 			'reference_copy.colleges.pharmacy.departments_en.0' => 'Pharmaceutical Chemistry',
@@ -6983,6 +7316,77 @@ extension on TranslationsAr {
 			'registration_failures.conflict' => 'تغير التسجيل. حدّث الصفحة وراجع اختيارك.',
 			'registration_failures.network' => 'تحقق من اتصالك وحاول مجددًا.',
 			'registration_failures.unknown' => 'تعذر إكمال التسجيل. حاول مجددًا.',
+			_ => null,
+		} ?? switch (path) {
+			'access.permission_requests' => 'طلبات الصلاحيات',
+			'access.permission_requests_empty' => 'لا توجد لديك طلبات صلاحيات.',
+			'access.permission_request_draft' => 'مسودة',
+			'access.permission_request_submitted' => 'تم الإرسال',
+			'access.permission_request_withdrawn' => 'مسحوب',
+			'access.permission_request_expired' => 'منتهي الصلاحية',
+			'access.role_parent_add_for' => ({required Object role}) => 'إضافة ${role} بصفته دورًا أصلًا',
+			'access.role_parent_remove_for' => ({required Object role}) => 'إزالة ${role} من الأدوار الأصل',
+			'access.role_hierarchy' => 'توارث الأدوار',
+			'access.role_parent_empty' => 'لا توجد أدوار أصل مؤهلة في هذا النطاق.',
+			'access.role_parent_inherited' => 'موروث',
+			'access.role_parent_add' => 'إضافة دور أصل',
+			'access.role_parent_remove' => 'إزالة دور أصل',
+			'access.role_catalog' => 'دليل الأدوار',
+			'access.role_catalog_empty' => 'لا توجد تعريفات للأدوار في هذا النطاق.',
+			'access.role_catalog_next' => 'الصفحة التالية',
+			'access.role_catalog_previous' => 'الصفحة السابقة',
+			'access.role_catalog_active' => 'نشط',
+			'access.role_catalog_inactive' => 'غير نشط',
+			'access.transfer_title' => 'نقل ملكية المنصة',
+			'access.transfer_request' => 'طلب نقل الملكية',
+			'access.transfer_accept' => 'قبول الملكية',
+			'access.transfer_cancel' => 'إلغاء النقل',
+			'access.transfer_request_description' => 'أدخل معرّف الحساب المتحقق منه للمستلم المقصود. يجب على المستلم قبول الطلب بعد التحقق من تطبيق المصادقة.',
+			'access.transfer_accept_description' => 'عند القبول تصبح مالك النظام وتنتهي سلطة المالك السابق على المنصة.',
+			'access.transfer_cancel_description' => 'لن يتمكن المستلم من قبول هذا الطلب بعد الآن.',
+			'access.transfer_account_id' => 'معرّف حساب المستلم',
+			'access.transfer_account_invalid' => 'أدخل معرّفًا صالحًا لحساب آخر.',
+			'access.transfer_incoming' => 'طلب نقل وارد',
+			'access.transfer_outgoing' => 'طلب نقل صادر',
+			'access.transfer_pending' => 'بانتظار المستلم',
+			'access.transfer_accepted' => 'تم القبول',
+			'access.transfer_cancelled' => 'تم الإلغاء',
+			'access.transfer_expired' => 'انتهت الصلاحية',
+			'access.transfer_deadline' => ({required Object date}) => 'تنتهي الصلاحية في ${date}',
+			'access.verify_authenticator' => 'التحقق من تطبيق المصادقة',
+			'access.authenticator' => 'تطبيق المصادقة',
+			'access.authenticator_code' => 'رمز تطبيق المصادقة',
+			'access.no_verified_authenticator' => 'لا يتوفر تطبيق مصادقة مُتحقق منه لهذا الحساب.',
+			'access.authenticator_failed' => 'تعذر التحقق. جرّب رمزًا جديدًا.',
+			'access.create_role' => 'إنشاء دور',
+			'access.create_role_inactive_description' => 'تظل الأدوار الجديدة غير مفعّلة حتى اعتمادها وتعيينها بشكل منفصل.',
+			'access.technical_authority' => 'السلطة التقنية',
+			'access.academic_authority' => 'السلطة الأكاديمية',
+			'access.role_domain' => 'مجال السلطة',
+			'access.role_code' => 'معرّف الدور',
+			'access.role_code_invalid' => 'استخدم ٢ إلى ٦٣ حرفًا إنجليزيًا صغيرًا أو رقمًا أو شرطة سفلية، وابدأ بحرف. اختر اسمًا غير system_owner.',
+			'access.role_created' => 'تم إنشاء الدور غير المفعّل.',
+			'access.role_step_up_required' => 'يتطلب إنشاء الأدوار جلسة تم التحقق من تطبيق المصادقة فيها مؤخرًا.',
+			'access.platform_authority' => 'سلطة المنصة',
+			'access.system_owner' => 'مالك النظام',
+			'access.reviewer_requests' => 'طلبات تعيين المراجعين',
+			'access.no_reviewer_requests' => 'ليس لديك طلبات لتعيين مراجع.',
+			'access.reviewer_request_pending' => 'مقدّم للمراجعة',
+			'access.reviewer_request_withdrawn' => 'تم السحب',
+			'access.withdraw_title' => 'سحب الطلب',
+			'access.withdraw_confirmation' => 'هل تريد سحب طلب التعيين هذا؟',
+			'access.withdraw_failed' => 'تعذّر سحب الطلب. حاول مرة أخرى.',
+			'access.previous_requests' => 'الطلبات السابقة',
+			'access.next_requests' => 'الطلبات التالية',
+			'access.title' => 'صلاحياتي',
+			'access.subtitle' => 'أدوار حسابك الحالية ومفاتيح الصلاحيات.',
+			'access.roles_title' => 'أدوار الحساب',
+			'access.permissions_title' => 'مفاتيح الصلاحيات الحالية',
+			'access.scope_title' => 'كيف يعمل الوصول',
+			'access.scope_description' => 'لا تضمن أدوار الحساب ومفاتيح الصلاحيات الوصول إلى كل سجل. يتحقق الخادم من كل إجراء ونطاقه. وتتطلب السلطة الأكاديمية الرسمية أدلة مؤسسية موثقة بشكل مستقل.',
+			'access.no_permissions' => 'لم يتم إرجاع مفاتيح صلاحيات لهذا الحساب.',
+			'access.unavailable_title' => 'معلومات وصول الحساب غير متاحة',
+			'access.unavailable_description' => 'يجب اكتمال تحميل معلومات حسابك واجتياز فحوصات الوصول الحالية.',
 			_ => null,
 		};
 	}

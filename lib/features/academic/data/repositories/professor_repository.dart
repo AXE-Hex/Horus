@@ -6,12 +6,12 @@ import 'package:supabase_flutter/supabase_flutter.dart'
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/data/base_repository.dart';
-import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/features/academic/data/models/professor_profile_models.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:horus/features/shared/data/repositories/shared_repository.dart';
 import 'package:horus/features/profiles/data/repositories/profile_directory_repository.dart';
 import 'package:horus/core/error/app_exception.dart';
+import 'package:horus/core/error/app_error_mapper.dart';
 
 final professorRepositoryProvider = Provider<ProfessorRepository>((ref) {
   return ProfessorRepository(ref.watch(supabaseClientProvider));
@@ -177,8 +177,8 @@ class ProfessorRepository extends BaseRepository {
         sharedFiles: files,
         officeHours: officeHours,
       );
-    } catch (e) {
-      rethrow;
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }
   }
 
@@ -205,19 +205,17 @@ class ProfessorRepository extends BaseRepository {
       if (courseId != null) request = request.eq('course_id', courseId);
 
       final rows = await request;
-      return List.unmodifiable(
-        rows.map((row) {
-          final profile = row['profiles'];
-          return TeachingAssistant(
-            id: row['id'].toString(),
-            profileId: profile['id'] as String?,
-            courseId: row['course_id'] as String?,
-            name: profile['full_name'],
-            email: '',
-            role: row['ta_role'] ?? 'TA',
-          );
-        }),
-      );
+      return List.unmodifiable(rows.map((row) {
+        final profile = row['profiles'];
+        return TeachingAssistant(
+          id: row['id'].toString(),
+          profileId: profile['id'] as String?,
+          courseId: row['course_id'] as String?,
+          name: profile['full_name'],
+          email: '',
+          role: row['ta_role'] ?? 'TA',
+        );
+      }));
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }
@@ -293,32 +291,24 @@ class ProfessorRepository extends BaseRepository {
     required Uint8List bytes,
     required String fileName,
   }) async {
-    if (client.auth.currentUser?.id != professorId ||
+    bool ownsUpload() => client.auth.currentUser?.id == professorId;
+    void requireUploadOwner() {
+      if (!ownsUpload()) {
+        throw SecurityException(
+          code: 'COURSE-FILE-OWNER',
+          message: t.resource_errors.forbidden,
+        );
+      }
+    }
+
+    if (!ownsUpload() ||
         title.trim().isEmpty ||
         bytes.isEmpty ||
-        bytes.length > 50 * 1024 * 1024) {
+        bytes.length > SharedFileUpload.maxCourseFileBytes) {
       throw ArgumentError('Invalid file upload.');
     }
-    final extension = fileName.split('.').last.toLowerCase();
-    const mimeTypes = {
-      'pdf': 'application/pdf',
-      'doc': 'application/msword',
-      'docx':
-          'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-      'pptx':
-          'application/vnd.openxmlformats-officedocument.presentationml.presentation',
-      'xlsx':
-          'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      'txt': 'text/plain',
-      'jpg': 'image/jpeg',
-      'jpeg': 'image/jpeg',
-      'png': 'image/png',
-      'webp': 'image/webp',
-      'mp4': 'video/mp4',
-      'webm': 'video/webm',
-    };
-    final mimeType = mimeTypes[extension];
-    if (mimeType == null) throw ArgumentError('Unsupported file type.');
+    final format = SharedFileUpload.courseFileFormat(fileName);
+    if (format == null) throw ArgumentError('Unsupported file type.');
     final id = const Uuid().v4();
     final path = SharedFileUpload.buildCourseFilePath(
       courseId: courseId,
@@ -326,37 +316,41 @@ class ProfessorRepository extends BaseRepository {
       fileId: id,
       fileName: fileName,
     );
-    final type = switch (extension) {
-      'pdf' => SharedFileType.pdf,
-      'docx' => SharedFileType.docx,
-      'pptx' => SharedFileType.pptx,
-      'xlsx' => SharedFileType.xlsx,
-      'jpg' || 'jpeg' || 'png' || 'webp' => SharedFileType.image,
-      'mp4' || 'webm' => SharedFileType.video,
-      _ => SharedFileType.other,
-    };
     final bucket = client.storage.from('course_files');
     await bucket.uploadBinary(
       path,
       bytes,
-      fileOptions: FileOptions(contentType: mimeType),
+      fileOptions: FileOptions(contentType: format.mimeType),
     );
+    requireUploadOwner();
     try {
-      return await SharedRepository(client).uploadSharedFile(
+      final saved = await SharedRepository(client).uploadSharedFile(
         SharedFileUpload(
           id: id,
           uploaderId: professorId,
           courseId: courseId,
           title: title.trim(),
           path: path,
-          fileType: type,
+          fileType: format.type,
           fileSizeBytes: bytes.length,
         ),
       );
+      requireUploadOwner();
+      return saved;
     } catch (metadataError) {
-      // A transport/response failure may follow a committed INSERT. Deleting
-      // the object then could break a real record; only compensate SQL rejection.
-      if (metadataError is! PostgrestException) {
+      // Unknown responses and uniqueness conflicts can coexist with persisted
+      // metadata. Preserve the object unless this INSERT was definitely rejected.
+      const rejectedInsertCodes = {
+        '42501', // Insufficient privilege, including RLS rejection.
+        '23502', // Not-null constraint.
+        '23503', // Foreign-key constraint.
+        '23514', // Check constraint.
+        '22P02', // Invalid input representation.
+        '22001', // String truncation.
+      };
+      if (metadataError is! PostgrestException ||
+          !rejectedInsertCodes.contains(metadataError.code) ||
+          !ownsUpload()) {
         rethrow;
       }
       try {

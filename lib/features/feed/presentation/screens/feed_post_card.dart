@@ -138,37 +138,53 @@ class _PostCardState extends ConsumerState<_PostCard>
                         ],
                       ),
                       const SizedBox(height: 2),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 2,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          if (subLabel != null) ...[
-                            _RoleChip(
-                              label: subLabel,
-                              color: _kPrimary,
-                              isDark: isDark,
-                            ),
-                          ] else if (widget.post.authorRole != null) ...[
-                            _RoleChip(
-                              label: _roleLabel(widget.post.authorRole!),
-                              color: _roleColor(widget.post.authorRole!),
-                              isDark: isDark,
+                      LayoutBuilder(
+                        builder: (context, constraints) => Wrap(
+                          spacing: 6,
+                          runSpacing: 2,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            if (subLabel != null)
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxWidth: constraints.maxWidth,
+                                ),
+                                child: _RoleChip(
+                                  label: subLabel,
+                                  color: _kPrimary,
+                                  isDark: isDark,
+                                ),
+                              )
+                            else if (widget.post.authorRole != null)
+                              ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  maxWidth: constraints.maxWidth,
+                                ),
+                                child: _RoleChip(
+                                  label: _roleLabel(widget.post.authorRole!),
+                                  color: _roleColor(widget.post.authorRole!),
+                                  isDark: isDark,
+                                ),
+                              ),
+                            Text(
+                              formatRelativeTime(
+                                widget.post.createdAt,
+                                languageCode: t.$meta.locale.languageCode,
+                              ),
+                              style: Theme.of(context).textTheme.bodyMedium
+                                  ?.copyWith(
+                                    color: isDark
+                                        ? AppColors.white.withValues(
+                                            alpha: 0.68,
+                                          )
+                                        : AppColors.neutral900.withValues(
+                                            alpha: 0.68,
+                                          ),
+                                    fontSize: 11,
+                                  ),
                             ),
                           ],
-                          Text(
-                            timeago.format(widget.post.createdAt),
-                            style: Theme.of(context).textTheme.bodyMedium
-                                ?.copyWith(
-                                  color: isDark
-                                      ? AppColors.white.withValues(alpha: 0.68)
-                                      : AppColors.neutral900.withValues(
-                                          alpha: 0.68,
-                                        ),
-                                  fontSize: 11,
-                                ),
-                          ),
-                        ],
+                        ),
                       ),
                     ],
                   ),
@@ -209,6 +225,13 @@ class _PostCardState extends ConsumerState<_PostCard>
                 children: [
                   Text(
                     displayContent,
+                    textDirection: contentDirection(
+                      content,
+                      Directionality.of(context),
+                    ),
+                    textAlign: Directionality.of(context) == TextDirection.rtl
+                        ? TextAlign.right
+                        : TextAlign.left,
                     style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       fontSize: 13,
                       height: 1.45,
@@ -306,17 +329,22 @@ class _PostCardState extends ConsumerState<_PostCard>
                         ),
                       ],
                     ),
-                  const Spacer(),
-                  if (widget.post.commentsCount > 0)
-                    Text(
-                      '${widget.post.commentsCount} ${t.feed.comments}',
-                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        fontSize: 12,
-                        color: isDark
-                            ? AppColors.white.withValues(alpha: 0.68)
-                            : AppColors.neutral900.withValues(alpha: 0.68),
+                  if (widget.post.commentsCount > 0) ...[
+                    if (widget.post.likesCount > 0)
+                      const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        t.feed.commentCount(count: widget.post.commentsCount),
+                        textAlign: TextAlign.end,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          fontSize: 12,
+                          color: isDark
+                              ? AppColors.white.withValues(alpha: 0.68)
+                              : AppColors.neutral900.withValues(alpha: 0.68),
+                        ),
                       ),
                     ),
+                  ],
                 ],
               ),
             ),
@@ -527,16 +555,17 @@ class _RoleChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final foreground = isDark ? Theme.of(context).colorScheme.primary : color;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
       decoration: BoxDecoration(
-        color: color.withValues(alpha: 0.12),
+        color: foreground.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(6),
       ),
       child: Text(
         label,
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-          color: color,
+          color: foreground,
           fontSize: 10,
           fontWeight: FontWeight.w700,
           letterSpacing: 0.3,

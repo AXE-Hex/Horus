@@ -331,6 +331,30 @@ class RegistrationRepository {
           'p_closes_at': closesAt.toUtc().toIso8601String(),
         },
       );
+    } on PostgrestException catch (error, stackTrace) {
+      if (error.code == 'P0001' && error.message == 'conflict') {
+        Error.throwWithStackTrace(
+          MappedAppException(
+            kind: AppErrorKind.conflict,
+            code: 'REGISTRATION-WINDOW-STARTED',
+            message: t.ui.schedule_builder.registration_window_has_started,
+            cause: error,
+          ),
+          stackTrace,
+        );
+      }
+      if (error.code == 'P0001' && error.message == 'course_unavailable') {
+        Error.throwWithStackTrace(
+          MappedAppException(
+            kind: AppErrorKind.conflict,
+            code: 'REGISTRATION-WINDOW-PREREQUISITE',
+            message: t.ui.schedule_builder.registration_window_prerequisite,
+            cause: error,
+          ),
+          stackTrace,
+        );
+      }
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }

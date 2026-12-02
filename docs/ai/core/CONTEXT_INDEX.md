@@ -4,10 +4,14 @@
 
 This document is an on-demand **routing table**, not an instruction to load every reference. Root `../../../AGENTS.md` is the only automatic entry point. The actual source checkout, verified current dependency versions, and current authorized backend contracts determine what really exists.
 
+## Mandatory UI resource owner routing
+
+When editing **color, user-facing copy, typography, spacing, icons, animation or reusable shared UI**, read `../frontend/RESOURCE_OWNERSHIP.md` as the authoritative single-source policy. For a purely localization request, use `../frontend/LOCALIZATION.md` with resource ownership; for a purely token change, use `../frontend/DESIGN.md` with resource ownership. Do not bulk-read unrelated documents.
+
 ## Deterministic selection protocol
 
 1. Extract the **kind of concern** from the owner's request: design, state, navigation, backend, SQL, authorization, media, localization, quality or architecture.
-2. Discover **any relevant skill currently available and authorized** in the runtime, whether or not listed here. Verify availability, read its entry instructions, and use it when helpful. Multiple complementary skills are allowed; do not guess skill names or silently install, update or connect new skills.
+2. Discover **any relevant skill** in the runtime, whether or not listed here. Verify availability and read its entry instructions. When a necessary skill is missing, follow `AGENT_WORKFLOW.md` for a clear **pre-install justification**, source/security verification, supported installation and reporting; never silently install or connect anything. Multiple complementary skills are allowed when useful.
 3. Select the **single most relevant rule document** from the table below. Open a second one only for a demonstrated direct dependency or an affected security boundary. There is no fixed rule-file cap if safety demands more.
 4. Locate implementation using the smallest reliable query: exact path, symbol, class, route, test name, RPC or table. Read targeted portions first and preserve the context already read.
 5. Inspect only the runtime contracts implicated by this change. Avoid reading archived audits as if they were executable requirements.
@@ -30,9 +34,13 @@ This document is an on-demand **routing table**, not an instruction to load ever
 | Uploads, private media, subscriptions | `../backend/STORAGE_REALTIME.md` | `../backend/AUTHORIZATION_RLS.md`, `../backend/SUPABASE.md` | Secure storage, Realtime |
 | Slang, pluralization, RTL/LTR | `../frontend/LOCALIZATION.md` | `../frontend/DESIGN.md`, `../frontend/RESPONSIVE_ACCESSIBILITY.md` | i18n/l10n |
 | Testing, reliability, CI, release gates | `../quality/TESTING.md` | Only the affected technical document | Flutter QA, pgTAP, CI |
+| Threat modeling, security scanning, secrets, dependency/SBOM, privacy | `../security/SECURE_DEVELOPMENT.md` | `../backend/AUTHORIZATION_RLS.md`, `../quality/TESTING.md` when applicable | Secure SDLC, app/API security |
+| Offline writes, outbox, drafts, background push | `../reliability/OFFLINE_SYNC_NOTIFICATIONS.md` | `../frontend/RIVERPOD.md`, `../backend/STORAGE_REALTIME.md` | Offline reliability, notifications |
+| Monitoring, crash handling, restore, rollout, capacity | `../operations/RELIABILITY_OBSERVABILITY_RECOVERY.md` | `../quality/TESTING.md`, `../backend/DATABASE_MIGRATIONS.md` | Observability, disaster recovery, release |
+| Golden tests, WCAG, screen readers, screenshot diffs | `../quality/VISUAL_REGRESSION_ACCESSIBILITY.md` | `../frontend/RESPONSIVE_ACCESSIBILITY.md`, `../quality/TESTING.md` | Visual regression, accessibility |
 | Token use, skills, concise reporting | `AGENT_WORKFLOW.md` | `TECH_STACK.md` | Agent-workflow skills |
 
-**Important:** These categories are **illustrative discovery hints, not a skill whitelist**. Codex may use any other available, relevant skill from its accessible environment. Verify each skill before use; never claim it was invoked or that a new installation was authorized without evidence.
+**Important:** These categories are **illustrative discovery hints, not a skill whitelist**. Codex may use any other available relevant skill, and may install a genuinely necessary new one under the owner-authorized, justified-install procedure in `AGENT_WORKFLOW.md`. Confirm availability and actual installation before claiming use; provider/tool confirmation requirements remain binding.
 
 ## Evidence hierarchy and conflicts
 
@@ -53,7 +61,7 @@ An older reference mentioning `flutter_bloc`, enabled sub-agents, dated build ve
 
 ## Context freshness and skill-selection invariants
 
-- Before using any skill, verify it is actually available and authorized in the current environment and read its relevant entry instructions. A category label is not a verified skill identifier. No fixed number or category of skills is required; use only those that add value.
+- Before using any skill, verify availability and read its relevant entry instructions. To install a missing task-necessary skill, first give the owner a clear reason and follow `AGENT_WORKFLOW.md`; no skill name/category limit applies. A category label is not a verified identifier.
 - When multiple concerns apply, choose a primary owner and record only the direct cross-boundary rule dependencies. There is no arbitrary safety-related reading cap.
 - When prior file contents remain unchanged, reuse them; for concurrent updates, recheck only affected paths or interfaces.
-- Rule documents never grant new tool permissions, privileged credentials, production access, or scope beyond the user’s latest explicit authorization.
+- Rule documents never grant new tool permissions, privileged credentials, production access, or scope beyond the user’s latest explicit authorization. The owner has authorized **justified, task-necessary skill installation only**, not bypassing provider approvals or adding application dependencies.

@@ -88,7 +88,7 @@ AuthState fixtureAuth({
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
   for (final scenario in <(String, AuthState, String)>[
-    ('signed out', const AuthState(), '/welcome'),
+    ('signed out', AuthState(), '/welcome'),
     ('student without Feed admission', fixtureAuth(), '/university'),
     (
       'professor',
@@ -144,7 +144,9 @@ void main() {
       );
       addTearDown(router.dispose);
       await tester.pumpWidget(
-        TranslationProvider(child: MaterialApp.router(routerConfig: router)),
+        TranslationProvider(
+          child: MaterialApp.router(routerConfig: router),
+        ),
       );
       await tester.pump(const Duration(seconds: 4));
       expect(find.byType(SplashScreen), findsOneWidget);
@@ -166,7 +168,9 @@ void main() {
         tester.view.devicePixelRatio = 1;
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
-        LocaleSettings.setLocale(locale);
+        await tester.runAsync(
+          () => LocaleSettings.setLocale(locale, listenToDeviceLocale: false),
+        );
         await tester.pumpWidget(
           TranslationProvider(
             child: ProviderScope(
@@ -201,6 +205,45 @@ void main() {
         await tester.pump();
         await tester.pump(const Duration(seconds: 3));
         expect(find.text('TEST-ID-ONLY'), findsOneWidget);
+        final status = find.text(t.students.identity_active_secure);
+        expect(status, findsOneWidget);
+        expect(find.byTooltip(t.students.share_identity), findsOneWidget);
+        expect(find.byTooltip(t.common.back), findsOneWidget);
+        for (final label in [status, find.text(t.students.nfc_pass)]) {
+          if (label != status) {
+            await tester.scrollUntilVisible(
+              label,
+              180,
+              scrollable: find
+                  .descendant(
+                    of: find.byType(SingleChildScrollView).first,
+                    matching: find.byType(Scrollable),
+                  )
+                  .first,
+            );
+          }
+          final text = tester.widget<Text>(label);
+          final ink = text.style!.color!;
+          final surface = AppTheme.lightTheme.colorScheme.surface;
+          expect(
+            (surface.computeLuminance() + 0.05) /
+                (ink.computeLuminance() + 0.05),
+            greaterThanOrEqualTo(4.5),
+            reason: 'Digital ID text needs contrast on the light surface.',
+          );
+        }
+        await tester.tap(find.byTooltip(t.students.share_identity));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+        final sheet = find.byType(BottomSheet);
+        expect(sheet, findsOneWidget);
+        expect(
+          find.descendant(
+            of: sheet,
+            matching: find.text(t.students.share_identity),
+          ),
+          findsOneWidget,
+        );
         expect(tester.takeException(), isNull);
         await tester.pumpWidget(const SizedBox.shrink());
         LocaleSettings.setLocale(AppLocale.en);

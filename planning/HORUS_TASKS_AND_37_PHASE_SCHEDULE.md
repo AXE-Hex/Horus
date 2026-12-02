@@ -1075,21 +1075,21 @@ Each task preserves all 13 spreadsheet columns. Task status is metadata, while t
 **Phase:** `P20` · **Priority:** `P1` · **Status:** `UNVERIFIED` · **Canonical owner:** Shared system area (role acceptance only)
 **Source:** PLAN P20-P22/P26; historical TEACH; ROLE_COMPLETION_MATRIX · **Tasks:** 13 (functional 5, technical 4, verification 4)
 
-- [ ] **`TAS-02-F01`** · `FUNCTIONAL` · `P20` · `P1` · **UNVERIFIED** — List I2/I3-style subsections within parent groups
+- [x] **`TAS-02-F01`** · `FUNCTIONAL` · `P20` · `P1` · **VERIFIED_DONE** — The assigned TA’s schedule now finds the active term by ID and renders the parent and subsection together. [Case](../docs/audits/academic_roles/cases/TAS-02-F01.md)
   - **Owner:** Shared system area (role acceptance only) · **Acceptance:** Check observed behavior for role/scope and preserve existing capabilities.
-  - **Dependencies:** P20 entry gate; earlier security/regulatory gates as applicable · **Evidence:** PENDING SOURCE INSPECTION · **Blockers:** —
+  - **Dependencies:** P20 entry gate · **Evidence:** Local Auth/API returned 0 by legacy code and 2 by canonical ID, with matching Chromium evidence, 240 Flutter tests, 209 SQL assertions and three builds · **Blockers:** —
 - [ ] **`TAS-02-F02`** · `FUNCTIONAL` · `P20` · `P1` · **UNVERIFIED** — Manage session materials only when assigned
   - **Owner:** Shared system area (role acceptance only) · **Acceptance:** Check observed behavior for role/scope and preserve existing capabilities.
   - **Dependencies:** P20 entry gate; earlier security/regulatory gates as applicable · **Evidence:** PENDING SOURCE INSPECTION · **Blockers:** —
-- [ ] **`TAS-02-F03`** · `FUNCTIONAL` · `P20` · `P1` · **UNVERIFIED** — Show room and students for practical sessions
+- [x] **`TAS-02-F03`** · `FUNCTIONAL` · `P20` · `P1` · **VERIFIED_DONE** — The assigned TA sees the selected practical session’s room, building and scoped roster. [Case](../docs/audits/academic_roles/cases/TAS-02-F03.md)
   - **Owner:** Shared system area (role acceptance only) · **Acceptance:** Check observed behavior for role/scope and preserve existing capabilities.
-  - **Dependencies:** P20 entry gate; earlier security/regulatory gates as applicable · **Evidence:** PENDING SOURCE INSPECTION · **Blockers:** —
-- [ ] **`TAS-02-F04`** · `FUNCTIONAL` · `P20` · `P1` · **UNVERIFIED** — Coordinate with responsible professor
+  - **Dependencies:** P20 entry gate and assigned dated session · **Evidence:** Chromium before and after for two synthetic subgroups, isolated Auth/API access and denial, 240 academic Flutter tests, 32 final focused checks, 209 SQL assertions, and three builds · **Blockers:** —
+- [x] **`TAS-02-F04`** · `FUNCTIONAL` · `P20` · `P1` · **VERIFIED_DONE** — Open the recorded session professor’s authorized direct conversation. [Case](../docs/audits/academic_roles/cases/TAS-02-F04.md)
+  - **Owner:** Shared system area (role acceptance only) · **Evidence:** Actual Chromium interaction, independent authenticated membership and conversation reuse, focused messaging and academic checks · **Blockers:** —
+
+- [ ] **`TAS-02-F05`** · `FUNCTIONAL` · `P20` · `P1` · **IN_PROGRESS** — Deny unrelated-college access to assigned session discovery and attendance rosters
   - **Owner:** Shared system area (role acceptance only) · **Acceptance:** Check observed behavior for role/scope and preserve existing capabilities.
-  - **Dependencies:** P20 entry gate; earlier security/regulatory gates as applicable · **Evidence:** PENDING SOURCE INSPECTION · **Blockers:** —
-- [ ] **`TAS-02-F05`** · `FUNCTIONAL` · `P20` · `P1` · **UNVERIFIED** — Avoid unrelated college data
-  - **Owner:** Shared system area (role acceptance only) · **Acceptance:** Check observed behavior for role/scope and preserve existing capabilities.
-  - **Dependencies:** P20 entry gate; earlier security/regulatory gates as applicable · **Evidence:** PENDING SOURCE INSPECTION · **Blockers:** —
+  - **Dependencies:** P20 entry gate; earlier security/regulatory gates as applicable · **Evidence:** 125 focused and 1,818 full SQL assertions, plus real isolated Auth/PostgREST allow, deny and restoration. [Case](../docs/audits/academic_roles/cases/TAS-02-F05.md) · **Blockers:** Review and synchronize the dependent H13 attendance migrations before hosted delivery.
 - [ ] **`TAS-02-T01`** · `TECHNICAL` · `P20` · `P1` · **UNVERIFIED** — Resolve the exact screen/route and verify role-specific visibility in the current source inventory.
   - **Owner:** Shared system area (role acceptance only) · **Acceptance:** Check observed behavior for role/scope and preserve existing capabilities.
   - **Dependencies:** P20 entry gate; earlier security/regulatory gates as applicable · **Evidence:** PENDING SOURCE INSPECTION · **Blockers:** —
@@ -1165,7 +1165,7 @@ Each task preserves all 13 spreadsheet columns. Task status is metadata, while t
 **Phase:** `P26` · **Priority:** `P1` · **Status:** `UNVERIFIED` · **Canonical owner:** Shared system area (role acceptance only)
 **Source:** PLAN P20-P22/P26; historical TEACH; ROLE_COMPLETION_MATRIX · **Tasks:** 13 (functional 5, technical 4, verification 4)
 
-- [ ] **`TAS-04-F01`** · `FUNCTIONAL` · `P26` · `P1` · **UNVERIFIED** — Upload worksheets and lab notes to permitted audiences
+- [x] **`TAS-04-F01`** · `FUNCTIONAL` · `P26` · `P1` · **VERIFIED_DONE** — Assigned TA uploaded a worksheet to the existing course audience in Chromium. Enrolled-student Storage readback and outside-course denial passed. Fixed invalid replacements retaining the prior file. [Case](../docs/audits/academic_roles/cases/TAS-04-F01.md)
   - **Owner:** Shared system area (role acceptance only) · **Acceptance:** Check observed behavior for role/scope and preserve existing capabilities.
   - **Dependencies:** P26 entry gate; earlier security/regulatory gates as applicable · **Evidence:** PENDING SOURCE INSPECTION · **Blockers:** —
 - [ ] **`TAS-04-F02`** · `FUNCTIONAL` · `P26` · `P1` · **UNVERIFIED** — Publish practical assignments when authorized
@@ -1177,9 +1177,9 @@ Each task preserves all 13 spreadsheet columns. Task status is metadata, while t
 - [ ] **`TAS-04-F04`** · `FUNCTIONAL` · `P26` · `P1` · **UNVERIFIED** — Restrict grade publication by role
   - **Owner:** Shared system area (role acceptance only) · **Acceptance:** Check observed behavior for role/scope and preserve existing capabilities.
   - **Dependencies:** P26 entry gate; earlier security/regulatory gates as applicable · **Evidence:** PENDING SOURCE INSPECTION · **Blockers:** —
-- [ ] **`TAS-04-F05`** · `FUNCTIONAL` · `P26` · `P1` · **UNVERIFIED** — Handle failed uploads and content rights
+- [ ] **`TAS-04-F05`** · `FUNCTIONAL` · `P26` · `P1` · **BLOCKED** — Verified upload recovery, rejection of unsupported files before upload, and accurate small-file sizes. Content-rights rules still need approval. [Case](../docs/audits/academic_roles/cases/TAS-04-F05.md)
   - **Owner:** Shared system area (role acceptance only) · **Acceptance:** Check observed behavior for role/scope and preserve existing capabilities.
-  - **Dependencies:** P26 entry gate; earlier security/regulatory gates as applicable · **Evidence:** PENDING SOURCE INSPECTION · **Blockers:** —
+  - **Dependencies:** P26 entry gate and approved content-rights requirements · **Evidence:** 240 academic Flutter tests, three builds, Chromium format rejection and size readback · **Blockers:** Approved rules for content-rights declarations, review and removal are unavailable.
 - [ ] **`TAS-04-T01`** · `TECHNICAL` · `P26` · `P1` · **UNVERIFIED** — Resolve the exact screen/route and verify role-specific visibility in the current source inventory.
   - **Owner:** Shared system area (role acceptance only) · **Acceptance:** Check observed behavior for role/scope and preserve existing capabilities.
   - **Dependencies:** P26 entry gate; earlier security/regulatory gates as applicable · **Evidence:** PENDING SOURCE INSPECTION · **Blockers:** —
@@ -8599,6 +8599,797 @@ GitHub delivery checkpoint: backend commit `cfaab57`, client/platform commit `f9
 
 Remote verification checkpoint: run 41346205023 passed Repository Validation, Web Build, Security and the full Flutter coverage gate. Android failed with confirmed runner disk exhaustion; a hosted-runner-only capacity preparation script refuses workstation execution and preserves required SDKs/project files. Browser image/voice upload succeeds, but video-picker interaction remains unreliable. Additional local voice-playback verification also remains failing; its assertions are retained. These browser/media changes remain uncommitted until verified. PR #25 remains draft; no completion, merge or deployment is claimed.
 
+### Local PR #25 reconciliation — 2026-11-01
+
+This checkpoint supersedes delivery assumptions only for the owner's LOCAL integration request. Remote PR #25 head and primary checkout are both `4bc8236e4e06a288cb9282c2d504d60d840d9bf5` on `feat/messaging-presence-media-ci`; no merge/cherry-pick or duplicate feature application was needed.
+
+| ID | Current state | Verified evidence / remaining work |
+|---|---|---|
+| MSG-LOCAL-PR25-01 | Reconciled locally | All PR implementations already present with unrelated local academic/timetable/authorization/UI work. Pre-integration snapshot contains 2,819 modified/untracked files, hashes and binary patch. Zero missing files or Git conflicts. |
+| MSG-LOCAL-PR25-02 | Local checks passed | 854 Flutter tests; 908 SQL assertions/24 suites after all 51 working-tree migrations; 28 actual Auth/API scenarios including all 21 roles; 6 Edge tests; 7 Python checks; role/route matrix; analysis/custom lint/499-file formatting/resource parity; generator outputs unchanged. |
+| MSG-LOCAL-PR25-03 | Verified locally | Final Android debug APK and Web compile passed. Complete final-build browser suite passed: image upload, virtual-microphone recording/pause/resume/playback, video preview/send, receipts, DND/Invisible persistence and denied peer visibility; zero runtime exceptions. 390/768/1672px screenshots retained. Physical-device/iOS and hosted gateway deployment remain unverified. |
+| MSG-LOCAL-PR25-04 | Local safety gates passed | actionlint, dependency advisories (235 packages), local secret/HIGH/CRITICAL scan and diff hygiene passed. No hosted writes, commits, pushes, remote merge, deployment, dependency upgrades or skill installations. |
+
+Detailed results, failed attempts, exact evidence paths and environment limitations: `docs/audits/HORUS_LOCAL_PR25_INTEGRATION_2026-11-01.md`. Canonical task ownership remains this tracker. Existing unrelated pending tasks retain their statuses.
+
+### Image.png reference and functional controls — 2026-11-02
+
+Owner-selected source: repository `Image.png` (SHA-256 `f6e461990eb65ab972aef98522a95a8ab407418e0cca890c4fc0648aa242d0ce`). Existing working functionality and permission-filtered destinations remain authoritative.
+
+| ID | Status | Evidence |
+|---|---|---|
+| MSG-IMAGE-UI-01 | Implemented locally | Adaptive 88/56px header, larger branding/profile, shared navy/gold surfaces, sidebar footer linework, chat/avatar/selection/message styling. Actual widgets and data; annotation borders excluded. |
+| MSG-IMAGE-ACTIONS-01 | Implemented and browser-verified | Existing actions retained. Calls, GIFs and course-chat filter show one localized Coming Soon dialog. Desktop microphone opens the existing recorder. Duplicate feedback and nested-modal navigator/entrance-transition defects corrected and verified. |
+| MSG-IMAGE-QA-01 | Verified locally | 201 shell/chat regressions; 39 latest focused action/responsive checks; clean analysis/custom lint/resource parity; Web compiled. Full final browser workflow passed with zero runtime exceptions, including new controls, direct recorder, existing media and DND/Invisible privacy. |
+
+Detailed control matrix and evidence: `docs/audits/HORUS_IMAGE_REFERENCE_ACTIONS_2026-11-02.md`. No hosted/backend/auth changes, commits, pushes or deployments. Unrelated pending tasks are unchanged.
+
+
+### Hosted messaging restoration gate — 2026-11-02
+
+| ID | Status | Evidence |
+|---|---|---|
+| MSG-HOSTED-RESTORE-01 | Diagnosis verified; hosted deployment blocked on recovery prerequisite | Actual normal-app project `reyvrbvdgojpnbecvzwn` lacks media/presence/outbox contracts, new private buckets and all Edge Functions. Candidate: 14 existing messaging migrations plus `chat-media` with JWT validation enabled. Fresh separate local replay passed 908 SQL assertions/24 suites, error-gated database lint, 5 Edge content tests and Edge type checking. A usable hosted backup/recovery point is not verified and no dump credential is available; no hosted writes or activation claims. |
+
+Details: `docs/audits/HORUS_HOSTED_MESSAGING_DEPLOYMENT_2026-11-02.md`. This is a deployment gate, not a replacement task register. Owner deployment authorization remains valid; the mandatory backup condition remains pending.
+
+
+### Hosted messaging deployment completed; acceptance partial — 2026-11-02
+
+Owner waived the backup requirement. This supersedes the earlier MSG-HOSTED-RESTORE-01 recovery blocker; do not request another backup approval.
+
+| ID | Status | Actual evidence / remaining work |
+|---|---|---|
+| MSG-HOSTED-RESTORE-01 | Backend deployed | All 14 reviewed messaging migrations applied to `reyvrbvdgojpnbecvzwn`; actual hosted versions recorded in deployment report. `chat-media` ACTIVE revision 1 with `verify_jwt=true`. Private buckets and RLS/grants verified; baseline data counts unchanged immediately afterward. |
+| MSG-HOSTED-VERIFY-02 | Partially verified against hosted | Actual authenticated media/presence/send RPCs succeeded. Live hosted metadata: 2 linked PNG, 1 WAV, 1 MP4; anonymous probes denied. Fresh local SQL 908/24, Edge 5, client focused 13 passed. Normal hosted Linux build and launch completed. Controlled hosted account matrix, documents/resume/receipts/Invisible/DND transitions and native Linux playback remain unverified; secure hosted test credentials requested. |
+
+See `docs/audits/HORUS_HOSTED_MESSAGING_DEPLOYMENT_2026-11-02.md`. No Git push/merge/commit, data reset, private-storage exposure, JWT bypass or unrelated deployment.
+
+
+### Six requested messaging changes — 2026-11-02
+
+This batch supersedes only the earlier separate voice-recorder interaction and attachment-menu categories. It does not authorize unrelated roadmap work.
+
+| ID | Status | Verification |
+|---|---|---|
+| MSG-SIX-COMPOSER-01 | Implemented locally | Empty microphone / typed Send / cleared microphone; existing text sending preserved. |
+| MSG-SIX-INLINE-VOICE-02 | Implemented; local browser and widget verified | Hold, left cancellation, upward lock, continued capture on release, stop/preview, discard/send; real existing recorder/private upload/outbox. Permission and account-switch checks remain active. |
+| MSG-SIX-ATTACHMENTS-03 | Implemented; local API/browser verified | Photos & Videos, Documents, Audio; no Voice Message menu entry. |
+| MSG-SIX-MEDIA-04 | Implemented locally | Adaptive grouped images, fullscreen gallery, existing video player/paused initial frame, protected access retained. Two-image delivery verified against local API. |
+| MSG-SIX-BUBBLES-05 | Implemented locally | Visual grouping, separate document/audio metadata and existing inline player; message actions and receipts preserved. |
+| MSG-SIX-INVISIBLE-06 | Implemented; local API/browser verified | Accessible direct toggle; persisted preference; DND preserved; peer sees offline without last-seen. |
+| MSG-SIX-QA-07 | Verified locally; physical-device acceptance unverified | 121 messaging tests passed; 4 final picker checks passed; clean analysis/custom lint/resources/format; final Web build; full actual browser workflow passed with zero runtime exceptions. RTL/LTR and 200% scaling covered by widgets. |
+
+Evidence and limits: `docs/audits/HORUS_INLINE_CHAT_SIX_CHANGES_2026-11-02.md`. No hosted changes, dependency installation, commit, push or deployment in this batch. Existing unrelated changes preserved.
+
+
+### Messaging UI/UX Master Specification v2 — 2026-11-02
+
+Authority: `docs/HORUS_MESSAGING_UIUX_SYSTEM_MASTER_PROMPT_V2.md`. This batch supersedes release-to-send with the owner's latest stop/release-to-preview rule. Existing groups/conversations, private media, outbox, receipts, authentication and authorization remain real; no backend is added.
+
+| ID | Status | Evidence / boundary |
+|---|---|---|
+| MSG-UIV2-01 | Implemented locally | All/Unread/Favorites/Groups/Communities, Calls entry and existing search/New Chat. Favorites is honest Coming Soon. Existing GoRouter navigation retained. |
+| MSG-UIV2-02 | Implemented and focused-tested | Real levels, pause/resume, lock/cancel, explicit preview/Send, cleanup race corrected; original desktop click-to-lock retained. Recording/gallery final 15 checks passed. |
+| MSG-UIV2-03 | Implemented and tested | Three attachment categories, selected-item navigation/removal, 1/2/3/4/many media collage, +N, protected gallery/download/player and actual speed cycling. No editing toolbar. |
+| MSG-UIV2-04 | Implemented and tested | Anchored menu, quick/expanded reactions, nonduplicating message selection, exact conversation overflow rules. Existing text forwarding stays connected; private-media forwarding selects an authorized destination then Coming Soon without a write. |
+| MSG-UIV2-05 | Implemented; backend mutations gated | Existing group thread/member details/search plus group/community forms, allowed-directory selection and explicitly unpublished previews. No new academic/community roles. |
+| MSG-UIV2-06 | Implemented; backend gated | Validated poll creation and selectable open/closed/expired/error preview; Calls workspace, real eligible recipient picker and truthful history/favorites/link states. No fake publication, votes, calls or links. |
+| MSG-UIV2-07 | Existing integration preserved | Invisible/DND, member-scoped reads, device lock, report-message, private exports, durable queue and receipt checks remain connected. View Once, disappearing settings and unsupported conversation actions have honest UI gates. |
+| MSG-UIV2-08 | Local QA executed; final acceptance checkpoint below | Complete messaging runs: 147 passed. Latest focused presentation 56 passed; strengthened message-action checks 10 passed; new workspace 22 passed; gallery 7 passed. Web/Linux/Android builds passed; final frozen-source checks are recorded below. Physical-device/hosted acceptance not performed. |
+
+Required deliverables: capability matrix (78 actions), implementation report, backend-later inventory and screenshot index in `docs/HORUS_MESSAGING_*.md`. Screenshot matrix includes six widths, RTL/LTR, light/dark and 1.0/1.5/2.0 scaling with bundled fonts. Actual browser checks use isolated synthetic local Auth/API/Storage users only. No new migrations/backend services, hosted writes, package/skill installation, commit, push or deployment.
+
+
+MSG-UIV2-08 delivery checkpoint: **147 full messaging regressions PASS**, **3 additional group membership/admin/search checks PASS**, clean final analysis/custom lint/resource parity, Web/Linux/Android builds PASS, final expanded real browser acceptance PASS with zero runtime exceptions. Private-media forward gate leaves message count unchanged; existing text forwarding remains real. Earlier synthetic fixture sessions hit the unchanged 32-session quota; disposable repository CI fixtures were used and all 5 owned users/2 departments/2 colleges removed after acceptance. Browser teardown closes only its own local-scope Auth sessions; two-session isolation check PASS. No hosted/backend/schema changes or publication. Required four reports completed; physical-device and hosted acceptance remain NOT TESTED.
+
+
+### Messaging media and voice visual refinement V3 — 2026-11-02
+
+Authority: `docs/ui/HORUS_MESSAGING_MEDIA_VISUAL_REFINEMENT_V3.md` and the six exact local component references. Scope is presentation only; V2 features are retained. Report: `docs/ui/HORUS_MESSAGING_MEDIA_VISUAL_REFINEMENT_V3_REPORT.md`.
+
+| ID | Status | Verified evidence / boundary |
+|---|---|---|
+| MSG-UIV3-01 | Verified | Root/rules/skills/spec/references inspected; existing local package CRC verified; recoverable source snapshot and source-matched V2 baseline screenshots retained. No alternative designs or agent delegation. |
+| MSG-UIV3-02 | Implemented and locally verified | Intrinsic bounded photo/video bubbles, minimal measured status/caption, balanced/asymmetrical/2×2 gallery, true +1/+9, existing ordered protected viewer and authorized exports. 1/2/3/4/5/7/13 gallery cases and six-width geometry evidence. |
+| MSG-UIV3-03 | Implemented and locally verified | Proportional image preview, selected-item thumbnail strip and retained removal/caption/real outbox. Actual five-image picker/preview/private delivery verified. |
+| MSG-UIV3-04 | Implemented and locally verified | Compact real-level recorder and adaptive preview; existing pause/resume/hold/lock/cancel/account cleanup retained. Stop/release never sends; explicit preview Send remains exactly-once. View Once remains honest Coming Soon. |
+| MSG-UIV3-05 | Implemented and locally verified | Compact authorized avatar, actual PCM waveform/seek/progress, native play/pause and real 1/1.5/2 speed. Physical pointer seek and speed assertions PASS. Generic audio distinction uses existing localized recorder-caption/WAV convention; explicit backend voice-kind metadata is absent. |
+| MSG-UIV3-06 | Local acceptance PASS | 173 full messaging regressions, 48 focused checks, 30 visual checks; analysis/custom lint/resource/format PASS; Web/Android/Linux builds PASS. Final Chromium acceptance PASS with zero exceptions, including portrait/square video native metadata/private delivery and DND/Invisible privacy. All five owned local Auth fixtures/two departments/two colleges cleaned; zero unowned profiles affected. |
+
+Evidence: `/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-media-v3-2026-11-02/`. Physical-device/assistive-technology/hosted acceptance remains NOT TESTED. Existing shell breakpoint remounts can reset mounted-player position; history is retained and shell changes are outside V3. No backend/schema/permissions, dependencies, unrelated screens, commits, pushes or deployments changed in this batch.
+
+
+### Messaging media/voice corrective V4 — 2026-11-03
+
+**PARTIAL; P0 physical-microphone acceptance BLOCKED.** Authority: `docs/ui/HORUS_CHAT_MEDIA_VOICE_V4_IMPLEMENTATION.md`; report: `docs/ui/HORUS_CHAT_MEDIA_VOICE_V4_ACCEPTANCE_REPORT.md`. V3 historical test/build claims do not certify native decoder or physical microphone behavior.
+
+| ID | Status | Verified evidence / boundary |
+|---|---|---|
+| MSG-UIV4-01 | Verified | Root rules/skills/four references/current dirty source inspected; narrow backup/hashes retained; user confirmed Linux desktop. No delegation or hosted changes. |
+| MSG-UIV4-02 | Implemented; controlled native runtime verified | Approved Linux decoder adapter/dependencies; four actual private-delivered recipient videos pass moving-pixel/pause/seek/mute/fullscreen checks. System-wide Fedora runtime still needs administrator authentication. |
+| MSG-UIV4-03 | Implemented; physical acceptance BLOCKED | Real press/hold/lock/pause/resume capture runs; actual USB PCM is silent and is correctly rejected. Typed errors, no synthetic waveform/send claim, explicit preview/send preserved. |
+| MSG-UIV4-04 | Implemented and focused-tested | Reference-order anchored menu, compact composer/recording/video/album presentation; RTL/large-text/widget checks; phone-width native album/menu screenshots. Missing publication backends remain honest Coming Soon. |
+| MSG-UIV4-05 | Verified regression repair | New red→green test proves a terminally denied intent no longer starves later authorized sends. Failed intents retained; account/authorization/retry boundaries preserved. |
+| MSG-UIV4-06 | Locally verified; final checks recorded in report | 179 full messaging, 38 focused, 23 real all-role Auth/API/Realtime scenarios, one real upload recovery and one presence privacy contract pass. Native video passes, physical mic BLOCKED. Builds/remaining browser limits detailed in report. |
+| MSG-UIV4-07 | BLOCKED / not complete | Physical voice delivery, system-runtime installation, sound/orientation/failure matrix, full screenshot/assistive-technology acceptance and absent external/backend capabilities remain explicitly open. |
+
+No migration/backend implementation, hosted writes, commit, push or deployment. Approved dependencies only. Existing V2/V3 entries preserved as historical evidence.
+
+
+MSG-UIV4-06 final verification checkpoint: frozen full messaging **179 PASS**, focused **38 PASS**, legacy speed/inline voice **10 PASS**, compact responsive menu **4 PASS**, actual all-role Auth/API/Realtime **23 PASS**, TUS recovery **1 PASS**, presence privacy **1 PASS**, read-only HTTP media **7 PASS**. Native actual four-video decoding/controls and phone menu/album PASS; actual physical microphone **BLOCKED: zero signal**. Frozen browser interaction PASS with **0 exceptions**, explicitly synthetic microphone. Frozen Web/Android/Linux artifacts built; local debug RUNPATH resolves private decoder, system installation still needs administrator authentication. Normal-profile startup revealed a pre-existing invalid local refresh token; fresh isolated-profile startup is clean and existing preferences were preserved. Final owned fixtures/media cleaned (5 users, 2 departments, 2 colleges, final 4 media objects); zero unowned users affected. Full V4 acceptance remains **PARTIAL**, not 100% complete. See the V4 acceptance report for each PASS/FAIL/BLOCKED gate.
+
+
+MSG-UIV4-03 owner-ready retest (2026-11-03): owner elected to retain the private decoder runtime; system installation deferred. Native real microphone diagnostic still FAILS positive acceptance with NoSignal. Explicit FIFINE Pulse source and owned stream are unmuted at 100%; a 30-second observation yielded 448000 all-zero samples. Independent direct ALSA capture succeeded (exit 0) but all 48000 samples were zero, confirming the missing signal is upstream of HORUS/PulseAudio. No audio retained or silent message sent; no new backend/test accounts/application-source changes. Normal Linux main bundle rebuilt after diagnostics. Physical voice acceptance remains BLOCKED pending a non-silent physical input. Evidence and exact limits appended to the V4 report.
+
+
+MSG-UIV4-04 reference follow-up (2026-11-03): implemented full-window photo/video/file selection preview, bottom caption/filmstrip/Add/counted Send and compact trailing inline recorder. Existing authenticated preparation/private outbox/decoder retained. New preview tests cover four widths, RTL/LTR, text scaling/themes, selection/removal/add-document, account switch and 280-pixel keyboard insets. Full messaging 183 PASS; final focused media/voice 45 PASS; keyboard preview 4 PASS; analysis/custom lint/resource checks PASS; Web/Linux normal-main builds PASS. Actual native four-video upload/recipient delivery/each-tile moving-frame/controls PASS. Actual microphone remains BLOCKED with no signal; no dummy recording sent. Local owned test data cleaned. Exact image-editor toolbar/video thumbnail strip and broader physical/accessibility/orientation/sound acceptance remain open; full goal is PARTIAL, not complete. Evidence and precise limits: docs/ui/HORUS_CHAT_MEDIA_VOICE_V4_ACCEPTANCE_REPORT.md, latest reference-follow-up section; private evidence /home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-media-reference-followup-2026-11-03. No hosted/schema/permission/dependency/commit/push/deployment changes.
+
+MSG-UIV4-04 local image-editor checkpoint (2026-11-03): implemented encoded-pixel rotate/mirror/square-crop, bounded undo/redo and explicit Apply from existing preview. Applied PNG uses existing owned cache/private outbox with identity revalidation and abandonment cleanup. Three editor pixel/interaction/revocation tests plus four preview tests PASS; full messaging 186 PASS; analysis/custom lint/resource parity PASS. Seven labels translated in all four catalogs and Slang regenerated. Native edited-image delivery and editor screenshot acceptance remain unverified; arbitrary crop/annotations/remaining toolbar actions and physical non-silent voice delivery remain open. See the existing V4 acceptance report and private horus-media-editor-2026-11-03 evidence. Goal remains PARTIAL.
+
+MSG-UIV4-04 editor build checkpoint: Web debug and Linux normal-main debug builds both exit 0. No deployment. Full reference and physical acceptance remain open.
+
+MSG-UIV4-04 connected editor checkpoint: real owned PNG creation, changed bytes, caption preservation and discard deletion verified through production preview/editor/repository using controlled OS/HTTP seams. Flutter screenshot exposed and corrected canvas/toolbar centering; geometry regression added. Seven focused checks PASS; analysis clean. Latest editor screenshot/evidence recorded in existing V4 report. No native edited-PNG delivery or full reference completion claimed.
+
+MSG-UIV4-04 edited-image API checkpoint: real loopback edited-PNG upload/finalization/idempotent message/recipient byte equality and decode PASS; authenticated cross-college and revoked-member downloads both HTTP 403. New standalone workflow test exit 0; full analysis exit 0. Test conversation/media and all five owned fixture users/two departments/two colleges cleaned. Native single-run GUI delivery, remaining reference tools and real non-silent voice acceptance remain open. Evidence in existing V4 report, edited-PNG private-delivery section. No app/backend/schema/hosted/dependency/commit/deployment change.
+
+MSG-UIV4-04 adjustable crop: implemented aspect-preserved drag rectangle plus labeled range controls, encoded-pixel crop, invalid-bounds rejection and crop Apply/undo. Eight focused editor/preview tests PASS; full analysis and resource/locale checks PASS. Three labels translated in all four catalogs and generated output refreshed. Crop visual/native acceptance and remaining annotation/toolbar tools plus real non-silent voice delivery remain open. Evidence in existing V4 report, adjustable-crop section. No backend/schema/dependency/hosted/commit/deployment changes.
+
+MSG-UIV4-04 drawing tool: implemented bounded normalized freehand strokes, actual PNG encoding, pending-stroke Undo, commit/history and cancellation; existing theme/private image flow reused. Nine focused editor/preview tests PASS; analysis/custom lint/resource parity PASS. All four catalogs updated and regenerated. Native visual/delivery and remaining toolbar/media/physical voice acceptance remain open; no backend/dependency/hosted/commit/deployment changes. Evidence in existing V4 report, drawing checkpoint.
+
+
+### Pre-authorization architecture and technical modernization — 2026-11-03
+
+Authority: owner-supplied complete pre-authorization restructuring specification; owner approved the existing `docs.zip` in place of `docs(1).zip`. This section maps P00–P11 into this canonical tracker without replacing historical phases. New Academic Authorization v1.3/v1.3.1 grants are excluded. Existing uncommitted work is preserved.
+
+| ID | Status | Current evidence / acceptance boundary |
+|---|---|---|
+| PREAUTH-P00 | VERIFIED | Recoverable 230,383,988-byte checkout archive, binary diff, Git status and SHA-256 metadata for all 3,762 nonignored paths; zero files changed during capture. Private evidence in `outputs/horus-preauth-modernization-2026-11-03` in the Codex workspace. |
+| PREAUTH-P01 | Inventory established; compliance review PENDING | All 21 archive rule files CRC-verified and byte-identical. Source inventory covers 3,762 paths; compliance matrix records 847 prose/table clauses from the 20 specialists plus addendum. Candidate owners are review targets, not proof of compliance. |
+| PREAUTH-P02 | IN PROGRESS | First behavior-preserving batch: move private-image pixel processing and annotation rendering to the feature application boundary; preserve presentation state and existing protected media flow. |
+| PREAUTH-P03 | PENDING | Riverpod dependency/lifecycle and identity-scoped cache review after architecture batch. |
+| PREAUTH-P04 | PENDING | Central resources, all enabled Slang locales and accessibility review. |
+| PREAUTH-P05 | PENDING | Canonical GoRouter/deep-link and navigation restoration verification. |
+| PREAUTH-P06 | PENDING | Typed backend/SQL/Storage/Realtime verification; no hosted writes or new academic grants. |
+| PREAUTH-P07 | PENDING | Existing security controls and permitted/denied verification. |
+| PREAUTH-P08 | PENDING | Reliable operations, account isolation, cache and recovery verification. |
+| PREAUTH-P09 | PENDING | Proven duplication/performance cleanup only. No files declared obsolete or removed without dependency evidence. |
+| PREAUTH-P10 | IN PROGRESS: baseline | Full analysis baseline reports six existing brace-style lint infos in unfinished image text/editor work; no errors. Focused baseline running. Historical counts are not current evidence. |
+| PREAUTH-P11 | PENDING; readiness not passed | Requirement-level compliance and full verification remain open. See `docs/audits/HORUS_PREAUTH_COMPLIANCE_MATRIX.md` and `docs/audits/HORUS_PREAUTH_SOURCE_INVENTORY.md`. |
+
+
+#### PREAUTH verified implementation checkpoint — 2026-11-03
+
+This checkpoint records real local changes, not completion of all P00–P11 requirements. The full prerequisite gate remains OPEN; new academic authorization work is not authorized.
+
+| Batch ID | Status | Implementation and current evidence |
+|---|---|---|
+| PREAUTH-ARCH-01 | VERIFIED | Image decoding/encoding and annotation rendering moved from widgets to `features/messaging/application/media`; compatibility exports retained. Shared existing numeric send/upload limits now have one pure domain owner. Five before/after Flutter screenshots are byte-identical. Three real encoded-text pixel/boundary tests pass; private edited-PNG Auth/API upload, exactly-once delivery, byte equality and cross-college/revoked-member HTTP 403 checks pass. |
+| PREAUTH-STATE-01 | VERIFIED | Current-semester provider now watches ready Auth identity; two red-to-green HTTP/repository/provider scenarios prove no anonymous query, sign-in/account-switch reload and stale-result exclusion. Seven term/timetable/staff checks pass. |
+| PREAUTH-STATE-02 | VERIFIED | Profile directory filter moved to framework-neutral domain ownership with an immutable role snapshot. Real provider/HTTP regression reproduced duplicate reads from a mutated family key; two directory tests now pass, retaining account/permission-loss checks. |
+| PREAUTH-ARCH-02 | VERIFIED | Frontend-local academic catalog parsing/models separated from asset/Riverpod composition and exposed via one faculty-feature interface. All faculty/department/program data and relationships preserved. Existing 45 catalog/navigation/responsive/educational checks and two asset-byte-boundary/concurrency/recovery checks pass. |
+| PREAUTH-DATA-01 | VERIFIED | Shared numeric DTO boundary rejects fractional/truncated counts and non-finite invoice values. Both failures reproduced before repair; 42 core-mapper/enrollment regressions pass with valid integral-double/null behavior preserved. |
+| PREAUTH-STATE-03 | VERIFIED | Active image text edits no longer lose their draft when Rotate is pressed. Exact tap-and-draft regression fails against restored P00 widgets and passes current widgets. Conflicting tool guards now match existing modal crop/draw behavior; 17 focused editor/preview/catalog checks pass. |
+| PREAUTH-TOOL-01 | VERIFIED | Existing architecture gate extended for domain imports and competing state/DI, with conditional/comment directives covered. Existing CI runs the guard/tool regressions. Local runner no longer auto-installs a mismatched CLI, resets/stops an existing stack, rejects unrelated dirty source, or duplicates the full test run. Five refusal scenarios pass. |
+| PREAUTH-TOOL-02 | VERIFIED | Actual browser run exposed absent document/audio fixture setup. Runner now provides valid synthetic PNG/PDF/WAV fixtures; real document/audio upload checks restored. Ten Python guard/generation/fixture checks pass; PDF validated with installed parser. No browser assertions removed or weakened. |
+| PREAUTH-DOC-01 | VERIFIED | Missing README local references replaced with verified current rules/source/status links. No missing local Markdown targets remain; historical source-plan material remains identified as historical. Root rules and instruction archive remain untouched. |
+| PREAUTH-VERIFY-01 | VERIFIED checkpoint | Full Flutter suite: 946 passed, zero failed/skipped in machine-readable run. Fresh dedicated local DB: 51 existing migrations replayed, 908 pgTAP assertions/24 suites passed, schema lint clean. Existing real local Auth/API/Realtime harness: 23 scenarios covering 21 roles passed. Read-only matrix: 21 roles × 49 protected routes, 30 permissions, all declared route categories passed. |
+| PREAUTH-VERIFY-02 | VERIFIED checkpoint | Web/Android/Linux builds passed; final analysis/custom lint/resource parity/format/workflow checks passed. Generated output: ten files byte-identical after actual configured generators. Browser run passed private image/video/document/audio workflows, synthetic-microphone gestures/playback, receipts and DND/Invisible privacy with zero exceptions. Synthetic microphone does not prove physical capture. SBOM generated with 254 detected components; native/transitive completeness is not asserted. |
+| PREAUTH-ARCH-03 | IMPLEMENTED; focused verification running | Department and course-workspace schedule reads now map through existing typed records at the data boundary. Exact query filters/inactive-department inclusion, permissions and visible metadata retained; raw presentation map conversion removed. Initial consumer omissions and test wire-format assumptions were detected and corrected; current focused outcome is pending. |
+
+Private evidence: `/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-preauth-modernization-2026-11-03/`. Current logs are copied there at the next evidence checkpoint. All 3,762 snapshot files verified by archive hashes and a separate restore drill. No baseline file deleted, no dependency/Skill installation, no hosted change, no new migration, no commit/push/deployment, and no subordinate agent. Entire-project compliance is not yet certified; source/requirement review and policy/platform limits remain explicit.
+
+
+### V4 architecture execution program — canonical status authority
+
+This existing file remains the sole mutable task-status authority. V4 staging CSVs are non-authoritative preparation inputs, not a second live task tracker. Automatic approval rejected separate live trackers; this section preserves the existing ownership contract. Prior implementation evidence remains historical until current-source reconciliation. No application source changed in this initialization batch.
+
+V4 scope: T01–T11, A01–A24 and independent SRP/OCP/LSP/ISP/DIP; 21 waves including W03A/W05A/W15A. Preserve all existing changes. No feature completion, new academic authorization, hosted writes, version changes or publication.
+
+| Task ID | Wave | Module | State | Dependencies | Requirement |
+|---|---|---|---|---|---|
+| ARCH-W00-001 | W00 | DISCOVERY_PENDING | VERIFIED_DONE | none | Verify working-tree status and record current branch/HEAD |
+| ARCH-W00-002 | W00 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W00-001 | Inspect and validate protected snapshot without modifying it |
+| ARCH-W00-003 | W00 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W00-002 | Identify concurrent editor/agent modifications and ownership |
+| ARCH-W00-004 | W00 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W00-003 | Capture current tooling versions and existing baseline failures |
+| ARCH-W00-005 | W00 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W00-004 | Check risk and security boundaries before editing |
+| ARCH-W01-001 | W01 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W00-001;ARCH-W00-002;ARCH-W00-003;ARCH-W00-004;ARCH-W00-005 | Verify live docs directory and relevant nested AGENTS routing |
+| ARCH-W01-002 | W01 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W01-001 | Inventory specialist rule files and approved addenda |
+| ARCH-W01-003 | W01 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W01-002 | Extract stable mandatory rule IDs with exact section references |
+| ARCH-W01-004 | W01 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W01-003 | Resolve deprecated Riverpod/BLoC instructions and rule conflicts |
+| ARCH-W01-005 | W01 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W01-004 | Classify mandatory, conditional and optional instructions |
+| ARCH-W02-001 | W02 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W01-001;ARCH-W01-002;ARCH-W01-003;ARCH-W01-004;ARCH-W01-005 | Enumerate tracked/untracked applicable first-party sources |
+| ARCH-W02-002 | W02 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W02-001 | Classify generated/vendor/binary/archive/ignored items |
+| ARCH-W02-003 | W02 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W02-002 | Identify package and module ownership per active path |
+| ARCH-W02-004 | W02 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W02-003 | Map each applicable file to technology groups and DOCS rule IDs |
+| ARCH-W02-005 | W02 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W02-004 | Check inventory completeness and unique-file denominator |
+| ARCH-W03-001 | W03 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W02-001;ARCH-W02-002;ARCH-W02-003;ARCH-W02-004;ARCH-W02-005 | Create source module ownership map and active feature list |
+| ARCH-W03-002 | W03 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W03-001 | Identify direct Supabase calls in presentation and raw data leaks |
+| ARCH-W03-003 | W03 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W03-002 | Discover cross-feature imports and dependency cycles |
+| ARCH-W03-004 | W03 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W03-003 | Locate redundant resource definitions and duplicated composition roots |
+| ARCH-W03-005 | W03 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W03-004 | Expand per-module and per-defect task backlog from actual checkout |
+| ARCH-W03-006 | W03 | DISCOVERY_PENDING | VERIFIED_DONE | ARCH-W03-005 | Define architecture test gates and baseline tests by module |
+| ARCH-W04-001 | W04 | Flutter presentation | IN_PROGRESS | ARCH-W03-001;ARCH-W03-002;ARCH-W03-003;ARCH-W03-004;ARCH-W03-005;ARCH-W03-006 | Inspect widgets for business and network work |
+| ARCH-W04-002 | W04 | Flutter asynchronous lifecycle | IN_PROGRESS | ARCH-W04-001 | Fix unsafe async/mounted/disposal patterns |
+| ARCH-W04-003 | W04 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W04-002 | Fix improper platform-specific imports and adapters |
+| ARCH-W04-004 | W04 | Typed error boundaries | IN_PROGRESS | ARCH-W04-003 | Standardize typed exceptions and error propagation |
+| ARCH-W04-005 | W04 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W04-004 | Review responsive widget responsibilities and inaccessible interactions |
+| ARCH-W04-006 | W04 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W04-005 | Run focused source/widget/analyze/platform checks |
+| ARCH-W05-001 | W05 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W04-001;ARCH-W04-002;ARCH-W04-003;ARCH-W04-004;ARCH-W04-005;ARCH-W04-006 | Audit constructor/provider dependencies and composition root |
+| ARCH-W05-002 | W05 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W05-001 | Replace unjustified global mutable service state with scoped injection |
+| ARCH-W05-003 | W05 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W05-002 | Enforce typed repository interfaces at justified boundaries |
+| ARCH-W05-004 | W05 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W05-003 | Enforce data/domain/presentation dependency directions |
+| ARCH-W05-005 | W05 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W05-004 | Review DTO/entity/mapper boundaries and eliminate unnecessary wrappers |
+| ARCH-W05-006 | W05 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W05-005 | Add cross-layer cycle and dependency guard tests |
+| ARCH-W06-001 | W06 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W05-001;ARCH-W05-002;ARCH-W05-003;ARCH-W05-004;ARCH-W05-005;ARCH-W05-006 | Inventory all providers/families/notifiers/async notifiers |
+| ARCH-W06-002 | W06 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W06-001 | Verify no competing application state container |
+| ARCH-W06-003 | W06 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W06-002 | Fix provider-family unstable or mutable cache keys |
+| ARCH-W06-004 | W06 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W06-003 | Fix account-scoped provider state and logout invalidation |
+| ARCH-W06-005 | W06 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W06-004 | Fix async stale results/cancel/retain-on-navigation behavior |
+| ARCH-W06-006 | W06 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W06-005 | Fix unnecessary requests and duplicate subscriptions |
+| ARCH-W06-007 | W06 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W06-006 | Add A→B→A identity and race tests |
+| ARCH-W06-008 | W06 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W06-007 | Verify provider overrides and lifecycle disposal |
+| ARCH-W07-001 | W07 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W06-001;ARCH-W06-002;ARCH-W06-003;ARCH-W06-004;ARCH-W06-005;ARCH-W06-006;ARCH-W06-007;ARCH-W06-008 | Inventory registered routes and route guards |
+| ARCH-W07-002 | W07 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W07-001 | Remove only verified duplicate destinations or unreachable legacy routes |
+| ARCH-W07-003 | W07 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W07-002 | Verify deep-link/direct URL/refresh/back behavior |
+| ARCH-W07-004 | W07 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W07-003 | Audit nested navigator and shell state retention |
+| ARCH-W07-005 | W07 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W07-004 | Verify signed-out/forbidden/account-switch redirects |
+| ARCH-W07-006 | W07 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W07-005 | Test phone/tablet/desktop adaptive navigation and a11y |
+| ARCH-W08-001 | W08 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W07-001;ARCH-W07-002;ARCH-W07-003;ARCH-W07-004;ARCH-W07-005;ARCH-W07-006 | Enumerate all enabled Slang locales and catalogs |
+| ARCH-W08-002 | W08 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W08-001 | Audit developer-authored strings in applicable first-party UI |
+| ARCH-W08-003 | W08 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W08-002 | Move nonlocalized strings to canonical locale source ownership |
+| ARCH-W08-004 | W08 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W08-003 | Verify interpolation/plurals/direction/formatting |
+| ARCH-W08-005 | W08 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W08-004 | Regenerate using existing approved project generation command |
+| ARCH-W08-006 | W08 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W08-005 | Test all-locale parity and RTL/LTR critical screens |
+| ARCH-W09-001 | W09 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W08-001;ARCH-W08-002;ARCH-W08-003;ARCH-W08-004;ARCH-W08-005;ARCH-W08-006 | Inventory themes/color schemes/token owners and duplicate palettes |
+| ARCH-W09-002 | W09 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W09-001 | Replace unjustified hardcoded UI resources with semantic tokens |
+| ARCH-W09-003 | W09 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W09-002 | Review feature-local versus shared widget ownership |
+| ARCH-W09-004 | W09 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W09-003 | Check light/dark semantic states and focus/hover/disabled UX |
+| ARCH-W09-005 | W09 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W09-004 | Verify responsive breakpoints and text scaling |
+| ARCH-W09-006 | W09 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W09-005 | Run representative screenshot and accessibility checks |
+| ARCH-W10-001 | W10 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W09-001;ARCH-W09-002;ARCH-W09-003;ARCH-W09-004;ARCH-W09-005;ARCH-W09-006 | Inventory auth/session/token and role read boundaries |
+| ARCH-W10-002 | W10 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W10-001 | Protect account-scoped cache and loading against stale results |
+| ARCH-W10-003 | W10 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W10-002 | Verify logout/session expiry and listener teardown |
+| ARCH-W10-004 | W10 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W10-003 | Verify private data denied while anonymous or revoked |
+| ARCH-W10-005 | W10 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W10-004 | Audit secure storage and non-leaking auth logs |
+| ARCH-W10-006 | W10 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W10-005 | Run local auth account-switch and negative access scenarios |
+| ARCH-W11-001 | W11 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W10-001;ARCH-W10-002;ARCH-W10-003;ARCH-W10-004;ARCH-W10-005;ARCH-W10-006 | Inventory query/RPC signatures and Edge Function owners |
+| ARCH-W11-002 | W11 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W11-001 | Enforce typed response DTO and mapper/validation boundaries |
+| ARCH-W11-003 | W11 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W11-002 | Fix malformed/nullable/0-1-many/error contracts |
+| ARCH-W11-004 | W11 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W11-003 | Review pagination/cursors/query ordering |
+| ARCH-W11-005 | W11 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W11-004 | Verify retry/idempotency and HTTP status mapping |
+| ARCH-W11-006 | W11 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W11-005 | Check existing function authorization and deployment compatibility |
+| ARCH-W11-007 | W11 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W11-006 | Run local API contract and failure-case tests |
+| ARCH-W12-001 | W12 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W11-001;ARCH-W11-002;ARCH-W11-003;ARCH-W11-004;ARCH-W11-005;ARCH-W11-006;ARCH-W11-007 | Inventory schema, policies, grants, functions and migration chain |
+| ARCH-W12-002 | W12 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W12-001 | Verify historical migrations remain unchanged |
+| ARCH-W12-003 | W12 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W12-002 | Replay fresh local migrations and schema checks |
+| ARCH-W12-004 | W12 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W12-003 | Audit SECURITY DEFINER/search_path and privilege grants |
+| ARCH-W12-005 | W12 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W12-004 | Verify owner/member/forbidden/role negative RLS tests |
+| ARCH-W12-006 | W12 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W12-005 | Test transactional invariants, concurrency and idempotency |
+| ARCH-W12-007 | W12 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W12-006 | Record hosted-deployment approval blockers separately |
+| ARCH-W13-001 | W13 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W12-001;ARCH-W12-002;ARCH-W12-003;ARCH-W12-004;ARCH-W12-005;ARCH-W12-006;ARCH-W12-007 | Inventory bucket policies/private path generation and ownership |
+| ARCH-W13-002 | W13 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W13-001 | Check MIME/size limits and path canonicalization |
+| ARCH-W13-003 | W13 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W13-002 | Verify signed URL authorization and expiration |
+| ARCH-W13-004 | W13 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W13-003 | Check upload/download/delete/revoke membership boundaries |
+| ARCH-W13-005 | W13 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W13-004 | Verify owned media orphan cleanup/cancel/account-switch race |
+| ARCH-W13-006 | W13 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W13-005 | Run local scoped storage and HTTP 403 tests |
+| ARCH-W14-001 | W14 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W13-001;ARCH-W13-002;ARCH-W13-003;ARCH-W13-004;ARCH-W13-005;ARCH-W13-006 | Inventory channels and subscriber lifecycle ownership |
+| ARCH-W14-002 | W14 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W14-001 | Fix duplicate/out-of-order/stale identity event handling |
+| ARCH-W14-003 | W14 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W14-002 | Verify reconnect/offline reconciliation and no repeated full reload |
+| ARCH-W14-004 | W14 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W14-003 | Verify logout/revoke unsubscribe and server privacy |
+| ARCH-W14-005 | W14 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W14-004 | Run local real-provider or honestly labeled mock event tests |
+| ARCH-W15-001 | W15 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W14-001;ARCH-W14-002;ARCH-W14-003;ARCH-W14-004;ARCH-W14-005 | Review STRIDE/ASVS/MASVS/SSDF applicable threat boundaries |
+| ARCH-W15-002 | W15 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W15-001 | Review dependency/secret/security scanning and evidence redaction |
+| ARCH-W15-003 | W15 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W15-002 | Verify outbox/idempotency/retries/offline behavior in existing features |
+| ARCH-W15-004 | W15 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W15-003 | Verify monitoring/logging/privacy/recovery requirements |
+| ARCH-W15-005 | W15 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W15-004 | Review performance regressions and excessive rebuild/query patterns |
+| ARCH-W15-006 | W15 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W15-005 | Verify no unauthorised role/grant/policy/version/feature expansion |
+| ARCH-W15-007 | W15 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W15-006 | Review all applicable modules still carrying pending rule deviations |
+| ARCH-W16-001 | W16 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W15-001;ARCH-W15-002;ARCH-W15-003;ARCH-W15-004;ARCH-W15-005;ARCH-W15-006;ARCH-W15-007 | Run clean Dart format/analysis/lint/architecture gates |
+| ARCH-W16-002 | W16 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W16-001 | Run full applicable Flutter tests and focused regressions |
+| ARCH-W16-003 | W16 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W16-002 | Run fresh local SQL migration replay and RLS tests |
+| ARCH-W16-004 | W16 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W16-003 | Run API/Auth/Storage/Realtime integration tests |
+| ARCH-W16-005 | W16 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W16-004 | Run all-locale resource parity and generation checks |
+| ARCH-W16-006 | W16 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W16-005 | Run browser/visual/a11y/responsive tests when available |
+| ARCH-W16-007 | W16 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W16-006 | Run available Web/Android/Linux/iOS platform build gates |
+| ARCH-W16-008 | W16 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W16-007 | Compare before-after behavior and record false/not-run gates |
+| ARCH-W17-001 | W17 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W16-001;ARCH-W16-002;ARCH-W16-003;ARCH-W16-004;ARCH-W16-005;ARCH-W16-006;ARCH-W16-007;ARCH-W16-008 | Re-enumerate current source tree and detect moved/created files |
+| ARCH-W17-002 | W17 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W17-001 | Reconcile each tech-to-file pairing and mandatory rule |
+| ARCH-W17-003 | W17 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W17-002 | Reconcile all backlog child tasks and blockers |
+| ARCH-W17-004 | W17 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W17-003 | Revalidate source-hash freshness of evidence |
+| ARCH-W17-005 | W17 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W17-004 | Verify no unrelated product features or release metadata changes |
+| ARCH-W17-006 | W17 | DISCOVERY_PENDING | NOT_STARTED | ARCH-W17-005 | Write final readiness verdict with detailed remaining gaps |
+| ARCH-A01-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Clean Architecture |
+| ARCH-A01-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A01-I | Source implementation: Clean Architecture |
+| ARCH-A01-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A01-R | Focused regression / negative tests: Clean Architecture |
+| ARCH-A01-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A01-T | Cross-module closure gate: Clean Architecture |
+| ARCH-A02-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Feature-Based Architecture |
+| ARCH-A02-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A02-I | Source implementation: Feature-Based Architecture |
+| ARCH-A02-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A02-R | Focused regression / negative tests: Feature-Based Architecture |
+| ARCH-A02-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A02-T | Cross-module closure gate: Feature-Based Architecture |
+| ARCH-A03-I | W03A | DISCOVERY_PENDING | IN_PROGRESS | none | Inventory/semantic inspection: Modular Architecture |
+| ARCH-A03-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A03-I | Source implementation: Modular Architecture |
+| ARCH-A03-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A03-R | Focused regression / negative tests: Modular Architecture |
+| ARCH-A03-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A03-T | Cross-module closure gate: Modular Architecture |
+| ARCH-A04-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: SOLID (parent) |
+| ARCH-A04-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-I | Source implementation: SOLID (parent) |
+| ARCH-A04-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-R | Focused regression / negative tests: SOLID (parent) |
+| ARCH-A04-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-T | Cross-module closure gate: SOLID (parent) |
+| ARCH-A05-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: DRY |
+| ARCH-A05-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A05-I | Source implementation: DRY |
+| ARCH-A05-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A05-R | Focused regression / negative tests: DRY |
+| ARCH-A05-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A05-T | Cross-module closure gate: DRY |
+| ARCH-A06-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: KISS |
+| ARCH-A06-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A06-I | Source implementation: KISS |
+| ARCH-A06-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A06-R | Focused regression / negative tests: KISS |
+| ARCH-A06-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A06-T | Cross-module closure gate: KISS |
+| ARCH-A07-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: YAGNI |
+| ARCH-A07-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A07-I | Source implementation: YAGNI |
+| ARCH-A07-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A07-R | Focused regression / negative tests: YAGNI |
+| ARCH-A07-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A07-T | Cross-module closure gate: YAGNI |
+| ARCH-A08-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Separation of Concerns |
+| ARCH-A08-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A08-I | Source implementation: Separation of Concerns |
+| ARCH-A08-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A08-R | Focused regression / negative tests: Separation of Concerns |
+| ARCH-A08-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A08-T | Cross-module closure gate: Separation of Concerns |
+| ARCH-A09-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: DDD Lite |
+| ARCH-A09-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A09-I | Source implementation: DDD Lite |
+| ARCH-A09-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A09-R | Focused regression / negative tests: DDD Lite |
+| ARCH-A09-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A09-T | Cross-module closure gate: DDD Lite |
+| ARCH-A10-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Repository Pattern |
+| ARCH-A10-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A10-I | Source implementation: Repository Pattern |
+| ARCH-A10-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A10-R | Focused regression / negative tests: Repository Pattern |
+| ARCH-A10-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A10-T | Cross-module closure gate: Repository Pattern |
+| ARCH-A11-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Dependency Injection |
+| ARCH-A11-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A11-I | Source implementation: Dependency Injection |
+| ARCH-A11-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A11-R | Focused regression / negative tests: Dependency Injection |
+| ARCH-A11-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A11-T | Cross-module closure gate: Dependency Injection |
+| ARCH-A12-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Dependency Inversion |
+| ARCH-A12-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A12-I | Source implementation: Dependency Inversion |
+| ARCH-A12-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A12-R | Focused regression / negative tests: Dependency Inversion |
+| ARCH-A12-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A12-T | Cross-module closure gate: Dependency Inversion |
+| ARCH-A13-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Typed Models / DTOs / Mappers |
+| ARCH-A13-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A13-I | Source implementation: Typed Models / DTOs / Mappers |
+| ARCH-A13-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A13-R | Focused regression / negative tests: Typed Models / DTOs / Mappers |
+| ARCH-A13-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A13-T | Cross-module closure gate: Typed Models / DTOs / Mappers |
+| ARCH-A14-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Immutable State |
+| ARCH-A14-R | W06 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A14-I | Source implementation: Immutable State |
+| ARCH-A14-T | W06 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A14-R | Focused regression / negative tests: Immutable State |
+| ARCH-A14-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A14-T | Cross-module closure gate: Immutable State |
+| ARCH-A15-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Single Source of Truth |
+| ARCH-A15-R | W06 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A15-I | Source implementation: Single Source of Truth |
+| ARCH-A15-T | W06 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A15-R | Focused regression / negative tests: Single Source of Truth |
+| ARCH-A15-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A15-T | Cross-module closure gate: Single Source of Truth |
+| ARCH-A16-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Clean Code / Maintainability |
+| ARCH-A16-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A16-I | Source implementation: Clean Code / Maintainability |
+| ARCH-A16-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A16-R | Focused regression / negative tests: Clean Code / Maintainability |
+| ARCH-A16-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A16-T | Cross-module closure gate: Clean Code / Maintainability |
+| ARCH-A17-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Reusable Components |
+| ARCH-A17-R | W09 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A17-I | Source implementation: Reusable Components |
+| ARCH-A17-T | W09 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A17-R | Focused regression / negative tests: Reusable Components |
+| ARCH-A17-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A17-T | Cross-module closure gate: Reusable Components |
+| ARCH-A18-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Design System Architecture |
+| ARCH-A18-R | W09 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A18-I | Source implementation: Design System Architecture |
+| ARCH-A18-T | W09 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A18-R | Focused regression / negative tests: Design System Architecture |
+| ARCH-A18-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A18-T | Cross-module closure gate: Design System Architecture |
+| ARCH-A19-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Error Handling Architecture |
+| ARCH-A19-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A19-I | Source implementation: Error Handling Architecture |
+| ARCH-A19-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A19-R | Focused regression / negative tests: Error Handling Architecture |
+| ARCH-A19-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A19-T | Cross-module closure gate: Error Handling Architecture |
+| ARCH-A20-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Testing Architecture |
+| ARCH-A20-R | W16 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A20-I | Source implementation: Testing Architecture |
+| ARCH-A20-T | W16 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A20-R | Focused regression / negative tests: Testing Architecture |
+| ARCH-A20-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A20-T | Cross-module closure gate: Testing Architecture |
+| ARCH-A21-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Security by Design |
+| ARCH-A21-R | W15 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A21-I | Source implementation: Security by Design |
+| ARCH-A21-T | W15 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A21-R | Focused regression / negative tests: Security by Design |
+| ARCH-A21-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A21-T | Cross-module closure gate: Security by Design |
+| ARCH-A22-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Reliability & Resilience |
+| ARCH-A22-R | W15 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A22-I | Source implementation: Reliability & Resilience |
+| ARCH-A22-T | W15 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A22-R | Focused regression / negative tests: Reliability & Resilience |
+| ARCH-A22-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A22-T | Cross-module closure gate: Reliability & Resilience |
+| ARCH-A23-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Performance Engineering |
+| ARCH-A23-R | W15 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A23-I | Source implementation: Performance Engineering |
+| ARCH-A23-T | W15 | DISCOVERY_PENDING | NOT_STARTED | ARCH-A23-R | Focused regression / negative tests: Performance Engineering |
+| ARCH-A23-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A23-T | Cross-module closure gate: Performance Engineering |
+| ARCH-A24-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Inventory/semantic inspection: Maintainability & Scalability |
+| ARCH-A24-R | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A24-I | Source implementation: Maintainability & Scalability |
+| ARCH-A24-T | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A24-R | Focused regression / negative tests: Maintainability & Scalability |
+| ARCH-A24-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A24-T | Cross-module closure gate: Maintainability & Scalability |
+| ARCH-A04-SRP-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Independently inspect Single Responsibility Principle |
+| ARCH-A04-SRP-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-SRP-I | Implement Single Responsibility Principle corrections |
+| ARCH-A04-SRP-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-SRP-R | Validate Single Responsibility Principle behavior |
+| ARCH-A04-SRP-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-SRP-T | Close Single Responsibility Principle across modules |
+| ARCH-A04-OCP-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Independently inspect Open/Closed Principle |
+| ARCH-A04-OCP-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-OCP-I | Implement Open/Closed Principle corrections |
+| ARCH-A04-OCP-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-OCP-R | Validate Open/Closed Principle behavior |
+| ARCH-A04-OCP-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-OCP-T | Close Open/Closed Principle across modules |
+| ARCH-A04-LSP-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Independently inspect Liskov Substitution Principle |
+| ARCH-A04-LSP-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-LSP-I | Implement Liskov Substitution Principle corrections |
+| ARCH-A04-LSP-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-LSP-R | Validate Liskov Substitution Principle behavior |
+| ARCH-A04-LSP-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-LSP-T | Close Liskov Substitution Principle across modules |
+| ARCH-A04-ISP-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Independently inspect Interface Segregation Principle |
+| ARCH-A04-ISP-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-ISP-I | Implement Interface Segregation Principle corrections |
+| ARCH-A04-ISP-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-ISP-R | Validate Interface Segregation Principle behavior |
+| ARCH-A04-ISP-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-ISP-T | Close Interface Segregation Principle across modules |
+| ARCH-A04-DIP-I | W03A | DISCOVERY_PENDING | NOT_STARTED | none | Independently inspect Dependency Inversion Principle |
+| ARCH-A04-DIP-R | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-DIP-I | Implement Dependency Inversion Principle corrections |
+| ARCH-A04-DIP-T | W05A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-DIP-R | Validate Dependency Inversion Principle behavior |
+| ARCH-A04-DIP-G | W15A | DISCOVERY_PENDING | NOT_STARTED | ARCH-A04-DIP-T | Close Dependency Inversion Principle across modules |
+| ARCH-MODULE-ACADEMIC-001 | W03 | academic | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active academic architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-AUTH-001 | W03 | auth | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active auth architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-COLLEGES-001 | W03 | colleges | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active colleges architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-ENROLLMENT-001 | W03 | enrollment | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active enrollment architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-FEED-001 | W03 | feed | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active feed architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-INSTITUTIONAL-001 | W03 | institutional | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active institutional architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-MESSAGING-001 | W03 | messaging | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active messaging architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-NAVIGATION-001 | W03 | navigation | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active navigation architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-ONBOARDING-001 | W03 | onboarding | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active onboarding architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-PROFILES-001 | W03 | profiles | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active profiles architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-SETTINGS-001 | W03 | settings | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active settings architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-SHARED-001 | W03 | shared | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active shared architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-SPLASH-001 | W03 | splash | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active splash architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-STUDENTS-001 | W03 | students | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active students architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-UNIVERSITY-001 | W03 | university | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active university architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+| ARCH-MODULE-WELCOME-001 | W03 | welcome | VERIFIED_DONE | ARCH-W02-005 |Inspect and map active welcome architectural ownership; ownership-discovery only, evidence docs/audits/preauth_architecture/MODULE_OWNERSHIP.md. No feature or principle completion claimed. |
+
+Current resume: ARCH-W04-001. W00-W03 foundation/ownership discovery gates verified; source compliance and A01-A24/SOLID/T01-T11 closure remain pending. Continue widget/state-flow inspection and eligible architecture child tasks without advancing product features.
+
+
+#### V4-P0-001 — in-flight verified-defect repair
+
+| Task ID | State | Evidence / next action |
+|---|---|---|
+| ARCH-MODULE-ACADEMIC-IDENTITY-001 | VERIFIED_DONE (bounded defect only) | Cross-account Schedule Builder retention reproduced and repaired. Loading Auth fixture completed; Back assertion preserved. Final academic module: 153 passed; analysis clean. See docs/audits/preauth_architecture/CHANGE_EVIDENCE.md. |
+
+P0 safety exception does not complete W00–W03 or any full T01–T11/A01–A24/SOLID coverage gate. This existing tracker remains the sole task-status authority.
+
+
+| Task ID | Wave | Module | State | Dependencies | Requirement |
+|---|---|---|---|---|---|
+| ARCH-MODULE-ACADEMIC-SNAPSHOT-001 | W03A discovery / bounded correction | academic/enrollment | VERIFIED_DONE | Existing Course and registration prerequisite contract | Preserve immutable Course prerequisites; caller mutation must not change eligibility. Red regression reproduced; 156 focused academic/eligibility tests passed. Evidence: W00_W03_EVIDENCE.md and course-immutability logs. This bounded correction does not close W03A or A14 globally. |
+| ARCH-MODULE-IDENTITY-SNAPSHOT-001 | W03A discovery / bounded correction | core/auth/models | VERIFIED_DONE | Existing ProfileModel and AuthState contract | Prevent mutation of published identity roles through caller-owned lists. Red reproduced; 141 auth/router/auth-UI tests passed. Whole-program principles remain open. |
+
+| ARCH-MODULE-PERMISSION-SNAPSHOT-001 | W03A discovery / bounded integrity correction | core/auth | VERIFIED_DONE | Existing AuthState/copyWith permission contract | Defensive immutable grant snapshots; red regression reproduced, 145 focused tests passed. Twenty-nine constructor-affected files backed up; unrelated bytes preserved before required route-test formatting. Final full regression: 953 passed, zero failures; analysis/lint/format/generation checks passed. |
+
+| ARCH-MODULE-INBOX-ASYNC-001 | W00/W03 regression reliability | messaging test boundary | VERIFIED_DONE | Actual full-suite account-switch timeout | Controlled HTTP gate reproduces invalid pumpAndSettle ordering. Await actual provider completion before settling; loading assertion added, every existing filter/isolation assertion retained. Four focused and 952 full-suite tests passed before permission batch. |
+
+| ARCH-MODULE-MESSAGING-LOCK-001 | W03 priority privacy correction | messaging | VERIFIED_DONE | Existing device-lock contract; reproduced desktop embedded bypass | Shared thread entry now owns the existing keyed device gate. No message fetch/render before unlock; cancellation denied; successful retry produces one native prompt per attempt. Public constructor/stateful widget interface preserved. 12 focused and 290 messaging/auth/router regressions passed; strengthened inbox run passed 5 tests. Source body byte-preservation verified. No backend/RLS changes or new functionality. |
+
+| ARCH-MODULE-MESSAGING-CYCLE-001 | W05A | messaging | NOT_STARTED | ARCH-A03-I;ARCH-W05-006 | Separate route/master-detail composition from reusable thread presentation; remove the two-file inbox/thread import cycle without changing public navigation, privacy gates or backend contracts. Evidence: DART_DEPENDENCY_GRAPH.json; regression: inbox/thread/navigation/device-lock suites. |
+
+| ARCH-MODULE-ENROLLMENT-TIMETABLE-001 | W05A | enrollment | NOT_STARTED | ARCH-A13-I;ARCH-W05-006 | Replace raw selected-timetable maps crossing RegistrationRepository into RegistrationScreen with an owned typed mapping contract; preserve RPC/table fields and existing registration rules. Evidence: registration_screen.dart _refreshTimetableAndWindow/_timetableCard and repository fetchSelectedTimetable. |
+
+| ARCH-MODULE-SHARED-MODELS-001 | W05A | shared/messaging/auth | NOT_STARTED | ARCH-A02-I;ARCH-W05-006 | Separate mixed messaging/session DTO ownership in shared_records.dart using canonical feature owners and compatibility exports; preserve serialization and type identity, avoid duplicate models. Existing shared/model/messaging and session tests remain required. |
+
+| ARCH-MODULE-SCHEDULE-STATE-001 | W06 | academic/enrollment | NOT_STARTED | ARCH-W06-001 | Move server/application scheduling and registration state from widget-owned caches to existing Riverpod seams where required; preserve verified Schedule Builder identity isolation, transient form state and backend validation. Include scope changes, delayed requests, cancellation and selection races. |
+
+| ARCH-MODULE-REGISTRATION-SCOPE-001 | W04 priority isolation repair | enrollment | VERIFIED_DONE | Reproduced same-principal college-scope retention; existing registration contract | Riverpod scope revision isolates retained editor, hides pending identity, preserves same-scope drafts and suppresses stale reads/effects. Deterministic round-trip/delayed-response coverage; 29 enrollment/Schedule Builder tests passed, analysis/custom lint clean. Evidence: docs/audits/preauth_architecture/W04_REGISTRATION_SCOPE_EVIDENCE.md. Broader server-state ownership remains pending. |
+
+| ARCH-MODULE-GRADE-SCOPE-001 | W04 priority isolation repair | academic/core-auth | VERIFIED_DONE | Real delayed save-to-submit scope regression | Reuse canonical Riverpod UI-scope revision for grade editor and command completion; suppress old-context submit, clear stale draft, preserve normal save/submit. 278 academic/enrollment/auth/router tests passed; analysis and custom lint clean. Evidence: docs/audits/preauth_architecture/W04_GRADE_SCOPE_EVIDENCE.md. Backend/RLS unchanged. |
+
+| ARCH-MODULE-HTTP-ERROR-001 | W04 typed-error correction | core/error | VERIFIED_DONE | Real HTTP ClientException classification regression | Reuse safe localized network category for transport failures; retain diagnostic cause without rendering private URLs. Red reproduced; 30 error/repository tests passed, analysis clean. Evidence: docs/audits/preauth_architecture/W04_HTTP_ERROR_EVIDENCE.md. No backend or dependency changes. |
+
+| ARCH-MODULE-COMPOSER-CATALOG-001 | W04 widget/server-state correction | feed/institutional | VERIFIED_DONE | Reproduced delayed college-department selection race | Move catalog reads from widget caches to typed, auth-aware Riverpod families; preserve selection/retry and existing submission/upload/discard code. Delayed success/error variants and 61 Feed/registration tests passed; analysis/custom lint verified. Evidence: docs/audits/preauth_architecture/W04_COMPOSER_CATALOG_EVIDENCE.md. No backend changes. |
+
+| ARCH-MODULE-REGISTRATION-PREVIEW-001 | W04 asynchronous completion ownership | enrollment | VERIFIED_DONE | Reproduced old selection status overwriting current selection | Capture group/section/course inputs and guard success, errors and chained reads by current request revision plus UI scope. 31 enrollment/Schedule Builder tests passed, analysis/custom lint clean. Evidence: docs/audits/preauth_architecture/W04_REGISTRATION_PREVIEW_EVIDENCE.md. Full server-state ownership and pending-preview readiness remain open. |
+
+| ARCH-MODULE-INVENTORY-SECRET-001 | W02/W04 evidence-tool safety | .github | VERIFIED_DONE | Four real Git fixture path-classification failures | Sensitive paths take precedence over generated/vendor directory classification; no content hash/read scope for such records. 24 engineering-tool tests and architecture guard passed. Evidence: docs/audits/preauth_architecture/INVENTORY_SENSITIVE_PATH_EVIDENCE.md. No production-secret exposure or hosted change claimed. |
+
+| ARCH-MODULE-COURSE-FILE-SCOPE-001 | W04 asynchronous external-action isolation | academic/core-auth | VERIFIED_DONE | Reproduced same-user scope-change signed-file launch | Reuse canonical scope revision, capture resource IDs and suppress obsolete native-launch/error effects. Current/scope-change/round-trip controls and 24 focused tests passed; analysis/lint clean; Web build passed. Evidence: docs/audits/preauth_architecture/W04_COURSE_FILE_SCOPE_EVIDENCE.md. Backend/RLS/signing policy unchanged. |
+
+| ARCH-MODULE-SCHEDULE-SCOPE-001 | W04 bounded cache-lifecycle correction | academic/core-auth | VERIFIED_DONE | New same-frame account round-trip regression | Reuse canonical UI-scope revision; remove duplicated key policy; entire existing editor byte-preserved. 190 academic/enrollment and 968 full Flutter tests passed; analysis/lint/format/generation clean. Evidence: docs/audits/preauth_architecture/W04_SCHEDULE_SCOPE_EVIDENCE.md. Whole W04 and architecture/technology gates remain open. |
+
+W04 checkpoint clarification: bounded lifecycle/error repairs are implemented while source inventory continues. Parent W04-002/W04-004 are IN_PROGRESS; no prerequisite wave or global closure is inferred. The existing canonical tracker remains the sole task-status authority.
+
+| ARCH-MODULE-TA-CONFIRMATION-SCOPE-001 | W04 asynchronous confirmation ownership | academic | VERIFIED_DONE | Reproduced obsolete-scope removal request | Capture canonical UI-scope revision before confirmation; require current readiness/context before mutation and feedback. Valid, changed-scope and round-trip cases verified; 19 focused tests passed, analysis/lint clean. Evidence: docs/audits/preauth_architecture/W04_TA_CONFIRMATION_SCOPE_EVIDENCE.md. Backend/role rules and TA addition unchanged. |
+
+| ARCH-MODULE-STAFF-DIALOG-OWNER-001 | W04 owned asynchronous navigation | onboarding/academic | VERIFIED_DONE | Cancelled lookup popped the underlying staff page | Capture and close only the owned loading route; cancel late navigation/error effects; retain themes and existing profile contract. Corrected red reproduced both missing/denied cases; 79 focused/router tests and 4 final theme cases passed; analysis/lint clean. Evidence: docs/audits/preauth_architecture/W04_STAFF_DIALOG_OWNERSHIP_EVIDENCE.md. No backend/role or route-topology changes. |
+
+| ARCH-MODULE-PROFILE-ERROR-CONTRACT-001 | W04 typed repository error boundary | academic/core-error | VERIFIED_DONE | Raw SDK leak and 401/403/429 fallback regressions | Normalize through the existing mapper; preserve stack/cause and SQLSTATE diagnostics; retain optional-details denial fallback. 26 focused tests passed, analysis/lint clean. Evidence: docs/audits/preauth_architecture/W04_PROFILE_ERROR_CONTRACT_EVIDENCE.md. Queries, RLS, dependencies and hosted services unchanged. |
+
+| ARCH-MODULE-TA-ADD-SCOPE-001 | W04 asynchronous modal ownership | academic | VERIFIED_DONE | Reproduced stale pointer-release creation | Guard sheet and submit by canonical scope revision; hide pending identity and preserve same-scope refresh. 14 new/legacy tests pass; analysis/lint/resource checks clean. Evidence: docs/audits/preauth_architecture/W04_TA_ADD_SCOPE_EVIDENCE.md. Full-source regression rerun pending; no backend change. |
+
+| ARCH-MODULE-ATTENDANCE-COMPLETION-001 | W04 asynchronous completion ownership | academic | VERIFIED_DONE | Delayed denial displayed across college context | Guard readiness and scope revision for mutation completion, invalidation and feedback; six success/denial/scope variants and 38 focused regressions pass. Analysis/lint clean; 554 files formatted unchanged. Evidence: docs/audits/preauth_architecture/W04_ATTENDANCE_COMPLETION_EVIDENCE.md. Backend/RLS unchanged; whole W04 remains open. |
+
+| ARCH-MODULE-MEDIA-TEST-SYNC-001 | W04 regression reliability | messaging test | VERIFIED_DONE | Full-suite native codec settle timeout | Replace fixed delay with bounded real-loop wait for successful Undo-ready state; require no loading indicator, preserve original assertions. Four media-preview regressions pass. Evidence: docs/audits/preauth_architecture/W04_MEDIA_TEST_SYNC_EVIDENCE.md. Full suite rerun remains pending; application source unchanged. |
+
+| ARCH-MODULE-DEPARTMENT-READ-OWNER-001 | W04 widget/server-read ownership | institutional/onboarding/feed/colleges | VERIFIED_DONE | Reproduced duplicate query and broad retry invalidation | Reuse one college-keyed institutional read family across directory, composer alias and legacy adapter; targeted retry/logout clearing. Rendering preserved. 27 focused tests pass; analysis/lint clean; 555 files formatted unchanged. Evidence: docs/audits/preauth_architecture/W04_DEPARTMENT_READ_OWNER_EVIDENCE.md. Whole-source gates open. |
+
+| ARCH-MODULE-RECOVERY-CONTINUATION-001 | W04 asynchronous Auth-effect ownership | auth | VERIFIED_DONE | Real delayed reset signed out newly selected account | Bind logout to initiating user and mounted owner; preserve normal and signed-out recovery. 103 focused/Auth/router tests pass; analysis/lint clean. Evidence: docs/audits/preauth_architecture/W04_RECOVERY_CONTINUATION_EVIDENCE.md. Previous 992-pass full snapshot predates repair; whole W04 remains open. |
+
+| ARCH-MODULE-ADVISOR-ACTION-SCOPE-001 | W04 async academic action ownership | enrollment | VERIFIED_DONE | Reproduced obsolete selector/response effects and broad invalidation | Canonical scope owns dropdown and completion; targeted college roster refresh and localized errors. 13 focused regressions pass; analysis/lint clean; 557 files formatted unchanged. Evidence: docs/audits/preauth_architecture/W04_ADVISOR_ACTION_OWNERSHIP_EVIDENCE.md. RPC/backend unchanged. |
+
+| ARCH-MODULE-ADVISOR-MUTATION-STATE-001 | W06 | enrollment | NOT_STARTED | ARCH-W06-001;ARCH-MODULE-ADVISOR-ACTION-SCOPE-001 | Review and move academic assignment mutation state/orchestration to the existing Riverpod owner where warranted; verify concurrent changes, rejection rollback and scoped refresh without changing RPC/RLS or verified menu isolation. Concurrency/rollback defects are not yet reproduced or certified. |
+
+| ARCH-MODULE-COURSE-UPLOAD-DRAFT-001 | W04 private form/async ownership | academic | VERIFIED_DONE | Original private draft retention and duplicate immediate upload reproduced | Canonical actor scope plus resource revision isolate form; preserve same-owner refresh/selector choice and busy Back guard; capture upload inputs and prevent duplicate taps. 36 focused upload/workspace tests pass; analysis/lint/resource checks clean; compact Arabic RTL at 200% verified. Evidence: docs/audits/preauth_architecture/W04_COURSE_UPLOAD_DRAFT_EVIDENCE.md. Full current-source/build and repository continuation checks remain separate. |
+
+| ARCH-MODULE-UPLOAD-API-OWNER-001 | W04 async client API ownership | academic/data | VERIFIED_DONE | Four SDK/HTTP continuation failures reproduced | Bind storage-to-metadata, returned record and compensation to initiating user; preserve same-owner refresh and existing errors. 31 focused tests and 1015 full Flutter tests pass; analysis/lint clean; 558 files formatted unchanged. Evidence: docs/audits/preauth_architecture/W04_UPLOAD_API_CONTINUATION_EVIDENCE.md. Hosted enforcement/orphan cleanup and broad error-compensation verification remain open. |
+
+| ARCH-MODULE-UPLOAD-COMPENSATION-001 | W04 typed failure/data integrity | academic/data | VERIFIED_DONE | Six unsafe SDK-error compensation paths reproduced | Restrict cleanup to explicit non-conflicting INSERT rejections; preserve unknown-response objects, initiating owner and original error. 42 focused tests pass. Evidence: docs/audits/preauth_architecture/W04_UPLOAD_COMPENSATION_EVIDENCE.md. Backend orphan cleanup and transactional enforcement remain separate open requirements. |
+
+| ARCH-MODULE-ATTENDANCE-SELECTOR-001 | W04 action/menu lifecycle | academic | VERIFIED_DONE | Open dropdown submitted after changed college and round trip | Key status menu by scope/query/student and guard captured action; retain fresh-menu and completion behavior. 52 focused tests pass; analysis/lint clean. Evidence: docs/audits/preauth_architecture/W04_ATTENDANCE_SELECTOR_EVIDENCE.md. Backend/RLS unchanged; whole W04 open. |
+
+| ARCH-MODULE-GRADE-EDITOR-DISPOSAL-001 | W04 resource lifecycle | academic | VERIFIED_DONE | Invalid grade-component save leaked five controllers | One outer finally owns component form controllers across every exit; preserve grade workflow and scopes. Paired red reproduction; 36 focused tests pass; analysis/lint clean. Evidence: docs/audits/preauth_architecture/W04_GRADE_EDITOR_DISPOSAL_EVIDENCE.md. Whole W04/module remains open. |
+
+| ARCH-MODULE-GRADE-MODAL-SCOPE-001 | W04 private modal lifetime | academic | VERIFIED_DONE | Nine changed-context/refresh privacy failures reproduced; three current controls passed | One feature-owned scope wrapper serves three existing dialogs; preserve refresh draft and newer routes. 49 focused tests pass; analysis/lint/architecture/resource checks clean. Evidence: docs/audits/preauth_architecture/W04_GRADE_MODAL_SCOPE_EVIDENCE.md. Backend unchanged; whole W04 open. |
+
+| ARCH-MODULE-CHAT-REPORT-LIFECYCLE-001 | W04 messaging form/continuation lifecycle | messaging | VERIFIED_DONE | Report layout and semantic scope/refresh failures reproduced | Reuse canonical scope, retain reason/draft, valid completion and report retry UUID; obsolete scope remains blocked. Combined 49 focused and 1056 full tests pass; analysis/lint/guards and Web/Android builds pass. Evidence: docs/audits/preauth_architecture/W04_CHAT_REPORT_SCOPE_EVIDENCE.md. Backend unchanged. |
+
+| ARCH-MODULE-DIRECT-MESSAGE-ACTIVATION-001 | W04 immediate action concurrency | messaging | VERIFIED_DONE | Directory button and people picker both dispatched duplicate immediate RPCs | Add one synchronous in-flight guard to each existing entry point; preserve roles, denial/retry/account switching and navigation. Combined 49 focused and 1056 full tests pass; analysis/lint/guards and Web/Android builds pass. Evidence: docs/audits/preauth_architecture/W04_DIRECT_MESSAGE_ACTIVATION_EVIDENCE.md. Backend unchanged. |
+
+| ARCH-MODULE-CHAT-REPORT-ROUTE-001 | W04 asynchronous route ownership | messaging | VERIFIED_DONE | Delayed report completion popped a newer route; ten controls passed | Capture original report route/navigator and complete only that active route; retain success result and newer page. 50 focused and 1057 full tests pass; analysis/lint/guards and Web/Android builds pass. Evidence: docs/audits/preauth_architecture/W04_CHAT_REPORT_ROUTE_EVIDENCE.md. Backend unchanged. |
+
+| ARCH-MODULE-AUTH-SDK-SESSION-RACE-001 | Priority security / T07 SDK compatibility | core/auth + dependencies | VERIFIED_DONE | One real SDK control passed; account-switch response corrupted cached identity | Owner approved targeted Supabase Flutter 2.18.3 SDK security update; compatibility metadata reviewed (Dart >=3.9, Flutter >=3.35; installed versions satisfy). Protected manifest/lock backup retained. Resolve only required SDK graph; verify current/refresh/switched/logout/controller paths and builds. No hosted changes. Evidence: docs/audits/preauth_architecture/AUTH_SDK_SESSION_RACE_EVIDENCE.md. Independent W04 work continues. [Branch candidate verification](../docs/audits/academic_roles/cases/AUTH-SDK-DELIVERY.md) |
+
+
+## H13 authorization execution — owner-authorized 2026-11-10
+
+V4 is paused and resumable, not completed. This remains the sole task-status authority. Supplied authorization sources are under docs/specs and docs/registers; no duplicate docs/authorization tree. The approved SDK repair is reused as prerequisite ARCH-MODULE-AUTH-SDK-SESSION-RACE-001 rather than duplicated.
+
+| Task ID | Phase | Scope | Status | Dependencies | Acceptance / evidence |
+|---|---|---|---|---|---|
+| AUTH-H13-00-001 | H13-00 | Protection and source intake | IN_PROGRESS | Owner H13 authorization | Preserve branch/HEAD/dirty work and V4 checkpoint; protected inputs; exact source/register hashes and counts; evidence docs/audits/academic_authorization/SOURCE_INTAKE.json. |
+| AUTH-H13-DYNAMIC-BASELINE-001 | Dynamic authorization | Reconcile local and hosted authorization sources | IN_PROGRESS | Owner rebuild specification | Read-only hosted inventory and source checkpoint recorded. The 443-entry catalog, 30-key crosswalk and 21 undecided institutional authorities remain canonical. Per-operation dependency reconciliation remains open. |
+| AUTH-H13-DYNAMIC-FOUNDATION-001 | Dynamic authorization | Private authority domains and explicit platform ownership | VERIFIED_DONE | Existing H13 live request actor | Verified locally with migration replay, separate accounts, and concurrent provisioning. Hosted delivery and live designation are separate gates. |
+| AUTH-H13-DYNAMIC-EVALUATOR-001 | Dynamic authorization | Deny-first current platform policy decisions | VERIFIED_DONE | Private foundation | Two platform operation bindings, ordered decision batches, explicit denial, immutable policy versions, and private schema grants verified. No academic operation activation. |
+| AUTH-H13-DYNAMIC-ROLE-CREATE-001 | Dynamic authorization | Create inactive role definitions with recent MFA | VERIFIED_DONE | Canonical platform evaluator | Real local TOTP, PostgREST, Chromium, durable audit, and the account-scoped Flutter form verified. [Acceptance report](../docs/audits/academic_authorization/HORUS_AUTHORIZATION_ACCEPTANCE_REPORT.md). |
+| AUTH-H13-DYNAMIC-ROLE-GRAPH-001 | Dynamic authorization | Protect same-domain hierarchy changes | VERIFIED_DONE | Canonical evaluator and recent MFA | Separate add and remove decisions, immutable audit, and no cross-domain or ownership edges. 17 focused SQL assertions, two observed concurrency denials, and real elevated Auth/PostgREST checks. No grants activated. |
+| AUTH-H13-DYNAMIC-MFA-001 | Dynamic authorization | Step up through the real app without replacing another session | VERIFIED_DONE | Owner decision and confirmed existing authenticator | Genuine Chromium TOTP, 18 focused Flutter tests, a delayed account-switch regression, Web and Android ARM64 builds. New authenticator enrollment remains separate. |
+| AUTH-H13-DYNAMIC-TRANSFER-001 | Dynamic authorization | Bilateral ownership transfer API | VERIFIED_DONE | Current owner, private provenance, and scoped evaluator | 23 focused SQL assertions, real independent MFA sessions, two observed accept/cancel races, and immediate old-owner revocation. Flutter integration is tracked under AUTH-H13-DYNAMIC-TRANSFER-UI-001. Emergency recovery remains open. |
+| AUTH-H13-DYNAMIC-TENANT-SCOPE-001 | Dynamic authorization | Resolve private tenant and academic scope from verified ancestry | VERIFIED_DONE | Existing H13 ancestry and term contracts | 123 clean migrations, 65 SQL suites, and 2,011 assertions. Revocation, expiry, and cross-tenant moves verified. No production binding or academic grant was created. |
+| AUTH-H13-DYNAMIC-TRANSFER-UI-001 | Dynamic authorization | Request, cancel, and accept platform transfers from My Access | VERIFIED_DONE | AUTH-H13-DYNAMIC-TRANSFER-001 and scoped MFA | 13 SQL assertions, 19 focused Flutter tests, and two separate Chromium contexts completing the handover through Auth and PostgREST. Unrelated account receives no records. [Evidence](../docs/audits/academic_authorization/HORUS_AUTHORIZATION_ACCEPTANCE_REPORT.md#platform-ownership-transfer-workspace). |
+| AUTH-H13-DYNAMIC-PREFLIGHT-SCOPE-001 | Dynamic authorization | Bind H13 candidate preflight to current verified tenant and resource evidence | VERIFIED_DONE | AUTH-H13-DYNAMIC-TENANT-SCOPE-001 | 24 focused SQL assertions and 66 complete SQL suites with 2,028 assertions. Candidate operations stay denied. Existing teaching endpoint and grants stay unchanged. |
+| AUTH-H13-DYNAMIC-ROLE-CATALOG-001 | Dynamic authorization | Inspect the bounded domain role catalog in My Access | VERIFIED_DONE | Current ownership and step-up decisions | 14 SQL assertions, real Auth and PostgREST, 20 focused Flutter tests, and Chromium paging at 1280 px plus Arabic at 390 px. Full Flutter, Web and Android builds passed locally. |
+| AUTH-H13-DYNAMIC-PARENT-OPTIONS-001 | Dynamic authorization | Project exact same-domain parent choices and authorized mutations | VERIFIED_DONE | AUTH-H13-DYNAMIC-ROLE-CATALOG-001 and AUTH-H13-DYNAMIC-ROLE-GRAPH-001 | 11 SQL assertions plus actual PostgREST and MFA verified the projection and independent add/remove actions. No effective grant created. |
+| AUTH-H13-DYNAMIC-HIERARCHY-UI-001 | Dynamic authorization | Connect role hierarchy controls in the catalog | VERIFIED_DONE | AUTH-H13-DYNAMIC-PARENT-OPTIONS-001 | 21 focused Flutter tests, actual Chromium addition and removal with exact role labels and server readback, and release Web and ARM64 builds. A cancelled dialog made no write. |
+| AUTH-H13-DYNAMIC-OWN-REQUESTS-001 | Dynamic authorization | Page only the authenticated applicant’s existing permission requests | VERIFIED_DONE | Existing H13 request lifecycle | 33 lifecycle assertions including nine projection checks, signed PostgREST applicant isolation, and 68 SQL suites with 2,062 assertions. No reason text, grants, or approval actions exposed. |
+| AUTH-H13-DYNAMIC-OWN-REQUESTS-UI-001 | Dynamic authorization | Add permission request history to My Access | IN_PROGRESS | AUTH-H13-DYNAMIC-OWN-REQUESTS-001 | 22 focused Flutter checks, real signed Chromium rendering and applicant isolation, 200% Flutter render, and passing Web/ARM64 builds. The repeat browser viewport capture failed before the Flutter view attached. |
+| AUTH-H13-DYNAMIC-OWN-REQUEST-WITHDRAW-001 | Dynamic authorization | Withdraw only the authenticated applicant’s request | VERIFIED_DONE | Existing H13 applicant lifecycle and history | 39 lifecycle assertions and genuine PostgREST verified concurrent exact retries, other-account denial, HTTP 409 for a stale revision, and withdrawn history. The Flutter action is tracked separately. |
+| AUTH-H13-DYNAMIC-OWN-REQUEST-WITHDRAW-UI-001 | Dynamic authorization | Expose confirmed applicant withdrawal in My Access | NOT_STARTED | AUTH-H13-DYNAMIC-OWN-REQUEST-WITHDRAW-001 and scoped history | Reuse the exact revision and operation ID. Verify confirmation, cancellation, retry, account switching, and live application readback. |
+| AUTH-H13-DYNAMIC-CUTOVER-001 | Dynamic authorization | Replace all legacy authorization consumers | IN_PROGRESS | Resource scope, governed assignments, and operation parity | Pending actual tenant bindings, relationship-based role and direct grants, authority management screens and emergency recovery, approvals, delegation, simulation, Realtime, and full cutover. |
+| AUTH-H13-00-002 | H13-00 | Approved SDK compatibility gate | VERIFIED_DONE | ARCH-MODULE-AUTH-SDK-SESSION-RACE-001 | Reuse existing SDK implementation; record 113 focused passes and complete current source analysis/lint/generation/full/Web/Android gates before relying on updated Auth. |
+| AUTH-H13-01-001 | H13-01 | Canonical permission/title/authority catalog | IN_PROGRESS | AUTH-H13-00-001 | Verify 140 titles, 443 keys/28 domains, 30 crosswalks, 48 local-role and 10 key candidates, 1772 scenario proposals; no authority activation inferred. |
+| AUTH-H13-UI-001 | H13-00/01 | Live screen/action/permission/backend inventory | IN_PROGRESS | AUTH-H13-00-001 | Enumerate current routes, screens, sheets, controls and server contracts; evidence-only UI_SCREEN_ACTION_COVERAGE.csv; no false screen completion. |
+
+### H13 verified child tasks and dependency schedule
+
+Parent phases remain open until every applicable acceptance condition is verified. Source-register candidate statuses are not institutional approval. Task status exists only here; audit CSV/JSON files are evidence.
+
+| Task ID | Phase | Scope | Status | Dependencies | Acceptance / evidence |
+|---|---|---|---|---|---|
+| AUTH-H13-01-VALIDATE-001 | H13-01 | Fail-closed source catalog ingestion | VERIFIED_DONE | Protected supplied source intake | Eight complete registers, master semantics, ID aliases, 443/140/48/10/30/1772 counts; 10 regression tests; CATALOG_VALIDATION.json and H13_ENTRY_VERIFICATION.md. |
+| AUTH-H13-02-FOUNDATION-001 | H13-02 | Private provenance persistence boundary | VERIFIED_DONE | Source semantic reconciliation; 51-migration local baseline | New additive migration, 28 rollback-only local SQL assertions; zero client grants or seeded authorities. Remaining authority workflows and institution verification are not complete. |
+| AUTH-H13-02-001 | H13-02 | Authority registry, protected evidence and review | IN_PROGRESS | H13-01 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-03-001 | H13-03 | Separate ranks, status, appointments, assignments and membership | IN_PROGRESS | H13-01 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-04-001 | H13-04 | Scoped definitions, grant/delegation/audit/idempotency schema | IN_PROGRESS | H13-02; H13-03 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-05-001 | H13-05 | Server evaluator, trusted resource resolver and own-data rules | IN_PROGRESS | H13-04 | Verified the private live-session and scope preflight with all 443 candidate actions denied. Effective relationship and scoped-grant evaluation require approved action policies and valid institutional authority. |
+| AUTH-H13-06-001 | H13-06 | 443 exact policies, enforcement and legacy shadow comparison | NOT_STARTED | H13-05 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-07-001 | H13-07 | Immutable versioned template proposals | IN_PROGRESS | H13-06 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-08-001 | H13-08 | Temporary grants, expiry, revocation and ancestry | NOT_STARTED | H13-06 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-09-001 | H13-09 | Independent request/review/atomic grant issuance | IN_PROGRESS | H13-07; H13-08 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-10-001 | H13-10 | Scoped Dean management and My Access UI | NOT_STARTED | H13-05; H13-09 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-11-001 | H13-11 | Publication, audience governance and notification authorization | NOT_STARTED | H13-06; H13-09 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-12-001 | H13-12 | Course, attendance, assessment, grades and group integration | NOT_STARTED | H13-06; H13-08 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-13-001 | H13-13 | Conflict and separation-of-duties enforcement | NOT_STARTED | H13-09; H13-12 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-14-001 | H13-14 | Acting appointments and protected handover | NOT_STARTED | H13-05; H13-09 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-15-001 | H13-15 | Read-only same-engine access simulation | NOT_STARTED | H13-05; H13-08; H13-09 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-16-001 | H13-16 | Live lifecycle/navigation and screen quality corrections | IN_PROGRESS | H13-00 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-17-001 | H13-17 | Encrypted account-scoped private draft recovery | NOT_STARTED | H13-05; H13-16 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-18-001 | H13-18 | Complete responsive/localized screen/action integration | NOT_STARTED | H13-10; H13-11; H13-12; H13-13; H13-14; H13-15; H13-16; H13-17 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-19-001 | H13-19 | Legacy shadow/cutover flags and secure rollback | NOT_STARTED | H13-06; H13-18 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-20-001 | H13-20 | 1772 policy proposals, SEC-01..48 and security regression | NOT_STARTED | H13-19 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+| AUTH-H13-21-001 | H13-21 | RC evidence, runbook and human signoff; no deployment | NOT_STARTED | H13-20 | Implement actual contracts and negative/regression evidence; no activation from unverified institutional authority. |
+
+SDK prerequisite verified: full 1062 Flutter, 113 focused Auth and 45 affected messaging tests; Web/Android builds and analysis/lint/format passed. Local pre-H13 SQL baseline: 24 suites/908 assertions. See docs/audits/academic_authorization/H13_ENTRY_VERIFICATION.md. H13-00 inventory and H13-01 normalization remain IN_PROGRESS; no whole-program completion claimed.
+
+
+| Task ID | Phase | Scope | Status | Dependencies | Acceptance / evidence |
+|---|---|---|---|---|---|
+| AUTH-H13-01-PERSIST-001 | H13-01 | Immutable inactive catalog persistence | VERIFIED_DONE | AUTH-H13-01-VALIDATE-001; AUTH-H13-02-FOUNDATION-001 | Source-validated new migration; 443/140/10/48 definitions only, no grants; 13 Python tests and 23+28 local SQL assertions; H13_CATALOG_FOUNDATION.md. |
+| AUTH-H13-UI-DISCOVER-001 | H13-00/01 | Source-accurate initial UI candidate discovery | VERIFIED_DONE | Protected source intake | 357 first-party Dart files scanned; exact source hashes and initial NOT_INSPECTED entries; four AST/overwrite-protection tests; UI_DISCOVERY.json. Parent manual action/backend audit remains IN_PROGRESS. |
+| AUTH-H13-UI-002 | H13-16 | Own-password private draft and async ownership | VERIFIED_DONE | Verified SDK gate; live password screen review | Reproduce account-switch draft exposure, stale completion and same-frame duplicate sends; preserve valid same-owner Auth without requiring academic-role readiness; real SDK/HTTP-boundary widget controls. |
+
+| AUTH-H13-03-RANK-001 | H13-03 | Inactive academic rank and employment components | VERIFIED_DONE | Immutable title catalog source | Five rank candidates/eight label decompositions; TA alias, emeritus qualifiers and unspecified employment; 22 actual SQL assertions; no user assignments. Other title dimensions remain pending. |
+| AUTH-H13-00-AUTH-API-001 | H13-00 | Real local SDK/Auth account-switch compatibility | VERIFIED_DONE | Approved SDK gate; verified disposable API | Genuine delayed Auth response, account A credential update/B isolation, synthetic-only creation/cleanup and existing CI integration; H13_PASSWORD_LIFECYCLE_EVIDENCE.md. |
+| AUTH-H13-00-BACKEND-001 | H13-00 | Compiled local backend discovery | VERIFIED_DONE | Protected local schema | 139 relations/262 policies/115 public functions, fingerprints and exact 30/30 legacy key coverage. This is discovery only; per-policy/action review remains pending. BACKEND_DISCOVERY.json. |
+
+Earlier H13 password batch (historical): 1079 full Flutter, 25 focused, 37 Python, actual local Auth/API contract, 27 SQL suites/981 assertions and Android/Web builds passed. Evidence: docs/audits/academic_authorization/H13_PASSWORD_LIFECYCLE_EVIDENCE.md. No H13 phase or whole V4 program is closed by this batch. At that checkpoint, fresh replay, UI/backend tracing and institutional approvals remained pending; later bounded evidence below records subsequent verification.
+
+| Task ID | Phase | Scope | Status | Dependencies | Acceptance / evidence |
+|---|---|---|---|---|---|
+| AUTH-H13-03-DIMENSIONS-001 | H13-03 | Compositional metadata for all title source models | VERIFIED_DONE | Verified inactive title catalog; source-specific model review | Structural dimensions only, no eligibility; distinguish assignment from office and rank from employment; source-validated renderer and real local SQL denial tests. |
+
+Dimension batch verified: all 140 source labels / 31 source-model types decompose into 155 inactive structural candidates, with five Python regression tests; full policy-tool suite 42 passed; all four staged H13 migrations together passed 28 SQL suites / 994 assertions, rolled back locally. These are source classifications, not official appointments or personal eligibility.
+
+| Task ID | Phase | Scope | Status | Dependencies | Acceptance / evidence |
+|---|---|---|---|---|---|
+| AUTH-H13-03-SCOPE-001 | H13-03/05 prerequisite | Trusted academic resource ancestry | VERIFIED_DONE | Actual local FK/index review; private schema foundation | Resolve actual college/department/course/section/subsection IDs without trusting supplied parents, titles or resource names; deny unsupported/missing/inactive chains; private invoker-only helper, no authorization grants. |
+
+Ancestry and replay verification: 21 focused ancestry assertions and all 29 suites / 1,015 assertions pass, including a fresh 56-migration replay with the configured existing synthetic seed. Original Preauth remains at 51 migrations with no H13 schema. Evidence: docs/audits/academic_authorization/FRESH_REPLAY_EVIDENCE.md. No actor permissions or institutional authority activated.
+
+| Task ID | Phase | Scope | Status | Dependencies | Acceptance / evidence |
+|---|---|---|---|---|---|
+| AUTH-H13-00-REPLAY-001 | H13-00 | Isolated clean application migration replay | VERIFIED_DONE | Five staged H13 migrations; reconstructed platform foundation | All 56 migrations and 29 seeded SQL suites / 1,015 assertions pass; original local data preserved; bootstrap and fixture limits explicit in FRESH_REPLAY_EVIDENCE.md. |
+| AUTH-H13-UI-003 | H13-16 | Notification acknowledgment navigation ownership | VERIFIED_DONE | Live action/provider/repository trace | Reproduce delayed acknowledgment versus a newer route; preserve confirmed read updates and permitted current-route navigation; use actual SDK/provider/repository with HTTP-boundary fixtures. |
+
+| AUTH-H13-02-LIFECYCLE-001 | H13-02 | Immutable source restrictions and bounded snapshot validity | VERIFIED_DONE | Private authority source foundation | Append-only suspension/revocation evidence; private invoker-only structural time predicate; finite intervals, FK ownership and RLS/ACL denial tests. This does not establish reviewer competence or activate permissions. |
+
+| AUTH-H13-02-SOURCE-IDENTITY-001 | H13-02 | Immutable college identity across source revisions | VERIFIED_DONE | Private source registry; reproduced cross-college revision insertion | Composite FK and immutable source identity; transactional first-revision serialization; no scope guessing or client grants. Verify current revisions, different valid sources and denial paths. |
+
+Notification route batch verified: 25 focused / 1,083 full Flutter; analysis/lint/format/architecture/resource checks pass. Evidence: docs/audits/academic_authorization/H13_NOTIFICATION_ROUTE_EVIDENCE.md. One reviewed notification action added without certifying the whole screen.
+
+Private source batch verified: 31 SQL suites / 1,066 assertions, including 35 lifecycle and 16 revision-identity checks; two actual transaction races and 42 Python checks passed. Evidence: docs/audits/academic_authorization/H13_SOURCE_LIFECYCLE_EVIDENCE.md. No effective authority, grant or whole H13 phase is complete. UI inventory has three reviewed syntax entries across two bounded actions; 951 candidates remain uninspected.
+
+| AUTH-H13-02-SOURCE-IDENTITY-REPLAY-001 | H13-02 | Ambiguous historic source backfill recovery | VERIFIED_DONE | Verified source identity migration | Reproduce contradictory existing revisions in a disposable scratch transaction; require migration failure and complete rollback without choosing a scope or altering evidence. |
+
+Backfill recovery verified by the real scratch-database harness; current-source Web release and Android debug builds passed. See SOURCE_LIFECYCLE_VERIFICATION.json.
+
+| AUTH-H13-02-DECISIONS-001 | H13-02 | Immutable unresolved institutional evidence requirements | VERIFIED_DONE | Validated 21-decision source and protected catalog import | Persist exact source definitions and source hash; suggested offices grant no reviewer rights; reject activation, mutation and source-version mismatch; no competing task tracker. |
+
+Authority requirement batch verified: 32 SQL suites / 1,081 assertions, 44 policy-tool Python tests and four real source-contract scenarios; exact source-hash mismatch rejected without partial import. Evidence: docs/audits/academic_authorization/H13_AUTHORITY_REQUIREMENTS_EVIDENCE.md. All 21 institutional decisions remain open. H13-02 workflows, normalized personal assignments and complete UI/backend tracing remain in progress; no parent phase completion claimed.
+
+| AUTH-H13-03-PERSON-CLAIMS-001 | H13-03 | Independent unverified rank and employment evidence | VERIFIED_DONE | Private provenance and canonical rank candidates | Separate immutable personal evidence claims with real Auth/evidence FKs; no title backfill, verified HR state or permission inheritance; preserve legacy behavior and test direct ACL/RLS denials. |
+
+Personal evidence foundation verified: 30 focused SQL assertions and all 33 suites / 1,111 assertions passed; no legacy role change or verified HR state. Evidence: docs/audits/academic_authorization/H13_PERSON_ATTRIBUTE_EVIDENCE.md. Whole rank/appointment/assignment workflows remain IN_PROGRESS.
+
+| Task ID | Phase | Scope | Status | Dependencies | Acceptance / evidence |
+|---|---|---|---|---|---|
+| AUTH-H13-EXTERNAL-001 | Cross-phase authority activation | Institutional mandate and reviewer evidence | BLOCKED | Verified external institutional documents | All 21 supplied decision definitions remain OPEN_REQUIRES_EXTERNAL_VERIFICATION. Owner confirmed official documents/designations are unavailable; implementation sources are not university approvals. Only activation is blocked; no authority or reviewer assignment may be inferred. This blocks activation, not independent deny-first implementation or UI/backend review. |
+
+| AUTH-H13-02-REVIEWER-REQUEST-001 | H13-02 | Pending-only reviewer application and withdrawal | VERIFIED_DONE | Owner continuation clarification; private provenance and source requirements | Server-resolved live actor; inactive self-applications, scoped evidence, idempotency, revision checks and atomic immutable audit. No reviewer appointments, public API or privilege activation. |
+
+Pending-only reviewer batch: 48 focused SQL checks; 34 suites / 1,159 assertions; eight source/request database scenarios and 44 Python tests pass. Evidence: docs/audits/academic_authorization/H13_REVIEWER_REQUEST_EVIDENCE.md. This completes only private pending submission/withdrawal contracts, not official reviewer verification/designation, public UI/API or full H13-02. All 21 decision impacts recorded in AUTHORITY_DECISION_IMPACT.md.
+
+| AUTH-H13-UI-004 | H13-16 / My Access foundation | Own current account access presentation | VERIFIED_DONE | Existing real Auth projection; owner continuation clarification | Read-only roles/permission keys from the existing backend-backed provider, all ready roles, no title-derived new powers, guarded route, Settings entry, four locales and responsive/account-switch tests. This is not the complete new grant/request management UI. |
+
+| AUTH-H13-UI-CJK-001 | H13-16 | Deterministic Chinese glyph rendering | VERIFIED_DONE | Actual My Access render showed missing glyphs; existing licensed font asset | Register and select existing Noto Sans SC centrally, preserve Arabic/English/German typography and all brand tokens; font-manifest regression and actual rendered evidence. No new dependency or downloaded asset. |
+
+| AUTH-H13-UI-HEADING-001 | H13-16 | Shared enlarged-text heading width and semantics | VERIFIED_DONE | Actual German/Arabic My Access render and two red widget cases | Remove unused flexible spacer; preserve section action and brand styling; verify readable full-width heading at 200 percent, action activation and semantic header flag. |
+
+My Access bounded verification: 1,097 full Flutter tests; analysis, custom lint, format, resource/architecture checks, 44 Python tests and Web release/Android debug builds passed. Read-only current roles/keys only; no new authority activated. AR/EN/DE/ZH actual Flutter widget renders at 200 percent text scale; browser/device acceptance remains unverified. Evidence: docs/audits/academic_authorization/H13_MY_ACCESS_EVIDENCE.md. Full H13 grant-management and parent phases remain open.
+
+| AUTH-H13-03-RELATIONSHIP-CLAIMS-001 | H13-03 | Separate scoped office and teaching evidence | VERIFIED_DONE | Protected authority sources, title dimensions and trusted ancestry | Immutable unverified records only; exact college/source and course/section/subsection/semester relationships; no title grants, official appointments or self-verification; 56 isolated SQL assertions; 35 suites / 1,215 assertions; H13_RELATIONSHIP_CLAIMS_EVIDENCE.md. |
+| AUTH-H13-03-TERM-SCOPE-001 | H13-03 | Canonical registration term ancestry | VERIFIED_DONE | Verified H13 relationship intake; live S1 schema | Require section term, group college and term, and subsection mapping to agree through actual FKs. Seven reproduced regressions now pass. 67 focused, 35 suites / 1,226 assertions. H13_TERM_AND_MEMBERSHIP_EVIDENCE.md. |
+| AUTH-H13-03-LIVE-MEMBERSHIP-001 | H13-03 | Current student membership evidence | VERIFIED_DONE | Canonical S1 term scope and existing live session validator | Actual confirmation creates valid enrollment and cohort evidence. 18 added S1 assertions cover identity, withdrawal, mismatched scope and direct RPC denial. 35 suites / 1,244 assertions. H13_TERM_AND_MEMBERSHIP_EVIDENCE.md. |
+
+| AUTH-H13-02-OWN-REVIEWER-API-001 | H13-02 | Applicant-only reviewer request history and withdrawal | VERIFIED_DONE | Pending request workflow and live session validator | 69 focused SQL, 35 suites / 1,265 assertions, 12 real isolated PostgREST scenarios. Bounded self projection, protected idempotent withdrawal and audit. H13_REVIEWER_REQUEST_API_EVIDENCE.md. Evidence submission, independent formal review and appointment activation remain separate. |
+
+| AUTH-H13-02-INDEPENDENT-REVIEW-001 | H13-02 | Private exact-source review | VERIFIED_DONE | Source registry and pending reviewer application | Separate designation evidence and recorder, exact college and decision, live reviewer, immutable receipt and retry binding. H13_INDEPENDENT_SOURCE_REVIEW_EVIDENCE.md. |
+| AUTH-H13-02-REVIEW-LIFECYCLE-001 | H13-02 | Reviewer revocation and transaction ordering | VERIFIED_DONE | Independent review | Immutable revocation; stale snapshots and deleted sessions denied in six observed races. H13_INDEPENDENT_SOURCE_REVIEW_EVIDENCE.md. |
+| AUTH-H13-02-REVIEW-PREREQUISITE-001 | H13-02/05 | Exact current source provenance prerequisite | VERIFIED_DONE | Review, revocation and source lifecycle | No policy activation. 39 focused and 36 suites / 1,304 SQL assertions, 12 PostgREST regressions and 44 Python tests. All 21 institutional decisions remain unresolved. |
+
+| AUTH-H13-04-PERMISSION-REVISIONS-001 | H13-04 | Exact resource-scoped definition drafts | VERIFIED_DONE | Canonical inactive catalog, private ancestry and source review | Immutable versioning, retry and cross-college enforcement, explicit disabled activation. 17 SQL assertions. H13_PERMISSION_DRAFT_EVIDENCE.md. |
+| AUTH-H13-04-GRANT-PROPOSAL-001 | H13-04 | Private scoped grant proposal | VERIFIED_DONE | Exact immutable definition, current request revision and independent assessment | Exact subject/resource/window binding, one retry receipt, source and session denials, six observed races and six denied HTTP checks. Formal approval and effective issuance remain open. H13_GRANT_PROPOSAL_EVIDENCE.md. |
+| AUTH-H13-04-DECISION-INTAKE-001 | H13-04 | Private grant decision evidence intake lifecycle | VERIFIED_DONE | Exact scoped proposal and independent assessment | Owned evidence attachment, correction, withdrawal, immutable recorder and live-scope fencing. Six real SQL races and nine REST denials. All outcomes remain unverified. H13_GRANT_DECISION_INTAKE_EVIDENCE.md. |
+| AUTH-H13-04-SOURCE-WRITE-FENCE-001 | H13-04 | Serialize source restrictions with dependent writes | VERIFIED_DONE | Private assessment, proposal and decision intake | Reproduced one new proposal after revocation under a stale snapshot. Exact source restriction fence now verified with 1,443 SQL assertions, eight transaction scenarios and nine API denials. H13_AUTHORITY_SOURCE_WRITE_FENCE_EVIDENCE.md. |
+| AUTH-H13-04-GRANT-ASSESSOR-FENCE-001 | H13-04 | Revalidate current assessor when preparing grants and attaching decision evidence | VERIFIED_DONE | Exact pinned recommendations and source fence | Three reproduced failures. Eight focused assertions, four observed lock races, 18 local API boundary checks. See H13_ASSESSMENT_REVIEWER_SCOPE_EVIDENCE.md. |
+| AUTH-H13-02-LIVE-SOURCE-REVIEWER-001 | H13-02 | Current reviewer college, live session, appointment clock and exact independent source scope | VERIFIED_DONE | Private source reviews and source restriction fence | 89 clean migrations, 41 suites / 1,561 SQL assertions, five observed lock races and 12 private API checks. Verified current-scope invalidation and retained history. |
+| AUTH-H13-04-SOURCE-REVIEW-DEPENDENCY-FENCE-001 | H13-04 | Fence dependent mutations against original source reviewer designation invalidation | VERIFIED_DONE | Verified live source reviewer scope | Reproduced a stale committed assessment. Revocation, withdrawal and expiry now block dependent writes. 90 migrations, 41 pgTAP suites / 1,566 assertions, nine transaction scenarios and six additional local API checks. |
+| AUTH-H13-04-RESOURCE-SCOPE-FENCE-001 | H13-04 | Require current exact ancestry for protected grant workflow writes | VERIFIED_DONE | Verified distinct originating reviewer fence | 91 migrations, 41 pgTAP suites and 1,576 assertions, three defensive transaction checks, schema lint passed. Hosted prerequisite reconciliation is blocked. See H13_INDEPENDENT_SOURCE_REVIEW_EVIDENCE.md. |
+| AUTH-H13-04-CURRENT-REVISION-FENCE-001 | H13-04 | Bind new assessment, scoped grant proposal, and decision evidence attachment to the current policy revision | VERIFIED_DONE | Exact ancestry and grant dependency fences | Clean replay of 92 migrations, 41 pgTAP suites and 1,582 assertions, three lock checks, schema lint passed. Institutional activation remains blocked. |
+| AUTH-H13-05-PREFLIGHT-001 | H13-05 | Private live-session and trusted academic resource preflight | VERIFIED_DONE | H13 inspection-only evaluator slice and existing S1 exact term resolver | 20 focused assertions and six local API checks. All 443 candidate actions remain inactive. Final replay applied 88 migrations and passed 41 pgTAP suites with 1,555 assertions. |
+| AUTH-H13-09-OWN-DRAFT-001 | H13-09 independent applicant slice | Own request draft, submit and withdrawal | VERIFIED_DONE | Exact versioned definitions and existing live actor check | Private commands and append-only history. 19 focused, 38 suites / 1,340 assertions and four concurrency races. Approval and issuance remain open. H13_PERMISSION_DRAFT_EVIDENCE.md. |
+
+| AUTH-H13-07-SOURCE-PROPOSALS-001 | H13-07 independent source slice | Inactive template versions and exact legacy target reconciliation | VERIFIED_DONE | Validated immutable source registers | 23 template versions, 86 template actions, 30 legacy mappings, 43 targets and four explicitly unresolved keys. All inactive. H13_POLICY_RECONCILIATION_REQUEST_REVIEW_EVIDENCE.md. |
+| AUTH-H13-09-ASSESSMENT-001 | H13-09 independent review slice | Scoped recommendation and rejection receipts | VERIFIED_DONE | Applicant draft lifecycle and independent source review | Exact submitted revision, live designation, separation of duties and immutable evidence. Three observed assessment races, stale withdrawal fixed. Formal approval and issuance remain open. |
+| AUTH-H13-09-ASSESSMENT-SCOPE-001 | H13-09 independent review slice | Revalidate assessor college and designation at write time | VERIFIED_DONE | Current request, live reviewer, source fence | Verified college-transfer and expiry denial, historical retry preservation, 1,447 SQL assertions, seven observed lock races and 12 API denials. H13_ASSESSMENT_REVIEWER_SCOPE_EVIDENCE.md. |
+| AUTH-H13-UI-005 | H13-10 independent self-service slice | My Access reviewer application history and withdrawal | VERIFIED_DONE | Verified applicant-only reviewer RPCs | Account-scoped typed history, pagination and idempotent withdrawal. Four locale/responsive checks and 14 focused widget tests. Full 1,100 Flutter tests and Web/Android builds pass. |
+| AUTH-H13-WORKFLOW-MATRIX-001 | Cross-role workflow coverage | Map current roles, resources, screens, actions and server checks | IN_PROGRESS | Existing role and action inventories | All 21 runtime identifiers and initial major action families traced in docs/audits/academic_authorization/H13_ACADEMIC_ROLE_WORKFLOW_MATRIX.md. Individual action, candidate office and denied-path coverage remains open. |
+| AUTH-H13-LEGACY-ADVISOR-REVIEW-001 | Existing registration | Assigned advisor can decide a pending request with audit evidence | VERIFIED_DONE | Legacy capability and current assignment | Actual Chromium approval and student readback on the dedicated local backend. Shared fixture access denied, concurrent calls produced one decision and one audit event. 39 SQL suites with 1,377 assertions passed. Applies to legacy request status only. |
+| AUTH-H13-LEGACY-DEAN-ADVISOR-001 | Existing faculty operations | Assign and remove an academic advisor safely | VERIFIED_DONE | Existing college-scoped assign_student_advisor RPC | Actual tablet Chromium assign/readback/remove/readback, independent advisor denied. Rejected writes restore the persisted selector. Historical advisors display safely. Local audit receipts verified for assign/remove. Cross-college removal denied in SQL. |
+| AUTH-H13-LEGACY-ATTENDANCE-001 | Existing teaching workflow | Correct a course mark without rewriting the original recorder | VERIFIED_DONE | Active teaching relationship and approved enrollment | Real TA tablet correction, student readback and attributable audit receipt verified locally. Stale edits and unrelated course writes denied. Exact session/subsection attendance remains separate. |
+| AUTH-H13-LEGACY-COURSE-GRADING-001 | Existing course grading | Verify the professor draft component and mark workflows | VERIFIED_DONE | Exact synthetic course and term assignment | Chromium at 768px opened the existing workspace, created a 25-point draft component and saved one 21-point draft mark. The server returned the saved mark and attributed audit history. A TA with no explicit grading grant was denied. Review, publication and student result stay open. |
+| AUTH-H13-LEGACY-GRADE-SUBMISSION-001 | Professor grading | Submit a nonempty valid course roster for review | VERIFIED_DONE | Exact active lead; S2 entry | Empty and incomplete writes denied. Actual scoped Flutter submission persisted, one event under competing calls. Final release blocked by DEC-004. UI/UX evidence dated 2026-11-23. |
+| AUTH-H13-LEGACY-STUDENT-PUBLISHED-GRADES-001 | Student results | Request published grades only with and without a term filter | VERIFIED_DONE | Existing grade read policy | Chromium at 390px validated own published results and actual published-only query after reload. No new grade published. UI/UX evidence dated 2026-11-23. |
+| AUTH-H13-LEGACY-TA-GRADE-GRANTS-001 | TA component scope | Verify existing component grant, mark entry and revocation | VERIFIED_DONE | Lead and exact course/term TA assignment | Chromium at 1024px grant and revoke. Independent TA access and write succeeded in scope and were denied after revoke. UI/UX evidence dated 2026-11-23. |
+| AUTH-H13-LEGACY-ADVISOR-REJECTION-001 | Advisor review | Show persisted decision time and verify rejection history | VERIFIED_DONE | Existing advisor assignment and pending-state authorization | Chromium at 390px rejected, filtered history with server time and note. Student readback, foreign student denial and one audit event. UI/UX evidence dated 2026-11-23. |
+| AUTH-H13-LEGACY-ACADEMIC-CREDITS-ZH-001 | Academic localization | Use the correct Chinese academic credit labels | VERIFIED_DONE | Existing Slang resources | Actual 1440px dark before and after, six labels corrected and 15 focused tests pass. Results rendered across six widths and four locales. |
+| AUTH-H13-LEGACY-SESSION-ATTENDANCE-001 | Teaching attendance | Select exact scheduled occurrence and record scoped attendance | VERIFIED_DONE | Verified session API and existing course workspace | Chromium 390/768/1440. Actual TA correction persisted with a protected audit receipt and a refreshed roster. Course-day mode remains separate. |
+| AUTH-H13-LEGACY-SESSION-ROSTER-001 | Teaching attendance API | Resolve, read and record exact typed occurrences | VERIFIED_DONE | S1 registration and existing teaching capability | Clean replay of 85 migrations, 39 SQL suites and 1,499 assertions. Six private schema exposure denials, 16 Auth/API checks with two observed lock races and a separate stale cross-college assignment check. See H13 academic-role workflow evidence. |
+| AUTH-H13-LEGACY-SESSION-HISTORY-001 | Student attendance | Read own scheduled attendance history | VERIFIED_DONE | Verified session attendance and existing attendance.read permission | Chromium in both existing attendance routes. Same-day records display distinct times. Five local API checks include classmate denial and selective pagination. No new authority activated. |
+| AUTH-H13-COURSE-ASSIGNMENT-LIFECYCLE-001 | Course assignments | Connect course-scoped draft, submission and review lifecycle | IN_PROGRESS | Canonical S1 membership and H13 explicit action policies | Private draft lifecycle verified locally. User-facing assignment creation, publication, submission and grading remain blocked by inactive action policies and missing verified authority. |
+| AUTH-H13-COURSE-ASSIGNMENT-DRAFT-001 | Course assignments | Save, read, revise and discard private exact-scope drafts | VERIFIED_DONE | Exact S1 scope and live assigned lead | 86 migrations, 40 pgTAP suites and 1,527 assertions. 12 real local API denials and three observed lock races. See the H13 academic-role workflow evidence. |
+| AUTH-H13-COURSE-ASSIGNMENT-ACTIVATION-001 | Course assignments | Expose authorized creation, publication, submission and grading | BLOCKED | Reviewed action policies and verified institutional authority through H13 | Existing assignment keys remain inactive candidates. Require verified authority, distinct action decisions and approved scoped evaluation before exposure. |
+
+| UIUX-20261111-ACCESSIBILITY-001 | Shared UI / authentication | Auth heading and busy-button accessible names | IN_PROGRESS | Live signed-out browser baseline; 111 focused tests pass; full visual and assistive-technology verification pending. Evidence: docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261111-HOSTED-SESSION-001 | Live authenticated UI | Verify hosted sign-in stability and read-only navigation | IN_PROGRESS | Documented Linux launch succeeded; one browser attempt reached feed, another remained on login. Cause and authenticated navigation require verification. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261111-HOSTED-SESSION-002 | Live authenticated UI | Correct browser form input and test reload | IN_PROGRESS | Required-fields error traced to automation leaving password empty. Two keyboard logins reached feed; one browser reload restored feed. Logout, native restart, navigation and authorization remain unverified. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261111-HOSTED-SESSION-003 | Live authenticated UI | Verify field entry and Supabase Auth request | IN_PROGRESS | Field equality verified without logging; login Auth HTTP 200 and feed twice, one browser reload restored feed. Authenticated navigation locators, logout and native restart remain unverified. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261111-NAV-SEMANTICS-001 | Live authenticated UI | Diagnose navigation semantics and verify clicks | IN_PROGRESS | Authenticated feed exposed 39 semantics nodes / 17 buttons, but tested exact navigation labels were absent. No click verified; privacy-safe visual inspection and locator diagnosis remain. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261111-SYNTHETIC-SIDEBAR-001 | Live authenticated UI | Synthetic desktop sidebar navigation | IN_PROGRESS | Six actual pointer transitions verified on isolated synthetic student; 47 focused tests and analyzer pass. Browser semantics discrepancy and wider coverage remain open. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261111-FEED-METADATA-001 | Feed | Narrow post metadata overflow | IN_PROGRESS | Synthetic 320px before/after visually inspected; populated widget regression and 64 feed/shared tests pass. Additional locale, theme and device verification pending. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261111-SECTION-WRAP-001 | Shared UI | Large-text section action overflow | IN_PROGRESS | RTL/LTR focused widget regression passes; existing heading and My Access regressions pass. Live visual check pending. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261111-FEED-DARK-CHIP-001 | Feed | Dark department chip contrast | IN_PROGRESS | Real synthetic Arabic/dark 320px before/after inspected; 68 related tests and analysis pass. Formal contrast measurement and full device matrix remain open. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261111-FEED-LOCALE-001 | Feed | Localize announcements and relative dates | IN_PROGRESS | Arabic synthetic browser screenshot inspected; deterministic four-language date test, 65 related tests, analyzer and design-resource guard pass. German/Chinese live views and comment interactions remain unverified. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261111-COLLEGE-DESCRIPTION-001 | Colleges | Remove repeated directory description | IN_PROGRESS | Synthetic 320px before/after visually inspected; spotlight-present/absent regression and 67 university/onboarding tests pass; analysis clean. Wider live matrix and interactions remain open. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261111-TIMETABLE-MOBILE-001 | Academic | Verify both mobile timetable modes | IN_PROGRESS | Synthetic 320px two modes clicked and inspected; 45 scheduling tests pass. Other live viewports, locales and roles remain open. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261111-COURSE-MOBILE-001 | Courses | Inspect synthetic course list to workspace | IN_PROGRESS | Real synthetic pointer navigation and 320px English/light and Arabic/dark screenshots; 49 course/route regressions pass. Posts and both Back transitions verified on synthetic 320px. The 25-test workspace suite includes English and Arabic at 200% text. Other tabs, viewport and role coverage remain open. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261111-COURSE-BIDI-001 | Courses | Mixed-direction course descriptions | IN_PROGRESS | Actual synthetic Arabic/dark list and workspace before/after inspected; 27 course/identity checks, 24 focused checks, analysis and resource guard pass. Additional language combinations and devices remain unverified. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261119-DIGITAL-ID-001 | Digital ID | Improve label contrast and header accessibility | IN_PROGRESS | Actual 768px English/light and 430px English/dark synthetic comparisons inspected. Shared sheet opening and 320px English/Arabic at 200% text covered in 33 scoped tests. Analysis and resource guard pass. Share options and additional roles remain open. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261119-SYNTHETIC-SESSION-001 | Authentication | Verify browser restoration and logout on the synthetic student | IN_PROGRESS | Digital ID restored after reload. Settings logout led to Welcome and a fresh protected link led to Login. Native restart pending. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261119-PROFESSOR-ENTRY-001 | Academic | Inspect professor Courses and Schedule Builder | IN_PROGRESS | Actual synthetic 768px English/light both routes rendered. Registration access opened and empty-window validation produced no REST write. Successful saves and role matrix remain open. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261119-SCHEDULE-FEEDBACK-001 | Schedule Builder | Clarify missing groups and format selected registration times | IN_PROGRESS | Synthetic professor 768px before and after inspected. No-groups message, picker selection, and invalid submit verified with no REST writes. 41 scoped tests and analysis pass. Arabic/dark 390px tab opened by pointer. Localized course names, other picker locales, and successful saves remain open. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261119-SETTINGS-LANGUAGE-001 | Settings | Verify language settings disclosure and picker | IN_PROGRESS | Synthetic 768px English/light before and after confirms corrected Chinese label. German and Chinese selections persisted. Settings and onboarding pass 14 focused tests. Onboarding runtime and other viewports remain open. Evidence in docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261119-ROUTE-SEARCH-001 | Shared navigation | Show feedback and recover when no destination matches | VERIFIED_DONE | Isolated 768px English/light before and after inspected. Courses result and browser Back verified. Five-width tests cover clearing and account switching. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261119-FEED-COUNTS-BIDI-001 | Feed | Correct comment counts and mixed-direction post layout | VERIFIED_DONE | Matching Chromium release captures inspected at 768px English/light and 390px Arabic/dark. Four localized count labels and 200% text verified by widget tests. Web and Android debug builds passed. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261119-NOTIFICATIONS-ENTRY-001 | Notifications | Inspect authenticated entry, unread state, and Back | IN_PROGRESS | Populated English/light tablet list visually inspected and Back verified. Acknowledgment and pagination covered by fixtures. Live writes remain unverified. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+
+| UIUX-20261121-DASHBOARD-HEADING-001 | Dashboard | Remove duplicate phone and tablet heading and banner | VERIFIED_DONE | Two regression widths and synthetic 768px visual inspection verify the bounded presentation change. Tablet rail click discrepancy remains separate. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261121-STUDENT-RECORDS-001 | Academic | Remove unsupported Rank and align the transcript title | VERIFIED_DONE | English tablet and Arabic phone release captures inspected. GPA and credits retained. The localized Transcript title matches its navigation label. Synthetic semester interaction and Back verified. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261121-ACADEMIC-ENTRY-001 | Academic | Inspect registration, attendance, exams and progress | IN_PROGRESS | The synthetic student reached all four guarded views at 768px. Registration was confirmed and locked. Other states and workflows remain open. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+
+| UIUX-20261121-EXAMS-EMPTY-001 | Academic | Describe the empty semester exam agenda accurately | VERIFIED_DONE | Actual English tablet and Arabic phone matched the localized message. Focused 48-test suite passed. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+
+| UIUX-20261121-RECORDS-RTL-001 | Academic | Keep recorded B-plus grade symbols in their stored display order | VERIFIED_DONE | Both 390px Arabic/dark before-and-after captures inspected. 200% RTL widget coverage, analysis and web build passed. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261121-PROFILE-VALIDATION-001 | Profile | Verify required-name validation with isolated student | IN_PROGRESS | Typed input and rendered Save verified at 768px English/light. Required message with zero attempted writes. Successful save, avatar and other layouts remain open. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+
+| UIUX-20261121-INVOICE-DATE-001 | Finance | Separate and localize the due-date label | VERIFIED_DONE | Matching synthetic 768px before and after reviewed. Six focused tests pass. Final Web and Android builds passed. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+
+| UIUX-20261121-OVERDUE-FILTER-001 | Finance | Align the invoice Overdue filter with the summary | VERIFIED_DONE | Matching synthetic tablet captures show the false empty list before and the one counted invoice after. All 38 Enrollment tests, analysis, lint and Web and Android builds passed. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+
+| UIUX-20261121-ADAPTIVE-SEMANTICS-001 | Navigation | Preserve accessible rail and sidebar destinations beside the nested route | VERIFIED_DONE | Chromium verified the 768px pointer and 1280px keyboard actions with semantics active. Named-action regressions and Web and Android builds passed. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261121-STAFF-BACK-001 | Enrollment | Add guarded Back actions for advisor and dean direct-entry routes | VERIFIED_DONE | Chromium verified Back for both synthetic staff direct links and redirects for the synthetic student. All 86 navigation and Enrollment tests passed. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+
+| UIUX-20261121-PROFILE-PHOTO-SHEET-001 | Profile | Fit the photo options sheet to its content | VERIFIED_DONE | Actual 768px before and after inspected. Both photo choices remain visible and Escape dismisses the sheet. Responsive widget cases passed. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+| UIUX-20261121-FINANCE-AMOUNT-001 | Finance | Render the same localized monetary value across invoice and payment screens | VERIFIED_DONE | Fractional values covered by widget tests. Live English tablet and Arabic dark phone views displayed matching localized balances. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+
+| UIUX-20261121-PAYMENT-RTL-BACK-001 | Finance | Mirror Tuition Payment Back in RTL | VERIFIED_DONE | 390px Arabic dark screenshot verifies the mirrored arrow. Chromium Back returned to Dashboard. The combined 94-test run and both builds passed. See docs/audits/ui_ux/2026-11-11/REPORT.md. |
+
+### UI/UX route inventory — 2026-11-19
+
+The nine route modules contain 65 path declarations. The active router uses the Colleges shell declaration and excludes the legacy onboarding duplicate. The three dynamic child paths below are expanded relative to their parents. These source-mapped entries remain subject to the existing guards. A live entry check verifies the named route and scenario only.
+
+| Route source under `lib/core/router/routes/` | Paths | Bounded live evidence or remaining review |
+|---|---|---|
+| `auth_routes.dart` | `/login`, `/forgot-password`, `/guest-registration`, `/access-pending` | Login, recovery entry and guest registration entry inspected. Pending-access and submission flows UNVERIFIED. |
+| `onboarding_routes.dart` | `/`, `/welcome`, `/splash`, `/transition`, `/language-selection`, `/ui-style-selection`, `/theme-selection`, `/colleges-selection` (duplicate declaration), `/staff-rating-detail`, `/submit-rating`, `/department-detail`, `/academic-staff`, `/college-details`, `/college-departments` | Welcome reached after synthetic logout. Onboarding interactions and deep academic or staff flows UNVERIFIED in the current audit. |
+| `primary_routes.dart` | `/feed`, `/conversations`, `/conversations/:conversationId`, `/courses`, `/courses/:courseId`, `/courses/:courseId/:section`, `/university`, `/more`, `/colleges-selection` | Feed, conversation list, Colleges directory, course list, course overview and course Posts inspected. Dashboard guarded entry and revised layout verified on the synthetic tablet. Rail pointer and desktop keyboard activation verified. Most course sections, chat interactions, other role variants and More remain UNVERIFIED. |
+| `feed_routes.dart` | `/create-post` | Composer flow UNVERIFIED in the current audit. |
+| `home_routes.dart` | `/control`, `/dashboard`, `/home`, `/digital-id`, `/college-portal` | First three are compatibility redirects. Digital ID and share-sheet entry inspected. Share actions and College Portal UNVERIFIED. |
+| `academic_routes.dart` | `/grades`, `/transcript`, `/progress`, `/subject-result`, `/specialization-projects`, `/action-plan`, `/schedule`, `/schedule-builder`, `/exam-schedule`, `/attendance`, `/professor-profile`, `/professor-dashboard`, `/manage-tas`, `/manage-groups`, `/professor-chat` | Student timetable controls and professor Schedule Builder entry, tab and validation inspected. Also inspected synthetic Grades, Transcript, Exam Schedule, Attendance, Progress and Action Plan. Verified the Subject Results selector on the synthetic tablet. Other role and authorized write scenarios remain UNVERIFIED. |
+| `enrollment_routes.dart` | `/registration`, `/payment`, `/invoices`, `/advisor-approval`, `/dean-assignment` | Synthetic locked registration view, My Invoices and Tuition Payment entry inspected. Advisor approval and dean assign/remove verified locally with synthetic accounts. Student submissions and payments remain UNVERIFIED. |
+| `settings_routes.dart` | `/settings`, `/my-access`, `/profile`, `/change-password`, `/about`, `/privacy-policy` | Settings language picker, logout and the Profile required-name validation verified for the synthetic student. Valid saves, avatar actions and access-management flows remain UNVERIFIED. |
+| `shared_routes.dart` | `/biometrics`, `/sessions`, `/notifications`, `/forums`, `/support`, `/tutorials` | Notifications entry and Back verified at 768px English/light. Other paths and live notification acknowledgment UNVERIFIED. |
+
+Control and non-route screen candidates remain in `docs/audits/ui_ux/2026-11-11/UI_DISCOVERY.csv`. Runtime status and screenshots are in the [existing audit report](../docs/audits/ui_ux/2026-11-11/REPORT.md).
+
+### Academic workflow cases — 2026-11-24
+
+| Task ID | Status | Scope and evidence |
+| --- | --- | --- |
+| STU-ACTION-PLAN-001 | VERIFIED_DONE | Student-owned readback, empty/error/retry, course label and status localization, RTL Back and grade notation. 115 focused Flutter tests, local API ownership checks and six before/after browser configurations. [Case](../docs/audits/academic_roles/cases/STU-ACTION-PLAN-001.md) |
+| STU-REGISTRATION-001 | VERIFIED_DONE | Eligible regular-student selection, published preview, confirmation and independent-session readback through local Auth/PostgREST and Chromium at 768px. Foreign read and duplicate submission rejected. Freshman eligibility remains open. [Case](../docs/audits/academic_roles/cases/STU-REGISTRATION-001.md) |
+| STU-FRESHMAN-EMPTY-001 | VERIFIED_DONE | Caller-scoped unconfigured registration and localized empty catalog at 390px Arabic dark. Hidden preview and review controls in empty state. [Case](../docs/audits/academic_roles/cases/STU-FRESHMAN-EMPTY-001.md) |
+| STU-FRESHMAN-FIRST-TERM-001 | VERIFIED_DONE | First-term GPA provenance separates official GPA from the existing allocation fallback. Eleven rollback checks, 118 focused Flutter tests and Arabic Chromium before/after. First-term confirmation is tracked separately. [Case](../docs/audits/academic_roles/cases/STU-FRESHMAN-FIRST-TERM-001.md) |
+| STU-FRESHMAN-CONFIRM-001 | VERIFIED_DONE | Before-window denial, full 768px Chromium confirmation, and fresh Auth readback of three scoped course rows. Cross-student read and duplicate submission denied. [Case](../docs/audits/academic_roles/cases/STU-FRESHMAN-CONFIRM-001.md) |
+| ADV-ACTION-PLAN-001 | VERIFIED_DONE | Assigned-only advisor plan read using current college and assignment. Auth revocation, 119 focused Flutter tests, 1,591 SQL assertions, and four Chromium locales. [Case](../docs/audits/academic_roles/cases/ADV-ACTION-PLAN-001.md) |
+| ADV-ACTION-PLAN-WRITE-001 | VERIFIED_DONE | Save the student-visible note for a currently assigned student. Verified UI save and independent student readback in Chromium, concurrent Auth/API requests with one commit and one conflict, 1,609 SQL assertions, focused Flutter checks and Web/Android/Linux builds. [Case](../docs/audits/academic_roles/cases/ADV-ACTION-PLAN-WRITE-001.md) |
+
+
+### Academic file-management delivery cases
+
+| Task ID | Status | Scope and evidence |
+| --- | --- | --- |
+| AFM-IMAGE-PREVIEW-001 | VERIFIED_DONE | Protected PNG viewer verified in Chromium via enrolled-student access, separate Storage denial and account-switch regression. [Case](../docs/audits/academic_roles/cases/AFM-IMAGE-PREVIEW-001.md) |
+| AFM-DRAFT-FOLDERS-001 | VERIFIED_DONE | Private root and nested folders, current scope, audited creation, concurrent idempotency and Chromium reload. [Case](../docs/audits/academic_roles/cases/AFM-DRAFT-FOLDERS-001.md) |
+| AFM-FOLDER-FILE-001 | VERIFIED_DONE | Private PNG/JPEG upload to the selected owned draft folder, verified bytes, bounded retry, atomic receipt and Chromium preview. [Case](../docs/audits/academic_roles/cases/AFM-FOLDER-FILE-001.md) |
+| AFM-FOLDER-MANAGE-001 | VERIFIED_DONE | Owner-scoped rename, move, copy, multi-selection, archive and restore verified in clean SQL, concurrent Auth/API and Flutter Web. [Case](../docs/audits/academic_roles/cases/AFM-FOLDER-MANAGE-001.md) |
+| AFM-PDF-001 | IN_PROGRESS | Private PDF upload and byte-identical download verified in the isolated API, real Chromium at 390×844 and 43 focused Flutter checks. The in-app viewer, native acceptance and hosted rollout remain open. [Case](../docs/audits/academic_roles/cases/AFM-PDF-001.md) |
+| AFM-VIDEO-001 | IN_PROGRESS | Protected H.264 playback, resumable upload and permanent discard verified on isolated Chromium and Supabase. Close/reopen now retains progress in memory. Process restart, abandoned staging cleanup, native playback and additional formats remain open. [Case](../docs/audits/academic_roles/cases/AFM-VIDEO-001.md) |
+| AFM-VIDEO-DISCARD-001 | VERIFIED_DONE | Chromium confirmed permanent discard; six isolated Auth/API scenarios and a clean replay of 104 migrations passed 52 SQL suites and 1,766 assertions. [Case](../docs/audits/academic_roles/cases/AFM-VIDEO-DISCARD-001.md) |
+| AFM-VIDEO-DIALOG-RECOVERY-001 | IN_PROGRESS | Reopen, resume from the acknowledged offset, discard, account isolation and a lost Storage acknowledgement passed 37 focused tests. Full Flutter rerun passed 1,176 tests. Live verification awaits the isolated backend. [Evidence](../docs/audits/implementation_phases/PHASE_04_VIDEO_RECOVERY.md#dialog-recovery-2026-11-28) |
+| AFM-VIDEO-CLEANUP-001 | IN_PROGRESS | Persistent bounded sweep and finalizer lock verified in the isolated backend: 105 migrations, 1,779 SQL assertions, 16 Deno runtime tests and four live Storage cases. Timed cleanup verified locally. The backend is synced to GitHub; hosted upgrade, deployment and incomplete TUS chunk cleanup remain open. [Evidence](../docs/audits/implementation_phases/PHASE_04_VIDEO_RECOVERY.md#phase-04--2026-11-28) |
+| AFM-VIDEO-RESTART-001 | IN_PROGRESS | Scope-bound checkpoint, original-file reselection and digest validation implemented. Chromium reload finalized one draft through the isolated API. Focused tests and Web/Android builds passed; native restart and hosted delivery remain open. [Evidence](../docs/audits/implementation_phases/PHASE_04_VIDEO_RECOVERY.md#phase-04--2026-11-28) |
+| AFM-FILE-FORMATS-001 | IN_PROGRESS | Private TXT, CSV, Markdown and still WebP verified locally. WebP passed real isolated Auth/Storage and Chromium upload, preview and byte-identical download. Hosted and native acceptance and additional formats remain open. [Text draft case](../docs/audits/academic_roles/cases/AFM-TEXT-DRAFT-001.md) · [WebP case](../docs/audits/academic_roles/cases/AFM-WEBP-DRAFT-001.md) · [Compact file rows](../docs/audits/academic_roles/cases/QA-19-DRAFT-FILE-ROWS-001.md) |
+| AFM-DRAFT-PUBLICATION-001 | SUPERSEDED | FIX-001 replaces the separate material publication workflow with direct, authorized visibility. Preserve prior evidence and current private access during transition. |
+
+## 20-phase implementation execution — 2026-11-27
+| Scope | Status | Evidence |
+| --- | --- | --- |
+| Phase 01 local recovery | PARTIALLY_IMPLEMENTED | Verified source restoration and isolated 103-migration replay. Hosted restore point unverified. [Phase](../docs/audits/implementation_phases/PHASE_01_REPOSITORY_PROTECTION.md) |
+| QA-02-OUTBOX-RETRY-CLOCK-001 | VERIFIED_DONE | Seven tests passed against the exact proposed Git slice. Private branch confirmed commit `4f9d5ce75038e39efa0295aca7d95dd4e1e8e4b3`; no backend change required. [Case](../docs/audits/academic_roles/cases/QA-02-OUTBOX-RETRY-CLOCK-001.md) |
+| Hosted reconciliation | IN_PROGRESS | Readback found 70 hosted migration records, 50 tracked source hashes, two active Edge Functions, private draft buckets and 21 inactive institutional decisions. Do not replay existing changes. Hosted authenticated upload/download and scheduled video cleanup remain unverified. [Report](../docs/audits/implementation_phases/HORUS_HOSTED_RECONCILIATION_2026-11-29.md) |
+| Phase 03 reconciliation | IN_PROGRESS | Corrected audited source count to 16 feature directories, matching all 16 SOURCE-MODULE records. [Phase](../docs/audits/implementation_phases/PHASE_03_REQUIREMENT_RECONCILIATION.md) |
 
 ### Phase 04 — scheduled video cleanup delivery, 2026-11-28
 
@@ -8615,7 +9406,6 @@ Remote verification checkpoint: run 41346205023 passed Repository Validation, We
 | AFM-PDF-WEB-PREVIEW-001 | VERIFIED_DONE | Private internal Flutter Web viewer verified in Chromium at 320, 768 and 1440 px with signed download, page controls, zoom, fit and text search. 824 Flutter checks passed. GitHub run `46193114338` passed. Native preview is tracked separately. [Case](../docs/audits/academic_roles/cases/AFM-PDF-001.md) |
 | AFM-PDF-NATIVE-ANDROID-001 | IN_PROGRESS | Isolated Android renderer and Flutter bridge implemented in a local candidate. Kotlin compilation and 13 focused Flutter tests passed. A local Android debug APK built and its signature verified. The emulator still fails before boot and device acceptance remains open. [Case](../docs/audits/academic_roles/cases/AFM-PDF-001.md) |
 | AFM-PDF-NATIVE-LINUX-001 | IN_PROGRESS | Actual Fedora 44 acceptance passed with signature-verified, pinned Poppler and real local Auth/Storage. 11 focused tests and Chromium PDF regression passed. Branch and CI verification follow. Other native platforms are separate. [Case](../docs/audits/academic_roles/cases/AFM-PDF-001.md) |
-| AFM-FILE-FORMATS-001 | IN_PROGRESS | Private TXT, CSV, Markdown and still WebP verified locally. WebP passed real isolated Auth/Storage and Chromium upload, preview and byte-identical download. Hosted and native acceptance and additional formats remain open. [Text draft case](../docs/audits/academic_roles/cases/AFM-TEXT-DRAFT-001.md) · [WebP case](../docs/audits/academic_roles/cases/AFM-WEBP-DRAFT-001.md) · [Compact file rows](../docs/audits/academic_roles/cases/QA-19-DRAFT-FILE-ROWS-001.md) |
 | AFM-TEXT-DRAFT-001 | IN_PROGRESS | Local Web acceptance passed with 833 Flutter tests, 1,240 SQL assertions after aligning the exact Storage allowlist, three Chromium widths and byte-identical private downloads. Web, Android and Linux builds passed. GitHub CI, native interaction and hosted delivery are tracked independently. [Case](../docs/audits/academic_roles/cases/AFM-TEXT-DRAFT-001.md) |
 | AFM-VIDEO-TUS-TERMINATION-001 | VERIFIED_DONE | Explicit discard terminates the known incomplete TUS upload before closing its reservation. Chromium verified 204/200/404, and 816 Flutter tests passed. Automatic expiry and native restart remain tracked separately. [Case](../docs/audits/academic_roles/cases/AFM-VIDEO-TUS-TERMINATION-001.md) |
 | AFM-VIDEO-TUS-RECOVERY-001 | VERIFIED_DONE | Storage discarded an unavailable partial transfer on an isolated fixture. After reloading, Chromium verified one replacement at byte zero and one ready private video. 819 Flutter tests passed. Native restart and automatic S3 expiry are separate. [Case](../docs/audits/academic_roles/cases/AFM-VIDEO-TUS-RECOVERY-001.md) |
@@ -8624,7 +9414,6 @@ Remote verification checkpoint: run 41346205023 passed Repository Validation, We
 | QA-02-STARTUP-DEEP-LINK-001 | VERIFIED_DONE | Chromium and GitHub browser integration retained the protected conversation. Full GitHub gate passed at 98975b4 (run 46239178494, 834 Flutter tests, three skipped). The hydration fixture was also verified against both local and branch AuthState shapes. [Case](../docs/audits/academic_roles/cases/QA-02-STARTUP-DEEP-LINK-001.md) |
 | QA-19-SHARED-BUTTON-STATE-001 | VERIFIED_DONE | Chromium sign-in passed at five widths and in all four locales. Full CI passed at 254af2c (run 46240147735, 838 Flutter tests, 1,240 SQL assertions, 29 Auth/API checks). Native builds passed. [Evidence](../docs/audits/ui_ux/2026-11-29/SHARED_ENTRY_ACTIONS.md) |
 | QA-19-TA-ASSIGNMENT-001 | IN_PROGRESS | Locally verified with 99 focused checks, a complete 1,208-test worktree run (3 skipped), Web build and real Chromium navigation plus one persisted course-scoped assignment on isolated Supabase. Unauthorized TA received HTTP 403. Exact GitHub run passed 846 Flutter tests (3 skipped), 1,240 SQL assertions, 29 Auth/API scenarios and Web/Android compilation. GitHub artifact quota blocked the mandatory verification gate. [Case](../docs/audits/academic_roles/cases/QA-19-TA-ASSIGNMENT-001.md) |
-| Hosted reconciliation | IN_PROGRESS | Readback found 70 hosted migration records, 50 tracked source hashes, two active Edge Functions, private draft buckets and 21 inactive institutional decisions. Do not replay existing changes. Hosted authenticated upload/download and scheduled video cleanup remain unverified. [Report](../docs/audits/implementation_phases/HORUS_HOSTED_RECONCILIATION_2026-11-29.md) |
 
 ### GitHub verification — browser video picker, 2026-11-28
 
@@ -8632,24 +9421,19 @@ Remote verification checkpoint: run 41346205023 passed Repository Validation, We
 | --- | --- | --- |
 | QA-02-CHAT-VIDEO-PICKER-001 | IN_PROGRESS | The full GitHub run failed waiting for the picker. The exact source replayed in real Chromium: the stable, enabled Video action opened the native file chooser and the selected MP4 played. Full remote integration rerun pending. [Case](../docs/audits/academic_roles/cases/QA-02-CHAT-VIDEO-PICKER-001.md) |
 
-### Verified SDK delivery prerequisite, 2026-11-28
-
-| Task ID | Status | Scope and evidence |
-| --- | --- | --- |
-| ARCH-MODULE-AUTH-SDK-SESSION-RACE-001 | VERIFIED_DONE | Owner-approved Supabase Flutter 2.18.3 and GoTrue 2.27.3 passed 22 focused checks and the real isolated Auth identity-ownership contract on the branch candidate. Local and remote release states are tracked separately. [Case](../docs/audits/academic_roles/cases/AUTH-SDK-DELIVERY.md) |
-
 ### Critical academic workflow repair
 
 | ID | Status | Scope |
 | --- | --- | --- |
-| FIX-001 | IN_PROGRESS | All four direct material audiences and legacy compatibility passed 226 SQL assertions. Live Auth, nested folder creation, verified byte upload, immediate student visibility, private download, and denied unrelated/public access passed locally. UI cutover, legacy checks, and hosted delivery remain open. Student reader passed Chromium at 320/768/1440px, including private previews and byte-identical download. Staff audience creation passed desktop and 320px Arabic Chromium, all four live audience checks, 48 focused Flutter tests and 240 SQL assertions. Direct upload passed Chromium with validated TXT, immediate student preview, excluded peer and byte-exact download. The two compatible audience migrations are deployed on primary Supabase after the exact green CI run. Hosted ACL and anonymous denial verified. Direct file rename passed Chromium and SQL; display-title migration deployed and access guards verified after green exact CI. File archive and restore passed real Chromium, 51 focused tests and 244 SQL assertions. Same-audience file move and copy passed Chromium, 52 focused tests and 42 scoped SQL assertions. Direct PDF upload, two-page in-app rendering and exact download passed Chromium. Folder rename and same-audience nested move/copy passed Chromium. Owner-only legacy browsing and explicit audience assignment passed Chromium, 60 focused tests and 259 SQL assertions; legacy transition deployed after green CI. Folder archive, restore and authorized logical file deletion passed Chromium, 62 focused tests and 268 SQL assertions. Deletion deployed after green CI and hosted ACL verified. Buffered-file replacement passed real Chromium, 78 focused Flutter tests and 269 SQL assertions. Verified replacement schema deployed as hosted migration `20261201024700` after exact green CI. Private grants, forced RLS, and the finalization trigger were verified on the primary database. Direct folder and file search, sorting and type filtering passed Chromium at 320/768/1024px, the 44-test active course workspace suite, and 86 isolated SQL assertions. Video replacement and resume after browser reload passed in isolated Chromium. 59 focused Flutter tests passed in the active checkout. Owner-only version history passed 49 active Flutter tests, 25 branch Flutter tests, 18 isolated replacement/history assertions, and authenticated Chromium. Retired the legacy Draft folders button. Direct creation and explicit private-content scoping passed authenticated Chromium at 320/768/1440px and 55 active Flutter tests. Hosted search and version history installed as `20261201084120` and `20261201084200` after green exact CI with 870 Flutter tests, 3 skips, and 1,342 SQL assertions. All five definition hashes and ACLs matched isolated verification. Four isolated authenticated upload/download audience scenarios passed. [Cutover CI](https://github.com/AXE-Hex/Horus/actions/runs/46609567516) also passed. Native recovery, hosted synthetic acceptance, and application release remain open. [Case](../docs/audits/academic_roles/cases/FIX-001.md) |
-| FIX-002 | NOT_STARTED | Isolate faculty timetables and enforce verified Dean appointments and bounded timetable delegation. |
-| FIX-003 | IN_PROGRESS | Course-scoped assignment passed 848 Flutter tests (3 skipped), 110 SQL assertions, Chromium, and six competing requests. Source synchronized at `2e33341`. GitHub run `46329540384` started. Hosted readback found course uniqueness and the newer assign/revoke contracts. The branch ensure RPC is absent. The additive compatibility RPC passed 112 isolated SQL assertions, authenticated Chromium, and six competing requests against the hosted constraint name. Hosted compatibility deployed as `20261201131039` after green exact CI. ACL, RLS, and definition readback matched. Section and lab responsibilities, editing, and transfer remain open. Course-scoped reads removed unrelated profile requests. 45 active and 44 branch Flutter tests passed, plus Chromium. Faculty-scoped picker and single-course removal passed Chromium; hosted signed-user acceptance and remaining responsibility workflows remain open. [Case](../docs/audits/academic_roles/cases/FIX-003.md) |
+| FIX-001 | IN_PROGRESS | All four direct material audiences and legacy compatibility passed 226 SQL assertions. Live Auth, nested folder creation, verified byte upload, immediate student visibility, private download, and denied unrelated/public access passed locally. Backend revision `f9842b4` synchronized. UI cutover and legacy-client acceptance remain open. Student reader passed Chromium at 320/768/1440px, including private previews and byte-identical download. Staff audience creation passed desktop and 320px Arabic Chromium, all four live audience checks, 48 focused Flutter tests and 240 SQL assertions. Direct upload passed Chromium with validated TXT, immediate student preview, excluded peer and byte-exact download. The two compatible audience migrations are deployed on primary Supabase after the exact green CI run. Hosted ACL and anonymous denial verified. Direct file rename passed Chromium and SQL; display-title migration deployed and access guards verified after green exact CI. File archive and restore passed real Chromium, 51 focused tests and 244 SQL assertions. Same-audience file move and copy passed Chromium, 52 focused tests and 42 scoped SQL assertions. Direct PDF upload, two-page in-app rendering and exact download passed Chromium. Folder rename and same-audience nested move/copy passed Chromium. Owner-only legacy browsing and explicit audience assignment passed Chromium, 60 focused tests and 259 SQL assertions; legacy transition deployed after green CI. Folder archive, restore and authorized logical file deletion passed Chromium, 62 focused tests and 268 SQL assertions. Deletion deployed after green CI and hosted ACL verified. Buffered-file replacement passed real Chromium, 78 focused Flutter tests and 269 SQL assertions. Verified replacement schema deployed as hosted migration `20261201024700` after exact green CI. Private grants, forced RLS, and the finalization trigger were verified on the primary database. Direct folder and file search, sorting and type filtering passed Chromium at 320/768/1024px, the 44-test active course workspace suite, and 86 isolated SQL assertions. Video replacement and resume after browser reload passed in isolated Chromium. 59 focused Flutter tests passed in the active checkout. Owner-only version history passed 49 active Flutter tests, 25 branch Flutter tests, 18 isolated replacement/history assertions, and authenticated Chromium. Retired the legacy Draft folders button. Direct creation and explicit private-content scoping passed authenticated Chromium at 320/768/1440px and 55 active Flutter tests. Hosted search and version history installed as `20261201084120` and `20261201084200` after green exact CI with 870 Flutter tests, 3 skips, and 1,342 SQL assertions. All five definition hashes and ACLs matched isolated verification. Four isolated authenticated upload/download audience scenarios passed. [Cutover CI](https://github.com/AXE-Hex/Horus/actions/runs/46609567516) also passed. Native recovery, hosted synthetic acceptance, and application release remain open. [Case](../docs/audits/academic_roles/cases/FIX-001.md) |
+| FIX-002 | NOT_STARTED | The existing Schedule Builder uses the legacy role-based scope helper. Implement faculty isolation and bounded delegation. Activation requires verified Dean appointment evidence. |
+| FIX-003 | IN_PROGRESS | Course-scoped assignment passed 848 Flutter tests (3 skipped), 110 SQL assertions, Chromium, and six competing requests. Source synchronized at `2e33341`. GitHub run `46329540384` compiled Web, then its required artifact upload hit the quota. Hosted readback found course uniqueness and the newer assign/revoke contracts. The branch ensure RPC is absent. The additive compatibility RPC passed 112 isolated SQL assertions, authenticated Chromium, and six competing requests against the hosted constraint name. Hosted compatibility deployed as `20261201131039` after green exact CI. ACL, RLS, and definition readback matched. Section and lab responsibilities, editing, and transfer remain open. Course-scoped reads removed unrelated profile requests. 45 active and 44 branch Flutter tests passed, plus Chromium. Faculty-scoped picker and single-course removal passed Chromium; hosted signed-user acceptance and remaining responsibility workflows remain open. [Case](../docs/audits/academic_roles/cases/FIX-003.md) |
 | FIX-004 | NOT_STARTED | Add student, group and section responsibility assignments with exact data access enforcement. |
 | FIX-005 | NOT_STARTED | Repair upload, preview, recovery and revision workflows together with authorized timetable editing. |
 | FIX-006 | NOT_STARTED | Complete authorized catalog and term-offering administration with protected historical relationships. |
 | FIX-007 | IN_PROGRESS | Registration selection and review use server-advertised credit limits, including 9–18 for first-year students. Incomplete policies block confirmation. Four Chromium scenarios, 32 active and 29 branch Flutter checks, and 125 isolated PostgreSQL assertions passed. The hosted read-only contract already provides both bounds. Pending payment, an expired hold, and actual registration render as distinct outcomes. The outcome change passed 65 active and 35 branch Flutter tests and three isolated Chromium cases. [Credit-limit CI](https://github.com/AXE-Hex/Horus/actions/runs/46657299516). Tuition status now survives Chromium reload using the existing owner-scoped RPC. Five isolated Auth/API cases and two Chromium acceptance cases passed, with 71 active and 48 branch Flutter checks. General and priority opening windows now follow the server flag and show local dates with times. 73 active and 50 branch Flutter tests and two isolated Chromium views passed. Hosted contract uses a first-attempt fall exception and has a separate AI summer policy. Server-rejected credit selections show the validated limit and safe fallback copy. 76 active and 53 branch Flutter tests passed, plus two isolated Chromium rejection views. Full-year policy reconciliation, hosted signed-student and native acceptance remain open. [Case](../docs/audits/academic_roles/cases/FIX-007.md) |
 | FIX-008 | NOT_STARTED | Complete faculty and department specialization project administration under verified appointments. |
+
 
 ## Application restructuring — 2026-12-01
 

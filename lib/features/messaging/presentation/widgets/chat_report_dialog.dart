@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/features/messaging/data/repositories/conversation_repository.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
@@ -19,7 +20,12 @@ class _ChatReportDialogState extends ConsumerState<ChatReportDialog> {
   String? _reason;
   bool _sending = false;
   bool _failed = false;
-  AuthState? _identity;
+  AuthenticatedUiScope? _ownerScope;
+
+  bool _ownsScope(AuthenticatedUiScope scope) =>
+      mounted &&
+      _ownerScope == scope &&
+      ref.read(authenticatedUiScopeProvider) == scope;
 
   @override
   void dispose() {
@@ -30,10 +36,14 @@ class _ChatReportDialogState extends ConsumerState<ChatReportDialog> {
   Future<void> _submit() async {
     if (_reason == null || _sending) return;
     final actor = ref.read(authControllerProvider);
+    final scope = ref.read(authenticatedUiScopeProvider);
     if (!actor.isReady ||
-        !actor.hasPermission(RolePermission.accessMessaging)) {
+        !actor.hasPermission(RolePermission.accessMessaging) ||
+        !_ownsScope(scope)) {
       return;
     }
+    final dialogRoute = ModalRoute.of(context);
+    final navigator = Navigator.of(context);
     setState(() {
       _sending = true;
       _failed = false;
@@ -47,15 +57,22 @@ class _ChatReportDialogState extends ConsumerState<ChatReportDialog> {
             notes: _notes.text.trim(),
             operationId: _operationId,
           );
-      if (mounted && identical(ref.read(authControllerProvider), actor)) {
-        Navigator.pop(context, true);
+      if (_ownsScope(scope) &&
+          navigator.mounted &&
+          dialogRoute != null &&
+          dialogRoute.isActive) {
+        if (dialogRoute.isCurrent) {
+          navigator.pop(true);
+        } else {
+          navigator.removeRoute(dialogRoute, true);
+        }
       }
     } catch (_) {
-      if (mounted && identical(ref.read(authControllerProvider), actor)) {
+      if (_ownsScope(scope)) {
         setState(() => _failed = true);
       }
     } finally {
-      if (mounted && identical(ref.read(authControllerProvider), actor)) {
+      if (_ownsScope(scope)) {
         setState(() => _sending = false);
       }
     }
@@ -64,8 +81,9 @@ class _ChatReportDialogState extends ConsumerState<ChatReportDialog> {
   @override
   Widget build(BuildContext context) {
     final auth = ref.watch(authControllerProvider);
-    _identity ??= auth;
-    if (!identical(_identity, auth)) {
+    final scope = ref.watch(authenticatedUiScopeProvider);
+    _ownerScope ??= scope;
+    if (_ownerScope != scope) {
       _notes.clear();
       _reason = null;
       return AlertDialog(
@@ -92,6 +110,8 @@ class _ChatReportDialogState extends ConsumerState<ChatReportDialog> {
               Text(t.messaging.report_privacy),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
+                initialValue: _reason,
+                isExpanded: true,
                 decoration: InputDecoration(
                   labelText: t.messaging.report_reason,
                 ),

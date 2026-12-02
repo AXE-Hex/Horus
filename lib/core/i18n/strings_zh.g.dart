@@ -81,6 +81,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsAcademicCatalogZh academic_catalog = _TranslationsAcademicCatalogZh._(_root);
 	@override late final _TranslationsResourceErrorsZh resource_errors = _TranslationsResourceErrorsZh._(_root);
 	@override late final _TranslationsRegistrationFailuresZh registration_failures = _TranslationsRegistrationFailuresZh._(_root);
+	@override late final _TranslationsAccessZh access = _TranslationsAccessZh._(_root);
 }
 
 // Path: common
@@ -359,7 +360,7 @@ class _TranslationsGradesZh extends TranslationsGradesEn {
 	@override String get letter_grade => '等第';
 	@override String get gpa => '学期 GPA';
 	@override String get cumulative_gpa => '累积绩点';
-	@override String get credits => '制作人员';
+	@override String get credits => '学分';
 	@override String get summary => '成绩总结';
 }
 
@@ -391,6 +392,7 @@ class _TranslationsActionPlanZh extends TranslationsActionPlanEn {
 	@override String get year_2 => '大二';
 	@override String get year_3 => '大三';
 	@override String get year_4 => '大四';
+	@override late final _TranslationsActionPlanStatusZh status = _TranslationsActionPlanStatusZh._(_root);
 }
 
 // Path: courses
@@ -415,6 +417,30 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
+	@override String get course_day => '课程日';
+	@override String get scheduled_session => '排定课次';
+	@override String get choose_session => '选择排定课次';
+	@override String get message_session_professor => '联系本次课程的教师';
+	@override String get no_sessions => '你在这一天没有被分配课次。';
+	@override String get session_time_zone => '时间以开罗当地时间显示。';
+	@override String get session_not_started => '课次开始后可登记考勤。';
+	@override String get overview => '概览';
+	@override String get posts => '帖子与公告';
+	@override String get materials => '课程资料';
+	@override String get assignments => '作业';
+	@override String get attendance => '出勤';
+	@override String get grades => '成绩';
+	@override String get schedule => '课程安排';
+	@override String get exams => '课程考试';
+	@override String get people => '人员';
+	@override String get groups => '小组与班级';
+	@override String get not_available => '此课程区域在当前版本中不可用。';
+	@override String get access_denied => '课程不可用，或您没有访问权限。';
+	@override String get no_announcements => '此课程暂无公告。';
+	@override String get no_materials => '此课程暂无资料。';
+	@override String get no_schedule => '本学期没有安排课程会议。';
+	@override String get no_exams => '本学期没有安排课程考试。';
+	@override String get upload_material => '上传资料';
 	@override String get draft_folders => '草稿文件夹';
 	@override String get new_folder => '新建文件夹';
 	@override String get material_audience => '受众';
@@ -485,12 +511,12 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get draft_sort_recent => '最近更新';
 	@override String get draft_sort_title => '标题';
 	@override String get draft_search_empty => '没有匹配的草稿文件';
-	@override String get draft_search_folders => '查找草稿文件夹';
-	@override String get draft_folder_search_empty => '没有匹配的草稿文件夹';
-	@override String get draft_sort_created => '创建日期';
-	@override String get draft_sort_modified => '修改日期';
-	@override String get draft_sort_size => '文件大小';
 	@override String get draft_sort_type => '文件类型';
+	@override String get draft_sort_size => '文件大小';
+	@override String get draft_sort_modified => '修改日期';
+	@override String get draft_sort_created => '创建日期';
+	@override String get draft_folder_search_empty => '没有匹配的草稿文件夹';
+	@override String get draft_search_folders => '查找草稿文件夹';
 	@override String get upload_draft_pdf => '上传 PDF 草稿';
 	@override String get upload_draft_text => '上传文本文档';
 	@override String get choose_draft_text => '选择 TXT、CSV 或 Markdown';
@@ -507,6 +533,16 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get draft_image_size_error => '请选择不超过 5 MB 的非空图片。';
 	@override String get draft_image_format_error => '请选择有效的 PNG、JPEG 或静态 WebP 图像。';
 	@override String get folder_save_failed => '无法创建文件夹。请检查名称后重试。';
+	@override String get legacy_scope_notice => '这些现有管理页面使用您的教学档案范围，尚未按此课程筛选记录。';
+	@override String get registered_section => '我已注册的小组和班级';
+	@override String get exam_midterm => '期中考试';
+	@override String get exam_final => '期末考试';
+	@override String get exam_quiz => '测验';
+	@override String get exam_makeup => '补考';
+	@override String get exam_unknown => '考试';
+	@override String get no_courses => '目前没有可用于您账户的课程。';
+	@override late final _TranslationsCourseWorkspaceS2GradesZh s2_grades = _TranslationsCourseWorkspaceS2GradesZh._(_root);
+	@override String get open_material => '打开文件';
 	@override String get preview_image => '预览图片';
 	@override String get preview_pdf => '预览 PDF';
 	@override String get pdf_preview_error => '无法打开此 PDF。';
@@ -522,33 +558,6 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get preview_video => '预览视频';
 	@override String get video_volume => '视频音量';
 	@override String get video_exit_fullscreen => '退出全屏';
-	@override String get overview => '概览';
-	@override String get posts => '帖子与公告';
-	@override String get materials => '课程资料';
-	@override String get assignments => '作业';
-	@override String get attendance => '出勤';
-	@override String get grades => '成绩';
-	@override String get schedule => '课程安排';
-	@override String get exams => '课程考试';
-	@override String get people => '人员';
-	@override String get groups => '小组与班级';
-	@override String get not_available => '此课程区域在当前版本中不可用。';
-	@override String get access_denied => '课程不可用，或您没有访问权限。';
-	@override String get no_announcements => '此课程暂无公告。';
-	@override String get no_materials => '此课程暂无资料。';
-	@override String get no_schedule => '本学期没有安排课程会议。';
-	@override String get no_exams => '本学期没有安排课程考试。';
-	@override String get upload_material => '上传资料';
-	@override String get legacy_scope_notice => '这些现有管理页面使用您的教学档案范围，尚未按此课程筛选记录。';
-	@override String get registered_section => '我已注册的小组和班级';
-	@override String get exam_midterm => '期中考试';
-	@override String get exam_final => '期末考试';
-	@override String get exam_quiz => '测验';
-	@override String get exam_makeup => '补考';
-	@override String get exam_unknown => '考试';
-	@override String get no_courses => '目前没有可用于您账户的课程。';
-	@override late final _TranslationsCourseWorkspaceS2GradesZh s2_grades = _TranslationsCourseWorkspaceS2GradesZh._(_root);
-	@override String get open_material => '打开文件';
 	@override String get download_material => '下载文件';
 	@override String get file_action_failed => '无法打开或下载此文件。请重试。';
 }
@@ -779,6 +788,7 @@ class _TranslationsFeedZh extends TranslationsFeedEn {
 	@override String get like => '点赞';
 	@override String get comment => '评论';
 	@override String get comments => '条评论';
+	@override String commentCount({required Object count}) => '评论：${count} 条';
 	@override String get shareUnavailable => '暂不支持分享';
 	@override String get nonAuthorOptionsUnavailable => '此动态的更多选项暂不可用。';
 	@override String get share => '分享';
@@ -897,7 +907,6 @@ class _TranslationsAcademicZh extends TranslationsAcademicEn {
 	@override String get major_requirements => '主要要求';
 	@override String get completed => '完全的';
 	@override String get remaining => '其余的';
-	@override String get transcript_title => '学术成绩单';
 	@override String get grades_title => '成绩';
 	@override String get courses_title => '我的课程';
 	@override String get electives => '选修课';
@@ -933,7 +942,7 @@ class _TranslationsAcademicZh extends TranslationsAcademicEn {
 	@override String get semester_grades => '学期成绩';
 	@override String get grade_summary => '成绩总结';
 	@override String get gpa => '平均绩点';
-	@override String get credits => '制作人员';
+	@override String get credits => '学分';
 	@override String get kFinal => '期末考试';
 	@override String get practical => '实际的';
 	@override String get total => '全部的';
@@ -995,7 +1004,7 @@ class _TranslationsAcademicZh extends TranslationsAcademicEn {
 	@override String get comp_organization => '计算机组织';
 	@override String get computer_programming => '计算机编程';
 	@override String get course_management => '课程管理';
-	@override String get credits_1 => '制作人员';
+	@override String get credits_1 => '学分';
 	@override String get coursework => '课程作业';
 	@override String get cs402_artificial_intelligence => 'CS402 人工智能';
 	@override String get cs410_computer_vision => 'CS410 计算机视觉';
@@ -1041,7 +1050,7 @@ class _TranslationsAcademicZh extends TranslationsAcademicEn {
 	@override String get next_exam_in => '下次考试时间';
 	@override String get network_security => '网络安全';
 	@override String get no_available_tas_currently => '目前没有可用的助教';
-	@override String get no_exams_on_this_day => '这一天没有考试';
+	@override String get no_exams_scheduled => '本学期没有安排考试。';
 	@override String get midterm_exam => '期中考试';
 	@override String get mins => '分钟';
 	@override String get mathematics => '数学';
@@ -1088,6 +1097,7 @@ class _TranslationsAcademicZh extends TranslationsAcademicEn {
 	@override String get reviews_unavailable_description => '教职员工评价功能暂未启用，未提交任何评价。';
 	@override String get select_file => '选择文件';
 	@override String get upload_file_size_error => '请选择不超过50 MB的非空文件。';
+	@override String get upload_file_type_error => '不支持此文件类型。请选择其他文件。';
 }
 
 // Path: enrollment
@@ -1113,7 +1123,7 @@ class _TranslationsEnrollmentZh extends TranslationsEnrollmentEn {
 	@override String get college => '大学';
 	@override String get department => '部门';
 	@override String get semester => '学期';
-	@override String get credits => '制作人员';
+	@override String get credits => '学分';
 	@override String get group => '团体';
 	@override String get section => '部分';
 	@override String get status => '地位';
@@ -1177,7 +1187,7 @@ class _TranslationsEnrollmentZh extends TranslationsEnrollmentEn {
 	@override String get failed_to_load_invoices => '加载发票失败';
 	@override String get exam_fee => '考试费';
 	@override String get error_loading_summary => '加载摘要时出错';
-	@override String get due => '到期的';
+	@override String invoice_due_date({required Object date}) => '到期日：${date}';
 	@override String get financial_portal => '金融门户';
 	@override String get awaiting_advisor_review => '等待顾问审核';
 	@override String get choose_schedules => '选择时间表';
@@ -1195,6 +1205,9 @@ class _TranslationsEnrollmentZh extends TranslationsEnrollmentEn {
 	@override String get no_requests_found => '未找到请求';
 	@override String get no_schedules_available_for_thi => '该课程没有可用的时间表';
 	@override String get notes_optional => '注释（可选）';
+	@override String get edit_plan_note => '编辑学习计划备注';
+	@override String get plan_note_visibility => '学生可在自己的学习计划中看到这条备注。';
+	@override String get assigned_students => '已分配的学生';
 	@override String get no_students_found => '没有找到学生';
 	@override String get overdue => '逾期';
 	@override String get refunded => '已退款';
@@ -1208,6 +1221,7 @@ class _TranslationsEnrollmentZh extends TranslationsEnrollmentEn {
 	@override String get pending_review => '待审核';
 	@override String get registration_requests => '注册请求';
 	@override String get request_rejected => '请求被拒绝';
+	@override String request_reviewed_at({required Object value}) => '审核时间：${value}';
 	@override String get remaining => '其余的';
 	@override String get reregister => '重新注册';
 	@override String get requested_courses => '要求的课程';
@@ -1336,7 +1350,7 @@ class _TranslationsStudentsZh extends TranslationsStudentsEn {
 	@override String get student_id => '学生证';
 	@override String get digital_id_title => '数字身份证';
 	@override String get level => '等级';
-	@override String get credits => '制作人员';
+	@override String get credits => '学分';
 	@override String get verified => '已验证';
 	@override String get university => '荷鲁斯大学';
 	@override String get download_id => '下载ID';
@@ -1375,7 +1389,7 @@ class _TranslationsStudentsZh extends TranslationsStudentsEn {
 	@override String get view_full_schedule => '查看完整时间表';
 	@override String get quick_stats => '快速统计';
 	@override String get gpa_label => '平均绩点';
-	@override String get credits_label => '制作人员';
+	@override String get credits_label => '学分';
 	@override String get level_label => '等级';
 	@override String get all => '全部';
 	@override String get upcoming_exams => '即将举行的考试';
@@ -1639,7 +1653,7 @@ class _TranslationsExtractedZh extends TranslationsExtractedEn {
 	@override String get manage_courses => 'Manage Courses';
 	@override String get manage_schedules => 'Manage Schedules';
 	@override String get approve_enrollments => 'Approve Enrollments';
-	@override String get announcements => 'Announcements';
+	@override String get announcements => '公告';
 	@override String get manage_enrollments => 'Manage Enrollments';
 	@override String get academic_advising => 'Academic Advising';
 	@override String get manage_library => 'Manage Library';
@@ -1695,7 +1709,9 @@ class _TranslationsMessagingZh extends TranslationsMessagingEn {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsMessagingWorkspaceZh workspace = _TranslationsMessagingWorkspaceZh._(_root);
+	@override String get gifs => '动图';
+	@override String get voice_call => '语音通话';
+	@override String get video_call => '视频通话';
 	@override String get title => '聊天';
 	@override String get no_conversations => '你的对话会显示在这里。';
 	@override String get unavailable => '此对话不可用，或你已不再是成员。';
@@ -1787,6 +1803,7 @@ class _TranslationsMessagingZh extends TranslationsMessagingEn {
 	@override String get outbox_empty => '没有待发送消息';
 	@override late final _TranslationsMessagingPresenceZh presence = _TranslationsMessagingPresenceZh._(_root);
 	@override late final _TranslationsMessagingMediaZh media = _TranslationsMessagingMediaZh._(_root);
+	@override late final _TranslationsMessagingWorkspaceZh workspace = _TranslationsMessagingWorkspaceZh._(_root);
 }
 
 // Path: glass_ui
@@ -1952,6 +1969,84 @@ class _TranslationsRegistrationFailuresZh extends TranslationsRegistrationFailur
 	@override String get conflict => '注册信息已更改。请刷新并检查您的选择。';
 	@override String get network => '请检查连接后重试。';
 	@override String get unknown => '无法完成注册。请重试。';
+}
+
+// Path: access
+class _TranslationsAccessZh extends TranslationsAccessEn {
+	_TranslationsAccessZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get permission_requests => '权限申请';
+	@override String get permission_requests_empty => '你没有权限申请。';
+	@override String get permission_request_draft => '草稿';
+	@override String get permission_request_submitted => '已提交';
+	@override String get permission_request_withdrawn => '已撤回';
+	@override String get permission_request_expired => '已过期';
+	@override String role_parent_add_for({required Object role}) => '将 ${role} 添加为父角色';
+	@override String role_parent_remove_for({required Object role}) => '移除父角色 ${role}';
+	@override String get role_hierarchy => '角色继承';
+	@override String get role_parent_empty => '此权限域中没有符合条件的父角色。';
+	@override String get role_parent_inherited => '已继承';
+	@override String get role_parent_add => '添加父角色';
+	@override String get role_parent_remove => '移除父角色';
+	@override String get role_catalog => '角色目录';
+	@override String get role_catalog_empty => '此权限域中没有角色定义。';
+	@override String get role_catalog_next => '下一页';
+	@override String get role_catalog_previous => '上一页';
+	@override String get role_catalog_active => '启用';
+	@override String get role_catalog_inactive => '停用';
+	@override String get transfer_title => '平台所有权转让';
+	@override String get transfer_request => '请求转让';
+	@override String get transfer_accept => '接受所有权';
+	@override String get transfer_cancel => '取消转让';
+	@override String get transfer_request_description => '请输入预定接收者已验证的账户标识符。接收者必须通过身份验证器验证后接受请求。';
+	@override String get transfer_accept_description => '接受后，你将成为系统所有者，原所有者的平台权限将被撤销。';
+	@override String get transfer_cancel_description => '接收者将无法再接受此请求。';
+	@override String get transfer_account_id => '接收者账户标识符';
+	@override String get transfer_account_invalid => '请输入另一个账户的有效标识符。';
+	@override String get transfer_incoming => '收到的转让';
+	@override String get transfer_outgoing => '发出的转让';
+	@override String get transfer_pending => '等待接收者';
+	@override String get transfer_accepted => '已接受';
+	@override String get transfer_cancelled => '已取消';
+	@override String get transfer_expired => '已过期';
+	@override String transfer_deadline({required Object date}) => '${date} 到期';
+	@override String get verify_authenticator => '验证身份验证器';
+	@override String get authenticator => '身份验证器';
+	@override String get authenticator_code => '身份验证器验证码';
+	@override String get no_verified_authenticator => '此账户没有可用的已验证身份验证器。';
+	@override String get authenticator_failed => '验证失败。请尝试新的验证码。';
+	@override String get create_role => '创建角色';
+	@override String get create_role_inactive_description => '新角色处于停用状态，直到另行批准并分配。';
+	@override String get technical_authority => '技术权限';
+	@override String get academic_authority => '学术权限';
+	@override String get role_domain => '权限域';
+	@override String get role_code => '角色标识符';
+	@override String get role_code_invalid => '请输入以字母开头的 2 至 63 个小写字母、数字或下划线。请勿使用 system_owner。';
+	@override String get role_created => '已创建停用的角色。';
+	@override String get role_step_up_required => '创建角色需要最近通过身份验证器验证的会话。';
+	@override String get platform_authority => '平台权限';
+	@override String get system_owner => '系统所有者';
+	@override String get reviewer_requests => '审核员申请';
+	@override String get no_reviewer_requests => '您没有审核员申请。';
+	@override String get reviewer_request_pending => '已提交审核';
+	@override String get reviewer_request_withdrawn => '已撤回';
+	@override String get withdraw_title => '撤回申请';
+	@override String get withdraw_confirmation => '要撤回此审核员申请吗？';
+	@override String get withdraw_failed => '撤回失败，请重试。';
+	@override String get previous_requests => '上一页申请';
+	@override String get next_requests => '下一页申请';
+	@override String get title => '我的访问权限';
+	@override String get subtitle => '您当前的账户角色和权限标识。';
+	@override String get roles_title => '账户角色';
+	@override String get permissions_title => '当前权限标识';
+	@override String get scope_title => '访问权限的运作方式';
+	@override String get scope_description => '账户角色和权限标识并不保证您可以访问所有记录。服务器会检查每项操作及其适用范围。正式的学术授权需要经过独立核验的机构证明。';
+	@override String get no_permissions => '未返回此账户的权限标识。';
+	@override String get unavailable_title => '账户访问信息不可用';
+	@override String get unavailable_description => '账户信息必须完成加载，并通过当前的访问检查。';
 }
 
 // Path: onboarding.language
@@ -2403,6 +2498,21 @@ class _TranslationsAcademicProgressStatusZh extends TranslationsAcademicProgress
 	@override String get requirement_met => '要求已满足';
 }
 
+// Path: action_plan.status
+class _TranslationsActionPlanStatusZh extends TranslationsActionPlanStatusEn {
+	_TranslationsActionPlanStatusZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get planned => '已规划';
+	@override String get enrolled => '已选课';
+	@override String get passed => '已通过';
+	@override String get failed => '未通过';
+	@override String get withdrawn => '已退课';
+	@override String get unknown => '状态不可用';
+}
+
 // Path: course_workspace.s2_grades
 class _TranslationsCourseWorkspaceS2GradesZh extends TranslationsCourseWorkspaceS2GradesEn {
 	_TranslationsCourseWorkspaceS2GradesZh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -2437,9 +2547,9 @@ class _TranslationsCourseWorkspaceS2GradesZh extends TranslationsCourseWorkspace
 	@override String get absent => '期末考试缺席';
 	@override String get clear_absence => '清除缺席记录';
 	@override String get save_marks => '保存成绩';
-	@override String get submit => '提交院长审核';
-	@override String get resubmit => '重新提交院长审核';
-	@override String get submit_confirm => '提交此课程和学期的全部成绩？提交后将锁定编辑，直到院长退回或发布。';
+	@override String get submit => '提交学业审核';
+	@override String get resubmit => '重新提交学业审核';
+	@override String get submit_confirm => '要提交此课程在本学期的所有成绩吗？提交后，教师将无法编辑成绩。';
 	@override String get cancel => '取消';
 	@override String get confirm => '确认提交';
 	@override String get incomplete => '未完成 — 必须录入每项成绩，或记录经授权的期末考试缺席。';
@@ -2619,16 +2729,6 @@ class _TranslationsSharedTutorialGuidesZh extends TranslationsSharedTutorialGuid
 	@override String get more => '打开个人资料 / 更多以查找账户、偏好设置和帮助。在外观中选择系统、浅色或深色，在语言中更改应用语言。';
 }
 
-// Path: messaging.workspace
-class _TranslationsMessagingWorkspaceZh extends TranslationsMessagingWorkspaceEn {
-	_TranslationsMessagingWorkspaceZh._(TranslationsZh root) : this._root = root, super.internal(root);
-
-	final TranslationsZh _root; // ignore: unused_field
-
-	// Translations
-	@override String get playback_speed => '播放速度';
-}
-
 // Path: messaging.presence
 class _TranslationsMessagingPresenceZh extends TranslationsMessagingPresenceEn {
 	_TranslationsMessagingPresenceZh._(TranslationsZh root) : this._root = root, super.internal(root);
@@ -2663,13 +2763,26 @@ class _TranslationsMessagingMediaZh extends TranslationsMessagingMediaEn {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String get playback_unsupported => '此设备没有适用于该媒体的兼容解码器。';
-	@override String get playback_timeout => '媒体未能就绪。请检查网络连接后重试。';
-	@override String get playback_error => '无法解码或播放此媒体。请重试或选择受支持的视频格式。';
-	@override String get buffering => '正在缓冲视频…';
-	@override String get mute => '静音';
-	@override String get unmute => '取消静音';
-	@override String get fullscreen => '全屏';
+	@override String get text_on_image => '图片文字';
+	@override String get draw_image => '在图片上绘画';
+	@override String get crop_image => '裁剪图片';
+	@override String get crop_horizontal => '水平裁剪';
+	@override String get crop_vertical => '垂直裁剪';
+	@override String get edit_image => '编辑图片';
+	@override String get apply_edits => '应用编辑';
+	@override String get undo_edit => '撤销编辑';
+	@override String get redo_edit => '重做编辑';
+	@override String get rotate_image => '顺时针旋转';
+	@override String get mirror_image => '镜像图片';
+	@override String get crop_square => '裁剪为正方形';
+	@override String get photos_videos => '照片和视频';
+	@override String get documents => '文档';
+	@override String get audio => '音频';
+	@override String get hold_to_record => '按住录制语音消息';
+	@override String get recording => '正在录音';
+	@override String get recording_locked => '录音已锁定';
+	@override String get swipe_guidance => '向上滑动锁定 · 向左滑动取消';
+	@override String get lock_recording => '锁定录音';
 	@override String get attach => '添加媒体';
 	@override String get images => '图片';
 	@override String get videos => '视频';
@@ -2700,6 +2813,101 @@ class _TranslationsMessagingMediaZh extends TranslationsMessagingMediaEn {
 	@override String get export_notice => '这会将私人副本导出到HORUS之外，无法撤销对该副本的访问权限。';
 	@override String get not_scanned => '已检查文件类型。尚未配置恶意软件扫描。';
 	@override String get export_failed => '无法导出文件。请检查访问权限后重试。';
+	@override String get document => '文档';
+	@override String get camera => '相机';
+	@override String get contact => '联系人';
+	@override String get poll => '投票';
+	@override String get event => '活动';
+	@override String get new_sticker => '新贴纸';
+	@override String get buffering => '正在缓冲视频…';
+	@override String get buffered => '已缓冲的媒体';
+	@override String get mute => '静音';
+	@override String get unmute => '取消静音';
+	@override String get fullscreen => '全屏';
+	@override String get playback_timeout => '媒体未能就绪。请检查网络连接后重试。';
+	@override String get playback_unsupported => '此设备没有适用于该媒体的兼容解码器。';
+	@override String get playback_error => '无法解码或播放此媒体。请重试或选择受支持的视频格式。';
+	@override String get permission_denied => '麦克风权限被拒绝。请允许 HORUS 使用麦克风后重试。';
+	@override String get device_unavailable => '没有可用的麦克风。请连接输入设备后重试。';
+	@override String get no_signal => '未采集到麦克风信号。请检查硬件静音和所选输入设备，然后重新录制。';
+	@override String get recording_failed => '录制意外停止。请检查麦克风后重试。';
+	@override String get format_unsupported => '当前运行环境无法录制所需的音频格式。';
+	@override String get requesting_permission => '正在等待麦克风权限和录制就绪…';
+	@override String get cancel_recording => '取消录制';
+	@override String get attachment_unavailable => '此分享功能尚未连接。未发送任何内容。';
+	@override String get camera_unavailable => '此处无法使用相机拍摄。请通过“照片和视频”选择现有媒体。';
+}
+
+// Path: messaging.workspace
+class _TranslationsMessagingWorkspaceZh extends TranslationsMessagingWorkspaceEn {
+	_TranslationsMessagingWorkspaceZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get favorites => '收藏';
+	@override String get groups => '群组';
+	@override String get communities => '社区';
+	@override String get my_communities => '我的社区';
+	@override String get calls => '通话';
+	@override String get new_call => '新通话';
+	@override String get group_call => '新群组通话';
+	@override String get call_link => '发送通话链接';
+	@override String get new_group => '创建群组';
+	@override String get new_community => '创建社区';
+	@override String get name => '名称';
+	@override String get description => '描述';
+	@override String get members => '成员';
+	@override String get manage_members => '管理成员';
+	@override String get manage_groups => '管理群组';
+	@override String get preview => '本地预览 · 未发布';
+	@override String get no_calls => '暂无通话记录';
+	@override String get no_communities => '暂无社区';
+	@override String get no_favorites => '会话收藏即将推出';
+	@override String get create_poll => '创建投票';
+	@override String get question => '问题';
+	@override String get option => '答案选项';
+	@override String get add_option => '添加选项';
+	@override String get poll_validation => '请输入问题和至少两个不同的选项。';
+	@override String get publish => '发布';
+	@override String get vote => '投票';
+	@override String get paused => '录音已暂停';
+	@override String get resume => '继续录音';
+	@override String get view_once => '查看一次';
+	@override String get privacy_unavailable => '受保护的单次访问和过期功能尚不可用。此预览不会启用这些功能。';
+	@override String get select_messages => '选择消息';
+	@override String get mute => '静音通知';
+	@override String get disappearing => '阅后即焚消息';
+	@override String get clear_chat => '清空聊天';
+	@override String get delete_chat => '删除聊天';
+	@override String get confirm_unavailable => '此操作尚不可用。消息和成员关系不会更改。';
+	@override String get stickers => '贴纸';
+	@override String get gifs => '动图';
+	@override String get selected => '已选消息';
+	@override String get choose_people => '选择参与者';
+	@override String get no_people => '暂无有权限的参与者';
+	@override String get call_link_help => '准备通话链接。通话服务接入后即可生成链接。';
+	@override String get calls_help => '通话服务尚未接入。不会生成通话记录或链接。';
+	@override String get community_help => '集中管理群组。可在本地预览社区；发布功能即将推出。';
+	@override String get name_required => '请输入名称。';
+	@override String get group_admin => '群管理员';
+	@override String get conversation_menu => '会话菜单';
+	@override String get group_details => '群组详情';
+	@override String get report_conversation => '举报会话';
+	@override String get poll_open => '进行中的投票';
+	@override String get poll_closed => '投票已关闭';
+	@override String get poll_expired => '投票已过期';
+	@override String get playback_speed => '播放速度';
+	@override String more_media({required Object count}) => '更多附件：${count}';
+	@override String selection_count({required Object count}) => '已选附件：${count}';
+	@override String get call_incoming => '来电';
+	@override String get call_outgoing => '去电';
+	@override String get call_missed => '未接来电';
+	@override String get off => '关闭';
+	@override String get one_day => '24 小时';
+	@override String get one_week => '7 天';
+	@override String get one_month => '30 天';
+	@override String get quarter => '90 天';
 }
 
 // Path: ui.welcome
@@ -2776,6 +2984,8 @@ class _TranslationsUiScheduleBuilderZh extends TranslationsUiScheduleBuilderEn {
 	@override String get the_schedule_item_could_not_be_saved => '无法保存课表项目。';
 	@override String get the_schedule_item_could_not_be_removed => '无法删除课表项目。';
 	@override String get choose_a_valid_opening_and_closing_time => '请选择有效的开放和截止时间。';
+	@override String get registration_window_has_started => '此选课时段已经开始，无法使用此操作修改。';
+	@override String get registration_window_prerequisite => '保存选课时段前，请选择有效学期并发布优先级。';
 	@override String get registration_window_saved => '注册时段已保存。';
 	@override String get the_registration_window_could_not_be_saved => '无法保存注册时段。';
 	@override String get gpa_priority_policy_saved => '绩点优先规则已保存。';
@@ -2843,6 +3053,7 @@ class _TranslationsUiRegistrationZh extends TranslationsUiRegistrationEn {
 
 	// Translations
 	@override String get registration_could_not_be_loaded_try_again => '无法加载注册信息，请重试。';
+	@override String get refreshing_registration_details => '正在更新选课登记信息';
 	@override String get registration_details_could_not_be_refreshed => '无法刷新注册详情。';
 	@override String get awaiting_tuition_payment => '选课登记正在等待缴纳学费。';
 	@override String get paid_registration_pending => '已收到付款，最终选课登记尚待完成。';
@@ -2971,8 +3182,6 @@ class _TranslationsUiFormatsZh extends TranslationsUiFormatsEn {
 	final TranslationsZh _root; // ignore: unused_field
 
 	// Translations
-	@override String file_size_bytes({required Object value}) => '${value} 字节';
-	@override String file_size_kibibytes({required Object value}) => '${value} KiB';
 	@override String section_seats({required Object value1, required Object value2}) => '${value1}（${value2} 个名额）';
 	@override String duration_minutes({required Object value}) => '${value} 分钟';
 	@override String selected_time({required Object value1, required Object value2}) => '已选：${value1}–${value2}';
@@ -2985,6 +3194,8 @@ class _TranslationsUiFormatsZh extends TranslationsUiFormatsEn {
 	@override String staff_action({required Object value}) => '操作：${value}';
 	@override String invoice_amount({required Object value}) => '${value} 埃镑';
 	@override String student_identifier({required Object value}) => '编号：${value}';
+	@override String file_size_bytes({required Object value}) => '${value} 字节';
+	@override String file_size_kibibytes({required Object value}) => '${value} KiB';
 	@override String balance_amount({required Object value}) => '${value} 埃镑';
 	@override String registration_window_date_time({required Object date, required Object time}) => '${date} ${time}';
 	@override String registration_opens_in({required Object value}) => '注册将在 ${value} 后开放';
@@ -4938,7 +5149,7 @@ extension on TranslationsZh {
 			'grades.letter_grade' => '等第',
 			'grades.gpa' => '学期 GPA',
 			'grades.cumulative_gpa' => '累积绩点',
-			'grades.credits' => '制作人员',
+			'grades.credits' => '学分',
 			'grades.summary' => '成绩总结',
 			'subject_results.title' => '科目结果',
 			'subject_results.midterm' => '期中',
@@ -4952,12 +5163,42 @@ extension on TranslationsZh {
 			'action_plan.year_2' => '大二',
 			'action_plan.year_3' => '大三',
 			'action_plan.year_4' => '大四',
+			'action_plan.status.planned' => '已规划',
+			'action_plan.status.enrolled' => '已选课',
+			'action_plan.status.passed' => '已通过',
+			'action_plan.status.failed' => '未通过',
+			'action_plan.status.withdrawn' => '已退课',
+			'action_plan.status.unknown' => '状态不可用',
 			'courses.title' => '我的课程',
 			'courses.no_courses_available' => '暂无可用课程。',
 			'courses.enrolled' => '已修',
 			'courses.available' => '可选',
 			'courses.instructor' => '讲师',
 			'courses.schedule' => '安排',
+			'course_workspace.course_day' => '课程日',
+			'course_workspace.scheduled_session' => '排定课次',
+			'course_workspace.choose_session' => '选择排定课次',
+			'course_workspace.message_session_professor' => '联系本次课程的教师',
+			'course_workspace.no_sessions' => '你在这一天没有被分配课次。',
+			'course_workspace.session_time_zone' => '时间以开罗当地时间显示。',
+			'course_workspace.session_not_started' => '课次开始后可登记考勤。',
+			'course_workspace.overview' => '概览',
+			'course_workspace.posts' => '帖子与公告',
+			'course_workspace.materials' => '课程资料',
+			'course_workspace.assignments' => '作业',
+			'course_workspace.attendance' => '出勤',
+			'course_workspace.grades' => '成绩',
+			'course_workspace.schedule' => '课程安排',
+			'course_workspace.exams' => '课程考试',
+			'course_workspace.people' => '人员',
+			'course_workspace.groups' => '小组与班级',
+			'course_workspace.not_available' => '此课程区域在当前版本中不可用。',
+			'course_workspace.access_denied' => '课程不可用，或您没有访问权限。',
+			'course_workspace.no_announcements' => '此课程暂无公告。',
+			'course_workspace.no_materials' => '此课程暂无资料。',
+			'course_workspace.no_schedule' => '本学期没有安排课程会议。',
+			'course_workspace.no_exams' => '本学期没有安排课程考试。',
+			'course_workspace.upload_material' => '上传资料',
 			'course_workspace.draft_folders' => '草稿文件夹',
 			'course_workspace.new_folder' => '新建文件夹',
 			'course_workspace.material_audience' => '受众',
@@ -5019,6 +5260,8 @@ extension on TranslationsZh {
 			'course_workspace.draft_video_pause' => '暂停上传',
 			'course_workspace.draft_video_resume' => '继续上传',
 			'course_workspace.draft_video_reselect' => '重新选择原始 MP4 文件',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.draft_video_source_changed' => '此文件与原始视频不同。请选择原始文件以继续上传。',
 			'course_workspace.draft_video_verifying' => '正在验证视频…',
 			'course_workspace.draft_search_files' => '查找草稿文件',
@@ -5028,12 +5271,12 @@ extension on TranslationsZh {
 			'course_workspace.draft_sort_recent' => '最近更新',
 			'course_workspace.draft_sort_title' => '标题',
 			'course_workspace.draft_search_empty' => '没有匹配的草稿文件',
-			'course_workspace.draft_search_folders' => '查找草稿文件夹',
-			'course_workspace.draft_folder_search_empty' => '没有匹配的草稿文件夹',
-			'course_workspace.draft_sort_created' => '创建日期',
-			'course_workspace.draft_sort_modified' => '修改日期',
-			'course_workspace.draft_sort_size' => '文件大小',
 			'course_workspace.draft_sort_type' => '文件类型',
+			'course_workspace.draft_sort_size' => '文件大小',
+			'course_workspace.draft_sort_modified' => '修改日期',
+			'course_workspace.draft_sort_created' => '创建日期',
+			'course_workspace.draft_folder_search_empty' => '没有匹配的草稿文件夹',
+			'course_workspace.draft_search_folders' => '查找草稿文件夹',
 			'course_workspace.upload_draft_pdf' => '上传 PDF 草稿',
 			'course_workspace.upload_draft_text' => '上传文本文档',
 			'course_workspace.choose_draft_text' => '选择 TXT、CSV 或 Markdown',
@@ -5049,41 +5292,7 @@ extension on TranslationsZh {
 			'course_workspace.choose_draft_image' => '选择 PNG、JPEG 或静态 WebP',
 			'course_workspace.draft_image_size_error' => '请选择不超过 5 MB 的非空图片。',
 			'course_workspace.draft_image_format_error' => '请选择有效的 PNG、JPEG 或静态 WebP 图像。',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.folder_save_failed' => '无法创建文件夹。请检查名称后重试。',
-			'course_workspace.preview_image' => '预览图片',
-			'course_workspace.preview_pdf' => '预览 PDF',
-			'course_workspace.pdf_preview_error' => '无法打开此 PDF。',
-			'course_workspace.pdf_go_to_page' => '前往页面',
-			'course_workspace.pdf_search' => '在 PDF 中搜索',
-			'course_workspace.pdf_page_count' => ({required Object current, required Object total}) => '第 ${current} 页，共 ${total} 页',
-			'course_workspace.pdf_zoom_in' => '放大',
-			'course_workspace.pdf_zoom_out' => '缩小',
-			'course_workspace.pdf_fit_page' => '适应页面',
-			'course_workspace.pdf_fit_width' => '适应宽度',
-			'course_workspace.pdf_no_match' => '此 PDF 中未找到匹配内容。',
-			'course_workspace.pdf_invalid_input' => '请输入有效的值。',
-			'course_workspace.preview_video' => '预览视频',
-			'course_workspace.video_volume' => '视频音量',
-			'course_workspace.video_exit_fullscreen' => '退出全屏',
-			'course_workspace.overview' => '概览',
-			'course_workspace.posts' => '帖子与公告',
-			'course_workspace.materials' => '课程资料',
-			'course_workspace.assignments' => '作业',
-			'course_workspace.attendance' => '出勤',
-			'course_workspace.grades' => '成绩',
-			'course_workspace.schedule' => '课程安排',
-			'course_workspace.exams' => '课程考试',
-			'course_workspace.people' => '人员',
-			'course_workspace.groups' => '小组与班级',
-			'course_workspace.not_available' => '此课程区域在当前版本中不可用。',
-			'course_workspace.access_denied' => '课程不可用，或您没有访问权限。',
-			'course_workspace.no_announcements' => '此课程暂无公告。',
-			'course_workspace.no_materials' => '此课程暂无资料。',
-			'course_workspace.no_schedule' => '本学期没有安排课程会议。',
-			'course_workspace.no_exams' => '本学期没有安排课程考试。',
-			'course_workspace.upload_material' => '上传资料',
 			'course_workspace.legacy_scope_notice' => '这些现有管理页面使用您的教学档案范围，尚未按此课程筛选记录。',
 			'course_workspace.registered_section' => '我已注册的小组和班级',
 			'course_workspace.exam_midterm' => '期中考试',
@@ -5119,9 +5328,9 @@ extension on TranslationsZh {
 			'course_workspace.s2_grades.absent' => '期末考试缺席',
 			'course_workspace.s2_grades.clear_absence' => '清除缺席记录',
 			'course_workspace.s2_grades.save_marks' => '保存成绩',
-			'course_workspace.s2_grades.submit' => '提交院长审核',
-			'course_workspace.s2_grades.resubmit' => '重新提交院长审核',
-			'course_workspace.s2_grades.submit_confirm' => '提交此课程和学期的全部成绩？提交后将锁定编辑，直到院长退回或发布。',
+			'course_workspace.s2_grades.submit' => '提交学业审核',
+			'course_workspace.s2_grades.resubmit' => '重新提交学业审核',
+			'course_workspace.s2_grades.submit_confirm' => '要提交此课程在本学期的所有成绩吗？提交后，教师将无法编辑成绩。',
 			'course_workspace.s2_grades.cancel' => '取消',
 			'course_workspace.s2_grades.confirm' => '确认提交',
 			'course_workspace.s2_grades.incomplete' => '未完成 — 必须录入每项成绩，或记录经授权的期末考试缺席。',
@@ -5156,6 +5365,21 @@ extension on TranslationsZh {
 			'course_workspace.s2_grades.no_assigned_tas' => '此课程和学期没有已分配的助教。',
 			'course_workspace.s2_grades.ta_access_saved' => '助教项目权限已更新。',
 			'course_workspace.open_material' => '打开文件',
+			'course_workspace.preview_image' => '预览图片',
+			'course_workspace.preview_pdf' => '预览 PDF',
+			'course_workspace.pdf_preview_error' => '无法打开此 PDF。',
+			'course_workspace.pdf_go_to_page' => '前往页面',
+			'course_workspace.pdf_search' => '在 PDF 中搜索',
+			'course_workspace.pdf_page_count' => ({required Object current, required Object total}) => '第 ${current} 页，共 ${total} 页',
+			'course_workspace.pdf_zoom_in' => '放大',
+			'course_workspace.pdf_zoom_out' => '缩小',
+			'course_workspace.pdf_fit_page' => '适应页面',
+			'course_workspace.pdf_fit_width' => '适应宽度',
+			'course_workspace.pdf_no_match' => '此 PDF 中未找到匹配内容。',
+			'course_workspace.pdf_invalid_input' => '请输入有效的值。',
+			'course_workspace.preview_video' => '预览视频',
+			'course_workspace.video_volume' => '视频音量',
+			'course_workspace.video_exit_fullscreen' => '退出全屏',
 			'course_workspace.download_material' => '下载文件',
 			'course_workspace.file_action_failed' => '无法打开或下载此文件。请重试。',
 			'schedule.title' => '课程表',
@@ -5281,6 +5505,7 @@ extension on TranslationsZh {
 			'feed.like' => '点赞',
 			'feed.comment' => '评论',
 			'feed.comments' => '条评论',
+			'feed.commentCount' => ({required Object count}) => '评论：${count} 条',
 			'feed.shareUnavailable' => '暂不支持分享',
 			'feed.nonAuthorOptionsUnavailable' => '此动态的更多选项暂不可用。',
 			'feed.share' => '分享',
@@ -5419,7 +5644,6 @@ extension on TranslationsZh {
 			'academic.major_requirements' => '主要要求',
 			'academic.completed' => '完全的',
 			'academic.remaining' => '其余的',
-			'academic.transcript_title' => '学术成绩单',
 			'academic.grades_title' => '成绩',
 			'academic.courses_title' => '我的课程',
 			'academic.electives' => '选修课',
@@ -5455,7 +5679,7 @@ extension on TranslationsZh {
 			'academic.semester_grades' => '学期成绩',
 			'academic.grade_summary' => '成绩总结',
 			'academic.gpa' => '平均绩点',
-			'academic.credits' => '制作人员',
+			'academic.credits' => '学分',
 			'academic.kFinal' => '期末考试',
 			'academic.practical' => '实际的',
 			'academic.total' => '全部的',
@@ -5517,7 +5741,7 @@ extension on TranslationsZh {
 			'academic.comp_organization' => '计算机组织',
 			'academic.computer_programming' => '计算机编程',
 			'academic.course_management' => '课程管理',
-			'academic.credits_1' => '制作人员',
+			'academic.credits_1' => '学分',
 			'academic.coursework' => '课程作业',
 			'academic.cs402_artificial_intelligence' => 'CS402 人工智能',
 			'academic.cs410_computer_vision' => 'CS410 计算机视觉',
@@ -5550,6 +5774,8 @@ extension on TranslationsZh {
 			'academic.intro_to_programming' => '编程入门',
 			'academic.joined' => '已加入',
 			'academic.lab_12' => '实验室12',
+			_ => null,
+		} ?? switch (path) {
 			'academic.lab_final' => '实验室决赛',
 			'academic.lecture' => '演讲',
 			'academic.lecture_hall_2' => '报告厅2',
@@ -5563,9 +5789,7 @@ extension on TranslationsZh {
 			'academic.next_exam_in' => '下次考试时间',
 			'academic.network_security' => '网络安全',
 			'academic.no_available_tas_currently' => '目前没有可用的助教',
-			_ => null,
-		} ?? switch (path) {
-			'academic.no_exams_on_this_day' => '这一天没有考试',
+			'academic.no_exams_scheduled' => '本学期没有安排考试。',
 			'academic.midterm_exam' => '期中考试',
 			'academic.mins' => '分钟',
 			'academic.mathematics' => '数学',
@@ -5612,6 +5836,7 @@ extension on TranslationsZh {
 			'academic.reviews_unavailable_description' => '教职员工评价功能暂未启用，未提交任何评价。',
 			'academic.select_file' => '选择文件',
 			'academic.upload_file_size_error' => '请选择不超过50 MB的非空文件。',
+			'academic.upload_file_type_error' => '不支持此文件类型。请选择其他文件。',
 			'enrollment.registration_title' => '课程注册',
 			'enrollment.invoices_title' => '财务发票',
 			'enrollment.advisor_approval' => '顾问批准',
@@ -5628,7 +5853,7 @@ extension on TranslationsZh {
 			'enrollment.college' => '大学',
 			'enrollment.department' => '部门',
 			'enrollment.semester' => '学期',
-			'enrollment.credits' => '制作人员',
+			'enrollment.credits' => '学分',
 			'enrollment.group' => '团体',
 			'enrollment.section' => '部分',
 			'enrollment.status' => '地位',
@@ -5692,7 +5917,7 @@ extension on TranslationsZh {
 			'enrollment.failed_to_load_invoices' => '加载发票失败',
 			'enrollment.exam_fee' => '考试费',
 			'enrollment.error_loading_summary' => '加载摘要时出错',
-			'enrollment.due' => '到期的',
+			'enrollment.invoice_due_date' => ({required Object date}) => '到期日：${date}',
 			'enrollment.financial_portal' => '金融门户',
 			'enrollment.awaiting_advisor_review' => '等待顾问审核',
 			'enrollment.choose_schedules' => '选择时间表',
@@ -5710,6 +5935,9 @@ extension on TranslationsZh {
 			'enrollment.no_requests_found' => '未找到请求',
 			'enrollment.no_schedules_available_for_thi' => '该课程没有可用的时间表',
 			'enrollment.notes_optional' => '注释（可选）',
+			'enrollment.edit_plan_note' => '编辑学习计划备注',
+			'enrollment.plan_note_visibility' => '学生可在自己的学习计划中看到这条备注。',
+			'enrollment.assigned_students' => '已分配的学生',
 			'enrollment.no_students_found' => '没有找到学生',
 			'enrollment.overdue' => '逾期',
 			'enrollment.refunded' => '已退款',
@@ -5723,6 +5951,7 @@ extension on TranslationsZh {
 			'enrollment.pending_review' => '待审核',
 			'enrollment.registration_requests' => '注册请求',
 			'enrollment.request_rejected' => '请求被拒绝',
+			'enrollment.request_reviewed_at' => ({required Object value}) => '审核时间：${value}',
 			'enrollment.remaining' => '其余的',
 			'enrollment.reregister' => '重新注册',
 			'enrollment.requested_courses' => '要求的课程',
@@ -5838,7 +6067,7 @@ extension on TranslationsZh {
 			'students.student_id' => '学生证',
 			'students.digital_id_title' => '数字身份证',
 			'students.level' => '等级',
-			'students.credits' => '制作人员',
+			'students.credits' => '学分',
 			'students.verified' => '已验证',
 			'students.university' => '荷鲁斯大学',
 			'students.download_id' => '下载ID',
@@ -5877,7 +6106,7 @@ extension on TranslationsZh {
 			'students.view_full_schedule' => '查看完整时间表',
 			'students.quick_stats' => '快速统计',
 			'students.gpa_label' => '平均绩点',
-			'students.credits_label' => '制作人员',
+			'students.credits_label' => '学分',
 			'students.level_label' => '等级',
 			'students.all' => '全部',
 			'students.upcoming_exams' => '即将举行的考试',
@@ -6059,6 +6288,8 @@ extension on TranslationsZh {
 			'extracted.add_tag' => '添加标签',
 			'extracted.last_login' => '上次登录',
 			'extracted.merged_role_name_arabic' => '合并的角色名称（阿拉伯语）',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.merged_role_name_english' => '合并后的角色名称（英文）',
 			'extracted.merged_permissions_preview' => '合并权限预览',
 			'extracted.roles_merged_successfully' => '角色合并成功',
@@ -6077,8 +6308,6 @@ extension on TranslationsZh {
 			'extracted.tag_name' => '标签名称',
 			'extracted.warning_level_set_to_level' => ({required Object level}) => '警告级别设置为${level}',
 			'extracted.tag_removed' => '标签已删除',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.unban_user' => '解封用户',
 			'extracted.ban_user_fullname_they_will_lose_system_' => ({required Object user_fullName}) => '禁止${user_fullName}？他们将失去系统访问权限。',
 			'extracted.identity_not_yet_verified' => '身份尚未验证',
@@ -6134,7 +6363,7 @@ extension on TranslationsZh {
 			'extracted.manage_courses' => 'Manage Courses',
 			'extracted.manage_schedules' => 'Manage Schedules',
 			'extracted.approve_enrollments' => 'Approve Enrollments',
-			'extracted.announcements' => 'Announcements',
+			'extracted.announcements' => '公告',
 			'extracted.manage_enrollments' => 'Manage Enrollments',
 			'extracted.academic_advising' => 'Academic Advising',
 			'extracted.manage_library' => 'Manage Library',
@@ -6181,7 +6410,9 @@ extension on TranslationsZh {
 			'extracted.edit_post' => 'Edit Post',
 			'extracted.write_something' => 'Write something...',
 			'extracted.share_your_thoughts_to_help_improve_the' => 'Share your thoughts to help improve the system',
-			'messaging.workspace.playback_speed' => '播放速度',
+			'messaging.gifs' => '动图',
+			'messaging.voice_call' => '语音通话',
+			'messaging.video_call' => '视频通话',
 			'messaging.title' => '聊天',
 			'messaging.no_conversations' => '你的对话会显示在这里。',
 			'messaging.unavailable' => '此对话不可用，或你已不再是成员。',
@@ -6289,13 +6520,26 @@ extension on TranslationsZh {
 			'messaging.presence.timezone' => '时区（IANA，例如 UTC）',
 			'messaging.presence.last_seen' => ({required Object time}) => '最后在线：${time}',
 			'messaging.presence.clear_schedule' => '清除计划',
-			'messaging.media.playback_unsupported' => '此设备没有适用于该媒体的兼容解码器。',
-			'messaging.media.playback_timeout' => '媒体未能就绪。请检查网络连接后重试。',
-			'messaging.media.playback_error' => '无法解码或播放此媒体。请重试或选择受支持的视频格式。',
-			'messaging.media.buffering' => '正在缓冲视频…',
-			'messaging.media.mute' => '静音',
-			'messaging.media.unmute' => '取消静音',
-			'messaging.media.fullscreen' => '全屏',
+			'messaging.media.text_on_image' => '图片文字',
+			'messaging.media.draw_image' => '在图片上绘画',
+			'messaging.media.crop_image' => '裁剪图片',
+			'messaging.media.crop_horizontal' => '水平裁剪',
+			'messaging.media.crop_vertical' => '垂直裁剪',
+			'messaging.media.edit_image' => '编辑图片',
+			'messaging.media.apply_edits' => '应用编辑',
+			'messaging.media.undo_edit' => '撤销编辑',
+			'messaging.media.redo_edit' => '重做编辑',
+			'messaging.media.rotate_image' => '顺时针旋转',
+			'messaging.media.mirror_image' => '镜像图片',
+			'messaging.media.crop_square' => '裁剪为正方形',
+			'messaging.media.photos_videos' => '照片和视频',
+			'messaging.media.documents' => '文档',
+			'messaging.media.audio' => '音频',
+			'messaging.media.hold_to_record' => '按住录制语音消息',
+			'messaging.media.recording' => '正在录音',
+			'messaging.media.recording_locked' => '录音已锁定',
+			'messaging.media.swipe_guidance' => '向上滑动锁定 · 向左滑动取消',
+			'messaging.media.lock_recording' => '锁定录音',
 			'messaging.media.attach' => '添加媒体',
 			'messaging.media.images' => '图片',
 			'messaging.media.videos' => '视频',
@@ -6326,6 +6570,92 @@ extension on TranslationsZh {
 			'messaging.media.export_notice' => '这会将私人副本导出到HORUS之外，无法撤销对该副本的访问权限。',
 			'messaging.media.not_scanned' => '已检查文件类型。尚未配置恶意软件扫描。',
 			'messaging.media.export_failed' => '无法导出文件。请检查访问权限后重试。',
+			'messaging.media.document' => '文档',
+			'messaging.media.camera' => '相机',
+			'messaging.media.contact' => '联系人',
+			'messaging.media.poll' => '投票',
+			'messaging.media.event' => '活动',
+			'messaging.media.new_sticker' => '新贴纸',
+			'messaging.media.buffering' => '正在缓冲视频…',
+			'messaging.media.buffered' => '已缓冲的媒体',
+			'messaging.media.mute' => '静音',
+			'messaging.media.unmute' => '取消静音',
+			'messaging.media.fullscreen' => '全屏',
+			'messaging.media.playback_timeout' => '媒体未能就绪。请检查网络连接后重试。',
+			'messaging.media.playback_unsupported' => '此设备没有适用于该媒体的兼容解码器。',
+			'messaging.media.playback_error' => '无法解码或播放此媒体。请重试或选择受支持的视频格式。',
+			'messaging.media.permission_denied' => '麦克风权限被拒绝。请允许 HORUS 使用麦克风后重试。',
+			'messaging.media.device_unavailable' => '没有可用的麦克风。请连接输入设备后重试。',
+			'messaging.media.no_signal' => '未采集到麦克风信号。请检查硬件静音和所选输入设备，然后重新录制。',
+			'messaging.media.recording_failed' => '录制意外停止。请检查麦克风后重试。',
+			'messaging.media.format_unsupported' => '当前运行环境无法录制所需的音频格式。',
+			'messaging.media.requesting_permission' => '正在等待麦克风权限和录制就绪…',
+			'messaging.media.cancel_recording' => '取消录制',
+			'messaging.media.attachment_unavailable' => '此分享功能尚未连接。未发送任何内容。',
+			'messaging.media.camera_unavailable' => '此处无法使用相机拍摄。请通过“照片和视频”选择现有媒体。',
+			'messaging.workspace.favorites' => '收藏',
+			'messaging.workspace.groups' => '群组',
+			'messaging.workspace.communities' => '社区',
+			'messaging.workspace.my_communities' => '我的社区',
+			'messaging.workspace.calls' => '通话',
+			'messaging.workspace.new_call' => '新通话',
+			'messaging.workspace.group_call' => '新群组通话',
+			'messaging.workspace.call_link' => '发送通话链接',
+			'messaging.workspace.new_group' => '创建群组',
+			'messaging.workspace.new_community' => '创建社区',
+			'messaging.workspace.name' => '名称',
+			'messaging.workspace.description' => '描述',
+			'messaging.workspace.members' => '成员',
+			'messaging.workspace.manage_members' => '管理成员',
+			'messaging.workspace.manage_groups' => '管理群组',
+			'messaging.workspace.preview' => '本地预览 · 未发布',
+			'messaging.workspace.no_calls' => '暂无通话记录',
+			'messaging.workspace.no_communities' => '暂无社区',
+			'messaging.workspace.no_favorites' => '会话收藏即将推出',
+			'messaging.workspace.create_poll' => '创建投票',
+			'messaging.workspace.question' => '问题',
+			'messaging.workspace.option' => '答案选项',
+			'messaging.workspace.add_option' => '添加选项',
+			'messaging.workspace.poll_validation' => '请输入问题和至少两个不同的选项。',
+			'messaging.workspace.publish' => '发布',
+			'messaging.workspace.vote' => '投票',
+			'messaging.workspace.paused' => '录音已暂停',
+			'messaging.workspace.resume' => '继续录音',
+			'messaging.workspace.view_once' => '查看一次',
+			'messaging.workspace.privacy_unavailable' => '受保护的单次访问和过期功能尚不可用。此预览不会启用这些功能。',
+			'messaging.workspace.select_messages' => '选择消息',
+			'messaging.workspace.mute' => '静音通知',
+			'messaging.workspace.disappearing' => '阅后即焚消息',
+			'messaging.workspace.clear_chat' => '清空聊天',
+			'messaging.workspace.delete_chat' => '删除聊天',
+			'messaging.workspace.confirm_unavailable' => '此操作尚不可用。消息和成员关系不会更改。',
+			'messaging.workspace.stickers' => '贴纸',
+			'messaging.workspace.gifs' => '动图',
+			'messaging.workspace.selected' => '已选消息',
+			'messaging.workspace.choose_people' => '选择参与者',
+			'messaging.workspace.no_people' => '暂无有权限的参与者',
+			'messaging.workspace.call_link_help' => '准备通话链接。通话服务接入后即可生成链接。',
+			'messaging.workspace.calls_help' => '通话服务尚未接入。不会生成通话记录或链接。',
+			'messaging.workspace.community_help' => '集中管理群组。可在本地预览社区；发布功能即将推出。',
+			'messaging.workspace.name_required' => '请输入名称。',
+			'messaging.workspace.group_admin' => '群管理员',
+			'messaging.workspace.conversation_menu' => '会话菜单',
+			'messaging.workspace.group_details' => '群组详情',
+			'messaging.workspace.report_conversation' => '举报会话',
+			'messaging.workspace.poll_open' => '进行中的投票',
+			'messaging.workspace.poll_closed' => '投票已关闭',
+			'messaging.workspace.poll_expired' => '投票已过期',
+			'messaging.workspace.playback_speed' => '播放速度',
+			'messaging.workspace.more_media' => ({required Object count}) => '更多附件：${count}',
+			'messaging.workspace.selection_count' => ({required Object count}) => '已选附件：${count}',
+			'messaging.workspace.call_incoming' => '来电',
+			'messaging.workspace.call_outgoing' => '去电',
+			'messaging.workspace.call_missed' => '未接来电',
+			'messaging.workspace.off' => '关闭',
+			'messaging.workspace.one_day' => '24 小时',
+			'messaging.workspace.one_week' => '7 天',
+			'messaging.workspace.one_month' => '30 天',
+			'messaging.workspace.quarter' => '90 天',
 			'glass_ui.courses_title' => '每门课程，都是成长的空间。',
 			'glass_ui.courses_subtitle' => '讲座、资料、教学团队与学习小组，尽在课程空间。',
 			'glass_ui.university_title' => '大学生活，触手可及。',
@@ -6369,6 +6699,8 @@ extension on TranslationsZh {
 			'ui.schedule_builder.the_schedule_item_could_not_be_saved' => '无法保存课表项目。',
 			'ui.schedule_builder.the_schedule_item_could_not_be_removed' => '无法删除课表项目。',
 			'ui.schedule_builder.choose_a_valid_opening_and_closing_time' => '请选择有效的开放和截止时间。',
+			'ui.schedule_builder.registration_window_has_started' => '此选课时段已经开始，无法使用此操作修改。',
+			'ui.schedule_builder.registration_window_prerequisite' => '保存选课时段前，请选择有效学期并发布优先级。',
 			'ui.schedule_builder.registration_window_saved' => '注册时段已保存。',
 			'ui.schedule_builder.the_registration_window_could_not_be_saved' => '无法保存注册时段。',
 			'ui.schedule_builder.gpa_priority_policy_saved' => '绩点优先规则已保存。',
@@ -6418,6 +6750,7 @@ extension on TranslationsZh {
 			'ui.schedule_builder.available_time_slot' => '可用时间段',
 			'ui.course_file_actions.file_launcher_unavailable' => '文件打开功能不可用。',
 			'ui.registration.registration_could_not_be_loaded_try_again' => '无法加载注册信息，请重试。',
+			'ui.registration.refreshing_registration_details' => '正在更新选课登记信息',
 			'ui.registration.registration_details_could_not_be_refreshed' => '无法刷新注册详情。',
 			'ui.registration.awaiting_tuition_payment' => '选课登记正在等待缴纳学费。',
 			'ui.registration.paid_registration_pending' => '已收到付款，最终选课登记尚待完成。',
@@ -6469,6 +6802,8 @@ extension on TranslationsZh {
 			'ui.digital_id_theme_repository.respiratory_care' => '呼吸治疗',
 			'ui.digital_id_theme_repository.dental_prosthetics' => '口腔修复',
 			'ui.digital_id_theme_repository.health_admin' => '卫生管理',
+			_ => null,
+		} ?? switch (path) {
 			'ui.digital_id_theme_repository.management' => '管理',
 			'ui.digital_id_theme_repository.accounting_en' => '会计（英语）',
 			'ui.digital_id_theme_repository.business_en' => '工商管理（英语）',
@@ -6510,8 +6845,6 @@ extension on TranslationsZh {
 			'ui.digital_id_theme_repository.biomedical_computing' => '生物医学计算',
 			'ui.digital_id_theme_repository.data_science' => '数据科学',
 			'ui.digital_id_theme_repository.robotics' => '机器人学',
-			'ui.formats.file_size_bytes' => ({required Object value}) => '${value} 字节',
-			'ui.formats.file_size_kibibytes' => ({required Object value}) => '${value} KiB',
 			'ui.formats.section_seats' => ({required Object value1, required Object value2}) => '${value1}（${value2} 个名额）',
 			'ui.formats.duration_minutes' => ({required Object value}) => '${value} 分钟',
 			'ui.formats.selected_time' => ({required Object value1, required Object value2}) => '已选：${value1}–${value2}',
@@ -6524,6 +6857,8 @@ extension on TranslationsZh {
 			'ui.formats.staff_action' => ({required Object value}) => '操作：${value}',
 			'ui.formats.invoice_amount' => ({required Object value}) => '${value} 埃镑',
 			'ui.formats.student_identifier' => ({required Object value}) => '编号：${value}',
+			'ui.formats.file_size_bytes' => ({required Object value}) => '${value} 字节',
+			'ui.formats.file_size_kibibytes' => ({required Object value}) => '${value} KiB',
 			'ui.formats.balance_amount' => ({required Object value}) => '${value} 埃镑',
 			'ui.formats.registration_window_date_time' => ({required Object date, required Object time}) => '${date} ${time}',
 			'ui.formats.registration_opens_in' => ({required Object value}) => '注册将在 ${value} 后开放',
@@ -6591,8 +6926,6 @@ extension on TranslationsZh {
 			'reference_copy.colleges.pharmacy.about.goals_en.1' => 'Support drug research projects',
 			'reference_copy.colleges.pharmacy.about.goals_en.2' => 'Achieve international academic standards',
 			'reference_copy.colleges.pharmacy.departments_ar.0' => 'قسم الكيمياء الصيدلية',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
 			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
 			'reference_copy.colleges.pharmacy.departments_en.0' => 'Pharmaceutical Chemistry',
@@ -6983,6 +7316,77 @@ extension on TranslationsZh {
 			'registration_failures.conflict' => '注册信息已更改。请刷新并检查您的选择。',
 			'registration_failures.network' => '请检查连接后重试。',
 			'registration_failures.unknown' => '无法完成注册。请重试。',
+			_ => null,
+		} ?? switch (path) {
+			'access.permission_requests' => '权限申请',
+			'access.permission_requests_empty' => '你没有权限申请。',
+			'access.permission_request_draft' => '草稿',
+			'access.permission_request_submitted' => '已提交',
+			'access.permission_request_withdrawn' => '已撤回',
+			'access.permission_request_expired' => '已过期',
+			'access.role_parent_add_for' => ({required Object role}) => '将 ${role} 添加为父角色',
+			'access.role_parent_remove_for' => ({required Object role}) => '移除父角色 ${role}',
+			'access.role_hierarchy' => '角色继承',
+			'access.role_parent_empty' => '此权限域中没有符合条件的父角色。',
+			'access.role_parent_inherited' => '已继承',
+			'access.role_parent_add' => '添加父角色',
+			'access.role_parent_remove' => '移除父角色',
+			'access.role_catalog' => '角色目录',
+			'access.role_catalog_empty' => '此权限域中没有角色定义。',
+			'access.role_catalog_next' => '下一页',
+			'access.role_catalog_previous' => '上一页',
+			'access.role_catalog_active' => '启用',
+			'access.role_catalog_inactive' => '停用',
+			'access.transfer_title' => '平台所有权转让',
+			'access.transfer_request' => '请求转让',
+			'access.transfer_accept' => '接受所有权',
+			'access.transfer_cancel' => '取消转让',
+			'access.transfer_request_description' => '请输入预定接收者已验证的账户标识符。接收者必须通过身份验证器验证后接受请求。',
+			'access.transfer_accept_description' => '接受后，你将成为系统所有者，原所有者的平台权限将被撤销。',
+			'access.transfer_cancel_description' => '接收者将无法再接受此请求。',
+			'access.transfer_account_id' => '接收者账户标识符',
+			'access.transfer_account_invalid' => '请输入另一个账户的有效标识符。',
+			'access.transfer_incoming' => '收到的转让',
+			'access.transfer_outgoing' => '发出的转让',
+			'access.transfer_pending' => '等待接收者',
+			'access.transfer_accepted' => '已接受',
+			'access.transfer_cancelled' => '已取消',
+			'access.transfer_expired' => '已过期',
+			'access.transfer_deadline' => ({required Object date}) => '${date} 到期',
+			'access.verify_authenticator' => '验证身份验证器',
+			'access.authenticator' => '身份验证器',
+			'access.authenticator_code' => '身份验证器验证码',
+			'access.no_verified_authenticator' => '此账户没有可用的已验证身份验证器。',
+			'access.authenticator_failed' => '验证失败。请尝试新的验证码。',
+			'access.create_role' => '创建角色',
+			'access.create_role_inactive_description' => '新角色处于停用状态，直到另行批准并分配。',
+			'access.technical_authority' => '技术权限',
+			'access.academic_authority' => '学术权限',
+			'access.role_domain' => '权限域',
+			'access.role_code' => '角色标识符',
+			'access.role_code_invalid' => '请输入以字母开头的 2 至 63 个小写字母、数字或下划线。请勿使用 system_owner。',
+			'access.role_created' => '已创建停用的角色。',
+			'access.role_step_up_required' => '创建角色需要最近通过身份验证器验证的会话。',
+			'access.platform_authority' => '平台权限',
+			'access.system_owner' => '系统所有者',
+			'access.reviewer_requests' => '审核员申请',
+			'access.no_reviewer_requests' => '您没有审核员申请。',
+			'access.reviewer_request_pending' => '已提交审核',
+			'access.reviewer_request_withdrawn' => '已撤回',
+			'access.withdraw_title' => '撤回申请',
+			'access.withdraw_confirmation' => '要撤回此审核员申请吗？',
+			'access.withdraw_failed' => '撤回失败，请重试。',
+			'access.previous_requests' => '上一页申请',
+			'access.next_requests' => '下一页申请',
+			'access.title' => '我的访问权限',
+			'access.subtitle' => '您当前的账户角色和权限标识。',
+			'access.roles_title' => '账户角色',
+			'access.permissions_title' => '当前权限标识',
+			'access.scope_title' => '访问权限的运作方式',
+			'access.scope_description' => '账户角色和权限标识并不保证您可以访问所有记录。服务器会检查每项操作及其适用范围。正式的学术授权需要经过独立核验的机构证明。',
+			'access.no_permissions' => '未返回此账户的权限标识。',
+			'access.unavailable_title' => '账户访问信息不可用',
+			'access.unavailable_description' => '账户信息必须完成加载，并通过当前的访问检查。',
 			_ => null,
 		};
 	}

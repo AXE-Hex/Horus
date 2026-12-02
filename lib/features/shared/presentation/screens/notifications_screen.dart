@@ -76,9 +76,14 @@ class NotificationsScreen extends ConsumerWidget {
                             : () async {
                                 HapticFeedback.selectionClick();
                                 final auth = ref.read(authControllerProvider);
+                                final sourceRoute = ModalRoute.of(context);
                                 final acknowledged = await controller
                                     .markAsRead(note.id);
-                                if (!acknowledged || !context.mounted) return;
+                                if (!acknowledged ||
+                                    !context.mounted ||
+                                    sourceRoute?.isCurrent != true) {
+                                  return;
+                                }
                                 final current = ref.read(
                                   authControllerProvider,
                                 );

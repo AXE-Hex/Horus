@@ -76,7 +76,7 @@ class _InvoiceCard extends ConsumerWidget {
             spacing: AppSpacing.md,
             children: [
               Text(
-                _formatAmount(invoice.amount),
+                formatInvoiceAmount(invoice.amount),
                 style: theme.textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.w700,
                   fontFeatures: const [FontFeature.tabularFigures()],
@@ -92,7 +92,7 @@ class _InvoiceCard extends ConsumerWidget {
           if (!invoice.isPaid && invoice.paidAmount > 0) ...[
             const SizedBox(height: AppSpacing.xs),
             Text(
-              '${t.enrollment.remaining}${_formatAmount(invoice.remainingAmount)}',
+              '${t.enrollment.remaining}${formatInvoiceAmount(invoice.remainingAmount)}',
               style: theme.textTheme.bodySmall?.copyWith(
                 color: semantic?.warning ?? theme.colorScheme.tertiary,
               ),
@@ -107,7 +107,7 @@ class _InvoiceCard extends ConsumerWidget {
               _InvoiceDate(label: dateText),
               if (dueDateText != null)
                 _InvoiceDate(
-                  label: '${t.enrollment.due}$dueDateText',
+                  label: t.enrollment.invoice_due_date(date: dueDateText),
                   isOverdue: invoice.isOverdue,
                 ),
             ],

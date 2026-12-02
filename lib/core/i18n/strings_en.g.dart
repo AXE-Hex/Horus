@@ -82,6 +82,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsAcademicCatalogEn academic_catalog = TranslationsAcademicCatalogEn.internal(_root);
 	late final TranslationsResourceErrorsEn resource_errors = TranslationsResourceErrorsEn.internal(_root);
 	late final TranslationsRegistrationFailuresEn registration_failures = TranslationsRegistrationFailuresEn.internal(_root);
+	late final TranslationsAccessEn access = TranslationsAccessEn.internal(_root);
 }
 
 // Path: common
@@ -491,6 +492,9 @@ class TranslationsFeedEn {
 
 	/// en: 'comments'
 	String get comments => 'comments';
+
+	/// en: 'Comments: $count'
+	String commentCount({required Object count}) => 'Comments: ${count}';
 
 	/// en: 'Sharing is not available yet'
 	String get shareUnavailable => 'Sharing is not available yet';
@@ -916,6 +920,8 @@ class TranslationsActionPlanEn {
 
 	/// en: 'Senior Year'
 	String get year_4 => 'Senior Year';
+
+	late final TranslationsActionPlanStatusEn status = TranslationsActionPlanStatusEn.internal(_root);
 }
 
 // Path: courses
@@ -952,6 +958,78 @@ class TranslationsCourseWorkspaceEn {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
+
+	/// en: 'Course day'
+	String get course_day => 'Course day';
+
+	/// en: 'Scheduled session'
+	String get scheduled_session => 'Scheduled session';
+
+	/// en: 'Choose a scheduled session'
+	String get choose_session => 'Choose a scheduled session';
+
+	/// en: 'Message session professor'
+	String get message_session_professor => 'Message session professor';
+
+	/// en: 'You have no assigned sessions on this date.'
+	String get no_sessions => 'You have no assigned sessions on this date.';
+
+	/// en: 'Times shown in Cairo local time.'
+	String get session_time_zone => 'Times shown in Cairo local time.';
+
+	/// en: 'Attendance opens when the session starts.'
+	String get session_not_started => 'Attendance opens when the session starts.';
+
+	/// en: 'Overview'
+	String get overview => 'Overview';
+
+	/// en: 'Posts & announcements'
+	String get posts => 'Posts & announcements';
+
+	/// en: 'Course materials'
+	String get materials => 'Course materials';
+
+	/// en: 'Assignments'
+	String get assignments => 'Assignments';
+
+	/// en: 'Attendance'
+	String get attendance => 'Attendance';
+
+	/// en: 'Grades'
+	String get grades => 'Grades';
+
+	/// en: 'Course schedule'
+	String get schedule => 'Course schedule';
+
+	/// en: 'Course exams'
+	String get exams => 'Course exams';
+
+	/// en: 'People'
+	String get people => 'People';
+
+	/// en: 'Groups & sections'
+	String get groups => 'Groups & sections';
+
+	/// en: 'This course area is not available in the current release.'
+	String get not_available => 'This course area is not available in the current release.';
+
+	/// en: 'This course is unavailable or you do not have access.'
+	String get access_denied => 'This course is unavailable or you do not have access.';
+
+	/// en: 'There are no course announcements yet.'
+	String get no_announcements => 'There are no course announcements yet.';
+
+	/// en: 'There are no course materials yet.'
+	String get no_materials => 'There are no course materials yet.';
+
+	/// en: 'No course meetings are scheduled for the current semester.'
+	String get no_schedule => 'No course meetings are scheduled for the current semester.';
+
+	/// en: 'No course exams are scheduled for the current semester.'
+	String get no_exams => 'No course exams are scheduled for the current semester.';
+
+	/// en: 'Upload material'
+	String get upload_material => 'Upload material';
 
 	/// en: 'Draft folders'
 	String get draft_folders => 'Draft folders';
@@ -1163,23 +1241,23 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'No matching draft files'
 	String get draft_search_empty => 'No matching draft files';
 
-	/// en: 'Find draft folders'
-	String get draft_search_folders => 'Find draft folders';
-
-	/// en: 'No matching draft folders'
-	String get draft_folder_search_empty => 'No matching draft folders';
-
-	/// en: 'Creation date'
-	String get draft_sort_created => 'Creation date';
-
-	/// en: 'Modification date'
-	String get draft_sort_modified => 'Modification date';
+	/// en: 'File type'
+	String get draft_sort_type => 'File type';
 
 	/// en: 'File size'
 	String get draft_sort_size => 'File size';
 
-	/// en: 'File type'
-	String get draft_sort_type => 'File type';
+	/// en: 'Modification date'
+	String get draft_sort_modified => 'Modification date';
+
+	/// en: 'Creation date'
+	String get draft_sort_created => 'Creation date';
+
+	/// en: 'No matching draft folders'
+	String get draft_folder_search_empty => 'No matching draft folders';
+
+	/// en: 'Find draft folders'
+	String get draft_search_folders => 'Find draft folders';
 
 	/// en: 'Upload draft PDF'
 	String get upload_draft_pdf => 'Upload draft PDF';
@@ -1229,6 +1307,35 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Unable to create the folder. Check the name and try again.'
 	String get folder_save_failed => 'Unable to create the folder. Check the name and try again.';
 
+	/// en: 'These existing management views use your teaching profile scope; they do not filter records to this course yet.'
+	String get legacy_scope_notice => 'These existing management views use your teaching profile scope; they do not filter records to this course yet.';
+
+	/// en: 'My registered group and section'
+	String get registered_section => 'My registered group and section';
+
+	/// en: 'Midterm'
+	String get exam_midterm => 'Midterm';
+
+	/// en: 'Final exam'
+	String get exam_final => 'Final exam';
+
+	/// en: 'Quiz'
+	String get exam_quiz => 'Quiz';
+
+	/// en: 'Make-up exam'
+	String get exam_makeup => 'Make-up exam';
+
+	/// en: 'Exam'
+	String get exam_unknown => 'Exam';
+
+	/// en: 'No courses are available for your account yet.'
+	String get no_courses => 'No courses are available for your account yet.';
+
+	late final TranslationsCourseWorkspaceS2GradesEn s2_grades = TranslationsCourseWorkspaceS2GradesEn.internal(_root);
+
+	/// en: 'Open file'
+	String get open_material => 'Open file';
+
 	/// en: 'Preview image'
 	String get preview_image => 'Preview image';
 
@@ -1273,86 +1380,6 @@ class TranslationsCourseWorkspaceEn {
 
 	/// en: 'Exit full screen'
 	String get video_exit_fullscreen => 'Exit full screen';
-
-	/// en: 'Overview'
-	String get overview => 'Overview';
-
-	/// en: 'Posts & announcements'
-	String get posts => 'Posts & announcements';
-
-	/// en: 'Course materials'
-	String get materials => 'Course materials';
-
-	/// en: 'Assignments'
-	String get assignments => 'Assignments';
-
-	/// en: 'Attendance'
-	String get attendance => 'Attendance';
-
-	/// en: 'Grades'
-	String get grades => 'Grades';
-
-	/// en: 'Course schedule'
-	String get schedule => 'Course schedule';
-
-	/// en: 'Course exams'
-	String get exams => 'Course exams';
-
-	/// en: 'People'
-	String get people => 'People';
-
-	/// en: 'Groups & sections'
-	String get groups => 'Groups & sections';
-
-	/// en: 'This course area is not available in the current release.'
-	String get not_available => 'This course area is not available in the current release.';
-
-	/// en: 'This course is unavailable or you do not have access.'
-	String get access_denied => 'This course is unavailable or you do not have access.';
-
-	/// en: 'There are no course announcements yet.'
-	String get no_announcements => 'There are no course announcements yet.';
-
-	/// en: 'There are no course materials yet.'
-	String get no_materials => 'There are no course materials yet.';
-
-	/// en: 'No course meetings are scheduled for the current semester.'
-	String get no_schedule => 'No course meetings are scheduled for the current semester.';
-
-	/// en: 'No course exams are scheduled for the current semester.'
-	String get no_exams => 'No course exams are scheduled for the current semester.';
-
-	/// en: 'Upload material'
-	String get upload_material => 'Upload material';
-
-	/// en: 'These existing management views use your teaching profile scope; they do not filter records to this course yet.'
-	String get legacy_scope_notice => 'These existing management views use your teaching profile scope; they do not filter records to this course yet.';
-
-	/// en: 'My registered group and section'
-	String get registered_section => 'My registered group and section';
-
-	/// en: 'Midterm'
-	String get exam_midterm => 'Midterm';
-
-	/// en: 'Final exam'
-	String get exam_final => 'Final exam';
-
-	/// en: 'Quiz'
-	String get exam_quiz => 'Quiz';
-
-	/// en: 'Make-up exam'
-	String get exam_makeup => 'Make-up exam';
-
-	/// en: 'Exam'
-	String get exam_unknown => 'Exam';
-
-	/// en: 'No courses are available for your account yet.'
-	String get no_courses => 'No courses are available for your account yet.';
-
-	late final TranslationsCourseWorkspaceS2GradesEn s2_grades = TranslationsCourseWorkspaceS2GradesEn.internal(_root);
-
-	/// en: 'Open file'
-	String get open_material => 'Open file';
 
 	/// en: 'Download file'
 	String get download_material => 'Download file';
@@ -1924,9 +1951,6 @@ class TranslationsAcademicEn {
 	/// en: 'Remaining'
 	String get remaining => 'Remaining';
 
-	/// en: 'Academic Transcript'
-	String get transcript_title => 'Academic Transcript';
-
 	/// en: 'Grades'
 	String get grades_title => 'Grades';
 
@@ -2365,8 +2389,8 @@ class TranslationsAcademicEn {
 	/// en: 'No Available TAs Currently'
 	String get no_available_tas_currently => 'No Available TAs Currently';
 
-	/// en: 'No Exams on This Day'
-	String get no_exams_on_this_day => 'No Exams on This Day';
+	/// en: 'No exams are scheduled for the current semester.'
+	String get no_exams_scheduled => 'No exams are scheduled for the current semester.';
 
 	/// en: 'No TAs Assigned Yet'
 	String get no_tas_assigned_yet => 'No TAs Assigned Yet';
@@ -2493,6 +2517,9 @@ class TranslationsAcademicEn {
 
 	/// en: 'Select a nonempty file of at most 50 MB.'
 	String get upload_file_size_error => 'Select a nonempty file of at most 50 MB.';
+
+	/// en: 'This file type is unsupported. Choose a different file.'
+	String get upload_file_type_error => 'This file type is unsupported. Choose a different file.';
 }
 
 // Path: enrollment
@@ -2743,8 +2770,8 @@ class TranslationsEnrollmentEn {
 	/// en: 'Download'
 	String get download => 'Download';
 
-	/// en: 'Due'
-	String get due => 'Due';
+	/// en: 'Due $date'
+	String invoice_due_date({required Object date}) => 'Due ${date}';
 
 	/// en: 'Error Loading Summary'
 	String get error_loading_summary => 'Error Loading Summary';
@@ -2797,6 +2824,15 @@ class TranslationsEnrollmentEn {
 	/// en: 'No schedules available for this course'
 	String get no_schedules_available_for_thi => 'No schedules available for this course';
 
+	/// en: 'Edit plan note'
+	String get edit_plan_note => 'Edit plan note';
+
+	/// en: 'The student can read this note on their study plan.'
+	String get plan_note_visibility => 'The student can read this note on their study plan.';
+
+	/// en: 'Assigned Students'
+	String get assigned_students => 'Assigned Students';
+
 	/// en: 'No Students Found'
 	String get no_students_found => 'No Students Found';
 
@@ -2838,6 +2874,9 @@ class TranslationsEnrollmentEn {
 
 	/// en: 'Request Rejected'
 	String get request_rejected => 'Request Rejected';
+
+	/// en: 'Reviewed on $value'
+	String request_reviewed_at({required Object value}) => 'Reviewed on ${value}';
 
 	/// en: 'Requested Courses'
 	String get requested_courses => 'Requested Courses';
@@ -4223,7 +4262,15 @@ class TranslationsMessagingEn {
 	final Translations _root; // ignore: unused_field
 
 	// Translations
-	late final TranslationsMessagingWorkspaceEn workspace = TranslationsMessagingWorkspaceEn.internal(_root);
+
+	/// en: 'GIFs'
+	String get gifs => 'GIFs';
+
+	/// en: 'Voice call'
+	String get voice_call => 'Voice call';
+
+	/// en: 'Video call'
+	String get video_call => 'Video call';
 
 	/// en: 'Chats'
 	String get title => 'Chats';
@@ -4494,6 +4541,7 @@ class TranslationsMessagingEn {
 
 	late final TranslationsMessagingPresenceEn presence = TranslationsMessagingPresenceEn.internal(_root);
 	late final TranslationsMessagingMediaEn media = TranslationsMessagingMediaEn.internal(_root);
+	late final TranslationsMessagingWorkspaceEn workspace = TranslationsMessagingWorkspaceEn.internal(_root);
 }
 
 // Path: glass_ui
@@ -4846,6 +4894,222 @@ class TranslationsRegistrationFailuresEn {
 
 	/// en: 'Registration could not be completed. Try again.'
 	String get unknown => 'Registration could not be completed. Try again.';
+}
+
+// Path: access
+class TranslationsAccessEn {
+	TranslationsAccessEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Permission requests'
+	String get permission_requests => 'Permission requests';
+
+	/// en: 'You have no permission requests.'
+	String get permission_requests_empty => 'You have no permission requests.';
+
+	/// en: 'Draft'
+	String get permission_request_draft => 'Draft';
+
+	/// en: 'Submitted'
+	String get permission_request_submitted => 'Submitted';
+
+	/// en: 'Withdrawn'
+	String get permission_request_withdrawn => 'Withdrawn';
+
+	/// en: 'Expired'
+	String get permission_request_expired => 'Expired';
+
+	/// en: 'Add $role as parent role'
+	String role_parent_add_for({required Object role}) => 'Add ${role} as parent role';
+
+	/// en: 'Remove $role as parent role'
+	String role_parent_remove_for({required Object role}) => 'Remove ${role} as parent role';
+
+	/// en: 'Role inheritance'
+	String get role_hierarchy => 'Role inheritance';
+
+	/// en: 'No eligible parent roles in this domain.'
+	String get role_parent_empty => 'No eligible parent roles in this domain.';
+
+	/// en: 'Inherited'
+	String get role_parent_inherited => 'Inherited';
+
+	/// en: 'Add parent role'
+	String get role_parent_add => 'Add parent role';
+
+	/// en: 'Remove parent role'
+	String get role_parent_remove => 'Remove parent role';
+
+	/// en: 'Role catalog'
+	String get role_catalog => 'Role catalog';
+
+	/// en: 'No role definitions in this domain.'
+	String get role_catalog_empty => 'No role definitions in this domain.';
+
+	/// en: 'Next page'
+	String get role_catalog_next => 'Next page';
+
+	/// en: 'Previous page'
+	String get role_catalog_previous => 'Previous page';
+
+	/// en: 'Active'
+	String get role_catalog_active => 'Active';
+
+	/// en: 'Inactive'
+	String get role_catalog_inactive => 'Inactive';
+
+	/// en: 'Platform ownership transfers'
+	String get transfer_title => 'Platform ownership transfers';
+
+	/// en: 'Request transfer'
+	String get transfer_request => 'Request transfer';
+
+	/// en: 'Accept ownership'
+	String get transfer_accept => 'Accept ownership';
+
+	/// en: 'Cancel transfer'
+	String get transfer_cancel => 'Cancel transfer';
+
+	/// en: 'Enter the intended recipient’s verified account identifier. They must accept the request after verifying their authenticator.'
+	String get transfer_request_description => 'Enter the intended recipient’s verified account identifier. They must accept the request after verifying their authenticator.';
+
+	/// en: 'Accepting makes you the System Owner and removes the previous owner’s platform authority.'
+	String get transfer_accept_description => 'Accepting makes you the System Owner and removes the previous owner’s platform authority.';
+
+	/// en: 'The recipient will no longer be able to accept this request.'
+	String get transfer_cancel_description => 'The recipient will no longer be able to accept this request.';
+
+	/// en: 'Recipient account identifier'
+	String get transfer_account_id => 'Recipient account identifier';
+
+	/// en: 'Enter a valid account identifier for a different account.'
+	String get transfer_account_invalid => 'Enter a valid account identifier for a different account.';
+
+	/// en: 'Incoming transfer'
+	String get transfer_incoming => 'Incoming transfer';
+
+	/// en: 'Outgoing transfer'
+	String get transfer_outgoing => 'Outgoing transfer';
+
+	/// en: 'Awaiting recipient'
+	String get transfer_pending => 'Awaiting recipient';
+
+	/// en: 'Accepted'
+	String get transfer_accepted => 'Accepted';
+
+	/// en: 'Cancelled'
+	String get transfer_cancelled => 'Cancelled';
+
+	/// en: 'Expired'
+	String get transfer_expired => 'Expired';
+
+	/// en: 'Expires $date'
+	String transfer_deadline({required Object date}) => 'Expires ${date}';
+
+	/// en: 'Verify authenticator'
+	String get verify_authenticator => 'Verify authenticator';
+
+	/// en: 'Authenticator'
+	String get authenticator => 'Authenticator';
+
+	/// en: 'Authenticator code'
+	String get authenticator_code => 'Authenticator code';
+
+	/// en: 'No verified authenticator is available for this account.'
+	String get no_verified_authenticator => 'No verified authenticator is available for this account.';
+
+	/// en: 'Verification failed. Try a new code.'
+	String get authenticator_failed => 'Verification failed. Try a new code.';
+
+	/// en: 'Create role'
+	String get create_role => 'Create role';
+
+	/// en: 'New roles are inactive until separately approved and assigned.'
+	String get create_role_inactive_description => 'New roles are inactive until separately approved and assigned.';
+
+	/// en: 'Technical authority'
+	String get technical_authority => 'Technical authority';
+
+	/// en: 'Academic authority'
+	String get academic_authority => 'Academic authority';
+
+	/// en: 'Authority domain'
+	String get role_domain => 'Authority domain';
+
+	/// en: 'Role identifier'
+	String get role_code => 'Role identifier';
+
+	/// en: 'Use 2–63 lowercase letters, numbers or underscores, starting with a letter. Choose a name other than system_owner.'
+	String get role_code_invalid => 'Use 2–63 lowercase letters, numbers or underscores, starting with a letter. Choose a name other than system_owner.';
+
+	/// en: 'The inactive role was created.'
+	String get role_created => 'The inactive role was created.';
+
+	/// en: 'Creating roles requires a recently verified authenticator session.'
+	String get role_step_up_required => 'Creating roles requires a recently verified authenticator session.';
+
+	/// en: 'Platform authority'
+	String get platform_authority => 'Platform authority';
+
+	/// en: 'System Owner'
+	String get system_owner => 'System Owner';
+
+	/// en: 'Reviewer applications'
+	String get reviewer_requests => 'Reviewer applications';
+
+	/// en: 'You have no reviewer applications.'
+	String get no_reviewer_requests => 'You have no reviewer applications.';
+
+	/// en: 'Submitted for review'
+	String get reviewer_request_pending => 'Submitted for review';
+
+	/// en: 'Withdrawn'
+	String get reviewer_request_withdrawn => 'Withdrawn';
+
+	/// en: 'Withdraw application'
+	String get withdraw_title => 'Withdraw application';
+
+	/// en: 'Withdraw this reviewer application?'
+	String get withdraw_confirmation => 'Withdraw this reviewer application?';
+
+	/// en: 'Withdrawal failed. Try again.'
+	String get withdraw_failed => 'Withdrawal failed. Try again.';
+
+	/// en: 'Previous applications'
+	String get previous_requests => 'Previous applications';
+
+	/// en: 'Next applications'
+	String get next_requests => 'Next applications';
+
+	/// en: 'My Access'
+	String get title => 'My Access';
+
+	/// en: 'Your current account roles and permission keys.'
+	String get subtitle => 'Your current account roles and permission keys.';
+
+	/// en: 'Account roles'
+	String get roles_title => 'Account roles';
+
+	/// en: 'Current permission keys'
+	String get permissions_title => 'Current permission keys';
+
+	/// en: 'How access works'
+	String get scope_title => 'How access works';
+
+	/// en: 'Account roles and permission keys do not guarantee access to every record. The server checks each action and its scope. Formal academic authority requires separately verified institutional evidence.'
+	String get scope_description => 'Account roles and permission keys do not guarantee access to every record. The server checks each action and its scope. Formal academic authority requires separately verified institutional evidence.';
+
+	/// en: 'No permission keys were returned for this account.'
+	String get no_permissions => 'No permission keys were returned for this account.';
+
+	/// en: 'Account access is unavailable'
+	String get unavailable_title => 'Account access is unavailable';
+
+	/// en: 'Your account information must finish loading and pass the current access checks.'
+	String get unavailable_description => 'Your account information must finish loading and pass the current access checks.';
 }
 
 // Path: onboarding.language
@@ -5777,6 +6041,33 @@ class TranslationsAcademicProgressStatusEn {
 	String get requirement_met => 'Requirement Met';
 }
 
+// Path: action_plan.status
+class TranslationsActionPlanStatusEn {
+	TranslationsActionPlanStatusEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Planned'
+	String get planned => 'Planned';
+
+	/// en: 'Enrolled'
+	String get enrolled => 'Enrolled';
+
+	/// en: 'Passed'
+	String get passed => 'Passed';
+
+	/// en: 'Failed'
+	String get failed => 'Failed';
+
+	/// en: 'Withdrawn'
+	String get withdrawn => 'Withdrawn';
+
+	/// en: 'Status unavailable'
+	String get unknown => 'Status unavailable';
+}
+
 // Path: course_workspace.s2_grades
 class TranslationsCourseWorkspaceS2GradesEn {
 	TranslationsCourseWorkspaceS2GradesEn.internal(this._root);
@@ -5866,14 +6157,14 @@ class TranslationsCourseWorkspaceS2GradesEn {
 	/// en: 'Save marks'
 	String get save_marks => 'Save marks';
 
-	/// en: 'Submit for Dean review'
-	String get submit => 'Submit for Dean review';
+	/// en: 'Submit for academic review'
+	String get submit => 'Submit for academic review';
 
-	/// en: 'Resubmit for Dean review'
-	String get resubmit => 'Resubmit for Dean review';
+	/// en: 'Resubmit for academic review'
+	String get resubmit => 'Resubmit for academic review';
 
-	/// en: 'Submit all course and term grades? Editing will lock until the Dean returns or publishes them.'
-	String get submit_confirm => 'Submit all course and term grades? Editing will lock until the Dean returns or publishes them.';
+	/// en: 'Submit all grades for this course and term? Teaching edits will lock after submission.'
+	String get submit_confirm => 'Submit all grades for this course and term? Teaching edits will lock after submission.';
 
 	/// en: 'Cancel'
 	String get cancel => 'Cancel';
@@ -6263,18 +6554,6 @@ class TranslationsSharedTutorialGuidesEn {
 	String get more => 'Open Profile / More to find your account, preferences, and help. Use Appearance to select System, Light, or Dark, and Language to change the app language.';
 }
 
-// Path: messaging.workspace
-class TranslationsMessagingWorkspaceEn {
-	TranslationsMessagingWorkspaceEn.internal(this._root);
-
-	final Translations _root; // ignore: unused_field
-
-	// Translations
-
-	/// en: 'Playback speed'
-	String get playback_speed => 'Playback speed';
-}
-
 // Path: messaging.presence
 class TranslationsMessagingPresenceEn {
 	TranslationsMessagingPresenceEn.internal(this._root);
@@ -6346,26 +6625,65 @@ class TranslationsMessagingMediaEn {
 
 	// Translations
 
-	/// en: 'This device has no compatible decoder for this media.'
-	String get playback_unsupported => 'This device has no compatible decoder for this media.';
+	/// en: 'Text on image'
+	String get text_on_image => 'Text on image';
 
-	/// en: 'Media did not become ready. Check your connection and retry.'
-	String get playback_timeout => 'Media did not become ready. Check your connection and retry.';
+	/// en: 'Draw on image'
+	String get draw_image => 'Draw on image';
 
-	/// en: 'This media could not be decoded or played. Retry, or choose a supported video format.'
-	String get playback_error => 'This media could not be decoded or played. Retry, or choose a supported video format.';
+	/// en: 'Crop image'
+	String get crop_image => 'Crop image';
 
-	/// en: 'Buffering video…'
-	String get buffering => 'Buffering video…';
+	/// en: 'Horizontal crop'
+	String get crop_horizontal => 'Horizontal crop';
 
-	/// en: 'Mute'
-	String get mute => 'Mute';
+	/// en: 'Vertical crop'
+	String get crop_vertical => 'Vertical crop';
 
-	/// en: 'Unmute'
-	String get unmute => 'Unmute';
+	/// en: 'Edit image'
+	String get edit_image => 'Edit image';
 
-	/// en: 'Full screen'
-	String get fullscreen => 'Full screen';
+	/// en: 'Apply edits'
+	String get apply_edits => 'Apply edits';
+
+	/// en: 'Undo edit'
+	String get undo_edit => 'Undo edit';
+
+	/// en: 'Redo edit'
+	String get redo_edit => 'Redo edit';
+
+	/// en: 'Rotate clockwise'
+	String get rotate_image => 'Rotate clockwise';
+
+	/// en: 'Mirror image'
+	String get mirror_image => 'Mirror image';
+
+	/// en: 'Crop to square'
+	String get crop_square => 'Crop to square';
+
+	/// en: 'Photos & Videos'
+	String get photos_videos => 'Photos & Videos';
+
+	/// en: 'Documents'
+	String get documents => 'Documents';
+
+	/// en: 'Audio'
+	String get audio => 'Audio';
+
+	/// en: 'Hold to record a voice message'
+	String get hold_to_record => 'Hold to record a voice message';
+
+	/// en: 'Recording'
+	String get recording => 'Recording';
+
+	/// en: 'Recording locked'
+	String get recording_locked => 'Recording locked';
+
+	/// en: 'Swipe up to lock · Swipe left to cancel'
+	String get swipe_guidance => 'Swipe up to lock · Swipe left to cancel';
+
+	/// en: 'Lock recording'
+	String get lock_recording => 'Lock recording';
 
 	/// en: 'Attach media'
 	String get attach => 'Attach media';
@@ -6456,6 +6774,273 @@ class TranslationsMessagingMediaEn {
 
 	/// en: 'Unable to export this file. Check access and try again.'
 	String get export_failed => 'Unable to export this file. Check access and try again.';
+
+	/// en: 'Document'
+	String get document => 'Document';
+
+	/// en: 'Camera'
+	String get camera => 'Camera';
+
+	/// en: 'Contact'
+	String get contact => 'Contact';
+
+	/// en: 'Poll'
+	String get poll => 'Poll';
+
+	/// en: 'Event'
+	String get event => 'Event';
+
+	/// en: 'New sticker'
+	String get new_sticker => 'New sticker';
+
+	/// en: 'Buffering video…'
+	String get buffering => 'Buffering video…';
+
+	/// en: 'Buffered media'
+	String get buffered => 'Buffered media';
+
+	/// en: 'Mute'
+	String get mute => 'Mute';
+
+	/// en: 'Unmute'
+	String get unmute => 'Unmute';
+
+	/// en: 'Full screen'
+	String get fullscreen => 'Full screen';
+
+	/// en: 'Media did not become ready. Check your connection and retry.'
+	String get playback_timeout => 'Media did not become ready. Check your connection and retry.';
+
+	/// en: 'This device has no compatible decoder for this media.'
+	String get playback_unsupported => 'This device has no compatible decoder for this media.';
+
+	/// en: 'This media could not be decoded or played. Retry, or choose a supported video format.'
+	String get playback_error => 'This media could not be decoded or played. Retry, or choose a supported video format.';
+
+	/// en: 'Microphone permission was denied. Allow microphone access for HORUS and try again.'
+	String get permission_denied => 'Microphone permission was denied. Allow microphone access for HORUS and try again.';
+
+	/// en: 'No microphone is available. Connect an input device and try again.'
+	String get device_unavailable => 'No microphone is available. Connect an input device and try again.';
+
+	/// en: 'No microphone signal was captured. Check the hardware mute and selected input, then record again.'
+	String get no_signal => 'No microphone signal was captured. Check the hardware mute and selected input, then record again.';
+
+	/// en: 'Recording stopped unexpectedly. Check the microphone and try again.'
+	String get recording_failed => 'Recording stopped unexpectedly. Check the microphone and try again.';
+
+	/// en: 'This runtime cannot capture the required audio format.'
+	String get format_unsupported => 'This runtime cannot capture the required audio format.';
+
+	/// en: 'Waiting for microphone permission and capture readiness…'
+	String get requesting_permission => 'Waiting for microphone permission and capture readiness…';
+
+	/// en: 'Cancel recording'
+	String get cancel_recording => 'Cancel recording';
+
+	/// en: 'This sharing capability is not connected. Nothing has been sent.'
+	String get attachment_unavailable => 'This sharing capability is not connected. Nothing has been sent.';
+
+	/// en: 'Camera capture is unavailable here. Use Photos & Videos to select existing media.'
+	String get camera_unavailable => 'Camera capture is unavailable here. Use Photos & Videos to select existing media.';
+}
+
+// Path: messaging.workspace
+class TranslationsMessagingWorkspaceEn {
+	TranslationsMessagingWorkspaceEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Favorites'
+	String get favorites => 'Favorites';
+
+	/// en: 'Groups'
+	String get groups => 'Groups';
+
+	/// en: 'Communities'
+	String get communities => 'Communities';
+
+	/// en: 'My communities'
+	String get my_communities => 'My communities';
+
+	/// en: 'Calls'
+	String get calls => 'Calls';
+
+	/// en: 'New call'
+	String get new_call => 'New call';
+
+	/// en: 'New group call'
+	String get group_call => 'New group call';
+
+	/// en: 'Send call link'
+	String get call_link => 'Send call link';
+
+	/// en: 'Create group'
+	String get new_group => 'Create group';
+
+	/// en: 'Create community'
+	String get new_community => 'Create community';
+
+	/// en: 'Name'
+	String get name => 'Name';
+
+	/// en: 'Description'
+	String get description => 'Description';
+
+	/// en: 'Members'
+	String get members => 'Members';
+
+	/// en: 'Manage members'
+	String get manage_members => 'Manage members';
+
+	/// en: 'Manage groups'
+	String get manage_groups => 'Manage groups';
+
+	/// en: 'Local preview · not published'
+	String get preview => 'Local preview · not published';
+
+	/// en: 'No call history available'
+	String get no_calls => 'No call history available';
+
+	/// en: 'No communities available'
+	String get no_communities => 'No communities available';
+
+	/// en: 'Conversation favorites are coming soon'
+	String get no_favorites => 'Conversation favorites are coming soon';
+
+	/// en: 'Create poll'
+	String get create_poll => 'Create poll';
+
+	/// en: 'Question'
+	String get question => 'Question';
+
+	/// en: 'Answer choice'
+	String get option => 'Answer choice';
+
+	/// en: 'Add choice'
+	String get add_option => 'Add choice';
+
+	/// en: 'Enter a question and at least two different choices.'
+	String get poll_validation => 'Enter a question and at least two different choices.';
+
+	/// en: 'Publish'
+	String get publish => 'Publish';
+
+	/// en: 'Vote'
+	String get vote => 'Vote';
+
+	/// en: 'Recording paused'
+	String get paused => 'Recording paused';
+
+	/// en: 'Resume recording'
+	String get resume => 'Resume recording';
+
+	/// en: 'View once'
+	String get view_once => 'View once';
+
+	/// en: 'Protected one-time access and expiration are not available yet. This preview does not enable them.'
+	String get privacy_unavailable => 'Protected one-time access and expiration are not available yet. This preview does not enable them.';
+
+	/// en: 'Select messages'
+	String get select_messages => 'Select messages';
+
+	/// en: 'Mute notifications'
+	String get mute => 'Mute notifications';
+
+	/// en: 'Disappearing messages'
+	String get disappearing => 'Disappearing messages';
+
+	/// en: 'Clear chat'
+	String get clear_chat => 'Clear chat';
+
+	/// en: 'Delete chat'
+	String get delete_chat => 'Delete chat';
+
+	/// en: 'This action is not available yet. No messages or memberships will be changed.'
+	String get confirm_unavailable => 'This action is not available yet. No messages or memberships will be changed.';
+
+	/// en: 'Stickers'
+	String get stickers => 'Stickers';
+
+	/// en: 'GIFs'
+	String get gifs => 'GIFs';
+
+	/// en: 'Selected messages'
+	String get selected => 'Selected messages';
+
+	/// en: 'Choose participants'
+	String get choose_people => 'Choose participants';
+
+	/// en: 'No authorized participants available'
+	String get no_people => 'No authorized participants available';
+
+	/// en: 'Prepare a call link. Link generation will be available when calling is connected.'
+	String get call_link_help => 'Prepare a call link. Link generation will be available when calling is connected.';
+
+	/// en: 'Calls are not connected yet. No call history or links are generated.'
+	String get calls_help => 'Calls are not connected yet. No call history or links are generated.';
+
+	/// en: 'Organize groups in one place. Preview a community locally; publishing is coming soon.'
+	String get community_help => 'Organize groups in one place. Preview a community locally; publishing is coming soon.';
+
+	/// en: 'Enter a name.'
+	String get name_required => 'Enter a name.';
+
+	/// en: 'Group administrator'
+	String get group_admin => 'Group administrator';
+
+	/// en: 'Conversation menu'
+	String get conversation_menu => 'Conversation menu';
+
+	/// en: 'Group details'
+	String get group_details => 'Group details';
+
+	/// en: 'Report conversation'
+	String get report_conversation => 'Report conversation';
+
+	/// en: 'Open poll'
+	String get poll_open => 'Open poll';
+
+	/// en: 'Poll closed'
+	String get poll_closed => 'Poll closed';
+
+	/// en: 'Poll expired'
+	String get poll_expired => 'Poll expired';
+
+	/// en: 'Playback speed'
+	String get playback_speed => 'Playback speed';
+
+	/// en: 'More attachments: $count'
+	String more_media({required Object count}) => 'More attachments: ${count}';
+
+	/// en: 'Selected attachments: $count'
+	String selection_count({required Object count}) => 'Selected attachments: ${count}';
+
+	/// en: 'Incoming call'
+	String get call_incoming => 'Incoming call';
+
+	/// en: 'Outgoing call'
+	String get call_outgoing => 'Outgoing call';
+
+	/// en: 'Missed call'
+	String get call_missed => 'Missed call';
+
+	/// en: 'Off'
+	String get off => 'Off';
+
+	/// en: '24 hours'
+	String get one_day => '24 hours';
+
+	/// en: '7 days'
+	String get one_week => '7 days';
+
+	/// en: '30 days'
+	String get one_month => '30 days';
+
+	/// en: '90 days'
+	String get quarter => '90 days';
 }
 
 // Path: ui.welcome
@@ -6576,6 +7161,12 @@ class TranslationsUiScheduleBuilderEn {
 
 	/// en: 'Choose a valid opening and closing time.'
 	String get choose_a_valid_opening_and_closing_time => 'Choose a valid opening and closing time.';
+
+	/// en: 'This registration period has already started. This action cannot change it.'
+	String get registration_window_has_started => 'This registration period has already started. This action cannot change it.';
+
+	/// en: 'Select an active term and publish the priority tiers before saving the registration period.'
+	String get registration_window_prerequisite => 'Select an active term and publish the priority tiers before saving the registration period.';
 
 	/// en: 'Registration window saved.'
 	String get registration_window_saved => 'Registration window saved.';
@@ -6741,6 +7332,9 @@ class TranslationsUiRegistrationEn {
 
 	/// en: 'Registration could not be loaded. Try again.'
 	String get registration_could_not_be_loaded_try_again => 'Registration could not be loaded. Try again.';
+
+	/// en: 'Updating registration details'
+	String get refreshing_registration_details => 'Updating registration details';
 
 	/// en: 'Registration details could not be refreshed.'
 	String get registration_details_could_not_be_refreshed => 'Registration details could not be refreshed.';
@@ -7054,12 +7648,6 @@ class TranslationsUiFormatsEn {
 
 	// Translations
 
-	/// en: '${value} B'
-	String file_size_bytes({required Object value}) => '${value} B';
-
-	/// en: '${value} KiB'
-	String file_size_kibibytes({required Object value}) => '${value} KiB';
-
 	/// en: '${value1} (${value2} seats)'
 	String section_seats({required Object value1, required Object value2}) => '${value1} (${value2} seats)';
 
@@ -7095,6 +7683,12 @@ class TranslationsUiFormatsEn {
 
 	/// en: 'ID: ${value}'
 	String student_identifier({required Object value}) => 'ID: ${value}';
+
+	/// en: '${value} B'
+	String file_size_bytes({required Object value}) => '${value} B';
+
+	/// en: '${value} KiB'
+	String file_size_kibibytes({required Object value}) => '${value} KiB';
 
 	/// en: '${value} EGP'
 	String balance_amount({required Object value}) => '${value} EGP';
@@ -9449,6 +10043,7 @@ extension on Translations {
 			'feed.like' => 'Like',
 			'feed.comment' => 'Comment',
 			'feed.comments' => 'comments',
+			'feed.commentCount' => ({required Object count}) => 'Comments: ${count}',
 			'feed.shareUnavailable' => 'Sharing is not available yet',
 			'feed.nonAuthorOptionsUnavailable' => 'Post options are not available for this post.',
 			'feed.share' => 'Share',
@@ -9680,16 +10275,48 @@ extension on Translations {
 			'action_plan.year_2' => 'Sophomore Year',
 			'action_plan.year_3' => 'Junior Year',
 			'action_plan.year_4' => 'Senior Year',
+			'action_plan.status.planned' => 'Planned',
+			'action_plan.status.enrolled' => 'Enrolled',
+			'action_plan.status.passed' => 'Passed',
+			'action_plan.status.failed' => 'Failed',
+			'action_plan.status.withdrawn' => 'Withdrawn',
+			'action_plan.status.unknown' => 'Status unavailable',
 			'courses.title' => 'My Courses',
 			'courses.no_courses_available' => 'No courses are available yet.',
 			'courses.enrolled' => 'Enrolled',
 			'courses.available' => 'Available',
 			'courses.instructor' => 'Instructor',
 			'courses.schedule' => 'Schedule',
+			'course_workspace.course_day' => 'Course day',
+			'course_workspace.scheduled_session' => 'Scheduled session',
+			'course_workspace.choose_session' => 'Choose a scheduled session',
+			'course_workspace.message_session_professor' => 'Message session professor',
+			'course_workspace.no_sessions' => 'You have no assigned sessions on this date.',
+			'course_workspace.session_time_zone' => 'Times shown in Cairo local time.',
+			'course_workspace.session_not_started' => 'Attendance opens when the session starts.',
+			'course_workspace.overview' => 'Overview',
+			'course_workspace.posts' => 'Posts & announcements',
+			'course_workspace.materials' => 'Course materials',
+			'course_workspace.assignments' => 'Assignments',
+			'course_workspace.attendance' => 'Attendance',
+			'course_workspace.grades' => 'Grades',
+			'course_workspace.schedule' => 'Course schedule',
+			'course_workspace.exams' => 'Course exams',
+			'course_workspace.people' => 'People',
+			'course_workspace.groups' => 'Groups & sections',
+			'course_workspace.not_available' => 'This course area is not available in the current release.',
+			'course_workspace.access_denied' => 'This course is unavailable or you do not have access.',
+			'course_workspace.no_announcements' => 'There are no course announcements yet.',
+			'course_workspace.no_materials' => 'There are no course materials yet.',
+			'course_workspace.no_schedule' => 'No course meetings are scheduled for the current semester.',
+			'course_workspace.no_exams' => 'No course exams are scheduled for the current semester.',
+			'course_workspace.upload_material' => 'Upload material',
 			'course_workspace.draft_folders' => 'Draft folders',
 			'course_workspace.new_folder' => 'New folder',
 			'course_workspace.material_audience' => 'Audience',
 			'course_workspace.material_audience_course' => 'All enrolled students',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.material_choose_section' => 'Choose a section',
 			'course_workspace.material_choose_group' => 'Choose a group',
 			'course_workspace.material_choose_student' => 'Choose a student',
@@ -9721,8 +10348,6 @@ extension on Translations {
 			'course_workspace.draft_files' => 'Draft files',
 			'course_workspace.no_draft_files' => 'No files in this folder.',
 			'course_workspace.rename_draft' => 'Rename',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.draft_move' => 'Move',
 			'course_workspace.draft_move_destination' => 'Choose a destination',
 			'course_workspace.draft_move_here' => 'Move here',
@@ -9758,12 +10383,12 @@ extension on Translations {
 			'course_workspace.draft_sort_recent' => 'Most recent',
 			'course_workspace.draft_sort_title' => 'Title',
 			'course_workspace.draft_search_empty' => 'No matching draft files',
-			'course_workspace.draft_search_folders' => 'Find draft folders',
-			'course_workspace.draft_folder_search_empty' => 'No matching draft folders',
-			'course_workspace.draft_sort_created' => 'Creation date',
-			'course_workspace.draft_sort_modified' => 'Modification date',
-			'course_workspace.draft_sort_size' => 'File size',
 			'course_workspace.draft_sort_type' => 'File type',
+			'course_workspace.draft_sort_size' => 'File size',
+			'course_workspace.draft_sort_modified' => 'Modification date',
+			'course_workspace.draft_sort_created' => 'Creation date',
+			'course_workspace.draft_folder_search_empty' => 'No matching draft folders',
+			'course_workspace.draft_search_folders' => 'Find draft folders',
 			'course_workspace.upload_draft_pdf' => 'Upload draft PDF',
 			'course_workspace.upload_draft_text' => 'Upload text document',
 			'course_workspace.choose_draft_text' => 'Choose TXT, CSV or Markdown',
@@ -9780,38 +10405,6 @@ extension on Translations {
 			'course_workspace.draft_image_size_error' => 'Select a nonempty image of at most 5 MB.',
 			'course_workspace.draft_image_format_error' => 'Select a valid PNG, JPEG or still WebP image.',
 			'course_workspace.folder_save_failed' => 'Unable to create the folder. Check the name and try again.',
-			'course_workspace.preview_image' => 'Preview image',
-			'course_workspace.preview_pdf' => 'Preview PDF',
-			'course_workspace.pdf_preview_error' => 'The PDF could not be opened.',
-			'course_workspace.pdf_go_to_page' => 'Go to page',
-			'course_workspace.pdf_search' => 'Search in PDF',
-			'course_workspace.pdf_page_count' => ({required Object current, required Object total}) => 'Page ${current} of ${total}',
-			'course_workspace.pdf_zoom_in' => 'Zoom in',
-			'course_workspace.pdf_zoom_out' => 'Zoom out',
-			'course_workspace.pdf_fit_page' => 'Fit to page',
-			'course_workspace.pdf_fit_width' => 'Fit to width',
-			'course_workspace.pdf_no_match' => 'No matches in this PDF.',
-			'course_workspace.pdf_invalid_input' => 'Enter a valid value.',
-			'course_workspace.preview_video' => 'Preview video',
-			'course_workspace.video_volume' => 'Video volume',
-			'course_workspace.video_exit_fullscreen' => 'Exit full screen',
-			'course_workspace.overview' => 'Overview',
-			'course_workspace.posts' => 'Posts & announcements',
-			'course_workspace.materials' => 'Course materials',
-			'course_workspace.assignments' => 'Assignments',
-			'course_workspace.attendance' => 'Attendance',
-			'course_workspace.grades' => 'Grades',
-			'course_workspace.schedule' => 'Course schedule',
-			'course_workspace.exams' => 'Course exams',
-			'course_workspace.people' => 'People',
-			'course_workspace.groups' => 'Groups & sections',
-			'course_workspace.not_available' => 'This course area is not available in the current release.',
-			'course_workspace.access_denied' => 'This course is unavailable or you do not have access.',
-			'course_workspace.no_announcements' => 'There are no course announcements yet.',
-			'course_workspace.no_materials' => 'There are no course materials yet.',
-			'course_workspace.no_schedule' => 'No course meetings are scheduled for the current semester.',
-			'course_workspace.no_exams' => 'No course exams are scheduled for the current semester.',
-			'course_workspace.upload_material' => 'Upload material',
 			'course_workspace.legacy_scope_notice' => 'These existing management views use your teaching profile scope; they do not filter records to this course yet.',
 			'course_workspace.registered_section' => 'My registered group and section',
 			'course_workspace.exam_midterm' => 'Midterm',
@@ -9847,9 +10440,9 @@ extension on Translations {
 			'course_workspace.s2_grades.absent' => 'Absent from final exam',
 			'course_workspace.s2_grades.clear_absence' => 'Clear absence',
 			'course_workspace.s2_grades.save_marks' => 'Save marks',
-			'course_workspace.s2_grades.submit' => 'Submit for Dean review',
-			'course_workspace.s2_grades.resubmit' => 'Resubmit for Dean review',
-			'course_workspace.s2_grades.submit_confirm' => 'Submit all course and term grades? Editing will lock until the Dean returns or publishes them.',
+			'course_workspace.s2_grades.submit' => 'Submit for academic review',
+			'course_workspace.s2_grades.resubmit' => 'Resubmit for academic review',
+			'course_workspace.s2_grades.submit_confirm' => 'Submit all grades for this course and term? Teaching edits will lock after submission.',
 			'course_workspace.s2_grades.cancel' => 'Cancel',
 			'course_workspace.s2_grades.confirm' => 'Confirm submission',
 			'course_workspace.s2_grades.incomplete' => 'Incomplete — every component mark is required, or record an authorized final exam absence.',
@@ -9884,6 +10477,21 @@ extension on Translations {
 			'course_workspace.s2_grades.no_assigned_tas' => 'No teaching assistants are assigned to this course and term.',
 			'course_workspace.s2_grades.ta_access_saved' => 'TA component access updated.',
 			'course_workspace.open_material' => 'Open file',
+			'course_workspace.preview_image' => 'Preview image',
+			'course_workspace.preview_pdf' => 'Preview PDF',
+			'course_workspace.pdf_preview_error' => 'The PDF could not be opened.',
+			'course_workspace.pdf_go_to_page' => 'Go to page',
+			'course_workspace.pdf_search' => 'Search in PDF',
+			'course_workspace.pdf_page_count' => ({required Object current, required Object total}) => 'Page ${current} of ${total}',
+			'course_workspace.pdf_zoom_in' => 'Zoom in',
+			'course_workspace.pdf_zoom_out' => 'Zoom out',
+			'course_workspace.pdf_fit_page' => 'Fit to page',
+			'course_workspace.pdf_fit_width' => 'Fit to width',
+			'course_workspace.pdf_no_match' => 'No matches in this PDF.',
+			'course_workspace.pdf_invalid_input' => 'Enter a valid value.',
+			'course_workspace.preview_video' => 'Preview video',
+			'course_workspace.video_volume' => 'Video volume',
+			'course_workspace.video_exit_fullscreen' => 'Exit full screen',
 			'course_workspace.download_material' => 'Download file',
 			'course_workspace.file_action_failed' => 'Unable to open or download this file. Please try again.',
 			'schedule.title' => 'Weekly Schedule',
@@ -10092,7 +10700,6 @@ extension on Translations {
 			'academic.electives' => 'Electives',
 			'academic.completed' => 'Completed',
 			'academic.remaining' => 'Remaining',
-			'academic.transcript_title' => 'Academic Transcript',
 			'academic.grades_title' => 'Grades',
 			'academic.courses_title' => 'My Courses',
 			'academic.action_plan_title' => 'Degree Action Plan',
@@ -10222,6 +10829,8 @@ extension on Translations {
 			'academic.intro_to_programming' => 'Intro to Programming',
 			'academic.joined' => 'Joined',
 			'academic.lab_12' => 'Lab 12',
+			_ => null,
+		} ?? switch (path) {
 			'academic.lab_final' => 'Lab Final',
 			'academic.lecture' => 'Lecture',
 			'academic.lecture_hall_2' => 'Lecture Hall 2',
@@ -10235,13 +10844,11 @@ extension on Translations {
 			'academic.members' => 'Members',
 			'academic.messages' => 'Messages',
 			'academic.midterm_exam' => 'Midterm Exam',
-			_ => null,
-		} ?? switch (path) {
 			'academic.mins' => 'Mins',
 			'academic.network_security' => 'Network Security',
 			'academic.next_exam_in' => 'Next Exam In',
 			'academic.no_available_tas_currently' => 'No Available TAs Currently',
-			'academic.no_exams_on_this_day' => 'No Exams on This Day',
+			'academic.no_exams_scheduled' => 'No exams are scheduled for the current semester.',
 			'academic.no_tas_assigned_yet' => 'No TAs Assigned Yet',
 			'academic.overall_attendance' => 'Overall Attendance',
 			'academic.overall_progress' => 'Overall Progress',
@@ -10284,6 +10891,7 @@ extension on Translations {
 			'academic.reviews_unavailable_description' => 'Staff reviews are not currently enabled. No review has been submitted.',
 			'academic.select_file' => 'Select a file',
 			'academic.upload_file_size_error' => 'Select a nonempty file of at most 50 MB.',
+			'academic.upload_file_type_error' => 'This file type is unsupported. Choose a different file.',
 			'enrollment.registration_title' => 'Course Registration',
 			'enrollment.invoices_title' => 'Financial Invoices',
 			'enrollment.payment_title' => 'Tuition Payment',
@@ -10364,7 +10972,7 @@ extension on Translations {
 			'enrollment.cr' => 'CR',
 			'enrollment.dormitory_fee' => 'Dormitory Fee',
 			'enrollment.download' => 'Download',
-			'enrollment.due' => 'Due',
+			'enrollment.invoice_due_date' => ({required Object date}) => 'Due ${date}',
 			'enrollment.error_loading_summary' => 'Error Loading Summary',
 			'enrollment.exam_fee' => 'Exam Fee',
 			'enrollment.failed_to_load_invoices' => 'Failed to Load Invoices',
@@ -10382,6 +10990,9 @@ extension on Translations {
 			'enrollment.no_invoices_found' => 'No Invoices Found',
 			'enrollment.no_requests_found' => 'No Requests Found',
 			'enrollment.no_schedules_available_for_thi' => 'No schedules available for this course',
+			'enrollment.edit_plan_note' => 'Edit plan note',
+			'enrollment.plan_note_visibility' => 'The student can read this note on their study plan.',
+			'enrollment.assigned_students' => 'Assigned Students',
 			'enrollment.no_students_found' => 'No Students Found',
 			'enrollment.notes_optional' => 'Notes (Optional)',
 			'enrollment.other' => 'Other',
@@ -10396,6 +11007,7 @@ extension on Translations {
 			'enrollment.registration_requests' => 'Registration Requests',
 			'enrollment.remaining' => 'Remaining',
 			'enrollment.request_rejected' => 'Request Rejected',
+			'enrollment.request_reviewed_at' => ({required Object value}) => 'Reviewed on ${value}',
 			'enrollment.requested_courses' => 'Requested Courses',
 			'enrollment.reregister' => 'Re-Register',
 			'enrollment.review_final_timetable' => 'Review Final Timetable',
@@ -10731,6 +11343,8 @@ extension on Translations {
 			'extracted.account_verified' => 'Account Verified',
 			'extracted.not_verified' => 'Not Verified',
 			'extracted.user_identity_has_been_verified' => 'User identity has been verified',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.identity_not_yet_verified' => 'Identity not yet verified',
 			'extracted.user_banned' => 'User Banned',
 			'extracted.not_banned' => 'Not Banned',
@@ -10749,8 +11363,6 @@ extension on Translations {
 			'extracted.verify_userfullname' => ({required Object user_fullName}) => 'Verify ${user_fullName}',
 			'extracted.remove_verification_from_userfullname' => ({required Object user_fullName}) => 'Remove verification from ${user_fullName}?',
 			'extracted.ban_user' => 'Ban User',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.unban_user' => 'Unban User',
 			'extracted.ban_userfullname_they_will_lose_system_access' => ({required Object user_fullName}) => 'Ban ${user_fullName}? They will lose system access.',
 			'extracted.unban_userfullname' => ({required Object user_fullName}) => 'Unban ${user_fullName}?',
@@ -10853,7 +11465,9 @@ extension on Translations {
 			'extracted.remove_verification_from_user_fullname' => ({required Object user_fullName}) => 'Remove verification from ${user_fullName}?',
 			'extracted.deactivate_user_fullname' => ({required Object user_fullName}) => 'Deactivate ${user_fullName}',
 			'extracted.permanently_delete_user_fullname_this_ca' => ({required Object user_fullName}) => 'Permanently delete ${user_fullName}? This cannot be undone!',
-			'messaging.workspace.playback_speed' => 'Playback speed',
+			'messaging.gifs' => 'GIFs',
+			'messaging.voice_call' => 'Voice call',
+			'messaging.video_call' => 'Video call',
 			'messaging.title' => 'Chats',
 			'messaging.no_conversations' => 'Your conversations will appear here.',
 			'messaging.unavailable' => 'This conversation is unavailable or you are no longer a member.',
@@ -10961,13 +11575,26 @@ extension on Translations {
 			'messaging.presence.timezone' => 'Time zone (IANA, for example UTC)',
 			'messaging.presence.last_seen' => ({required Object time}) => 'Last seen ${time}',
 			'messaging.presence.clear_schedule' => 'Clear schedule',
-			'messaging.media.playback_unsupported' => 'This device has no compatible decoder for this media.',
-			'messaging.media.playback_timeout' => 'Media did not become ready. Check your connection and retry.',
-			'messaging.media.playback_error' => 'This media could not be decoded or played. Retry, or choose a supported video format.',
-			'messaging.media.buffering' => 'Buffering video…',
-			'messaging.media.mute' => 'Mute',
-			'messaging.media.unmute' => 'Unmute',
-			'messaging.media.fullscreen' => 'Full screen',
+			'messaging.media.text_on_image' => 'Text on image',
+			'messaging.media.draw_image' => 'Draw on image',
+			'messaging.media.crop_image' => 'Crop image',
+			'messaging.media.crop_horizontal' => 'Horizontal crop',
+			'messaging.media.crop_vertical' => 'Vertical crop',
+			'messaging.media.edit_image' => 'Edit image',
+			'messaging.media.apply_edits' => 'Apply edits',
+			'messaging.media.undo_edit' => 'Undo edit',
+			'messaging.media.redo_edit' => 'Redo edit',
+			'messaging.media.rotate_image' => 'Rotate clockwise',
+			'messaging.media.mirror_image' => 'Mirror image',
+			'messaging.media.crop_square' => 'Crop to square',
+			'messaging.media.photos_videos' => 'Photos & Videos',
+			'messaging.media.documents' => 'Documents',
+			'messaging.media.audio' => 'Audio',
+			'messaging.media.hold_to_record' => 'Hold to record a voice message',
+			'messaging.media.recording' => 'Recording',
+			'messaging.media.recording_locked' => 'Recording locked',
+			'messaging.media.swipe_guidance' => 'Swipe up to lock · Swipe left to cancel',
+			'messaging.media.lock_recording' => 'Lock recording',
 			'messaging.media.attach' => 'Attach media',
 			'messaging.media.images' => 'Images',
 			'messaging.media.videos' => 'Video',
@@ -10998,6 +11625,92 @@ extension on Translations {
 			'messaging.media.export_notice' => 'This exports a private copy outside HORUS. Access to that copy cannot be revoked.',
 			'messaging.media.not_scanned' => 'File type checked. Malware scanning is not configured.',
 			'messaging.media.export_failed' => 'Unable to export this file. Check access and try again.',
+			'messaging.media.document' => 'Document',
+			'messaging.media.camera' => 'Camera',
+			'messaging.media.contact' => 'Contact',
+			'messaging.media.poll' => 'Poll',
+			'messaging.media.event' => 'Event',
+			'messaging.media.new_sticker' => 'New sticker',
+			'messaging.media.buffering' => 'Buffering video…',
+			'messaging.media.buffered' => 'Buffered media',
+			'messaging.media.mute' => 'Mute',
+			'messaging.media.unmute' => 'Unmute',
+			'messaging.media.fullscreen' => 'Full screen',
+			'messaging.media.playback_timeout' => 'Media did not become ready. Check your connection and retry.',
+			'messaging.media.playback_unsupported' => 'This device has no compatible decoder for this media.',
+			'messaging.media.playback_error' => 'This media could not be decoded or played. Retry, or choose a supported video format.',
+			'messaging.media.permission_denied' => 'Microphone permission was denied. Allow microphone access for HORUS and try again.',
+			'messaging.media.device_unavailable' => 'No microphone is available. Connect an input device and try again.',
+			'messaging.media.no_signal' => 'No microphone signal was captured. Check the hardware mute and selected input, then record again.',
+			'messaging.media.recording_failed' => 'Recording stopped unexpectedly. Check the microphone and try again.',
+			'messaging.media.format_unsupported' => 'This runtime cannot capture the required audio format.',
+			'messaging.media.requesting_permission' => 'Waiting for microphone permission and capture readiness…',
+			'messaging.media.cancel_recording' => 'Cancel recording',
+			'messaging.media.attachment_unavailable' => 'This sharing capability is not connected. Nothing has been sent.',
+			'messaging.media.camera_unavailable' => 'Camera capture is unavailable here. Use Photos & Videos to select existing media.',
+			'messaging.workspace.favorites' => 'Favorites',
+			'messaging.workspace.groups' => 'Groups',
+			'messaging.workspace.communities' => 'Communities',
+			'messaging.workspace.my_communities' => 'My communities',
+			'messaging.workspace.calls' => 'Calls',
+			'messaging.workspace.new_call' => 'New call',
+			'messaging.workspace.group_call' => 'New group call',
+			'messaging.workspace.call_link' => 'Send call link',
+			'messaging.workspace.new_group' => 'Create group',
+			'messaging.workspace.new_community' => 'Create community',
+			'messaging.workspace.name' => 'Name',
+			'messaging.workspace.description' => 'Description',
+			'messaging.workspace.members' => 'Members',
+			'messaging.workspace.manage_members' => 'Manage members',
+			'messaging.workspace.manage_groups' => 'Manage groups',
+			'messaging.workspace.preview' => 'Local preview · not published',
+			'messaging.workspace.no_calls' => 'No call history available',
+			'messaging.workspace.no_communities' => 'No communities available',
+			'messaging.workspace.no_favorites' => 'Conversation favorites are coming soon',
+			'messaging.workspace.create_poll' => 'Create poll',
+			'messaging.workspace.question' => 'Question',
+			'messaging.workspace.option' => 'Answer choice',
+			'messaging.workspace.add_option' => 'Add choice',
+			'messaging.workspace.poll_validation' => 'Enter a question and at least two different choices.',
+			'messaging.workspace.publish' => 'Publish',
+			'messaging.workspace.vote' => 'Vote',
+			'messaging.workspace.paused' => 'Recording paused',
+			'messaging.workspace.resume' => 'Resume recording',
+			'messaging.workspace.view_once' => 'View once',
+			'messaging.workspace.privacy_unavailable' => 'Protected one-time access and expiration are not available yet. This preview does not enable them.',
+			'messaging.workspace.select_messages' => 'Select messages',
+			'messaging.workspace.mute' => 'Mute notifications',
+			'messaging.workspace.disappearing' => 'Disappearing messages',
+			'messaging.workspace.clear_chat' => 'Clear chat',
+			'messaging.workspace.delete_chat' => 'Delete chat',
+			'messaging.workspace.confirm_unavailable' => 'This action is not available yet. No messages or memberships will be changed.',
+			'messaging.workspace.stickers' => 'Stickers',
+			'messaging.workspace.gifs' => 'GIFs',
+			'messaging.workspace.selected' => 'Selected messages',
+			'messaging.workspace.choose_people' => 'Choose participants',
+			'messaging.workspace.no_people' => 'No authorized participants available',
+			'messaging.workspace.call_link_help' => 'Prepare a call link. Link generation will be available when calling is connected.',
+			'messaging.workspace.calls_help' => 'Calls are not connected yet. No call history or links are generated.',
+			'messaging.workspace.community_help' => 'Organize groups in one place. Preview a community locally; publishing is coming soon.',
+			'messaging.workspace.name_required' => 'Enter a name.',
+			'messaging.workspace.group_admin' => 'Group administrator',
+			'messaging.workspace.conversation_menu' => 'Conversation menu',
+			'messaging.workspace.group_details' => 'Group details',
+			'messaging.workspace.report_conversation' => 'Report conversation',
+			'messaging.workspace.poll_open' => 'Open poll',
+			'messaging.workspace.poll_closed' => 'Poll closed',
+			'messaging.workspace.poll_expired' => 'Poll expired',
+			'messaging.workspace.playback_speed' => 'Playback speed',
+			'messaging.workspace.more_media' => ({required Object count}) => 'More attachments: ${count}',
+			'messaging.workspace.selection_count' => ({required Object count}) => 'Selected attachments: ${count}',
+			'messaging.workspace.call_incoming' => 'Incoming call',
+			'messaging.workspace.call_outgoing' => 'Outgoing call',
+			'messaging.workspace.call_missed' => 'Missed call',
+			'messaging.workspace.off' => 'Off',
+			'messaging.workspace.one_day' => '24 hours',
+			'messaging.workspace.one_week' => '7 days',
+			'messaging.workspace.one_month' => '30 days',
+			'messaging.workspace.quarter' => '90 days',
 			'glass_ui.courses_title' => 'Every course, a space to grow.',
 			'glass_ui.courses_subtitle' => 'Lectures, materials, teaching teams and groups, all in context.',
 			'glass_ui.university_title' => 'Your university, closer.',
@@ -11041,6 +11754,8 @@ extension on Translations {
 			'ui.schedule_builder.the_schedule_item_could_not_be_saved' => 'The schedule item could not be saved.',
 			'ui.schedule_builder.the_schedule_item_could_not_be_removed' => 'The schedule item could not be removed.',
 			'ui.schedule_builder.choose_a_valid_opening_and_closing_time' => 'Choose a valid opening and closing time.',
+			'ui.schedule_builder.registration_window_has_started' => 'This registration period has already started. This action cannot change it.',
+			'ui.schedule_builder.registration_window_prerequisite' => 'Select an active term and publish the priority tiers before saving the registration period.',
 			'ui.schedule_builder.registration_window_saved' => 'Registration window saved.',
 			'ui.schedule_builder.the_registration_window_could_not_be_saved' => 'The registration window could not be saved.',
 			'ui.schedule_builder.gpa_priority_policy_saved' => 'GPA priority policy saved.',
@@ -11090,6 +11805,7 @@ extension on Translations {
 			'ui.schedule_builder.available_time_slot' => 'Available time slot',
 			'ui.course_file_actions.file_launcher_unavailable' => 'File launcher unavailable.',
 			'ui.registration.registration_could_not_be_loaded_try_again' => 'Registration could not be loaded. Try again.',
+			'ui.registration.refreshing_registration_details' => 'Updating registration details',
 			'ui.registration.registration_details_could_not_be_refreshed' => 'Registration details could not be refreshed.',
 			'ui.registration.awaiting_tuition_payment' => 'Registration is awaiting tuition payment.',
 			'ui.registration.paid_registration_pending' => 'Payment was received. Final registration is pending.',
@@ -11141,6 +11857,8 @@ extension on Translations {
 			'ui.digital_id_theme_repository.respiratory_care' => 'Respiratory Care',
 			'ui.digital_id_theme_repository.dental_prosthetics' => 'Dental Prosthetics',
 			'ui.digital_id_theme_repository.health_admin' => 'Health Admin',
+			_ => null,
+		} ?? switch (path) {
 			'ui.digital_id_theme_repository.management' => 'Management',
 			'ui.digital_id_theme_repository.accounting_en' => 'Accounting (EN)',
 			'ui.digital_id_theme_repository.business_en' => 'Business (EN)',
@@ -11182,8 +11900,6 @@ extension on Translations {
 			'ui.digital_id_theme_repository.biomedical_computing' => 'Biomedical Computing',
 			'ui.digital_id_theme_repository.data_science' => 'Data Science',
 			'ui.digital_id_theme_repository.robotics' => 'Robotics',
-			'ui.formats.file_size_bytes' => ({required Object value}) => '${value} B',
-			'ui.formats.file_size_kibibytes' => ({required Object value}) => '${value} KiB',
 			'ui.formats.section_seats' => ({required Object value1, required Object value2}) => '${value1} (${value2} seats)',
 			'ui.formats.duration_minutes' => ({required Object value}) => '${value} minutes',
 			'ui.formats.selected_time' => ({required Object value1, required Object value2}) => 'Selected: ${value1}–${value2}',
@@ -11196,6 +11912,8 @@ extension on Translations {
 			'ui.formats.staff_action' => ({required Object value}) => 'Action: ${value}',
 			'ui.formats.invoice_amount' => ({required Object value}) => '${value} EGP',
 			'ui.formats.student_identifier' => ({required Object value}) => 'ID: ${value}',
+			'ui.formats.file_size_bytes' => ({required Object value}) => '${value} B',
+			'ui.formats.file_size_kibibytes' => ({required Object value}) => '${value} KiB',
 			'ui.formats.balance_amount' => ({required Object value}) => '${value} EGP',
 			'ui.formats.registration_window_date_time' => ({required Object date, required Object time}) => '${date}, ${time}',
 			'ui.formats.registration_opens_in' => ({required Object value}) => 'Registration opens in ${value}',
@@ -11263,8 +11981,6 @@ extension on Translations {
 			'reference_copy.colleges.pharmacy.about.goals_en.1' => 'Support drug research projects',
 			'reference_copy.colleges.pharmacy.about.goals_en.2' => 'Achieve international academic standards',
 			'reference_copy.colleges.pharmacy.departments_ar.0' => 'قسم الكيمياء الصيدلية',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
 			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
 			'reference_copy.colleges.pharmacy.departments_en.0' => 'Pharmaceutical Chemistry',
@@ -11655,6 +12371,77 @@ extension on Translations {
 			'registration_failures.conflict' => 'Registration changed. Refresh and review your selection.',
 			'registration_failures.network' => 'Check your connection and try again.',
 			'registration_failures.unknown' => 'Registration could not be completed. Try again.',
+			_ => null,
+		} ?? switch (path) {
+			'access.permission_requests' => 'Permission requests',
+			'access.permission_requests_empty' => 'You have no permission requests.',
+			'access.permission_request_draft' => 'Draft',
+			'access.permission_request_submitted' => 'Submitted',
+			'access.permission_request_withdrawn' => 'Withdrawn',
+			'access.permission_request_expired' => 'Expired',
+			'access.role_parent_add_for' => ({required Object role}) => 'Add ${role} as parent role',
+			'access.role_parent_remove_for' => ({required Object role}) => 'Remove ${role} as parent role',
+			'access.role_hierarchy' => 'Role inheritance',
+			'access.role_parent_empty' => 'No eligible parent roles in this domain.',
+			'access.role_parent_inherited' => 'Inherited',
+			'access.role_parent_add' => 'Add parent role',
+			'access.role_parent_remove' => 'Remove parent role',
+			'access.role_catalog' => 'Role catalog',
+			'access.role_catalog_empty' => 'No role definitions in this domain.',
+			'access.role_catalog_next' => 'Next page',
+			'access.role_catalog_previous' => 'Previous page',
+			'access.role_catalog_active' => 'Active',
+			'access.role_catalog_inactive' => 'Inactive',
+			'access.transfer_title' => 'Platform ownership transfers',
+			'access.transfer_request' => 'Request transfer',
+			'access.transfer_accept' => 'Accept ownership',
+			'access.transfer_cancel' => 'Cancel transfer',
+			'access.transfer_request_description' => 'Enter the intended recipient’s verified account identifier. They must accept the request after verifying their authenticator.',
+			'access.transfer_accept_description' => 'Accepting makes you the System Owner and removes the previous owner’s platform authority.',
+			'access.transfer_cancel_description' => 'The recipient will no longer be able to accept this request.',
+			'access.transfer_account_id' => 'Recipient account identifier',
+			'access.transfer_account_invalid' => 'Enter a valid account identifier for a different account.',
+			'access.transfer_incoming' => 'Incoming transfer',
+			'access.transfer_outgoing' => 'Outgoing transfer',
+			'access.transfer_pending' => 'Awaiting recipient',
+			'access.transfer_accepted' => 'Accepted',
+			'access.transfer_cancelled' => 'Cancelled',
+			'access.transfer_expired' => 'Expired',
+			'access.transfer_deadline' => ({required Object date}) => 'Expires ${date}',
+			'access.verify_authenticator' => 'Verify authenticator',
+			'access.authenticator' => 'Authenticator',
+			'access.authenticator_code' => 'Authenticator code',
+			'access.no_verified_authenticator' => 'No verified authenticator is available for this account.',
+			'access.authenticator_failed' => 'Verification failed. Try a new code.',
+			'access.create_role' => 'Create role',
+			'access.create_role_inactive_description' => 'New roles are inactive until separately approved and assigned.',
+			'access.technical_authority' => 'Technical authority',
+			'access.academic_authority' => 'Academic authority',
+			'access.role_domain' => 'Authority domain',
+			'access.role_code' => 'Role identifier',
+			'access.role_code_invalid' => 'Use 2–63 lowercase letters, numbers or underscores, starting with a letter. Choose a name other than system_owner.',
+			'access.role_created' => 'The inactive role was created.',
+			'access.role_step_up_required' => 'Creating roles requires a recently verified authenticator session.',
+			'access.platform_authority' => 'Platform authority',
+			'access.system_owner' => 'System Owner',
+			'access.reviewer_requests' => 'Reviewer applications',
+			'access.no_reviewer_requests' => 'You have no reviewer applications.',
+			'access.reviewer_request_pending' => 'Submitted for review',
+			'access.reviewer_request_withdrawn' => 'Withdrawn',
+			'access.withdraw_title' => 'Withdraw application',
+			'access.withdraw_confirmation' => 'Withdraw this reviewer application?',
+			'access.withdraw_failed' => 'Withdrawal failed. Try again.',
+			'access.previous_requests' => 'Previous applications',
+			'access.next_requests' => 'Next applications',
+			'access.title' => 'My Access',
+			'access.subtitle' => 'Your current account roles and permission keys.',
+			'access.roles_title' => 'Account roles',
+			'access.permissions_title' => 'Current permission keys',
+			'access.scope_title' => 'How access works',
+			'access.scope_description' => 'Account roles and permission keys do not guarantee access to every record. The server checks each action and its scope. Formal academic authority requires separately verified institutional evidence.',
+			'access.no_permissions' => 'No permission keys were returned for this account.',
+			'access.unavailable_title' => 'Account access is unavailable',
+			'access.unavailable_description' => 'Your account information must finish loading and pass the current access checks.',
 			_ => null,
 		};
 	}

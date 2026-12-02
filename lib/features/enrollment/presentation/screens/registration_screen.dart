@@ -12,11 +12,15 @@ import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/theme/style_provider.dart';
+import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
+import 'package:horus/shared/widgets/horus_loading_state.dart';
 import 'package:horus/features/enrollment/data/models/registration_capacity.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:horus/features/enrollment/data/repositories/registration_repository.dart';
 import 'package:horus/features/enrollment/domain/registration_rules.dart';
+import 'package:horus/features/enrollment/presentation/providers/registration_preview_provider.dart';
 import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
@@ -28,25 +32,48 @@ class RegistrationScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scope = ref.watch(authenticatedUiScopeProvider);
-    final actor = ref.watch(authControllerProvider);
+    final ready = ref.watch(
+      authControllerProvider.select((auth) => auth.isReady),
+    );
+    final semester = scope.context != null
+        ? ref.watch(currentSemesterProvider)
+        : const AsyncLoading<AcademicSemester?>();
+    final current = semester.value;
     return Stack(
       fit: StackFit.expand,
       children: [
-        if (scope.context != null)
+        if (scope.context != null && current != null)
           ExcludeFocus(
-            excluding: !actor.isReady,
+            excluding: !ready,
             child: Offstage(
-              offstage: !actor.isReady,
-              child: _RegistrationEditor(key: ValueKey(scope), scope: scope),
+              offstage: !ready,
+              child: _RegistrationEditor(
+                key: ValueKey((scope, current.id)),
+                scope: scope,
+                semester: current,
+              ),
             ),
           ),
-        if (!actor.isReady)
+        if (!ready || current == null)
           Scaffold(
             appBar: AppBar(
               title: Text(t.registration.title),
               leading: BackButton(onPressed: context.backToHorus),
             ),
-            body: const Center(child: CircularProgressIndicator()),
+            body: !ready || semester.isLoading
+                ? const HorusLoadingState()
+                : HorusErrorState(
+                    message: semester.hasError
+                        ? t
+                              .ui
+                              .registration
+                              .registration_could_not_be_loaded_try_again
+                        : t
+                              .ui
+                              .registration
+                              .registration_schedule_is_not_configured,
+                    onRetry: () => ref.invalidate(currentSemesterProvider),
+                  ),
           ),
       ],
     );
@@ -54,9 +81,14 @@ class RegistrationScreen extends ConsumerWidget {
 }
 
 class _RegistrationEditor extends ConsumerStatefulWidget {
-  const _RegistrationEditor({super.key, required this.scope});
+  const _RegistrationEditor({
+    super.key,
+    required this.scope,
+    required this.semester,
+  });
 
   final AuthenticatedUiScope scope;
+  final AcademicSemester semester;
 
   @override
   ConsumerState<_RegistrationEditor> createState() =>
@@ -65,11 +97,15 @@ class _RegistrationEditor extends ConsumerStatefulWidget {
 
 class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   bool get _scopeIsCurrent =>
-      mounted && ref.read(authenticatedUiScopeProvider) == widget.scope;
+      mounted &&
+      ref.read(authenticatedUiScopeProvider) == widget.scope &&
+      ref.read(currentSemesterProvider).value?.id == widget.semester.id;
 
   final Set<String> _selectedCourseIds = {};
-  final Stopwatch _serverElapsed = Stopwatch();
   Timer? _clock;
+  late final AppLifecycleListener _lifecycle;
+  Timer? _capacityDelay;
+  int _capacityRevision = 0;
   StreamSubscription<List<RegistrationCapacity>>? _capacitySubscription;
   String? _semesterId;
   String? _semesterCode;
@@ -77,12 +113,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   List<RegistrationGroupChoice> _groups = [];
   Map<String, bool> _prerequisiteLocks = {};
   Map<String, List<CoursePrerequisite>> _missingPrerequisites = {};
-  RegistrationWindowStatus? _status;
   String? _groupId;
   String? _sectionId;
-  List<Map<String, dynamic>> _timetable = [];
-  int _previewRevision = 0;
-  int? _resolvedPreviewRevision;
+
   bool _loading = true;
   bool _confirming = false;
   RegistrationConfirmationStatus? _confirmationStatus;
@@ -97,18 +130,45 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
     _clock = Timer.periodic(const Duration(seconds: 1), (_) {
       if (mounted) setState(() {});
     });
+    _lifecycle = AppLifecycleListener(onResume: _reconcileAfterResume);
     _load();
   }
 
   @override
   void dispose() {
     _clock?.cancel();
+    _lifecycle.dispose();
+    _capacityDelay?.cancel();
     _capacitySubscription?.cancel();
     super.dispose();
   }
 
-  DateTime? get _estimatedServerNow =>
-      _status?.serverNow.add(_serverElapsed.elapsed);
+  NotifierProvider<RegistrationPreviewController, RegistrationPreviewState>
+  get _previewProvider => registrationPreviewProvider((
+    identity: widget.scope,
+    semesterId: widget.semester.id,
+  ));
+
+  RegistrationPreviewState get _preview => ref.read(_previewProvider);
+  RegistrationWindowStatus? get _status => _preview.status;
+  List<Map<String, dynamic>> get _timetable => _preview.timetable;
+
+  RegistrationPreviewController get _previewController =>
+      ref.read(_previewProvider.notifier);
+
+  DateTime? get _estimatedServerNow => _previewController.estimatedServerNow;
+
+  RegistrationPreviewSelection? get _previewSelection {
+    final semester = _semesterId;
+    if (semester == null) return null;
+    final courseIds = _selectedCourseIds.toList()..sort();
+    return (
+      semesterId: semester,
+      groupId: _groupId,
+      sectionId: _sectionId,
+      courseIdsKey: courseIds.join(','),
+    );
+  }
 
   bool get _priorityOpen {
     final now = _estimatedServerNow;
@@ -145,9 +205,12 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   int get _selectedCredits =>
       _selectedCourses.fold(0, (sum, course) => sum + course.credits);
 
-  bool get _validCredits =>
-      _resolvedPreviewRevision == _previewRevision &&
-      (_status?.allowsCreditLoad(_selectedCredits) ?? false);
+  bool get _validCredits {
+    final preview = _preview;
+    return !preview.refreshing &&
+        preview.error == null &&
+        (preview.status?.allowsCreditLoad(_selectedCredits) ?? false);
+  }
 
   int get _availableSeats =>
       _liveCapacity?.availableSeats ?? _selectedSection?.availableSeats ?? 0;
@@ -193,10 +256,10 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
       _error = null;
     });
     try {
-      final semester = await ref.read(currentSemesterProvider.future);
+      final semester = widget.semester;
       if (!_scopeIsCurrent) return;
       final userId = ref.read(authControllerProvider).user?.id;
-      if (semester == null || userId == null) {
+      if (userId == null) {
         throw const SystemException(code: 'REGISTRATION-IDENTITY');
       }
       final repo = ref.read(registrationRepositoryProvider);
@@ -232,7 +295,6 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
         _prerequisiteLocks = prerequisiteLocks;
         _missingPrerequisites = missingPrerequisites;
         _groups = groups;
-        _status = status;
         _confirmationStatus = confirmation;
         _registered =
             registered ||
@@ -243,11 +305,8 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
             : groups.first.sections.first.id;
         _loading = false;
       });
-      _serverElapsed
-        ..reset()
-        ..start();
+      _previewController.initialize(_previewSelection!, status);
       _listenToCapacity();
-      await _refreshTimetableAndWindow();
     } catch (error) {
       if (!_scopeIsCurrent) return;
       setState(() {
@@ -259,58 +318,35 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
     }
   }
 
-  bool _previewIsCurrent(int revision) =>
-      _scopeIsCurrent && revision == _previewRevision;
+  void _schedulePreview() {
+    final selection = _previewSelection;
+    if (selection == null || !_scopeIsCurrent) return;
+    _previewController.schedule(selection);
+  }
 
-  Future<void> _refreshTimetableAndWindow() async {
-    final semesterId = _semesterId;
-    if (semesterId == null) return;
-    final revision = ++_previewRevision;
-    final groupId = _groupId;
-    final sectionId = _sectionId;
-    final repo = ref.read(registrationRepositoryProvider);
-    final ids = _selectedCourseIds.toList(growable: false);
-    try {
-      final status = await repo.fetchMyRegistrationStatus(
-        semesterId,
-        courseIds: ids,
-      );
-      if (!_previewIsCurrent(revision)) return;
-      final timetable = groupId == null || sectionId == null || ids.isEmpty
-          ? <Map<String, dynamic>>[]
-          : await repo.fetchSelectedTimetable(
-              semesterId: semesterId,
-              groupId: groupId,
-              sectionId: sectionId,
-              courseIds: ids,
-            );
-      if (!_previewIsCurrent(revision)) return;
-      setState(() {
-        _status = status;
-        _timetable = timetable;
-        _resolvedPreviewRevision = revision;
-      });
-      _serverElapsed
-        ..reset()
-        ..start();
-    } catch (error) {
-      if (!_previewIsCurrent(revision)) return;
-      setState(
-        () => _error = error is AppException
-            ? error.message
-            : t.ui.registration.registration_details_could_not_be_refreshed,
-      );
+  Future<void> _refreshTimetableAndWindow({bool forceTimetable = false}) async {
+    final selection = _previewSelection;
+    if (selection == null || !_scopeIsCurrent) return;
+    await _previewController.revalidate(
+      selection,
+      forceTimetable: forceTimetable,
+    );
+  }
+
+  void _reconcileAfterResume() {
+    if (!_registered) {
+      unawaited(_refreshTimetableAndWindow(forceTimetable: true));
     }
   }
 
-  Future<void> _toggleCourse(Course course) async {
+  void _toggleCourse(Course course) {
     if (_registered || _prerequisiteLocks[course.id] == true) return;
     setState(() {
       if (!_selectedCourseIds.add(course.id)) {
         _selectedCourseIds.remove(course.id);
       }
     });
-    await _refreshTimetableAndWindow();
+    _schedulePreview();
   }
 
   Future<void> _confirm() async {
@@ -365,6 +401,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   }
 
   void _selectGroup(String? id) {
+    if (_groupId == id) return;
     RegistrationGroupChoice? group;
     for (final candidate in _groups) {
       if (candidate.id == id) group = candidate;
@@ -375,54 +412,71 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
           ? group!.sections.first.id
           : null;
     });
-    _listenToCapacity();
-    _refreshTimetableAndWindow();
+    _listenToCapacity(debounce: true);
+    _schedulePreview();
   }
 
   void _selectSection(String? id) {
+    if (_sectionId == id) return;
     setState(() => _sectionId = id);
-    _listenToCapacity();
-    _refreshTimetableAndWindow();
+    _listenToCapacity(debounce: true);
+    _schedulePreview();
   }
 
-  void _listenToCapacity() {
+  void _listenToCapacity({bool debounce = false}) {
+    _capacityDelay?.cancel();
     _capacitySubscription?.cancel();
     _capacitySubscription = null;
     _liveCapacity = null;
+    final revision = ++_capacityRevision;
     final sectionId = _sectionId;
     if (sectionId == null) return;
-    _capacitySubscription = ref
-        .read(registrationRepositoryProvider)
-        .watchSectionAvailability(sectionId)
-        .listen(
-          (rows) {
-            if (!_scopeIsCurrent ||
-                rows.isEmpty ||
-                _sectionId != sectionId ||
-                rows.first.sectionId != sectionId) {
-              return;
-            }
-            final row = rows.first;
-            if (kDebugMode) {
-              debugPrint(
-                'S1 capacity event received: '
-                '${row.sectionId} '
-                '${row.registeredCount}/${row.capacity}',
-              );
-            }
-            setState(() {
-              _liveCapacity = row;
-            });
-          },
-          onError: (Object error) {
-            if (kDebugMode) {
-              debugPrint(
-                'S1 capacity Realtime stream error: ${error.runtimeType}',
-              );
-            }
-            // Realtime is advisory. The confirmation RPC remains authoritative.
-          },
-        );
+
+    void subscribe() {
+      if (!_scopeIsCurrent || _capacityRevision != revision) return;
+      _capacitySubscription = ref
+          .read(registrationRepositoryProvider)
+          .watchSectionAvailability(sectionId)
+          .listen(
+            (rows) {
+              if (!_scopeIsCurrent || _capacityRevision != revision) return;
+              final row = rows.firstOrNull;
+              if (row == null) {
+                if (_liveCapacity != null) setState(() => _liveCapacity = null);
+                return;
+              }
+              if (row.sectionId != sectionId) return;
+              final current = _liveCapacity;
+              if (current != null) {
+                if (row.isOlderThan(current)) return;
+                if (row.registeredCount == current.registeredCount &&
+                    row.capacity == current.capacity) {
+                  _liveCapacity = row;
+                  return;
+                }
+              }
+              setState(() => _liveCapacity = row);
+            },
+            onError: (Object error) {
+              if (kDebugMode &&
+                  _scopeIsCurrent &&
+                  _capacityRevision == revision) {
+                debugPrint(
+                  'S1 capacity Realtime stream error: ${error.runtimeType}',
+                );
+              }
+            },
+          );
+    }
+
+    if (debounce) {
+      _capacityDelay = Timer(
+        RegistrationPreviewController.selectionDebounce,
+        subscribe,
+      );
+    } else {
+      subscribe();
+    }
   }
 
   String _remaining(DateTime? target) {
@@ -458,6 +512,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(_previewProvider);
     final isGlass = ref.watch(styleControllerProvider).value == AppStyle.glass;
     final isArabic = t.$meta.locale.languageCode == 'ar';
     final page = CustomScrollView(
@@ -514,6 +569,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
         : Theme.of(context).colorScheme.onSurface;
     final statusSection = [
       _statusCard(isGlass, fg),
+      ..._previewFeedback(isGlass),
       if (_confirmationNotice case final notice?)
         _confirmationStatusCard(notice, isGlass),
       if (_error != null) _inlineError(_error!, isGlass),
@@ -660,6 +716,30 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
     );
   }
 
+  Iterable<Widget> _previewFeedback(bool isGlass) sync* {
+    final preview = _preview;
+    if (preview.refreshing) {
+      yield Padding(
+        padding: const EdgeInsets.only(bottom: 12),
+        child: LinearProgressIndicator(
+          semanticsLabel: t.ui.registration.refreshing_registration_details,
+        ),
+      );
+    }
+    if (preview.error case final error?) {
+      yield _inlineError(
+        error is AppException
+            ? error.message
+            : t.ui.registration.registration_details_could_not_be_refreshed,
+        isGlass,
+      );
+      yield TextButton(
+        onPressed: () => _refreshTimetableAndWindow(forceTimetable: true),
+        child: Text(t.shared.retry),
+      );
+    }
+  }
+
   String? get _confirmationNotice => switch (_confirmationStatus) {
     RegistrationConfirmationStatus.pendingPayment =>
       t.ui.registration.awaiting_tuition_payment,
@@ -701,6 +781,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
           isGlass,
           isGlass ? AppColors.white : Theme.of(context).colorScheme.onSurface,
         ),
+        ..._previewFeedback(isGlass),
         _line(
           t.ui.formats.semester_label(value: (_semesterCode ?? '—').toString()),
           isGlass,

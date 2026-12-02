@@ -1,0 +1,391 @@
+{
+  "schema_version": "4.0",
+  "status": "PAUSED_OWNER_H13_SWITCH",
+  "source_branch": "feat/messaging-presence-media-ci",
+  "source_revision": "4bc8236e4e06a288cb9282c2d504d60d840d9bf5",
+  "active_wave": "W04",
+  "active_task_id": "ARCH-W04-001",
+  "last_verified_task_id": "ARCH-MODULE-CHAT-REPORT-ROUTE-001",
+  "next_ready_task_id": "ARCH-W04-001",
+  "starter_tasks": 227,
+  "reconciled_v3_extra_tasks": 16,
+  "backlog_tasks": 281,
+  "principle_definitions": 29,
+  "module_principle_assessment_rows": 1711,
+  "tests_in_flight": [],
+  "tests_last_verified": [
+    {
+      "command": "flutter test --no-pub --reporter expanded",
+      "passed": 1057,
+      "failed": 0,
+      "exit_code": 0,
+      "date": "2026-11-10",
+      "scope": "Report owns completion route; includes all prior messaging lifecycle/activation fixes",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-preauth-modernization-2026-11-03/v4-staged/report-route-verification-2026-11-10/full.log"
+    },
+    {
+      "command": "flutter test --no-pub --reporter expanded",
+      "passed": 1056,
+      "failed": 0,
+      "exit_code": 0,
+      "date": "2026-11-10",
+      "scope": "Messaging report lifecycle and both direct-open action guards",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-preauth-modernization-2026-11-03/v4-staged/messaging-lifecycle-verified-2026-11-10/full.log"
+    },
+    {
+      "command": "flutter test --no-pub --reporter expanded",
+      "passed": 1044,
+      "failed": 0,
+      "exit_code": 0,
+      "date": "2026-11-10",
+      "scope": "Private grade modal guard snapshot; excludes subsequent message-report regression additions",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-preauth-modernization-2026-11-03/v4-staged/grade-modal-verification-2026-11-10/full.log"
+    },
+    {
+      "command": "s2 grade workspace, workspace UI and identity suites",
+      "passed": 49,
+      "exit_code": 0,
+      "evidence": "W04_GRADE_MODAL_SCOPE_EVIDENCE.md"
+    },
+    {
+      "command": "flutter test --no-pub --reporter expanded",
+      "passed": 1031,
+      "failed": 0,
+      "exit_code": 0,
+      "date": "2026-11-10",
+      "scope": "Attendance selector and grade controller lifetime snapshot before subsequent modal guard",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-preauth-modernization-2026-11-03/v4-staged/grade-lifecycle-verification-2026-11-10/full.log"
+    },
+    {
+      "command": "s2 grade workspace, workspace UI and identity suites",
+      "passed": 36,
+      "exit_code": 0,
+      "evidence": "W04_GRADE_EDITOR_DISPOSAL_EVIDENCE.md"
+    },
+    {
+      "command": "workspace UI/identity, attendance reference and course file API suites",
+      "passed": 52,
+      "exit_code": 0,
+      "evidence": "W04_ATTENDANCE_SELECTOR_EVIDENCE.md"
+    },
+    {
+      "command": "flutter test --no-pub --reporter expanded",
+      "passed": 1026,
+      "failed": 0,
+      "exit_code": 0,
+      "date": "2026-11-10",
+      "scope": "Upload compensation snapshot before subsequent attendance selector correction",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-preauth-modernization-2026-11-03/v4-staged/compensation-verification-2026-11-10/full.log"
+    },
+    {
+      "command": "course file API, upload draft, compatibility and scoped action suites",
+      "passed": 42,
+      "exit_code": 0,
+      "evidence": "W04_UPLOAD_COMPENSATION_EVIDENCE.md"
+    },
+    {
+      "command": "flutter test --no-pub --reporter expanded",
+      "passed": 1015,
+      "failed": 0,
+      "exit_code": 0,
+      "scope": "Current course upload UI/API ownership source snapshot",
+      "date": "2026-11-10",
+      "log": "/tmp/horus-v4-upload-batch-full-2026-11-10.log"
+    },
+    {
+      "command": "course file API, upload draft, profile compatibility and scoped file actions",
+      "passed": 31,
+      "exit_code": 0,
+      "evidence": "W04_UPLOAD_API_CONTINUATION_EVIDENCE.md"
+    },
+    {
+      "command": "course upload draft, course file repository and course workspace suites",
+      "passed": 36,
+      "exit_code": 0,
+      "evidence": "W04_COURSE_UPLOAD_DRAFT_EVIDENCE.md"
+    },
+    {
+      "command": "flutter test --no-pub --reporter expanded",
+      "passed": 1001,
+      "failed": 0,
+      "exit_code": 0,
+      "date": "2026-11-10",
+      "scope": "Current recovery and advisor ownership batch",
+      "log": "/tmp/horus-v4-current-full-2026-11-10.log"
+    },
+    {
+      "command": "advisor assignment lifecycle, advisor identity and registration identity suites",
+      "passed": 13,
+      "exit_code": 0,
+      "evidence": "W04_ADVISOR_ACTION_OWNERSHIP_EVIDENCE.md"
+    },
+    {
+      "command": "recovery identity, existing recovery screen, core/auth and core/router suites",
+      "passed": 103,
+      "exit_code": 0,
+      "evidence": "W04_RECOVERY_CONTINUATION_EVIDENCE.md"
+    },
+    {
+      "command": "flutter test --no-pub --reporter expanded",
+      "passed": 992,
+      "failed": 0,
+      "exit_code": 0,
+      "log": "/tmp/horus-v4-w04-provider-reconciled-full.log",
+      "scope": "Through institutional provider consolidation and media harness synchronization"
+    },
+    {
+      "command": "department lifecycle, composer mentions and deep-link suites",
+      "passed": 27,
+      "exit_code": 0
+    },
+    {
+      "command": "chat_media_preview_reference_test.dart",
+      "passed": 4,
+      "exit_code": 0
+    },
+    {
+      "command": "academic ownership and legacy reference focused suites",
+      "passed": 38,
+      "exit_code": 0
+    },
+    {
+      "command": "staff_management_reference_test.dart and manage_tas_scope_test.dart",
+      "passed": 14,
+      "exit_code": 0
+    },
+    {
+      "command": "core/error, professor compatibility, onboarding navigation and course-file repository tests",
+      "passed": 26,
+      "exit_code": 0
+    },
+    {
+      "command": "final staff loading-route inherited-theme regression",
+      "passed": 4,
+      "exit_code": 0
+    },
+    {
+      "command": "staff navigation lifecycle, professor compatibility and core router suites",
+      "passed": 79,
+      "exit_code": 0
+    },
+    {
+      "command": "focused TA confirmation, professor repository compatibility and course workspace tests",
+      "passed": 19,
+      "exit_code": 0
+    },
+    {
+      "command": "flutter test --no-pub --reporter expanded",
+      "passed": 968,
+      "exit_code": 0,
+      "scope": "Prior to the newer TA confirmation guard; not a current whole-suite claim"
+    },
+    {
+      "command": "flutter test --no-pub --reporter expanded test/features/academic test/features/enrollment",
+      "passed": 190,
+      "exit_code": 0
+    },
+    {
+      "command": "python3 -W error::ResourceWarning -m unittest discover -s .github/scripts -p test_*.py -v",
+      "passed": 24,
+      "exit_code": 0
+    },
+    {
+      "command": "flutter analyze --no-pub",
+      "issues": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "dart run custom_lint",
+      "issues": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "dart format --output=none --set-exit-if-changed lib test integration_test tool",
+      "files": 552,
+      "changed": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "python3 .github/scripts/verify_generated.py",
+      "generated_files_unchanged": 10,
+      "exit_code": 0
+    },
+    {
+      "command": "dart run tool/check_design_resources.dart",
+      "exit_code": 0
+    }
+  ],
+  "uncommitted_changes_preserved": true,
+  "prior_evidence_status": "Requires hash/freshness reconciliation; no historical PASS promoted to V4",
+  "next_action": "Resolve the owner-approved targeted Supabase SDK security update; validate exact package delta and installed race fix before resuming independent W04 password-form work.",
+  "master_hashes": {
+    "HORUS_CODEX_V4_ARCHITECTURE_24_FULL_CONTRACTS.md": "78cf1a4fa97b7defe93648ad89a21fb41accabdcd91f38b6441b66416fd8b030",
+    "HORUS_CODEX_V4_ARCHITECTURE_RULE_MATRIX.csv": "42121fb3693ec4c7a69275c75b3e7adbea9eba3a1148bead0c4a41252c1b062b",
+    "HORUS_CODEX_V4_EXECUTE_NOW.md": "0654c98b886507ef49041877b824d89708a99bae756e00296b68c358187bda33",
+    "HORUS_CODEX_V4_EXECUTION_SCHEDULE.md": "8598998e6bc445ded9f4eae51f647e20f78fe71c24265913be4bfd7d7dd0e863",
+    "HORUS_CODEX_V4_MASTER_EXECUTION.md": "09620076dc4bf141cf8bf3e5318ddfa3aa04611f1e1f0d7823d4d1d3dcc6c00b",
+    "HORUS_CODEX_V4_PACKAGE_README.md": "f59ea41f529e2c6d701f895c15038dac17899ce7bcdd5786f27e1e7821ff0a3c",
+    "HORUS_CODEX_V4_TASK_BACKLOG_STARTER.csv": "469c3a515103f546faea69de7f0a2acfc6436c7fbc1762ca677f38552ed7ad87"
+  },
+  "missing_v3_reference_files": [
+    "HORUS_CODEX_11_TECH_FULL_REPOSITORY_EXECUTION_V3_0.md",
+    "HORUS_CODEX_V3_TASK_BACKLOG_STARTER.csv",
+    "HORUS_CODEX_V3_EXECUTION_SCHEDULE.md",
+    "HORUS_CODEX_V3_PACKAGE_README.md"
+  ],
+  "task_status_authority": "planning/HORUS_TASKS_AND_37_PHASE_SCHEDULE.md",
+  "repositoryInitializationPerformed": true,
+  "approval_review": "Separate live task trackers rejected; existing canonical tracker update approved as safer alternative",
+  "source_hashes": {
+    "lib/features/academic/presentation/screens/schedule_builder_screen.dart": "125b31150d7d0b6ba7e47f40ec62937ed46d143e2c974c8564de5bdeb52203cf",
+    "test/features/academic/schedule_builder_identity_test.dart": "c035bcca7304480b6d7d3d2d9c889cc7a11d7e8b1930aebf840ec7b63105fc18",
+    "test/features/academic/schedule_ui_experience_test.dart": "e95e62df0a90af9fa747484e5c9e621b2c67df575a95cdbcf8eb8745cb67e775",
+    "lib/features/academic/domain/course.dart": "3681c73d72519e2107faf3eedac8c9588448cf168347797317d66fe2b4de160a",
+    "lib/core/models/profile_model.dart": "7e24cfba13eb8694556ae24d8d46f253103def1ba2bc7ee8d1cadf77b85b32e1",
+    "lib/core/auth/auth_provider.dart": "4771b759500ad77f991533cb4bea14afac0c5dc5f79be0aa56658628ae63b5e8",
+    "lib/core/auth/auth_provider.g.dart": "d36f995be4e8f99f8c39f5360c551e658fc88463cbed3e9680033d5bd4d528dc",
+    ".github/scripts/architecture_inventory.py": "53be8d6a0de9633f3a40727b372c170dad61ddd1cd48e646dc8908638985091d",
+    ".github/scripts/test_architecture_inventory.py": "8eb5e6c5c59197854f30f821fd828f0456aff3056b75ba7ee438e77a0355e59f",
+    "lib/features/messaging/presentation/screens/conversation_thread_screen.dart": "888e3b787bfa17d0cb67e9fc52ea41508a02428b540be882a53a3ee99a420d11",
+    ".github/scripts/check_architecture.py": "6e8237c8491702a607e052ae34b86b93b7c4edc62b36596e39223809c1e5ce6a",
+    ".github/scripts/architecture_scope.py": "52427b187ca99933cb9c559bfeb3aadc53a86e091092b02e2a7d98c9b28b0f17",
+    ".github/scripts/architecture_dependency_graph.py": "dac4e39439801db596878b325bf3e60a15b587aab880ec2629a060cd27d8c03e",
+    "lib/features/enrollment/presentation/screens/registration_screen.dart": "07130c8f78fb6fd5acff544757b5378f4489b38c9115b41c531961f431cb993f",
+    "test/features/enrollment/registration_identity_test.dart": "f0a97abca27cbbe2fd82b5d34e9442d06b2cac05d755507999e7bade1e790dc5",
+    "lib/core/auth/authenticated_ui_scope_provider.dart": "049a5a4faf408d3d15617eb3107483ce7422fa37790062b4b21374061f8a0362",
+    "lib/features/academic/presentation/screens/course_grades_screen.dart": "4f2a41725b8064317506fc5ad9f4137b3673bd298b9d4c5a0fb3638b8cdaf062",
+    "test/features/academic/s2_grades_workspace_test.dart": "0b35c3bd05b788de98ceaebe20a0b4b59d2baea4cdced0efcbd70499e713fedc",
+    "lib/core/error/app_error_mapper.dart": "46202e3ff3717f26955f1413d863b33f0c3202a10cb814a54fbe6d8e4b73f75f",
+    "test/core/error/app_error_mapper_test.dart": "bff701935ce8a82fed9f428eea26cbb79bfba0b9c116a96005342cba17cb45fb",
+    "lib/features/feed/presentation/providers/post_mentions_provider.dart": "73d9ba1bd4c3713c18e9ceb744688d59519523cf75317bc0d434e39b714c7b53",
+    "lib/features/feed/presentation/screens/create_post_screen.dart": "1ffd67f696c375041792b904f4cc222367c7434323cba60e0d9331521e55984a",
+    "test/features/feed/presentation/create_post_mentions_test.dart": "4d827f1c41591e40c4e3cb63e775bbef722355c8ec871b43a981659dac9a2c8d",
+    "lib/features/academic/presentation/widgets/course_file_actions.dart": "b18ed3e69e083b9a553cc042848f99ac06b471c562ae4b8d6b622584c7343bad",
+    "test/features/academic/course_file_actions_scope_test.dart": "91df5e9682b0302dbd7806ec986b57ed0d0a399df59ec73ce3b6fac3a4fc5f26",
+    "test/features/academic/course_file_actions_test.dart": "12b3a887ed29094df504a9d7843a124be1f76975731f00cb09db045621a8fb9d",
+    "lib/features/academic/presentation/screens/manage_tas_screen.dart": "91f002dca4f5e09086566f5f75cf079cd642993f62c8955385743856b083a904",
+    "test/features/academic/manage_tas_scope_test.dart": "eda80d7eb5a1c80f8074d6ea2913e06ead0e05695dc974159f75b93cb6954b52",
+    "lib/features/onboarding/presentation/screens/academic_staff_screen.dart": "07e72b57c4d4dbe072c5981ef7f6e3218c09a2ef243be30ebbbd9660d9c8c446",
+    "lib/features/academic/academic.dart": "d17adeae2b736919eb87312652b34dc2c98db31511c63439638d05de6741ce4d",
+    "test/features/onboarding/academic_staff_navigation_lifecycle_test.dart": "d0f760b3c1c027c0a0768cc19c6812196525c2877109a5381f2a7ed9cc61c1c0",
+    "lib/features/academic/data/repositories/professor_repository.dart": "0506ecb51aa7415f2e37abc255ac3e8ef6ae4fe75dac2d8db0ff11820e8c1245",
+    "test/features/academic/professor_repository_compatibility_test.dart": "e4f421ad2f189c3f806af4bc6fc072a67cda6e4f819bc394f15659a54e7cc3e2",
+    "test/features/academic/staff_management_reference_test.dart": "ce1b0c41ad01855b2dfbd21cc5db3c0dd30477a3cdfffd6c920b867ef08b35d8",
+    "lib/features/academic/presentation/screens/course_workspace_screen.dart": "3c659a1267d847fc0779b5f07e4d5cd03ad7045a6b86c66d1c34525e7e932b38",
+    "lib/features/academic/presentation/screens/course_workspace_staff_attendance.dart": "257de33883efc35a142866d5a556f4c688f79e1c5d3a8c27d1dc34a0f2654eb7",
+    "test/features/academic/course_workspace_screen_test.dart": "7bc5dca9055f4e7fd365f4ccd15f539b0ef3033c1ce5bb928f88f9b2d3b24584",
+    "test/features/messaging/chat_media_preview_reference_test.dart": "ff7a595d7a67f754e0c3d7ef189ca3285f197c86cb6306ffeda76f207d84ba78",
+    "lib/features/onboarding/presentation/screens/college_departments_screen.dart": "978f1a2f76cbad5bb245d4794bd29b6edd07aed14d419605a7b224fd46458328",
+    "lib/features/institutional/presentation/providers/institutional_provider.dart": "72e25d5fb5a17cb02ae2e4fccbf883254ae595deacc697ed6855b6bd1992673c",
+    "lib/features/institutional/institutional.dart": "de2dd0f85317acc776bc9be2d083ad9fc631a02fa692ecf51952bf6d8d018f17",
+    "lib/features/colleges/presentation/legacy_college_data.dart": "834d74e56d0f5946f6fa184f85bcce3744aa2f81884c92c30b70d6f76df58c09",
+    "test/features/onboarding/college_departments_state_test.dart": "ea1c19dd13d887c4fcb8ab73c3081222fa89b9efd8de85e1fda125739584e715",
+    "lib/features/auth/presentation/screens/forgot_password_screen.dart": "a470d3125f76846da8cd1ebaa807f96012d9dd36b2f642972eaf7e14c2684cde",
+    "test/features/auth/password_recovery_identity_test.dart": "7a6c3b49f55f4289a8ee8552834561468b18ccb54b1d6ec09c838516ebbca291",
+    "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart": "55292a40c82a99ee524bc9359290c781573db0bf44e1866bb9b4921191a73a57",
+    "test/features/enrollment/advisor_assignment_lifecycle_test.dart": "42b1e8d2b8916f5ce40b50b97abbf4c1187189d98f17e152e2c0e0516f06fe47",
+    "lib/features/academic/presentation/widgets/course_file_upload_dialog.dart": "53dce011e1d66ad31b4ebea9c97cf9b26308eb36584a482a10925b62f08a3fd6",
+    "test/features/academic/course_file_upload_draft_test.dart": "875bcd95601c026363e21aa8d7c2f8882ba561324580814057c5f838b9f35825",
+    "test/features/academic/course_file_repository_test.dart": "dd6eaa90ffd53f8b5a8bdba8c5a47778faa5c848e684e87a612534de2f8dbacc",
+    "lib/features/academic/presentation/screens/course_grades_scope_dialog.dart": "e7ec6d28d512e15d5dc1cbf8d23ccf6ef1c8c38ed6081f0b9476104d5170d372",
+    "lib/features/messaging/presentation/widgets/chat_report_dialog.dart": "239bbe5c0cb8c507c5c957d747745fbc963256334cb47eb3a7677a90fd63bcf2",
+    "test/features/messaging/chat_report_scope_test.dart": "157dce1e991aff37c9dc608f3c7e78beee2bb6e1606e8964fe1b8b34fcda4f92",
+    "lib/features/messaging/presentation/widgets/college_direct_message_button.dart": "72b615556d7d4ea6708ca3e8da5348a0a5d24528381bf59fd7693998d1d5b5b6",
+    "test/features/messaging/college_direct_message_button_test.dart": "8ba932c4c07bfb88ee640e71bb2c03c7cdba0fad1f1dba16f9ef62665e3f187b",
+    "lib/features/messaging/presentation/screens/college_people_picker.dart": "4d5126498a2f893fabf0cbcfa5c7785460ca33e03c79039a111cf53cf56c8fff",
+    "test/features/messaging/college_people_picker_test.dart": "2a38965ceedca70b4a4b5b42db622bb4fc11d2b63351a721e4ee0b014308a465"
+  },
+  "discovered_bounded_tasks": 38,
+  "reconciled_starter_and_v3_tasks": 243,
+  "foundation_tests_last_verified": {
+    "python_tool_tests": 24,
+    "exit_code": 0,
+    "source_dart_files_in_graph": 357,
+    "file_import_cycles_identified": 1,
+    "missing_internal_targets": 0
+  },
+  "source_moves": [
+    {
+      "from": "lib/features/enrollment/presentation/providers/registration_scope_provider.dart",
+      "to": "lib/core/auth/authenticated_ui_scope_provider.dart",
+      "reason": "Second verified consumer; one canonical presentation cache identity owner"
+    }
+  ],
+  "coverage_checkpoint": {
+    "repository_entries": 3811,
+    "active_candidates": 827,
+    "bounded_source_review_files": 48,
+    "whole_file_signoffs": 0,
+    "technology_groups_closed": 0,
+    "architecture_principles_closed": 0,
+    "independent_solid_children_closed": 0,
+    "evidence": "docs/audits/preauth_architecture/CHECKPOINT_COVERAGE.md",
+    "requires_reconciliation": true
+  },
+  "builds_last_verified": {
+    "web": {
+      "command": "flutter build web --no-pub --dart-define-from-file=<validated loopback fixture>",
+      "exit_code": 0
+    },
+    "android": {
+      "command": "flutter build apk --debug --no-pub --dart-define-from-file=<validated loopback fixture>",
+      "exit_code": 0
+    },
+    "source_scope": "2026-11-10 owned report route source; current local compile only",
+    "evidence_directory": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-preauth-modernization-2026-11-03/v4-staged/report-route-verification-2026-11-10"
+  },
+  "last_full_regression_attempt": {
+    "command": "flutter test --no-pub --reporter expanded",
+    "passed": 1057,
+    "failed": 0,
+    "exit_code": 0,
+    "date": "2026-11-10",
+    "scope": "Report owns completion route; includes all prior messaging lifecycle/activation fixes",
+    "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-preauth-modernization-2026-11-03/v4-staged/report-route-verification-2026-11-10/full.log"
+  },
+  "historical_source_hashes": {
+    "lib/features/enrollment/presentation/providers/registration_scope_provider.dart": {
+      "sha256": "c4192425f6bf605313a1b6f6700c87e9bc180606e021232f0f225dd1d9955cb4",
+      "reason": "Previously recorded move to core/auth/authenticated_ui_scope_provider.dart; history retained"
+    }
+  },
+  "current_verification_evidence_directory": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-preauth-modernization-2026-11-03/v4-staged/report-route-verification-2026-11-10",
+  "security_findings": [
+    {
+      "id": "ARCH-MODULE-AUTH-SDK-SESSION-RACE-001",
+      "severity": "HIGH_CLIENT_IDENTITY_ISOLATION",
+      "status": "VERIFIED_REPAIRED_TARGETED_SDK_UPDATE",
+      "probe_exit_code": 1,
+      "control_passed": 1,
+      "race_failed": 1,
+      "evidence": "docs/audits/preauth_architecture/AUTH_SDK_SESSION_RACE_EVIDENCE.md",
+      "hosted_exploitation_tested": false,
+      "probe_scope": "Original fields describe historical gotrue 2.20.0 red reproduction",
+      "verified_repair": {
+        "sdk": "supabase_flutter 2.18.3 / gotrue 2.27.3",
+        "full_flutter": 1079,
+        "real_local_auth_api": "PASS",
+        "evidence": "docs/audits/academic_authorization/H13_PASSWORD_LIFECYCLE_EVIDENCE.md"
+      }
+    }
+  ],
+  "approved_dependency_update": {
+    "supabase_flutter": "2.18.3",
+    "expected_supabase": "2.16.5",
+    "expected_gotrue": "2.27.3",
+    "scope": "Only required SDK/transitive graph; preserve application release version and unrelated package locks",
+    "status": "VERIFIED_TARGETED_SDK_BUNDLE; completed as H13 prerequisite; V4 still paused"
+  },
+  "pause_reason": "Owner explicitly authorized H13 and required V4 paused/resumable; no concurrent V4 source modernization",
+  "resume_after_h13": {
+    "active_wave": "W04",
+    "active_task_id": "ARCH-W04-001",
+    "last_verified_task_id": "ARCH-MODULE-CHAT-REPORT-ROUTE-001"
+  },
+  "shared_sdk_prerequisite": {
+    "task_id": "ARCH-MODULE-AUTH-SDK-SESSION-RACE-001",
+    "status": "VERIFIED_DONE",
+    "execution_owner": "AUTH-H13-00",
+    "evidence": "../academic_authorization/H13_ENTRY_VERIFICATION.md"
+  }
+}

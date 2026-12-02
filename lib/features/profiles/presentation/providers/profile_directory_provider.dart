@@ -1,4 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../domain/profile_directory_filter.dart';
+
+export '../../domain/profile_directory_filter.dart' show ProfileDirectoryFilter;
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/features/profiles/data/models/directory_profile_model.dart';
 import 'package:horus/features/profiles/data/repositories/profile_directory_repository.dart';
@@ -20,42 +23,3 @@ final profileDirectoryProvider =
             roles: filter.roles,
           );
     });
-
-class ProfileDirectoryFilter {
-  final RoleCategory? category;
-  final UserRole? role;
-  final String? profileId;
-  final String? collegeId;
-  final Set<UserRole>? roles;
-
-  const ProfileDirectoryFilter({
-    this.category,
-    this.role,
-    this.profileId,
-    this.collegeId,
-    this.roles,
-  });
-
-  @override
-  bool operator ==(Object other) {
-    return other is ProfileDirectoryFilter &&
-        other.category == category &&
-        other.role == role &&
-        other.profileId == profileId &&
-        other.collegeId == collegeId &&
-        (roles == null
-            ? other.roles == null
-            : other.roles != null &&
-                  roles!.length == other.roles!.length &&
-                  roles!.containsAll(other.roles!));
-  }
-
-  @override
-  int get hashCode => Object.hash(
-    category,
-    role,
-    profileId,
-    collegeId,
-    roles == null ? null : Object.hashAllUnordered(roles!),
-  );
-}

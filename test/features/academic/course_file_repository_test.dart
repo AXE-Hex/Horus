@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -46,7 +47,181 @@ SupabaseClient clientFor(Future<http.Response> Function(http.Request) handler) {
   return client;
 }
 
+Future<void> _uploadSession(SupabaseClient client, String user, String token) =>
+    client.auth.setInitialSession(
+      jsonEncode({
+        'access_token': token,
+        'token_type': 'bearer',
+        'user': {
+          'id': user,
+          'app_metadata': {},
+          'user_metadata': {},
+          'aud': 'authenticated',
+          'created_at': '2026-01-01T00:00:00Z',
+        },
+      }),
+    );
+
 void main() {
+  const otherOwner = '44444444-4444-4444-4444-444444444444';
+  for (final transition in ['sameOwnerRefresh', 'accountSwitch', 'logout']) {
+    test('upload continuation respects $transition after storage', () async {
+      final storageStarted = Completer<void>();
+      final releaseStorage = Completer<void>();
+      var metadataWrites = 0;
+      var deletes = 0;
+      final client = clientFor((request) async {
+        if (request.url.path.endsWith('/logout')) {
+          return http.Response('', 204, request: request);
+        }
+        if (request.method == 'DELETE') {
+          deletes++;
+          return response(request, []);
+        }
+        if (request.url.path.endsWith('/shared_files')) {
+          metadataWrites++;
+          return response(request, {
+            ...record(),
+            ...jsonDecode(request.body) as Map<String, dynamic>,
+          });
+        }
+        storageStarted.complete();
+        await releaseStorage.future;
+        return response(request, {'Key': request.url.path});
+      });
+      await _uploadSession(client, owner, 'initial-token');
+      final operation = ProfessorRepository(client).uploadSharedFile(
+        professorId: owner,
+        courseId: course,
+        title: 'Lecture',
+        bytes: Uint8List.fromList([1, 2, 3, 4]),
+        fileName: 'lecture.pdf',
+      );
+      await storageStarted.future;
+      if (transition == 'logout') {
+        await client.auth.signOut(scope: SignOutScope.local);
+      } else {
+        await _uploadSession(
+          client,
+          transition == 'accountSwitch' ? otherOwner : owner,
+          'new-token',
+        );
+      }
+      releaseStorage.complete();
+      if (transition == 'sameOwnerRefresh') {
+        final saved = await operation;
+        expect(saved.uploaderId, owner);
+        expect(metadataWrites, 1);
+      } else {
+        Object? failure;
+        try {
+          await operation;
+        } catch (error) {
+          failure = error;
+        }
+        expect(
+          metadataWrites,
+          0,
+          reason:
+              'Do not submit the old account metadata with a different or absent session',
+        );
+        expect(
+          failure,
+          isA<SecurityException>().having(
+            (error) => error.kind,
+            'kind',
+            AppErrorKind.forbidden,
+          ),
+        );
+      }
+      expect(deletes, 0);
+      expect(
+        client.auth.currentUser?.id,
+        transition == 'logout'
+            ? null
+            : transition == 'accountSwitch'
+            ? otherOwner
+            : owner,
+      );
+    });
+  }
+  for (final denied in [false, true]) {
+    test(
+      'upload completion never uses a changed owner for compensation: denied=$denied',
+      () async {
+        final metadataStarted = Completer<void>();
+        final metadataReply = Completer<http.Response>();
+        http.Request? pending;
+        var deletes = 0;
+        final client = clientFor((request) async {
+          if (request.method == 'DELETE') {
+            deletes++;
+            return response(request, []);
+          }
+          if (request.url.path.endsWith('/shared_files')) {
+            pending = request;
+            metadataStarted.complete();
+            return metadataReply.future;
+          }
+          return response(request, {'Key': request.url.path});
+        });
+        await _uploadSession(client, owner, 'initial-token');
+        final operation = ProfessorRepository(client).uploadSharedFile(
+          professorId: owner,
+          courseId: course,
+          title: 'Lecture',
+          bytes: Uint8List.fromList([1, 2, 3, 4]),
+          fileName: 'lecture.pdf',
+        );
+        await metadataStarted.future;
+        await _uploadSession(client, otherOwner, 'other-token');
+        metadataReply.complete(
+          denied
+              ? response(pending!, {
+                  'code': '42501',
+                  'message': 'Fixture denial',
+                }, 403)
+              : response(pending!, {
+                  ...record(),
+                  ...jsonDecode(pending!.body) as Map<String, dynamic>,
+                }),
+        );
+        Object? failure;
+        try {
+          await operation;
+        } catch (error) {
+          failure = error;
+        }
+        expect(
+          deletes,
+          0,
+          reason:
+              'Never compensate an old upload using another account credentials',
+        );
+        if (denied) {
+          expect(
+            failure,
+            isA<PostgrestException>().having(
+              (error) => error.code,
+              'code',
+              '42501',
+            ),
+          );
+        } else {
+          expect(
+            failure,
+            isA<SecurityException>().having(
+              (error) => error.kind,
+              'kind',
+              AppErrorKind.forbidden,
+            ),
+          );
+        }
+        expect(client.auth.currentUser?.id, otherOwner);
+      },
+    );
+  }
+
   test(
     'signs only reauthorized course metadata and requests attachment download',
     () async {
@@ -236,6 +411,58 @@ void main() {
       expect(methods, ['POST', 'POST']);
     },
   );
+
+  // Incident: an SDK PostgrestException does not prove the INSERT was rejected.
+  for (final scenario in [
+    (code: '500', status: 500, cleanup: false),
+    (code: '08006', status: 503, cleanup: false),
+    (code: '40003', status: 500, cleanup: false),
+    (code: 'PGRST116', status: 406, cleanup: false),
+    (code: '23505', status: 409, cleanup: false),
+    (code: 'UNKNOWN', status: 400, cleanup: false),
+    (code: '23502', status: 400, cleanup: true),
+    (code: '23503', status: 409, cleanup: true),
+    (code: '23514', status: 400, cleanup: true),
+    (code: '22P02', status: 400, cleanup: true),
+    (code: '22001', status: 400, cleanup: true),
+  ]) {
+    test('metadata ${scenario.code} preserves safe compensation', () async {
+      final methods = <String>[];
+      final client = clientFor((request) async {
+        methods.add(request.method);
+        if (request.url.path.endsWith('/shared_files')) {
+          return response(request, {
+            'code': scenario.code,
+            'message': 'Fixture metadata failure',
+          }, scenario.status);
+        }
+        if (request.method == 'DELETE') return response(request, []);
+        return response(request, {'Key': request.url.path});
+      });
+      await _uploadSession(client, owner, 'test-token');
+      await expectLater(
+        ProfessorRepository(client).uploadSharedFile(
+          professorId: owner,
+          courseId: course,
+          title: 'Lecture',
+          bytes: Uint8List.fromList([1]),
+          fileName: 'lecture.pdf',
+        ),
+        throwsA(
+          isA<PostgrestException>().having(
+            (error) => error.code,
+            'original error code',
+            scenario.code,
+          ),
+        ),
+      );
+      expect(
+        methods,
+        scenario.cleanup ? ['POST', 'POST', 'DELETE'] : ['POST', 'POST'],
+        reason: 'Delete only after a definite non-conflicting SQL rejection',
+      );
+    });
+  }
 
   test('upload ownership mismatch is rejected before any request', () async {
     final client = clientFor(

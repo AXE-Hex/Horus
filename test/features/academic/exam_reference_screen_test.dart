@@ -96,6 +96,20 @@ void main() {
     }
   });
 
+  testWidgets('empty exam agenda explains the semester scope', (tester) async {
+    await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.en));
+    await tester.pumpWidget(_host(records: [], dark: false, scale: 1));
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('No exams are scheduled for the current semester.'),
+      findsOneWidget,
+    );
+    expect(find.byType(ChoiceChip), findsNothing);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   for (final (width, locale, scale, dark) in [
     (320.0, AppLocale.ar, 2.0, true),
     (390.0, AppLocale.en, 1.0, false),
@@ -139,7 +153,7 @@ void main() {
         expect(card, findsOneWidget);
         expect(find.byKey(const ValueKey('exam-first')), findsNothing);
         expect(
-          find.textContaining('11:00:00 – 12:30:00', findRichText: true),
+          find.textContaining('11:00 – 12:30', findRichText: true),
           findsOneWidget,
         );
         expect(find.text('Visual fixture examination notes.'), findsOneWidget);

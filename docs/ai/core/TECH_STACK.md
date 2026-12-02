@@ -17,7 +17,7 @@
 
 ## Non-negotiable compatibility
 
-- **Riverpod 3 is the current approved app-state default.** Historical architecture notes recommending BLoC/Cubit are superseded; do not mix them into production app state or begin a migration without a newer explicit owner decision.
+- **Riverpod 3 (`flutter_riverpod`) is the ONLY approved HORUS application and feature state-management framework.** Historical instructions recommending BLoC/Cubit or `flutter_bloc` are superseded. Never introduce or migrate toward those frameworks. Preserve and standardize Riverpod 3 using verified installed APIs and behavior-preserving refactoring.
 - Flutter hooks and `setState` are allowed for **genuinely widget-local** interaction, animation, focus, selection and lifecycle; they are not a second application state system.
 - Do not infer state-framework adoption from a **transitive** `provider` entry in `pubspec.lock`.
 - Keep the canonical Supabase client and repository providers; do not introduce global singleton access or another DI container without an approved requirement.
@@ -57,7 +57,7 @@ For architecture details see `ARCHITECTURE.md`; state lifecycle see `../frontend
 
 | Concern | Adopted approach | Do not silently substitute |
 |---|---|---|
-| Application state | Riverpod 3, `flutter_riverpod`, existing generator/hooks patterns where used | `flutter_bloc`, Cubit, GetX, MobX or second app-state framework |
+| Application state | **Riverpod 3 exclusively**, `flutter_riverpod`, existing compatible generator/hooks patterns where used | `bloc`, `flutter_bloc`, Cubit, GetX, MobX or any second application-state framework |
 | DI | Riverpod providers + constructor injection | New service locator/DI container without a reviewed decision |
 | Navigation | GoRouter and existing nested shell/deep-link contracts | Ad hoc navigation or blanket route replacement |
 | Localization | Slang source files and configured generators | Hardcoded user-facing translations or an unapproved i18n rewrite |
@@ -73,3 +73,18 @@ Package names above identify **decisions**, not a guarantee they are installed i
 - Distinguish **approved architectural choices**, **installed package versions**, and **proposed additions**. Record differences instead of silently changing one to match another.
 - Before dependency upgrades check transitive conflicts, Flutter/Dart SDK bounds, platform min SDKs, security advisories, generated-code compatibility and CI matrices. Require owner approval for external installation or lockfile churn outside scope.
 - Maintain framework choice without rewriting stable Flutter code just for uniformity; migration must be behavior-preserving and separately justified.
+
+## Additional engineering capabilities — gated, not mandatory new packages
+
+The following are **engineering requirements or candidate integrations**, not changes to the approved Flutter + Riverpod 3 + GoRouter + Slang + Supabase stack and not claims of current installation:
+
+| Capability | Decision | Where governed |
+|---|---|---|
+| Threat modeling, ASVS/MASVS alignment, SAST, secret/dependency/license scanning, SBOM, supply-chain integrity | Security review and verification gates; evaluate already configured tools first | `../security/SECURE_DEVELOPMENT.md` |
+| Personal-data retention, deletion/archival, secure device storage, key and credential lifecycle | Enforce approved institutional/privacy rules; unspecified retention is **PENDING_DECISION** | `../security/SECURE_DEVELOPMENT.md` |
+| Crash reports, privacy-safe telemetry, SLOs, performance budgets, backup/restore drills, incident handling | Operational contracts; Sentry/OpenTelemetry are **optional vendor choices**, never auto-install | `../operations/RELIABILITY_OBSERVABILITY_RECOVERY.md` |
+| Durable offline outbox, idempotency, account-scoped drafts, safe background/push delivery | Implement per-feature when required and supported; FCM/APNs are **optional platform integrations** | `../reliability/OFFLINE_SYNC_NOTIFICATIONS.md` |
+| Golden/visual-regression checks, WCAG 2.2 AA-focused accessibility verification | Risk-based CI, interaction and screen-reader acceptance | `../quality/VISUAL_REGRESSION_ACCESSIBILITY.md` |
+| Feature flags, compatibility checks and progressive delivery | Only when reducing measurable rollout risk, never an authorization bypass | `../operations/RELIABILITY_OBSERVABILITY_RECOVERY.md` |
+
+Review available license, SDK, build, security, privacy and hosted-cost constraints before adding **any** dependency. Riverpod 3 remains the **only** application state manager; do not introduce BLoC/Cubit or a parallel DI/state container.

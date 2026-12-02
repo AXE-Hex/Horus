@@ -70,13 +70,15 @@ class _CollegesScreenState extends State<CollegesScreen> {
                     t.onboarding.faculties_directory.title,
                     style: Theme.of(context).textTheme.headlineSmall,
                   ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    t.onboarding.faculties_directory.subtitle,
-                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  if (!widget.showSpotlight) ...[
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      t.onboarding.faculties_directory.subtitle,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
                     ),
-                  ),
+                  ],
                   const SizedBox(height: AppSpacing.md),
                   AppTextField(
                     key: const ValueKey('college-search'),

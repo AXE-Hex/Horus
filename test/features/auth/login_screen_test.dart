@@ -8,7 +8,7 @@ import 'package:horus/features/auth/presentation/screens/login_screen.dart';
 
 class LoginFixtureAuth extends AuthController {
   @override
-  AuthState build() => const AuthState();
+  AuthState build() => AuthState();
 }
 
 void main() {

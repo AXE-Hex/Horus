@@ -8,6 +8,7 @@ import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/features/academic/presentation/legacy_academic_view_data.dart';
 import 'package:horus/features/academic/presentation/providers/student_grades_provider.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
+import 'package:horus/shared/utils/content_direction.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
@@ -25,7 +26,7 @@ class TranscriptScreen extends HookConsumerWidget {
     final selectedSemester = useState<String?>(null);
     return HorusPageScaffold(
       appBar: AppBar(
-        title: Text(t.academic.academic_journey),
+        title: Text(t.transcript.title),
         leading: BackButton(onPressed: () => context.backToHorus()),
       ),
       body: recordsAsync.when(
@@ -242,6 +243,7 @@ class _TranscriptCourseRow extends StatelessWidget {
     final theme = Theme.of(context);
     final name = grade['name'] as String? ?? '—';
     final code = grade['code'] as String? ?? '—';
+    final gradeLabel = grade['grade'] as String? ?? '—';
     final credits = grade['credits'] as int?;
     return AppCard(
       variant: AppCardVariant.standard,
@@ -275,7 +277,11 @@ class _TranscriptCourseRow extends StatelessWidget {
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
               Text(
-                grade['grade'] as String? ?? '—',
+                gradeLabel,
+                textDirection: contentDirection(
+                  gradeLabel,
+                  Directionality.of(context),
+                ),
                 style: theme.textTheme.titleMedium?.copyWith(
                   color: theme.colorScheme.primary,
                 ),

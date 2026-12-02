@@ -46,8 +46,6 @@ class SharedFileRecord {
   final String? courseId;
   final DateTime? deletedAt;
 
-  String get sizeLabel => '${(fileSizeBytes ?? 0) ~/ 1024} KB';
-
   factory SharedFileRecord.fromJson(Map<String, dynamic> json) {
     final row = DbRow(json, context: 'shared_files');
     return SharedFileRecord(
@@ -89,6 +87,8 @@ class SharedFileUpload {
   final String courseId;
   final int? fileSizeBytes;
   final bool isPublic;
+
+  static const maxCourseFileBytes = 50 * 1024 * 1024;
 
   static const _courseFileFormats = <String, ({String mimeType, SharedFileType type})>{
     'pdf': (mimeType: 'application/pdf', type: SharedFileType.pdf),

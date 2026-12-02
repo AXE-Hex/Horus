@@ -49,8 +49,8 @@ class _LanguageScreenState extends ConsumerState<LanguageScreen> {
     final choices = <(String, AppLocale)>[
       (t.ui.languages.english, AppLocale.en),
       (t.ui.languages.arabic, AppLocale.ar),
-      (t.settings.deutsch, AppLocale.de),
-      (t.settings.dynamic_val, AppLocale.zh),
+      (t.ui.languages.german, AppLocale.de),
+      (t.ui.languages.chinese, AppLocale.zh),
     ];
     return HorusPageScaffold(
       appBar: HorusAppBar(title: Text(t.onboarding.choose_language)),

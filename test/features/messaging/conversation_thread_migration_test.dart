@@ -373,10 +373,11 @@ void main() {
       of: find.byIcon(Icons.send_rounded),
       matching: find.byType(IconButton),
     );
-    expect(sendButton, findsOneWidget);
-    expect(tester.widget<IconButton>(sendButton).onPressed, isNull);
-    expect(tester.getSize(sendButton).width, greaterThanOrEqualTo(44));
-    expect(tester.getSize(sendButton).height, greaterThanOrEqualTo(44));
+    expect(sendButton, findsNothing);
+    final microphone = find.byKey(const ValueKey('chat-composer-microphone'));
+    expect(microphone, findsOneWidget);
+    expect(tester.getSize(microphone).width, greaterThanOrEqualTo(44));
+    expect(tester.getSize(microphone).height, greaterThanOrEqualTo(44));
     expect(repository.submittedContent, isNull);
     expect(tester.takeException(), isNull);
   });

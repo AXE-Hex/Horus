@@ -215,6 +215,7 @@ void main() {
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.runAsync(() async {
           container.dispose();
+          await client.removeAllChannels();
           await client.dispose();
         });
         await finishRealtimeTestCleanup(tester, client);

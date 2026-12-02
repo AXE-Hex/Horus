@@ -37,7 +37,7 @@ Record exact migration identifiers, test commands, affected table/RPC contracts,
 
 ## Migration safety details
 
-Use forward-only versioned migration files consistent with the repository. Validate safe defaults and nullability before adding `NOT NULL`; recheck functions' `search_path`, execute grants, view column exposure, triggers, generated columns and index implications. Avoid irreversible destructive migrations when compatibility/backfill is feasible. Environment rollout and rollback need explicit approval and verified backups.
+Use forward-only versioned migration files consistent with the repository. Validate safe defaults and nullability before adding `NOT NULL`; recheck functions' `search_path`, execute grants, view column exposure, triggers, generated columns and index implications. Avoid irreversible destructive migrations when compatibility/backfill is feasible. Require authorization for rollout and document the recovery options. New backups and successful restoration rehearsals are optional for authorized non-destructive, backward-compatible hosted updates.
 
 ## Deployment compatibility and integrity
 

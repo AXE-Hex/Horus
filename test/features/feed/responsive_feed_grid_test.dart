@@ -10,7 +10,7 @@ import 'package:horus/features/feed/presentation/screens/feed_screen.dart';
 
 class _Auth extends AuthController {
   @override
-  AuthState build() => const AuthState();
+  AuthState build() => AuthState();
 }
 
 class _Feed extends FeedNotifier {

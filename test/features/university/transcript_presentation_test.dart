@@ -44,6 +44,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.widgetWithText(AppBar, t.transcript.title), findsOneWidget);
     expect(find.text('CS101'), findsOneWidget);
     expect(find.text('Introduction to Computing'), findsOneWidget);
     expect(find.text('A'), findsOneWidget);

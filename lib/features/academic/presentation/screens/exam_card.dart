@@ -1,23 +1,23 @@
 part of 'exam_schedule_screen.dart';
 
 class _ExamCard extends StatelessWidget {
-  const _ExamCard({required this.exam});
+  const _ExamCard({required this.exam, this.upcoming = false});
+  final bool upcoming;
   final ExamScheduleRecord exam;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final locale = t.$meta.locale.languageCode;
-    final date = DateFormat.yMMMd(locale).format(exam.examDate);
     final title = exam.courseName ?? exam.courseCode ?? exam.courseId;
     final details = Wrap(
       spacing: 20,
       runSpacing: 8,
       children: [
-        _ExamMetadata(icon: LucideIcons.calendar, value: date),
         _ExamMetadata(
           icon: LucideIcons.clock,
-          value: '${exam.startTime} – ${exam.endTime}',
+          value:
+              '${scheduleTimeLabel(exam.startTime)} – ${scheduleTimeLabel(exam.endTime)}',
+          timeRange: true,
         ),
         if (exam.room?.trim().isNotEmpty == true)
           _ExamMetadata(icon: LucideIcons.mapPin, value: exam.room!),
@@ -52,10 +52,56 @@ class _ExamCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(title, style: theme.textTheme.titleMedium),
                       Text(
-                        exam.courseCode ?? exam.courseId,
-                        style: theme.textTheme.bodySmall,
+                        title,
+                        style: scheduleTextStyle(
+                          theme.textTheme.titleMedium,
+                        )?.copyWith(fontWeight: FontWeight.w700),
+                      ),
+                      if ((exam.courseCode ?? exam.courseId) != title)
+                        Text(
+                          exam.courseCode ?? exam.courseId,
+                          style: scheduleTextStyle(theme.textTheme.bodySmall),
+                        ),
+                      const SizedBox(height: AppSpacing.xs),
+                      Wrap(
+                        spacing: AppSpacing.sm,
+                        runSpacing: AppSpacing.xs,
+                        children: [
+                          Text(
+                            switch (exam.examType) {
+                              ExamType.midterm =>
+                                t.course_workspace.exam_midterm,
+                              ExamType.finalExam =>
+                                t.course_workspace.exam_final,
+                              ExamType.quiz => t.course_workspace.exam_quiz,
+                              ExamType.makeup => t.course_workspace.exam_makeup,
+                              ExamType.unknown =>
+                                t.course_workspace.exam_unknown,
+                            },
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                          if (upcoming)
+                            Text(
+                              t.schedule.upcoming_exam,
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: theme.colorScheme.primary,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                          if (DateUtils.isSameDay(
+                            exam.examDate,
+                            DateTime.now(),
+                          ))
+                            Text(
+                              t.glass_ui.today,
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: theme.colorScheme.primary,
+                              ),
+                            ),
+                        ],
                       ),
                     ],
                   ),
@@ -66,7 +112,10 @@ class _ExamCard extends StatelessWidget {
             details,
             if (exam.notes?.trim().isNotEmpty == true) ...[
               const SizedBox(height: 12),
-              Text(exam.notes!, style: theme.textTheme.bodyMedium),
+              Text(
+                exam.notes!,
+                style: scheduleTextStyle(theme.textTheme.bodyMedium),
+              ),
             ],
           ],
         ),
@@ -76,7 +125,12 @@ class _ExamCard extends StatelessWidget {
 }
 
 class _ExamMetadata extends StatelessWidget {
-  const _ExamMetadata({required this.icon, required this.value});
+  const _ExamMetadata({
+    required this.icon,
+    required this.value,
+    this.timeRange = false,
+  });
+  final bool timeRange;
   final IconData icon;
   final String value;
 
@@ -98,6 +152,10 @@ class _ExamMetadata extends StatelessWidget {
         TextSpan(text: value),
       ],
     ),
-    style: Theme.of(context).textTheme.bodyMedium,
+    textDirection: timeRange ? TextDirection.ltr : null,
+    style: scheduleTextStyle(Theme.of(context).textTheme.bodyMedium)?.copyWith(
+      color: timeRange ? Theme.of(context).colorScheme.primary : null,
+      fontWeight: timeRange ? FontWeight.w700 : null,
+    ),
   );
 }

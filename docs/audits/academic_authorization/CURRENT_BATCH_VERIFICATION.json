@@ -1,0 +1,6 @@
+{
+  "latest_evidence": "H13_POLICY_RECONCILIATION_REQUEST_REVIEW_EVIDENCE.md",
+  "flutter_verification": "POLICY_RECONCILIATION_REQUEST_REVIEW_VERIFICATION.json",
+  "sql_verification": "POLICY_RECONCILIATION_REQUEST_REVIEW_VERIFICATION.json",
+  "historical_before": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/evidence-before-finalization/CURRENT_BATCH_VERIFICATION.json"
+}

@@ -6,12 +6,11 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/router/route_arguments.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
-import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/app_text_field.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
-import 'academic_catalog.dart';
+import 'package:horus/features/colleges/colleges.dart';
 import 'academic_catalog_widgets.dart';
 
 class AcademicDepartmentsScreen extends StatelessWidget {
@@ -342,65 +341,30 @@ class _AcademicDetail extends StatelessWidget {
     final details = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(
-          t.academic_catalog.overview,
-          style: Theme.of(context).textTheme.titleLarge,
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            TextButton.icon(
+              onPressed: () =>
+                  context.push(academicFacultyLocation(college.id)),
+              icon: const Icon(Icons.school_outlined),
+              label: Text(facultyName(college)),
+            ),
+            if (parent != null)
+              TextButton.icon(
+                onPressed: () => context.push(academicEntryLocation(parent)),
+                icon: const Icon(Icons.account_tree_outlined),
+                label: Text(parent.name(t.$meta.locale.languageCode == 'ar')),
+              ),
+          ],
         ),
         const SizedBox(height: 12),
-        AppCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Text(academicStatusLabel(entry.status)),
-              const SizedBox(height: 12),
-              Text(
-                t.academic_catalog.faculty_parent,
-                style: Theme.of(context).textTheme.bodySmall,
-              ),
-              TextButton(
-                onPressed: () =>
-                    context.push(academicFacultyLocation(college.id)),
-                child: Text(facultyName(college)),
-              ),
-              if (parent != null) ...[
-                Text(
-                  t.academic_catalog.department_parent,
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                TextButton(
-                  onPressed: () => context.push(academicEntryLocation(parent)),
-                  child: Text(parent.name(t.$meta.locale.languageCode == 'ar')),
-                ),
-              ],
-            ],
+        if (entry.educationalContent case final content?)
+          AcademicEducationalSection(
+            key: ValueKey('academic-education-${entry.id}'),
+            content: content,
           ),
-        ),
-        if (entry.note != null) ...[
-          const SizedBox(height: 12),
-          AcademicCatalogNotice(note: entry.note),
-        ],
-        if (entry.details(t.$meta.locale.languageCode == 'ar').isNotEmpty) ...[
-          const SizedBox(height: 16),
-          Text(
-            t.academic_catalog.curriculum,
-            style: Theme.of(context).textTheme.titleLarge,
-          ),
-          const SizedBox(height: 12),
-          AppCard(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                for (final detail in entry.details(
-                  t.$meta.locale.languageCode == 'ar',
-                ))
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8),
-                    child: Text(detail),
-                  ),
-              ],
-            ),
-          ),
-        ],
         if (isDepartment) ...[
           const SizedBox(height: 16),
           FilledButton.tonalIcon(
@@ -413,27 +377,6 @@ class _AcademicDetail extends StatelessWidget {
           ),
         ],
       ],
-    );
-    final sources = AppCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(
-            t.academic_catalog.sources,
-            style: Theme.of(context).textTheme.titleMedium,
-          ),
-          for (final sourceId in entry.sourceIds) ...[
-            const SizedBox(height: 12),
-            Text(
-              catalog.sources[sourceId]!.url == null
-                  ? t.academic_catalog.source_local
-                  : catalog.sources[sourceId]!.title,
-            ),
-            if (catalog.sources[sourceId]!.url case final url?)
-              SelectableText(url, style: Theme.of(context).textTheme.bodySmall),
-          ],
-        ],
-      ),
     );
     return HorusPageScaffold(
       appBar: AppBar(
@@ -459,27 +402,7 @@ class _AcademicDetail extends StatelessWidget {
                   fallbackIcon: academicKindIcon(entry.kind),
                 ),
                 const SizedBox(height: 16),
-                LayoutBuilder(
-                  builder: (context, constraints) =>
-                      constraints.maxWidth >= 1000 &&
-                          MediaQuery.textScalerOf(context).scale(16) <= 24
-                      ? Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(flex: 2, child: details),
-                            const SizedBox(width: 16),
-                            Expanded(child: sources),
-                          ],
-                        )
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            details,
-                            const SizedBox(height: 16),
-                            sources,
-                          ],
-                        ),
-                ),
+                details,
                 const SizedBox(height: 16),
               ],
             ),

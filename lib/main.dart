@@ -18,28 +18,23 @@ void main() async {
 
   EnvConfig.validate();
 
-  // Print environment and build info in debug mode
   if (kDebugMode) {
     debugPrint(EnvConfig.getDebugInfo());
     debugPrint('🔒 Horus Traceability Key: ${BuildConfig.traceabilityKey}');
     debugPrint('🔑 Security Signature: ${Axe.axeSignature}');
   }
 
-  // Verify branding (warning only in development)
   final isBrandingValid = BrandingVerifier.verify();
   if (kDebugMode && !isBrandingValid) {
     debugPrint('⚠️  Branding verification failed - development mode');
   }
 
-  // The SDK's legacy parameter name still accepts a modern publishable key.
-  // Disable SDK request logging so auth request payloads cannot reach logs.
   await Supabase.initialize(
     url: EnvConfig.supabaseUrl,
     publishableKey: EnvConfig.supabasePublishableKey,
     debug: false,
   );
 
-  // Follow the device automatically unless settings contain an explicit choice.
   await LocalePreferences.initialize();
 
   runApp(TranslationProvider(child: const ProviderScope(child: HorusApp())));

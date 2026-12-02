@@ -122,7 +122,9 @@ class HorusRouterShell extends ConsumerWidget {
           }
         },
         appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(56),
+          preferredSize: Size.fromHeight(
+            MediaQuery.sizeOf(context).width >= 900 ? 88 : 56,
+          ),
           child: HorusTopBar(
             section: selected.label(context),
             showCreateAction: location != '/feed',

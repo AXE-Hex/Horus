@@ -16,13 +16,7 @@ Future<ChatLocalMediaHandle> createChatLocalMedia(
   final root = await getTemporaryDirectory();
   final directory = Directory('${root.path}/horus-chat-media/$owner');
   await directory.create(recursive: true);
-  final suffix = mime == 'audio/wav'
-      ? 'wav'
-      : mime == 'video/mp4'
-      ? 'mp4'
-      : mime.endsWith('webm')
-      ? 'webm'
-      : 'bin';
+  final suffix = chatLocalMediaExtension(mime);
   final file = File('${directory.path}/${const Uuid().v4()}.$suffix');
   await file.writeAsBytes(bytes, flush: true);
   return ChatLocalMediaHandle(

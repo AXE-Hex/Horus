@@ -1,3 +1,4 @@
+import 'package:horus/shared/widgets/horus_brand_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:horus/core/auth/roles.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -32,12 +33,7 @@ class HorusIdentityCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Image.asset(
-              'assets/images/Logo_dark.png',
-              width: 156,
-              height: 78,
-              fit: BoxFit.contain,
-            ),
+            HorusBrandLogo(brightness: Brightness.dark, width: 156, height: 78),
             const SizedBox(height: AppSpacing.xxl),
             Text(
               name,

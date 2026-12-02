@@ -1,3 +1,4 @@
+import '../widgets/chat_workspace_flows.dart';
 import '../providers/chat_private_read_provider.dart';
 import '../widgets/chat_presence_controls.dart';
 import '../widgets/chat_outbox_panel.dart';
@@ -186,7 +187,7 @@ class _ConversationListScreenState
                     ),
                     child: Column(
                       children: [
-                        SizedBox(height: 72, child: header),
+                        SizedBox(height: 84, child: header),
                         Expanded(
                           child: _ConversationListPanel(
                             key: ValueKey(currentUserId),
@@ -340,6 +341,30 @@ class _ConversationListPanelState
     final conversations = widget.conversations.where(_matches).toList();
     return Column(
       children: [
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              TextButton.icon(
+                onPressed: () => setState(() => _filter = 0),
+                icon: const Icon(Icons.chat_bubble_outline),
+                label: Text(t.messaging.title),
+              ),
+              TextButton.icon(
+                onPressed: () => setState(() => _filter = 5),
+                icon: const Icon(Icons.call_outlined),
+                label: Text(t.messaging.workspace.calls),
+              ),
+              if (_filter == 2)
+                IconButton(
+                  tooltip: t.messaging.workspace.new_group,
+                  onPressed: () =>
+                      showChatFeature(context, const ChatCollectiveForm()),
+                  icon: const Icon(Icons.group_add_outlined),
+                ),
+            ],
+          ),
+        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
           child: TextField(
@@ -361,7 +386,7 @@ class _ConversationListPanelState
                       icon: const Icon(Icons.close, size: 18),
                     ),
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(24),
+                borderRadius: BorderRadius.circular(16),
               ),
             ),
           ),
@@ -375,7 +400,9 @@ class _ConversationListPanelState
                 for (final option in [
                   (0, t.academic.all),
                   (1, t.messaging.unread),
+                  (3, t.messaging.workspace.favorites),
                   (2, t.academic.groups),
+                  (4, t.messaging.workspace.communities),
                 ])
                   Padding(
                     padding: const EdgeInsetsDirectional.only(end: 6),
@@ -398,7 +425,16 @@ class _ConversationListPanelState
           ),
         ),
         Expanded(
-          child: conversations.isEmpty && !widget.hasMore
+          child: _filter == 5
+              ? const ChatCallsWorkspace()
+              : _filter == 4
+              ? const ChatCommunitiesWorkspace()
+              : _filter == 3
+              ? HorusEmptyState(
+                  icon: Icons.star_border,
+                  title: t.messaging.workspace.no_favorites,
+                )
+              : conversations.isEmpty && !widget.hasMore
               ? HorusEmptyState(
                   icon: _search.text.isEmpty
                       ? Icons.forum_outlined
@@ -504,7 +540,12 @@ class _ConversationTile extends ConsumerWidget {
                 alpha: theme.brightness == Brightness.dark ? .65 : .08,
               )
             : AppColors.transparent,
-        borderRadius: BorderRadius.circular(12),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(
+            color: selected ? theme.colorScheme.primary : AppColors.transparent,
+          ),
+        ),
         clipBehavior: Clip.antiAlias,
         child: ListTile(
           selected: selected,
@@ -519,6 +560,7 @@ class _ConversationTile extends ConsumerWidget {
             name: title,
             url: avatarUrl,
             isGroup: conversation.isGroup,
+            size: 52,
           ),
           title: Row(
             children: [

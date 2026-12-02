@@ -1,6 +1,8 @@
 import 'package:horus/features/academic/presentation/providers/exam_schedule_provider.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'dart:async';
+import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/features/academic/presentation/widgets/schedule_presentation.dart';
 
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_colors.dart';
@@ -13,7 +15,7 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide TextDirection;
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
 
@@ -27,6 +29,14 @@ class ExamScheduleScreen extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final selectedDate = useState<DateTime?>(null);
+    final clock = useState(DateTime.now());
+    useEffect(() {
+      final timer = Timer.periodic(
+        const Duration(minutes: 1),
+        (_) => clock.value = DateTime.now(),
+      );
+      return timer.cancel;
+    }, const []);
     final semesterAsync = ref.watch(currentSemesterProvider);
     return HorusPageScaffold(
       appBar: AppBar(
@@ -61,7 +71,12 @@ class ExamScheduleScreen extends HookConsumerWidget {
                   .map((exam) => DateUtils.dateOnly(exam.examDate))
                   .toSet()
                   .toList();
-              final selected = selectedDate.value;
+              final selected =
+                  dates.any(
+                    (date) => DateUtils.isSameDay(date, selectedDate.value),
+                  )
+                  ? selectedDate.value
+                  : null;
               final visible = exams
                   .where(
                     (exam) =>
@@ -70,7 +85,11 @@ class ExamScheduleScreen extends HookConsumerWidget {
                   )
                   .toList();
               final upcoming = exams
-                  .where((exam) => _examStart(exam).isAfter(DateTime.now()))
+                  .where(
+                    (exam) =>
+                        _validExamTime(exam.startTime) &&
+                        _examStart(exam).isAfter(clock.value),
+                  )
                   .firstOrNull;
               final semesterName = t.$meta.locale.languageCode == 'ar'
                   ? semester.nameAr ?? semester.nameEn
@@ -89,7 +108,9 @@ class ExamScheduleScreen extends HookConsumerWidget {
                         children: [
                           Text(
                             semesterName,
-                            style: Theme.of(context).textTheme.titleLarge,
+                            style: scheduleTextStyle(
+                              Theme.of(context).textTheme.titleMedium,
+                            ),
                           ),
                           Text(
                             semester.code,
@@ -109,6 +130,11 @@ class ExamScheduleScreen extends HookConsumerWidget {
                         if (upcoming == null) return summary;
                         final countdown = _ExamCountdown(
                           nextExam: _examStart(upcoming),
+                          now: clock.value,
+                          courseName:
+                              upcoming.courseName ??
+                              upcoming.courseCode ??
+                              upcoming.courseId,
                         );
                         if (constraints.maxWidth >= 900 &&
                             MediaQuery.textScalerOf(context).scale(16) <= 24) {
@@ -148,14 +174,32 @@ class ExamScheduleScreen extends HookConsumerWidget {
                       hasScrollBody: false,
                       child: HorusEmptyState(
                         icon: LucideIcons.calendarX,
-                        title: t.academic.no_exams_on_this_day,
+                        title: t.academic.no_exams_scheduled,
                       ),
                     )
                   else
                     SliverList.builder(
-                      itemCount: visible.length,
-                      itemBuilder: (context, index) =>
-                          _ExamCard(exam: visible[index]),
+                      itemCount: visible
+                          .map((exam) => DateUtils.dateOnly(exam.examDate))
+                          .toSet()
+                          .length,
+                      itemBuilder: (context, index) {
+                        final groupedDates = visible
+                            .map((exam) => DateUtils.dateOnly(exam.examDate))
+                            .toSet()
+                            .toList();
+                        final date = groupedDates[index];
+                        return _ExamDateGroup(
+                          date: date,
+                          exams: visible
+                              .where(
+                                (exam) =>
+                                    DateUtils.isSameDay(exam.examDate, date),
+                              )
+                              .toList(),
+                          upcomingId: upcoming?.id,
+                        );
+                      },
                     ),
                   const SliverToBoxAdapter(child: SizedBox(height: 24)),
                 ],
@@ -186,5 +230,79 @@ DateTime _examStart(ExamScheduleRecord exam) {
     exam.examDate.day,
     hour,
     minute,
+    parts.length > 2 ? int.tryParse(parts[2].split('.').first) ?? 0 : 0,
+  );
+}
+
+bool _validExamTime(String time) {
+  final parts = time.split(':');
+  if (parts.length < 2) return false;
+  final hour = int.tryParse(parts[0]), minute = int.tryParse(parts[1]);
+  return hour != null &&
+      minute != null &&
+      hour >= 0 &&
+      hour < 24 &&
+      minute >= 0 &&
+      minute < 60;
+}
+
+class _ExamDateGroup extends StatelessWidget {
+  const _ExamDateGroup({
+    required this.date,
+    required this.exams,
+    required this.upcomingId,
+  });
+  final DateTime date;
+  final List<ExamScheduleRecord> exams;
+  final String? upcomingId;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      final requestedColumns = MediaQuery.textScalerOf(context).scale(16) > 24
+          ? 1
+          : constraints.maxWidth >= 1200
+          ? 3
+          : constraints.maxWidth >= 720
+          ? 2
+          : 1;
+      final columns = requestedColumns > exams.length
+          ? exams.length
+          : requestedColumns;
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
+            child: Text(
+              DateFormat.yMMMMEEEEd(t.$meta.locale.languageCode).format(date),
+              key: ValueKey('exam-group-${date.toIso8601String()}'),
+              style: Theme.of(
+                context,
+              ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+            ),
+          ),
+          for (var start = 0; start < exams.length; start += columns)
+            IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (var column = 0; column < columns; column++) ...[
+                    if (column > 0) const SizedBox(width: AppSpacing.md),
+                    Expanded(
+                      child: start + column < exams.length
+                          ? _ExamCard(
+                              exam: exams[start + column],
+                              upcoming: exams[start + column].id == upcomingId,
+                            )
+                          : const SizedBox.shrink(),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+        ],
+      );
+    },
   );
 }

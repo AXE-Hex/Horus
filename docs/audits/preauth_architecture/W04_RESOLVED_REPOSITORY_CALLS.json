@@ -1,0 +1,682 @@
+{
+  "classification": "Resolved widget/extension repository calls, not automatic violations; top-level provider closures and non-repository external operations need separate inspection",
+  "widget_or_extension_files": 25,
+  "call_sites": 81,
+  "calls": [
+    {
+      "path": "lib/features/academic/presentation/screens/course_grades_screen.dart",
+      "owner": "_CourseGradesScreenState",
+      "method": "_saveMarks",
+      "name": "saveMarkBatch",
+      "line": 150,
+      "receiver_type": "S2GradingRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/course_grades_screen.dart",
+      "owner": "_CourseGradesScreenState",
+      "method": "_toggleAbsence",
+      "name": "recordAbsence",
+      "line": 186,
+      "receiver_type": "S2GradingRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/course_grades_screen.dart",
+      "owner": "_CourseGradesScreenState",
+      "method": "_toggleAbsence",
+      "name": "clearAbsence",
+      "line": 192,
+      "receiver_type": "S2GradingRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/course_grades_screen.dart",
+      "owner": "_CourseGradesScreenState",
+      "method": "_submit",
+      "name": "submit",
+      "line": 233,
+      "receiver_type": "S2GradingRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/course_grades_screen.dart",
+      "owner": "_CourseGradesScreenState",
+      "method": "_editComponent",
+      "name": "createComponent",
+      "line": 999,
+      "receiver_type": "S2GradingRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/course_grades_screen.dart",
+      "owner": "_CourseGradesScreenState",
+      "method": "_editComponent",
+      "name": "updateComponent",
+      "line": 1009,
+      "receiver_type": "S2GradingRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/course_grades_screen.dart",
+      "owner": "_CourseGradesScreenState",
+      "method": "_deleteComponent",
+      "name": "deleteComponent",
+      "line": 1067,
+      "receiver_type": "S2GradingRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/course_grades_screen.dart",
+      "owner": "_CourseGradesScreenState",
+      "method": "_manageTaAccess",
+      "name": "setComponentTaGrants",
+      "line": 1137,
+      "receiver_type": "S2GradingRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/course_workspace_staff_attendance.dart",
+      "owner": "_StaffCourseAttendanceState",
+      "method": "_save",
+      "name": "save",
+      "line": 47,
+      "receiver_type": "StaffAttendanceRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/manage_tas_screen.dart",
+      "owner": "ManageTasScreen",
+      "method": "_handleDelete",
+      "name": "removeTA",
+      "line": 148,
+      "receiver_type": "ProfessorRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/manage_tas_screen.dart",
+      "owner": "ManageTasScreen",
+      "method": "_showAddTaBottomSheet",
+      "name": "addTA",
+      "line": 291,
+      "receiver_type": "ProfessorRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_load",
+      "name": "fetchManagerCourses",
+      "line": 156,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_load",
+      "name": "fetchManagerGroups",
+      "line": 157,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_loadGroupContext",
+      "name": "fetchManagerSections",
+      "line": 188,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_loadGroupContext",
+      "name": "fetchManagerSchedule",
+      "line": 189,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_loadCourseContext",
+      "name": "fetchTeachingAssistants",
+      "line": 203,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_loadPriorityBands",
+      "name": "fetchRegistrationPriorityBands",
+      "line": 226,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_refreshConflicts",
+      "name": "previewScheduleTimeSlots",
+      "line": 278,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_saveSlot",
+      "name": "saveScheduleSlot",
+      "line": 324,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_deleteSlot",
+      "name": "deleteScheduleSlot",
+      "line": 363,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_saveWindow",
+      "name": "saveRegistrationWindow",
+      "line": 435,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_saveBands",
+      "name": "setRegistrationPriorityBands",
+      "line": 482,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_publishSnapshot",
+      "name": "publishRegistrationPrioritySnapshot",
+      "line": 509,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_createGroup",
+      "name": "createRegistrationGroup",
+      "line": 546,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+      "owner": "_ScheduleBuilderScreenState",
+      "method": "_createGroup",
+      "name": "fetchManagerGroups",
+      "line": 556,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/widgets/course_file_actions.dart",
+      "owner": "_CourseFileActionsState",
+      "method": "_access",
+      "name": "accessUrl",
+      "line": 40,
+      "receiver_type": "CourseFileRepository"
+    },
+    {
+      "path": "lib/features/academic/presentation/widgets/course_file_upload_dialog.dart",
+      "owner": "_CourseFileUploadDialogState",
+      "method": "_upload",
+      "name": "uploadSharedFile",
+      "line": 128,
+      "receiver_type": "ProfessorRepository"
+    },
+    {
+      "path": "lib/features/auth/presentation/screens/forgot_password_screen.dart",
+      "owner": "_ForgotPasswordScreenState",
+      "method": "_start",
+      "name": "start",
+      "line": 119,
+      "receiver_type": "PasswordRecoveryRepository"
+    },
+    {
+      "path": "lib/features/auth/presentation/screens/forgot_password_screen.dart",
+      "owner": "_ForgotPasswordScreenState",
+      "method": "_upload",
+      "name": "upload",
+      "line": 157,
+      "receiver_type": "PasswordRecoveryRepository"
+    },
+    {
+      "path": "lib/features/auth/presentation/screens/forgot_password_screen.dart",
+      "owner": "_ForgotPasswordScreenState",
+      "method": "_resend",
+      "name": "resend",
+      "line": 177,
+      "receiver_type": "PasswordRecoveryRepository"
+    },
+    {
+      "path": "lib/features/auth/presentation/screens/forgot_password_screen.dart",
+      "owner": "_ForgotPasswordScreenState",
+      "method": "_verify",
+      "name": "verify",
+      "line": 189,
+      "receiver_type": "PasswordRecoveryRepository"
+    },
+    {
+      "path": "lib/features/auth/presentation/screens/forgot_password_screen.dart",
+      "owner": "_ForgotPasswordScreenState",
+      "method": "_reset",
+      "name": "reset",
+      "line": 214,
+      "receiver_type": "PasswordRecoveryRepository"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+      "owner": "_DeanAdvisorAssignmentScreenState",
+      "method": "_buildStudentCard",
+      "name": "removeAdvisorFromStudent",
+      "line": 247,
+      "receiver_type": "AdvisorRepository"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+      "owner": "_DeanAdvisorAssignmentScreenState",
+      "method": "_buildStudentCard",
+      "name": "assignAdvisorToStudent",
+      "line": 249,
+      "receiver_type": "AdvisorRepository"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "owner": "_RegistrationScreenState",
+      "method": "_load",
+      "name": "hasStudentRegistration",
+      "line": 202,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "owner": "_RegistrationScreenState",
+      "method": "_load",
+      "name": "fetchScheduledCourses",
+      "line": 208,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "owner": "_RegistrationScreenState",
+      "method": "_load",
+      "name": "getUnsatisfiedPrerequisites",
+      "line": 210,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "owner": "_RegistrationScreenState",
+      "method": "_load",
+      "name": "fetchRegistrationGroups",
+      "line": 219,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "owner": "_RegistrationScreenState",
+      "method": "_load",
+      "name": "fetchMyRegistrationStatus",
+      "line": 221,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "owner": "_RegistrationScreenState",
+      "method": "_refreshTimetableAndWindow",
+      "name": "fetchMyRegistrationStatus",
+      "line": 267,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "owner": "_RegistrationScreenState",
+      "method": "_refreshTimetableAndWindow",
+      "name": "fetchSelectedTimetable",
+      "line": 274,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "owner": "_RegistrationScreenState",
+      "method": "_confirm",
+      "name": "confirmStudentRegistration",
+      "line": 319,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/enrollment/presentation/screens/registration_screen.dart",
+      "owner": "_RegistrationScreenState",
+      "method": "_listenToCapacity",
+      "name": "watchSectionAvailability",
+      "line": 381,
+      "receiver_type": "RegistrationRepository"
+    },
+    {
+      "path": "lib/features/feed/presentation/screens/create_post_screen.dart",
+      "owner": "_CreatePostScreenState",
+      "method": "_submitPost",
+      "name": "uploadMediaBytes",
+      "line": 198,
+      "receiver_type": "PostRepository"
+    },
+    {
+      "path": "lib/features/feed/presentation/screens/create_post_screen.dart",
+      "owner": "_CreatePostScreenState",
+      "method": "_submitPost",
+      "name": "getCollegeForDean",
+      "line": 211,
+      "receiver_type": "InstitutionalRepository"
+    },
+    {
+      "path": "lib/features/feed/presentation/screens/create_post_screen.dart",
+      "owner": "_CreatePostScreenState",
+      "method": "_submitPost",
+      "name": "createPost",
+      "line": 222,
+      "receiver_type": "PostRepository"
+    },
+    {
+      "path": "lib/features/feed/presentation/screens/create_post_screen.dart",
+      "owner": "_CreatePostScreenState",
+      "method": "_submitPost",
+      "name": "deleteUploadedMedia",
+      "line": 260,
+      "receiver_type": "PostRepository"
+    },
+    {
+      "path": "lib/features/feed/presentation/screens/feed_comments.dart",
+      "owner": "_CommentSheetState",
+      "method": "_sendComment",
+      "name": "addComment",
+      "line": 240,
+      "receiver_type": "PostRepository"
+    },
+    {
+      "path": "lib/features/feed/presentation/screens/feed_post_options.dart",
+      "owner": "_PostEditSheetState",
+      "method": "_save",
+      "name": "updatePost",
+      "line": 125,
+      "receiver_type": "PostRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/college_people_picker.dart",
+      "owner": "_CollegePeoplePickerState",
+      "method": "_open",
+      "name": "openCollegeConversation",
+      "line": 52,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/conversation_list_screen.dart",
+      "owner": "_ConversationListScreenState",
+      "method": "_loadMore",
+      "name": "getConversations",
+      "line": 74,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "owner": "_ConversationThreadViewState",
+      "method": "_acknowledgeReceipts",
+      "name": "acknowledgeMessages",
+      "line": 363,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "owner": "_ConversationThreadViewState",
+      "method": "_markRead",
+      "name": "markConversationRead",
+      "line": 386,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "owner": "_ConversationThreadViewState",
+      "method": "_openMessage",
+      "name": "getMessage",
+      "line": 418,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "owner": "_ConversationThreadViewState",
+      "method": "_openMessage",
+      "name": "getMessages",
+      "line": 424,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "owner": "_ConversationThreadViewState",
+      "method": "_openMessage",
+      "name": "messageDetailsBatch",
+      "line": 429,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "owner": "_ConversationThreadViewState",
+      "method": "_send",
+      "name": "editMessage",
+      "line": 470,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "owner": "_ConversationThreadViewState",
+      "method": "_send",
+      "name": "replyToMessage",
+      "line": 486,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "owner": "_ConversationThreadViewState",
+      "method": "_send",
+      "name": "sendMessage",
+      "line": 488,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "owner": "_ConversationThreadViewState",
+      "method": "_loadOlder",
+      "name": "getMessages",
+      "line": 544,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/screens/conversation_thread_screen.dart",
+      "owner": "_ConversationThreadViewState",
+      "method": "_loadOlder",
+      "name": "messageDetailsBatch",
+      "line": 554,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_contact_privacy.dart",
+      "owner": "ChatContactPrivacy",
+      "method": "change",
+      "name": "isContactBlocked",
+      "line": 30,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_contact_privacy.dart",
+      "owner": "ChatContactPrivacy",
+      "method": "change",
+      "name": "blockContact",
+      "line": 61,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_forward_picker.dart",
+      "owner": "_ChatForwardPickerState",
+      "method": "_load",
+      "name": "getConversations",
+      "line": 33,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_media_composer.dart",
+      "owner": "_MediaComposerState",
+      "method": "_prepareFiles",
+      "name": "prepare",
+      "line": 246,
+      "receiver_type": "ChatMediaRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_media_composer.dart",
+      "owner": "_MediaComposerState",
+      "method": "_preview",
+      "name": "selectedBytes",
+      "line": 269,
+      "receiver_type": "ChatMediaRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_media_composer.dart",
+      "owner": "_MediaComposerState",
+      "method": "_editImage",
+      "name": "prepare",
+      "line": 346,
+      "receiver_type": "ChatMediaRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_message_attachments.dart",
+      "owner": "_AttachmentTileState",
+      "method": "_export",
+      "name": "download",
+      "line": 274,
+      "receiver_type": "ChatMediaRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_message_menu.dart",
+      "owner": "ChatMessageMenu",
+      "method": "_open",
+      "name": "messageDetails",
+      "line": 74,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_message_menu.dart",
+      "owner": "ChatMessageMenu",
+      "method": "_open",
+      "name": "pinMessage",
+      "line": 221,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_message_menu.dart",
+      "owner": "ChatMessageMenu",
+      "method": "_open",
+      "name": "forwardMessage",
+      "line": 236,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_message_menu.dart",
+      "owner": "ChatMessageMenu",
+      "method": "_open",
+      "name": "starMessage",
+      "line": 238,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_message_menu.dart",
+      "owner": "ChatMessageMenu",
+      "method": "_open",
+      "name": "reactToMessage",
+      "line": 246,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_message_menu.dart",
+      "owner": "ChatMessageMenu",
+      "method": "_open",
+      "name": "deleteMessage",
+      "line": 254,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_message_search.dart",
+      "owner": "_ChatMessageSearchState",
+      "method": "_search",
+      "name": "searchMessages",
+      "line": 58,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/chat_report_dialog.dart",
+      "owner": "_ChatReportDialogState",
+      "method": "_submit",
+      "name": "reportMessage",
+      "line": 50,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/messaging/presentation/widgets/college_direct_message_button.dart",
+      "owner": "_CollegeDirectMessageButtonState",
+      "method": "_open",
+      "name": "openCollegeConversation",
+      "line": 49,
+      "receiver_type": "ConversationRepository"
+    },
+    {
+      "path": "lib/features/onboarding/presentation/screens/academic_staff_screen.dart",
+      "owner": "_AcademicStaffScreenState",
+      "method": "_openProfile",
+      "name": "getFullProfessorProfile",
+      "line": 276,
+      "receiver_type": "ProfessorRepository"
+    },
+    {
+      "path": "lib/features/settings/presentation/screens/profile_editing_sections.dart",
+      "owner": "_ProfileEditingSections",
+      "method": "_uploadAvatar",
+      "name": "uploadAvatar",
+      "line": 113,
+      "receiver_type": "ProfileRepository"
+    },
+    {
+      "path": "lib/features/settings/presentation/screens/profile_editing_sections.dart",
+      "owner": "_ProfileEditingSections",
+      "method": "_uploadAvatar",
+      "name": "updateOwnProfile",
+      "line": 120,
+      "receiver_type": "ProfileRepository"
+    },
+    {
+      "path": "lib/features/settings/presentation/screens/profile_editing_sections.dart",
+      "owner": "_ProfileEditingSections",
+      "method": "_saveProfile",
+      "name": "updateOwnProfile",
+      "line": 165,
+      "receiver_type": "ProfileRepository"
+    }
+  ],
+  "source_hashes": {
+    "lib/features/academic/presentation/screens/course_grades_screen.dart": "4f2a41725b8064317506fc5ad9f4137b3673bd298b9d4c5a0fb3638b8cdaf062",
+    "lib/features/academic/presentation/screens/course_workspace_staff_attendance.dart": "257de33883efc35a142866d5a556f4c688f79e1c5d3a8c27d1dc34a0f2654eb7",
+    "lib/features/academic/presentation/screens/manage_tas_screen.dart": "91f002dca4f5e09086566f5f75cf079cd642993f62c8955385743856b083a904",
+    "lib/features/academic/presentation/screens/schedule_builder_screen.dart": "125b31150d7d0b6ba7e47f40ec62937ed46d143e2c974c8564de5bdeb52203cf",
+    "lib/features/academic/presentation/widgets/course_file_actions.dart": "b18ed3e69e083b9a553cc042848f99ac06b471c562ae4b8d6b622584c7343bad",
+    "lib/features/academic/presentation/widgets/course_file_upload_dialog.dart": "53dce011e1d66ad31b4ebea9c97cf9b26308eb36584a482a10925b62f08a3fd6",
+    "lib/features/auth/presentation/screens/forgot_password_screen.dart": "a470d3125f76846da8cd1ebaa807f96012d9dd36b2f642972eaf7e14c2684cde",
+    "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart": "55292a40c82a99ee524bc9359290c781573db0bf44e1866bb9b4921191a73a57",
+    "lib/features/enrollment/presentation/screens/registration_screen.dart": "07130c8f78fb6fd5acff544757b5378f4489b38c9115b41c531961f431cb993f",
+    "lib/features/feed/presentation/screens/create_post_screen.dart": "1ffd67f696c375041792b904f4cc222367c7434323cba60e0d9331521e55984a",
+    "lib/features/feed/presentation/screens/feed_comments.dart": "22a4c78b2fbca32b2cd2c1364ff3661e45ee9c88ec0ef8dd9243618bb549eb4f",
+    "lib/features/feed/presentation/screens/feed_post_options.dart": "9f9e81d0ba12e80e399f6775847a4251a2d077d8299fe8b1614c298a6fa2afba",
+    "lib/features/messaging/presentation/screens/college_people_picker.dart": "4d5126498a2f893fabf0cbcfa5c7785460ca33e03c79039a111cf53cf56c8fff",
+    "lib/features/messaging/presentation/screens/conversation_list_screen.dart": "954a1733fb1211dbadf65caf5a4dde35c9e77aeb14c4b24492db153b96028101",
+    "lib/features/messaging/presentation/screens/conversation_thread_screen.dart": "888e3b787bfa17d0cb67e9fc52ea41508a02428b540be882a53a3ee99a420d11",
+    "lib/features/messaging/presentation/widgets/chat_contact_privacy.dart": "707e74b5444e903ef8203f0dcb6435432060a164f04bf7925b2bb105af0fb16b",
+    "lib/features/messaging/presentation/widgets/chat_forward_picker.dart": "fc15773c340a0ab702dd3091e9715d824216c72c5096c66b35a892f05f9a6453",
+    "lib/features/messaging/presentation/widgets/chat_media_composer.dart": "a12c4138f96efc57bdbe21a6c131330ae2ba792440d4b737028a3f892562433b",
+    "lib/features/messaging/presentation/widgets/chat_message_attachments.dart": "311772b286fef17c24dd48bb52e1e383468594b45b6088a8850b2ca53c3c3c26",
+    "lib/features/messaging/presentation/widgets/chat_message_menu.dart": "23fc48ec7d774f20daacd762e0434d74547c5e3d6396cfb3e7a2ed7f67c67cdc",
+    "lib/features/messaging/presentation/widgets/chat_message_search.dart": "52afea77929d01b2be32a2eda468dc5f4f6e436840166cf10abb6c5568de2e2f",
+    "lib/features/messaging/presentation/widgets/chat_report_dialog.dart": "2f073c69f7a517f7707ce36ca3e3df059ed307afca51d4b0b48bdbc0bb15117e",
+    "lib/features/messaging/presentation/widgets/college_direct_message_button.dart": "72b615556d7d4ea6708ca3e8da5348a0a5d24528381bf59fd7693998d1d5b5b6",
+    "lib/features/onboarding/presentation/screens/academic_staff_screen.dart": "07e72b57c4d4dbe072c5981ef7f6e3218c09a2ef243be30ebbbd9660d9c8c446",
+    "lib/features/settings/presentation/screens/profile_editing_sections.dart": "5c0e88961da78d5b828a63789597ea7325fddf83aa7c7f0cb39387723610024a"
+  }
+}

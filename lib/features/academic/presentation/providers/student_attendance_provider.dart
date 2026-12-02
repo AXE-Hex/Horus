@@ -20,3 +20,18 @@ final studentAttendanceProvider = FutureProvider.autoDispose
             limit: attendancePageSize,
           );
     });
+
+final studentSessionAttendanceProvider = FutureProvider.autoDispose
+    .family<List<AttendanceSessionRecord>, AttendanceQuery>((ref, query) {
+      final auth = ref.watch(authControllerProvider);
+      if (!auth.isReady || !auth.hasPermission(RolePermission.viewAttendance)) {
+        return const [];
+      }
+      return ref
+          .watch(academicRepositoryProvider)
+          .getMyAttendanceSessionRecords(
+            courseId: query.courseId,
+            pageOffset: query.page * attendancePageSize,
+            pageSize: attendancePageSize,
+          );
+    });

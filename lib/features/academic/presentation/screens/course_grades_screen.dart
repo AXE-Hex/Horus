@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/data/models/s2_grade_workspace.dart';
@@ -12,16 +13,60 @@ import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
 
-class CourseGradesScreen extends ConsumerStatefulWidget {
+part 'course_grades_scope_dialog.dart';
+
+class CourseGradesScreen extends ConsumerWidget {
   const CourseGradesScreen({super.key, required this.courseId});
 
   final String courseId;
 
   @override
-  ConsumerState<CourseGradesScreen> createState() => _CourseGradesScreenState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final scope = ref.watch(authenticatedUiScopeProvider);
+    final actor = ref.watch(authControllerProvider);
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        if (scope.context != null)
+          ExcludeFocus(
+            excluding: !actor.isReady,
+            child: Offstage(
+              offstage: !actor.isReady,
+              child: _CourseGradesEditor(
+                key: ValueKey((scope, courseId)),
+                scope: scope,
+                courseId: courseId,
+              ),
+            ),
+          ),
+        if (!actor.isReady) const HorusLoadingState(),
+      ],
+    );
+  }
 }
 
-class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
+class _CourseGradesEditor extends ConsumerStatefulWidget {
+  const _CourseGradesEditor({
+    super.key,
+    required this.scope,
+    required this.courseId,
+  });
+
+  final AuthenticatedUiScope scope;
+  final String courseId;
+
+  @override
+  ConsumerState<_CourseGradesEditor> createState() =>
+      _CourseGradesScreenState();
+}
+
+class _CourseGradesScreenState extends ConsumerState<_CourseGradesEditor> {
+  bool get _scopeIsCurrent =>
+      mounted && ref.read(authenticatedUiScopeProvider) == widget.scope;
+
+  bool get _mayMutate =>
+      _scopeIsCurrent && ref.read(authControllerProvider).isReady;
+
   final Map<String, TextEditingController> _controllers = {};
   final Map<String, String?> _drafts = {};
   String? _selectedAttemptId;
@@ -67,6 +112,7 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
     S2GradeWorkspace workspace, {
     String? attemptId,
   }) async {
+    if (!_mayMutate) return false;
     final entries = <S2GradeMarkInput>[];
     for (final student in workspace.students) {
       if (attemptId != null && student.attemptId != attemptId) continue;
@@ -104,6 +150,7 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
       await ref
           .read(s2GradingRepositoryProvider)
           .saveMarkBatch(contextId: workspace.contextId, entries: entries);
+      if (!_scopeIsCurrent) return false;
       for (final entry in entries) {
         final key = _cellKey(entry.attemptId, entry.componentId);
         _drafts.remove(key);
@@ -121,7 +168,7 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
       _showMessage(t.course_workspace.s2_grades.server_error);
       return false;
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (_scopeIsCurrent) setState(() => _busy = false);
     }
   }
 
@@ -131,6 +178,7 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
     S2GradeComponent component,
     bool absent,
   ) async {
+    if (!_mayMutate) return;
     setState(() => _busy = true);
     try {
       final repository = ref.read(s2GradingRepositoryProvider);
@@ -147,20 +195,23 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
           componentId: component.id,
         );
       }
+      if (!_scopeIsCurrent) return;
       ref.invalidate(
         s2GradeWorkspaceProvider('${widget.courseId}|${workspace.semesterId}'),
       );
     } catch (_) {
       _showMessage(t.course_workspace.s2_grades.server_error);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (_scopeIsCurrent) setState(() => _busy = false);
     }
   }
 
   Future<void> _submit(S2GradeWorkspace workspace) async {
+    if (!_mayMutate || _busy || !workspace.canSubmit) return;
     final copy = t.course_workspace.s2_grades;
-    final confirmed = await showDialog<bool>(
+    final confirmed = await _showGradeDialog<bool>(
       context: context,
+      scope: widget.scope,
       builder: (context) => AlertDialog(
         title: Text(copy.submit),
         content: Text(copy.submit_confirm),
@@ -176,11 +227,13 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
         ],
       ),
     );
-    if (confirmed != true || !mounted) return;
+    if (confirmed != true || !_mayMutate || _busy) return;
     if (_drafts.isNotEmpty && !await _saveMarks(workspace)) return;
+    if (!_mayMutate) return;
     setState(() => _busy = true);
     try {
       await ref.read(s2GradingRepositoryProvider).submit(workspace.contextId);
+      if (!_scopeIsCurrent) return;
       _drafts.clear();
       ref.invalidate(
         s2GradeWorkspaceProvider('${widget.courseId}|${workspace.semesterId}'),
@@ -189,12 +242,12 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
     } catch (_) {
       _showMessage(copy.server_error);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (_scopeIsCurrent) setState(() => _busy = false);
     }
   }
 
   void _showMessage(String message) {
-    if (!mounted) return;
+    if (!mounted || !_scopeIsCurrent) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(SnackBar(content: Text(message)));
@@ -314,7 +367,7 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
       if (workspace.isLead) _structure(context, workspace, copy),
       _preview(context, workspace, copy),
       _desktopMarks(context, workspace, copy),
-      if (workspace.isLead && workspace.editable)
+      if (workspace.canSubmit)
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: FilledButton.icon(
@@ -373,7 +426,7 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
           ),
           copy,
         ),
-        if (workspace.isLead && workspace.editable)
+        if (workspace.canSubmit)
           FilledButton.icon(
             onPressed: _busy ? null : () => _submit(workspace),
             icon: const Icon(Icons.send_outlined),
@@ -842,139 +895,143 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
     final orderController = TextEditingController(
       text: '${component?.displayOrder ?? workspace.components.length}',
     );
-    var kind = component?.kind ?? 'STANDARD';
-    final result = await showDialog<bool>(
-      context: context,
-      builder: (context) => StatefulBuilder(
-        builder: (context, dialogSetState) => AlertDialog(
-          title: Text(
-            component == null
-                ? copy.add_component as String
-                : copy.update_component as String,
-          ),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TextField(
-                  controller: keyController,
-                  decoration: InputDecoration(
-                    labelText: copy.component_key as String,
-                  ),
-                ),
-                TextField(
-                  controller: enController,
-                  decoration: InputDecoration(
-                    labelText: copy.component_en as String,
-                  ),
-                ),
-                TextField(
-                  controller: arController,
-                  textDirection: TextDirection.rtl,
-                  decoration: InputDecoration(
-                    labelText: copy.component_ar as String,
-                  ),
-                ),
-                TextField(
-                  controller: maxController,
-                  keyboardType: const TextInputType.numberWithOptions(
-                    decimal: true,
-                  ),
-                  decoration: InputDecoration(
-                    labelText: copy.maximum as String,
-                  ),
-                ),
-                TextField(
-                  controller: orderController,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(labelText: copy.order as String),
-                ),
-                DropdownButtonFormField<String>(
-                  initialValue: kind,
-                  decoration: InputDecoration(labelText: copy.kind as String),
-                  items: [
-                    DropdownMenuItem(
-                      value: 'STANDARD',
-                      child: Text(copy.standard as String),
-                    ),
-                    DropdownMenuItem(
-                      value: 'FINAL_EXAM',
-                      child: Text(copy.final_exam as String),
-                    ),
-                  ],
-                  onChanged: (value) =>
-                      dialogSetState(() => kind = value ?? 'STANDARD'),
-                ),
-              ],
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: Text(copy.cancel as String),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(context, true),
-              child: Text(copy.save as String),
-            ),
-          ],
-        ),
-      ),
-    );
-    if (result != true || !mounted) {
-      keyController.dispose();
-      enController.dispose();
-      arController.dispose();
-      maxController.dispose();
-      orderController.dispose();
-      return;
-    }
-    final maximum = s2ParseCents(maxController.text);
-    final order = int.tryParse(orderController.text);
-    if (keyController.text.trim().isEmpty ||
-        enController.text.trim().isEmpty ||
-        arController.text.trim().isEmpty ||
-        maximum == null ||
-        maximum <= 0 ||
-        maximum > 10000 ||
-        order == null ||
-        order < 0) {
-      _showMessage(copy.invalid_number as String);
-      return;
-    }
-    setState(() => _busy = true);
     try {
-      final repository = ref.read(s2GradingRepositoryProvider);
-      if (component == null) {
-        await repository.createComponent(
-          contextId: workspace.contextId,
-          key: keyController.text.trim(),
-          labelEn: enController.text.trim(),
-          labelAr: arController.text.trim(),
-          kind: kind,
-          maximumCents: maximum,
-          displayOrder: order,
-        );
-      } else {
-        await repository.updateComponent(
-          contextId: workspace.contextId,
-          component: component,
-          key: keyController.text.trim(),
-          labelEn: enController.text.trim(),
-          labelAr: arController.text.trim(),
-          kind: kind,
-          maximumCents: maximum,
-          displayOrder: order,
-        );
-      }
-      ref.invalidate(
-        s2GradeWorkspaceProvider('${widget.courseId}|${workspace.semesterId}'),
+      var kind = component?.kind ?? 'STANDARD';
+      final result = await _showGradeDialog<bool>(
+        context: context,
+        scope: widget.scope,
+        builder: (context) => StatefulBuilder(
+          builder: (context, dialogSetState) => AlertDialog(
+            title: Text(
+              component == null
+                  ? copy.add_component as String
+                  : copy.update_component as String,
+            ),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextField(
+                    controller: keyController,
+                    decoration: InputDecoration(
+                      labelText: copy.component_key as String,
+                    ),
+                  ),
+                  TextField(
+                    controller: enController,
+                    decoration: InputDecoration(
+                      labelText: copy.component_en as String,
+                    ),
+                  ),
+                  TextField(
+                    controller: arController,
+                    textDirection: TextDirection.rtl,
+                    decoration: InputDecoration(
+                      labelText: copy.component_ar as String,
+                    ),
+                  ),
+                  TextField(
+                    controller: maxController,
+                    keyboardType: const TextInputType.numberWithOptions(
+                      decimal: true,
+                    ),
+                    decoration: InputDecoration(
+                      labelText: copy.maximum as String,
+                    ),
+                  ),
+                  TextField(
+                    controller: orderController,
+                    keyboardType: TextInputType.number,
+                    decoration: InputDecoration(
+                      labelText: copy.order as String,
+                    ),
+                  ),
+                  DropdownButtonFormField<String>(
+                    initialValue: kind,
+                    decoration: InputDecoration(labelText: copy.kind as String),
+                    items: [
+                      DropdownMenuItem(
+                        value: 'STANDARD',
+                        child: Text(copy.standard as String),
+                      ),
+                      DropdownMenuItem(
+                        value: 'FINAL_EXAM',
+                        child: Text(copy.final_exam as String),
+                      ),
+                    ],
+                    onChanged: (value) =>
+                        dialogSetState(() => kind = value ?? 'STANDARD'),
+                  ),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: Text(copy.cancel as String),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(copy.save as String),
+              ),
+            ],
+          ),
+        ),
       );
-      _showMessage(copy.structure_saved as String);
-    } catch (_) {
-      _showMessage(copy.server_error as String);
+      if (result != true || !_mayMutate) {
+        return;
+      }
+      final maximum = s2ParseCents(maxController.text);
+      final order = int.tryParse(orderController.text);
+      if (keyController.text.trim().isEmpty ||
+          enController.text.trim().isEmpty ||
+          arController.text.trim().isEmpty ||
+          maximum == null ||
+          maximum <= 0 ||
+          maximum > 10000 ||
+          order == null ||
+          order < 0) {
+        _showMessage(copy.invalid_number as String);
+        return;
+      }
+      setState(() => _busy = true);
+      try {
+        final repository = ref.read(s2GradingRepositoryProvider);
+        if (component == null) {
+          await repository.createComponent(
+            contextId: workspace.contextId,
+            key: keyController.text.trim(),
+            labelEn: enController.text.trim(),
+            labelAr: arController.text.trim(),
+            kind: kind,
+            maximumCents: maximum,
+            displayOrder: order,
+          );
+        } else {
+          await repository.updateComponent(
+            contextId: workspace.contextId,
+            component: component,
+            key: keyController.text.trim(),
+            labelEn: enController.text.trim(),
+            labelAr: arController.text.trim(),
+            kind: kind,
+            maximumCents: maximum,
+            displayOrder: order,
+          );
+        }
+        if (!_scopeIsCurrent) return;
+        ref.invalidate(
+          s2GradeWorkspaceProvider(
+            '${widget.courseId}|${workspace.semesterId}',
+          ),
+        );
+        _showMessage(copy.structure_saved as String);
+      } catch (_) {
+        _showMessage(copy.server_error as String);
+      } finally {
+        if (_scopeIsCurrent) setState(() => _busy = false);
+      }
     } finally {
-      if (mounted) setState(() => _busy = false);
       keyController.dispose();
       enController.dispose();
       arController.dispose();
@@ -988,8 +1045,9 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
     S2GradeComponent component,
     dynamic copy,
   ) async {
-    final confirmed = await showDialog<bool>(
+    final confirmed = await _showGradeDialog<bool>(
       context: context,
+      scope: widget.scope,
       builder: (context) => AlertDialog(
         title: Text(copy.delete_component as String),
         content: Text(_componentName(component)),
@@ -1005,19 +1063,20 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
         ],
       ),
     );
-    if (confirmed != true || !mounted) return;
+    if (confirmed != true || !_mayMutate) return;
     setState(() => _busy = true);
     try {
       await ref
           .read(s2GradingRepositoryProvider)
           .deleteComponent(workspace.contextId, component.id);
+      if (!_scopeIsCurrent) return;
       ref.invalidate(
         s2GradeWorkspaceProvider('${widget.courseId}|${workspace.semesterId}'),
       );
     } catch (_) {
       _showMessage(copy.server_error as String);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (_scopeIsCurrent) setState(() => _busy = false);
     }
   }
 
@@ -1028,8 +1087,9 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
     dynamic copy,
   ) async {
     final selected = component.taGrants.map((grant) => grant.taId).toSet();
-    final result = await showDialog<Set<String>>(
+    final result = await _showGradeDialog<Set<String>>(
       context: context,
+      scope: widget.scope,
       builder: (context) => StatefulBuilder(
         builder: (context, dialogSetState) => AlertDialog(
           title: Text(copy.manage_ta_access as String),
@@ -1073,7 +1133,7 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
         ),
       ),
     );
-    if (result == null || !mounted) return;
+    if (result == null || !_mayMutate) return;
     setState(() => _busy = true);
     try {
       await ref
@@ -1083,6 +1143,7 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
             componentId: component.id,
             taIds: result.toList(growable: false),
           );
+      if (!_scopeIsCurrent) return;
       ref.invalidate(
         s2GradeWorkspaceProvider('${widget.courseId}|${workspace.semesterId}'),
       );
@@ -1090,7 +1151,7 @@ class _CourseGradesScreenState extends ConsumerState<CourseGradesScreen> {
     } catch (_) {
       _showMessage(copy.server_error as String);
     } finally {
-      if (mounted) setState(() => _busy = false);
+      if (_scopeIsCurrent) setState(() => _busy = false);
     }
   }
 

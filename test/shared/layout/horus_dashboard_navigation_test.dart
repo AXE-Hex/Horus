@@ -37,7 +37,7 @@ void main() {
       expect(children.map((e) => e.route), contains('/registration'));
       expect(children.map((e) => e.route), isNot(contains('/courses')));
       expect(children.map((e) => e.route), isNot(contains('/schedule')));
-      expect(dashboardDestinations(const AuthState()), isEmpty);
+      expect(dashboardDestinations(AuthState()), isEmpty);
     },
   );
   for (final direction in [TextDirection.ltr, TextDirection.rtl]) {

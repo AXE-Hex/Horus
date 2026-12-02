@@ -1,3 +1,4 @@
+import 'package:horus/shared/widgets/horus_brand_logo.dart';
 import 'package:flutter/material.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_colors.dart';
@@ -139,15 +140,7 @@ class HorusAuthLayout extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.huge),
-            child: Image.asset(
-              theme.brightness == Brightness.dark
-                  ? 'assets/images/Logo_dark.png'
-                  : 'assets/images/Logo_light.png',
-              width: 136,
-              height: 64,
-              fit: BoxFit.contain,
-              semanticLabel: t.ui.welcome.horus_university_egypt,
-            ),
+            child: HorusBrandLogo(width: 136, height: 64),
           ),
           if (onBack != null)
             PositionedDirectional(

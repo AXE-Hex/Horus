@@ -71,7 +71,7 @@ void main() {
         ],
       );
       addTearDown(container.dispose);
-      final query = profileDirectoryProvider(const ProfileDirectoryFilter());
+      final query = profileDirectoryProvider(ProfileDirectoryFilter());
       final subscription = container.listen(query, (_, _) {});
       addTearDown(subscription.close);
       expect(
@@ -88,6 +88,55 @@ void main() {
       auth.change(_member('second').copyWith(permissionCodes: {}));
       expect(await container.read(query.future), isEmpty);
       expect(reads, 2);
+    },
+  );
+  test(
+    'mutating caller role selection cannot change or duplicate a cached directory query',
+    () async {
+      var reads = 0;
+      final requestedRoles = <String?>[];
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-key',
+        httpClient: MockClient((request) async {
+          reads++;
+          requestedRoles.add(request.url.queryParameters['role_codes']);
+          return http.Response(
+            '[]',
+            200,
+            request: request,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      );
+      addTearDown(client.dispose);
+      final container = ProviderContainer(
+        overrides: [
+          supabaseClientProvider.overrideWithValue(client),
+          authControllerProvider.overrideWith(_DirectoryAuth.new),
+        ],
+      );
+      addTearDown(container.dispose);
+      final selectedRoles = {UserRole.professor};
+      final originalFilter = ProfileDirectoryFilter(roles: selectedRoles);
+      await container.read(profileDirectoryProvider(originalFilter).future);
+      selectedRoles.add(UserRole.student);
+      await container.read(
+        profileDirectoryProvider(
+          ProfileDirectoryFilter(roles: {UserRole.professor}),
+        ).future,
+      );
+      expect(
+        reads,
+        1,
+        reason: 'The original family key must retain its identity.',
+      );
+      await container.read(profileDirectoryProvider(originalFilter).future);
+      expect(requestedRoles, ['ov.{"professor"}']);
+      expect(
+        () => originalFilter.roles!.add(UserRole.student),
+        throwsUnsupportedError,
+      );
     },
   );
 }

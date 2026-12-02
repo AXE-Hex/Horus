@@ -5,7 +5,7 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/router/route_guard.dart';
 import 'package:horus/features/messaging/presentation/widgets/chat_presentation.dart';
 
-enum _AccountAction { security, sessions, signOut }
+enum _AccountAction { profile, signOut }
 
 /// The account's only sidebar entry; controls are rechecked after menu dismissal.
 class HorusSidebarAccount extends ConsumerWidget {
@@ -22,42 +22,6 @@ class HorusSidebarAccount extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authControllerProvider);
     final name = auth.profile?.fullName ?? t.extracted.user;
-    final menu = PopupMenuButton<_AccountAction>(
-      tooltip: t.navigation.account,
-      icon: const Icon(Icons.more_horiz),
-      onSelected: (action) async {
-        if (!identical(ref.read(authControllerProvider), auth)) return;
-        if (action == _AccountAction.signOut) {
-          await ref.read(authControllerProvider.notifier).signOut();
-          return;
-        }
-        final route = switch (action) {
-          _AccountAction.security => '/biometrics',
-          _AccountAction.sessions => '/sessions',
-          _AccountAction.signOut => throw StateError(
-            'Sign-out handled separately',
-          ),
-        };
-        if (canAccessRouteForState(route, auth)) onNavigate(route);
-      },
-      itemBuilder: (_) => [
-        if (canAccessRouteForState('/biometrics', auth))
-          PopupMenuItem(
-            value: _AccountAction.security,
-            child: Text(t.students.security),
-          ),
-        if (canAccessRouteForState('/sessions', auth))
-          PopupMenuItem(
-            value: _AccountAction.sessions,
-            child: Text(t.shared.sessions_title),
-          ),
-        if (auth.isAuthenticated)
-          PopupMenuItem(
-            value: _AccountAction.signOut,
-            child: Text(t.extracted.log_out),
-          ),
-      ],
-    );
     final identity = Tooltip(
       message: t.navigation.view_profile,
       child: Semantics(
@@ -67,7 +31,7 @@ class HorusSidebarAccount extends ConsumerWidget {
         child: InkWell(
           key: const ValueKey('sidebar-profile'),
           borderRadius: BorderRadius.circular(12),
-          onTap: () => onNavigate('/profile'),
+
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Row(
@@ -103,14 +67,29 @@ class HorusSidebarAccount extends ConsumerWidget {
         ),
       ),
     );
-    return expanded
-        ? Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              identity,
-              Align(alignment: AlignmentDirectional.centerEnd, child: menu),
-            ],
-          )
-        : Column(mainAxisSize: MainAxisSize.min, children: [identity, menu]);
+    return PopupMenuButton<_AccountAction>(
+      tooltip: t.navigation.account,
+      position: PopupMenuPosition.over,
+      offset: const Offset(0, -112),
+      onSelected: (action) async {
+        if (!identical(ref.read(authControllerProvider), auth)) return;
+        if (action == _AccountAction.signOut) {
+          await ref.read(authControllerProvider.notifier).signOut();
+        } else if (canAccessRouteForState('/profile', auth)) {
+          onNavigate('/profile');
+        }
+      },
+      itemBuilder: (_) => [
+        PopupMenuItem(
+          value: _AccountAction.profile,
+          child: Text(t.navigation.view_profile),
+        ),
+        PopupMenuItem(
+          value: _AccountAction.signOut,
+          child: Text(t.extracted.log_out),
+        ),
+      ],
+      child: identity,
+    );
   }
 }

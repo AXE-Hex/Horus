@@ -1,4 +1,5 @@
-import 'package:horus/features/academic/presentation/widgets/course_material_audience_folders.dart';
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
+import 'package:horus/features/academic/presentation/providers/staff_attendance_provider.dart';
 import 'package:horus/features/academic/presentation/providers/professor_provider.dart';
 import 'package:horus/core/i18n/schedule_labels.dart';
 import 'package:flutter/material.dart';
@@ -6,18 +7,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' hide TextDirection;
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/presentation/providers/course_workspace_provider.dart';
 import 'package:horus/features/academic/presentation/screens/course_grades_screen.dart';
 import 'package:horus/features/academic/presentation/providers/student_attendance_provider.dart';
+import 'package:horus/features/academic/presentation/widgets/student_session_attendance.dart';
+import 'package:horus/features/academic/data/repositories/staff_attendance_repository.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_upload_dialog.dart';
+import 'package:horus/features/academic/presentation/widgets/course_material_audience_folders.dart';
+import 'package:horus/features/academic/presentation/course_file_size_format.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
 import 'package:horus/features/academic/domain/course.dart';
+import 'package:horus/features/messaging/presentation/widgets/college_direct_message_button.dart';
 import 'package:horus/features/shared/data/models/shared_records.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/utils/directional_icons.dart';
+import 'package:horus/shared/utils/content_direction.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/horus_feature_banner.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
@@ -25,6 +33,7 @@ import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
 
 part 'course_workspace_navigation.dart';
+part 'course_workspace_staff_attendance.dart';
 
 enum CourseWorkspaceSection {
   overview,
@@ -66,6 +75,25 @@ extension CourseWorkspaceSectionX on CourseWorkspaceSection {
 
   static bool contains(String? value) =>
       CourseWorkspaceSection.values.any((section) => section.path == value);
+
+  /// Present each functional course operation once. Server-side course access
+  /// and grading delegation still determine which records can be used.
+  static List<CourseWorkspaceSection> visibleFor(AuthState auth) => [
+    CourseWorkspaceSection.overview,
+    CourseWorkspaceSection.posts,
+    CourseWorkspaceSection.materials,
+    if (auth.hasPermission(RolePermission.enrollCourses) ||
+        auth.hasPermission(RolePermission.manageAttendance))
+      CourseWorkspaceSection.attendance,
+    if (auth.hasPermission(RolePermission.manageGrades) ||
+        auth.hasPermission(RolePermission.manageAttendance))
+      CourseWorkspaceSection.grades,
+    CourseWorkspaceSection.schedule,
+    CourseWorkspaceSection.exams,
+    if (auth.profile?.roles.contains(UserRole.professor) == true &&
+        auth.hasPermission(RolePermission.manageTAs))
+      CourseWorkspaceSection.people,
+  ];
 }
 
 class CourseWorkspaceScreen extends ConsumerWidget {
@@ -145,45 +173,57 @@ class _CourseWorkspaceContent extends ConsumerWidget {
   final ValueChanged<CourseWorkspaceSection> onSectionSelected;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => HorusPageScaffold(
-    maxContentWidth: double.infinity,
-    applyPagePadding: false,
-    appBar: AppBar(
-      leading: _BackButton(onPressed: onBack),
-      title: Builder(
-        builder: (context) {
-          final isArabic = t.$meta.locale.languageCode == 'ar';
-          final name = isArabic && course.nameAr?.trim().isNotEmpty == true
-              ? course.nameAr!
-              : course.name;
-          return Semantics(
-            header: true,
-            label: '${course.code}, $name, ${section.label(context)}',
-            child: Text(
-              '${course.code} · $name',
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          );
-        },
+  Widget build(BuildContext context, WidgetRef ref) {
+    final availableSections = CourseWorkspaceSectionX.visibleFor(
+      ref.watch(authControllerProvider),
+    );
+    return HorusPageScaffold(
+      maxContentWidth: double.infinity,
+      applyPagePadding: false,
+      appBar: AppBar(
+        leading: _BackButton(onPressed: onBack),
+        title: Builder(
+          builder: (context) {
+            final isArabic = t.$meta.locale.languageCode == 'ar';
+            final name = isArabic && course.nameAr?.trim().isNotEmpty == true
+                ? course.nameAr!
+                : course.name;
+            return Semantics(
+              header: true,
+              label: '${course.code}, $name, ${section.label(context)}',
+              child: Text(
+                '${course.code} · $name',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+            );
+          },
+        ),
       ),
-    ),
-    body: Column(
-      children: [
-        _CourseSectionNavigation(
-          section: section,
-          onSelected: onSectionSelected,
-          expanded: false,
-        ),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.all(AppSpacing.xl),
-            child: _sectionBody(context),
+      body: Column(
+        children: [
+          _CourseSectionNavigation(
+            section: section,
+            visibleSections: availableSections,
+            onSelected: onSectionSelected,
+            expanded: false,
           ),
-        ),
-      ],
-    ),
-  );
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.xl),
+              child: availableSections.contains(section)
+                  ? _sectionBody(context)
+                  : HorusEmptyState(
+                      icon: Icons.lock_outline,
+                      title: section.label(context),
+                      subtitle: t.course_workspace.not_available,
+                    ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 
   Widget _sectionBody(BuildContext context) => switch (section) {
     CourseWorkspaceSection.overview => _CourseOverview(course: course),
@@ -245,6 +285,13 @@ class _CourseOverview extends ConsumerWidget {
                 const SizedBox(height: AppSpacing.lg),
                 Text(
                   course.description!,
+                  textDirection: contentDirection(
+                    course.description!,
+                    Directionality.of(context),
+                  ),
+                  textAlign: Directionality.of(context) == TextDirection.rtl
+                      ? TextAlign.right
+                      : TextAlign.left,
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
               ],
@@ -262,8 +309,8 @@ class _CourseOverview extends ConsumerWidget {
               if (meetings.isEmpty) return const SizedBox.shrink();
               final first = meetings.first;
               final labels = [
-                first['section_name'],
-                first['sub_section_name'],
+                first.sectionName,
+                first.subSectionName,
               ].whereType<String>().where((value) => value.isNotEmpty).toList();
               if (labels.isEmpty) return const SizedBox.shrink();
               return Padding(
@@ -422,6 +469,10 @@ class _MaterialRow extends StatelessWidget {
     final title = isArabic && record.titleAr?.trim().isNotEmpty == true
         ? record.titleAr!
         : record.title;
+    final date = DateFormat.yMMMd(
+      Localizations.localeOf(context).toLanguageTag(),
+    ).format(record.createdAt.toLocal());
+    final fileSize = formatCourseFileSize(record.fileSizeBytes);
     return HorusCard(
       child: Row(
         children: [
@@ -437,7 +488,7 @@ class _MaterialRow extends StatelessWidget {
                 Text(title, style: Theme.of(context).textTheme.titleSmall),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  '${record.sizeLabel} · ${DateFormat.yMMMd(Localizations.localeOf(context).toLanguageTag()).format(record.createdAt.toLocal())}',
+                  fileSize == null ? date : '$fileSize · $date',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                     color: Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
@@ -446,7 +497,12 @@ class _MaterialRow extends StatelessWidget {
             ),
           ),
           if (record.courseId != null)
-            CourseFileActions(courseId: record.courseId!, fileId: record.id),
+            CourseFileActions(
+              courseId: record.courseId!,
+              fileId: record.id,
+              fileType: record.fileType,
+              title: title,
+            ),
         ],
       ),
     );
@@ -464,12 +520,21 @@ class _CourseAttendance extends ConsumerStatefulWidget {
 
 class _CourseAttendanceState extends ConsumerState<_CourseAttendance> {
   int _page = 0;
+  bool _scheduled = false;
 
   @override
   Widget build(BuildContext context) {
-    if (!ref
-        .watch(authControllerProvider)
-        .hasPermission(RolePermission.enrollCourses)) {
+    final auth = ref.watch(authControllerProvider);
+    if (auth.hasPermission(RolePermission.manageAttendance)) {
+      return _StaffCourseAttendance(
+        key: ValueKey((
+          ref.watch(authenticatedUiScopeProvider),
+          widget.courseId,
+        )),
+        courseId: widget.courseId,
+      );
+    }
+    if (!auth.hasPermission(RolePermission.enrollCourses)) {
       return HorusEmptyState(
         icon: Icons.event_available_outlined,
         title: t.course_workspace.attendance,
@@ -478,6 +543,33 @@ class _CourseAttendanceState extends ConsumerState<_CourseAttendance> {
     }
     final user = ref.watch(authControllerProvider).user;
     if (user == null) return const SizedBox.shrink();
+    if (auth.hasPermission(RolePermission.viewAttendance)) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AttendanceModePicker(
+            scheduled: _scheduled,
+            onChanged: (value) => setState(() => _scheduled = value),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          Expanded(
+            child: _scheduled
+                ? StudentSessionAttendanceList(
+                    key: ValueKey((
+                      ref.watch(authenticatedUiScopeProvider),
+                      widget.courseId,
+                    )),
+                    courseId: widget.courseId,
+                  )
+                : _courseDayRecords(context),
+          ),
+        ],
+      );
+    }
+    return _courseDayRecords(context);
+  }
+
+  Widget _courseDayRecords(BuildContext context) {
     final records = ref.watch(
       studentAttendanceProvider((page: _page, courseId: widget.courseId)),
     );
@@ -631,19 +723,18 @@ class _CourseSchedule extends ConsumerWidget {
               separatorBuilder: (_, _) => const SizedBox(height: AppSpacing.sm),
               itemBuilder: (context, index) {
                 final item = items[index];
-                final room = [item['room'], item['building']]
+                final room = [item.room, item.building]
                     .whereType<String>()
                     .where((value) => value.isNotEmpty)
                     .join(' · ');
-                final section = [item['section_name'], item['sub_section_name']]
+                final section = [item.sectionName, item.subSectionName]
                     .whereType<String>()
                     .where((value) => value.isNotEmpty)
                     .join(' · ');
-                final staff =
-                    [item['professor_name'], item['teaching_assistant_name']]
-                        .whereType<String>()
-                        .where((value) => value.isNotEmpty)
-                        .join(' · ');
+                final staff = [item.professorName, item.teachingAssistantName]
+                    .whereType<String>()
+                    .where((value) => value.isNotEmpty)
+                    .join(' · ');
                 final details = [
                   room,
                   section,
@@ -654,7 +745,7 @@ class _CourseSchedule extends ConsumerWidget {
                     contentPadding: EdgeInsets.zero,
                     leading: const Icon(Icons.schedule_outlined),
                     title: Text(
-                      '${scheduleDayLabel(item['day'])} · ${_formatTime(context, item['start_time'])}–${_formatTime(context, item['end_time'])}',
+                      '${scheduleDayLabel(item.day.name)} · ${_formatTime(context, item.startTime)}–${_formatTime(context, item.endTime)}',
                     ),
                     subtitle: details.isEmpty ? null : Text(details),
                   ),
@@ -686,9 +777,10 @@ class _CoursePeople extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final auth = ref.watch(authControllerProvider);
-    final canManageGroups = auth.hasPermission(RolePermission.manageGroups);
-    final canManageTAs = auth.hasPermission(RolePermission.manageTAs);
-    if (!canManageGroups && !canManageTAs) {
+    final canManageTAs =
+        auth.profile?.roles.contains(UserRole.professor) == true &&
+        auth.hasPermission(RolePermission.manageTAs);
+    if (!canManageTAs) {
       return HorusEmptyState(
         icon: Icons.people_outline,
         title: t.course_workspace.people,
@@ -709,20 +801,6 @@ class _CoursePeople extends ConsumerWidget {
             )
           : ListView(
               children: [
-                if (canManageGroups)
-                  HorusCard(
-                    onTap: () => context.push('/manage-groups', extra: value),
-                    child: ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.groups_outlined),
-                      title: Text(t.professor.stats.groups),
-                      trailing: Icon(
-                        directionalChevron(context, forward: true),
-                      ),
-                    ),
-                  ),
-                if (canManageGroups && canManageTAs)
-                  const SizedBox(height: AppSpacing.md),
                 if (canManageTAs)
                   HorusCard(
                     onTap: () => context.push(

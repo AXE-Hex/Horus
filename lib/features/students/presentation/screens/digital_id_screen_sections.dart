@@ -2,6 +2,7 @@ part of 'digital_id_screen.dart';
 
 extension _DigitalIDScreenSections on _DigitalIDScreenState {
   Widget _buildThemeSelector(bool isArabic) {
+    final colors = Theme.of(context).colorScheme;
     final selectedCollegeId = _overrideCollegeId ?? _identityData['college'];
     final selectedCollege = _collegesData.firstWhere(
       (c) => c['id'] == selectedCollegeId,
@@ -33,15 +34,13 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                   padding: const EdgeInsets.symmetric(horizontal: 20),
                   decoration: BoxDecoration(
                     color: isSelected
-                        ? HorusSemanticColors.of(
-                            context,
-                          ).info.withValues(alpha: 0.2)
-                        : AppColors.white.withValues(alpha: 0.05),
+                        ? colors.primaryContainer
+                        : colors.surface,
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(
                       color: isSelected
-                          ? HorusSemanticColors.of(context).info
-                          : AppColors.white.withValues(alpha: 0.1),
+                          ? colors.primary
+                          : colors.outlineVariant,
                       width: 1.5,
                     ),
                     boxShadow: isSelected
@@ -61,8 +60,8 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                       Icon(
                         college['icon'] as IconData,
                         color: isSelected
-                            ? AppColors.white
-                            : AppColors.onMedia38,
+                            ? colors.onPrimaryContainer
+                            : colors.onSurface,
                         size: 18,
                       ),
                       const SizedBox(width: 10),
@@ -76,8 +75,8 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                                     : GoogleFonts.outfit())
                                 .copyWith(
                                   color: isSelected
-                                      ? AppColors.white
-                                      : AppColors.onMedia38,
+                                      ? colors.onPrimaryContainer
+                                      : colors.onSurface,
                                   fontWeight: isSelected
                                       ? FontWeight.w900
                                       : FontWeight.w600,
@@ -102,6 +101,7 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
     Map<String, dynamic> selectedCollege,
     dynamic selectedCollegeId,
   ) {
+    final colors = Theme.of(context).colorScheme;
     return AnimatedSwitcher(
       duration: const Duration(milliseconds: 300),
       child: SizedBox(
@@ -126,14 +126,10 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                 curve: Curves.easeOutQuint,
                 padding: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
-                  color: isSelected
-                      ? AppColors.white.withValues(alpha: 0.1)
-                      : AppColors.transparent,
+                  color: isSelected ? colors.primaryContainer : colors.surface,
                   borderRadius: BorderRadius.circular(15),
                   border: Border.all(
-                    color: isSelected
-                        ? AppColors.white.withValues(alpha: 0.3)
-                        : AppColors.white.withValues(alpha: 0.05),
+                    color: isSelected ? colors.primary : colors.outlineVariant,
                   ),
                 ),
                 child: Center(
@@ -147,8 +143,8 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
                                 : GoogleFonts.outfit())
                             .copyWith(
                               color: isSelected
-                                  ? AppColors.white
-                                  : AppColors.onMedia24,
+                                  ? colors.onPrimaryContainer
+                                  : colors.onSurface,
                               fontSize: 12,
                               fontWeight: isSelected
                                   ? FontWeight.bold
@@ -165,12 +161,13 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
   }
 
   Widget _buildSecurityStatus(bool isArabic) {
+    final colors = Theme.of(context).colorScheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
       decoration: BoxDecoration(
-        color: AppColors.white.withValues(alpha: 0.05),
+        color: colors.surface,
         borderRadius: BorderRadius.circular(50),
-        border: Border.all(color: AppColors.white.withValues(alpha: 0.1)),
+        border: Border.all(color: colors.outlineVariant),
         boxShadow: [
           BoxShadow(
             color: HorusSemanticColors.of(
@@ -212,7 +209,7 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
               t.students.identity_active_secure,
               style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.outfit())
                   .copyWith(
-                    color: AppColors.white,
+                    color: colors.onSurface,
                     fontSize: 12,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 2.0,
@@ -231,41 +228,54 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
   }
 
   Widget _buildActionGrid(BuildContext context, bool isArabic) {
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: 2,
-      mainAxisSpacing: 16,
-      crossAxisSpacing: 16,
-      childAspectRatio: MediaQuery.textScalerOf(context).scale(13) > 13
-          ? 0.8
-          : 1.6,
-      children: [
-        _buildActionCard(
-          LucideIcons.nfc,
-          t.students.nfc_pass,
-          HorusSemanticColors.of(context).info,
-          isArabic,
-        ),
-        _buildActionCard(
-          LucideIcons.download,
-          t.students.offline_copy,
-          AppColors.gold500,
-          isArabic,
-        ),
-        _buildActionCard(
-          LucideIcons.history,
-          t.students.access_logs,
-          HorusSemanticColors.of(context).warning,
-          isArabic,
-        ),
-        _buildActionCard(
-          LucideIcons.settings,
-          t.students.settings,
-          HorusSemanticColors.of(context).info,
-          isArabic,
-        ),
-      ],
+    const gap = 16.0;
+    final textScale = MediaQuery.textScalerOf(context).scale(13) / 13;
+    final cards = [
+      _buildActionCard(
+        LucideIcons.nfc,
+        t.students.nfc_pass,
+        HorusSemanticColors.of(context).info,
+        isArabic,
+      ),
+      _buildActionCard(
+        LucideIcons.download,
+        t.students.offline_copy,
+        AppColors.gold500,
+        isArabic,
+      ),
+      _buildActionCard(
+        LucideIcons.history,
+        t.students.access_logs,
+        HorusSemanticColors.of(context).warning,
+        isArabic,
+      ),
+      _buildActionCard(
+        LucideIcons.settings,
+        t.students.settings,
+        HorusSemanticColors.of(context).info,
+        isArabic,
+      ),
+    ];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final twoColumns = constraints.maxWidth >= 2 * 120 * textScale + gap;
+        final width = twoColumns
+            ? (constraints.maxWidth - gap) / 2
+            : constraints.maxWidth;
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (final card in cards)
+              ConstrainedBox(
+                constraints: BoxConstraints.tightFor(
+                  width: width,
+                ).copyWith(minHeight: twoColumns ? width / 1.6 : 96),
+                child: card,
+              ),
+          ],
+        );
+      },
     ).animate().fadeIn(delay: 400.ms).slideY(begin: 0.2, end: 0);
   }
 
@@ -285,15 +295,17 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
         colors: [color.withValues(alpha: 0.1), AppColors.transparent],
       ),
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Icon(icon, color: color, size: 28),
           const SizedBox(height: 12),
           Text(
             label,
+            textAlign: TextAlign.center,
             style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.outfit())
                 .copyWith(
-                  color: AppColors.white,
+                  color: Theme.of(context).colorScheme.onSurface,
                   fontSize: 13,
                   fontWeight: FontWeight.w600,
                 ),
@@ -309,56 +321,50 @@ extension _DigitalIDScreenSections on _DigitalIDScreenState {
 
   void _showShareDialog(BuildContext context) {
     final isArabic = t.$meta.locale.languageCode == 'ar';
-    showModalBottomSheet(
+    showModalBottomSheet<void>(
       context: context,
-      backgroundColor: AppColors.transparent,
-      builder: (context) => GlassContainer(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: AppColors.white.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(2),
+      builder: (context) => SafeArea(
+        top: false,
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(24, 8, 24, 32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                t.students.share_identity,
+                textAlign: TextAlign.center,
+                style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.outfit())
+                    .copyWith(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Theme.of(context).colorScheme.onSurface,
+                    ),
               ),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              t.students.share_identity,
-              style: (isArabic ? GoogleFonts.tajawal() : GoogleFonts.outfit())
-                  .copyWith(
-                    fontSize: 22,
-                    fontWeight: FontWeight.bold,
-                    color: AppColors.white,
+              const SizedBox(height: 24),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 24,
+                runSpacing: 16,
+                children: [
+                  _ShareOption(
+                    icon: LucideIcons.download,
+                    label: t.students.download,
+                    color: HorusSemanticColors.of(context).info,
                   ),
-            ),
-            const SizedBox(height: 40),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                _ShareOption(
-                  icon: LucideIcons.download,
-                  label: t.students.download,
-                  color: HorusSemanticColors.of(context).info,
-                ),
-                _ShareOption(
-                  icon: LucideIcons.copy,
-                  label: t.students.copy,
-                  color: HorusSemanticColors.of(context).warning,
-                ),
-                _ShareOption(
-                  icon: LucideIcons.send,
-                  label: t.students.send,
-                  color: HorusSemanticColors.of(context).success,
-                ),
-              ],
-            ),
-            const SizedBox(height: 20),
-          ],
+                  _ShareOption(
+                    icon: LucideIcons.copy,
+                    label: t.students.copy,
+                    color: HorusSemanticColors.of(context).warning,
+                  ),
+                  _ShareOption(
+                    icon: LucideIcons.send,
+                    label: t.students.send,
+                    color: HorusSemanticColors.of(context).success,
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

@@ -6,6 +6,6 @@ import 'package:horus/features/academic/data/repositories/academic_repository.da
 final actionPlanProvider =
     FutureProvider.family<List<ActionPlanItemRecord>, String>((ref, studentId) {
       final auth = ref.watch(authControllerProvider);
-      if (!auth.isReady) return const [];
+      if (!auth.isReady || auth.user?.id != studentId) return const [];
       return ref.watch(academicRepositoryProvider).getActionPlan(studentId);
     });

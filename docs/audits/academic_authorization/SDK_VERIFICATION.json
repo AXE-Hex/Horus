@@ -1,0 +1,80 @@
+[
+  {
+    "check": "format",
+    "command": [
+      "dart",
+      "format",
+      "--output=none",
+      "--set-exit-if-changed",
+      "lib",
+      "test",
+      "integration_test",
+      "tool"
+    ],
+    "exit_code": 0,
+    "seconds": 2.42,
+    "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/sdk-prerequisite/format-verified.log"
+  },
+  {
+    "check": "analysis",
+    "command": [
+      "flutter",
+      "analyze",
+      "--no-pub"
+    ],
+    "exit_code": 0,
+    "seconds": 5.28,
+    "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/sdk-prerequisite/analysis-verified.log"
+  },
+  {
+    "check": "lint",
+    "command": [
+      "dart",
+      "run",
+      "custom_lint"
+    ],
+    "exit_code": 0,
+    "seconds": 0.64,
+    "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/sdk-prerequisite/lint-verified.log"
+  },
+  {
+    "check": "full",
+    "command": [
+      "flutter",
+      "test",
+      "--no-pub",
+      "--reporter",
+      "expanded"
+    ],
+    "exit_code": 0,
+    "seconds": 225.49,
+    "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/sdk-prerequisite/full-verified.log"
+  },
+  {
+    "check": "web",
+    "command": [
+      "flutter",
+      "build",
+      "web",
+      "--no-pub",
+      "--dart-define-from-file=/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-preauth-modernization-2026-11-03/client.json"
+    ],
+    "exit_code": 0,
+    "seconds": 77.6,
+    "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/sdk-prerequisite/web-verified.log"
+  },
+  {
+    "check": "android",
+    "command": [
+      "flutter",
+      "build",
+      "apk",
+      "--debug",
+      "--no-pub",
+      "--dart-define-from-file=/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-preauth-modernization-2026-11-03/client.json"
+    ],
+    "exit_code": 0,
+    "seconds": 54.02,
+    "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/sdk-prerequisite/android-verified.log"
+  }
+]

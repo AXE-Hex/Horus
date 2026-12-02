@@ -164,8 +164,11 @@ void main() {
             backend.pendingHistory.complete();
           }
           await tester.pumpWidget(const SizedBox());
+          container.dispose();
+          // Drain provider stream cancellation before shutting down its SDK.
+          await tester.pump();
           await tester.runAsync(() async {
-            container.dispose();
+            await client.removeAllChannels();
             await client.dispose();
           });
           await finishRealtimeTestCleanup(tester, client);

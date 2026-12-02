@@ -1,5 +1,7 @@
+import 'package:horus/shared/widgets/horus_brand_logo.dart';
+import 'package:horus/shared/widgets/horus_empty_state.dart';
+import 'package:horus/shared/widgets/horus_reference_surface.dart';
 import 'package:horus/features/shared/presentation/providers/notification_provider.dart';
-import 'horus_header_controls.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -62,139 +64,146 @@ class HorusTopBar extends ConsumerWidget {
       }
     }
 
-    return Material(
-      color: theme.brightness == Brightness.dark
-          ? AppColors.darkBackground
-          : AppColors.lightSurface,
-      child: SafeArea(
-        bottom: false,
-        child: Container(
-          height: 56,
-          padding: EdgeInsets.symmetric(horizontal: compact ? 8 : 20),
-          decoration: BoxDecoration(
-            border: Border(
-              bottom: BorderSide(color: theme.colorScheme.outlineVariant),
+    return HorusReferenceSurface(
+      waves: true,
+      child: Material(
+        color: AppColors.transparent,
+        child: SafeArea(
+          bottom: false,
+          child: Container(
+            height: desktop ? 88 : 56,
+            padding: EdgeInsets.symmetric(horizontal: compact ? 8 : 20),
+            decoration: BoxDecoration(
+              border: Border(
+                bottom: BorderSide(color: theme.colorScheme.outlineVariant),
+              ),
             ),
-          ),
-          child: SizedBox(
-            height: 56,
-            child: Row(
-              children: [
-                InkWell(
-                  key: const ValueKey('horus-topbar-brand'),
-                  borderRadius: BorderRadius.circular(6),
-                  onTap: !compact && canAccessRouteForState('/feed', auth)
-                      ? () => navigate('/feed')
-                      : null,
-                  child: SizedBox(
-                    width: compact ? (onSection == null ? 72 : 48) : 120,
-                    height: 44,
-                    child: Image.asset(
-                      theme.brightness == Brightness.dark
-                          ? 'assets/images/Logo_dark.png'
-                          : 'assets/images/Logo_light.png',
-                      fit: BoxFit.contain,
-                      semanticLabel: t.ui.welcome.horus_university_egypt,
+            child: SizedBox(
+              height: desktop ? 88 : 56,
+              child: Row(
+                children: [
+                  InkWell(
+                    key: const ValueKey('horus-topbar-brand'),
+                    borderRadius: BorderRadius.circular(6),
+                    onTap: !compact && canAccessRouteForState('/feed', auth)
+                        ? () => navigate('/feed')
+                        : null,
+                    child: SizedBox(
+                      width: compact
+                          ? (onSection == null ? 72 : 48)
+                          : (desktop ? 188 : 120),
+                      height: desktop ? 72 : 44,
+                      child: const HorusBrandLogo(),
                     ),
                   ),
-                ),
-                const SizedBox(width: 8),
-                if (compact && onSection != null)
-                  IconButton(
-                    style: actionStyle,
-                    tooltip: t.navigation.backToSection,
-                    constraints: const BoxConstraints.tightFor(
-                      width: 44,
-                      height: 44,
+                  const SizedBox(width: 8),
+                  if (compact && onSection != null)
+                    IconButton(
+                      style: actionStyle,
+                      tooltip: t.navigation.backToSection,
+                      constraints: const BoxConstraints.tightFor(
+                        width: 44,
+                        height: 44,
+                      ),
+                      onPressed: onSection,
+                      icon: const BackButtonIcon(),
                     ),
-                    onPressed: onSection,
-                    icon: const BackButtonIcon(),
-                  ),
-                Expanded(
-                  child: Row(
-                    children: [
-                      if (!compact && (onSection != null || pageLabel != null))
-                        Flexible(
-                          child: InkWell(
-                            onTap: onSection,
-                            borderRadius: BorderRadius.circular(6),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              child: Text(
-                                section,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: theme.textTheme.labelLarge,
+                  Expanded(
+                    child: Row(
+                      children: [
+                        if (!compact &&
+                            (onSection != null || pageLabel != null))
+                          Flexible(
+                            child: InkWell(
+                              onTap: onSection,
+                              borderRadius: BorderRadius.circular(6),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8,
+                                ),
+                                child: Text(
+                                  section,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.labelLarge,
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      if (!compact && pageLabel != null) ...[
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          child: Icon(
-                            directionalChevron(context, forward: true),
-                            size: 14,
+                        if (!compact && pageLabel != null) ...[
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: Icon(
+                              directionalChevron(context, forward: true),
+                              size: 14,
+                            ),
                           ),
-                        ),
-                        Flexible(
-                          child: Text(
-                            pageLabel!,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
+                          Flexible(
+                            child: Text(
+                              pageLabel!,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                        ),
-                      ],
-                      if (desktop && links.isNotEmpty)
-                        Expanded(
-                          flex: 4,
-                          child: Center(
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 560),
-                              child: Semantics(
-                                button: true,
-                                label: t.navigation.quickSearch,
-                                child: InkWell(
-                                  key: const ValueKey('horus-topbar-search'),
-                                  onTap: search,
-                                  borderRadius: BorderRadius.circular(24),
-                                  child: SizedBox(
-                                    height: 44,
-                                    child: Center(
-                                      child: Container(
-                                        height: 36,
-                                        padding: const EdgeInsets.symmetric(
-                                          horizontal: 14,
-                                        ),
-                                        decoration: BoxDecoration(
-                                          color:
-                                              theme.brightness ==
-                                                  Brightness.dark
-                                              ? AppColors.darkSurface
-                                              : AppColors.lightBackground,
-                                          borderRadius: BorderRadius.circular(
-                                            24,
+                        ],
+                        if (desktop && links.isNotEmpty)
+                          Expanded(
+                            flex: 4,
+                            child: Center(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 648,
+                                ),
+                                child: Semantics(
+                                  button: true,
+                                  label: t.navigation.quickSearch,
+                                  child: InkWell(
+                                    key: const ValueKey('horus-topbar-search'),
+                                    onTap: search,
+                                    borderRadius: BorderRadius.circular(24),
+                                    child: SizedBox(
+                                      height: 44,
+                                      child: Center(
+                                        child: Container(
+                                          height: 48,
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 14,
                                           ),
-                                          border: Border.all(
-                                            color: theme
-                                                .colorScheme
-                                                .outlineVariant,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          children: [
-                                            const Icon(Icons.search, size: 18),
-                                            const SizedBox(width: 10),
-                                            Expanded(
-                                              child: Text(
-                                                t.navigation.searchHint,
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                                style:
-                                                    theme.textTheme.bodySmall,
-                                              ),
+                                          decoration: BoxDecoration(
+                                            color:
+                                                theme.brightness ==
+                                                    Brightness.dark
+                                                ? AppColors.darkSurface
+                                                : AppColors.lightBackground,
+                                            borderRadius: BorderRadius.circular(
+                                              24,
                                             ),
-                                          ],
+                                            border: Border.all(
+                                              color: theme
+                                                  .colorScheme
+                                                  .outlineVariant,
+                                            ),
+                                          ),
+                                          child: Row(
+                                            children: [
+                                              const Icon(
+                                                Icons.search,
+                                                size: 18,
+                                              ),
+                                              const SizedBox(width: 10),
+                                              Expanded(
+                                                child: Text(
+                                                  t.navigation.searchHint,
+                                                  maxLines: 1,
+                                                  overflow:
+                                                      TextOverflow.ellipsis,
+                                                  style: theme
+                                                      .textTheme
+                                                      .bodyMedium,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
                                         ),
                                       ),
                                     ),
@@ -203,73 +212,74 @@ class HorusTopBar extends ConsumerWidget {
                               ),
                             ),
                           ),
+                      ],
+                    ),
+                  ),
+                  if (!desktop && links.isNotEmpty)
+                    IconButton(
+                      style: actionStyle,
+                      tooltip: t.navigation.quickSearch,
+                      constraints: const BoxConstraints.tightFor(
+                        width: 44,
+                        height: 44,
+                      ),
+                      onPressed: search,
+                      icon: const Icon(Icons.search, size: 20),
+                    ),
+                  if (showCreateAction &&
+                      canAccessRouteForState('/create-post', auth))
+                    IconButton(
+                      style: actionStyle,
+                      key: const ValueKey('horus-topbar-create'),
+                      tooltip: t.feed.createPost,
+                      constraints: const BoxConstraints.tightFor(
+                        width: 44,
+                        height: 44,
+                      ),
+                      onPressed: () => navigate('/create-post'),
+                      icon: const CircleAvatar(
+                        radius: 15,
+                        backgroundColor: AppColors.gold500,
+                        child: Icon(
+                          Icons.add,
+                          size: 20,
+                          color: AppColors.navy900,
                         ),
-                    ],
-                  ),
-                ),
-                if (!desktop && links.isNotEmpty)
-                  IconButton(
-                    style: actionStyle,
-                    tooltip: t.navigation.quickSearch,
-                    constraints: const BoxConstraints.tightFor(
-                      width: 44,
-                      height: 44,
-                    ),
-                    onPressed: search,
-                    icon: const Icon(Icons.search, size: 20),
-                  ),
-                if (showCreateAction &&
-                    canAccessRouteForState('/create-post', auth))
-                  IconButton(
-                    style: actionStyle,
-                    key: const ValueKey('horus-topbar-create'),
-                    tooltip: t.feed.createPost,
-                    constraints: const BoxConstraints.tightFor(
-                      width: 44,
-                      height: 44,
-                    ),
-                    onPressed: () => navigate('/create-post'),
-                    icon: const CircleAvatar(
-                      radius: 15,
-                      backgroundColor: AppColors.gold500,
-                      child: Icon(
-                        Icons.add,
-                        size: 20,
-                        color: AppColors.navy900,
                       ),
                     ),
-                  ),
-                if (canAccessRouteForState('/notifications', auth))
-                  IconButton(
-                    style: actionStyle,
-                    tooltip: t.students.notifications,
-                    onPressed: () => navigate('/notifications'),
-                    constraints: const BoxConstraints.tightFor(
-                      width: 44,
-                      height: 44,
+                  if (canAccessRouteForState('/notifications', auth))
+                    IconButton(
+                      style: actionStyle,
+                      tooltip: t.students.notifications,
+                      onPressed: () => navigate('/notifications'),
+                      constraints: const BoxConstraints.tightFor(
+                        width: 44,
+                        height: 44,
+                      ),
+                      icon: const _NotificationIcon(),
                     ),
-                    icon: const _NotificationIcon(),
-                  ),
-                HorusHeaderControls(
-                  destinations: links,
-                  compact: !desktop,
-                  onNavigate: navigate,
-                ),
-                if (auth.isAuthenticated &&
-                    !canAccessRouteForState('/settings', auth))
                   IconButton(
-                    style: actionStyle,
-                    tooltip: t.extracted.log_out,
-                    onPressed: () async {
-                      if (identical(ref.read(authControllerProvider), auth)) {
-                        await ref
-                            .read(authControllerProvider.notifier)
-                            .signOut();
-                      }
-                    },
-                    icon: const Icon(Icons.logout, size: 20),
+                    key: const ValueKey('header-support'),
+                    tooltip: t.students.support,
+                    onPressed: () => navigate('/support'),
+                    icon: const Icon(Icons.help_outline, size: 21),
                   ),
-              ],
+                  if (auth.isAuthenticated &&
+                      !canAccessRouteForState('/settings', auth))
+                    IconButton(
+                      style: actionStyle,
+                      tooltip: t.extracted.log_out,
+                      onPressed: () async {
+                        if (identical(ref.read(authControllerProvider), auth)) {
+                          await ref
+                              .read(authControllerProvider.notifier)
+                              .signOut();
+                        }
+                      },
+                      icon: const Icon(Icons.logout, size: 20),
+                    ),
+                ],
+              ),
             ),
           ),
         ),
@@ -299,11 +309,18 @@ class _RouteSearch extends SearchDelegate<String> {
   Widget buildSuggestions(BuildContext context) => _results(context);
   Widget _results(BuildContext context) {
     final seen = <String>{};
-    final filtered = destinations.where(
-      (item) =>
-          seen.add(item.route) &&
-          item.label.toLowerCase().contains(query.trim().toLowerCase()),
-    );
+    final search = query.trim().toLowerCase();
+    final filtered = [
+      for (final item in destinations)
+        if (seen.add(item.route) && item.label.toLowerCase().contains(search))
+          item,
+    ];
+    if (filtered.isEmpty) {
+      return HorusEmptyState(
+        icon: Icons.search_off,
+        title: t.extracted.no_results,
+      );
+    }
     return ListView(
       children: [
         for (final item in filtered)

@@ -96,6 +96,10 @@ void main() {
   ) async {
     LocaleSettings.setLocale(AppLocale.en);
     final now = DateTime.utc(2026, 1, 1);
+    tester.view.physicalSize = const Size(768, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       TranslationProvider(
         child: ProviderScope(
@@ -132,6 +136,13 @@ void main() {
 
     expect(find.text('Biology'), findsOneWidget);
     expect(find.text('BIO101'), findsOneWidget);
+    expect(find.text(t.academic.cumulative_gpa), findsOneWidget);
+    expect(find.text(t.academic.credits_1), findsNWidgets(2));
+    expect(find.text(t.academic.rank), findsNothing);
+    expect(
+      tester.getTopLeft(find.text(t.academic.cumulative_gpa)).dy,
+      tester.getTopLeft(find.text(t.academic.credits_1).first).dy,
+    );
     expect(find.text('—'), findsWidgets);
     expect(find.text('0.0'), findsNothing);
     expect(tester.takeException(), isNull);

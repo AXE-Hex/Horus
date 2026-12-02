@@ -27,13 +27,13 @@ class ProfileModel {
   final DateTime createdAt;
   final DateTime updatedAt;
 
-  const ProfileModel({
+  ProfileModel({
     required this.id,
     required this.email,
     required this.fullName,
     this.fullNameAr,
     this.avatarUrl,
-    required this.roles,
+    required List<UserRole> roles,
     this.studentId,
     this.nationalId,
     this.nationality,
@@ -45,12 +45,13 @@ class ProfileModel {
     this.advisorId,
     this.warningLevel = 0,
     this.isVerified = false,
-    this.tags = const [],
+    List<String> tags = const [],
     this.isBanned = false,
     this.isActive = true,
     required this.createdAt,
     required this.updatedAt,
-  });
+  }) : roles = List.unmodifiable(roles),
+       tags = List.unmodifiable(tags);
 
   factory ProfileModel.fromJson(
     Map<String, dynamic> json, {

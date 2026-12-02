@@ -4,6 +4,16 @@ import 'package:horus/features/institutional/data/models/institutional_models.da
 import 'package:horus/features/institutional/data/repositories/institutional_repository.dart';
 import 'package:horus/features/profiles/profiles.dart';
 
+final collegeDepartmentsProvider = FutureProvider.autoDispose
+    .family<List<DepartmentModel>, String>((ref, collegeId) async {
+      final actor = ref.watch(authControllerProvider);
+      if (!actor.isReady) return const [];
+      final departments = await ref
+          .watch(institutionalRepositoryProvider)
+          .getDepartments(collegeId: collegeId);
+      return List.unmodifiable(departments);
+    });
+
 final departmentByIdProvider = FutureProvider.autoDispose
     .family<DepartmentModel?, String>((ref, departmentId) async {
       final auth = ref.watch(authControllerProvider);

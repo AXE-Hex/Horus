@@ -1,0 +1,16 @@
+# NAV-06 — Search and settings hierarchy
+
+**Phase:** P14  
+**V3 track:** 01 — Repository audit and evidence-based gap map
+**Category:** Navigation and Responsive Layouts
+
+## Original package metadata (unaltered)
+
+#### NAV-06 — Search and settings hierarchy
+
+**Phase:** `P14` · **Priority:** `P2` · **Status:** `UNVERIFIED` · **Canonical owner:** Navigation and Responsive Layouts
+**Source:** PLAN P12-P15; navigation reference; HIST UX/SEARCH · **Tasks:** 14 (functional 5, technical 5, verification 4)
+
+**Original task files:** 14
+
+Note: This is a derived, read-only packaging copy. The full original planning register is in `SOURCE_BASELINE/`.

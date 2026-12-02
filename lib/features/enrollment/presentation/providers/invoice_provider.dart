@@ -39,5 +39,11 @@ final filteredInvoicesProvider = FutureProvider.autoDispose<List<Invoice>>((
   final all = await ref.watch(studentInvoicesProvider.future);
   final filter = ref.watch(invoiceFilterProvider);
   if (filter == null) return all;
-  return all.where((inv) => inv.status == filter).toList();
+  return all
+      .where(
+        (invoice) => filter == InvoiceStatus.overdue
+            ? invoice.isOverdue
+            : invoice.status == filter,
+      )
+      .toList();
 });

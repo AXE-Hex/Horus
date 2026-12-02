@@ -9,6 +9,7 @@ import 'package:horus/features/academic/presentation/providers/course_catalog_pr
 import 'package:horus/features/academic/domain/course.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/utils/directional_icons.dart';
+import 'package:horus/shared/utils/content_direction.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
@@ -305,6 +306,13 @@ class _CourseCatalogCard extends StatelessWidget {
                   const SizedBox(height: AppSpacing.sm),
                   Text(
                     course.description!,
+                    textDirection: contentDirection(
+                      course.description!,
+                      Directionality.of(context),
+                    ),
+                    textAlign: Directionality.of(context) == TextDirection.rtl
+                        ? TextAlign.right
+                        : TextAlign.left,
                     maxLines: compactDescription ? 2 : null,
                     overflow: compactDescription ? TextOverflow.ellipsis : null,
                     style: theme.textTheme.bodySmall?.copyWith(

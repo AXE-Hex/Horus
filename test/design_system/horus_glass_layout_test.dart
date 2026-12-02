@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/router/routes/home_routes.dart';
 import 'package:horus/core/router/routes/onboarding_routes.dart';
-import 'package:horus/features/colleges/presentation/catalog/academic_catalog.dart';
+import 'package:horus/features/colleges/colleges.dart';
 import 'package:horus/features/colleges/presentation/catalog/academic_catalog_screens.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/constants/colleges_data.dart';

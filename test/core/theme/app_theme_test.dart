@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/core/theme/app_colors.dart';
@@ -75,6 +77,28 @@ void main() {
       'Inter',
     );
   });
+
+  test(
+    'Chinese typography selects a registered bundled glyph family',
+    () async {
+      final family = AppTheme.lightThemeFor(
+        const Locale('zh'),
+      ).textTheme.bodyMedium?.fontFamily;
+      final manifest =
+          jsonDecode(await rootBundle.loadString('FontManifest.json')) as List;
+      expect(family, 'NotoSansSC');
+      expect(
+        manifest.any((entry) => (entry as Map)['family'] == family),
+        isTrue,
+      );
+      expect(
+        AppTheme.lightThemeFor(
+          const Locale('de'),
+        ).textTheme.bodyMedium?.fontFamily,
+        'Inter',
+      );
+    },
+  );
 
   test('semantic container text meets 4.5:1 contrast in both themes', () {
     for (final palette in [

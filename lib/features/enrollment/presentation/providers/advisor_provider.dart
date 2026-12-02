@@ -1,7 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/error/app_exception.dart';
+import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:horus/features/enrollment/data/repositories/advisor_repository.dart';
+
+bool _canReviewAssignedRequests(AuthState auth) =>
+    auth.hasPermission(RolePermission.adviseStudents) ||
+    auth.hasPermission(RolePermission.approveEnrollments);
 
 final advisorRequestsProvider =
     AsyncNotifierProvider<AdvisorRequestsNotifier, List<RegistrationRequest>>(
@@ -12,7 +18,7 @@ class AdvisorRequestsNotifier extends AsyncNotifier<List<RegistrationRequest>> {
   @override
   Future<List<RegistrationRequest>> build() async {
     final auth = ref.watch(authControllerProvider);
-    if (!auth.hasPermission(RolePermission.approveEnrollments)) return const [];
+    if (!_canReviewAssignedRequests(auth)) return const [];
     return ref.watch(advisorRepositoryProvider).getAdvisorRequests();
   }
 
@@ -21,23 +27,37 @@ class AdvisorRequestsNotifier extends AsyncNotifier<List<RegistrationRequest>> {
     await future;
   }
 
-  Future<void> approve(String requestId, {String? notes}) async {
-    final scope = ref.read(authControllerProvider);
-    await ref
-        .read(advisorRepositoryProvider)
-        .approveRequest(requestId, notes: notes);
-    if (ref.mounted && identical(scope, ref.read(authControllerProvider))) {
-      await refresh();
+  Future<void> approve(String requestId, {String? notes}) => _review(
+    (repository) => repository.approveRequest(requestId, notes: notes),
+  );
+
+  Future<void> reject(String requestId, {String? notes}) => _review(
+    (repository) => repository.rejectRequest(requestId, notes: notes),
+  );
+
+  Future<void> _review(Future<void> Function(AdvisorRepository) apply) async {
+    final actor = ref.read(authControllerProvider);
+    if (!_canReviewAssignedRequests(actor)) {
+      throw const RegistrationAppException(
+        failure: RegistrationFailure.forbidden,
+        kind: AppErrorKind.forbidden,
+        message: null,
+        code: 'REGISTRATION_REVIEW_DENIED',
+      );
     }
+    try {
+      await apply(ref.read(advisorRepositoryProvider));
+    } on AppException catch (error) {
+      if (error.kind == AppErrorKind.conflict) _refreshReviewQueue(actor);
+      rethrow;
+    }
+    _refreshReviewQueue(actor);
   }
 
-  Future<void> reject(String requestId, {String? notes}) async {
-    final scope = ref.read(authControllerProvider);
-    await ref
-        .read(advisorRepositoryProvider)
-        .rejectRequest(requestId, notes: notes);
-    if (ref.mounted && identical(scope, ref.read(authControllerProvider))) {
-      await refresh();
+  void _refreshReviewQueue(AuthState actor) {
+    if (ref.mounted && identical(actor, ref.read(authControllerProvider))) {
+      ref.invalidate(pendingRequestCountProvider);
+      ref.invalidateSelf();
     }
   }
 }
@@ -59,15 +79,29 @@ final myAdvisorProvider = FutureProvider<AdvisorInfo?>((ref) {
 
 final pendingRequestCountProvider = FutureProvider<int>((ref) {
   final auth = ref.watch(authControllerProvider);
-  if (!auth.hasPermission(RolePermission.approveEnrollments)) return 0;
+  if (!_canReviewAssignedRequests(auth)) return 0;
   return ref.watch(advisorRepositoryProvider).getPendingRequestCount();
 });
 
-final advisorStudentsProvider = FutureProvider<List<AdvisorStudent>>((ref) {
-  final auth = ref.watch(authControllerProvider);
-  if (!auth.hasPermission(RolePermission.adviseStudents)) return const [];
-  return ref.watch(advisorRepositoryProvider).getAdvisorStudents();
-});
+final advisorStudentsProvider =
+    FutureProvider.autoDispose<List<AdvisorStudent>>((ref) {
+      final auth = ref.watch(authControllerProvider);
+      final collegeId = auth.profile?.collegeId;
+      if (collegeId == null ||
+          !auth.hasPermission(RolePermission.adviseStudents)) {
+        return const [];
+      }
+      return ref.watch(advisorRepositoryProvider).getAdvisorStudents(collegeId);
+    });
+
+final assignedAdvisorActionPlanProvider = FutureProvider.autoDispose
+    .family<List<ActionPlanItemRecord>, String>((ref, studentId) {
+      final auth = ref.watch(authControllerProvider);
+      if (!auth.hasPermission(RolePermission.adviseStudents)) return const [];
+      return ref
+          .watch(advisorRepositoryProvider)
+          .getAssignedActionPlan(studentId);
+    });
 
 final collegeAdvisorsProvider =
     FutureProvider.family<List<AdvisorInfo>, String>((ref, collegeId) {

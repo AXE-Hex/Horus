@@ -1,3 +1,4 @@
+import 'package:horus/shared/widgets/horus_brand_logo.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:flutter/material.dart';
@@ -35,14 +36,7 @@ class SplashScreen extends StatelessWidget {
                             ),
                           ],
                         ),
-                        child: Image.asset(
-                          Theme.of(context).brightness == Brightness.dark
-                              ? 'assets/images/Logo_dark.png'
-                              : 'assets/images/Logo_light.png',
-                          width: 160,
-                          height: 160,
-                          fit: BoxFit.contain,
-                        ),
+                        child: HorusBrandLogo(width: 160, height: 160),
                       )
                       .animate()
                       .fadeIn(duration: 800.ms, curve: Curves.easeOut)

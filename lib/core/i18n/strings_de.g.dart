@@ -81,6 +81,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsAcademicCatalogDe academic_catalog = _TranslationsAcademicCatalogDe._(_root);
 	@override late final _TranslationsResourceErrorsDe resource_errors = _TranslationsResourceErrorsDe._(_root);
 	@override late final _TranslationsRegistrationFailuresDe registration_failures = _TranslationsRegistrationFailuresDe._(_root);
+	@override late final _TranslationsAccessDe access = _TranslationsAccessDe._(_root);
 }
 
 // Path: common
@@ -391,6 +392,7 @@ class _TranslationsActionPlanDe extends TranslationsActionPlanEn {
 	@override String get year_2 => 'Zweites Jahr';
 	@override String get year_3 => 'Drittes Jahr';
 	@override String get year_4 => 'Viertes Jahr';
+	@override late final _TranslationsActionPlanStatusDe status = _TranslationsActionPlanStatusDe._(_root);
 }
 
 // Path: courses
@@ -415,6 +417,30 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
+	@override String get course_day => 'Kurstag';
+	@override String get scheduled_session => 'Lehrtermin';
+	@override String get choose_session => 'Lehrtermin auswählen';
+	@override String get message_session_professor => 'Lehrkraft der Sitzung anschreiben';
+	@override String get no_sessions => 'Ihnen sind an diesem Datum keine Lehrtermine zugewiesen.';
+	@override String get session_time_zone => 'Zeiten in Ortszeit Kairo.';
+	@override String get session_not_started => 'Die Anwesenheit kann ab Beginn des Lehrtermins erfasst werden.';
+	@override String get overview => 'Übersicht';
+	@override String get posts => 'Beiträge und Ankündigungen';
+	@override String get materials => 'Kursmaterialien';
+	@override String get assignments => 'Aufgaben';
+	@override String get attendance => 'Anwesenheit';
+	@override String get grades => 'Noten';
+	@override String get schedule => 'Kurszeitplan';
+	@override String get exams => 'Kursprüfungen';
+	@override String get people => 'Personen';
+	@override String get groups => 'Gruppen und Abschnitte';
+	@override String get not_available => 'Dieser Kursbereich ist in der aktuellen Version nicht verfügbar.';
+	@override String get access_denied => 'Der Kurs ist nicht verfügbar oder du hast keinen Zugriff.';
+	@override String get no_announcements => 'Es gibt noch keine Kursankündigungen.';
+	@override String get no_materials => 'Es gibt noch keine Kursmaterialien.';
+	@override String get no_schedule => 'Für dieses Semester sind keine Kurstermine geplant.';
+	@override String get no_exams => 'Für dieses Semester sind keine Kursprüfungen geplant.';
+	@override String get upload_material => 'Material hochladen';
 	@override String get draft_folders => 'Entwurfsordner';
 	@override String get new_folder => 'Neuer Ordner';
 	@override String get material_audience => 'Zielgruppe';
@@ -485,12 +511,12 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get draft_sort_recent => 'Neueste zuerst';
 	@override String get draft_sort_title => 'Titel';
 	@override String get draft_search_empty => 'Keine passenden Entwurfsdateien';
-	@override String get draft_search_folders => 'Entwurfsordner suchen';
-	@override String get draft_folder_search_empty => 'Keine passenden Entwurfsordner';
-	@override String get draft_sort_created => 'Erstellungsdatum';
-	@override String get draft_sort_modified => 'Änderungsdatum';
-	@override String get draft_sort_size => 'Dateigröße';
 	@override String get draft_sort_type => 'Dateityp';
+	@override String get draft_sort_size => 'Dateigröße';
+	@override String get draft_sort_modified => 'Änderungsdatum';
+	@override String get draft_sort_created => 'Erstellungsdatum';
+	@override String get draft_folder_search_empty => 'Keine passenden Entwurfsordner';
+	@override String get draft_search_folders => 'Entwurfsordner suchen';
 	@override String get upload_draft_pdf => 'PDF-Entwurf hochladen';
 	@override String get upload_draft_text => 'Textdokument hochladen';
 	@override String get choose_draft_text => 'TXT, CSV oder Markdown auswählen';
@@ -507,6 +533,16 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get draft_image_size_error => 'Wählen Sie ein Bild mit Inhalt und maximal 5 MB.';
 	@override String get draft_image_format_error => 'Wählen Sie ein gültiges PNG-, JPEG- oder statisches WebP-Bild aus.';
 	@override String get folder_save_failed => 'Der Ordner konnte nicht erstellt werden. Prüfen Sie den Namen und versuchen Sie es erneut.';
+	@override String get legacy_scope_notice => 'Diese Verwaltungsansichten verwenden dein Lehrprofil und filtern Datensätze noch nicht nach diesem Kurs.';
+	@override String get registered_section => 'Meine registrierte Gruppe und mein Abschnitt';
+	@override String get exam_midterm => 'Zwischenprüfung';
+	@override String get exam_final => 'Abschlussprüfung';
+	@override String get exam_quiz => 'Kurztest';
+	@override String get exam_makeup => 'Nachprüfung';
+	@override String get exam_unknown => 'Prüfung';
+	@override String get no_courses => 'Für dein Konto sind derzeit keine Kurse verfügbar.';
+	@override late final _TranslationsCourseWorkspaceS2GradesDe s2_grades = _TranslationsCourseWorkspaceS2GradesDe._(_root);
+	@override String get open_material => 'Datei öffnen';
 	@override String get preview_image => 'Bildvorschau';
 	@override String get preview_pdf => 'PDF-Vorschau';
 	@override String get pdf_preview_error => 'Die PDF-Datei konnte nicht geöffnet werden.';
@@ -522,33 +558,6 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get preview_video => 'Video ansehen';
 	@override String get video_volume => 'Videolautstärke';
 	@override String get video_exit_fullscreen => 'Vollbild verlassen';
-	@override String get overview => 'Übersicht';
-	@override String get posts => 'Beiträge und Ankündigungen';
-	@override String get materials => 'Kursmaterialien';
-	@override String get assignments => 'Aufgaben';
-	@override String get attendance => 'Anwesenheit';
-	@override String get grades => 'Noten';
-	@override String get schedule => 'Kurszeitplan';
-	@override String get exams => 'Kursprüfungen';
-	@override String get people => 'Personen';
-	@override String get groups => 'Gruppen und Abschnitte';
-	@override String get not_available => 'Dieser Kursbereich ist in der aktuellen Version nicht verfügbar.';
-	@override String get access_denied => 'Der Kurs ist nicht verfügbar oder du hast keinen Zugriff.';
-	@override String get no_announcements => 'Es gibt noch keine Kursankündigungen.';
-	@override String get no_materials => 'Es gibt noch keine Kursmaterialien.';
-	@override String get no_schedule => 'Für dieses Semester sind keine Kurstermine geplant.';
-	@override String get no_exams => 'Für dieses Semester sind keine Kursprüfungen geplant.';
-	@override String get upload_material => 'Material hochladen';
-	@override String get legacy_scope_notice => 'Diese Verwaltungsansichten verwenden dein Lehrprofil und filtern Datensätze noch nicht nach diesem Kurs.';
-	@override String get registered_section => 'Meine registrierte Gruppe und mein Abschnitt';
-	@override String get exam_midterm => 'Zwischenprüfung';
-	@override String get exam_final => 'Abschlussprüfung';
-	@override String get exam_quiz => 'Kurztest';
-	@override String get exam_makeup => 'Nachprüfung';
-	@override String get exam_unknown => 'Prüfung';
-	@override String get no_courses => 'Für dein Konto sind derzeit keine Kurse verfügbar.';
-	@override late final _TranslationsCourseWorkspaceS2GradesDe s2_grades = _TranslationsCourseWorkspaceS2GradesDe._(_root);
-	@override String get open_material => 'Datei öffnen';
 	@override String get download_material => 'Datei herunterladen';
 	@override String get file_action_failed => 'Die Datei konnte nicht geöffnet oder heruntergeladen werden. Versuche es erneut.';
 }
@@ -779,6 +788,7 @@ class _TranslationsFeedDe extends TranslationsFeedEn {
 	@override String get like => 'Gefällt mir';
 	@override String get comment => 'Kommentieren';
 	@override String get comments => 'Kommentare';
+	@override String commentCount({required Object count}) => 'Kommentare: ${count}';
 	@override String get shareUnavailable => 'Teilen ist noch nicht verfügbar';
 	@override String get nonAuthorOptionsUnavailable => 'Optionen für diesen Beitrag sind nicht verfügbar.';
 	@override String get share => 'Teilen';
@@ -900,7 +910,6 @@ class _TranslationsAcademicDe extends TranslationsAcademicEn {
 	@override String get remaining => 'Übrig';
 	@override String get action_plan_title => 'Abschluss-Aktionsplan';
 	@override String get grades_title => 'Noten';
-	@override String get transcript_title => 'Akademisches Transkript';
 	@override String get completed => 'Vollendet';
 	@override String get attendance_title => 'Teilnahme';
 	@override String get subject_results_title => 'Betreffergebnisse';
@@ -1045,7 +1054,7 @@ class _TranslationsAcademicDe extends TranslationsAcademicEn {
 	@override String get next_exam_in => 'Nächste Prüfung in';
 	@override String get network_security => 'Netzwerksicherheit';
 	@override String get no_available_tas_currently => 'Derzeit sind keine TAs verfügbar';
-	@override String get no_exams_on_this_day => 'An diesem Tag finden keine Prüfungen statt';
+	@override String get no_exams_scheduled => 'Für das aktuelle Semester sind keine Prüfungen geplant.';
 	@override String get no_tas_assigned_yet => 'Noch keine TAs zugewiesen';
 	@override String get performance_distribution => 'Leistungsverteilung';
 	@override String get points => 'Punkte';
@@ -1088,6 +1097,7 @@ class _TranslationsAcademicDe extends TranslationsAcademicEn {
 	@override String get reviews_unavailable_description => 'Bewertungen von Lehrkräften sind derzeit nicht aktiviert. Es wurde keine Bewertung eingereicht.';
 	@override String get select_file => 'Datei auswählen';
 	@override String get upload_file_size_error => 'Wählen Sie eine nicht leere Datei mit höchstens 50 MB.';
+	@override String get upload_file_type_error => 'Dieser Dateityp wird nicht unterstützt. Wählen Sie eine andere Datei.';
 }
 
 // Path: enrollment
@@ -1174,7 +1184,7 @@ class _TranslationsEnrollmentDe extends TranslationsEnrollmentEn {
 	@override String get choose_schedules => 'Wählen Sie Zeitpläne';
 	@override String get awaiting_advisor_review => 'Warten auf die Bewertung durch den Berater';
 	@override String get dormitory_fee => 'Wohnheimgebühr';
-	@override String get due => 'Fällig';
+	@override String invoice_due_date({required Object date}) => 'Fällig am ${date}';
 	@override String get exam_fee => 'Prüfungsgebühr';
 	@override String get confirm_submit => 'Bestätigen und absenden';
 	@override String get error_loading_summary => 'Fehler beim Laden der Zusammenfassung';
@@ -1194,6 +1204,9 @@ class _TranslationsEnrollmentDe extends TranslationsEnrollmentEn {
 	@override String get no_advisor => 'Kein Berater';
 	@override String get no_requests_found => 'Keine Anfragen gefunden';
 	@override String get no_invoices_found => 'Keine Rechnungen gefunden';
+	@override String get edit_plan_note => 'Studienplannotiz bearbeiten';
+	@override String get plan_note_visibility => 'Die Notiz ist für die studierende Person im Studienplan sichtbar.';
+	@override String get assigned_students => 'Zugewiesene Studierende';
 	@override String get no_students_found => 'Keine Studenten gefunden';
 	@override String get overdue => 'Überfällig';
 	@override String get refunded => 'Erstattet';
@@ -1210,6 +1223,7 @@ class _TranslationsEnrollmentDe extends TranslationsEnrollmentEn {
 	@override String get other => 'Andere';
 	@override String get requested_courses => 'Angefragte Kurse';
 	@override String get request_rejected => 'Anfrage abgelehnt';
+	@override String request_reviewed_at({required Object value}) => 'Geprüft am ${value}';
 	@override String get review_final_timetable => 'Überprüfen Sie den endgültigen Zeitplan';
 	@override String get reregister => 'Registrieren Sie sich erneut';
 	@override String get review_registration => 'Überprüfen Sie die Registrierung';
@@ -1639,7 +1653,7 @@ class _TranslationsExtractedDe extends TranslationsExtractedEn {
 	@override String get manage_courses => 'Manage Courses';
 	@override String get manage_schedules => 'Manage Schedules';
 	@override String get approve_enrollments => 'Approve Enrollments';
-	@override String get announcements => 'Announcements';
+	@override String get announcements => 'Ankündigungen';
 	@override String get manage_enrollments => 'Manage Enrollments';
 	@override String get academic_advising => 'Academic Advising';
 	@override String get manage_library => 'Manage Library';
@@ -1695,7 +1709,9 @@ class _TranslationsMessagingDe extends TranslationsMessagingEn {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
-	@override late final _TranslationsMessagingWorkspaceDe workspace = _TranslationsMessagingWorkspaceDe._(_root);
+	@override String get gifs => 'GIFs';
+	@override String get voice_call => 'Sprachanruf';
+	@override String get video_call => 'Videoanruf';
 	@override String get title => 'Chats';
 	@override String get no_conversations => 'Deine Unterhaltungen werden hier angezeigt.';
 	@override String get unavailable => 'Diese Unterhaltung ist nicht verfügbar oder du bist kein Mitglied mehr.';
@@ -1787,6 +1803,7 @@ class _TranslationsMessagingDe extends TranslationsMessagingEn {
 	@override String get outbox_empty => 'Keine ausstehenden Nachrichten';
 	@override late final _TranslationsMessagingPresenceDe presence = _TranslationsMessagingPresenceDe._(_root);
 	@override late final _TranslationsMessagingMediaDe media = _TranslationsMessagingMediaDe._(_root);
+	@override late final _TranslationsMessagingWorkspaceDe workspace = _TranslationsMessagingWorkspaceDe._(_root);
 }
 
 // Path: glass_ui
@@ -1952,6 +1969,84 @@ class _TranslationsRegistrationFailuresDe extends TranslationsRegistrationFailur
 	@override String get conflict => 'Die Anmeldung wurde geändert. Aktualisieren und überprüfen Sie Ihre Auswahl.';
 	@override String get network => 'Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.';
 	@override String get unknown => 'Die Anmeldung konnte nicht abgeschlossen werden. Versuchen Sie es erneut.';
+}
+
+// Path: access
+class _TranslationsAccessDe extends TranslationsAccessEn {
+	_TranslationsAccessDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get permission_requests => 'Berechtigungsanträge';
+	@override String get permission_requests_empty => 'Sie haben keine Berechtigungsanträge.';
+	@override String get permission_request_draft => 'Entwurf';
+	@override String get permission_request_submitted => 'Eingereicht';
+	@override String get permission_request_withdrawn => 'Zurückgezogen';
+	@override String get permission_request_expired => 'Abgelaufen';
+	@override String role_parent_add_for({required Object role}) => '${role} als übergeordnete Rolle hinzufügen';
+	@override String role_parent_remove_for({required Object role}) => '${role} als übergeordnete Rolle entfernen';
+	@override String get role_hierarchy => 'Rollenvererbung';
+	@override String get role_parent_empty => 'Keine geeigneten übergeordneten Rollen in diesem Bereich.';
+	@override String get role_parent_inherited => 'Geerbt';
+	@override String get role_parent_add => 'Übergeordnete Rolle hinzufügen';
+	@override String get role_parent_remove => 'Übergeordnete Rolle entfernen';
+	@override String get role_catalog => 'Rollenkatalog';
+	@override String get role_catalog_empty => 'In diesem Bereich sind keine Rollen definiert.';
+	@override String get role_catalog_next => 'Nächste Seite';
+	@override String get role_catalog_previous => 'Vorherige Seite';
+	@override String get role_catalog_active => 'Aktiv';
+	@override String get role_catalog_inactive => 'Inaktiv';
+	@override String get transfer_title => 'Übertragung der Plattforminhaberschaft';
+	@override String get transfer_request => 'Übertragung anfordern';
+	@override String get transfer_accept => 'Inhaberschaft übernehmen';
+	@override String get transfer_cancel => 'Übertragung abbrechen';
+	@override String get transfer_request_description => 'Gib die bestätigte Kontokennung des Empfängers ein. Der Empfänger muss den Antrag nach Bestätigung mit dem Authenticator annehmen.';
+	@override String get transfer_accept_description => 'Mit der Annahme wirst du Systemeigentümer. Die Plattformberechtigung des bisherigen Eigentümers endet.';
+	@override String get transfer_cancel_description => 'Der Empfänger kann diesen Antrag anschließend nicht mehr annehmen.';
+	@override String get transfer_account_id => 'Kontokennung des Empfängers';
+	@override String get transfer_account_invalid => 'Gib eine gültige Kennung für ein anderes Konto ein.';
+	@override String get transfer_incoming => 'Eingehende Übertragung';
+	@override String get transfer_outgoing => 'Ausgehende Übertragung';
+	@override String get transfer_pending => 'Antwort des Empfängers ausstehend';
+	@override String get transfer_accepted => 'Angenommen';
+	@override String get transfer_cancelled => 'Abgebrochen';
+	@override String get transfer_expired => 'Abgelaufen';
+	@override String transfer_deadline({required Object date}) => 'Läuft am ${date} ab';
+	@override String get verify_authenticator => 'Authenticator bestätigen';
+	@override String get authenticator => 'Authenticator';
+	@override String get authenticator_code => 'Authenticator-Code';
+	@override String get no_verified_authenticator => 'Für dieses Konto ist kein bestätigter Authenticator verfügbar.';
+	@override String get authenticator_failed => 'Bestätigung fehlgeschlagen. Versuche einen neuen Code.';
+	@override String get create_role => 'Rolle erstellen';
+	@override String get create_role_inactive_description => 'Neue Rollen bleiben inaktiv, bis sie separat genehmigt und zugewiesen wurden.';
+	@override String get technical_authority => 'Technische Berechtigung';
+	@override String get academic_authority => 'Akademische Berechtigung';
+	@override String get role_domain => 'Berechtigungsbereich';
+	@override String get role_code => 'Rollenkennung';
+	@override String get role_code_invalid => 'Verwende 2–63 Kleinbuchstaben, Ziffern oder Unterstriche und beginne mit einem Buchstaben. Wähle einen anderen Namen als system_owner.';
+	@override String get role_created => 'Die inaktive Rolle wurde erstellt.';
+	@override String get role_step_up_required => 'Zum Erstellen von Rollen ist eine kürzlich per Authenticator bestätigte Sitzung erforderlich.';
+	@override String get platform_authority => 'Plattformberechtigung';
+	@override String get system_owner => 'Systemeigentümer';
+	@override String get reviewer_requests => 'Bewerbungen als Prüfer';
+	@override String get no_reviewer_requests => 'Sie haben keine Bewerbungen als Prüfer.';
+	@override String get reviewer_request_pending => 'Zur Prüfung eingereicht';
+	@override String get reviewer_request_withdrawn => 'Zurückgezogen';
+	@override String get withdraw_title => 'Bewerbung zurückziehen';
+	@override String get withdraw_confirmation => 'Möchten Sie diese Bewerbung zurückziehen?';
+	@override String get withdraw_failed => 'Die Bewerbung konnte nicht zurückgezogen werden. Versuchen Sie es erneut.';
+	@override String get previous_requests => 'Vorherige Bewerbungen';
+	@override String get next_requests => 'Weitere Bewerbungen';
+	@override String get title => 'Mein Zugriff';
+	@override String get subtitle => 'Ihre aktuellen Kontorollen und Berechtigungsschlüssel.';
+	@override String get roles_title => 'Kontorollen';
+	@override String get permissions_title => 'Aktuelle Berechtigungsschlüssel';
+	@override String get scope_title => 'So funktioniert der Zugriff';
+	@override String get scope_description => 'Kontorollen und Berechtigungsschlüssel garantieren keinen Zugriff auf jeden Datensatz. Der Server prüft jede Aktion und ihren Geltungsbereich. Formelle akademische Befugnisse erfordern gesondert geprüfte institutionelle Nachweise.';
+	@override String get no_permissions => 'Für dieses Konto wurden keine Berechtigungsschlüssel zurückgegeben.';
+	@override String get unavailable_title => 'Kontozugriff ist nicht verfügbar';
+	@override String get unavailable_description => 'Ihre Kontoinformationen müssen vollständig geladen sein und die aktuellen Zugriffsprüfungen bestehen.';
 }
 
 // Path: onboarding.language
@@ -2403,6 +2498,21 @@ class _TranslationsAcademicProgressStatusDe extends TranslationsAcademicProgress
 	@override String get requirement_met => 'Anforderung erfüllt';
 }
 
+// Path: action_plan.status
+class _TranslationsActionPlanStatusDe extends TranslationsActionPlanStatusEn {
+	_TranslationsActionPlanStatusDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get planned => 'Geplant';
+	@override String get enrolled => 'Eingeschrieben';
+	@override String get passed => 'Bestanden';
+	@override String get failed => 'Nicht bestanden';
+	@override String get withdrawn => 'Zurückgezogen';
+	@override String get unknown => 'Status nicht verfügbar';
+}
+
 // Path: course_workspace.s2_grades
 class _TranslationsCourseWorkspaceS2GradesDe extends TranslationsCourseWorkspaceS2GradesEn {
 	_TranslationsCourseWorkspaceS2GradesDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -2437,9 +2547,9 @@ class _TranslationsCourseWorkspaceS2GradesDe extends TranslationsCourseWorkspace
 	@override String get absent => 'Abwesenheit bei Abschlussprüfung';
 	@override String get clear_absence => 'Abwesenheit aufheben';
 	@override String get save_marks => 'Noten speichern';
-	@override String get submit => 'Zur Dekansprüfung einreichen';
-	@override String get resubmit => 'Erneut zur Dekansprüfung einreichen';
-	@override String get submit_confirm => 'Alle Kurs- und Semesternoten einreichen? Die Bearbeitung wird gesperrt, bis der Dekan sie zurückgibt oder veröffentlicht.';
+	@override String get submit => 'Zur akademischen Prüfung einreichen';
+	@override String get resubmit => 'Erneut zur akademischen Prüfung einreichen';
+	@override String get submit_confirm => 'Alle Noten für diesen Kurs und dieses Semester einreichen? Danach können Lehrende die Noten nicht mehr bearbeiten.';
 	@override String get cancel => 'Abbrechen';
 	@override String get confirm => 'Einreichung bestätigen';
 	@override String get incomplete => 'Unvollständig — jede Komponentennote ist erforderlich oder eine autorisierte Prüfungsabwesenheit muss erfasst werden.';
@@ -2619,16 +2729,6 @@ class _TranslationsSharedTutorialGuidesDe extends TranslationsSharedTutorialGuid
 	@override String get more => 'Öffne Profil / Mehr für Konto, Einstellungen und Hilfe. Wähle unter Darstellung System, Hell oder Dunkel und unter Sprache die App-Sprache.';
 }
 
-// Path: messaging.workspace
-class _TranslationsMessagingWorkspaceDe extends TranslationsMessagingWorkspaceEn {
-	_TranslationsMessagingWorkspaceDe._(TranslationsDe root) : this._root = root, super.internal(root);
-
-	final TranslationsDe _root; // ignore: unused_field
-
-	// Translations
-	@override String get playback_speed => 'Wiedergabegeschwindigkeit';
-}
-
 // Path: messaging.presence
 class _TranslationsMessagingPresenceDe extends TranslationsMessagingPresenceEn {
 	_TranslationsMessagingPresenceDe._(TranslationsDe root) : this._root = root, super.internal(root);
@@ -2663,13 +2763,26 @@ class _TranslationsMessagingMediaDe extends TranslationsMessagingMediaEn {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
-	@override String get playback_unsupported => 'Dieses Gerät hat keinen kompatiblen Decoder für diese Medien.';
-	@override String get playback_timeout => 'Die Medien wurden nicht bereit. Verbindung prüfen und erneut versuchen.';
-	@override String get playback_error => 'Diese Medien konnten nicht dekodiert oder abgespielt werden. Erneut versuchen oder ein unterstütztes Videoformat wählen.';
-	@override String get buffering => 'Video wird gepuffert…';
-	@override String get mute => 'Stummschalten';
-	@override String get unmute => 'Ton einschalten';
-	@override String get fullscreen => 'Vollbild';
+	@override String get text_on_image => 'Text auf Bild';
+	@override String get draw_image => 'Auf Bild zeichnen';
+	@override String get crop_image => 'Bild zuschneiden';
+	@override String get crop_horizontal => 'Horizontaler Zuschnitt';
+	@override String get crop_vertical => 'Vertikaler Zuschnitt';
+	@override String get edit_image => 'Bild bearbeiten';
+	@override String get apply_edits => 'Änderungen anwenden';
+	@override String get undo_edit => 'Bearbeitung rückgängig';
+	@override String get redo_edit => 'Bearbeitung wiederholen';
+	@override String get rotate_image => 'Im Uhrzeigersinn drehen';
+	@override String get mirror_image => 'Bild spiegeln';
+	@override String get crop_square => 'Quadratisch zuschneiden';
+	@override String get photos_videos => 'Fotos & Videos';
+	@override String get documents => 'Dokumente';
+	@override String get audio => 'Audio';
+	@override String get hold_to_record => 'Zum Aufnehmen einer Sprachnachricht gedrückt halten';
+	@override String get recording => 'Aufnahme läuft';
+	@override String get recording_locked => 'Aufnahme gesperrt';
+	@override String get swipe_guidance => 'Nach oben zum Sperren · Nach links zum Abbrechen';
+	@override String get lock_recording => 'Aufnahme sperren';
 	@override String get attach => 'Medien anhängen';
 	@override String get images => 'Bilder';
 	@override String get videos => 'Video';
@@ -2700,6 +2813,101 @@ class _TranslationsMessagingMediaDe extends TranslationsMessagingMediaEn {
 	@override String get export_notice => 'Dies exportiert eine private Kopie außerhalb von HORUS. Der Zugriff auf diese Kopie kann nicht widerrufen werden.';
 	@override String get not_scanned => 'Dateityp geprüft. Eine Schadsoftwareprüfung ist nicht eingerichtet.';
 	@override String get export_failed => 'Datei konnte nicht exportiert werden. Prüfe den Zugriff und versuche es erneut.';
+	@override String get document => 'Dokument';
+	@override String get camera => 'Kamera';
+	@override String get contact => 'Kontakt';
+	@override String get poll => 'Umfrage';
+	@override String get event => 'Veranstaltung';
+	@override String get new_sticker => 'Neuer Sticker';
+	@override String get buffering => 'Video wird gepuffert…';
+	@override String get buffered => 'Gepufferte Medien';
+	@override String get mute => 'Stummschalten';
+	@override String get unmute => 'Ton einschalten';
+	@override String get fullscreen => 'Vollbild';
+	@override String get playback_timeout => 'Die Medien wurden nicht bereit. Verbindung prüfen und erneut versuchen.';
+	@override String get playback_unsupported => 'Dieses Gerät hat keinen kompatiblen Decoder für diese Medien.';
+	@override String get playback_error => 'Diese Medien konnten nicht dekodiert oder abgespielt werden. Erneut versuchen oder ein unterstütztes Videoformat wählen.';
+	@override String get permission_denied => 'Mikrofonzugriff wurde verweigert. Mikrofonzugriff für HORUS erlauben und erneut versuchen.';
+	@override String get device_unavailable => 'Kein Mikrofon verfügbar. Eingabegerät anschließen und erneut versuchen.';
+	@override String get no_signal => 'Kein Mikrofonsignal aufgenommen. Hardware-Stummschaltung und Eingabequelle prüfen und erneut aufnehmen.';
+	@override String get recording_failed => 'Die Aufnahme wurde unerwartet beendet. Mikrofon prüfen und erneut versuchen.';
+	@override String get format_unsupported => 'Diese Laufzeit kann das erforderliche Audioformat nicht aufnehmen.';
+	@override String get requesting_permission => 'Warten auf Mikrofonberechtigung und Aufnahmebereitschaft…';
+	@override String get cancel_recording => 'Aufnahme abbrechen';
+	@override String get attachment_unavailable => 'Diese Freigabefunktion ist noch nicht verbunden. Es wurde nichts gesendet.';
+	@override String get camera_unavailable => 'Kameraaufnahme ist hier nicht verfügbar. Vorhandene Medien über Fotos & Videos auswählen.';
+}
+
+// Path: messaging.workspace
+class _TranslationsMessagingWorkspaceDe extends TranslationsMessagingWorkspaceEn {
+	_TranslationsMessagingWorkspaceDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get favorites => 'Favoriten';
+	@override String get groups => 'Gruppen';
+	@override String get communities => 'Communitys';
+	@override String get my_communities => 'Meine Communitys';
+	@override String get calls => 'Anrufe';
+	@override String get new_call => 'Neuer Anruf';
+	@override String get group_call => 'Neuer Gruppenanruf';
+	@override String get call_link => 'Anruflink senden';
+	@override String get new_group => 'Gruppe erstellen';
+	@override String get new_community => 'Community erstellen';
+	@override String get name => 'Name';
+	@override String get description => 'Beschreibung';
+	@override String get members => 'Mitglieder';
+	@override String get manage_members => 'Mitglieder verwalten';
+	@override String get manage_groups => 'Gruppen verwalten';
+	@override String get preview => 'Lokale Vorschau · nicht veröffentlicht';
+	@override String get no_calls => 'Kein Anrufverlauf verfügbar';
+	@override String get no_communities => 'Keine Communitys verfügbar';
+	@override String get no_favorites => 'Konversationsfavoriten folgen bald';
+	@override String get create_poll => 'Umfrage erstellen';
+	@override String get question => 'Frage';
+	@override String get option => 'Antwortoption';
+	@override String get add_option => 'Option hinzufügen';
+	@override String get poll_validation => 'Bitte eine Frage und mindestens zwei unterschiedliche Optionen eingeben.';
+	@override String get publish => 'Veröffentlichen';
+	@override String get vote => 'Abstimmen';
+	@override String get paused => 'Aufnahme pausiert';
+	@override String get resume => 'Aufnahme fortsetzen';
+	@override String get view_once => 'Einmal ansehen';
+	@override String get privacy_unavailable => 'Geschützter einmaliger Zugriff und Ablauf sind noch nicht verfügbar. Diese Vorschau aktiviert sie nicht.';
+	@override String get select_messages => 'Nachrichten auswählen';
+	@override String get mute => 'Benachrichtigungen stummschalten';
+	@override String get disappearing => 'Selbstlöschende Nachrichten';
+	@override String get clear_chat => 'Chat leeren';
+	@override String get delete_chat => 'Chat löschen';
+	@override String get confirm_unavailable => 'Diese Aktion ist noch nicht verfügbar. Nachrichten und Mitgliedschaften bleiben unverändert.';
+	@override String get stickers => 'Sticker';
+	@override String get gifs => 'GIFs';
+	@override String get selected => 'Ausgewählte Nachrichten';
+	@override String get choose_people => 'Teilnehmende auswählen';
+	@override String get no_people => 'Keine berechtigten Teilnehmenden verfügbar';
+	@override String get call_link_help => 'Bereite einen Anruflink vor. Links sind verfügbar, sobald Anrufe angebunden sind.';
+	@override String get calls_help => 'Anrufe sind noch nicht angebunden. Es werden weder Anrufverläufe noch Links erzeugt.';
+	@override String get community_help => 'Organisiere Gruppen an einem Ort. Eine lokale Vorschau ist möglich; Veröffentlichung folgt.';
+	@override String get name_required => 'Gib einen Namen ein.';
+	@override String get group_admin => 'Gruppenadministrator';
+	@override String get conversation_menu => 'Unterhaltungsmenü';
+	@override String get group_details => 'Gruppendetails';
+	@override String get report_conversation => 'Unterhaltung melden';
+	@override String get poll_open => 'Offene Umfrage';
+	@override String get poll_closed => 'Umfrage geschlossen';
+	@override String get poll_expired => 'Umfrage abgelaufen';
+	@override String get playback_speed => 'Wiedergabegeschwindigkeit';
+	@override String more_media({required Object count}) => 'Weitere Anhänge: ${count}';
+	@override String selection_count({required Object count}) => 'Ausgewählte Anhänge: ${count}';
+	@override String get call_incoming => 'Eingehender Anruf';
+	@override String get call_outgoing => 'Ausgehender Anruf';
+	@override String get call_missed => 'Verpasster Anruf';
+	@override String get off => 'Aus';
+	@override String get one_day => '24 Stunden';
+	@override String get one_week => '7 Tage';
+	@override String get one_month => '30 Tage';
+	@override String get quarter => '90 Tage';
 }
 
 // Path: ui.welcome
@@ -2776,6 +2984,8 @@ class _TranslationsUiScheduleBuilderDe extends TranslationsUiScheduleBuilderEn {
 	@override String get the_schedule_item_could_not_be_saved => 'Der Termineintrag konnte nicht gespeichert werden.';
 	@override String get the_schedule_item_could_not_be_removed => 'Der Termineintrag konnte nicht entfernt werden.';
 	@override String get choose_a_valid_opening_and_closing_time => 'Wählen Sie gültige Öffnungs- und Schließzeiten.';
+	@override String get registration_window_has_started => 'Dieser Registrierungszeitraum hat bereits begonnen. Er kann mit dieser Aktion nicht geändert werden.';
+	@override String get registration_window_prerequisite => 'Wählen Sie ein aktives Semester und veröffentlichen Sie die Prioritäten vor dem Speichern.';
 	@override String get registration_window_saved => 'Registrierungszeitraum gespeichert.';
 	@override String get the_registration_window_could_not_be_saved => 'Der Registrierungszeitraum konnte nicht gespeichert werden.';
 	@override String get gpa_priority_policy_saved => 'Notendurchschnitts-Prioritätsregelung gespeichert.';
@@ -2843,6 +3053,7 @@ class _TranslationsUiRegistrationDe extends TranslationsUiRegistrationEn {
 
 	// Translations
 	@override String get registration_could_not_be_loaded_try_again => 'Die Registrierung konnte nicht geladen werden. Versuchen Sie es erneut.';
+	@override String get refreshing_registration_details => 'Registrierungsdetails werden aktualisiert';
 	@override String get registration_details_could_not_be_refreshed => 'Die Registrierungsdetails konnten nicht aktualisiert werden.';
 	@override String get awaiting_tuition_payment => 'Die Registrierung wartet auf die Zahlung der Studiengebühren.';
 	@override String get paid_registration_pending => 'Die Zahlung wurde empfangen. Die endgültige Registrierung steht aus.';
@@ -2971,8 +3182,6 @@ class _TranslationsUiFormatsDe extends TranslationsUiFormatsEn {
 	final TranslationsDe _root; // ignore: unused_field
 
 	// Translations
-	@override String file_size_bytes({required Object value}) => '${value} B';
-	@override String file_size_kibibytes({required Object value}) => '${value} KiB';
 	@override String section_seats({required Object value1, required Object value2}) => '${value1} (${value2} Plätze)';
 	@override String duration_minutes({required Object value}) => '${value} Minuten';
 	@override String selected_time({required Object value1, required Object value2}) => 'Ausgewählt: ${value1}–${value2}';
@@ -2985,6 +3194,8 @@ class _TranslationsUiFormatsDe extends TranslationsUiFormatsEn {
 	@override String staff_action({required Object value}) => 'Aktion: ${value}';
 	@override String invoice_amount({required Object value}) => '${value} EGP';
 	@override String student_identifier({required Object value}) => 'ID: ${value}';
+	@override String file_size_bytes({required Object value}) => '${value} B';
+	@override String file_size_kibibytes({required Object value}) => '${value} KiB';
 	@override String balance_amount({required Object value}) => '${value} EGP';
 	@override String registration_window_date_time({required Object date, required Object time}) => '${date}, ${time}';
 	@override String registration_opens_in({required Object value}) => 'Die Registrierung öffnet in ${value}';
@@ -4952,12 +5163,42 @@ extension on TranslationsDe {
 			'action_plan.year_2' => 'Zweites Jahr',
 			'action_plan.year_3' => 'Drittes Jahr',
 			'action_plan.year_4' => 'Viertes Jahr',
+			'action_plan.status.planned' => 'Geplant',
+			'action_plan.status.enrolled' => 'Eingeschrieben',
+			'action_plan.status.passed' => 'Bestanden',
+			'action_plan.status.failed' => 'Nicht bestanden',
+			'action_plan.status.withdrawn' => 'Zurückgezogen',
+			'action_plan.status.unknown' => 'Status nicht verfügbar',
 			'courses.title' => 'Meine Kurse',
 			'courses.no_courses_available' => 'Derzeit sind keine Kurse verfügbar.',
 			'courses.enrolled' => 'Eingeschrieben',
 			'courses.available' => 'Verfügbar',
 			'courses.instructor' => 'Dozent',
 			'courses.schedule' => 'Zeitplan',
+			'course_workspace.course_day' => 'Kurstag',
+			'course_workspace.scheduled_session' => 'Lehrtermin',
+			'course_workspace.choose_session' => 'Lehrtermin auswählen',
+			'course_workspace.message_session_professor' => 'Lehrkraft der Sitzung anschreiben',
+			'course_workspace.no_sessions' => 'Ihnen sind an diesem Datum keine Lehrtermine zugewiesen.',
+			'course_workspace.session_time_zone' => 'Zeiten in Ortszeit Kairo.',
+			'course_workspace.session_not_started' => 'Die Anwesenheit kann ab Beginn des Lehrtermins erfasst werden.',
+			'course_workspace.overview' => 'Übersicht',
+			'course_workspace.posts' => 'Beiträge und Ankündigungen',
+			'course_workspace.materials' => 'Kursmaterialien',
+			'course_workspace.assignments' => 'Aufgaben',
+			'course_workspace.attendance' => 'Anwesenheit',
+			'course_workspace.grades' => 'Noten',
+			'course_workspace.schedule' => 'Kurszeitplan',
+			'course_workspace.exams' => 'Kursprüfungen',
+			'course_workspace.people' => 'Personen',
+			'course_workspace.groups' => 'Gruppen und Abschnitte',
+			'course_workspace.not_available' => 'Dieser Kursbereich ist in der aktuellen Version nicht verfügbar.',
+			'course_workspace.access_denied' => 'Der Kurs ist nicht verfügbar oder du hast keinen Zugriff.',
+			'course_workspace.no_announcements' => 'Es gibt noch keine Kursankündigungen.',
+			'course_workspace.no_materials' => 'Es gibt noch keine Kursmaterialien.',
+			'course_workspace.no_schedule' => 'Für dieses Semester sind keine Kurstermine geplant.',
+			'course_workspace.no_exams' => 'Für dieses Semester sind keine Kursprüfungen geplant.',
+			'course_workspace.upload_material' => 'Material hochladen',
 			'course_workspace.draft_folders' => 'Entwurfsordner',
 			'course_workspace.new_folder' => 'Neuer Ordner',
 			'course_workspace.material_audience' => 'Zielgruppe',
@@ -5019,6 +5260,8 @@ extension on TranslationsDe {
 			'course_workspace.draft_video_pause' => 'Upload pausieren',
 			'course_workspace.draft_video_resume' => 'Upload fortsetzen',
 			'course_workspace.draft_video_reselect' => 'Ursprüngliche MP4-Datei erneut wählen',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.draft_video_source_changed' => 'Diese Datei unterscheidet sich vom ursprünglichen Video. Wähle die ursprüngliche Datei, um den Upload fortzusetzen.',
 			'course_workspace.draft_video_verifying' => 'Video wird geprüft…',
 			'course_workspace.draft_search_files' => 'Entwurfsdateien suchen',
@@ -5028,12 +5271,12 @@ extension on TranslationsDe {
 			'course_workspace.draft_sort_recent' => 'Neueste zuerst',
 			'course_workspace.draft_sort_title' => 'Titel',
 			'course_workspace.draft_search_empty' => 'Keine passenden Entwurfsdateien',
-			'course_workspace.draft_search_folders' => 'Entwurfsordner suchen',
-			'course_workspace.draft_folder_search_empty' => 'Keine passenden Entwurfsordner',
-			'course_workspace.draft_sort_created' => 'Erstellungsdatum',
-			'course_workspace.draft_sort_modified' => 'Änderungsdatum',
-			'course_workspace.draft_sort_size' => 'Dateigröße',
 			'course_workspace.draft_sort_type' => 'Dateityp',
+			'course_workspace.draft_sort_size' => 'Dateigröße',
+			'course_workspace.draft_sort_modified' => 'Änderungsdatum',
+			'course_workspace.draft_sort_created' => 'Erstellungsdatum',
+			'course_workspace.draft_folder_search_empty' => 'Keine passenden Entwurfsordner',
+			'course_workspace.draft_search_folders' => 'Entwurfsordner suchen',
 			'course_workspace.upload_draft_pdf' => 'PDF-Entwurf hochladen',
 			'course_workspace.upload_draft_text' => 'Textdokument hochladen',
 			'course_workspace.choose_draft_text' => 'TXT, CSV oder Markdown auswählen',
@@ -5049,41 +5292,7 @@ extension on TranslationsDe {
 			'course_workspace.choose_draft_image' => 'PNG, JPEG oder statisches WebP auswählen',
 			'course_workspace.draft_image_size_error' => 'Wählen Sie ein Bild mit Inhalt und maximal 5 MB.',
 			'course_workspace.draft_image_format_error' => 'Wählen Sie ein gültiges PNG-, JPEG- oder statisches WebP-Bild aus.',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.folder_save_failed' => 'Der Ordner konnte nicht erstellt werden. Prüfen Sie den Namen und versuchen Sie es erneut.',
-			'course_workspace.preview_image' => 'Bildvorschau',
-			'course_workspace.preview_pdf' => 'PDF-Vorschau',
-			'course_workspace.pdf_preview_error' => 'Die PDF-Datei konnte nicht geöffnet werden.',
-			'course_workspace.pdf_go_to_page' => 'Zur Seite wechseln',
-			'course_workspace.pdf_search' => 'PDF durchsuchen',
-			'course_workspace.pdf_page_count' => ({required Object current, required Object total}) => 'Seite ${current} von ${total}',
-			'course_workspace.pdf_zoom_in' => 'Vergrößern',
-			'course_workspace.pdf_zoom_out' => 'Verkleinern',
-			'course_workspace.pdf_fit_page' => 'Ganze Seite anzeigen',
-			'course_workspace.pdf_fit_width' => 'An Breite anpassen',
-			'course_workspace.pdf_no_match' => 'Keine Treffer in dieser PDF-Datei.',
-			'course_workspace.pdf_invalid_input' => 'Geben Sie einen gültigen Wert ein.',
-			'course_workspace.preview_video' => 'Video ansehen',
-			'course_workspace.video_volume' => 'Videolautstärke',
-			'course_workspace.video_exit_fullscreen' => 'Vollbild verlassen',
-			'course_workspace.overview' => 'Übersicht',
-			'course_workspace.posts' => 'Beiträge und Ankündigungen',
-			'course_workspace.materials' => 'Kursmaterialien',
-			'course_workspace.assignments' => 'Aufgaben',
-			'course_workspace.attendance' => 'Anwesenheit',
-			'course_workspace.grades' => 'Noten',
-			'course_workspace.schedule' => 'Kurszeitplan',
-			'course_workspace.exams' => 'Kursprüfungen',
-			'course_workspace.people' => 'Personen',
-			'course_workspace.groups' => 'Gruppen und Abschnitte',
-			'course_workspace.not_available' => 'Dieser Kursbereich ist in der aktuellen Version nicht verfügbar.',
-			'course_workspace.access_denied' => 'Der Kurs ist nicht verfügbar oder du hast keinen Zugriff.',
-			'course_workspace.no_announcements' => 'Es gibt noch keine Kursankündigungen.',
-			'course_workspace.no_materials' => 'Es gibt noch keine Kursmaterialien.',
-			'course_workspace.no_schedule' => 'Für dieses Semester sind keine Kurstermine geplant.',
-			'course_workspace.no_exams' => 'Für dieses Semester sind keine Kursprüfungen geplant.',
-			'course_workspace.upload_material' => 'Material hochladen',
 			'course_workspace.legacy_scope_notice' => 'Diese Verwaltungsansichten verwenden dein Lehrprofil und filtern Datensätze noch nicht nach diesem Kurs.',
 			'course_workspace.registered_section' => 'Meine registrierte Gruppe und mein Abschnitt',
 			'course_workspace.exam_midterm' => 'Zwischenprüfung',
@@ -5119,9 +5328,9 @@ extension on TranslationsDe {
 			'course_workspace.s2_grades.absent' => 'Abwesenheit bei Abschlussprüfung',
 			'course_workspace.s2_grades.clear_absence' => 'Abwesenheit aufheben',
 			'course_workspace.s2_grades.save_marks' => 'Noten speichern',
-			'course_workspace.s2_grades.submit' => 'Zur Dekansprüfung einreichen',
-			'course_workspace.s2_grades.resubmit' => 'Erneut zur Dekansprüfung einreichen',
-			'course_workspace.s2_grades.submit_confirm' => 'Alle Kurs- und Semesternoten einreichen? Die Bearbeitung wird gesperrt, bis der Dekan sie zurückgibt oder veröffentlicht.',
+			'course_workspace.s2_grades.submit' => 'Zur akademischen Prüfung einreichen',
+			'course_workspace.s2_grades.resubmit' => 'Erneut zur akademischen Prüfung einreichen',
+			'course_workspace.s2_grades.submit_confirm' => 'Alle Noten für diesen Kurs und dieses Semester einreichen? Danach können Lehrende die Noten nicht mehr bearbeiten.',
 			'course_workspace.s2_grades.cancel' => 'Abbrechen',
 			'course_workspace.s2_grades.confirm' => 'Einreichung bestätigen',
 			'course_workspace.s2_grades.incomplete' => 'Unvollständig — jede Komponentennote ist erforderlich oder eine autorisierte Prüfungsabwesenheit muss erfasst werden.',
@@ -5156,6 +5365,21 @@ extension on TranslationsDe {
 			'course_workspace.s2_grades.no_assigned_tas' => 'Diesem Kurs und Semester sind keine Lehrassistenten zugewiesen.',
 			'course_workspace.s2_grades.ta_access_saved' => 'Der Komponentenzugriff wurde aktualisiert.',
 			'course_workspace.open_material' => 'Datei öffnen',
+			'course_workspace.preview_image' => 'Bildvorschau',
+			'course_workspace.preview_pdf' => 'PDF-Vorschau',
+			'course_workspace.pdf_preview_error' => 'Die PDF-Datei konnte nicht geöffnet werden.',
+			'course_workspace.pdf_go_to_page' => 'Zur Seite wechseln',
+			'course_workspace.pdf_search' => 'PDF durchsuchen',
+			'course_workspace.pdf_page_count' => ({required Object current, required Object total}) => 'Seite ${current} von ${total}',
+			'course_workspace.pdf_zoom_in' => 'Vergrößern',
+			'course_workspace.pdf_zoom_out' => 'Verkleinern',
+			'course_workspace.pdf_fit_page' => 'Ganze Seite anzeigen',
+			'course_workspace.pdf_fit_width' => 'An Breite anpassen',
+			'course_workspace.pdf_no_match' => 'Keine Treffer in dieser PDF-Datei.',
+			'course_workspace.pdf_invalid_input' => 'Geben Sie einen gültigen Wert ein.',
+			'course_workspace.preview_video' => 'Video ansehen',
+			'course_workspace.video_volume' => 'Videolautstärke',
+			'course_workspace.video_exit_fullscreen' => 'Vollbild verlassen',
 			'course_workspace.download_material' => 'Datei herunterladen',
 			'course_workspace.file_action_failed' => 'Die Datei konnte nicht geöffnet oder heruntergeladen werden. Versuche es erneut.',
 			'schedule.title' => 'Stundenplan',
@@ -5281,6 +5505,7 @@ extension on TranslationsDe {
 			'feed.like' => 'Gefällt mir',
 			'feed.comment' => 'Kommentieren',
 			'feed.comments' => 'Kommentare',
+			'feed.commentCount' => ({required Object count}) => 'Kommentare: ${count}',
 			'feed.shareUnavailable' => 'Teilen ist noch nicht verfügbar',
 			'feed.nonAuthorOptionsUnavailable' => 'Optionen für diesen Beitrag sind nicht verfügbar.',
 			'feed.share' => 'Teilen',
@@ -5422,7 +5647,6 @@ extension on TranslationsDe {
 			'academic.remaining' => 'Übrig',
 			'academic.action_plan_title' => 'Abschluss-Aktionsplan',
 			'academic.grades_title' => 'Noten',
-			'academic.transcript_title' => 'Akademisches Transkript',
 			'academic.completed' => 'Vollendet',
 			'academic.attendance_title' => 'Teilnahme',
 			'academic.subject_results_title' => 'Betreffergebnisse',
@@ -5550,6 +5774,8 @@ extension on TranslationsDe {
 			'academic.intro_to_ai' => 'Einführung in die KI',
 			'academic.lab_12' => 'Labor 12',
 			'academic.lab_final' => 'Laborfinale',
+			_ => null,
+		} ?? switch (path) {
 			'academic.lecture_hall_2' => 'Hörsaal 2',
 			'academic.joined' => 'Beigetreten',
 			'academic.lecture' => 'Vortrag',
@@ -5563,13 +5789,11 @@ extension on TranslationsDe {
 			'academic.members' => 'Mitglieder',
 			'academic.messages' => 'Nachrichten',
 			'academic.midterm_exam' => 'Zwischenprüfung',
-			_ => null,
-		} ?? switch (path) {
 			'academic.mins' => 'Min',
 			'academic.next_exam_in' => 'Nächste Prüfung in',
 			'academic.network_security' => 'Netzwerksicherheit',
 			'academic.no_available_tas_currently' => 'Derzeit sind keine TAs verfügbar',
-			'academic.no_exams_on_this_day' => 'An diesem Tag finden keine Prüfungen statt',
+			'academic.no_exams_scheduled' => 'Für das aktuelle Semester sind keine Prüfungen geplant.',
 			'academic.no_tas_assigned_yet' => 'Noch keine TAs zugewiesen',
 			'academic.performance_distribution' => 'Leistungsverteilung',
 			'academic.points' => 'Punkte',
@@ -5612,6 +5836,7 @@ extension on TranslationsDe {
 			'academic.reviews_unavailable_description' => 'Bewertungen von Lehrkräften sind derzeit nicht aktiviert. Es wurde keine Bewertung eingereicht.',
 			'academic.select_file' => 'Datei auswählen',
 			'academic.upload_file_size_error' => 'Wählen Sie eine nicht leere Datei mit höchstens 50 MB.',
+			'academic.upload_file_type_error' => 'Dieser Dateityp wird nicht unterstützt. Wählen Sie eine andere Datei.',
 			'enrollment.registration_title' => 'Kursanmeldung',
 			'enrollment.advisor' => 'Akademischer Berater',
 			'enrollment.payment_title' => 'Studiengebührenzahlung',
@@ -5689,7 +5914,7 @@ extension on TranslationsDe {
 			'enrollment.choose_schedules' => 'Wählen Sie Zeitpläne',
 			'enrollment.awaiting_advisor_review' => 'Warten auf die Bewertung durch den Berater',
 			'enrollment.dormitory_fee' => 'Wohnheimgebühr',
-			'enrollment.due' => 'Fällig',
+			'enrollment.invoice_due_date' => ({required Object date}) => 'Fällig am ${date}',
 			'enrollment.exam_fee' => 'Prüfungsgebühr',
 			'enrollment.confirm_submit' => 'Bestätigen und absenden',
 			'enrollment.error_loading_summary' => 'Fehler beim Laden der Zusammenfassung',
@@ -5709,6 +5934,9 @@ extension on TranslationsDe {
 			'enrollment.no_advisor' => 'Kein Berater',
 			'enrollment.no_requests_found' => 'Keine Anfragen gefunden',
 			'enrollment.no_invoices_found' => 'Keine Rechnungen gefunden',
+			'enrollment.edit_plan_note' => 'Studienplannotiz bearbeiten',
+			'enrollment.plan_note_visibility' => 'Die Notiz ist für die studierende Person im Studienplan sichtbar.',
+			'enrollment.assigned_students' => 'Zugewiesene Studierende',
 			'enrollment.no_students_found' => 'Keine Studenten gefunden',
 			'enrollment.overdue' => 'Überfällig',
 			'enrollment.refunded' => 'Erstattet',
@@ -5725,6 +5953,7 @@ extension on TranslationsDe {
 			'enrollment.other' => 'Andere',
 			'enrollment.requested_courses' => 'Angefragte Kurse',
 			'enrollment.request_rejected' => 'Anfrage abgelehnt',
+			'enrollment.request_reviewed_at' => ({required Object value}) => 'Geprüft am ${value}',
 			'enrollment.review_final_timetable' => 'Überprüfen Sie den endgültigen Zeitplan',
 			'enrollment.reregister' => 'Registrieren Sie sich erneut',
 			'enrollment.review_registration' => 'Überprüfen Sie die Registrierung',
@@ -6059,6 +6288,8 @@ extension on TranslationsDe {
 			'extracted.created' => 'Erstellt',
 			'extracted.current_level' => 'Aktuelles Niveau',
 			'extracted.verify_account' => 'Konto bestätigen',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.delete_role_nameen_this_cannot_be_undone' => ({required Object role_nameEn}) => '„${role_nameEn}“ löschen? Dies kann nicht rückgängig gemacht werden.',
 			'extracted.ban_management' => 'Verbotsverwaltung',
 			'extracted.unverify' => 'Nicht bestätigen',
@@ -6077,8 +6308,6 @@ extension on TranslationsDe {
 			'extracted.select_department' => 'Wählen Sie Abteilung aus',
 			'extracted.institution' => 'Institution',
 			'extracted.unban_user_fullname' => ({required Object user_fullName}) => '${user_fullName}entsperren?',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.unban_user' => 'Benutzer entsperren',
 			'extracted.tag_removed' => 'Tag entfernt',
 			'extracted.verify_user_fullname' => ({required Object user_fullName}) => 'Überprüfen Sie${user_fullName}',
@@ -6134,7 +6363,7 @@ extension on TranslationsDe {
 			'extracted.manage_courses' => 'Manage Courses',
 			'extracted.manage_schedules' => 'Manage Schedules',
 			'extracted.approve_enrollments' => 'Approve Enrollments',
-			'extracted.announcements' => 'Announcements',
+			'extracted.announcements' => 'Ankündigungen',
 			'extracted.manage_enrollments' => 'Manage Enrollments',
 			'extracted.academic_advising' => 'Academic Advising',
 			'extracted.manage_library' => 'Manage Library',
@@ -6181,7 +6410,9 @@ extension on TranslationsDe {
 			'extracted.edit_post' => 'Edit Post',
 			'extracted.write_something' => 'Write something...',
 			'extracted.share_your_thoughts_to_help_improve_the' => 'Share your thoughts to help improve the system',
-			'messaging.workspace.playback_speed' => 'Wiedergabegeschwindigkeit',
+			'messaging.gifs' => 'GIFs',
+			'messaging.voice_call' => 'Sprachanruf',
+			'messaging.video_call' => 'Videoanruf',
 			'messaging.title' => 'Chats',
 			'messaging.no_conversations' => 'Deine Unterhaltungen werden hier angezeigt.',
 			'messaging.unavailable' => 'Diese Unterhaltung ist nicht verfügbar oder du bist kein Mitglied mehr.',
@@ -6289,13 +6520,26 @@ extension on TranslationsDe {
 			'messaging.presence.timezone' => 'Zeitzone (IANA, zum Beispiel UTC)',
 			'messaging.presence.last_seen' => ({required Object time}) => 'Zuletzt online: ${time}',
 			'messaging.presence.clear_schedule' => 'Zeitplan löschen',
-			'messaging.media.playback_unsupported' => 'Dieses Gerät hat keinen kompatiblen Decoder für diese Medien.',
-			'messaging.media.playback_timeout' => 'Die Medien wurden nicht bereit. Verbindung prüfen und erneut versuchen.',
-			'messaging.media.playback_error' => 'Diese Medien konnten nicht dekodiert oder abgespielt werden. Erneut versuchen oder ein unterstütztes Videoformat wählen.',
-			'messaging.media.buffering' => 'Video wird gepuffert…',
-			'messaging.media.mute' => 'Stummschalten',
-			'messaging.media.unmute' => 'Ton einschalten',
-			'messaging.media.fullscreen' => 'Vollbild',
+			'messaging.media.text_on_image' => 'Text auf Bild',
+			'messaging.media.draw_image' => 'Auf Bild zeichnen',
+			'messaging.media.crop_image' => 'Bild zuschneiden',
+			'messaging.media.crop_horizontal' => 'Horizontaler Zuschnitt',
+			'messaging.media.crop_vertical' => 'Vertikaler Zuschnitt',
+			'messaging.media.edit_image' => 'Bild bearbeiten',
+			'messaging.media.apply_edits' => 'Änderungen anwenden',
+			'messaging.media.undo_edit' => 'Bearbeitung rückgängig',
+			'messaging.media.redo_edit' => 'Bearbeitung wiederholen',
+			'messaging.media.rotate_image' => 'Im Uhrzeigersinn drehen',
+			'messaging.media.mirror_image' => 'Bild spiegeln',
+			'messaging.media.crop_square' => 'Quadratisch zuschneiden',
+			'messaging.media.photos_videos' => 'Fotos & Videos',
+			'messaging.media.documents' => 'Dokumente',
+			'messaging.media.audio' => 'Audio',
+			'messaging.media.hold_to_record' => 'Zum Aufnehmen einer Sprachnachricht gedrückt halten',
+			'messaging.media.recording' => 'Aufnahme läuft',
+			'messaging.media.recording_locked' => 'Aufnahme gesperrt',
+			'messaging.media.swipe_guidance' => 'Nach oben zum Sperren · Nach links zum Abbrechen',
+			'messaging.media.lock_recording' => 'Aufnahme sperren',
 			'messaging.media.attach' => 'Medien anhängen',
 			'messaging.media.images' => 'Bilder',
 			'messaging.media.videos' => 'Video',
@@ -6326,6 +6570,92 @@ extension on TranslationsDe {
 			'messaging.media.export_notice' => 'Dies exportiert eine private Kopie außerhalb von HORUS. Der Zugriff auf diese Kopie kann nicht widerrufen werden.',
 			'messaging.media.not_scanned' => 'Dateityp geprüft. Eine Schadsoftwareprüfung ist nicht eingerichtet.',
 			'messaging.media.export_failed' => 'Datei konnte nicht exportiert werden. Prüfe den Zugriff und versuche es erneut.',
+			'messaging.media.document' => 'Dokument',
+			'messaging.media.camera' => 'Kamera',
+			'messaging.media.contact' => 'Kontakt',
+			'messaging.media.poll' => 'Umfrage',
+			'messaging.media.event' => 'Veranstaltung',
+			'messaging.media.new_sticker' => 'Neuer Sticker',
+			'messaging.media.buffering' => 'Video wird gepuffert…',
+			'messaging.media.buffered' => 'Gepufferte Medien',
+			'messaging.media.mute' => 'Stummschalten',
+			'messaging.media.unmute' => 'Ton einschalten',
+			'messaging.media.fullscreen' => 'Vollbild',
+			'messaging.media.playback_timeout' => 'Die Medien wurden nicht bereit. Verbindung prüfen und erneut versuchen.',
+			'messaging.media.playback_unsupported' => 'Dieses Gerät hat keinen kompatiblen Decoder für diese Medien.',
+			'messaging.media.playback_error' => 'Diese Medien konnten nicht dekodiert oder abgespielt werden. Erneut versuchen oder ein unterstütztes Videoformat wählen.',
+			'messaging.media.permission_denied' => 'Mikrofonzugriff wurde verweigert. Mikrofonzugriff für HORUS erlauben und erneut versuchen.',
+			'messaging.media.device_unavailable' => 'Kein Mikrofon verfügbar. Eingabegerät anschließen und erneut versuchen.',
+			'messaging.media.no_signal' => 'Kein Mikrofonsignal aufgenommen. Hardware-Stummschaltung und Eingabequelle prüfen und erneut aufnehmen.',
+			'messaging.media.recording_failed' => 'Die Aufnahme wurde unerwartet beendet. Mikrofon prüfen und erneut versuchen.',
+			'messaging.media.format_unsupported' => 'Diese Laufzeit kann das erforderliche Audioformat nicht aufnehmen.',
+			'messaging.media.requesting_permission' => 'Warten auf Mikrofonberechtigung und Aufnahmebereitschaft…',
+			'messaging.media.cancel_recording' => 'Aufnahme abbrechen',
+			'messaging.media.attachment_unavailable' => 'Diese Freigabefunktion ist noch nicht verbunden. Es wurde nichts gesendet.',
+			'messaging.media.camera_unavailable' => 'Kameraaufnahme ist hier nicht verfügbar. Vorhandene Medien über Fotos & Videos auswählen.',
+			'messaging.workspace.favorites' => 'Favoriten',
+			'messaging.workspace.groups' => 'Gruppen',
+			'messaging.workspace.communities' => 'Communitys',
+			'messaging.workspace.my_communities' => 'Meine Communitys',
+			'messaging.workspace.calls' => 'Anrufe',
+			'messaging.workspace.new_call' => 'Neuer Anruf',
+			'messaging.workspace.group_call' => 'Neuer Gruppenanruf',
+			'messaging.workspace.call_link' => 'Anruflink senden',
+			'messaging.workspace.new_group' => 'Gruppe erstellen',
+			'messaging.workspace.new_community' => 'Community erstellen',
+			'messaging.workspace.name' => 'Name',
+			'messaging.workspace.description' => 'Beschreibung',
+			'messaging.workspace.members' => 'Mitglieder',
+			'messaging.workspace.manage_members' => 'Mitglieder verwalten',
+			'messaging.workspace.manage_groups' => 'Gruppen verwalten',
+			'messaging.workspace.preview' => 'Lokale Vorschau · nicht veröffentlicht',
+			'messaging.workspace.no_calls' => 'Kein Anrufverlauf verfügbar',
+			'messaging.workspace.no_communities' => 'Keine Communitys verfügbar',
+			'messaging.workspace.no_favorites' => 'Konversationsfavoriten folgen bald',
+			'messaging.workspace.create_poll' => 'Umfrage erstellen',
+			'messaging.workspace.question' => 'Frage',
+			'messaging.workspace.option' => 'Antwortoption',
+			'messaging.workspace.add_option' => 'Option hinzufügen',
+			'messaging.workspace.poll_validation' => 'Bitte eine Frage und mindestens zwei unterschiedliche Optionen eingeben.',
+			'messaging.workspace.publish' => 'Veröffentlichen',
+			'messaging.workspace.vote' => 'Abstimmen',
+			'messaging.workspace.paused' => 'Aufnahme pausiert',
+			'messaging.workspace.resume' => 'Aufnahme fortsetzen',
+			'messaging.workspace.view_once' => 'Einmal ansehen',
+			'messaging.workspace.privacy_unavailable' => 'Geschützter einmaliger Zugriff und Ablauf sind noch nicht verfügbar. Diese Vorschau aktiviert sie nicht.',
+			'messaging.workspace.select_messages' => 'Nachrichten auswählen',
+			'messaging.workspace.mute' => 'Benachrichtigungen stummschalten',
+			'messaging.workspace.disappearing' => 'Selbstlöschende Nachrichten',
+			'messaging.workspace.clear_chat' => 'Chat leeren',
+			'messaging.workspace.delete_chat' => 'Chat löschen',
+			'messaging.workspace.confirm_unavailable' => 'Diese Aktion ist noch nicht verfügbar. Nachrichten und Mitgliedschaften bleiben unverändert.',
+			'messaging.workspace.stickers' => 'Sticker',
+			'messaging.workspace.gifs' => 'GIFs',
+			'messaging.workspace.selected' => 'Ausgewählte Nachrichten',
+			'messaging.workspace.choose_people' => 'Teilnehmende auswählen',
+			'messaging.workspace.no_people' => 'Keine berechtigten Teilnehmenden verfügbar',
+			'messaging.workspace.call_link_help' => 'Bereite einen Anruflink vor. Links sind verfügbar, sobald Anrufe angebunden sind.',
+			'messaging.workspace.calls_help' => 'Anrufe sind noch nicht angebunden. Es werden weder Anrufverläufe noch Links erzeugt.',
+			'messaging.workspace.community_help' => 'Organisiere Gruppen an einem Ort. Eine lokale Vorschau ist möglich; Veröffentlichung folgt.',
+			'messaging.workspace.name_required' => 'Gib einen Namen ein.',
+			'messaging.workspace.group_admin' => 'Gruppenadministrator',
+			'messaging.workspace.conversation_menu' => 'Unterhaltungsmenü',
+			'messaging.workspace.group_details' => 'Gruppendetails',
+			'messaging.workspace.report_conversation' => 'Unterhaltung melden',
+			'messaging.workspace.poll_open' => 'Offene Umfrage',
+			'messaging.workspace.poll_closed' => 'Umfrage geschlossen',
+			'messaging.workspace.poll_expired' => 'Umfrage abgelaufen',
+			'messaging.workspace.playback_speed' => 'Wiedergabegeschwindigkeit',
+			'messaging.workspace.more_media' => ({required Object count}) => 'Weitere Anhänge: ${count}',
+			'messaging.workspace.selection_count' => ({required Object count}) => 'Ausgewählte Anhänge: ${count}',
+			'messaging.workspace.call_incoming' => 'Eingehender Anruf',
+			'messaging.workspace.call_outgoing' => 'Ausgehender Anruf',
+			'messaging.workspace.call_missed' => 'Verpasster Anruf',
+			'messaging.workspace.off' => 'Aus',
+			'messaging.workspace.one_day' => '24 Stunden',
+			'messaging.workspace.one_week' => '7 Tage',
+			'messaging.workspace.one_month' => '30 Tage',
+			'messaging.workspace.quarter' => '90 Tage',
 			'glass_ui.courses_title' => 'Jeder Kurs: Raum zum Wachsen.',
 			'glass_ui.courses_subtitle' => 'Vorlesungen, Materialien, Lehrende und Gruppen im gemeinsamen Kontext.',
 			'glass_ui.university_title' => 'Deine Universität, näher.',
@@ -6369,6 +6699,8 @@ extension on TranslationsDe {
 			'ui.schedule_builder.the_schedule_item_could_not_be_saved' => 'Der Termineintrag konnte nicht gespeichert werden.',
 			'ui.schedule_builder.the_schedule_item_could_not_be_removed' => 'Der Termineintrag konnte nicht entfernt werden.',
 			'ui.schedule_builder.choose_a_valid_opening_and_closing_time' => 'Wählen Sie gültige Öffnungs- und Schließzeiten.',
+			'ui.schedule_builder.registration_window_has_started' => 'Dieser Registrierungszeitraum hat bereits begonnen. Er kann mit dieser Aktion nicht geändert werden.',
+			'ui.schedule_builder.registration_window_prerequisite' => 'Wählen Sie ein aktives Semester und veröffentlichen Sie die Prioritäten vor dem Speichern.',
 			'ui.schedule_builder.registration_window_saved' => 'Registrierungszeitraum gespeichert.',
 			'ui.schedule_builder.the_registration_window_could_not_be_saved' => 'Der Registrierungszeitraum konnte nicht gespeichert werden.',
 			'ui.schedule_builder.gpa_priority_policy_saved' => 'Notendurchschnitts-Prioritätsregelung gespeichert.',
@@ -6418,6 +6750,7 @@ extension on TranslationsDe {
 			'ui.schedule_builder.available_time_slot' => 'Verfügbares Zeitfenster',
 			'ui.course_file_actions.file_launcher_unavailable' => 'Dateiöffnung nicht verfügbar.',
 			'ui.registration.registration_could_not_be_loaded_try_again' => 'Die Registrierung konnte nicht geladen werden. Versuchen Sie es erneut.',
+			'ui.registration.refreshing_registration_details' => 'Registrierungsdetails werden aktualisiert',
 			'ui.registration.registration_details_could_not_be_refreshed' => 'Die Registrierungsdetails konnten nicht aktualisiert werden.',
 			'ui.registration.awaiting_tuition_payment' => 'Die Registrierung wartet auf die Zahlung der Studiengebühren.',
 			'ui.registration.paid_registration_pending' => 'Die Zahlung wurde empfangen. Die endgültige Registrierung steht aus.',
@@ -6469,6 +6802,8 @@ extension on TranslationsDe {
 			'ui.digital_id_theme_repository.respiratory_care' => 'Atemtherapie',
 			'ui.digital_id_theme_repository.dental_prosthetics' => 'Zahnersatz',
 			'ui.digital_id_theme_repository.health_admin' => 'Gesundheitsverwaltung',
+			_ => null,
+		} ?? switch (path) {
 			'ui.digital_id_theme_repository.management' => 'Management',
 			'ui.digital_id_theme_repository.accounting_en' => 'Rechnungswesen (Englisch)',
 			'ui.digital_id_theme_repository.business_en' => 'Betriebswirtschaft (Englisch)',
@@ -6510,8 +6845,6 @@ extension on TranslationsDe {
 			'ui.digital_id_theme_repository.biomedical_computing' => 'Biomedizinische Informatik',
 			'ui.digital_id_theme_repository.data_science' => 'Datenwissenschaft',
 			'ui.digital_id_theme_repository.robotics' => 'Robotik',
-			'ui.formats.file_size_bytes' => ({required Object value}) => '${value} B',
-			'ui.formats.file_size_kibibytes' => ({required Object value}) => '${value} KiB',
 			'ui.formats.section_seats' => ({required Object value1, required Object value2}) => '${value1} (${value2} Plätze)',
 			'ui.formats.duration_minutes' => ({required Object value}) => '${value} Minuten',
 			'ui.formats.selected_time' => ({required Object value1, required Object value2}) => 'Ausgewählt: ${value1}–${value2}',
@@ -6524,6 +6857,8 @@ extension on TranslationsDe {
 			'ui.formats.staff_action' => ({required Object value}) => 'Aktion: ${value}',
 			'ui.formats.invoice_amount' => ({required Object value}) => '${value} EGP',
 			'ui.formats.student_identifier' => ({required Object value}) => 'ID: ${value}',
+			'ui.formats.file_size_bytes' => ({required Object value}) => '${value} B',
+			'ui.formats.file_size_kibibytes' => ({required Object value}) => '${value} KiB',
 			'ui.formats.balance_amount' => ({required Object value}) => '${value} EGP',
 			'ui.formats.registration_window_date_time' => ({required Object date, required Object time}) => '${date}, ${time}',
 			'ui.formats.registration_opens_in' => ({required Object value}) => 'Die Registrierung öffnet in ${value}',
@@ -6591,8 +6926,6 @@ extension on TranslationsDe {
 			'reference_copy.colleges.pharmacy.about.goals_en.1' => 'Support drug research projects',
 			'reference_copy.colleges.pharmacy.about.goals_en.2' => 'Achieve international academic standards',
 			'reference_copy.colleges.pharmacy.departments_ar.0' => 'قسم الكيمياء الصيدلية',
-			_ => null,
-		} ?? switch (path) {
 			'reference_copy.colleges.pharmacy.departments_ar.1' => 'قسم العقاقير',
 			'reference_copy.colleges.pharmacy.departments_ar.2' => 'قسم الصيدلة الإكلينيكية',
 			'reference_copy.colleges.pharmacy.departments_en.0' => 'Pharmaceutical Chemistry',
@@ -6983,6 +7316,77 @@ extension on TranslationsDe {
 			'registration_failures.conflict' => 'Die Anmeldung wurde geändert. Aktualisieren und überprüfen Sie Ihre Auswahl.',
 			'registration_failures.network' => 'Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
 			'registration_failures.unknown' => 'Die Anmeldung konnte nicht abgeschlossen werden. Versuchen Sie es erneut.',
+			_ => null,
+		} ?? switch (path) {
+			'access.permission_requests' => 'Berechtigungsanträge',
+			'access.permission_requests_empty' => 'Sie haben keine Berechtigungsanträge.',
+			'access.permission_request_draft' => 'Entwurf',
+			'access.permission_request_submitted' => 'Eingereicht',
+			'access.permission_request_withdrawn' => 'Zurückgezogen',
+			'access.permission_request_expired' => 'Abgelaufen',
+			'access.role_parent_add_for' => ({required Object role}) => '${role} als übergeordnete Rolle hinzufügen',
+			'access.role_parent_remove_for' => ({required Object role}) => '${role} als übergeordnete Rolle entfernen',
+			'access.role_hierarchy' => 'Rollenvererbung',
+			'access.role_parent_empty' => 'Keine geeigneten übergeordneten Rollen in diesem Bereich.',
+			'access.role_parent_inherited' => 'Geerbt',
+			'access.role_parent_add' => 'Übergeordnete Rolle hinzufügen',
+			'access.role_parent_remove' => 'Übergeordnete Rolle entfernen',
+			'access.role_catalog' => 'Rollenkatalog',
+			'access.role_catalog_empty' => 'In diesem Bereich sind keine Rollen definiert.',
+			'access.role_catalog_next' => 'Nächste Seite',
+			'access.role_catalog_previous' => 'Vorherige Seite',
+			'access.role_catalog_active' => 'Aktiv',
+			'access.role_catalog_inactive' => 'Inaktiv',
+			'access.transfer_title' => 'Übertragung der Plattforminhaberschaft',
+			'access.transfer_request' => 'Übertragung anfordern',
+			'access.transfer_accept' => 'Inhaberschaft übernehmen',
+			'access.transfer_cancel' => 'Übertragung abbrechen',
+			'access.transfer_request_description' => 'Gib die bestätigte Kontokennung des Empfängers ein. Der Empfänger muss den Antrag nach Bestätigung mit dem Authenticator annehmen.',
+			'access.transfer_accept_description' => 'Mit der Annahme wirst du Systemeigentümer. Die Plattformberechtigung des bisherigen Eigentümers endet.',
+			'access.transfer_cancel_description' => 'Der Empfänger kann diesen Antrag anschließend nicht mehr annehmen.',
+			'access.transfer_account_id' => 'Kontokennung des Empfängers',
+			'access.transfer_account_invalid' => 'Gib eine gültige Kennung für ein anderes Konto ein.',
+			'access.transfer_incoming' => 'Eingehende Übertragung',
+			'access.transfer_outgoing' => 'Ausgehende Übertragung',
+			'access.transfer_pending' => 'Antwort des Empfängers ausstehend',
+			'access.transfer_accepted' => 'Angenommen',
+			'access.transfer_cancelled' => 'Abgebrochen',
+			'access.transfer_expired' => 'Abgelaufen',
+			'access.transfer_deadline' => ({required Object date}) => 'Läuft am ${date} ab',
+			'access.verify_authenticator' => 'Authenticator bestätigen',
+			'access.authenticator' => 'Authenticator',
+			'access.authenticator_code' => 'Authenticator-Code',
+			'access.no_verified_authenticator' => 'Für dieses Konto ist kein bestätigter Authenticator verfügbar.',
+			'access.authenticator_failed' => 'Bestätigung fehlgeschlagen. Versuche einen neuen Code.',
+			'access.create_role' => 'Rolle erstellen',
+			'access.create_role_inactive_description' => 'Neue Rollen bleiben inaktiv, bis sie separat genehmigt und zugewiesen wurden.',
+			'access.technical_authority' => 'Technische Berechtigung',
+			'access.academic_authority' => 'Akademische Berechtigung',
+			'access.role_domain' => 'Berechtigungsbereich',
+			'access.role_code' => 'Rollenkennung',
+			'access.role_code_invalid' => 'Verwende 2–63 Kleinbuchstaben, Ziffern oder Unterstriche und beginne mit einem Buchstaben. Wähle einen anderen Namen als system_owner.',
+			'access.role_created' => 'Die inaktive Rolle wurde erstellt.',
+			'access.role_step_up_required' => 'Zum Erstellen von Rollen ist eine kürzlich per Authenticator bestätigte Sitzung erforderlich.',
+			'access.platform_authority' => 'Plattformberechtigung',
+			'access.system_owner' => 'Systemeigentümer',
+			'access.reviewer_requests' => 'Bewerbungen als Prüfer',
+			'access.no_reviewer_requests' => 'Sie haben keine Bewerbungen als Prüfer.',
+			'access.reviewer_request_pending' => 'Zur Prüfung eingereicht',
+			'access.reviewer_request_withdrawn' => 'Zurückgezogen',
+			'access.withdraw_title' => 'Bewerbung zurückziehen',
+			'access.withdraw_confirmation' => 'Möchten Sie diese Bewerbung zurückziehen?',
+			'access.withdraw_failed' => 'Die Bewerbung konnte nicht zurückgezogen werden. Versuchen Sie es erneut.',
+			'access.previous_requests' => 'Vorherige Bewerbungen',
+			'access.next_requests' => 'Weitere Bewerbungen',
+			'access.title' => 'Mein Zugriff',
+			'access.subtitle' => 'Ihre aktuellen Kontorollen und Berechtigungsschlüssel.',
+			'access.roles_title' => 'Kontorollen',
+			'access.permissions_title' => 'Aktuelle Berechtigungsschlüssel',
+			'access.scope_title' => 'So funktioniert der Zugriff',
+			'access.scope_description' => 'Kontorollen und Berechtigungsschlüssel garantieren keinen Zugriff auf jeden Datensatz. Der Server prüft jede Aktion und ihren Geltungsbereich. Formelle akademische Befugnisse erfordern gesondert geprüfte institutionelle Nachweise.',
+			'access.no_permissions' => 'Für dieses Konto wurden keine Berechtigungsschlüssel zurückgegeben.',
+			'access.unavailable_title' => 'Kontozugriff ist nicht verfügbar',
+			'access.unavailable_description' => 'Ihre Kontoinformationen müssen vollständig geladen sein und die aktuellen Zugriffsprüfungen bestehen.',
 			_ => null,
 		};
 	}

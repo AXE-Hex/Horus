@@ -9,7 +9,7 @@ import 'package:horus/features/welcome/presentation/screens/welcome_screen.dart'
 
 class _SignedOutAuth extends AuthController {
   @override
-  AuthState build() => const AuthState();
+  AuthState build() => AuthState();
 }
 
 void main() {

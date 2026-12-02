@@ -19,7 +19,7 @@ class ChatContactPrivacy extends ConsumerWidget {
   const ChatContactPrivacy({super.key, required this.peerId});
   final String peerId;
 
-  Future<void> _change(BuildContext context, WidgetRef ref) async {
+  Future<void> change(BuildContext context, WidgetRef ref) async {
     final actor = ref.read(authControllerProvider);
     if (!actor.isReady ||
         !actor.hasPermission(RolePermission.accessMessaging)) {
@@ -91,7 +91,7 @@ class ChatContactPrivacy extends ConsumerWidget {
             : IconButton(
                 tooltip: t.messaging.contact_privacy,
                 icon: Icon(blocked ? Icons.shield : Icons.shield_outlined),
-                onPressed: () => _change(context, ref),
+                onPressed: () => change(context, ref),
               ),
       );
 }

@@ -8,6 +8,7 @@ import 'package:horus/core/router/app_router.dart';
 import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/academic/presentation/providers/course_catalog_provider.dart';
 import 'package:horus/features/settings/presentation/screens/profile_screen.dart';
+import 'package:horus/features/settings/presentation/screens/my_access_screen.dart';
 import 'package:horus/features/onboarding/presentation/screens/colleges_screen.dart';
 import '../../design_system/glass_preview_fixtures.dart';
 
@@ -37,7 +38,7 @@ void main() {
       final original = container.read(authControllerProvider);
       controller.replace(original.copyWith(permissionCodes: {}));
       expect(container.read(routerProvider), same(first));
-      controller.replace(const AuthState());
+      controller.replace(AuthState());
       final signedOut = container.read(routerProvider);
       expect(signedOut, isNot(same(first)));
       final firstShell = first.configuration.routes
@@ -102,6 +103,11 @@ void main() {
       await tester.tap(profileDestination);
       await tester.pumpAndSettle();
       await tester.tap(find.text(t.extracted.account));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.access.title));
+      await tester.pumpAndSettle();
+      expect(find.byType(MyAccessScreen), findsOneWidget);
+      await tester.tap(find.byTooltip(t.common.back));
       await tester.pumpAndSettle();
       await tester.tap(find.text(t.extracted.edit_profile));
       await tester.pumpAndSettle();

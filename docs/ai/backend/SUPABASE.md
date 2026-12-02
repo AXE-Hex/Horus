@@ -84,3 +84,7 @@ Every public repository-to-backend operation should define, as applicable:
 - Set reasonable limits for page sizes, retry/backoff, idempotency-key retention and query scope based on observed requirements. Do not invent universal timeout constants.
 - Use correlated request identifiers where the stack supports them, with redacted error metadata and no private payload/secret logging.
 - Prefer event delivery with explicit deduplication, ordering and reconnect semantics; avoid exactly-once claims without verified server guarantees.
+
+## Additional lifecycle, abuse and API compatibility contracts
+
+For sensitive RPC/Edge changes apply `../security/SECURE_DEVELOPMENT.md` and `../operations/RELIABILITY_OBSERVABILITY_RECOVERY.md`: threat boundaries, least-privilege secrets, request-size/rate/abuse control and structured privacy-safe diagnostics. Test deployed-client and checked-in-migration **signature compatibility** (including missing RPC `PGRST202` and PostgREST schema exposure) without modifying hosted schemas unless separately approved. Version additive changes and test older supported clients. See `../reliability/OFFLINE_SYNC_NOTIFICATIONS.md` for idempotent writes and safe reconnect behavior; a client retry is not permission to repeat a privileged mutation.

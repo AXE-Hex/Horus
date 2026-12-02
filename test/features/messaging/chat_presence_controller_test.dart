@@ -1,6 +1,9 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'dart:async';
 import 'dart:convert';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/features/messaging/presentation/widgets/chat_presence_controls.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:horus/features/messaging/data/models/chat_presence.dart';
@@ -75,6 +78,78 @@ Future<void> _until(bool Function() predicate) async {
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  testWidgets(
+    'direct Invisible control persists without changing DND or visibility choices',
+    (tester) async {
+      final backend = _PresenceBackend();
+      backend.settings[firstFeedUser] = {
+        'show_online': false,
+        'show_last_seen': true,
+        'invisible': false,
+        'dnd_enabled': true,
+        'dnd_until': '2028-01-01T00:00:00Z',
+        'dnd_start': '22:00:00',
+        'dnd_end': '07:00:00',
+        'dnd_zone': 'Africa/Cairo',
+      };
+      final client = (await tester.runAsync(
+        () async => backend.createClient(),
+      ))!;
+      final container = (await tester.runAsync(
+        () => feedTestContainer(client),
+      ))!;
+      final subscription = container.listen(chatPresenceProvider, (_, _) {});
+      try {
+        await tester.runAsync(
+          () => container.read(chatPresenceProvider.future),
+        );
+        await tester.pumpWidget(
+          UncontrolledProviderScope(
+            container: container,
+            child: TranslationProvider(
+              child: const MaterialApp(
+                home: Scaffold(body: ChatInvisibleToggle()),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        for (final enabled in [true, false]) {
+          await tester.tap(find.byKey(const ValueKey('chat-invisible-toggle')));
+          await tester.runAsync(() async {
+            await _until(
+              () => backend.settings[firstFeedUser]!['invisible'] == enabled,
+            );
+          });
+          await tester.pumpAndSettle();
+          final saved = container.read(chatPresenceProvider).requireValue!;
+          expect(saved.invisible, enabled);
+          expect(saved.dndEnabled, isTrue);
+          expect(saved.showOnline, isFalse);
+          expect(saved.showLastSeen, isTrue);
+          expect(saved.dndStart, '22:00:00');
+          expect(saved.dndEnd, '07:00:00');
+          expect(saved.dndZone, 'Africa/Cairo');
+          container.invalidate(chatPresenceProvider);
+          await tester.runAsync(
+            () => container.read(chatPresenceProvider.future),
+          );
+          await tester.pumpAndSettle();
+          expect(
+            container.read(chatPresenceProvider).requireValue!.invisible,
+            enabled,
+          );
+        }
+        expect(tester.takeException(), isNull);
+      } finally {
+        await tester.pumpWidget(const SizedBox.shrink());
+        subscription.close();
+        container.dispose();
+        await tester.runAsync(client.dispose);
+      }
+    },
+  );
+
   test(
     'late preference restoration never publishes a previous account heartbeat',
     () async {

@@ -176,6 +176,30 @@ Future<ProviderContainer> _pump(
 }
 
 void main() {
+  testWidgets('repeated recipient activation opens one conversation', (
+    tester,
+  ) async {
+    final backend = _Backend()..holdOpen = Completer<void>();
+    await _pump(tester, backend);
+    try {
+      final recipient = find.byType(ListTile).first;
+      await tester.tap(recipient);
+      await tester.tap(recipient);
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      expect(backend.opens, hasLength(1));
+      backend.holdOpen!.complete();
+      await _flush(tester);
+      expect(find.byType(CollegePeoplePicker), findsNothing);
+      expect(find.text('Compose'), findsOneWidget);
+      expect(find.text(_conversation), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    } finally {
+      if (!backend.holdOpen!.isCompleted) backend.holdOpen!.complete();
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
+  });
   for (final (width, locale, scale, dark) in [
     (320.0, AppLocale.ar, 2.0, true),
     (390.0, AppLocale.en, 1.0, false),

@@ -1,0 +1,18 @@
+{
+  "kind": "Syntax discovery, not verified route reachability or permission enforcement",
+  "files_scanned": 358,
+  "entry_counts": {
+    "control_candidate": 781,
+    "screen_candidate": 76,
+    "route_declaration": 65,
+    "overlay_entry": 37
+  },
+  "sha256": "518ad893dbbc1f83bf8eb479112cfdd7f76bf2346e78ca7aae3924ebac54d881",
+  "all_rows": "952 NOT_INSPECTED; 3 prior reviewed entries preserved; 4 new bounded My Access entries",
+  "source_root": "lib; excludes generated Dart and symlinks",
+  "command": "dart run tool/verification/authorization_ui_inventory.dart /home/axe/Documents/app/Horus <new-candidate-file>",
+  "tests": "4 passed; first run caught incorrect fixture line expectation (4 vs actual Dart line 3); corrected against source, no production assertions weakened.",
+  "reviewed_control_entries": 5,
+  "whole_screens_certified": 0,
+  "bounded_my_access_entries": 4
+}

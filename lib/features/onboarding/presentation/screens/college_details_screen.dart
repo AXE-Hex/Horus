@@ -1,4 +1,5 @@
 import 'package:horus/core/theme/app_colors.dart';
+import 'package:horus/features/colleges/colleges.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/auth/roles.dart';
 import 'package:horus/core/constants/colleges_data.dart';
@@ -99,6 +100,25 @@ class _CollegeDetailsScreenState extends ConsumerState<CollegeDetailsScreen> {
           ),
           const SizedBox(height: 16),
           if (_section == 0) ...[
+            ref
+                .watch(academicCatalogProvider)
+                .when(
+                  loading: () => const HorusLoadingState(inline: true),
+                  error: (_, _) => HorusErrorState(
+                    message: t.academic.error,
+                    onRetry: () => ref.invalidate(academicCatalogProvider),
+                  ),
+                  data: (catalog) {
+                    final content =
+                        catalog.facultyContent[collegeData['id']?.toString()];
+                    return content == null
+                        ? const SizedBox.shrink()
+                        : Padding(
+                            padding: const EdgeInsets.only(bottom: 24),
+                            child: AcademicEducationalSection(content: content),
+                          );
+                  },
+                ),
             if (_hasStats) ...[
               _buildSectionHeader(
                 context,

@@ -3,6 +3,15 @@ import 'package:flutter/material.dart';
 /// Canonical Horus palette. Feature screens should use theme roles first and
 /// these scale values only for branded or semantic accents.
 abstract final class AppColors {
+  static List<Color> referenceSurface(bool dark) =>
+      dark ? [darkSurface, darkBackground] : [lightSurface, lightBackground];
+  static Color referenceLine(bool dark) =>
+      gold500.withValues(alpha: dark ? .18 : .12);
+  static List<Color> surfaceDepth(Color surface) => [
+    surface,
+    surface.withValues(alpha: .82),
+  ];
+
   static const transparent = Color(0x00FFFFFF);
   static const onMedia70 = Color(0xB3FFFFFF);
   static const onMedia24 = Color(0x3DFFFFFF);

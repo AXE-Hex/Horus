@@ -1,0 +1,7 @@
+# Suggested insert for the *existing* repository-root `AGENTS.md`
+
+> **Do not replace the existing root file with this snippet.** Insert this section once, preferably near the UI/design/localization policy, after checking that the current `AGENTS.md` does not already contain an equivalent or newer requirement. The linked specialist document is the single source of detailed rules.
+
+## Mandatory centralized UI resources (HORUS)
+
+For any relevant Flutter UI, theme, copy, navigation or shared-component work, consult `docs/ai/frontend/RESOURCE_OWNERSHIP.md` **on demand**. All visual colors must be defined/mapped through the existing canonical theme/color token sources; no feature-local hardcoded palettes. All developer-authored user-facing strings must use source Slang translation keys completed for **every currently enabled language**, including errors, accessibility, notification copy and action labels. Do not hand-edit generated translations. Reusable components and cross-feature primitives with the same contract must use the one canonical shared/core owner, rather than duplicate implementations; feature-only logic remains in its owning feature. Also use canonical typography, spacing, radii, icons, motion, assets and navigation route definitions. Verify all actual consumers, responsive/RTL and light/dark behavior, and relevant test coverage. The application uses **Riverpod 3 only**; never introduce BLoC/Cubit. Preserve existing behavior, security and uncommitted changes.

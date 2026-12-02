@@ -18,6 +18,27 @@ extension _SettingsScreenSections on _SettingsScreenState {
           onTap: () => context.push('/profile'),
         ),
         if (canAccessRouteForState(
+          '/my-access',
+          ref.watch(authControllerProvider),
+        )) ...[
+          _divider(context),
+          _buildSettingItem(
+            context: context,
+            icon: Icons.verified_user_outlined,
+            title: t.access.title,
+            subtitle: t.access.subtitle,
+            isGlass: false,
+            onTap: () {
+              if (canAccessRouteForState(
+                '/my-access',
+                ref.read(authControllerProvider),
+              )) {
+                context.push('/my-access');
+              }
+            },
+          ),
+        ],
+        if (canAccessRouteForState(
           '/digital-id',
           ref.watch(authControllerProvider),
         )) ...[

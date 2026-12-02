@@ -1,0 +1,204 @@
+{
+  "date": "2026-11-10",
+  "layout": "Canonical supplied docs root; no docs/authorization duplication",
+  "sources": [
+    {
+      "path": "docs/START_HORUS_AUTHORIZATION_EXECUTION.md",
+      "sha256": "6d73c64ae36b21bd6aa9527766565fbabcb930690d18f76d41a5994763c1eb4e",
+      "bytes": 17883
+    },
+    {
+      "path": "docs/AUTHORIZATION_UI_UX_IMPLEMENTATION_CONTRACT.md",
+      "sha256": "96a67c56aa0cd868f78aad80c7577baf02096a70e91d6521a2aca5d75365ce92",
+      "bytes": 16741
+    },
+    {
+      "path": "docs/README_READ_FIRST.md",
+      "sha256": "9822bc758cd88b63a3680496d9d61d9075cbdcce36271bb2c1086a111d4785cd",
+      "bytes": 2529
+    },
+    {
+      "path": "docs/specs/HORUS_ACADEMIC_AUTHORIZATION_V1_3_1_EXTENDED_RESOURCE_ROLES_DRAFT.md",
+      "sha256": "5a92660d291e2ea725e8518ca20c8b8ecff5c4bcacc1d2c7c751f682403b517d",
+      "bytes": 271279
+    },
+    {
+      "path": "docs/specs/HORUS_ACADEMIC_AUTHORIZATION_V1_3_IMPLEMENTATION_READY.md",
+      "sha256": "fbecfea86dd24f1b2995df41c9962f7e37f97530aa940a43af433287a80d9b6d",
+      "bytes": 241285
+    },
+    {
+      "path": "docs/specs/V13_NORMATIVE_ADDENDUM.md",
+      "sha256": "1050d5a4ea1beaed4c6d8a3af7aa535e4c126184d496117b241f63ca458eebd1",
+      "bytes": 49974
+    },
+    {
+      "path": "docs/registers/AUTHORITY_DECISION_REGISTER.csv",
+      "sha256": "bd8d9b3275aeabfc3a14bf9e72be619e96e1856f5b937b1e140ded1bffc3e3e1",
+      "bytes": 4347,
+      "rows": 21,
+      "fields": [
+        "id",
+        "subject",
+        "required_evidence",
+        "proposed_safe_contract",
+        "default_until_verified",
+        "competent_reviewer",
+        "evidence_link",
+        "status"
+      ]
+    },
+    {
+      "path": "docs/registers/HORUS_AUTHORIZATION_UI_PERMISSION_COVERAGE_443_PLUS_CANDIDATES.csv",
+      "sha256": "ffd7a45c9cf29b51f61e448586f1cc71d2c2818c47780ab44379fed10a5ed0fe",
+      "bytes": 230813,
+      "rows": 453,
+      "fields": [
+        "source_kind",
+        "permission_key",
+        "domain",
+        "candidate_ui_surface_NOT_VERIFIED",
+        "candidate_action_label_NOT_VERIFIED",
+        "candidate_ui_control_class",
+        "ui_existing_route_verified",
+        "ui_existing_control_verified",
+        "ui_protection_decision",
+        "required_eligibility_basis",
+        "scope_candidate_UNVERIFIED",
+        "permission_activation",
+        "server_policy_and_enforcement_verified",
+        "storage_realtime_export_background_verified",
+        "approved_authority_source",
+        "risk_hint",
+        "positive_test_id",
+        "wrong_scope_test_id",
+        "revoked_test_id",
+        "unverified_source_test_id",
+        "implementation_status",
+        "evidence_paths_and_results"
+      ]
+    },
+    {
+      "path": "docs/registers/HORUS_RESOURCE_LOCAL_ROLES_48_CANDIDATES.csv",
+      "sha256": "6a098236988b038142da61c86116318ac1c68256cc66f6abdf354bb1b28ffaa5",
+      "bytes": 14416,
+      "rows": 48,
+      "fields": [
+        "category",
+        "id",
+        "title_ar",
+        "title_en",
+        "candidate_actions_ar",
+        "matching_existing_v13_keys",
+        "restriction_ar",
+        "status",
+        "role_kind"
+      ]
+    },
+    {
+      "path": "docs/registers/LEGACY_PERMISSION_CROSSWALK_30.csv",
+      "sha256": "e60dba22875130ef2f2a162e1ce6b2b26c936c756f271dc59d40bb3304b1d6e8",
+      "bytes": 6895,
+      "rows": 30,
+      "fields": [
+        "legacy_key",
+        "candidate_target_keys",
+        "classification",
+        "target_keys_present",
+        "unresolved_key_candidates",
+        "migration_action",
+        "auto_equivalence",
+        "legacy_access_until_cutover",
+        "cutover_gate",
+        "policy_owner",
+        "verified"
+      ]
+    },
+    {
+      "path": "docs/registers/PERMISSION_POLICY_MATRIX_443.csv",
+      "sha256": "62c67a99351778a06f12c9bc0f41fb9e9c4e8fbd0cdc54ef3358dada7bdc6200",
+      "bytes": 168368,
+      "rows": 443,
+      "fields": [
+        "index",
+        "permission_key",
+        "domain",
+        "operation_description",
+        "baseline_risk_hint",
+        "risk_status",
+        "activation",
+        "authority_source",
+        "delegable",
+        "allow_ancestor_scopes",
+        "candidate_resource_scope",
+        "max_grant_seconds",
+        "approval_policy",
+        "default_decision",
+        "implementation_state",
+        "enforcement_evidence",
+        "positive_test_id",
+        "wrong_scope_test_id",
+        "revoked_test_id",
+        "unverified_source_test_id"
+      ]
+    },
+    {
+      "path": "docs/registers/PERMISSION_TEMPLATE_PROPOSALS.csv",
+      "sha256": "36c4aab6bd73e8db03e33876fcf67989549b8e610cc4a3a932f91dfbd524a33e",
+      "bytes": 6321,
+      "rows": 23,
+      "fields": [
+        "template_code",
+        "template_version",
+        "proposed_actions",
+        "proposed_scope",
+        "status",
+        "automatically_activated",
+        "approval_evidence",
+        "max_duration_seconds",
+        "verified_keys",
+        "missing_keys"
+      ]
+    },
+    {
+      "path": "docs/registers/PERMISSION_TEST_REQUIREMENTS_1772.csv",
+      "sha256": "e7b2e15b77a46359bc90d31a9098140db2cab9144338d8f615e654bb0b9ac2a6",
+      "bytes": 243119,
+      "rows": 1772,
+      "fields": [
+        "test_id",
+        "permission_key",
+        "domain",
+        "scenario",
+        "expected",
+        "status",
+        "automation",
+        "evidence"
+      ]
+    },
+    {
+      "path": "docs/registers/TITLE_NORMALIZATION_MATRIX_140.csv",
+      "sha256": "9eedbfae85788a92a957ec61e9d0baa51fb651a9f169990cd14912c0ee340a57",
+      "bytes": 29722,
+      "rows": 140,
+      "fields": [
+        "code",
+        "arabic",
+        "english",
+        "source_model_type",
+        "target_dimension_candidate",
+        "is_official",
+        "activation",
+        "auto_grants",
+        "eligibility_source",
+        "scope_authority",
+        "evidence_id",
+        "test_id"
+      ]
+    }
+  ],
+  "state": "AVAILABILITY_AND_FULL_CSV_PARSE_ONLY; SEMANTIC_RECONCILIATION_PENDING",
+  "owner_request": "/home/axe/.codex/attachments/0e4ce179-bf45-41ef-826b-1d542397bb2a/Pasted text.txt",
+  "semantic_validation": "Eight registers and original master key/description/risk/bilingual-label semantics validated; structural classification does not establish institutional authority.",
+  "semantic_evidence": "CATALOG_VALIDATION.json; H13_CATALOG_FOUNDATION.md"
+}

@@ -11,7 +11,7 @@ import 'package:horus/shared/widgets/horus_feature_banner.dart';
 
 class _EmptyAuthController extends AuthController {
   @override
-  AuthState build() => const AuthState();
+  AuthState build() => AuthState();
 }
 
 class _EmptyFeedNotifier extends FeedNotifier {

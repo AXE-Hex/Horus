@@ -11,7 +11,7 @@ import 'package:horus/shared/widgets/app_card.dart';
 
 class _NoPermissionAuthController extends AuthController {
   @override
-  AuthState build() => const AuthState();
+  AuthState build() => AuthState();
 }
 
 class _SinglePostNotifier extends FeedNotifier {

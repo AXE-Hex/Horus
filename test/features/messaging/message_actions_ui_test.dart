@@ -227,6 +227,26 @@ void main() {
         );
         await _flush(tester);
         expect(find.text('Original question'), findsOneWidget);
+        await tester.tap(
+          find.byTooltip(t.messaging.workspace.conversation_menu),
+        );
+        await _flush(tester);
+        await tester.tap(find.text(t.messaging.workspace.select_messages));
+        await _flush(tester);
+        await tester.tap(find.byType(Checkbox).first);
+        await _flush(tester);
+        expect(
+          find.text('${t.messaging.workspace.selected}: 1'),
+          findsOneWidget,
+        );
+        expect(
+          find.text('Original question'),
+          findsOneWidget,
+          reason: 'Selection must not duplicate message text',
+        );
+        await tester.tap(find.byTooltip(t.shared.close));
+        await _flush(tester);
+        expect(find.byType(Checkbox), findsNothing);
         Future<void> menu(String action) async {
           await tester.tap(find.byTooltip(t.messaging.actions).first);
           await _flush(tester);
@@ -253,7 +273,15 @@ void main() {
         await menu(t.messaging.star);
         expect(backend.starred, isTrue);
         expect(find.byIcon(Icons.star), findsOneWidget);
+        await tester.tap(find.byTooltip(t.messaging.actions).first);
+        await _flush(tester);
+        await tester.tap(find.byTooltip('👍'));
+        await _flush(tester);
+        expect(backend.reaction, '👍');
+        expect(find.text('👍 1'), findsOneWidget);
         await menu(t.messaging.react);
+        await tester.tap(find.text(t.messaging.emoji));
+        await _flush(tester);
         await tester.tap(find.text('❤️'));
         await _flush(tester);
         expect(backend.reaction, '❤️');
@@ -284,8 +312,9 @@ void main() {
         expect(tester.takeException(), isNull);
       } finally {
         await tester.pumpWidget(const SizedBox());
+        container.dispose();
         await tester.runAsync(() async {
-          container.dispose();
+          await client.removeAllChannels();
           await client.dispose();
         });
         await finishRealtimeTestCleanup(tester, client);
@@ -366,8 +395,9 @@ void main() {
             AppLifecycleState.resumed,
           );
           await tester.pumpWidget(const SizedBox());
+          container.dispose();
           await tester.runAsync(() async {
-            container.dispose();
+            await client.removeAllChannels();
             await client.dispose();
           });
           await finishRealtimeTestCleanup(tester, client);
@@ -425,8 +455,9 @@ void main() {
         expect(tester.takeException(), isNull);
       } finally {
         await tester.pumpWidget(const SizedBox());
+        container.dispose();
         await tester.runAsync(() async {
-          container.dispose();
+          await client.removeAllChannels();
           await client.dispose();
         });
         await finishRealtimeTestCleanup(tester, client);
@@ -474,8 +505,9 @@ void main() {
         expect(tester.takeException(), isNull);
       } finally {
         await tester.pumpWidget(const SizedBox());
+        container.dispose();
         await tester.runAsync(() async {
-          container.dispose();
+          await client.removeAllChannels();
           await client.dispose();
         });
         await finishRealtimeTestCleanup(tester, client);
@@ -538,8 +570,9 @@ void main() {
           expect(tester.takeException(), isNull);
         } finally {
           await tester.pumpWidget(const SizedBox());
+          container.dispose();
           await tester.runAsync(() async {
-            container.dispose();
+            await client.removeAllChannels();
             await client.dispose();
           });
           await finishRealtimeTestCleanup(tester, client);
@@ -584,8 +617,9 @@ void main() {
         expect(tester.takeException(), isNull);
       } finally {
         await tester.pumpWidget(const SizedBox.shrink());
+        container.dispose();
         await tester.runAsync(() async {
-          container.dispose();
+          await client.removeAllChannels();
           await client.dispose();
         });
         await finishRealtimeTestCleanup(tester, client);

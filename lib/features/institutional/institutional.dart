@@ -4,5 +4,6 @@ export 'data/repositories/institutional_repository.dart'
 export 'presentation/providers/institutional_provider.dart'
     show
         departmentByIdProvider,
+        collegeDepartmentsProvider,
         collegeRealTimeStatsProvider,
         collegeStaffListProvider;

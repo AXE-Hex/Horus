@@ -131,23 +131,21 @@ class AppTextStyles {
     fontFeatures: const [FontFeature.tabularFigures()],
   );
 
-  /// TextTheme factory: Arabic receives Cairo and English receives Inter.
-  /// Flutter's ambient text scaler remains responsible for user text scaling.
+  /// Offline families for the configured writing systems; ambient text scaling
+  /// remains responsible for the user's accessibility size.
   static TextTheme forLocale(Locale locale) {
-    final arabic = locale.languageCode.toLowerCase().startsWith('ar');
-    TextStyle make(double size, FontWeight weight, double height) => arabic
-        ? TextStyle(
-            fontFamily: 'Cairo',
-            fontSize: size,
-            fontWeight: weight,
-            height: height,
-          )
-        : TextStyle(
-            fontFamily: 'Inter',
-            fontSize: size,
-            fontWeight: weight,
-            height: height,
-          );
+    final language = locale.languageCode.toLowerCase();
+    final family = language.startsWith('ar')
+        ? 'Cairo'
+        : language.startsWith('zh')
+        ? 'NotoSansSC'
+        : 'Inter';
+    TextStyle make(double size, FontWeight weight, double height) => TextStyle(
+      fontFamily: family,
+      fontSize: size,
+      fontWeight: weight,
+      height: height,
+    );
 
     return TextTheme(
       displayLarge: make(32, FontWeight.w700, 1.25),

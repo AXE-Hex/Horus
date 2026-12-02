@@ -1,0 +1,174 @@
+id,phase,track,name,count
+STU-01,P12,1,Student dashboard and priorities,13
+STU-02,P21,5,Daily and weekly timetable,13
+STU-03,P22,5,Attendance and absence,13
+STU-04,P19,5,Course catalog and registration,13
+STU-05,P23,5,Examination schedules and grades,13
+STU-06,P24,5,Academic transcript and progress,13
+STU-07,P19,5,Academic advisor and action plans,13
+STU-08,P30,5,"Invoices, payments and credits",13
+STU-09,P32,5,Digital student identification,13
+STU-10,P25,5,Student account and service requests,13
+FAC-01,P12,1,Faculty dashboard and teaching assignments,13
+FAC-02,P20,5,Course and lecture management,13
+FAC-03,P20,5,Teaching groups and bulk student management,13
+FAC-04,P26,5,Assignments and assessment,13
+FAC-05,P24,5,Grades and academic publication,13
+FAC-06,P27,6,Faculty announcements and media posts,13
+FAC-07,P09,3,Faculty profile and office hours,13
+TAS-01,P12,1,Teaching assistant dashboard,13
+TAS-02,P20,5,Sections and laboratory sessions,13
+TAS-03,P22,5,Attendance capture and corrections,13
+TAS-04,P26,5,Materials and practical assignments,13
+TAS-05,P28,6,Student communication,13
+ADV-01,P12,1,Advisor dashboard and caseload,13
+ADV-02,P19,5,Registration request review,13
+ADV-03,P18,5,Academic plans and interventions,13
+ADV-04,P28,6,Advisor communications,13
+DEAN-01,P12,1,Dean college dashboard,13
+DEAN-02,P09,3,Advisor appointments,13
+DEAN-03,P21,5,Timetable coordination,13
+DEAN-04,P16,5,College directory and leadership profiles,13
+DEAN-05,P35,5,Dean academic reports and approvals,13
+HOD-01,P12,1,Department dashboard and memberships,13
+HOD-02,P20,5,Teaching workload assignments,13
+HOD-03,P21,5,Department scheduling,13
+HOD-04,P35,5,Department reporting and plans,13
+REG-01,P17,5,Admissions and record intake,13
+REG-02,P19,5,Enrollment and academic status,13
+REG-03,P25,5,Academic request queues,13
+REG-04,P25,5,Official academic documents,13
+REG-05,P25,5,Student service and support,13
+ADMIN-01,P09,3,Super-admin scope and tenant management,13
+ADMIN-02,P09,3,Leadership appointment management,13
+ADMIN-03,P16,5,Institution and academic catalog stewardship,13
+ADMIN-04,P10,3,Feature configuration and operational flags,13
+ADMIN-05,P36,9,"Support, safety and audit oversight",13
+VIS-01,P03,1,Welcome and public navigation,13
+VIS-02,P08,3,Visitor registration and verification,13
+VIS-03,P08,3,Student and staff signup claims,13
+VIS-04,P17,5,Applicant progress and documents,13
+EXT-01,P33,5,Alumni access and privacy,13
+EXT-02,P09,3,Parent/dependent access (approval-gated),13
+EXT-03,P33,5,Recruiter company access (approval-gated),13
+EXT-04,P20,5,Class representative responsibilities,13
+EXT-05,P32,5,Dorm and safety operational roles,13
+AUTH-01,P08,3,Login and session lifecycle,14
+AUTH-02,P08,3,Password and account recovery,14
+AUTH-03,P08,3,Account identity and role claims,14
+AUTH-04,P09,3,Profiles and audience visibility,14
+AUTH-05,P09,3,Settings and device preferences,14
+ORG-01,P16,5,"University, campus and college hierarchy",14
+ORG-02,P16,5,College pages and official content,14
+ORG-03,P16,5,Staff and department directory,14
+ORG-04,P14,1,People search and filters,14
+POL-01,P06,3,Regulation version registry,14
+POL-02,P06,3,Credit and curriculum conflicts,14
+POL-03,P18,5,Course code and prerequisite reconciliation,14
+POL-04,P18,5,Academic warning and status rules,14
+POL-05,P06,3,Institutional approvals and audit,14
+CRS-01,P18,5,Versioned course catalog,14
+CRS-02,P18,5,Degree plan and graduation matrix,14
+CRS-03,P18,5,Academic advising plans,14
+CRS-04,P26,5,Course-level presentation,14
+ENR-01,P19,5,Eligibility and credit limits,14
+ENR-02,P19,5,Enrollment request lifecycle,14
+ENR-03,P19,5,Section and seat assignment,14
+ENR-04,P19,5,Add/drop/withdrawal/exceptions,14
+ENR-05,P30,5,Payment-gated registration,14
+SCH-01,P21,5,Class and staff timetables,14
+SCH-02,P23,5,Exam and invigilation timetable,14
+SCH-03,P21,5,"Buildings, rooms and accessibility",14
+SCH-04,P21,5,Lab equipment and reservations,14
+ATT-01,P22,5,Session attendance capture,14
+ATT-02,P22,5,Absence calculations and thresholds,14
+ATT-03,P22,5,Excuse and correction workflow,14
+ATT-04,P22,5,Reporting and exceptions,14
+EXM-01,P23,5,Exam calendar and eligibility,14
+EXM-02,P23,5,Exam materials and anonymous marking,14
+EXM-03,P23,5,Invigilation and incidents,14
+EXM-04,P23,5,Approval and appeal workflow,14
+GRD-01,P24,5,Assessment grade composition,14
+GRD-02,P24,5,GPA and repeat-course calculations,14
+GRD-03,P24,5,Official transcript and corrections,14
+GRD-04,P24,5,Degree audit and graduation,14
+GRD-05,P25,5,Graduation and alumni records,14
+LMS-01,P26,5,Lecture materials and file access,14
+LMS-02,P26,5,Individual and group assignments,14
+LMS-03,P26,5,Assessment feedback and moderation,14
+LMS-04,P26,5,Quizzes and online assessments,14
+LMS-05,P26,5,Course and capstone projects,14
+SOC-01,P27,6,University feed and targeting,14
+SOC-02,P05,1,Mixed-media post composer,14
+SOC-03,P05,1,Post editing and galleries,14
+SOC-04,P27,6,"Comments, reactions and sharing",14
+SOC-05,P27,6,"Student clubs, events and forums",14
+MSG-01,P28,6,Direct and multi-role conversations,14
+MSG-02,P28,6,"Course, group and project messaging",14
+MSG-03,P28,6,Realtime sync and delivery states,14
+MSG-04,P28,6,"Replies, reactions and message edits",14
+MSG-05,P28,6,"Media, audio and downloads",14
+MSG-06,P28,6,Message retention and export,14
+NTF-01,P29,6,Device notifications and consent,14
+NTF-02,P29,6,Academic and course reminders,14
+NTF-03,P29,6,Official decisions and read acknowledgment,14
+NTF-04,P29,6,Shared calendar and events,14
+NTF-05,P29,6,Emergency and maintenance notices,14
+FIN-01,P30,5,"Fees, student balance and invoicing",14
+FIN-02,P30,5,Payment collection and reconciliation,14
+FIN-03,P30,5,"Refunds, waivers and financial appeals",14
+FIN-04,P30,5,Financial history and PDF receipts,14
+LIB-01,P31,5,Library catalog and holdings,14
+LIB-02,P31,5,"Loans, returns and renewals",14
+LIB-03,P31,5,Reservations and digital access,14
+LIB-04,P31,5,Librarian operational workspace,14
+CAMP-01,P32,5,Digital campus ID and access,14
+CAMP-02,P32,5,Housing applications and room allocation,14
+CAMP-03,P32,5,Transport and campus map,14
+CAMP-04,P32,5,"Lost property, maintenance and safety",14
+CAMP-05,P32,5,Student wellbeing and support center,14
+CAREER-01,P33,5,Approved field training programs,14
+CAREER-02,P33,5,Employer onboarding and verification,14
+CAREER-03,P33,5,Student career profile and applications,14
+CAREER-04,P33,5,Alumni opportunities and mentorship,14
+RES-01,P34,5,Research proposal and ethics approval,14
+RES-02,P34,5,Research teams and project repository,14
+RES-03,P34,5,Research grants and budgets,14
+RES-04,P35,5,Academic quality surveys,14
+RES-05,P35,5,Quality dashboards and institutional reporting,14
+UX-01,P01,1,Full screen and action inventory,14
+UX-02,P02,1,Brand identity and design tokens,14
+UX-03,P03,1,"Welcome, login and dashboard redesign",14
+UX-04,P03,1,"Cards, college images and avatars",14
+UX-05,P04,1,UX issue repair and redundant-action cleanup,14
+UX-06,P05,1,Posts composer and media UX,14
+UX-07,P05,1,"Shared errors, loading and accessibility",14
+NAV-01,P12,1,Navigation information architecture,14
+NAV-02,P12,1,GoRouter redirects and deep links,14
+NAV-03,P13,1,Mobile/tablet/desktop adaptation,14
+NAV-04,P12,1,Dashboard and data density,14
+NAV-05,P15,1,"RTL, accessibility and visual platform verification",14
+NAV-06,P14,1,Search and settings hierarchy,14
+ARCH-01,P11,1,Riverpod 3 standardization,14
+ARCH-02,P11,1,Feature-first layering and domain rules,14
+ARCH-03,P11,1,Repository and API boundaries,14
+ARCH-04,P11,1,Dependency and SDK maintenance,14
+DB-01,P10,3,Schema and regulated migrations,14
+DB-02,P07,3,PostgreSQL authorization and RLS,14
+DB-03,P10,3,Secure Storage and media lifecycle,14
+DB-04,P10,3,Third-party providers and resilience,14
+DB-05,P16,5,Official data catalog and import,14
+SEC-01,P07,3,Private profile data hardening,14
+SEC-02,P09,3,"Identity, roles and privilege boundaries",14
+SEC-03,P07,3,Sensitive financial/academic workflows,14
+SEC-04,P07,3,"Privacy, retention and legal rights",14
+SEC-05,P36,9,Security incident and vulnerability response,14
+OPS-01,P36,9,Application performance and network,14
+OPS-02,P36,9,Realtime and subscription lifecycle,14
+OPS-03,P36,9,Error monitoring and privacy-safe logs,14
+OPS-04,P36,9,"Backup, recovery and maintenance",14
+QA-01,P37,10,Test inventory and realistic coverage,14
+QA-02,P37,10,Automated quality and platform builds,14
+QA-03,P37,10,Real-device and integration acceptance,14
+QA-04,P37,10,Security and policy release gate,14
+QA-05,P37,10,"Documentation, Git and publishing",14

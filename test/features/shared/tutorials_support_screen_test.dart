@@ -148,7 +148,7 @@ void main() {
   testWidgets('guides do not offer a domain while identity is unavailable', (
     tester,
   ) async {
-    await _pumpGuides(tester, const AuthState(), (
+    await _pumpGuides(tester, AuthState(), (
       width: 768,
       locale: AppLocale.en,
       theme: ThemeMode.light,

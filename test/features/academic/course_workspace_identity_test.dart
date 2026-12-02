@@ -105,7 +105,7 @@ void main() {
       );
       await container.pump();
       expect(container.read(query).requireValue.single.id, 'second-file');
-      auth.change(const AuthState());
+      auth.change(AuthState());
       expect(await container.read(query.future), isEmpty);
       expect(requests, 2);
     },

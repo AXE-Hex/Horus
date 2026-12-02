@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
@@ -16,6 +17,9 @@ import 'package:http/http.dart' as http;
 import 'support/realtime_test_cleanup.dart';
 
 import '../feed/support/feed_test_backend.dart';
+import 'package:horus/features/messaging/data/services/chat_device_lock.dart';
+import 'package:horus/features/messaging/presentation/widgets/chat_lock_gate.dart';
+import 'support/chat_platform_fixture.dart';
 
 // Exercise production AuthController/provider/repository; only HTTP is faked.
 class _InboxBackend extends FeedTestBackend {
@@ -23,6 +27,7 @@ class _InboxBackend extends FeedTestBackend {
     grantMessaging = true;
   }
   final paths = <String>[];
+  final secondInboxRelease = Completer<void>();
   @override
   Future<http.Response> respond(http.Request request) async {
     paths.add(request.url.path);
@@ -75,6 +80,10 @@ class _InboxBackend extends FeedTestBackend {
         (request.headers['authorization'] ?? '').contains(secondFeedUser)
         ? secondFeedUser
         : firstFeedUser;
+    // Account-switch reads must also work when HTTP completes asynchronously.
+    if (actor == secondFeedUser) {
+      await secondInboxRelease.future;
+    }
     return http.Response(
       jsonEncode([
         for (var i = 0; i < 3; i++)
@@ -196,6 +205,19 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Study group'), findsOneWidget);
         expect(find.text('Alice'), findsNothing);
+        final favorites = find.widgetWithText(
+          ChoiceChip,
+          t.messaging.workspace.favorites,
+        );
+        await tester.ensureVisible(favorites);
+        await tester.tap(favorites);
+        await tester.pumpAndSettle();
+        expect(find.text(t.messaging.workspace.no_favorites), findsOneWidget);
+        expect(find.text('Study group'), findsNothing);
+        await tester.tap(find.widgetWithText(ChoiceChip, t.academic.groups));
+        await tester.pumpAndSettle();
+        expect(find.text('Study group'), findsOneWidget);
+        expect(find.text('Alice'), findsNothing);
         await tester.enterText(
           find.byType(TextField),
           'no matching conversation',
@@ -206,12 +228,14 @@ void main() {
           await recoverFeedUser(client, secondFeedUser);
           await waitForFeedIdentity(container, secondFeedUser);
         });
-        await tester.pumpAndSettle();
-        await tester.runAsync(
-          () async => container
+        await tester.pump();
+        expect(container.read(conversationsProvider).isLoading, isTrue);
+        await tester.runAsync(() async {
+          backend.secondInboxRelease.complete();
+          await container
               .read(conversationsProvider.future)
-              .timeout(const Duration(seconds: 10)),
-        );
+              .timeout(const Duration(seconds: 10));
+        });
         await tester.pumpAndSettle();
         expect(
           tester.widget<TextField>(find.byType(TextField)).controller!.text,
@@ -227,6 +251,91 @@ void main() {
         await tester.runAsync(() async {
           subscription.close();
           container.dispose();
+          await client.removeAllChannels();
+          await client.dispose();
+        });
+        await finishRealtimeTestCleanup(tester, client);
+      }
+    },
+  );
+
+  testWidgets(
+    'desktop embedded thread honors the real device lock before fetching messages',
+    (tester) async {
+      tester.view.physicalSize = const Size(1366, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.en));
+      final backend = _InboxBackend();
+      final client = (await tester.runAsync(
+        () async => backend.createClient(),
+      ))!;
+      final container = (await tester.runAsync(
+        () => feedTestContainer(client),
+      ))!;
+      final id = 'thread-$firstFeedUser-0';
+      final locks = container.read(chatDeviceLockProvider);
+      await locks.setEnabled(
+        firstFeedUser,
+        id,
+        enabled: true,
+        reason: 'Verify local test',
+      );
+      expect(await locks.isEnabled(firstFeedUser, id), isTrue);
+      chatAuthenticationRequests = 0;
+      try {
+        await tester.pumpWidget(
+          TranslationProvider(
+            child: UncontrolledProviderScope(
+              container: container,
+              child: MaterialApp(
+                theme: AppTheme.darkThemeFor(const Locale('en')),
+                home: const ConversationListScreen(),
+              ),
+            ),
+          ),
+        );
+        await tester.runAsync(
+          () async => container.read(conversationsProvider.future),
+        );
+        await tester.pumpAndSettle();
+        expect(find.byType(ChatLockGate), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byType(ChatLockGate),
+            matching: find.text(t.messaging.locked_chat),
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('Visual fixture: upcoming workshop'), findsNothing);
+        expect(
+          backend.paths.where((path) => path.endsWith('/messages')),
+          isEmpty,
+        );
+        chatAuthenticationAllowed = false;
+        await tester.tap(find.text(t.messaging.unlock));
+        await tester.pumpAndSettle();
+        expect(find.text('Visual fixture: upcoming workshop'), findsNothing);
+        expect(
+          backend.paths.where((path) => path.endsWith('/messages')),
+          isEmpty,
+        );
+        chatAuthenticationAllowed = true;
+        await tester.tap(find.text(t.messaging.unlock));
+        await tester.pump();
+        await tester.runAsync(
+          () async => container.read(messagesProvider(id).future),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text('Visual fixture: upcoming workshop'), findsOneWidget);
+        expect(chatAuthenticationRequests, 2);
+        expect(tester.takeException(), isNull);
+      } finally {
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.runAsync(() async {
+          container.dispose();
+          await client.removeAllChannels();
           await client.dispose();
         });
         await finishRealtimeTestCleanup(tester, client);
@@ -314,6 +423,7 @@ void main() {
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.runAsync(() async {
           container.dispose();
+          await client.removeAllChannels();
           await client.dispose();
         });
         await finishRealtimeTestCleanup(tester, client);

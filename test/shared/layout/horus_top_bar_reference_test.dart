@@ -93,7 +93,10 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        expect(tester.getSize(find.byType(HorusTopBar)).height, 56);
+        expect(
+          tester.getSize(find.byType(HorusTopBar)).height,
+          width >= 900 ? 88 : 56,
+        );
         final image = tester.widget<Image>(find.byType(Image));
         expect(
           (image.image as AssetImage).assetName,
@@ -114,6 +117,37 @@ void main() {
           await tester.tap(find.byTooltip(t.navigation.quickSearch));
         }
         await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.widgetWithText(ListTile, t.settings.title),
+          120,
+          scrollable: find.descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable),
+          ),
+        );
+        expect(find.widgetWithText(ListTile, t.settings.title), findsOneWidget);
+        await tester.enterText(find.byType(TextField), 'unmatched route xyz');
+        await tester.pumpAndSettle();
+        expect(find.text(t.extracted.no_results), findsOneWidget);
+        expect(find.byType(ListTile), findsNothing);
+        await tester.tap(
+          find.byTooltip(
+            MaterialLocalizations.of(
+              tester.element(find.byType(TextField)),
+            ).deleteButtonTooltip,
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(t.extracted.no_results), findsNothing);
+        await tester.scrollUntilVisible(
+          find.widgetWithText(ListTile, t.settings.title),
+          120,
+          scrollable: find.descendant(
+            of: find.byType(ListView),
+            matching: find.byType(Scrollable),
+          ),
+        );
+        expect(find.widgetWithText(ListTile, t.settings.title), findsOneWidget);
         await tester.enterText(find.byType(TextField), t.settings.title);
         await tester.pumpAndSettle();
         await tester.tap(find.widgetWithText(ListTile, t.settings.title));

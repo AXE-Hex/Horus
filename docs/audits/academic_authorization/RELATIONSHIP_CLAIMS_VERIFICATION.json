@@ -1,0 +1,14 @@
+{
+  "sql_suites": 35,
+  "assertions": 1215,
+  "focused": 56,
+  "replay_migrations": 62,
+  "bootstrap": "Isolated PostgreSQL with preserved platform schema-only restore and canonical postgres application migration owner. No copied users or attached Auth/HTTP/Realtime services. Existing repository seed used only in disposable DB.",
+  "replay": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/recovered-replay-verified/results.json",
+  "sql_results": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/relationship-claims-batch/sql-full-verified/results.json",
+  "historical_failures": [
+    "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/relationship-claims-batch/focused-first.log",
+    "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/relationship-claims-batch/sql-full/results.json"
+  ],
+  "original_source_hashes_verified": 14
+}

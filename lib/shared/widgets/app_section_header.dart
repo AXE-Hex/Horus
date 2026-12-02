@@ -18,28 +18,40 @@ class SectionHeader extends StatelessWidget {
     final theme = Theme.of(context);
     final accentColor = theme.colorScheme.primary;
 
-    return Row(
-      children: [
-        Container(
-          width: AppSpacing.xs,
-          height: 16,
-          decoration: BoxDecoration(
-            color: accentColor,
-            borderRadius: BorderRadius.circular(AppRadius.xs),
-          ),
-        ),
-        const SizedBox(width: AppSpacing.sm),
-        Flexible(child: Text(title, style: theme.textTheme.titleMedium)),
-        const Spacer(),
-        if (onSeeAll != null)
-          TextButton(
-            onPressed: onSeeAll,
-            child: Text(
-              seeAllText!,
-              style: theme.textTheme.labelLarge?.copyWith(color: accentColor),
+    return LayoutBuilder(
+      builder: (context, constraints) => Row(
+        children: [
+          Container(
+            width: AppSpacing.xs,
+            height: 16,
+            decoration: BoxDecoration(
+              color: accentColor,
+              borderRadius: BorderRadius.circular(AppRadius.xs),
             ),
           ),
-      ],
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Semantics(
+              header: true,
+              child: Text(title, style: theme.textTheme.titleMedium),
+            ),
+          ),
+          if (onSeeAll != null)
+            ConstrainedBox(
+              constraints: BoxConstraints(maxWidth: constraints.maxWidth * 0.6),
+              child: TextButton(
+                onPressed: onSeeAll,
+                child: Text(
+                  seeAllText!,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.labelLarge?.copyWith(
+                    color: accentColor,
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

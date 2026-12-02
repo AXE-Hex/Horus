@@ -1,20 +1,19 @@
 part of 'exam_schedule_screen.dart';
 
-class _ExamCountdown extends HookWidget {
-  const _ExamCountdown({required this.nextExam});
+class _ExamCountdown extends StatelessWidget {
+  const _ExamCountdown({
+    required this.nextExam,
+    required this.now,
+    required this.courseName,
+  });
+  final DateTime now;
+  final String courseName;
 
   final DateTime nextExam;
 
   @override
   Widget build(BuildContext context) {
-    final now = useState(DateTime.now());
-    useEffect(() {
-      final timer = Timer.periodic(const Duration(minutes: 1), (_) {
-        now.value = DateTime.now();
-      });
-      return timer.cancel;
-    }, [nextExam]);
-    final timeLeft = nextExam.difference(now.value);
+    final timeLeft = nextExam.difference(now);
     if (timeLeft.isNegative) return const SizedBox.shrink();
 
     final days = timeLeft.inDays;
@@ -27,7 +26,16 @@ class _ExamCountdown extends HookWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(t.academic.next_exam_in, style: theme.textTheme.titleSmall),
+          Text(t.academic.next_exam_in, style: theme.textTheme.labelMedium),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            courseName,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: scheduleTextStyle(
+              theme.textTheme.titleSmall,
+            )?.copyWith(fontWeight: FontWeight.w700),
+          ),
           const SizedBox(height: 12),
           Wrap(
             spacing: 20,
@@ -56,7 +64,13 @@ class _TimeUnit extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(value, style: theme.textTheme.headlineSmall),
+        Text(
+          value,
+          style: theme.textTheme.titleLarge?.copyWith(
+            color: theme.colorScheme.primary,
+            fontWeight: FontWeight.w700,
+          ),
+        ),
         Text(
           label,
           style: theme.textTheme.bodySmall?.copyWith(

@@ -223,6 +223,23 @@ void main() {
               expect(find.byTooltip(t.messaging.sent), findsOneWidget);
               expect(find.byTooltip(t.messaging.delivered), findsOneWidget);
               expect(find.byTooltip(t.extracted.read), findsOneWidget);
+              if (width == 1440 && !rtl && dark) {
+                await tester.tap(
+                  find.byKey(const ValueKey('chat-video-call-coming-soon')),
+                );
+                await tester.pumpAndSettle();
+                expect(find.text(t.messaging.people_search), findsOneWidget);
+                await tester.pageBack();
+                await tester.pumpAndSettle();
+              }
+              await tester.scrollUntilVisible(
+                find.text(t.messaging.deleted_message),
+                160,
+                scrollable: find.descendant(
+                  of: find.byType(ListView).last,
+                  matching: find.byType(Scrollable),
+                ),
+              );
               expect(find.text('PRIVATE REMOVED CONTENT'), findsNothing);
               expect(find.text(t.messaging.deleted_message), findsOneWidget);
               final field = find.byWidgetPredicate(
@@ -233,10 +250,25 @@ void main() {
               final send = find.byWidgetPredicate(
                 (w) => w is IconButton && w.tooltip == t.academic.send_message,
               );
-              expect(tester.widget<IconButton>(send).onPressed, isNull);
+              expect(send, findsNothing);
+              expect(
+                find.byKey(const ValueKey('chat-composer-microphone')),
+                findsOneWidget,
+              );
               await tester.enterText(field, 'Draft · مسودة');
               await tester.pumpAndSettle();
               expect(tester.widget<IconButton>(send).onPressed, isNotNull);
+              expect(
+                find.byKey(const ValueKey('chat-composer-microphone')),
+                findsNothing,
+              );
+              await tester.enterText(field, '');
+              await tester.pumpAndSettle();
+              expect(send, findsNothing);
+              expect(
+                find.byKey(const ValueKey('chat-composer-microphone')),
+                findsOneWidget,
+              );
               expect(tester.takeException(), isNull);
               // Inspect older reply/attachment content without opening an external application.
               await tester.drag(
@@ -291,8 +323,9 @@ void main() {
             } finally {
               await tester.pumpWidget(const SizedBox());
               subscription.close();
+              container.dispose();
               await tester.runAsync(() async {
-                container.dispose();
+                await client.removeAllChannels();
                 await client.dispose();
               });
               await finishRealtimeTestCleanup(tester, client);
@@ -380,8 +413,9 @@ void main() {
       } finally {
         await tester.pumpWidget(const SizedBox());
         subscription.close();
+        container.dispose();
         await tester.runAsync(() async {
-          container.dispose();
+          await client.removeAllChannels();
           await client.dispose();
         });
         await finishRealtimeTestCleanup(tester, client);
@@ -467,8 +501,9 @@ void main() {
         if (!gate.isCompleted) gate.complete(null);
         await tester.pumpWidget(const SizedBox());
         router.dispose();
+        container.dispose();
         await tester.runAsync(() async {
-          container.dispose();
+          await client.removeAllChannels();
           await client.dispose();
         });
         await finishRealtimeTestCleanup(tester, client);
@@ -511,8 +546,9 @@ void main() {
         expect(tester.takeException(), isNull);
       } finally {
         await tester.pumpWidget(const SizedBox());
+        container.dispose();
         await tester.runAsync(() async {
-          container.dispose();
+          await client.removeAllChannels();
           await client.dispose();
         });
         await finishRealtimeTestCleanup(tester, client);

@@ -24,8 +24,8 @@ extension _SettingsScreenPreferences on _SettingsScreenState {
           children: [
             _buildLanguageItem(context, t.ui.languages.english, AppLocale.en),
             _buildLanguageItem(context, t.ui.languages.arabic, AppLocale.ar),
-            _buildLanguageItem(context, t.settings.deutsch, AppLocale.de),
-            _buildLanguageItem(context, t.settings.dynamic_val, AppLocale.zh),
+            _buildLanguageItem(context, t.ui.languages.german, AppLocale.de),
+            _buildLanguageItem(context, t.ui.languages.chinese, AppLocale.zh),
           ],
         ),
       ),

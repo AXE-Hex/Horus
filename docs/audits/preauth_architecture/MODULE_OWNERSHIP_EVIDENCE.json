@@ -1,0 +1,723 @@
+{
+  "modules": [
+    {
+      "module": "academic",
+      "source_files": 57,
+      "responsibility": "Course, attendance, grades, exam/timetable and academic staff interfaces; academic repositories own their data adapters.",
+      "repository_entries": [
+        "lib/features/academic/data/repositories/academic_repository.dart",
+        "lib/features/academic/data/repositories/course_file_repository.dart",
+        "lib/features/academic/data/repositories/professor_repository.dart",
+        "lib/features/academic/data/repositories/s2_grading_repository.dart",
+        "lib/features/academic/data/repositories/staff_attendance_repository.dart"
+      ],
+      "provider_entries": [
+        "lib/features/academic/presentation/providers/academic_summary_provider.dart",
+        "lib/features/academic/presentation/providers/action_plan_provider.dart",
+        "lib/features/academic/presentation/providers/course_catalog_provider.dart",
+        "lib/features/academic/presentation/providers/course_workspace_provider.dart",
+        "lib/features/academic/presentation/providers/department_projects_provider.dart",
+        "lib/features/academic/presentation/providers/exam_schedule_provider.dart",
+        "lib/features/academic/presentation/providers/professor_provider.dart",
+        "lib/features/academic/presentation/providers/s2_grading_provider.dart",
+        "lib/features/academic/presentation/providers/semester_provider.dart",
+        "lib/features/academic/presentation/providers/staff_attendance_provider.dart",
+        "lib/features/academic/presentation/providers/student_attendance_provider.dart",
+        "lib/features/academic/presentation/providers/student_grades_provider.dart",
+        "lib/features/academic/presentation/providers/student_schedule_provider.dart"
+      ],
+      "presentation_entries": [
+        "lib/features/academic/presentation/screens/academic_progress_screen.dart",
+        "lib/features/academic/presentation/screens/action_plan_screen.dart",
+        "lib/features/academic/presentation/screens/attendance_reference_screen.dart",
+        "lib/features/academic/presentation/screens/attendance_screen.dart",
+        "lib/features/academic/presentation/screens/course_grades_screen.dart",
+        "lib/features/academic/presentation/screens/course_workspace_screen.dart",
+        "lib/features/academic/presentation/screens/courses_screen.dart",
+        "lib/features/academic/presentation/screens/daily_schedule_screen.dart",
+        "lib/features/academic/presentation/screens/exam_schedule_screen.dart",
+        "lib/features/academic/presentation/screens/grades_screen.dart",
+        "lib/features/academic/presentation/screens/manage_groups_screen.dart",
+        "lib/features/academic/presentation/screens/manage_tas_screen.dart",
+        "lib/features/academic/presentation/screens/professor_chat_screen.dart",
+        "lib/features/academic/presentation/screens/professor_profile_screen.dart",
+        "lib/features/academic/presentation/screens/schedule_builder_screen.dart",
+        "lib/features/academic/presentation/screens/specialization_projects_screen.dart",
+        "lib/features/academic/presentation/screens/subject_results_screen.dart",
+        "lib/features/academic/presentation/screens/transcript_screen.dart"
+      ],
+      "focused_test_files": [
+        "test/features/academic/academic_history_reference_test.dart",
+        "test/features/academic/academic_staff_directory_test.dart",
+        "test/features/academic/academic_summary_test.dart",
+        "test/features/academic/academic_typed_reads_test.dart",
+        "test/features/academic/attendance_reference_screen_test.dart",
+        "test/features/academic/course_catalog_staff_entry_test.dart",
+        "test/features/academic/course_file_actions_test.dart",
+        "test/features/academic/course_file_repository_test.dart",
+        "test/features/academic/course_workspace_identity_test.dart",
+        "test/features/academic/course_workspace_screen_test.dart",
+        "test/features/academic/courses_reference_interactions_test.dart",
+        "test/features/academic/department_projects_repository_test.dart",
+        "test/features/academic/exam_reference_screen_test.dart",
+        "test/features/academic/group_announcement_availability_test.dart",
+        "test/features/academic/legacy_timetable_scope_test.dart",
+        "test/features/academic/professor_profile_reference_test.dart",
+        "test/features/academic/professor_repository_compatibility_test.dart",
+        "test/features/academic/s2_grades_workspace_test.dart",
+        "test/features/academic/schedule_builder_identity_test.dart",
+        "test/features/academic/schedule_builder_layout_test.dart",
+        "test/features/academic/schedule_ui_experience_test.dart",
+        "test/features/academic/semester_identity_lifecycle_test.dart",
+        "test/features/academic/staff_management_reference_test.dart",
+        "test/features/academic/student_schedule_repository_test.dart",
+        "test/features/academic/subject_results_reference_test.dart",
+        "test/features/academic/timetable_recovery_test.dart",
+        "test/features/academic/weekly_timetable_reference_test.dart"
+      ],
+      "source_hashes": {
+        "lib/features/academic/academic.dart": "a690254d64ef651faceb7a6858ed9dd20deefee89f65d32bbf97e464ff73d4fe",
+        "lib/features/academic/presentation/legacy_academic_view_data.dart": "4148babb79264e847109f209e9ceeaecab5ec7cb681ae4f6ace6d546602dd2d8",
+        "lib/features/academic/domain/course.dart": "3681c73d72519e2107faf3eedac8c9588448cf168347797317d66fe2b4de160a",
+        "lib/features/academic/presentation/providers/semester_provider.dart": "a7cbf7c29bf9947bc019c64592a849fbecb3f4bbad580e03cb800e705ab4d849",
+        "lib/features/academic/presentation/providers/student_grades_provider.dart": "539d0cc85c5b320d1eebe0a8fe767becb59f736b77a398d3a6c2ad48fc0689d0",
+        "lib/features/academic/presentation/providers/course_workspace_provider.dart": "fd9db2c569d2def1c8bf1df84ae76872457a9b512428386ab000455d0cc7161a",
+        "lib/features/academic/presentation/providers/s2_grading_provider.dart": "a8e6590c72d6821e9bb98c080ce3a23a827f67656b441616074d411fd824f7fb",
+        "lib/features/academic/presentation/providers/student_attendance_provider.dart": "5dd59e073e73dadf75dddae996b5213fc4b5e92555a1ddd6aaace0f559bab354",
+        "lib/features/academic/presentation/providers/student_schedule_provider.dart": "82cc85cbc8211da98deaa086904b945f1ec56633b20f872792750ef8c97c17c1",
+        "lib/features/academic/presentation/providers/professor_provider.dart": "194001bb597a7bc3b86112d6dee727f3fdd1143bcc06c3af6cc374a6adec3d00",
+        "lib/features/academic/presentation/providers/academic_summary_provider.dart": "2b8be66b63c252f142178747840c50ff2e03983d7ddc37f258dd5b537abae1b2",
+        "lib/features/academic/presentation/providers/action_plan_provider.dart": "53b288fb3088aff06223d5d63dd5b7a33e9afaf35df7248277026c0b8913f3b8",
+        "lib/features/academic/presentation/providers/exam_schedule_provider.dart": "bfa1a9b2144c906f60ab1545d42f4d48e7306397b6e9a38258972dedebe0f7a4",
+        "lib/features/academic/presentation/providers/department_projects_provider.dart": "bb87ff8992ca11570f29095decb58c985aabe67d79d7659e63fa2bfcfc302d76",
+        "lib/features/academic/presentation/providers/course_catalog_provider.dart": "b21c192544ba122feee6ff437a5feafaa4e3a6de58a98ddd35d6acc181a41506",
+        "lib/features/academic/presentation/providers/staff_attendance_provider.dart": "0ebf111892cd341dcfc6e1e9b0ca314011795de6de8eb2d28ff6e3c9771b5467",
+        "lib/features/academic/presentation/screens/academic_progress_screen.dart": "92be3c521e8d8bfb68ba506723c84ff10f9ccf46e632181149955ac7603b9f0c",
+        "lib/features/academic/presentation/screens/action_plan_screen.dart": "13cc437f06d8de3912a10c1d11216384378e56226bf86d1f362e8050fd932bd7",
+        "lib/features/academic/presentation/screens/attendance_screen.dart": "e7b36e9d65da6899b5d6ffd3c39afc442a392b7351967bf0ed330bc3d5133693",
+        "lib/features/academic/presentation/screens/course_grades_screen.dart": "4f916e683abce5882e8ea3b133010f6b1c89adb27bfc745a15b85b613db4f135",
+        "lib/features/academic/presentation/screens/courses_screen.dart": "322a7b6be6591ef8640f13ed8cadc7389d088457c8000772cc0b02974ff31833",
+        "lib/features/academic/presentation/screens/daily_schedule_screen.dart": "b5eab10509bc6f622bd7e31a847ad27cce881eba604ddb696c3ed78100baa0cd",
+        "lib/features/academic/presentation/screens/exam_card.dart": "4d60026f7e02199772b75b3d076d91ebf8ac43439ffd7b141bbdc9ff6bab1f8f",
+        "lib/features/academic/presentation/screens/exam_countdown.dart": "ad4735d8624d7797afe0fb63700be1d2e2ed675a2ffe878ff121941240b36110",
+        "lib/features/academic/presentation/screens/exam_date_scroller.dart": "1f95bfcdfb77f39f88bbb978dc4b8b11b0dd81378a82bb5036eb93be2b275d51",
+        "lib/features/academic/presentation/screens/exam_schedule_screen.dart": "9477bd8a90c05a2fa0143dc938d8b14e1d56c2d2934bbdeb99ab03433c5ac15e",
+        "lib/features/academic/presentation/screens/grades_screen.dart": "f0c9e54e876a2cc342b97ce98af71a548932a747310cbbdc18bb5f1d313f99ac",
+        "lib/features/academic/presentation/screens/manage_groups_screen.dart": "7cace46353082aaf2da21cfb71bd6d2016dfac2563973b5d10edf46b3c1bba72",
+        "lib/features/academic/presentation/screens/professor_chat_screen.dart": "9fe662dc012c0c07ccedf5d334e5b0ef0ebbc23a6ae3dbca02cb7104b362c4c6",
+        "lib/features/academic/presentation/screens/professor_profile_announcements.dart": "59b9847c4f4b9606d319d26719bebf9165b092020c2cbc0a7d47b89646716210",
+        "lib/features/academic/presentation/screens/professor_profile_groups_files.dart": "6313f98a72ad6381cf001520e61bc2e2976d40287f7692ad68996302b91879bb",
+        "lib/features/academic/presentation/screens/professor_profile_header.dart": "44ac0ca1cf1c30274a60f83f6a56b96d132ee8e752b049a4655b0ca19392c0d7",
+        "lib/features/academic/presentation/screens/professor_profile_screen.dart": "5d81c759156e23998f2ebe09007e0e686d267ab44ffad644549eb0ce931ac623",
+        "lib/features/academic/presentation/screens/schedule_builder_screen.dart": "6dae4af228ef792692e107827d97f7968db4a1e118e1d93423f90e772c12bbf4",
+        "lib/features/academic/presentation/screens/subject_results_screen.dart": "c846bcc8c00325a1506ff90d97200a4e3b95621edcc4bd45619fffecc0a99b2c",
+        "lib/features/academic/presentation/screens/transcript_screen.dart": "3fc728624fbf0b5e12c69b1f96f04ed1c353908005ba4773575d5e5f29a5dc44",
+        "lib/features/academic/presentation/screens/specialization_projects_screen.dart": "c482226f361c65c41156565aac03720415987eb59f7db147e6dd18a26a19e95e",
+        "lib/features/academic/presentation/screens/attendance_reference_screen.dart": "e2b5024aa8585371f6919bd5acfc2c2fa289c84cec1e0ccf86718948b8dfd780",
+        "lib/features/academic/presentation/screens/course_workspace_navigation.dart": "b232cab3cd8988dcdc9ecf3758cd2bd2822b4134a928f2ae15251d9153a1ce4f",
+        "lib/features/academic/presentation/screens/course_workspace_screen.dart": "f26d1310d94fc6e7dd4f4c7b407b89abdd4fed6de8d9259c611bb751db5f118b",
+        "lib/features/academic/presentation/screens/course_workspace_staff_attendance.dart": "9c47b1a21cf05c70f4249c74ffd0a48852a0e9450dac7e59a3170f69409fa1dc",
+        "lib/features/academic/presentation/screens/manage_tas_screen.dart": "20dfee494aec0cf349dc5c66dec2d9548844d785a218d7805bfa3bc6253d8df7",
+        "lib/features/academic/presentation/screens/professor_route_resolver.dart": "a1f37d79ca9e04b5dd325e50ddef92ae5c04c60709183b2f60b41afb9c16d6fb",
+        "lib/features/academic/presentation/widgets/course_file_actions.dart": "7e3a1b9ed8b2c9dc16b868ab614759fab6d7bbb9eaa3f932ac5e07e2fbee22db",
+        "lib/features/academic/presentation/widgets/course_file_upload_dialog.dart": "a363fa9cbfcc08a493acb5a131ea7c5681f41187b9650d36c11d5be71b4b7dfd",
+        "lib/features/academic/presentation/widgets/horus_schedule_view.dart": "23ba70e2b805da31f72bf42542457b6c6e6391994a527a078e9615da6c977ef8",
+        "lib/features/academic/presentation/widgets/horus_weekly_timetable.dart": "a813d44acbf432ffe9de7e11b9e0923adf1d7cbc9ee7799055a0340c7938e730",
+        "lib/features/academic/presentation/widgets/schedule_presentation.dart": "a3e92a7b9a36b2d5d92c5e728692662d615a35104bbe210dc6ab78d7704c6b73",
+        "lib/features/academic/data/models/professor_profile_models.dart": "5f6dec28c7919a5f8a7b793d6001c505e8561b90ed5f4b00c96714e6f61ce748",
+        "lib/features/academic/data/models/academic_records.dart": "fdeb66ebe5fbb85862b00d37d015a9b0a575fc6f7f4e269d83ea6a846a110df7",
+        "lib/features/academic/data/models/s2_grade_workspace.dart": "0cc863faa4e5b5ca9a5d59e2c026270969257a6b73bb8d11d2fdb3cd41035fd4",
+        "lib/features/academic/data/models/course_mapper.dart": "64aba2ac6162dde3eaa3789f1b2cc2e85dca5a9ec88cb1433564ab5787f4f270",
+        "lib/features/academic/data/repositories/course_file_repository.dart": "269e93dfba03b74521618d00a19fb3f23482b3e1fc8fb12ab87efd20ea589b53",
+        "lib/features/academic/data/repositories/professor_repository.dart": "62ad36a8021209e67911701dbdcb7bc68b9403b19f2ec4eb81b7004154e6a3d8",
+        "lib/features/academic/data/repositories/s2_grading_repository.dart": "dbe1e1ff910e07e6243d26270eab4c52bf1eae8c0d6283318df40e19aacee7b7",
+        "lib/features/academic/data/repositories/academic_repository.dart": "26f19a2532137d31cfcacb0acc518ef0e1202f7e3108a9b5842df84d342a3225",
+        "lib/features/academic/data/repositories/staff_attendance_repository.dart": "af764e7a20c22239479a361cc746c628f501fa37c1c179c269e6ea181a8240f7"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "auth",
+      "source_files": 5,
+      "responsibility": "Sign-in/registration/recovery/account UI. Shared session/role state is owned by core/auth, not duplicated here.",
+      "repository_entries": [
+        "lib/features/auth/data/password_recovery_repository.dart"
+      ],
+      "provider_entries": [],
+      "presentation_entries": [
+        "lib/features/auth/presentation/screens/access_pending_screen.dart",
+        "lib/features/auth/presentation/screens/forgot_password_screen.dart",
+        "lib/features/auth/presentation/screens/guest_registration_screen.dart",
+        "lib/features/auth/presentation/screens/login_screen.dart"
+      ],
+      "focused_test_files": [
+        "test/features/auth/auth_experience_test.dart",
+        "test/features/auth/auth_reference_layout_test.dart",
+        "test/features/auth/login_screen_test.dart",
+        "test/features/auth/password_recovery_screen_test.dart",
+        "test/features/auth/startup_identity_test.dart"
+      ],
+      "source_hashes": {
+        "lib/features/auth/data/password_recovery_repository.dart": "c4111aee0317cfad954ef2e157492d9d1ed64405debdee6c7c3b4dc7160f2729",
+        "lib/features/auth/presentation/screens/access_pending_screen.dart": "54f9c0b07b33d6fdd5f509e6b8ca29506668872c08723cb8caa8ba3c5867a96e",
+        "lib/features/auth/presentation/screens/forgot_password_screen.dart": "5788948806f7791a3a2039c38593fc82b1f91480ec051cc4490ce7c8182ca2b1",
+        "lib/features/auth/presentation/screens/guest_registration_screen.dart": "71e896b1ce30ed6acfdf9b6243a357372cd5558c0f13b1b16f3cdb6250d08058",
+        "lib/features/auth/presentation/screens/login_screen.dart": "c6d45c2ab6c2350205941af377b82a24c4134cdb2195a26b0857a125c422491c"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "colleges",
+      "source_files": 13,
+      "responsibility": "Academic catalog, college/department/program presentation and catalog adapters; colleges.dart exposes the catalog entry contract.",
+      "repository_entries": [],
+      "provider_entries": [
+        "lib/features/colleges/presentation/providers/academic_catalog_provider.dart"
+      ],
+      "presentation_entries": [
+        "lib/features/colleges/presentation/catalog/academic_catalog_screens.dart",
+        "lib/features/colleges/presentation/screens/college_portal_screen.dart"
+      ],
+      "focused_test_files": [],
+      "source_hashes": {
+        "lib/features/colleges/colleges.dart": "a46709c2c17f68718bf84a629913e246290d08b7f147e22d10ea2fc8db69c460",
+        "lib/features/colleges/presentation/legacy_college_data.dart": "cf836d1fb2a419bfb7aa63504a107353a89e1aeb69e26b1ac878a019d45cf3e2",
+        "lib/features/colleges/data/models/academic_catalog.dart": "163fe11ef9a12a4879b7e61a37f650e014448734bc86b6979cd4ce05ede697dd",
+        "lib/features/colleges/presentation/screens/college_portal_departments.dart": "40c3b3b8d9d6171e78ab4e78d6ed5cf4d4b16c9ba5109b806204f0f5adedaebb",
+        "lib/features/colleges/presentation/screens/college_portal_overview.dart": "1447989326c9c6eb7e65aae5fd92388abe04565c3666b0cbfb91ec83f7b15621",
+        "lib/features/colleges/presentation/screens/college_portal_screen.dart": "7d15a689a92d3c9d595057b1ad97d3ba8a4ce3ff33205d83c6fe6d9e4ba87dd7",
+        "lib/features/colleges/presentation/screens/college_portal_staff_sections.dart": "9e84432fdadf5933a410a0c07f6ca1348bca1e84b7d55099266c7dc0ebeb8e3a",
+        "lib/features/colleges/presentation/widgets/college_staff_panel.dart": "b5c5243afe7a325c7a8170db284506c00b22947d095becfe80dc91103ef6a41d",
+        "lib/features/colleges/presentation/catalog/academic_catalog.dart": "f97fb69ce864797c22c72a166d3b71272f00225faf4ce5a9d15ec1cd98e6b4a3",
+        "lib/features/colleges/presentation/catalog/academic_artwork.dart": "10b87a25f28ac28190a29a53190b3032a046ec86a2d9e3557979e68f513c6398",
+        "lib/features/colleges/presentation/catalog/academic_catalog_widgets.dart": "4c07cbc87fb20ff009dc9746156ac1434ad7b81117f8dbf78a369491018b7c7c",
+        "lib/features/colleges/presentation/catalog/academic_catalog_screens.dart": "de8a46b179f26d6d933d7d2475d72e668707b06e6ef524f6caf837871db79074",
+        "lib/features/colleges/presentation/providers/academic_catalog_provider.dart": "5894bab903edf91dfaaee7ef93ab7df5333f327d5f569f7288fdb7a14a497380"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "enrollment",
+      "source_files": 20,
+      "responsibility": "Registration, capacity, group/section choices, timetable preview and requests through enrollment repositories.",
+      "repository_entries": [
+        "lib/features/enrollment/data/repositories/advisor_repository.dart",
+        "lib/features/enrollment/data/repositories/enrollment_repository.dart",
+        "lib/features/enrollment/data/repositories/registration_repository.dart"
+      ],
+      "provider_entries": [
+        "lib/features/enrollment/presentation/providers/advisor_provider.dart",
+        "lib/features/enrollment/presentation/providers/invoice_provider.dart"
+      ],
+      "presentation_entries": [
+        "lib/features/enrollment/presentation/screens/advisor_approval_screen.dart",
+        "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart",
+        "lib/features/enrollment/presentation/screens/invoices_screen.dart",
+        "lib/features/enrollment/presentation/screens/payment_screen.dart",
+        "lib/features/enrollment/presentation/screens/registration_screen.dart"
+      ],
+      "focused_test_files": [
+        "test/features/enrollment/advisor_identity_test.dart",
+        "test/features/enrollment/data/models/invoice_model_test.dart",
+        "test/features/enrollment/data/models/registration_models_test.dart",
+        "test/features/enrollment/data/repositories/registration_capacity_test.dart",
+        "test/features/enrollment/data/repositories/registration_repository_test.dart",
+        "test/features/enrollment/domain/registration_eligibility_test.dart",
+        "test/features/enrollment/domain/registration_rules_test.dart",
+        "test/features/enrollment/invoice_actions_test.dart"
+      ],
+      "source_hashes": {
+        "lib/features/enrollment/enrollment.dart": "ed4f3c410e2d2017f287ec5d23dd1b9826054e0387c4b8286a4e7726d0e76936",
+        "lib/features/enrollment/domain/registration_eligibility.dart": "b61b69604f99d9a5d49c0a966ae28b0b9d0b6a29bd05931b463a7ebdf4415c30",
+        "lib/features/enrollment/domain/registration_rules.dart": "1bbf41eeda6203a8225533bcd480b7db05c81b3483df3011df9873306bf3eccf",
+        "lib/features/enrollment/presentation/providers/advisor_provider.dart": "da487657b0d41acccb1cc49e434bb6a80fc2aaf590a0c7df3dc1b09ed36c60fc",
+        "lib/features/enrollment/presentation/providers/invoice_provider.dart": "24964736a70f0675f9e1f0be229f7f8b09c5c11a3f35c2a7052885ab7a5a5a77",
+        "lib/features/enrollment/presentation/screens/advisor_approval_screen.dart": "bbbe60bb0c692ee34c8b5f5904ab5e0bc9f19e9dcb366b1e38b685da8a8146de",
+        "lib/features/enrollment/presentation/screens/dean_advisor_assignment_screen.dart": "d399c151ca3f17d961bc2a6fa150c7d3d8ef984db16f8d7451df456986cf5a6f",
+        "lib/features/enrollment/presentation/screens/invoice_actions_widgets.dart": "107da4195ddd2be02183dbad83d1d693c27a984391cab9bc80294dcbe9d27b14",
+        "lib/features/enrollment/presentation/screens/invoice_card_widget.dart": "880251fb9dadeaa2330bef20eaa5744c5cb1a4e423986c8c5df5ed9c668dc987",
+        "lib/features/enrollment/presentation/screens/invoice_list_widgets.dart": "e1a40461761a7e968859693d6227b1dcc42cb544a35772a7c96ed90273daf6d1",
+        "lib/features/enrollment/presentation/screens/invoice_summary_widgets.dart": "75af7e9a2687ddc71058789d34fa2d21107ac8a1f3ff0a57a7aaead4df4bbc12",
+        "lib/features/enrollment/presentation/screens/invoices_screen.dart": "804164176a92d431a9a0a28b4fc41ab103df9537d549e7ff0c132908491a50fc",
+        "lib/features/enrollment/presentation/screens/payment_screen.dart": "52472b7686ba38cf59b4d992fe259970ac219929a2a9baf7e75f479b598fb553",
+        "lib/features/enrollment/presentation/screens/registration_screen.dart": "d164f78fa88efe1c4511b82aa1de6a0c6baadc7924c7059d7623da713d0dc118",
+        "lib/features/enrollment/data/models/invoice_models.dart": "46226bbc2c2c952d9f64823c03820f0f96c6f977ed0af9bdd79b2f914a7ee07c",
+        "lib/features/enrollment/data/models/registration_capacity.dart": "8e2fbdba0d0b600908b914251fc8d076fe7aeb9432543bca6c821b80aa11aed8",
+        "lib/features/enrollment/data/models/registration_models.dart": "33fdb99c5714dc3629e554b56b03801edf19956fa692ff61ec3c1584cdde9812",
+        "lib/features/enrollment/data/repositories/advisor_repository.dart": "c59138d02de27d021341d7452de0a600e86252935286e0ca3f6380bdfd974104",
+        "lib/features/enrollment/data/repositories/enrollment_repository.dart": "0e6e85e9db3e25c764bb831a4d8b6a2b6e2b06f085eca868739c1cfcd66b9f8c",
+        "lib/features/enrollment/data/repositories/registration_repository.dart": "c29711df64ac734fc6c75f3175f92b4a79d79b327accec69470cfc130b93b7eb"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "feed",
+      "source_files": 21,
+      "responsibility": "Posts/composer, reactions, comments and feed media presentation backed by post repositories.",
+      "repository_entries": [
+        "lib/features/feed/data/repositories/post_repository.dart"
+      ],
+      "provider_entries": [
+        "lib/features/feed/presentation/providers/feed_provider.dart"
+      ],
+      "presentation_entries": [
+        "lib/features/feed/presentation/screens/create_post_screen.dart",
+        "lib/features/feed/presentation/screens/feed_screen.dart",
+        "lib/features/feed/presentation/widgets/full_screen_gallery.dart"
+      ],
+      "focused_test_files": [
+        "test/features/feed/data/post_media_path_test.dart",
+        "test/features/feed/feed_home_reference_test.dart",
+        "test/features/feed/feed_responsive_layout_test.dart",
+        "test/features/feed/presentation/create_post_actor_test.dart",
+        "test/features/feed/presentation/feed_announcement_filter_test.dart",
+        "test/features/feed/presentation/feed_edit_actor_test.dart",
+        "test/features/feed/presentation/feed_filter_pagination_test.dart",
+        "test/features/feed/presentation/feed_identity_isolation_test.dart",
+        "test/features/feed/presentation/feed_pagination_test.dart",
+        "test/features/feed/presentation/feed_screen_migration_test.dart",
+        "test/features/feed/presentation/link_preview_security_test.dart",
+        "test/features/feed/presentation/media_grid_test.dart",
+        "test/features/feed/responsive_feed_grid_test.dart"
+      ],
+      "source_hashes": {
+        "lib/features/feed/domain/feed_media.dart": "fc02575375108842b874a2971c91f54384a2af0dab381e37d613345805f310a0",
+        "lib/features/feed/domain/post_link.dart": "dba8a2bf6fabc620d1a627a48d6c5cecd637ff9c4800335de5aa848997427837",
+        "lib/features/feed/presentation/providers/feed_provider.dart": "afe741555ad9b25e4e636250955f33b75fc7f1f90e74a5025391c5bda2e6b181",
+        "lib/features/feed/presentation/screens/create_post_author_widgets.dart": "c30efb7c6cee48910087093c9938a70565da9f0037b0c8b004653045141d2c9c",
+        "lib/features/feed/presentation/screens/create_post_screen.dart": "612bbacd25bc2ddba86da154dcabcc8effe39360ae619b459d43988d53f6d6bc",
+        "lib/features/feed/presentation/screens/create_post_toolbar_widgets.dart": "2315c348e76a6a5270759ef49412e27c8abfafaada5ec935ab12308769a54ae5",
+        "lib/features/feed/presentation/screens/feed_comment_widgets.dart": "1aba4916411ff282bda2b241012dcb10c794b4197fc309f15fdca8b7168244b2",
+        "lib/features/feed/presentation/screens/feed_comments.dart": "22a4c78b2fbca32b2cd2c1364ff3661e45ee9c88ec0ef8dd9243618bb549eb4f",
+        "lib/features/feed/presentation/screens/feed_post_card.dart": "d24c3ed99a6585bf589ba4c0f994a15d13080a65367581bd124b6ec4f246acc9",
+        "lib/features/feed/presentation/screens/feed_post_options.dart": "9f9e81d0ba12e80e399f6775847a4251a2d077d8299fe8b1614c298a6fa2afba",
+        "lib/features/feed/presentation/screens/feed_screen.dart": "413b90ea43dc1d5e24bd5491fdff4aff6ca5f10edd0b268f40b5207965176a5f",
+        "lib/features/feed/presentation/screens/feed_post_grid.dart": "d39b3ae497868807919a1d652d2aa3d42f209fc55a1288992800b105d1644966",
+        "lib/features/feed/presentation/screens/feed_reference_panels.dart": "8f69dd5c3929e4846b99371271b2f8e1cae609d24bdd57b864adfed1b9c04773",
+        "lib/features/feed/presentation/screens/create_post_content_widgets.dart": "d7defc3fd5671d34b02f74c98c67c3fabf7c363186c2c7b801525646e91c0d0b",
+        "lib/features/feed/presentation/widgets/full_screen_gallery.dart": "659d50ab7b4f1ed7ea64958200decf9745b0b367c336bfee491c10cc7d5541ce",
+        "lib/features/feed/presentation/widgets/link_preview_widget.dart": "53cfa612ee6162f97483ca2826f710912c03550f2f98475af0bffc62de1b8f91",
+        "lib/features/feed/presentation/widgets/media_grid.dart": "ece4ce8331c4a0763e7f183bcc3cbba381806a98e9bca1f97996b2c689360b99",
+        "lib/features/feed/presentation/widgets/video_feed_item.dart": "571b1da4072dd27658b95901244a1a782dcc40ca64083cc5ac6e8c5f2beb7f62",
+        "lib/features/feed/domain/models/post_model.dart": "4625db1e2001ef3b5f17d081250adf37665cb0c493017faac053d54fb9a35bda",
+        "lib/features/feed/data/repositories/post_repository.dart": "6edca6b34188568b1d4fcb1d883ee988f1b5b926821ab005e589af4f869c9e18",
+        "lib/features/feed/data/models/post_mapper.dart": "6158528ba342c1bba81074e28489d1e92e1e29b5560fecb9f1edb5144f62f47f"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "institutional",
+      "source_files": 5,
+      "responsibility": "Institutional announcements and institutional data contracts/repository; public institutional.dart is used by academic adapters.",
+      "repository_entries": [
+        "lib/features/institutional/data/repositories/institutional_repository.dart"
+      ],
+      "provider_entries": [
+        "lib/features/institutional/presentation/providers/institutional_provider.dart"
+      ],
+      "presentation_entries": [],
+      "focused_test_files": [],
+      "source_hashes": {
+        "lib/features/institutional/institutional.dart": "3a16cce1f27169d78c879e2529067b959f89a8f452410a9fb13dd9c8243c57ce",
+        "lib/features/institutional/presentation/institutional_route_resolvers.dart": "9313bfc91808b2532aa1ed9714cc1c5a4fa7790fdd42ef09e3ade77321d4ca0e",
+        "lib/features/institutional/presentation/providers/institutional_provider.dart": "84c2dbe75330d44939201a2ddf22aa18f272216f4207ad4607a2889b5bb42ce8",
+        "lib/features/institutional/data/models/institutional_models.dart": "44ff055fa686316aa7a0c79a1085117b49f653ae8a9fbbe523572f12bfb667c4",
+        "lib/features/institutional/data/repositories/institutional_repository.dart": "6baa677023022db748e0a75d9e02afd860c57a9be2f40dace0fe8f918a7e02c1"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "messaging",
+      "source_files": 74,
+      "responsibility": "Conversations, media, presence, outbox, privacy and device-lock presentation/data seams. Route/inbox mutual imports require correction.",
+      "repository_entries": [
+        "lib/features/messaging/data/repositories/chat_media_repository.dart",
+        "lib/features/messaging/data/repositories/chat_presence_repository.dart",
+        "lib/features/messaging/data/repositories/conversation_repository.dart"
+      ],
+      "provider_entries": [
+        "lib/features/messaging/presentation/providers/chat_audio_kind_provider.dart",
+        "lib/features/messaging/presentation/providers/chat_media_provider.dart",
+        "lib/features/messaging/presentation/providers/chat_outbox_provider.dart",
+        "lib/features/messaging/presentation/providers/chat_playback_provider.dart",
+        "lib/features/messaging/presentation/providers/chat_presence_provider.dart",
+        "lib/features/messaging/presentation/providers/chat_privacy_provider.dart",
+        "lib/features/messaging/presentation/providers/chat_private_read_provider.dart",
+        "lib/features/messaging/presentation/providers/chat_voice_provider.dart",
+        "lib/features/messaging/presentation/providers/college_people_provider.dart",
+        "lib/features/messaging/presentation/providers/conversation_provider.dart"
+      ],
+      "presentation_entries": [
+        "lib/features/messaging/presentation/screens/conversation_list_screen.dart",
+        "lib/features/messaging/presentation/screens/conversation_thread_screen.dart"
+      ],
+      "focused_test_files": [
+        "test/features/messaging/chat_attachment_presentation_test.dart",
+        "test/features/messaging/chat_device_security_test.dart",
+        "test/features/messaging/chat_emoji_input_test.dart",
+        "test/features/messaging/chat_group_details_test.dart",
+        "test/features/messaging/chat_image_editor_test.dart",
+        "test/features/messaging/chat_image_processor_test.dart",
+        "test/features/messaging/chat_inline_voice_test.dart",
+        "test/features/messaging/chat_master_workspace_test.dart",
+        "test/features/messaging/chat_media_geometry_test.dart",
+        "test/features/messaging/chat_media_outbox_test.dart",
+        "test/features/messaging/chat_media_preview_reference_test.dart",
+        "test/features/messaging/chat_media_responsive_test.dart",
+        "test/features/messaging/chat_outbox_controller_test.dart",
+        "test/features/messaging/chat_outbox_store_test.dart",
+        "test/features/messaging/chat_playback_recovery_test.dart",
+        "test/features/messaging/chat_presence_controller_test.dart",
+        "test/features/messaging/chat_search_compatibility_test.dart",
+        "test/features/messaging/chat_ui_experience_test.dart",
+        "test/features/messaging/college_direct_message_button_test.dart",
+        "test/features/messaging/college_people_picker_test.dart",
+        "test/features/messaging/conversation_identity_test.dart",
+        "test/features/messaging/conversation_pagination_authorization_test.dart",
+        "test/features/messaging/conversation_read_receipt_test.dart",
+        "test/features/messaging/conversation_realtime_contract_test.dart",
+        "test/features/messaging/conversation_reference_filters_test.dart",
+        "test/features/messaging/conversation_repository_contract_test.dart",
+        "test/features/messaging/conversation_responsive_layout_test.dart",
+        "test/features/messaging/conversation_thread_migration_test.dart",
+        "test/features/messaging/forums_compatibility_test.dart",
+        "test/features/messaging/message_actions_ui_test.dart",
+        "test/features/messaging/messaging_role_navigation_test.dart"
+      ],
+      "source_hashes": {
+        "lib/features/messaging/domain/chat_voice_audio.dart": "43207e044cd466fd523ab8698bc489aa7bf101545c9326419c5b76f8f5ef673c",
+        "lib/features/messaging/domain/chat_message_limits.dart": "4931fdac8582425bd8256c74510e36c732f9bf06768b338c0bbeef5bee3eb558",
+        "lib/features/messaging/application/media/chat_image_annotations.dart": "94371b940d6e6aed4e7d7922f2fbbec28655e9ba409f9295e63846e8a45a8122",
+        "lib/features/messaging/application/media/chat_image_processor.dart": "5e7f0d683001624ee60f61786d2c7c5a2682bd46b266cbf9fee7ce48e2a14e58",
+        "lib/features/messaging/presentation/providers/conversation_provider.dart": "027ed6da3926a8bfe7c3886a73a526790ce67be8a505194cce08d3d215b01a87",
+        "lib/features/messaging/presentation/providers/college_people_provider.dart": "a7dace0226dc7086e142d4cb33328e9f1bd79e982bfa305144994dfca9c11357",
+        "lib/features/messaging/presentation/providers/chat_privacy_provider.dart": "92bfcdf41c007d5f3186c610bd1e42492ece1f4a07be6da75baca527e1a9387a",
+        "lib/features/messaging/presentation/providers/chat_outbox_provider.dart": "edf3a91f1a05da757037bba68c22437abb30c995ec612890fe9cd9eee215fdbf",
+        "lib/features/messaging/presentation/providers/chat_presence_provider.dart": "d1c4cc60a97bc6d89cf90ec1724bbc6d36dea0a01425d11d75f1c059e94e7b37",
+        "lib/features/messaging/presentation/providers/chat_media_provider.dart": "7112c6af176ddb0a5798dac465077a340705aa6a951dbca48c3b16afc942be82",
+        "lib/features/messaging/presentation/providers/chat_private_read_provider.dart": "89ff7f3046d48329d8e945a2f4ed2fdb4272dd7e4fb96637b806a34ebbe22fbf",
+        "lib/features/messaging/presentation/providers/chat_voice_provider.dart": "a82bc688b85b573352e30191fdb4ce5811fdb082654b9205e1560d70a8af7870",
+        "lib/features/messaging/presentation/providers/chat_audio_kind_provider.dart": "97566e9b2b5eb62ef68efe27375e8e4f5277637e107036b5a4b2a13d447ca8a4",
+        "lib/features/messaging/presentation/providers/chat_playback_provider.dart": "0992850c44ae958634390b4a0c3d84e92472a3e10c57b082f027ae769aedb836",
+        "lib/features/messaging/presentation/screens/conversation_list_screen.dart": "954a1733fb1211dbadf65caf5a4dde35c9e77aeb14c4b24492db153b96028101",
+        "lib/features/messaging/presentation/screens/college_people_picker.dart": "24cee8f642d2ed68fd1d02c2ff0d1dae1c3637ad5113fec0c8f7a8bc2bc854f7",
+        "lib/features/messaging/presentation/screens/conversation_thread_screen.dart": "888e3b787bfa17d0cb67e9fc52ea41508a02428b540be882a53a3ee99a420d11",
+        "lib/features/messaging/presentation/widgets/college_direct_message_button.dart": "7d1c24ec839d12545a9071a9c9923eb5099335a10aa360623de238f7e37c2488",
+        "lib/features/messaging/presentation/widgets/chat_presentation.dart": "8b6b4297bfacc6122d7f8001a4f91728e1d1d9f30b8828f29a9743910f252a36",
+        "lib/features/messaging/presentation/widgets/chat_message_menu.dart": "23fc48ec7d774f20daacd762e0434d74547c5e3d6396cfb3e7a2ed7f67c67cdc",
+        "lib/features/messaging/presentation/widgets/chat_message_search.dart": "52afea77929d01b2be32a2eda468dc5f4f6e436840166cf10abb6c5568de2e2f",
+        "lib/features/messaging/presentation/widgets/chat_forward_picker.dart": "fc15773c340a0ab702dd3091e9715d824216c72c5096c66b35a892f05f9a6453",
+        "lib/features/messaging/presentation/widgets/chat_report_dialog.dart": "303ee974e04112c089ca2d24fda5fa3746b590d911eb615b9a95f50b1726a8ec",
+        "lib/features/messaging/presentation/widgets/chat_contact_privacy.dart": "707e74b5444e903ef8203f0dcb6435432060a164f04bf7925b2bb105af0fb16b",
+        "lib/features/messaging/presentation/widgets/chat_lock_gate.dart": "9abfc419b591640622dff156cc8c74a145a2ee59581eacedecfee490830337d0",
+        "lib/features/messaging/presentation/widgets/chat_message_visibility.dart": "414fcce726df96016643d0da9f01c86282fbe6c0ad9fca187a843269ba1ffe5d",
+        "lib/features/messaging/presentation/widgets/chat_message_info.dart": "0c65a741aa6af0c436185dae941035c0be0d1e86a33792621e1b7f6dc65c10dd",
+        "lib/features/messaging/presentation/widgets/chat_conversation_header.dart": "2e6d9b85564b28fdefaa7e064a77c3f204a3354b878ff9e3c3489dd953efc67e",
+        "lib/features/messaging/presentation/widgets/chat_emoji_picker.dart": "58efb9f8799a8201851e23cc0077c0bdca15cc462ffdedfcaa80deb67537a911",
+        "lib/features/messaging/presentation/widgets/chat_outbox_panel.dart": "cb702c29fffc386ba4b1d9c1db3215b98d50ef022096cda4b05df039a06a7a8d",
+        "lib/features/messaging/presentation/widgets/chat_presence_controls.dart": "3b784d54d89bb2ebaa1973088e48877d3c8dc39f8c04675784d85af694ded9ff",
+        "lib/features/messaging/presentation/widgets/chat_presence_activity.dart": "464adfb6e4197c2a0f43e39cda0bcb72ae1285718ccba48fc30a4c37cca79ca1",
+        "lib/features/messaging/presentation/widgets/chat_binary_player.dart": "bb6d671b9913efbf583ce90aec3503cc1b15363d108fd0784020b9eb0e79bf7e",
+        "lib/features/messaging/presentation/widgets/chat_voice_recorder.dart": "3161f57dc352d6643da17bc80e75efc69305daac11c0bf3f47b8818023872891",
+        "lib/features/messaging/presentation/widgets/chat_media_composer.dart": "a12c4138f96efc57bdbe21a6c131330ae2ba792440d4b737028a3f892562433b",
+        "lib/features/messaging/presentation/widgets/chat_message_attachments.dart": "311772b286fef17c24dd48bb52e1e383468594b45b6088a8850b2ca53c3c3c26",
+        "lib/features/messaging/presentation/widgets/chat_workspace_flows.dart": "ace1c545ca2bd4514caebb264f7ac6c6ceff4a96226bd8b81e9c79e925a4eb1c",
+        "lib/features/messaging/presentation/widgets/chat_poll_composer.dart": "f0f2377ecc0af805ec5e52be49900e8de05c7e7e1a7864f0b1e0e33fffc52331",
+        "lib/features/messaging/presentation/widgets/chat_conversation_menu.dart": "7ce76b89216359eb64b5a7094c63ab9faf4f2a1fa95985ef1f70f52ae0a68106",
+        "lib/features/messaging/presentation/widgets/chat_group_details.dart": "53abbd09cfa416f5bf816e7f4b5ce5b301f3a7d52cd2cf9cdbb1fd47347f2892",
+        "lib/features/messaging/presentation/widgets/chat_participant_picker.dart": "0ba1b6aaff162f43163d3f14d22aade3b32ee887c734088dc55788a06c2b51fe",
+        "lib/features/messaging/presentation/widgets/chat_media_presentation.dart": "9665c15514832d130dc1b5c64acad95b2f5c49e1d8363f518745454b4bd135fe",
+        "lib/features/messaging/presentation/widgets/chat_message_status.dart": "cfec44e2b75ae579cbe390c81b4d267b204980dd1656d72e8816250f6c3693dc",
+        "lib/features/messaging/presentation/widgets/chat_playback_controls.dart": "82ce73495566805156987988b1cf0fd64c2d3cbf6c7b11b3b9f40b68a0f8fb73",
+        "lib/features/messaging/presentation/widgets/chat_attachment_menu.dart": "f8ea99016af0f7131387e11584c210b837d3e7b3d04f1670b81663549c6e1d31",
+        "lib/features/messaging/presentation/widgets/chat_event_preview.dart": "a28482d278705236706c1a3887880f047f28f26229ab6ef04ee877316f0efd9e",
+        "lib/features/messaging/presentation/widgets/chat_video_poster.dart": "5e315b1b0dfafb14152a37a72a67933ebd9520c579fd0dc45acbec44c0799dcf",
+        "lib/features/messaging/presentation/widgets/chat_image_editor.dart": "5af9bc59b40ce9d548e531a9ed18c974114d36ec80eb77e7e0fbad1881027907",
+        "lib/features/messaging/presentation/widgets/chat_crop_selection.dart": "e9afa8d39a0a4392a2c6d9688568b7437168cf89b9d6c0ce7c7e163f651cec34",
+        "lib/features/messaging/presentation/widgets/chat_image_drawing.dart": "9a462452e8083c02f054ae22eadb05b8e39ae4c193deba47905a2e2069693108",
+        "lib/features/messaging/presentation/widgets/chat_image_text.dart": "f5a84ec8d314dce591ec74f9b978a22d00eed989ab658b2c0c0b77debe9d5750",
+        "lib/features/messaging/presentation/widgets/platform/chat_video_controller.dart": "13d2598091cb70fccc0141d258bfbe1c7f10ebda528b875e410cff818e8f5bf1",
+        "lib/features/messaging/presentation/widgets/platform/chat_video_controller_io.dart": "4546b395d02585e985f67a5746603a66d686ff561281f6384a830940da3fd09f",
+        "lib/features/messaging/presentation/widgets/platform/chat_video_controller_web.dart": "dc1b96909b77f1b5a8fa77a162a18f7ffe86fb6e9cfa798e6af47eddaf24622d",
+        "lib/features/messaging/data/repositories/conversation_repository.dart": "4d1769ceace2e9f16d113c788287dfe2617ccc94a4118aa337c6f2bdcd3343bb",
+        "lib/features/messaging/data/repositories/chat_presence_repository.dart": "37369b81f596a1936610f89e202699ee192383d1964752eb6dc4b65e5b28d42e",
+        "lib/features/messaging/data/repositories/chat_media_repository.dart": "57e4460f30240cda6f7a7973a349f0e6be4a94f157ad975d4bc52e2ea5b81f85",
+        "lib/features/messaging/data/models/chat_message_details.dart": "f30efe30d3b7307767e23aca61f603fc76ca3fceeed63d30649e20943bec956b",
+        "lib/features/messaging/data/models/chat_message_receipt_info.dart": "3e1c577a83f5459e493d3319de42256b7f2f9b06eb3b1f55f0c115ca1ab0c5cc",
+        "lib/features/messaging/data/models/chat_pending_message.dart": "bc1eea8a9ce659b5b4a556bd1a801389d220370d98270352cce4fadbf650a175",
+        "lib/features/messaging/data/models/chat_presence.dart": "8e2b9458790d67a3d5bc024c330ac9a0e95c852965cd2de79b318db9e22f0728",
+        "lib/features/messaging/data/models/chat_attachment.dart": "cb43b08f257c3752d71f3a7d6282c75bde512c016b32fed2ea1038f82b1df25b",
+        "lib/features/messaging/data/services/chat_device_lock.dart": "758664a0b0f34c75c48c43f0ece749a8e621fa66ca5c8d34eb905e18a3c1d04b",
+        "lib/features/messaging/data/services/chat_local_draft.dart": "aaa95d70d5d2e02d26511d3de8bf6c48326ba4fff392f4da679f92e9bd36c2ad",
+        "lib/features/messaging/data/services/chat_secure_store.dart": "ba6f968c5a19f475accd46ff292b2771fee7fc1f7d622c9d99780b405a14f7b2",
+        "lib/features/messaging/data/services/chat_outbox_store.dart": "4f9c054937604e23407c3c72d70cf446db86c03868e1b3fe11190425e4ea791e",
+        "lib/features/messaging/data/services/chat_local_media_handle.dart": "77df0139b0a6832c5d7530b8fbe2a531dfc90e2511d72f0a09de981d6825ba73",
+        "lib/features/messaging/data/services/chat_local_media_file.dart": "ffa68b742bc8de67ddd37bfc98dd65519839c90c623e154043bfdba173b339eb",
+        "lib/features/messaging/data/services/chat_local_media_io.dart": "0692384a8f8764098c185d77532174904eaabde6bc45bf1da2c309c52b986e26",
+        "lib/features/messaging/data/services/chat_local_media_web.dart": "d22732c4dc5fac959c84878700fc602ddcb515e715daaad837410563a1eb4cea",
+        "lib/features/messaging/data/services/chat_voice_capture.dart": "1649fc604b5dbf471c64fc7b876a8b933d332a2a44ca9725f23f60e95079e352",
+        "lib/features/messaging/data/services/export/chat_media_export.dart": "48d7ca6b5afc82dfe9f71f562d3f4b6d9e7dc1152130798f5c08c3db7789a4a4",
+        "lib/features/messaging/data/services/export/chat_media_export_io.dart": "95378afd714bb41d2cf97fb893b5ab73131b928a5f759f55b311fabc45012045",
+        "lib/features/messaging/data/services/export/chat_media_export_web.dart": "773410c8026c4d1150253ac2f27884fca9203ce4807d00f8f3307449247e56dd"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "navigation",
+      "source_files": 1,
+      "responsibility": "Destination registry/dashboard navigation; UI visibility is separate from backend authorization.",
+      "repository_entries": [],
+      "provider_entries": [],
+      "presentation_entries": [
+        "lib/features/navigation/presentation/screens/domain_landing_screen.dart"
+      ],
+      "focused_test_files": [],
+      "source_hashes": {
+        "lib/features/navigation/presentation/screens/domain_landing_screen.dart": "c1aec8a239996d88dba62fd3464ef8a982f68ddf5b7543c91de5f16ab32231f2"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "onboarding",
+      "source_files": 13,
+      "responsibility": "Initial academic/profile selection and rating route presentation; not a second authentication or authorization system.",
+      "repository_entries": [
+        "lib/features/onboarding/data/repositories/onboarding_repository.dart"
+      ],
+      "provider_entries": [],
+      "presentation_entries": [
+        "lib/features/onboarding/presentation/screens/academic_staff_screen.dart",
+        "lib/features/onboarding/presentation/screens/college_departments_screen.dart",
+        "lib/features/onboarding/presentation/screens/college_details_screen.dart",
+        "lib/features/onboarding/presentation/screens/colleges_screen.dart",
+        "lib/features/onboarding/presentation/screens/department_detail_screen.dart",
+        "lib/features/onboarding/presentation/screens/language_screen.dart",
+        "lib/features/onboarding/presentation/screens/staff_rating_detail_screen.dart",
+        "lib/features/onboarding/presentation/screens/style_screen.dart",
+        "lib/features/onboarding/presentation/screens/submit_rating_screen.dart",
+        "lib/features/onboarding/presentation/screens/theme_screen.dart"
+      ],
+      "focused_test_files": [],
+      "source_hashes": {
+        "lib/features/onboarding/presentation/staff_rating_route_resolver.dart": "6526f9ed8c29bc584a2aa9d59539b072222c9c28512fffb0ab42189740898198",
+        "lib/features/onboarding/presentation/screens/academic_staff_screen.dart": "5a37cdb9fe7ee9b38cef7cfc7a424e9d8130806bdea709c83184f490f8f3d560",
+        "lib/features/onboarding/presentation/screens/college_departments_screen.dart": "e48568af78ccbfbb49989d3eb8d6a3901b1cf52bed195abd872b57aac5886d8d",
+        "lib/features/onboarding/presentation/screens/college_details_screen.dart": "7e659fd7b296d094699ab2d3575214870e7d8a5c4a67be9011a553721b3265e0",
+        "lib/features/onboarding/presentation/screens/college_details_sections.dart": "76c86f36e94cd4b40d5485aed2534de342ce616602bffb766396ffd26c238b2f",
+        "lib/features/onboarding/presentation/screens/colleges_screen.dart": "d70c4d8ea0ba68ba6a642c263814403422d979e50fecb8d83066167c7ff921b7",
+        "lib/features/onboarding/presentation/screens/department_detail_screen.dart": "0802723b79f275092a48c9cc048242684b0d4091b314486e6eb76771557433e0",
+        "lib/features/onboarding/presentation/screens/language_screen.dart": "b65fd5fbaff061daf215e2c45a7f3324714f151b2cc33b751f1c6c7016305af5",
+        "lib/features/onboarding/presentation/screens/staff_rating_detail_screen.dart": "528df81f63fc026875ab86e44fcae9396a59b62b300d9995052e9a9e90933b08",
+        "lib/features/onboarding/presentation/screens/style_screen.dart": "555508baf4936ea2f178e1fbafb9d07bc0432938e28fa06bbcdf8cd101294d10",
+        "lib/features/onboarding/presentation/screens/submit_rating_screen.dart": "6f8f5123415e5c1045fe029e77bcce9e7633a08cf2e788aee5f7e5b46231422e",
+        "lib/features/onboarding/presentation/screens/theme_screen.dart": "ce6fc0157b1bdfde8c6b268756ffb685c46b37f089eedbf9382e34161a998c68",
+        "lib/features/onboarding/data/repositories/onboarding_repository.dart": "414e4475a30ad3d1ea39a2006267347824b2992b9be72db308c0f7b9cd35dbfc"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "profiles",
+      "source_files": 7,
+      "responsibility": "Profile data and directory queries/filter contracts; identity state remains core-owned.",
+      "repository_entries": [
+        "lib/features/profiles/data/repositories/profile_directory_repository.dart",
+        "lib/features/profiles/data/repositories/profile_repository.dart"
+      ],
+      "provider_entries": [
+        "lib/features/profiles/presentation/providers/profile_directory_provider.dart"
+      ],
+      "presentation_entries": [],
+      "focused_test_files": [
+        "test/features/profiles/data/directory_profile_model_test.dart",
+        "test/features/profiles/data/profile_repository_test.dart",
+        "test/features/profiles/profile_directory_scope_test.dart"
+      ],
+      "source_hashes": {
+        "lib/features/profiles/profiles.dart": "27a16a95f0f1864497600e621f8819574e91b746a118d715e943c0b03d953bba",
+        "lib/features/profiles/domain/profile_changes.dart": "6fbdbfe1177e37b46a0f2250355d0b0756459dc2e76f450ffc5ba2a0540bd1e7",
+        "lib/features/profiles/domain/profile_directory_filter.dart": "cbe99cee85a3c828d9e960f3ee743549703c54a587d785c03e0d81a590d24187",
+        "lib/features/profiles/presentation/providers/profile_directory_provider.dart": "742ec3fe9aceae56fdd61d8127a38f89448349bc52d96557abb128188608262f",
+        "lib/features/profiles/data/models/directory_profile_model.dart": "2bbb4d17c9c16c7bbb0c4d0974fdd49e768b46d206dda649a47d01662c68d910",
+        "lib/features/profiles/data/repositories/profile_directory_repository.dart": "9848edb7be6ae8f4d8f79e064cecca9d621b11aae27e27bcd15688437403b248",
+        "lib/features/profiles/data/repositories/profile_repository.dart": "4970dd1beab338ae1dd041615a2c8a079498f9bec45ab57c9d5ff1c9ec4b5f56"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "settings",
+      "source_files": 13,
+      "responsibility": "Account, language/theme and settings presentation using existing shared state/services.",
+      "repository_entries": [],
+      "provider_entries": [],
+      "presentation_entries": [
+        "lib/features/settings/presentation/screens/about_screen.dart",
+        "lib/features/settings/presentation/screens/change_password_screen.dart",
+        "lib/features/settings/presentation/screens/privacy_policy_screen.dart",
+        "lib/features/settings/presentation/screens/profile_screen.dart",
+        "lib/features/settings/presentation/screens/settings_screen.dart",
+        "lib/features/settings/presentation/screens/settings_screen_dialogs.dart",
+        "lib/features/settings/presentation/screens/settings_screen_items.dart",
+        "lib/features/settings/presentation/screens/settings_screen_preferences.dart",
+        "lib/features/settings/presentation/screens/settings_screen_sections.dart"
+      ],
+      "focused_test_files": [
+        "test/features/settings/change_password_screen_test.dart",
+        "test/features/settings/profile_identity_isolation_test.dart",
+        "test/features/settings/profile_more_workspace_shell_test.dart",
+        "test/features/settings/profile_reference_layout_test.dart",
+        "test/features/settings/security_screen_test.dart",
+        "test/features/settings/settings_responsive_layout_test.dart",
+        "test/features/settings/settings_support_actions_test.dart"
+      ],
+      "source_hashes": {
+        "lib/features/settings/presentation/screens/about_screen.dart": "89811a5c92b6c420d911aa649f5209564251086b68861d61456d0bb7b926d174",
+        "lib/features/settings/presentation/screens/change_password_screen.dart": "4156dbe663055106b29104aada92b8068bf12ed4d50ac6ca340d647eb639f96a",
+        "lib/features/settings/presentation/screens/privacy_policy_screen.dart": "1109028f69bf3ac3f1d22a0f88f89ad5512cf633938d3e18c5cdb605b42cfb17",
+        "lib/features/settings/presentation/screens/profile_display_sections.dart": "26372a9f63b0eb6b1df1e7790ccd553e154b64577d82b77f953dc686f6cc7173",
+        "lib/features/settings/presentation/screens/profile_editing_sections.dart": "5c0e88961da78d5b828a63789597ea7325fddf83aa7c7f0cb39387723610024a",
+        "lib/features/settings/presentation/screens/profile_fields.dart": "59a53b16b003262fb6324ce0cfe91e9d74dd556ada6d44202845a7038ef87aeb",
+        "lib/features/settings/presentation/screens/profile_screen.dart": "39a3b1f9baa1a79747c00b813733972398720713a3c637cc7ac83bb34799d32f",
+        "lib/features/settings/presentation/screens/settings_screen.dart": "0005f7c748baa7212e0fc6913b7077f5e43ac43a532810de1aaebeb503b678fe",
+        "lib/features/settings/presentation/screens/settings_screen_dialogs.dart": "2cbc645f0048da1cf0dd8fa4964a44c96af225ed84c1fa836b67a98e3c8e00d8",
+        "lib/features/settings/presentation/screens/settings_screen_items.dart": "f01639e7ad5301c9a4173debde2d5e94e5bd37400408ca8bcc41d7cbd123989f",
+        "lib/features/settings/presentation/screens/settings_screen_preferences.dart": "403b84333d21dd089a3cc71498d913d78955e1cbd3f7498a9abd5ef893b36958",
+        "lib/features/settings/presentation/screens/settings_screen_sections.dart": "fc6e2256517a4cfded9ac6557686e784d0926c7e84f32387daa74cc39fe85e58",
+        "lib/features/settings/presentation/widgets/profile_more_workspace_shell.dart": "2e9a68705ecc24054edae337e03fe675118e5c5b87b62d5e58c7f36d1492ef95"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "shared",
+      "source_files": 20,
+      "responsibility": "Legacy shared files, notifications, announcements/forums and session/message DTOs. Mixed feature ownership requires scoped boundary review.",
+      "repository_entries": [
+        "lib/features/shared/data/repositories/shared_repository.dart"
+      ],
+      "provider_entries": [
+        "lib/features/shared/presentation/providers/notification_provider.dart",
+        "lib/features/shared/presentation/providers/shared_data_providers.dart"
+      ],
+      "presentation_entries": [
+        "lib/features/shared/presentation/screens/forums_screen.dart",
+        "lib/features/shared/presentation/screens/notifications_screen.dart",
+        "lib/features/shared/presentation/screens/security_screen.dart",
+        "lib/features/shared/presentation/screens/sessions_screen.dart",
+        "lib/features/shared/presentation/screens/support_screen.dart",
+        "lib/features/shared/presentation/screens/transition_screen.dart",
+        "lib/features/shared/presentation/screens/tutorials_screen.dart"
+      ],
+      "focused_test_files": [
+        "test/features/shared/data/models/audit_typed_records_test.dart",
+        "test/features/shared/notification_controller_test.dart",
+        "test/features/shared/notification_repository_test.dart",
+        "test/features/shared/notifications_screen_test.dart",
+        "test/features/shared/tutorials_support_screen_test.dart"
+      ],
+      "source_hashes": {
+        "lib/features/shared/data/notification_action.dart": "aeac327429aef49165fd0b14a4a931d439d3d0bbb21652b0618f79e9900a04bb",
+        "lib/features/shared/presentation/screens/forums_screen.dart": "cc5bc36a5be1daf004c792854fd543a1b63dac52f25fec3f1760ef1d3cadce71",
+        "lib/features/shared/presentation/screens/notifications_screen.dart": "9a191ad5f3d0f4628562b7557199895ee13518aa20f08f711fa7d4f445a89117",
+        "lib/features/shared/presentation/screens/security_screen.dart": "355c93f35c210c79311fcfd6fa591dc52cb113c1e75255cf38e341da12c8f391",
+        "lib/features/shared/presentation/screens/sessions_screen.dart": "8e7c277287af247e1a2af74f56ad9c45de510b3f8c1151cf80e2cd74e4148e5d",
+        "lib/features/shared/presentation/screens/support_screen.dart": "75a0cea668653d65f58755ee5a47ba70fa46489bbd25d8cccf413f8f2ce3ee27",
+        "lib/features/shared/presentation/screens/transition_screen.dart": "f825f63790328c5a193dc3456284d942bdad35e0c483a031d658675a1649aa94",
+        "lib/features/shared/presentation/screens/tutorials_screen.dart": "85525d04f935f2b6da10e5c179fbef6929179847ff2c600e1c0fd00914fe8143",
+        "lib/features/shared/presentation/widgets/glass_scaffold.dart": "0482f382dd4febe0af712836f3ad7c3a7ae54db5724f68b8661db7d006813755",
+        "lib/features/shared/presentation/widgets/animated_mesh_background.dart": "c9830c1f6fb9b702c0169e71616546304f7ebacf4cac3f68f277d509de44ae26",
+        "lib/features/shared/presentation/widgets/glass_app_bar.dart": "b25ae3335e2cde2d1705a60adb37a1d2638fe014efdbc8fcded08979d160a880",
+        "lib/features/shared/presentation/widgets/glass_container.dart": "29c0889737253bddef00e090d615dfb5f35788df183fe8b086e03876073d67da",
+        "lib/features/shared/presentation/widgets/horus_empty_state.dart": "27b5b61f32d87028d46e51d1914cac941c938acb3f892c8873503b234f180a33",
+        "lib/features/shared/presentation/widgets/liquid_background.dart": "ffcab73ad1a5b9f1846e1f3c7d4ebe5a93811b3d1f83993c1768e38c85f5fca6",
+        "lib/features/shared/presentation/widgets/liquid_toast_overlay.dart": "fbd1e6107cac889027c9e12c3189b47ecbe624fa8ee7a79971818723180fb37b",
+        "lib/features/shared/presentation/widgets/premium_success_overlay.dart": "422620884b2ac95831fe36246cbbed77f1a7f33092f69375d3be440913db0035",
+        "lib/features/shared/presentation/providers/notification_provider.dart": "1cc2f242197c484524c66c5369b52a0c4296b62486781453ac91da0fbd1d81a6",
+        "lib/features/shared/presentation/providers/shared_data_providers.dart": "62093cd96246db2afbaa1439991f16da2171b3ad6ac542a57040cd34e496b994",
+        "lib/features/shared/data/repositories/shared_repository.dart": "35fdeee2072d1295fcd2767b7e4c140e5b9b1941e74b1b51c8354f56eae7cf00",
+        "lib/features/shared/data/models/shared_records.dart": "fac6d9a32a8de07b2a4b31f96d287e8b4c623cb4848a325748ff203438b38b29"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "splash",
+      "source_files": 1,
+      "responsibility": "Startup transition presentation; session state remains core-owned.",
+      "repository_entries": [],
+      "provider_entries": [],
+      "presentation_entries": [
+        "lib/features/splash/presentation/screens/splash_screen.dart"
+      ],
+      "focused_test_files": [],
+      "source_hashes": {
+        "lib/features/splash/presentation/screens/splash_screen.dart": "02d147e70b94dea1c5c64f7bcd39909d7fb54b7b6bbbda02c800c9a969e129cb"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "students",
+      "source_files": 9,
+      "responsibility": "Student-facing data, group and digital-ID presentation/adapters; identity display overrides are not authoritative backend records.",
+      "repository_entries": [],
+      "provider_entries": [],
+      "presentation_entries": [
+        "lib/features/students/presentation/screens/digital_id_screen.dart",
+        "lib/features/students/presentation/screens/digital_id_screen_sections.dart"
+      ],
+      "focused_test_files": [],
+      "source_hashes": {
+        "lib/features/students/presentation/screens/digital_id_card_back.dart": "598c1cf6017b75f32ac703f00f2e3476011a0633dfc9b0287a9930f500097c81",
+        "lib/features/students/presentation/screens/digital_id_card_front.dart": "a7cc1d357a5368e90394cbbe173b4cb73ecf4c8a357f082cc1bd38e20b1cbb25",
+        "lib/features/students/presentation/screens/digital_id_card_interaction.dart": "7b84da0754ed0ab3c736be2e6e421012f49e18fe5769b5507e8d31a5a1af722b",
+        "lib/features/students/presentation/screens/digital_id_card_patterns.dart": "b14e1cc47967c5f244747a2090837cde871c63641b2ae4cb462c7286f7e1c26c",
+        "lib/features/students/presentation/screens/digital_id_screen_sections.dart": "6b942f962c89ca2bc9c22c519e42a24429b8dfd6c3359bd6c33f45e648917d58",
+        "lib/features/students/presentation/screens/digital_id_screen.dart": "aaa735dbb0e01585d75470519ee15df1d40eb153fb4c774f81fdbf741077ba70",
+        "lib/features/students/presentation/widgets/horus_identity_card.dart": "22f406c272f218377c29dc2f52bdf925bb9e5bc063d3e24e0112977c7e17fcf2",
+        "lib/features/students/presentation/themes/digital_id_theme.dart": "63678e3aa105070ad7c3952d7f88391285ff60d3b05c642b188946e064310ff2",
+        "lib/features/students/presentation/themes/digital_id_theme_catalog.dart": "0c5c6fbbaa8d7afff934ba7831d4a9d4cc6c3fef68e60ea63e8b64089d04a4cb"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "university",
+      "source_files": 2,
+      "responsibility": "University/catalog/workspace presentation; existing colleges public catalog contract is reused.",
+      "repository_entries": [],
+      "provider_entries": [],
+      "presentation_entries": [
+        "lib/features/university/presentation/screens/university_home_screen.dart"
+      ],
+      "focused_test_files": [
+        "test/features/university/academic_artwork_test.dart",
+        "test/features/university/academic_catalog_navigation_test.dart",
+        "test/features/university/academic_catalog_provider_test.dart",
+        "test/features/university/academic_catalog_test.dart",
+        "test/features/university/academic_educational_content_test.dart",
+        "test/features/university/academic_progress_screen_test.dart",
+        "test/features/university/action_plan_presentation_test.dart",
+        "test/features/university/college_directory_responsive_test.dart",
+        "test/features/university/transcript_presentation_test.dart",
+        "test/features/university/workspace_unified_test.dart"
+      ],
+      "source_hashes": {
+        "lib/features/university/presentation/screens/university_home_screen.dart": "442c3da6e1bdfe40cd3646e658f7bc32cecb253bc771b7cab05996a1c522ba24",
+        "lib/features/university/presentation/widgets/workspace_today_summary.dart": "9c79caed3d659c7eb1df2aab5fd1ed24f6a93d2720aa19b71d2bd126d9536af9"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    },
+    {
+      "module": "welcome",
+      "source_files": 1,
+      "responsibility": "Role-aware home/workspace presentation; authorization remains backend enforced.",
+      "repository_entries": [],
+      "provider_entries": [],
+      "presentation_entries": [
+        "lib/features/welcome/presentation/screens/welcome_screen.dart"
+      ],
+      "focused_test_files": [],
+      "source_hashes": {
+        "lib/features/welcome/presentation/screens/welcome_screen.dart": "baf1b84c387b1e9a4ad411c1b62771256c10f361a6400b3d44931290c413e091"
+      },
+      "semantic_status": "OWNERSHIP_MAP_ONLY; COMPLIANCE_REVIEW_PENDING"
+    }
+  ],
+  "scope": "Ownership and actual source-entry mapping only; not whole-file semantic compliance."
+}

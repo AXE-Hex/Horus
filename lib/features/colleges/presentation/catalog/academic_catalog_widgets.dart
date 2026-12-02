@@ -5,7 +5,7 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'academic_artwork.dart';
-import 'academic_catalog.dart';
+import 'package:horus/features/colleges/colleges.dart';
 
 String academicFacultyLocation(String facultyId) => Uri(
   path: '/college-portal',
@@ -171,9 +171,7 @@ class AcademicEntryRow extends StatelessWidget {
     title: entry.name(t.$meta.locale.languageCode == 'ar'),
     subtitle: academicKindLabel(entry.kind),
     fallbackIcon: academicKindIcon(entry.kind),
-    status: entry.status == 'documented'
-        ? null
-        : academicStatusLabel(entry.status),
+
     onTap: () => context.push(academicEntryLocation(entry)),
   );
 }
@@ -338,4 +336,74 @@ class AcademicCatalogNotice extends StatelessWidget {
       ],
     ),
   );
+}
+
+/// One presentation of educational material for existing academic detail pages.
+class AcademicEducationalSection extends StatelessWidget {
+  const AcademicEducationalSection({super.key, required this.content});
+  final AcademicEducationalContent content;
+
+  @override
+  Widget build(BuildContext context) {
+    final copy = content.text(t.$meta.locale.languageCode == 'ar');
+    final sections = [
+      (t.academic_catalog.knowledge_areas, copy.knowledgeAreas),
+      (t.academic_catalog.practical_skills, copy.skills),
+      (t.academic_catalog.learning_activities, copy.activities),
+      (t.academic_catalog.career_directions, copy.careerDirections),
+    ].where((section) => section.$2.isNotEmpty).toList();
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        AppCard(
+          child: Text(
+            copy.introduction,
+            style: Theme.of(context).textTheme.bodyLarge,
+          ),
+        ),
+        const SizedBox(height: 16),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final columns =
+                constraints.maxWidth >= 680 &&
+                    MediaQuery.textScalerOf(context).scale(16) <= 24
+                ? 2
+                : 1;
+            final width = (constraints.maxWidth - (columns - 1) * 16) / columns;
+            return Wrap(
+              spacing: 16,
+              runSpacing: 16,
+              children: [
+                for (final section in sections)
+                  SizedBox(
+                    width: width,
+                    child: AppCard(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            section.$1,
+                            style: Theme.of(context).textTheme.titleMedium,
+                          ),
+                          for (final item in section.$2)
+                            Padding(
+                              padding: const EdgeInsets.only(top: 8),
+                              child: Text(item),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: 12),
+        Text(
+          t.academic_catalog.educational_note,
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ],
+    );
+  }
 }

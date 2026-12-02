@@ -23,6 +23,7 @@ const _profileMoreRoutePaths = {
   '/change-password',
   '/digital-id',
   '/notifications',
+  '/my-access',
   '/privacy-policy',
   '/professor-profile',
   '/profile',

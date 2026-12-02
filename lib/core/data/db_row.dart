@@ -95,13 +95,16 @@ class DbRow {
 
   static int _int(Object? value, String path) {
     if (value is int) return value;
-    if (value is num) return value.toInt();
-    throw FormatException('$path must be a number');
+    if (value is num && value.isFinite) {
+      final integer = value.toInt();
+      if (integer == value) return integer;
+    }
+    throw FormatException('$path must be an integer');
   }
 
   static double _double(Object? value, String path) {
-    if (value is num) return value.toDouble();
-    throw FormatException('$path must be a number');
+    if (value is num && value.isFinite) return value.toDouble();
+    throw FormatException('$path must be a finite number');
   }
 
   static DateTime _dateTime(Object? value, String path) {

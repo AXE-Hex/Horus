@@ -1,3 +1,6 @@
+import 'package:horus/shared/widgets/horus_coming_soon.dart';
+import 'chat_emoji_picker.dart';
+import 'chat_message_attachments.dart';
 import '../providers/chat_media_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:horus/core/theme/app_colors.dart';
@@ -24,6 +27,7 @@ enum _MessageAction {
   forward,
   report,
   info,
+  download,
 }
 
 /// All persisted actions are checked again by the database when executed.
@@ -35,6 +39,8 @@ class ChatMessageMenu extends ConsumerWidget {
     required this.onReply,
     required this.onEdit,
     required this.onChanged,
+    this.selected,
+    this.onSelection,
   });
 
   final MessageRecord message;
@@ -42,6 +48,8 @@ class ChatMessageMenu extends ConsumerWidget {
   final ValueChanged<MessageRecord> onReply;
   final ValueChanged<MessageRecord> onEdit;
   final VoidCallback onChanged;
+  final bool? selected;
+  final ValueChanged<bool?>? onSelection;
 
   bool _current(WidgetRef ref, AuthState actor) =>
       identical(ref.read(authControllerProvider), actor) &&
@@ -77,11 +85,44 @@ class ChatMessageMenu extends ConsumerWidget {
           ?.value;
       final hasPrivateMedia =
           indexed?.isNotEmpty == true || single?.isNotEmpty == true;
+      String? quickReaction;
       final action = await showMenu<_MessageAction>(
         context: context,
         position: menuPosition,
         semanticLabel: t.messaging.actions,
         items: [
+          if (details.actionsAvailable)
+            PopupMenuItem(
+              enabled: false,
+              height: 56,
+              child: SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                child: Row(
+                  children: [
+                    for (final emoji in chatQuickReactions)
+                      IconButton(
+                        tooltip: emoji,
+                        onPressed: () {
+                          quickReaction = emoji;
+                          Navigator.pop(context, _MessageAction.react);
+                        },
+                        icon: Text(emoji),
+                      ),
+                    IconButton(
+                      tooltip: t.messaging.react,
+                      onPressed: () =>
+                          Navigator.pop(context, _MessageAction.react),
+                      icon: const Icon(Icons.add),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          if (hasPrivateMedia)
+            PopupMenuItem(
+              value: _MessageAction.download,
+              child: Text(t.messaging.media.download),
+            ),
           PopupMenuItem(
             value: _MessageAction.reply,
             child: Text(t.messaging.reply),
@@ -90,9 +131,7 @@ class ChatMessageMenu extends ConsumerWidget {
             value: _MessageAction.copy,
             child: Text(t.messaging.copy),
           ),
-          if (details.actionsAvailable &&
-              message.mediaUrl == null &&
-              !hasPrivateMedia)
+          if (details.actionsAvailable)
             PopupMenuItem(
               value: _MessageAction.forward,
               child: Text(t.messaging.forward),
@@ -143,6 +182,25 @@ class ChatMessageMenu extends ConsumerWidget {
       );
       if (action == null || !context.mounted || !_current(ref, actor)) return;
       switch (action) {
+        case _MessageAction.download:
+          await showDialog<void>(
+            context: context,
+            builder: (context) => AlertDialog(
+              title: Text(t.messaging.media.download),
+              content: SingleChildScrollView(
+                child: ChatMessageAttachments(
+                  message: message,
+                  showExports: true,
+                ),
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: Text(t.shared.close),
+                ),
+              ],
+            ),
+          );
         case _MessageAction.info:
           await showDialog<void>(
             context: context,
@@ -171,14 +229,17 @@ class ChatMessageMenu extends ConsumerWidget {
               !_current(ref, actor)) {
             return;
           }
+          if (hasPrivateMedia || message.mediaUrl != null) {
+            await showHorusComingSoon(context, feature: t.messaging.forward);
+            return;
+          }
           await repository.forwardMessage(message, destination);
         case _MessageAction.star:
           await repository.starMessage(message, starred: !details.starred);
         case _MessageAction.react:
-          final reaction = await _reaction(
-            context,
-            details.reactions.any((r) => r.mine),
-          );
+          final reaction =
+              quickReaction ??
+              await _reaction(context, details.reactions.any((r) => r.mine));
           if (reaction == null || !context.mounted || !_current(ref, actor)) {
             return;
           }
@@ -225,80 +286,92 @@ class ChatMessageMenu extends ConsumerWidget {
       ) ??
       false;
 
-  Future<String?> _reaction(BuildContext context, bool hasReaction) =>
-      showDialog<String>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: Text(t.messaging.react),
-          content: Wrap(
-            spacing: 8,
+  Future<String?> _reaction(BuildContext context, bool hasReaction) async {
+    if (!hasReaction) return showChatEmojiPanel(context);
+    return showDialog<String>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(t.messaging.react),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, ''),
+            child: Text(t.messaging.remove_reaction),
+          ),
+          TextButton(
+            onPressed: () async {
+              final reaction = await showChatEmojiPanel(context);
+              if (context.mounted && reaction != null) {
+                Navigator.pop(context, reaction);
+              }
+            },
+            child: Text(t.messaging.emoji),
+          ),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final body = Semantics(
+      container: true,
+      explicitChildNodes: true,
+      customSemanticsActions: {
+        CustomSemanticsAction(label: t.messaging.actions): () =>
+            _open(context, ref, Offset.zero),
+      },
+      child: GestureDetector(
+        onLongPressStart: (details) =>
+            _open(context, ref, details.globalPosition),
+        onSecondaryTapUp: (details) =>
+            _open(context, ref, details.globalPosition),
+        child: Align(
+          alignment:
+              message.senderId == ref.watch(authControllerProvider).user?.id
+              ? AlignmentDirectional.centerEnd
+              : AlignmentDirectional.centerStart,
+          child: Stack(
             children: [
-              for (final emoji in const ['👍', '❤️', '😂', '😮', '😢', '🙏'])
-                TextButton(
-                  onPressed: () => Navigator.pop(context, emoji),
-                  child: Text(
-                    emoji,
-                    style: Theme.of(context).textTheme.headlineSmall,
+              child,
+              PositionedDirectional(
+                top: 0,
+                end: 0,
+                child: IconButton(
+                  tooltip: t.messaging.actions,
+                  onPressed: () {
+                    final box = context.findRenderObject()! as RenderBox;
+                    _open(
+                      context,
+                      ref,
+                      box.localToGlobal(Offset(box.size.width / 2, 0)),
+                    );
+                  },
+                  icon: Icon(
+                    Icons.more_horiz,
+                    size: 18,
+                    color:
+                        message.senderId ==
+                            ref.watch(authControllerProvider).user?.id
+                        ? AppColors.white
+                        : Theme.of(context).colorScheme.onSurfaceVariant,
                   ),
                 ),
-              if (hasReaction)
-                TextButton(
-                  onPressed: () => Navigator.pop(context, ''),
-                  child: Text(t.messaging.remove_reaction),
-                ),
+              ),
             ],
           ),
         ),
-      );
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) => Semantics(
-    container: true,
-    explicitChildNodes: true,
-    customSemanticsActions: {
-      CustomSemanticsAction(label: t.messaging.actions): () =>
-          _open(context, ref, Offset.zero),
-    },
-    child: GestureDetector(
-      onLongPressStart: (details) =>
-          _open(context, ref, details.globalPosition),
-      onSecondaryTapUp: (details) =>
-          _open(context, ref, details.globalPosition),
-      child: Align(
-        alignment:
-            message.senderId == ref.watch(authControllerProvider).user?.id
-            ? AlignmentDirectional.centerEnd
-            : AlignmentDirectional.centerStart,
-        child: Stack(
-          children: [
-            child,
-            PositionedDirectional(
-              top: 0,
-              end: 0,
-              child: IconButton(
-                tooltip: t.messaging.actions,
-                onPressed: () {
-                  final box = context.findRenderObject()! as RenderBox;
-                  _open(
-                    context,
-                    ref,
-                    box.localToGlobal(Offset(box.size.width / 2, 0)),
-                  );
-                },
-                icon: Icon(
-                  Icons.more_horiz,
-                  size: 18,
-                  color:
-                      message.senderId ==
-                          ref.watch(authControllerProvider).user?.id
-                      ? AppColors.white
-                      : Theme.of(context).colorScheme.onSurfaceVariant,
-                ),
-              ),
-            ),
-          ],
-        ),
       ),
-    ),
-  );
+    );
+    if (selected == null) return body;
+    return Row(
+      children: [
+        Checkbox(
+          value: selected,
+          onChanged: onSelection,
+          semanticLabel: t.messaging.workspace.select_messages,
+        ),
+        Expanded(child: body),
+      ],
+    );
+  }
 }

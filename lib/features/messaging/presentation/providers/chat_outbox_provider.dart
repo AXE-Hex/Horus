@@ -1,3 +1,4 @@
+import 'package:horus/features/messaging/domain/chat_message_limits.dart';
 import 'package:file_selector/file_selector.dart';
 import '../../data/models/chat_attachment.dart';
 import '../../data/repositories/chat_media_repository.dart';
@@ -177,10 +178,10 @@ class ChatOutboxController extends AsyncNotifier<ChatOutboxState> {
     final generation = _generation;
     final text = content.trim();
     _requireCurrent(generation, actor);
-    if (text.isEmpty || text.length > 10000) {
+    if (text.isEmpty || text.length > ChatMessageLimits.textCharacters) {
       throw ArgumentError('Invalid queued content');
     }
-    if (attachments.length > 10 ||
+    if (attachments.length > ChatMessageLimits.attachmentsPerMessage ||
         attachments.map((a) => a.id).toSet().length != attachments.length) {
       throw ArgumentError('Invalid attachment selection');
     }

@@ -8,7 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
 import 'package:go_router/go_router.dart';
-import '../catalog/academic_catalog.dart';
+import 'package:horus/features/colleges/colleges.dart';
 import '../catalog/academic_catalog_widgets.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';

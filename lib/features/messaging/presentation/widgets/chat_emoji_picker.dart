@@ -1,57 +1,111 @@
 import 'package:flutter/material.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 
+const chatQuickReactions = ['👍', '❤️', '😂', '😮', '😢', '🙏'];
+const _emoji = [
+  '😀',
+  '😊',
+  '❤️',
+  '👍',
+  '👏',
+  '🙏',
+  '🎉',
+  '📚',
+  '✅',
+  '💡',
+  '😂',
+  '😮',
+  '😢',
+  '🔥',
+  '💯',
+  '🥳',
+  '🤔',
+  '🙌',
+  '👋',
+  '⭐',
+  '😍',
+  '😎',
+  '💪',
+  '🎓',
+];
+
+Future<String?> showChatEmojiPanel(
+  BuildContext context, {
+  int initialTab = 0,
+}) => showModalBottomSheet<String>(
+  context: context,
+  useRootNavigator: true,
+  useSafeArea: true,
+  isScrollControlled: true,
+  constraints: const BoxConstraints(maxWidth: 520),
+  builder: (context) => DefaultTabController(
+    length: 3,
+    initialIndex: initialTab,
+    child: SizedBox(
+      height: MediaQuery.sizeOf(context).height * .55,
+      child: Column(
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Text(
+                    t.messaging.emoji,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                ),
+              ),
+              CloseButton(),
+            ],
+          ),
+          TabBar(
+            tabs: [
+              Tab(text: t.messaging.emoji),
+              Tab(text: t.messaging.workspace.gifs),
+              Tab(text: t.messaging.workspace.stickers),
+            ],
+          ),
+          Expanded(
+            child: TabBarView(
+              children: [
+                GridView.builder(
+                  padding: const EdgeInsets.all(12),
+                  gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+                    maxCrossAxisExtent: 64,
+                    mainAxisExtent: 56,
+                  ),
+                  itemCount: _emoji.length,
+                  itemBuilder: (context, i) => TextButton(
+                    onPressed: () => Navigator.pop(context, _emoji[i]),
+                    child: Text(
+                      _emoji[i],
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                  ),
+                ),
+                for (var i = 0; i < 2; i++)
+                  Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Text(t.shared.coming_soon),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  ),
+);
+
 Future<void> insertChatEmoji(
   BuildContext context,
   TextEditingController controller,
   FocusNode focusNode,
 ) async {
-  final emoji = await showModalBottomSheet<String>(
-    context: context,
-    useSafeArea: true,
-    builder: (context) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              t.messaging.emoji,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 12),
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final symbol in const [
-                  '😀',
-                  '😊',
-                  '❤️',
-                  '👍',
-                  '👏',
-                  '🙏',
-                  '🎉',
-                  '📚',
-                  '✅',
-                  '💡',
-                  '😂',
-                  '😮',
-                ])
-                  TextButton(
-                    onPressed: () => Navigator.pop(context, symbol),
-                    child: Text(
-                      symbol,
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                  ),
-              ],
-            ),
-          ],
-        ),
-      ),
-    ),
-  );
+  final emoji = await showChatEmojiPanel(context);
   if (!context.mounted || emoji == null) return;
   final selection = controller.selection;
   final start = selection.isValid ? selection.start : controller.text.length;

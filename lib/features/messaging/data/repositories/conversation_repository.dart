@@ -1,3 +1,4 @@
+import 'package:horus/features/messaging/domain/chat_message_limits.dart';
 import '../models/chat_pending_message.dart';
 import 'dart:async';
 
@@ -285,7 +286,7 @@ class ConversationRepository {
     final userId = _client.auth.currentUser?.id;
     final trimmed = content.trim();
     if (userId == null) throw StateError('Authentication is required.');
-    if (trimmed.isEmpty || trimmed.length > 10000) {
+    if (trimmed.isEmpty || trimmed.length > ChatMessageLimits.textCharacters) {
       throw ArgumentError('Message must contain 1 to 10000 characters.');
     }
     final response = await _client

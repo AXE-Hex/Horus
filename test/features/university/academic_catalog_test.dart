@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/core/constants/colleges_data.dart';
-import 'package:horus/features/colleges/presentation/catalog/academic_catalog.dart';
+import 'package:horus/features/colleges/colleges.dart';
 
 void main() {
   final text = File('assets/academic_catalog.json').readAsStringSync();

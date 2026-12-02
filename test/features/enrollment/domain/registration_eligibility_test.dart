@@ -43,6 +43,22 @@ void main() {
     );
   });
 
+  test('course eligibility retains the published prerequisite snapshot', () {
+    final prerequisites = [_prerequisite('CS101', 60)];
+    final course = _course('advanced', prerequisites);
+
+    prerequisites.clear();
+
+    expect(
+      RegistrationEligibility.evaluatePrerequisites(
+        courses: [course],
+        completedGradesByCourseCode: const {},
+      )['advanced'],
+      isTrue,
+    );
+    expect(() => course.prerequisites.clear(), throwsUnsupportedError);
+  });
+
   test('missing prerequisite grades fail closed', () {
     final locked = RegistrationEligibility.evaluatePrerequisites(
       courses: [

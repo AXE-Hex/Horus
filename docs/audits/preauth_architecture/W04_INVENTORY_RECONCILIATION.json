@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-10",
+  "operation": "Explicit metadata-preserving refresh; current hashes checked against upload reports",
+  "bounded_review_rows": 48,
+  "stale_review_rows": [],
+  "missing_reviewed_paths": [],
+  "whole_file_certification": false,
+  "secret_content_ingestion": false
+}

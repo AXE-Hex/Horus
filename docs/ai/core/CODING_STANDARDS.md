@@ -2,6 +2,10 @@
 
 **Scope:** all new and modified production Dart, supporting backend code, tests and engineering automation. Match local formatting/lints and verified patterns first.
 
+## Centralized resources — required for relevant changes
+
+All UI colors and visual constants must use the established central theme/tokens; all developer-authored user-facing copy must be sourced from complete Slang catalogs for **every supported locale**; reusable widgets/formatters/layout components must use the existing shared/core owner when the contract is truly common. Follow `../frontend/RESOURCE_OWNERSHIP.md` for rules, exceptions and tests. Avoid duplicate color definitions, untranslated UI strings and generic `shared.dart` aggregators.
+
 ## Principles in practice
 
 | Principle | Required behavior |

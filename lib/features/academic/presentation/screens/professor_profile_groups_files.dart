@@ -66,14 +66,19 @@ extension _ProfessorProfileGroupsFiles on ProfessorProfileScreen {
                       Text(file.title, style: theme.textTheme.titleMedium),
                       const SizedBox(height: 6),
                       Text(
-                        '${file.fileType.name.toUpperCase()} · ${file.fileSizeBytes == null ? '—' : file.sizeLabel}',
+                        '${file.fileType.name.toUpperCase()} · ${formatCourseFileSize(file.fileSizeBytes) ?? '—'}',
                         style: theme.textTheme.bodySmall,
                       ),
                     ],
                   ),
                 ),
                 if (file.courseId case final courseId?)
-                  CourseFileActions(courseId: courseId, fileId: file.id),
+                  CourseFileActions(
+                    courseId: courseId,
+                    fileId: file.id,
+                    fileType: file.fileType,
+                    title: file.title,
+                  ),
               ],
             ),
           ),

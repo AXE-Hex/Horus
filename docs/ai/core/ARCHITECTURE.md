@@ -5,6 +5,7 @@
 - **Modular Feature-First** owns code and data by business capability.
 - **Pragmatic Clean Architecture** separates responsibilities only where this reduces coupling or improves security/testing. Do not force empty `domain`, `usecases` or `datasources` directories into trivial features.
 - Use SOLID, DRY, KISS, YAGNI and Separation of Concerns with practical judgment; prefer cohesive units over unnecessary indirection.
+- **Riverpod 3 only** for application/feature state and composition-root dependency injection; see `../frontend/RIVERPOD.md`. Do not introduce a competing state-management framework.
 - **DDD Lite** for important domain language, value objects and enforceable invariants, not for every static screen.
 - Favor a **modular monolith**, not speculative microservices, CQRS, global event buses or event sourcing.
 

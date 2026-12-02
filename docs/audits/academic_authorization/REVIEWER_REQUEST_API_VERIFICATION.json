@@ -1,0 +1,108 @@
+{
+  "sources": [
+    {
+      "path": "supabase/migrations/20261110221538_h13_own_reviewer_request_api.sql",
+      "sha256": "f104b89a97f9090f358823c9d4c0dac8bb75365740a30aa8bb9145a667dfeafa",
+      "bytes": 3520
+    },
+    {
+      "path": "supabase/tests/h13_pending_reviewer_requests.test.sql",
+      "sha256": "3a6d071bd478cee62bafbd78e115d98d3ee4c1911437505ecf213d8b00151d13",
+      "bytes": 19558
+    }
+  ],
+  "sql_suites": 35,
+  "sql_assertions": 1265,
+  "reviewer_assertions": 69,
+  "http": {
+    "runtime": "public.ecr.aws/supabase/postgrest:v16.4",
+    "session_evidence": "Synthetic locally signed JWTs and actual PostgREST signature validation. No GoTrue issuance or hosted calls.",
+    "checks": [
+      {
+        "scenario": "owner A sees only sanitized own request",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "owner B sees only own request",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "anonymous history is denied",
+        "http_status": 401,
+        "status": "PASS",
+        "error_code": "42501"
+      },
+      {
+        "scenario": "service identity has no applicant permissions",
+        "http_status": 403,
+        "status": "PASS",
+        "error_code": "42501"
+      },
+      {
+        "scenario": "invalid JWT signature is denied",
+        "http_status": 401,
+        "status": "PASS",
+        "error_code": "PGRST301"
+      },
+      {
+        "scenario": "another user session is denied even with a valid signature",
+        "http_status": 403,
+        "status": "PASS",
+        "error_code": "42501"
+      },
+      {
+        "scenario": "private schema is not exposed",
+        "http_status": 406,
+        "status": "PASS",
+        "error_code": "PGRST106"
+      },
+      {
+        "scenario": "cross-account withdrawal is denied",
+        "http_status": 403,
+        "status": "PASS",
+        "error_code": "42501"
+      },
+      {
+        "scenario": "owner can withdraw through HTTP",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "same HTTP retry returns the original result",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "history shows one revision advance",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "session revoked after authenticated HTTP success",
+        "http_status": 403,
+        "status": "PASS",
+        "error_code": "42501"
+      }
+    ],
+    "cleanup": {
+      "postgrest_stopped": true,
+      "temporary_credentials_removed": true,
+      "scratch_database_removed": true,
+      "temporary_login_removed": true
+    }
+  },
+  "sql_results": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/reviewer-api-batch/sql-full-verified/results.json",
+  "http_runner": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/reviewer-api-batch/verify_reviewer_http.py",
+  "initial_scratch_failure": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/reviewer-api-batch/http-initial-clone-failure.json",
+  "replay": "62 fresh application files over isolated reconstructed platform, plus three additive migrations.",
+  "python_tests": 44,
+  "architecture": "PASS",
+  "diff_check": "PASS"
+}

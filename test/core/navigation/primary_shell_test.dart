@@ -1,3 +1,4 @@
+import 'dart:ui' show SemanticsAction;
 import 'dart:convert';
 import 'dart:io';
 
@@ -331,6 +332,29 @@ void main() {
     );
   });
 
+  for (final width in [390.0, 768.0]) {
+    testWidgets(
+      'Dashboard has one content heading and shows services at $width',
+      (tester) async {
+        await _pumpShell(tester, location: '/university', width: width);
+        final dashboard = find.byType(UniversityHomeScreen);
+        expect(
+          find.descendant(
+            of: dashboard,
+            matching: find.text(t.navigation.workspace),
+          ),
+          findsOneWidget,
+        );
+        expect(find.text(t.navigation.university_academic), findsOneWidget);
+        expect(
+          find.text(t.navigation.university_academic_records),
+          findsOneWidget,
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
+  }
+
   testWidgets('University root shows grouped permitted services in shell', (
     tester,
   ) async {
@@ -567,6 +591,35 @@ void main() {
     );
   });
 
+  for (final width in [768.0, 1280.0]) {
+    testWidgets('Dashboard navigation has a named tap action at $width', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      try {
+        await _pumpShell(tester, width: width, height: 1024);
+        final dashboard = width == 768
+            ? find.descendant(
+                of: find.byType(NavigationRail),
+                matching: find.byIcon(HorusPrimaryDestination.university.icon),
+              )
+            : find.byKey(const ValueKey('sidebar-/university'));
+        expect(dashboard, findsOneWidget);
+        final control = tester.getSemantics(dashboard);
+        expect(control.label, contains(t.navigation.workspace));
+        expect(
+          control.getSemanticsData().hasAction(SemanticsAction.tap),
+          isTrue,
+        );
+        control.owner!.performAction(control.id, SemanticsAction.tap);
+        await tester.pumpAndSettle();
+        expect(find.byType(UniversityHomeScreen), findsOneWidget);
+      } finally {
+        semantics.dispose();
+      }
+    });
+  }
+
   for (final widthCase in <(double, Type)>[
     (400, NavigationBar),
     (800, NavigationRail),
@@ -671,7 +724,7 @@ void main() {
         ).routeInformationProvider.value.uri.path,
         '/university',
       );
-      controller.replace(const AuthState());
+      controller.replace(AuthState());
       await tester.pumpAndSettle();
       expect(find.byType(NavigationDestination), findsNothing);
       expect(find.byTooltip(t.extracted.log_out), findsNothing);

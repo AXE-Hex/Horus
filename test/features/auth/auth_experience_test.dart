@@ -100,7 +100,7 @@ void main() {
           addTearDown(
             () => tester.runAsync(() => LocaleSettings.setLocale(AppLocale.en)),
           );
-          await _host(tester, screen.value, const AuthState());
+          await _host(tester, screen.value, AuthState());
           expect(tester.takeException(), isNull);
           const output = String.fromEnvironment('HORUS_AUTH_VISUAL_OUTPUT');
           if (output.isNotEmpty) {

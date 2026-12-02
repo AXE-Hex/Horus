@@ -2,6 +2,9 @@
 cmake_minimum_required(VERSION 3.13)
 project(runner LANGUAGES CXX)
 
+# Keep the system allocator; the approved media runtime does not require a static override.
+set(MIMALLOC_USE_STATIC_LIBS OFF CACHE BOOL "Use system allocator" FORCE)
+
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
 set(BINARY_NAME "horus")

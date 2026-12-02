@@ -8,6 +8,7 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/features/enrollment/data/repositories/enrollment_repository.dart';
 import 'package:horus/features/enrollment/presentation/screens/invoices_screen.dart';
+import 'package:horus/features/enrollment/presentation/screens/payment_screen.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
@@ -35,7 +36,12 @@ class _InvoiceIdentity extends AuthController {
   );
 }
 
-Future<void> _pumpInvoices(WidgetTester tester) async {
+Future<void> _pumpInvoices(
+  WidgetTester tester, {
+  String dueDate = '2026-11-17',
+  double amount = 1500,
+  Widget screen = const InvoicesScreen(),
+}) async {
   await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.en));
   final client = (await tester.runAsync(
     () async => SupabaseClient(
@@ -56,8 +62,9 @@ Future<void> _pumpInvoices(WidgetTester tester) async {
               'description': 'Unpaid tuition',
               'currency': 'EGP',
               'status': 'pending',
-              'amount': 1500,
+              'amount': amount,
               'created_at': '2026-10-26T00:00:00Z',
+              'due_date': dueDate,
             },
           ]),
           200,
@@ -76,15 +83,73 @@ Future<void> _pumpInvoices(WidgetTester tester) async {
           EnrollmentRepository(client),
         ),
       ],
-      child: TranslationProvider(
-        child: const MaterialApp(home: InvoicesScreen()),
-      ),
+      child: TranslationProvider(child: MaterialApp(home: screen)),
     ),
   );
   await tester.pumpAndSettle();
 }
 
 void main() {
+  testWidgets('Tuition Payment uses a direction-aware Back icon in RTL', (
+    tester,
+  ) async {
+    await _pumpInvoices(
+      tester,
+      screen: const Directionality(
+        textDirection: TextDirection.rtl,
+        child: PaymentScreen(),
+      ),
+    );
+    final back = find.byType(BackButtonIcon);
+    expect(back, findsOneWidget);
+    expect(Directionality.of(tester.element(back)), TextDirection.rtl);
+  });
+
+  for (final screen in [const InvoicesScreen(), const PaymentScreen()]) {
+    testWidgets('${screen.runtimeType} shows grouped amounts with cents', (
+      tester,
+    ) async {
+      await _pumpInvoices(tester, amount: 1500.25, screen: screen);
+      expect(find.text('1,500.25 EGP'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('Overdue shows pending invoices past their due date', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(768, 1024);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await _pumpInvoices(
+      tester,
+      dueDate: DateTime.now()
+          .subtract(const Duration(days: 1))
+          .toIso8601String(),
+    );
+    expect(
+      find.text(t.enrollment.summaryoverduecount_overdue(count: 1)),
+      findsOneWidget,
+    );
+    await tester.tap(find.widgetWithText(ChoiceChip, t.enrollment.overdue));
+    await tester.pumpAndSettle();
+    expect(find.text('Unpaid tuition'), findsOneWidget);
+    expect(find.text(t.enrollment.no_invoices_found), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('invoice due date is separated from its label', (tester) async {
+    await _pumpInvoices(tester);
+    await tester.scrollUntilVisible(
+      find.text('Unpaid tuition'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(find.text('Due Nov 17, 2026'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'unimplemented payment and export never offer false confirmation',
     (tester) async {

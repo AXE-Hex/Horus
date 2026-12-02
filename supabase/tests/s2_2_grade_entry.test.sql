@@ -162,6 +162,22 @@ SELECT extensions.is((SELECT final_exam_minimum_ratio FROM public.s2_grading_pol
     WHERE id=current_setting('s2.context_c')::uuid)), 0.40::numeric,
   'fallback keeps the canonical baseline ratio, not another College override');
 
+-- A valid structure alone cannot submit a course and term with no roster.
+SET LOCAL ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','d0000000-0000-4000-8000-000000000004',true);
+SELECT public.create_s2_grade_component(
+  current_setting('s2.context_c')::uuid,'final','Final exam','Synthetic final','FINAL_EXAM',100,0);
+SELECT extensions.throws_ok(
+  $$SELECT public.submit_s2_grading_context(current_setting('s2.context_c')::uuid)$$,
+  '23514', 'GRADING_SUBMISSION_REQUIRES_ATTEMPTS', 'an empty course-term cannot submit grades for review');
+SELECT extensions.is(
+  (SELECT workflow_state::text FROM public.s2_grading_contexts WHERE id=current_setting('s2.context_c')::uuid),
+  'DRAFT', 'an empty submission attempt leaves the grading context editable');
+RESET ROLE;
+SELECT extensions.is(
+  (SELECT count(*)::int FROM public.s2_grade_workflow_events WHERE context_id=current_setting('s2.context_c')::uuid),
+  0, 'denied empty submission records no workflow event');
+
 -- Component versions are internal until S2-2. Their aggregate validation is
 -- already server-authoritative and uses the current structure only.
 WITH created AS (

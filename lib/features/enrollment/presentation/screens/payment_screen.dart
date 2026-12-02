@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/router/back_navigation.dart';
+import 'package:horus/features/enrollment/presentation/invoice_amount_format.dart';
 import 'package:horus/features/enrollment/presentation/providers/invoice_provider.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';
@@ -30,11 +31,7 @@ class PaymentScreen extends ConsumerWidget {
           slivers: [
             SliverAppBar(
               pinned: true,
-              leading: IconButton(
-                tooltip: t.shared.back,
-                onPressed: () => context.backToHorus(),
-                icon: const Icon(LucideIcons.arrowLeft),
-              ),
+              leading: BackButton(onPressed: () => context.backToHorus()),
               title: Text(t.payment.title),
             ),
             SliverPadding(
@@ -46,11 +43,7 @@ class PaymentScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        t.ui.formats.balance_amount(
-                          value: (value.totalBalance.toStringAsFixed(
-                            2,
-                          )).toString(),
-                        ),
+                        formatInvoiceAmount(value.totalBalance),
                         style: theme.textTheme.headlineMedium,
                       ),
                       const SizedBox(height: 4),

@@ -1,0 +1,267 @@
+{
+  "source_records": [
+    {
+      "path": "supabase/migrations/20261111075844_h13_versioned_permission_definitions.sql",
+      "sha256": "e63c470294832b4679c5a4cc405ab876f7c06c37dba1dff19af9bb20d90e9630",
+      "bytes": 7197
+    },
+    {
+      "path": "supabase/migrations/20261111080046_h13_permission_request_draft_lifecycle.sql",
+      "sha256": "1bdb6e4166fe3926051fc96e1edfe3d67a4667f0f55e3fbf41569fc57292f120",
+      "bytes": 7494
+    },
+    {
+      "path": "supabase/migrations/20261111080942_h13_template_and_legacy_catalog_reconciliation.sql",
+      "sha256": "3c5f8e77a39826b547cea62a3b2d7e81749a24bf2d0090d53143f64527eb8c73",
+      "bytes": 20273
+    },
+    {
+      "path": "supabase/migrations/20261111081311_h13_permission_request_independent_assessment.sql",
+      "sha256": "3248ef3b2cb1813a94f124dae7fbcca237203ce547c54d5987a776e723a985fe",
+      "bytes": 6129
+    },
+    {
+      "path": "supabase/migrations/20261111081627_h13_permission_request_revision_fence.sql",
+      "sha256": "8779ed8e1130bed3195df4528ab1cb7e0c6537e41efbe54623a9c446381f101d",
+      "bytes": 2551
+    },
+    {
+      "path": ".github/scripts/generate_h13_policy_proposals.py",
+      "sha256": "1a8fbe75d9a9300ad45d1fb31251e9c72785e41fd44300b6754dfe35fdb63875",
+      "bytes": 5358
+    },
+    {
+      "path": "supabase/tests/h13_source_policy_proposals.test.sql",
+      "sha256": "d67e94264ac2ede2dc6182daeeb6595395d0abde99109523e68029b77b6dd3c0",
+      "bytes": 2293
+    },
+    {
+      "path": "supabase/tests/h13_permission_definition_revisions.test.sql",
+      "sha256": "706b99bd12799ab0b093109023b48395b0d1ae2afce7fbc986f4abb7d9331805",
+      "bytes": 5274
+    },
+    {
+      "path": "supabase/tests/h13_permission_request_lifecycle.test.sql",
+      "sha256": "352d9f92353dba887b33b9e527acbf03f4a93653e9f0b8b604ed864a75cf87db",
+      "bytes": 8199
+    },
+    {
+      "path": "supabase/tests/h13_independent_source_review.test.sql",
+      "sha256": "56328f6b50356c4bca6f2886a6512c30beed15d788413e87f0447e840b50a9c3",
+      "bytes": 26499
+    },
+    {
+      "path": "lib/features/settings/data/repositories/reviewer_request_repository.dart",
+      "sha256": "fd9f43404b5d043edd94d299270628280acc1d0a5072355631e709fc0f3e5993",
+      "bytes": 2846
+    },
+    {
+      "path": "lib/features/settings/presentation/screens/my_access_screen.dart",
+      "sha256": "5127fa8d5e868163d4b4fb937d9be01c4017f9f5d5bdd993a91a1b667f11e087",
+      "bytes": 5429
+    },
+    {
+      "path": "lib/features/settings/presentation/widgets/reviewer_request_history.dart",
+      "sha256": "8e09037212773dc5911b759dd715757b9d60e1e35464546dcb05bd138dc22123",
+      "bytes": 6022
+    },
+    {
+      "path": "test/features/settings/my_access_screen_test.dart",
+      "sha256": "b69aaca81f05e586cce7bb4b741d3a11e919a1904ae7a045f592bd9ea7b2b374",
+      "bytes": 19769
+    },
+    {
+      "path": "assets/translations/en.i18n.json",
+      "sha256": "2d428c8d7241792fcd444a9c2d70da1b8543b9f8fe0e0c1ba49489620dff8b1c",
+      "bytes": 127555
+    },
+    {
+      "path": "assets/translations/ar.i18n.json",
+      "sha256": "2b24899eb60c61bb816d72c7480fd1a2fa5d5095879448a5607efba2a3e096cb",
+      "bytes": 156192
+    },
+    {
+      "path": "assets/translations/de.i18n.json",
+      "sha256": "0cf8e470392306fdf545021e7e094d6d72820bf6ead674a74741f9f8a3d61e8d",
+      "bytes": 136260
+    },
+    {
+      "path": "assets/translations/zh.i18n.json",
+      "sha256": "b1ec0c93d33bca17e82fd490f0dcbcbeaaaf121c47f88d2390d7e3ff849c4f53",
+      "bytes": 123178
+    }
+  ],
+  "sql_suites": 39,
+  "sql_assertions": 1365,
+  "sql_results": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/permission-assessment-batch/sql-final/results.json",
+  "permission_definition_assertions": 17,
+  "permission_request_assertions": 24,
+  "assessment_assertions_added": 10,
+  "policy_proposal_assertions": 10,
+  "observed_races": [
+    {
+      "scenarios": [
+        {
+          "case": "concurrent identical permission revision",
+          "lock_wait_observed": true,
+          "second_sqlstate": null,
+          "status": "PASS"
+        },
+        {
+          "case": "concurrent conflicting permission revision",
+          "lock_wait_observed": true,
+          "second_sqlstate": "40001",
+          "status": "PASS"
+        },
+        {
+          "case": "concurrent identical applicant submission",
+          "lock_wait_observed": true,
+          "second_sqlstate": null,
+          "status": "PASS"
+        },
+        {
+          "case": "concurrent competing withdrawals",
+          "lock_wait_observed": true,
+          "second_sqlstate": "40001",
+          "status": "PASS"
+        }
+      ],
+      "scratch_database_removed": true
+    },
+    {
+      "scenarios": [
+        {
+          "case": "identical assessment retry",
+          "lock_wait_observed": true,
+          "second_sqlstate": null,
+          "status": "PASS"
+        },
+        {
+          "case": "withdrawal wins against assessment",
+          "lock_wait_observed": true,
+          "second_sqlstate": "40001",
+          "status": "PASS"
+        }
+      ],
+      "scratch_database_removed": true
+    },
+    {
+      "scenarios": [
+        {
+          "case": "withdrawal wins against assessment",
+          "lock_wait_observed": true,
+          "second_sqlstate": "40001",
+          "status": "PASS"
+        }
+      ],
+      "scratch_database_removed": true
+    }
+  ],
+  "repeatable_read_failure_reproduced": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/permission-assessment-batch/repeatable-read-before.log",
+  "postgrest": {
+    "runtime": "public.ecr.aws/supabase/postgrest:v16.4",
+    "session_evidence": "Synthetic locally signed JWTs and actual PostgREST signature validation. No GoTrue issuance or hosted calls.",
+    "checks": [
+      {
+        "scenario": "owner A sees only sanitized own request",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "owner B sees only own request",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "anonymous history is denied",
+        "http_status": 401,
+        "status": "PASS",
+        "error_code": "42501"
+      },
+      {
+        "scenario": "service identity has no applicant permissions",
+        "http_status": 403,
+        "status": "PASS",
+        "error_code": "42501"
+      },
+      {
+        "scenario": "invalid JWT signature is denied",
+        "http_status": 401,
+        "status": "PASS",
+        "error_code": "PGRST301"
+      },
+      {
+        "scenario": "another user session is denied even with a valid signature",
+        "http_status": 403,
+        "status": "PASS",
+        "error_code": "42501"
+      },
+      {
+        "scenario": "private schema is not exposed",
+        "http_status": 406,
+        "status": "PASS",
+        "error_code": "PGRST106"
+      },
+      {
+        "scenario": "cross-account withdrawal is denied",
+        "http_status": 403,
+        "status": "PASS",
+        "error_code": "42501"
+      },
+      {
+        "scenario": "owner can withdraw through HTTP",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "same HTTP retry returns the original result",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "history shows one revision advance",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "session revoked after authenticated HTTP success",
+        "http_status": 403,
+        "status": "PASS",
+        "error_code": "42501"
+      }
+    ],
+    "cleanup": {
+      "postgrest_stopped": true,
+      "temporary_credentials_removed": true,
+      "scratch_database_removed": true,
+      "temporary_login_removed": true
+    }
+  },
+  "flutter_full_passed": 1100,
+  "my_access_focused_passed": 14,
+  "python_passed": 44,
+  "flutter_logs": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/reviewer-ui-batch",
+  "analysis": "PASS",
+  "custom_lint": "PASS",
+  "design_resources": "PASS",
+  "format": "PASS",
+  "web": "PASS",
+  "android": "PASS",
+  "primary_local_database": {
+    "applied_migrations": 51,
+    "auth_users": 12,
+    "h13_schema": false
+  },
+  "isolated_fixtures_after_rollback": {
+    "definitions": 0,
+    "requests": 0,
+    "assessments": 0,
+    "unverified_decisions": 21
+  },
+  "source_hashes_preserved": 14
+}

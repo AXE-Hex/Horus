@@ -1,3 +1,4 @@
+import 'package:horus/shared/widgets/horus_brand_logo.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'dart:async';
@@ -109,14 +110,7 @@ class _TransitionScreenState extends ConsumerState<TransitionScreen> {
                             ),
                           ],
                         ),
-                        child: Image.asset(
-                          Theme.of(context).brightness == Brightness.dark
-                              ? 'assets/images/Logo_dark.png'
-                              : 'assets/images/Logo_light.png',
-                          width: 100,
-                          height: 100,
-                          fit: BoxFit.contain,
-                        ),
+                        child: HorusBrandLogo(width: 100, height: 100),
                       )
                       .animate()
                       .fadeIn(duration: 600.ms, curve: Curves.easeOut)

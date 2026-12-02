@@ -127,10 +127,7 @@ class _WeeklyDayCard extends StatelessWidget {
                       children: [
                         dayHeader,
                         const SizedBox(height: 10),
-                        if (meetings.isEmpty)
-                          Expanded(child: Center(child: agenda))
-                        else
-                          agenda,
+                        if (meetings.isEmpty) Center(child: agenda) else agenda,
                       ],
                     )
                   : LayoutBuilder(
@@ -258,7 +255,7 @@ class _WeeklyMeetingCard extends StatelessWidget {
     this.onOpenCourse,
   });
   final StudentScheduleRecord slot;
-  final DateTime date;
+  final DateTime? date;
   final bool cards;
   final ValueChanged<String>? onOpenCourse;
 
@@ -272,7 +269,8 @@ class _WeeklyMeetingCard extends StatelessWidget {
     final lecture = slot.scheduleType == ScheduleType.lecture;
     final label = switch (slot.scheduleType) {
       ScheduleType.lecture => t.schedule.type_lecture,
-      ScheduleType.lab || ScheduleType.tutorial => t.schedule.type_section,
+      ScheduleType.lab => t.ui.schedule_builder.lab,
+      ScheduleType.tutorial => t.schedule.type_section,
       ScheduleType.online => t.schedule.status_online,
       ScheduleType.unknown => t.schedule.time,
     };
@@ -369,7 +367,12 @@ class _WeeklyMeetingCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Text(name ?? '—', style: theme.textTheme.titleSmall),
+                    Text(
+                      name ?? slot.courseId,
+                      style: scheduleTextStyle(
+                        theme.textTheme.titleSmall,
+                      )?.copyWith(fontWeight: FontWeight.w700),
+                    ),
                     if (active)
                       Text(
                         t.academic.live,
@@ -395,14 +398,7 @@ class _WeeklyMeetingCard extends StatelessWidget {
                     runSpacing: 6,
                     children: [
                       for (final detail in details)
-                        Wrap(
-                          spacing: 4,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            Icon(detail.$1, size: 14, color: gold),
-                            Text(detail.$2, style: theme.textTheme.bodySmall),
-                          ],
-                        ),
+                        ScheduleMetadata(icon: detail.$1, value: detail.$2),
                     ],
                   ),
                 ],

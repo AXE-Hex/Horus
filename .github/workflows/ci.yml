@@ -74,7 +74,9 @@ jobs:
       - run: flutter analyze --no-pub
       - run: dart run custom_lint
       - name: Python policy-tool tests
-        run: python3 -m unittest discover -s scripts/database -p 'test_*.py'
+        run: |
+          python3 -m unittest discover -s scripts/database -p 'test_*.py'
+          python3 -m unittest discover -s .github/scripts -p 'test_*.py'
 
   flutter-tests:
     name: Flutter Tests and Coverage

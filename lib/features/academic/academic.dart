@@ -15,3 +15,4 @@ export 'presentation/providers/professor_provider.dart'
         professorAverageRatingProvider;
 export 'presentation/providers/student_schedule_provider.dart'
     show studentScheduleProvider;
+export 'data/models/professor_profile_models.dart' show ProfessorProfile;

@@ -3,16 +3,16 @@
 
 The owner authorized local setup and the start of the 37-phase implementation plan. Existing content below includes historical product/build snapshots; verify source and tests before treating those snapshots as current. No commit, push, deployment or hosted Supabase change is authorized.
 
-- [Task entry point](TASK.md) and [sole live Markdown task register](planning/HORUS_TASKS_AND_37_PHASE_SCHEDULE.md).
-- [Detailed 37-phase plan](planning/HORUS_DETAILED_37_PHASE_MASTER_PLAN_EN.md) and [source-preserving integration record](docs/audits/HORUS_HANDOFF_INTEGRATION_2026-10-26.md).
-- [Product goals](PROJECT_GOALS.md), [engineering contract](AGENTS.md) and [safe archival policy](docs/DOCUMENTATION_RETENTION_POLICY.md).
+- [Sole live Markdown task register](planning/HORUS_TASKS_AND_37_PHASE_SCHEDULE.md).
+- [Historical detailed 37-phase plan](Task_Plan/SOURCE_BASELINE/HORUS_DETAILED_37_PHASE_MASTER_PLAN_EN.md) and [source provenance](Task_Plan/SOURCE_BASELINE/SOURCE_PROVENANCE.md).
+- [Planning archive and its limitations](Task_Plan/README.md), [engineering contract](AGENTS.md), and [data governance rules](docs/ai/security/SECURE_DEVELOPMENT.md).
 
 Current source distinguishes historical five-domain ownership, six router branch identities and five visible primary destinations: Home / My Workspace / Courses / Colleges / Messages. Account/settings/notifications are utilities. This documentation integration does not change routes or application behavior.
 
 <!--
   HORUS README
   Product entry point for the Horus University Operating Platform.
-  Keep product status in docs/PROJECT_GOALS.md and engineering rules in AGENTS.md.
+  Keep implementation status in planning/HORUS_TASKS_AND_37_PHASE_SCHEDULE.md and engineering rules in AGENTS.md.
 -->
 
 <p align="center">
@@ -48,7 +48,7 @@ Current source distinguishes historical five-domain ownership, six router branch
 <img src="https://img.shields.io/badge/DB%20Migrations-27-0B2545?style=flat-square" alt="27 database migrations">
 <img src="https://img.shields.io/badge/Storage%20Buckets-4-0B2545?style=flat-square" alt="4 storage buckets">
 <img src="https://img.shields.io/badge/CI%2FCD%20Workflows-3-0B2545?style=flat-square" alt="3 CI/CD workflows">
-<img src="https://img.shields.io/badge/Engineering%20Rules-60-B58D3B?style=flat-square" alt="60 engineering rules">
+<img src="https://img.shields.io/badge/Engineering%20Rules-60-B58D3B?style=flat-square" alt="Engineering rules">
 
 <br><br>
 
@@ -315,7 +315,7 @@ Identity, data integrity, permissions, privileged operations, academic state, an
 
 > [!NOTE]
 > A backend table or migration does **not** automatically mean a complete client feature exists.
-> Horus distinguishes between implemented flows, partial flows, backend foundations, and future work in [`docs/PROJECT_GOALS.md`](docs/PROJECT_GOALS.md).
+> Horus distinguishes between implemented flows, partial flows, backend foundations, and future work in [Canonical task register](planning/HORUS_TASKS_AND_37_PHASE_SCHEDULE.md).
 
 ---
 
@@ -543,7 +543,7 @@ Private access is controlled through ownership, membership, course authorization
 
 Full contract:
 
-**[`docs/STORAGE_ACCESS.md`](docs/STORAGE_ACCESS.md)**
+**[Storage and Realtime rules](docs/ai/backend/STORAGE_REALTIME.md)**
 
 ---
 
@@ -624,7 +624,7 @@ The design system defines:
 - component foundations;
 - motion guidance.
 
-See **[`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md)**.
+See **[Design rules](docs/ai/frontend/DESIGN.md)**.
 
 </details>
 
@@ -752,7 +752,7 @@ Horus/
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/AGENTS.md-60%20Durable%20Rules-B58D3B?style=for-the-badge" alt="60 engineering rules">
+<img src="https://img.shields.io/badge/AGENTS.md-Engineering%20Rules-B58D3B?style=for-the-badge" alt="Engineering rules">
 
 </div>
 
@@ -825,7 +825,7 @@ Validation covers relevant combinations of:
 - vulnerability/configuration scanning;
 - tagged Web release artifacts.
 
-See **[`docs/CI_CD.md`](docs/CI_CD.md)**.
+See **[Current CI workflow](.github/workflows/ci.yml)**.
 
 ---
 
@@ -896,7 +896,7 @@ npx supabase db lint --local
 
 Local identities and expected access are documented in:
 
-**[`docs/DEVELOPMENT_ACCOUNTS.md`](docs/DEVELOPMENT_ACCOUNTS.md)**
+**[Isolated test fixture creation](.github/scripts/prepare_chat_fixtures.py)**
 
 Development credentials are fixtures only and must never be reused in production.
 
@@ -913,8 +913,13 @@ Development credentials are fixtures only and must never be reused in production
 Run the repository verification entry point:
 
 ```bash
-bash tool/verify.sh
+bash tool/verify.sh \
+  --database-workdir /absolute/path/to/existing-isolated-backend \
+  --client-defines /absolute/path/to/client-safe-loopback-defines.json
 ```
+
+The local runner requires installed Flutter 3.47.6 and Supabase CLI 2.121.0, an already-running `HorusCI` or `HorusReadinessReplay` workspace, and loopback client defines containing only a publishable/anon key. It does not install tools or start, stop, reset, or deploy a backend. Generated-code checks compare current bytes before and after generation, preserving unrelated uncommitted work. Fresh migration replay remains a separate isolated CI gate.
+
 
 The checked-in verification script and CI workflows are authoritative for the current validation sequence.
 
@@ -925,15 +930,15 @@ The checked-in verification script and CI workflows are authoritative for the cu
 | Reference | Purpose |
 | :--- | :--- |
 | 🧭 [`AGENTS.md`](AGENTS.md) | Engineering constitution |
-| 🎯 [`PROJECT_GOALS.md`](docs/PROJECT_GOALS.md) | Canonical product scope, status, decisions, and future direction |
-| 🎨 [`DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) | Product design language |
-| 🔗 [`DATABASE_CONTRACT.md`](docs/DATABASE_CONTRACT.md) | Flutter ↔ Supabase contract |
-| 🗃️ [`DATABASE_INVENTORY.md`](docs/DATABASE_INVENTORY.md) | Generated database catalog snapshot |
-| 🛡️ [`RLS_MATRIX.md`](docs/RLS_MATRIX.md) | Authorization matrix |
-| 📦 [`STORAGE_ACCESS.md`](docs/STORAGE_ACCESS.md) | Storage contract |
-| ⚙️ [`CI_CD.md`](docs/CI_CD.md) | CI/CD and release behavior |
-| 🧪 [`DEVELOPMENT_ACCOUNTS.md`](docs/DEVELOPMENT_ACCOUNTS.md) | Local development identities |
-| 🖥️ [`SCREEN_INVENTORY.md`](docs/SCREEN_INVENTORY.md) | Screen and route inventory |
+| 🎯 [Canonical task register](planning/HORUS_TASKS_AND_37_PHASE_SCHEDULE.md) | Verified implementation status and historical evidence |
+| 🎨 [Design rules](docs/ai/frontend/DESIGN.md) | Product design language |
+| 🔗 [Supabase integration rules](docs/ai/backend/SUPABASE.md) | Flutter ↔ Supabase contract |
+| 🗃️ [Versioned database definitions](supabase/migrations/) | Current migration definitions; deployed state requires separate verification |
+| 🛡️ [Existing role and route verification](scripts/database/verify_role_route_matrix.py) | Read-only role/permission/route matrix verifier |
+| 📦 [Storage and Realtime rules](docs/ai/backend/STORAGE_REALTIME.md) | Storage contract |
+| ⚙️ [Current CI workflow](.github/workflows/ci.yml) | CI/CD and release behavior |
+| 🧪 [Isolated test fixture creation](.github/scripts/prepare_chat_fixtures.py) | Disposable local Auth/API fixtures |
+| 🖥️ [Canonical application router](lib/core/router/app_router.dart) | Current route declarations |
 
 Historical evidence may exist under `docs/archive/`. Archived reports are historical records, not current requirements.
 
@@ -980,8 +985,8 @@ Institutional and operational client direction for privileged administrative rol
 > S2-1/S2-2 as implemented, and S2-3 onward/S3 as not started. These are
 > **historical local-branch assertions**, not fresh post-merge validation results.
 > Reconcile with the S1/S2/S3 canonical specifications and the merged source
-> before reporting completion or scheduling later-phase work. The exact captured
-> notes are preserved in [`docs/CODEX_LOCAL_PHASE_REFERENCE_20261008.md`](docs/CODEX_LOCAL_PHASE_REFERENCE_20261008.md).
+> before reporting completion or scheduling later-phase work. The named historical phase-reference document is absent from this checkout;
+> use the live task register and current source for verified status.
 
 | State | Meaning |
 | :--- | :--- |
@@ -992,7 +997,7 @@ Institutional and operational client direction for privileged administrative rol
 
 Canonical status:
 
-**[`docs/PROJECT_GOALS.md`](docs/PROJECT_GOALS.md)**
+**[Canonical task register](planning/HORUS_TASKS_AND_37_PHASE_SCHEDULE.md)**
 
 Horus intentionally separates implemented capability from future ambition.
 

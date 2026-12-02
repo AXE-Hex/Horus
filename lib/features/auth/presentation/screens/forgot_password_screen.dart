@@ -209,11 +209,14 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
       _confirmFocus.requestFocus();
       return;
     }
+    final initiatingUserId = ref.read(authControllerProvider).user?.id;
     await _perform(() async {
       await ref
           .read(passwordRecoveryRepositoryProvider)
           .reset(_ticket!, _resetTicket!, _password.text);
-      if (ref.read(authControllerProvider).isAuthenticated) {
+      if (!mounted) return;
+      if (initiatingUserId != null &&
+          ref.read(authControllerProvider).user?.id == initiatingUserId) {
         await ref.read(authControllerProvider.notifier).signOut();
       }
       if (mounted) {

@@ -10,7 +10,7 @@ import 'package:horus/core/router/routes/onboarding_routes.dart';
 
 class _SignedOutAuth extends AuthController {
   @override
-  AuthState build() => const AuthState();
+  AuthState build() => AuthState();
 }
 
 Future<void> _expectRecovery(

@@ -17,6 +17,59 @@ http.Response _response(http.Request request, String body) => http.Response(
 );
 
 void main() {
+  for (final (serverMessage, localizedMessage) in [
+    (
+      'conflict',
+      'This registration period has already started. This action cannot change it.',
+    ),
+    (
+      'course_unavailable',
+      'Select an active term and publish the priority tiers before saving the registration period.',
+    ),
+  ]) {
+    test(
+      'registration window errors keep their server meaning ($serverMessage)',
+      () async {
+        await LocaleSettings.setLocale(AppLocale.en);
+        final client = SupabaseClient(
+          'http://localhost:54321',
+          'test-public-key',
+          httpClient: MockClient((request) async {
+            expect(request.url.path, '/rest/v1/rpc/save_registration_window');
+            expect(
+              (jsonDecode(request.body) as Map)['p_semester_id'],
+              'term-1',
+            );
+            return http.Response(
+              jsonEncode({
+                'code': 'P0001',
+                'message': serverMessage,
+                'details': 'fixture-private',
+              }),
+              400,
+              request: request,
+              headers: {'content-type': 'application/json'},
+            );
+          }),
+        );
+        addTearDown(client.dispose);
+        await expectLater(
+          RegistrationRepository(client).saveRegistrationWindow(
+            semesterId: 'term-1',
+            collegeId: 'college-1',
+            opensAt: DateTime.utc(2026, 12, 2, 9),
+            closesAt: DateTime.utc(2026, 12, 2, 17),
+          ),
+          throwsA(
+            isA<AppException>()
+                .having((error) => error.kind, 'kind', AppErrorKind.conflict)
+                .having((error) => error.message, 'message', localizedMessage),
+          ),
+        );
+      },
+    );
+  }
+
   const rejections = [
     (
       'below_minimum_credits',

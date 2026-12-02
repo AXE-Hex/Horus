@@ -115,7 +115,7 @@ void main() {
     expect(Uri.parse(waiting).queryParameters['returnTo'], requested);
     expect(redirectForAuthState(waiting, identity), requested);
     expect(
-      redirectForAuthState(waiting, const AuthState()),
+      redirectForAuthState(waiting, AuthState()),
       '/welcome',
       reason:
           'An ended session must not retain another account navigation intent.',
@@ -238,7 +238,7 @@ void main() {
       ),
       isFalse,
     );
-    expect(redirectForAuthState('/digital-id', const AuthState()), '/login');
+    expect(redirectForAuthState('/digital-id', AuthState()), '/login');
     final switchedUser = User(
       id: 'user-2',
       appMetadata: const {},
@@ -288,7 +288,7 @@ void main() {
       expect(redirectForAuthState('/support', user), isNull);
     }
     expect(canAccessRoute('/support', {'support.submit'}), isFalse);
-    expect(redirectForAuthState('/support', const AuthState()), '/login');
+    expect(redirectForAuthState('/support', AuthState()), '/login');
     expect(
       canAccessRouteForState('/support', _authenticatedState(active: false)),
       isFalse,
@@ -441,7 +441,7 @@ void main() {
       isFalse,
     );
     expect(
-      redirectForAuthState('/specialization-projects', const AuthState()),
+      redirectForAuthState('/specialization-projects', AuthState()),
       '/login',
     );
   });
@@ -550,15 +550,15 @@ void main() {
   });
 
   test('redirects unauthenticated protected navigation to sign-in', () {
-    expect(redirectForAuthState('/registration', const AuthState()), '/login');
-    expect(redirectForAuthState('/forgot-password', const AuthState()), isNull);
+    expect(redirectForAuthState('/registration', AuthState()), '/login');
+    expect(redirectForAuthState('/forgot-password', AuthState()), isNull);
   });
 
   test(
     'waits during bootstrap and sends unavailable identities to pending',
     () {
       expect(
-        redirectForAuthState('/registration', const AuthState(isLoading: true)),
+        redirectForAuthState('/registration', AuthState(isLoading: true)),
         '/splash?returnTo=%2Fregistration',
       );
       expect(
@@ -585,13 +585,9 @@ void main() {
   test('public routes do not form redirects for signed-out users', () {
     for (final route in publicRoutes) {
       if (route == '/splash') continue;
-      expect(
-        redirectForAuthState(route, const AuthState()),
-        isNull,
-        reason: route,
-      );
+      expect(redirectForAuthState(route, AuthState()), isNull, reason: route);
     }
-    expect(redirectForAuthState('/splash', const AuthState()), '/welcome');
+    expect(redirectForAuthState('/splash', AuthState()), '/welcome');
   });
 
   test(
@@ -633,7 +629,7 @@ void main() {
   test(
     'initial destination resolves from canonical permissions and fails closed',
     () {
-      expect(resolveInitialDestination(const AuthState()), '/login');
+      expect(resolveInitialDestination(AuthState()), '/login');
       expect(
         resolveInitialDestination(
           _authenticatedState(

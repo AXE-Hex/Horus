@@ -154,4 +154,87 @@ void main() {
       },
     );
   }
+  testWidgets('registration selection displays a localized date and time', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(768, 1024);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final client = (await tester.runAsync(
+      () async => SupabaseClient(
+        'http://localhost:54321',
+        'test-public-key',
+        authOptions: const AuthClientOptions(autoRefreshToken: false),
+        httpClient: MockClient((request) async {
+          final body = switch (request.url.pathSegments.last) {
+            'get_schedule_builder_courses' => [
+              {
+                'id': 'course',
+                'code': 'DEV-CS101',
+                'name_en': 'Introduction to Programming',
+                'department_id': 'dept',
+                'professor_id': 'prof',
+              },
+            ],
+            _ => const <Object>[],
+          };
+          return http.Response(
+            jsonEncode(body),
+            200,
+            request: request,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      ),
+    ))!;
+    addTearDown(() => tester.runAsync(client.dispose));
+    await tester.pumpWidget(
+      TranslationProvider(
+        child: ProviderScope(
+          overrides: [
+            authControllerProvider.overrideWith(_StaffAuth.new),
+            currentSemesterProvider.overrideWith(
+              (ref) async => const AcademicSemester(
+                id: 'semester',
+                code: 'LOCAL',
+                nameEn: 'Local semester',
+              ),
+            ),
+            registrationRepositoryProvider.overrideWithValue(
+              RegistrationRepository(client),
+            ),
+          ],
+          child: MaterialApp(
+            theme: AppTheme.lightTheme,
+            home: const ScheduleBuilderScreen(),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(t.academic.no_groups), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsNothing);
+    await tester.tap(find.text(t.ui.schedule_builder.registration_access));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.ui.schedule_builder.choose_opening_time));
+    await tester.pumpAndSettle();
+    final date = tester
+        .widget<DatePickerDialog>(find.byType(DatePickerDialog))
+        .initialDate!;
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    final time = tester
+        .widget<TimePickerDialog>(find.byType(TimePickerDialog))
+        .initialTime;
+    await tester.tap(find.text('OK'));
+    await tester.pumpAndSettle();
+    final locale = MaterialLocalizations.of(
+      tester.element(find.byType(ScheduleBuilderScreen)),
+    );
+    final expected =
+        '${locale.formatShortDate(date)} ${locale.formatTimeOfDay(time)}';
+    expect(find.text(t.ui.formats.opens_at(value: expected)), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

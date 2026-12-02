@@ -1,0 +1,184 @@
+{
+  "sources": [
+    {
+      "path": "supabase/migrations/20261111074030_h13_independent_source_review.sql",
+      "sha256": "01f005e7c7a5641f67f8e34c7161a9137c038df17c1acfd24f0c658b2757a630",
+      "bytes": 9090
+    },
+    {
+      "path": "supabase/migrations/20261111074314_h13_source_reviewer_revocation.sql",
+      "sha256": "33be47fc23cc4dea64c5286803f8bbb59d45ffce37c329296e8e2a5ee825bf72",
+      "bytes": 3314
+    },
+    {
+      "path": "supabase/migrations/20261111074719_h13_source_review_transaction_fence.sql",
+      "sha256": "9918dda70b7a661f079295f92af05366a25a4e55cddaabeb222af0ed8098e298",
+      "bytes": 3403
+    },
+    {
+      "path": "supabase/migrations/20261111074847_h13_exact_source_review_prerequisite.sql",
+      "sha256": "a08767b11fe6bc1e660cc50ef8ed4c0cffb9c1fcc4469e0a8ef97f0644e1e8f5",
+      "bytes": 2363
+    },
+    {
+      "path": "supabase/tests/h13_independent_source_review.test.sql",
+      "sha256": "e0ea3033c48f7081781b9499e8ffe4d49a01ef85d998eba41287874715e1dff5",
+      "bytes": 21164
+    }
+  ],
+  "sql_suites": 36,
+  "sql_assertions": 1304,
+  "focused_assertions": 39,
+  "http_regression": {
+    "runtime": "public.ecr.aws/supabase/postgrest:v16.4",
+    "session_evidence": "Synthetic locally signed JWTs and actual PostgREST signature validation. No GoTrue issuance or hosted calls.",
+    "checks": [
+      {
+        "scenario": "owner A sees only sanitized own request",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "owner B sees only own request",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "anonymous history is denied",
+        "http_status": 401,
+        "status": "PASS",
+        "error_code": "42501"
+      },
+      {
+        "scenario": "service identity has no applicant permissions",
+        "http_status": 403,
+        "status": "PASS",
+        "error_code": "42501"
+      },
+      {
+        "scenario": "invalid JWT signature is denied",
+        "http_status": 401,
+        "status": "PASS",
+        "error_code": "PGRST301"
+      },
+      {
+        "scenario": "another user session is denied even with a valid signature",
+        "http_status": 403,
+        "status": "PASS",
+        "error_code": "42501"
+      },
+      {
+        "scenario": "private schema is not exposed",
+        "http_status": 406,
+        "status": "PASS",
+        "error_code": "PGRST106"
+      },
+      {
+        "scenario": "cross-account withdrawal is denied",
+        "http_status": 403,
+        "status": "PASS",
+        "error_code": "42501"
+      },
+      {
+        "scenario": "owner can withdraw through HTTP",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "same HTTP retry returns the original result",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "history shows one revision advance",
+        "http_status": 200,
+        "status": "PASS",
+        "error_code": null
+      },
+      {
+        "scenario": "session revoked after authenticated HTTP success",
+        "http_status": 403,
+        "status": "PASS",
+        "error_code": "42501"
+      }
+    ],
+    "cleanup": {
+      "postgrest_stopped": true,
+      "temporary_credentials_removed": true,
+      "scratch_database_removed": true,
+      "temporary_login_removed": true
+    }
+  },
+  "transaction_races": [
+    {
+      "scenarios": [
+        {
+          "case": "concurrent identical retry",
+          "lock_wait_observed": true,
+          "second_sqlstate": null,
+          "status": "PASS"
+        },
+        {
+          "case": "concurrent conflicting decision",
+          "lock_wait_observed": true,
+          "second_sqlstate": "23505",
+          "status": "PASS"
+        },
+        {
+          "case": "session deletion wins against waiting review",
+          "lock_wait_observed": true,
+          "second_sqlstate": "42501",
+          "status": "PASS"
+        },
+        {
+          "case": "revocation wins against waiting review",
+          "lock_wait_observed": true,
+          "second_sqlstate": "42501",
+          "status": "PASS"
+        }
+      ],
+      "scratch_database_removed": true
+    },
+    {
+      "scenarios": [
+        {
+          "case": "session deletion wins against waiting review",
+          "lock_wait_observed": true,
+          "second_sqlstate": "40001",
+          "status": "PASS"
+        },
+        {
+          "case": "revocation wins against waiting review",
+          "lock_wait_observed": true,
+          "second_sqlstate": "40001",
+          "status": "PASS"
+        }
+      ],
+      "scratch_database_removed": true
+    }
+  ],
+  "python_tests": 44,
+  "architecture": "PASS",
+  "diff_check": "PASS",
+  "sql_log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/independent-review-batch/sql-final/results.json",
+  "concurrency_runner": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/independent-review-batch/verify_concurrency.py",
+  "repeatable_read_reproduction": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/independent-review-batch/repeatable-read-before.log",
+  "reviewer_http_runner": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/independent-review-batch/reviewer-api-regression/verify_reviewer_http.py",
+  "primary_local_baseline": {
+    "migration_count": 51,
+    "auth_users": 12,
+    "h13_schema": false
+  },
+  "isolated_rollback": {
+    "designations": 0,
+    "independent_reviews": 0,
+    "revocations": 0,
+    "unverified_decisions": 21
+  },
+  "migration_replay_scope": "62 previously verified clean application files over reconstructed local platform schema and seven later additive migrations, including four compiled in this batch.",
+  "original_institutional_input_hashes_verified": 14
+}

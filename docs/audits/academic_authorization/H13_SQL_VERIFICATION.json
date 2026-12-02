@@ -1,0 +1,23 @@
+[
+  {
+    "suite": "supabase/tests/h13_inactive_source_catalogs.test.sql",
+    "status": "PASS",
+    "assertions": 23,
+    "process_exit": 0,
+    "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/h13_inactive_source_catalogs.test-three-migrations.log"
+  },
+  {
+    "suite": "supabase/tests/h13_nominal_rank_components.test.sql",
+    "status": "PASS",
+    "assertions": 22,
+    "process_exit": 0,
+    "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/h13_nominal_rank_components.test-three-migrations.log"
+  },
+  {
+    "suite": "supabase/tests/h13_private_authority_foundation.test.sql",
+    "status": "PASS",
+    "assertions": 28,
+    "process_exit": 0,
+    "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/h13_private_authority_foundation.test-three-migrations.log"
+  }
+]

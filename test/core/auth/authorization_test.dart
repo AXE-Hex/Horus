@@ -61,6 +61,47 @@ void main() {
     });
   });
 
+  test(
+    'published identity roles cannot change through a caller-owned list',
+    () {
+      final assignedRoles = [UserRole.student];
+      final profile = testProfile(roles: assignedRoles);
+      final auth = AuthState(user: testUser(), profile: profile);
+
+      assignedRoles
+        ..clear()
+        ..add(UserRole.rector);
+
+      expect(auth.role, UserRole.student);
+      expect(auth.phase, AuthPhase.ready);
+      expect(() => profile.roles.add(UserRole.rector), throwsUnsupportedError);
+    },
+  );
+
+  test('published permission decisions retain their grant snapshot', () {
+    final grants = {RolePermission.viewGrades.code};
+    final auth = AuthState(
+      user: testUser(),
+      profile: testProfile(),
+      permissionCodes: grants,
+    );
+
+    grants
+      ..clear()
+      ..add(RolePermission.manageGrades.code);
+
+    expect(auth.hasPermission(RolePermission.viewGrades), isTrue);
+    expect(auth.hasPermission(RolePermission.manageGrades), isFalse);
+    expect(
+      () => auth.permissionCodes.add(RolePermission.manageGrades.code),
+      throwsUnsupportedError,
+    );
+    final next = auth.copyWith(permissionCodes: grants);
+    grants.clear();
+    expect(next.hasPermission(RolePermission.manageGrades), isTrue);
+    expect(auth.hasPermission(RolePermission.viewGrades), isTrue);
+  });
+
   test('permission checks use canonical permission codes', () {
     final auth = AuthState(
       user: testUser(),
@@ -74,8 +115,8 @@ void main() {
   });
 
   test('AuthState has one derived lifecycle phase', () {
-    expect(const AuthState().phase, AuthPhase.signedOut);
-    expect(const AuthState(isLoading: true).phase, AuthPhase.initializing);
+    expect(AuthState().phase, AuthPhase.signedOut);
+    expect(AuthState(isLoading: true).phase, AuthPhase.initializing);
     expect(
       AuthState(user: testUser(), isLoading: true).phase,
       AuthPhase.loadingIdentity,

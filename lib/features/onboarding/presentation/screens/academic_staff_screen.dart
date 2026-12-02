@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/auth/roles.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/router/back_navigation.dart';
+import 'package:horus/features/academic/academic.dart' show ProfessorProfile;
 import 'package:horus/features/academic/data/repositories/professor_repository.dart';
 import 'package:horus/features/colleges/presentation/legacy_college_data.dart';
 import 'package:horus/features/profiles/profiles.dart';
@@ -242,36 +245,56 @@ class _AcademicStaffScreenState extends ConsumerState<AcademicStaffScreen> {
       return;
     }
 
-    showDialog<void>(
+    final navigator = Navigator.of(context, rootNavigator: true);
+    final loadingRoute = DialogRoute<void>(
       context: context,
+      themes: InheritedTheme.capture(from: context, to: navigator.context),
       barrierDismissible: false,
       builder: (context) => const Dialog(child: HorusLoadingState()),
     );
+    var dialogClosed = false;
+    unawaited(navigator.push(loadingRoute).then((_) => dialogClosed = true));
+    bool ownsLoadingRoute() =>
+        context.mounted &&
+        navigator.mounted &&
+        !dialogClosed &&
+        loadingRoute.isActive &&
+        loadingRoute.isCurrent;
+    void closeLoadingRoute() {
+      if (dialogClosed || !navigator.mounted || !loadingRoute.isActive) return;
+      dialogClosed = true;
+      if (loadingRoute.isCurrent) {
+        navigator.pop();
+      } else {
+        navigator.removeRoute(loadingRoute);
+      }
+    }
+
+    ProfessorProfile? profile;
+    var failed = false;
     try {
-      final profile = await ref
+      profile = await ref
           .read(professorRepositoryProvider)
           .getFullProfessorProfile(id);
-      if (!context.mounted) return;
-      Navigator.of(context, rootNavigator: true).pop();
-      if (profile != null) {
-        context.push(
-          Uri(
-            path: '/professor-profile',
-            queryParameters: {'professorId': profile.id},
-          ).toString(),
-          extra: profile,
-        );
-      } else {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text(t.academic.error)));
-      }
     } catch (_) {
-      if (!context.mounted) return;
-      Navigator.of(context, rootNavigator: true).pop();
+      // Lookup failures are rendered as the existing localized error state.
+      failed = true;
+    }
+    final canComplete = ownsLoadingRoute();
+    closeLoadingRoute();
+    if (!context.mounted || !canComplete) return;
+    if (failed || profile == null) {
       ScaffoldMessenger.of(
         context,
       ).showSnackBar(SnackBar(content: Text(t.academic.error)));
+      return;
     }
+    context.push(
+      Uri(
+        path: '/professor-profile',
+        queryParameters: {'professorId': profile.id},
+      ).toString(),
+      extra: profile,
+    );
   }
 }

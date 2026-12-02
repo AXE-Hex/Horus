@@ -161,6 +161,7 @@ class S2GradeWorkspace {
   final List<S2GradeTaAssignment> taAssignments;
 
   bool get editable => workflowState == 'DRAFT' || workflowState == 'RETURNED';
+  bool get canSubmit => isLead && editable && students.isNotEmpty;
   int get structureTotalCents =>
       components.fold(0, (sum, component) => sum + component.maximumCents);
 

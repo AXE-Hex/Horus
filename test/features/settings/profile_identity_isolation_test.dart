@@ -73,7 +73,7 @@ void main() {
     expect(find.text('Second User'), findsWidgets);
     expect(find.text('second-user-phone'), findsOneWidget);
 
-    auth.change(const AuthState());
+    auth.change(AuthState());
     await tester.pump();
     expect(find.text('Second User'), findsNothing);
     expect(find.text('second-user-phone'), findsNothing);

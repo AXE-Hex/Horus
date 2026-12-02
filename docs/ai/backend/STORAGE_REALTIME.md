@@ -63,3 +63,7 @@ Use correct platform-compatible upload/preview paths across Flutter mobile/web/d
 - Realtime consumers should subscribe to **small authorized scopes** and gracefully handle reconnect, backfill, missed events, duplicate events, ordering and role revocation. Do not assume delivery is exactly once.
 - Prevent duplicate notifications/read receipts/side effects using server-issued event IDs or operation keys where supported. Avoid logging media bodies or private message payloads.
 - Test web/mobile/desktop upload implementations separately where used: no blanket `dart:io File` assumptions on web.
+
+## Background notification and offline attachment reliability
+
+Apply `../reliability/OFFLINE_SYNC_NOTIFICATIONS.md` to private upload/retry, signed URL expiration, safe per-account outbox, receipt versus delivery semantics, event deduplication, and OS-specific push/background behavior. FCM/APNs are candidate integrations **only when approved and required**; do not infer installed push infrastructure or promise guaranteed OS delivery. Use `../security/SECURE_DEVELOPMENT.md` for private-media data classification, retention, credential boundaries and abuse controls.

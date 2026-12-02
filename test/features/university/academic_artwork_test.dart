@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/features/colleges/presentation/catalog/academic_artwork.dart';
-import 'package:horus/features/colleges/presentation/catalog/academic_catalog.dart';
+import 'package:horus/features/colleges/colleges.dart';
 import 'package:horus/features/institutional/institutional.dart';
 import 'package:horus/features/onboarding/presentation/screens/college_departments_screen.dart';
 import 'package:horus/features/colleges/presentation/catalog/academic_catalog_widgets.dart';

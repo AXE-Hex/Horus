@@ -1,0 +1,162 @@
+{
+  "checks": [
+    {
+      "check": "format",
+      "command": [
+        "/home/axe/.local/opt/flutter/bin/dart",
+        "format",
+        "--output=none",
+        "--set-exit-if-changed",
+        "lib",
+        "test",
+        "tool"
+      ],
+      "exit_code": 0,
+      "seconds": 3.85,
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/gates-final/format.log"
+    },
+    {
+      "check": "analysis",
+      "command": [
+        "/home/axe/.local/opt/flutter/bin/flutter",
+        "analyze"
+      ],
+      "exit_code": 0,
+      "seconds": 4.3,
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/gates-final/analysis.log"
+    },
+    {
+      "check": "lint",
+      "command": [
+        "/home/axe/.local/opt/flutter/bin/dart",
+        "run",
+        "custom_lint"
+      ],
+      "exit_code": 0,
+      "seconds": 1.28,
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/gates-final/lint.log"
+    },
+    {
+      "check": "resources",
+      "command": [
+        "/home/axe/.local/opt/flutter/bin/dart",
+        "run",
+        "tool/check_design_resources.dart"
+      ],
+      "exit_code": 0,
+      "seconds": 7.66,
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/gates-final/resources.log"
+    },
+    {
+      "check": "architecture",
+      "command": [
+        "python3",
+        ".github/scripts/check_architecture.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.1,
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/gates-final/architecture.log"
+    },
+    {
+      "check": "python",
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ".github/scripts",
+        "-p",
+        "test_*.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.06,
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/gates-final/python.log"
+    },
+    {
+      "check": "full-tests",
+      "command": [
+        "/home/axe/.local/opt/flutter/bin/flutter",
+        "test",
+        "--reporter",
+        "expanded"
+      ],
+      "exit_code": 0,
+      "seconds": 227.65,
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/gates-final/full-tests.log"
+    },
+    {
+      "check": "web",
+      "command": [
+        "/home/axe/.local/opt/flutter/bin/flutter",
+        "build",
+        "web",
+        "--release"
+      ],
+      "exit_code": 0,
+      "seconds": 77.48,
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/gates-final/web.log"
+    },
+    {
+      "check": "android",
+      "command": [
+        "/home/axe/.local/opt/flutter/bin/flutter",
+        "build",
+        "apk",
+        "--debug"
+      ],
+      "exit_code": 0,
+      "seconds": 36.78,
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/gates-final/android.log"
+    }
+  ],
+  "full_flutter_passed": 1097,
+  "new_my_access_widget_tests": 11,
+  "new_heading_tests": 2,
+  "font_regression": "Passed with existing Arabic/English/German preservation",
+  "python_passed": 44,
+  "screenshots": [
+    {
+      "path": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/screenshots-final-verified/ar-320-permissions.png",
+      "sha256": "cf5e6084439ccd99e494dde8a3598125262e042feb5ec815600de3eaff7be35d"
+    },
+    {
+      "path": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/screenshots-final-verified/ar-320-summary.png",
+      "sha256": "6f412b31f6b446e91d773020b98de017f7473aee238da2a4a1a2bc5890178fe6"
+    },
+    {
+      "path": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/screenshots-final-verified/de-320-permissions.png",
+      "sha256": "e5c4c7a698a4638883745fed77edf349dfe4120581bcbe39f90f3f6ef4c86f34"
+    },
+    {
+      "path": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/screenshots-final-verified/de-320-summary.png",
+      "sha256": "d2d8da2d047d39bbfd928ebc63753f4bf3b23d7d027ddec49d5e5f393f09db17"
+    },
+    {
+      "path": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/screenshots-final-verified/en-768-permissions.png",
+      "sha256": "b28581c5ab1ac5a24b80f1446a9e4f0eb48cd7441f5896e7cca4628866dfea2a"
+    },
+    {
+      "path": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/screenshots-final-verified/en-768-summary.png",
+      "sha256": "b28581c5ab1ac5a24b80f1446a9e4f0eb48cd7441f5896e7cca4628866dfea2a"
+    },
+    {
+      "path": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/screenshots-final-verified/zh-1366-permissions.png",
+      "sha256": "30477ddf72c5a28c9d5757ffaa4f5124de1a256904f1b96bf519a711058bea74"
+    },
+    {
+      "path": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/my-access-batch/screenshots-final-verified/zh-1366-summary.png",
+      "sha256": "30477ddf72c5a28c9d5757ffaa4f5124de1a256904f1b96bf519a711058bea74"
+    }
+  ],
+  "screenshot_limit": "Actual Flutter widget renderer with synthetic Auth fixtures, not browser or physical-device acceptance",
+  "preservation": {
+    "en": "Existing source keys/values unchanged; nine new access keys",
+    "ar": "Existing source keys/values unchanged; nine new access keys",
+    "de": "Existing source keys/values unchanged; nine new access keys",
+    "zh": "Existing source keys/values unchanged; nine new access keys"
+  },
+  "lockfile_unchanged_from_batch_backup": true,
+  "hosted_modified": false,
+  "new_authority_activated": false
+}

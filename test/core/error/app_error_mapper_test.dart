@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -102,6 +103,43 @@ void main() {
       AppErrorKind.network,
     );
   });
+
+  test(
+    'HTTP transport failures remain actionable without exposing private URLs',
+    () {
+      final failure = http.ClientException(
+        'private transport diagnostics',
+        Uri.parse('https://private.invalid/secret-path'),
+      );
+      final mapped = AppErrorMapper.map(failure);
+      expect(mapped.kind, AppErrorKind.network);
+      expect(mapped.cause, same(failure));
+      expect(mapped.message, t.resource_errors.network);
+      expect(mapped.message, isNot(contains('private')));
+      expect(mapped.toString(), isNot(contains('secret-path')));
+    },
+  );
+
+  for (final scenario in [
+    ('401', AppErrorKind.unauthorized),
+    ('403', AppErrorKind.forbidden),
+    ('429', AppErrorKind.rateLimited),
+    ('500', AppErrorKind.server),
+  ]) {
+    test(
+      'SDK HTTP fallback ${scenario.$1} retains its safe error category',
+      () {
+        final sdkError = PostgrestException(
+          code: scenario.$1,
+          message: 'private response body',
+        );
+        final failure = AppErrorMapper.map(sdkError);
+        expect(failure.kind, scenario.$2);
+        expect(failure.cause, same(sdkError));
+        expect(failure.message, isNot(contains('private response')));
+      },
+    );
+  }
 
   test('validation and conflict SQLSTATEs are semantic', () {
     expect(

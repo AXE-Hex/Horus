@@ -20,7 +20,8 @@ final chatAttachmentBytesProvider = FutureProvider.autoDispose
       }
       final bytes = await ref
           .watch(chatMediaRepositoryProvider)
-          .download(actor.user!.id, id);
+          .download(actor.user!.id, id)
+          .timeout(const Duration(seconds: 35));
       if (!ref.mounted || !identical(ref.read(authControllerProvider), actor)) {
         throw StateError('Media identity changed');
       }

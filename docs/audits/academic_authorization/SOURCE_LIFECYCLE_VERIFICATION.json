@@ -1,0 +1,363 @@
+{
+  "status": "PASS",
+  "sql_suites": 31,
+  "sql_assertions": 1066,
+  "new_lifecycle_assertions": 35,
+  "new_source_identity_assertions": 16,
+  "concurrent_cases": {
+    "database": "h13_source_contract_905c2ab10d4a",
+    "database_removed": true,
+    "platform_dependencies": "Minimal real Auth-user/college PK fixtures; production private migrations unchanged",
+    "scenarios": [
+      {
+        "scenario": "different-college concurrent first revisions",
+        "observed_lock_wait": true,
+        "committed_revisions": 1,
+        "second_transaction_sqlstate": "23503",
+        "status": "PASS"
+      },
+      {
+        "scenario": "same-college concurrent revisions",
+        "observed_lock_wait": true,
+        "committed_revisions": 2,
+        "second_transaction_sqlstate": "success",
+        "status": "PASS"
+      }
+    ]
+  },
+  "sql_results": [
+    {
+      "suite": "supabase/tests/academic_staff_schedule_role_alignment.test.sql",
+      "exit_code": 0,
+      "assertions": 10,
+      "plan": 10,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/academic_staff_schedule_role_alignment.test.log"
+    },
+    {
+      "suite": "supabase/tests/audit_remediation_regressions.test.sql",
+      "exit_code": 0,
+      "assertions": 41,
+      "plan": 41,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/audit_remediation_regressions.test.log"
+    },
+    {
+      "suite": "supabase/tests/college_direct_messaging.test.sql",
+      "exit_code": 0,
+      "assertions": 36,
+      "plan": 36,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/college_direct_messaging.test.log"
+    },
+    {
+      "suite": "supabase/tests/complete_hardening.test.sql",
+      "exit_code": 0,
+      "assertions": 102,
+      "plan": 102,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/complete_hardening.test.log"
+    },
+    {
+      "suite": "supabase/tests/department_projects_read_scope.test.sql",
+      "exit_code": 0,
+      "assertions": 54,
+      "plan": 54,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/department_projects_read_scope.test.log"
+    },
+    {
+      "suite": "supabase/tests/guest_access_regressions.test.sql",
+      "exit_code": 0,
+      "assertions": 17,
+      "plan": 17,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/guest_access_regressions.test.log"
+    },
+    {
+      "suite": "supabase/tests/h13_authority_source_identity.test.sql",
+      "exit_code": 0,
+      "assertions": 16,
+      "plan": 16,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/h13_authority_source_identity.test.log"
+    },
+    {
+      "suite": "supabase/tests/h13_authority_source_lifecycle.test.sql",
+      "exit_code": 0,
+      "assertions": 35,
+      "plan": 35,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/h13_authority_source_lifecycle.test.log"
+    },
+    {
+      "suite": "supabase/tests/h13_inactive_source_catalogs.test.sql",
+      "exit_code": 0,
+      "assertions": 23,
+      "plan": 23,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/h13_inactive_source_catalogs.test.log"
+    },
+    {
+      "suite": "supabase/tests/h13_nominal_rank_components.test.sql",
+      "exit_code": 0,
+      "assertions": 22,
+      "plan": 22,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/h13_nominal_rank_components.test.log"
+    },
+    {
+      "suite": "supabase/tests/h13_nominal_title_dimensions.test.sql",
+      "exit_code": 0,
+      "assertions": 13,
+      "plan": 13,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/h13_nominal_title_dimensions.test.log"
+    },
+    {
+      "suite": "supabase/tests/h13_private_academic_ancestry.test.sql",
+      "exit_code": 0,
+      "assertions": 21,
+      "plan": 21,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/h13_private_academic_ancestry.test.log"
+    },
+    {
+      "suite": "supabase/tests/h13_private_authority_foundation.test.sql",
+      "exit_code": 0,
+      "assertions": 28,
+      "plan": 28,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/h13_private_authority_foundation.test.log"
+    },
+    {
+      "suite": "supabase/tests/messaging_durable_outbox.test.sql",
+      "exit_code": 0,
+      "assertions": 22,
+      "plan": 22,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/messaging_durable_outbox.test.log"
+    },
+    {
+      "suite": "supabase/tests/messaging_message_actions.test.sql",
+      "exit_code": 0,
+      "assertions": 38,
+      "plan": 38,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/messaging_message_actions.test.log"
+    },
+    {
+      "suite": "supabase/tests/messaging_privacy_controls.test.sql",
+      "exit_code": 0,
+      "assertions": 22,
+      "plan": 22,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/messaging_privacy_controls.test.log"
+    },
+    {
+      "suite": "supabase/tests/messaging_private_attachments.test.sql",
+      "exit_code": 0,
+      "assertions": 36,
+      "plan": 36,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/messaging_private_attachments.test.log"
+    },
+    {
+      "suite": "supabase/tests/messaging_private_presence.test.sql",
+      "exit_code": 0,
+      "assertions": 39,
+      "plan": 39,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/messaging_private_presence.test.log"
+    },
+    {
+      "suite": "supabase/tests/messaging_recipient_receipts.test.sql",
+      "exit_code": 0,
+      "assertions": 27,
+      "plan": 27,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/messaging_recipient_receipts.test.log"
+    },
+    {
+      "suite": "supabase/tests/messaging_role_access.test.sql",
+      "exit_code": 0,
+      "assertions": 56,
+      "plan": 56,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/messaging_role_access.test.log"
+    },
+    {
+      "suite": "supabase/tests/password_recovery.test.sql",
+      "exit_code": 0,
+      "assertions": 29,
+      "plan": 29,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/password_recovery.test.log"
+    },
+    {
+      "suite": "supabase/tests/phase01_profile_projection.test.sql",
+      "exit_code": 0,
+      "assertions": 38,
+      "plan": 38,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/phase01_profile_projection.test.log"
+    },
+    {
+      "suite": "supabase/tests/phase2_contract_regressions.test.sql",
+      "exit_code": 0,
+      "assertions": 9,
+      "plan": 9,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/phase2_contract_regressions.test.log"
+    },
+    {
+      "suite": "supabase/tests/phase3_profile_security.test.sql",
+      "exit_code": 0,
+      "assertions": 18,
+      "plan": 18,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/phase3_profile_security.test.log"
+    },
+    {
+      "suite": "supabase/tests/phase4_rls_authorization.test.sql",
+      "exit_code": 0,
+      "assertions": 53,
+      "plan": 53,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/phase4_rls_authorization.test.log"
+    },
+    {
+      "suite": "supabase/tests/phase5_storage_authorization.test.sql",
+      "exit_code": 0,
+      "assertions": 33,
+      "plan": 33,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/phase5_storage_authorization.test.log"
+    },
+    {
+      "suite": "supabase/tests/s1_registration.test.sql",
+      "exit_code": 0,
+      "assertions": 54,
+      "plan": 54,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/s1_registration.test.log"
+    },
+    {
+      "suite": "supabase/tests/s2_1_grading_foundation.test.sql",
+      "exit_code": 0,
+      "assertions": 48,
+      "plan": 48,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/s2_1_grading_foundation.test.log"
+    },
+    {
+      "suite": "supabase/tests/s2_2_grade_entry.test.sql",
+      "exit_code": 0,
+      "assertions": 92,
+      "plan": 92,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/s2_2_grade_entry.test.log"
+    },
+    {
+      "suite": "supabase/tests/s2_r1_authorization_repair.test.sql",
+      "exit_code": 0,
+      "assertions": 22,
+      "plan": 22,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/s2_r1_authorization_repair.test.log"
+    },
+    {
+      "suite": "supabase/tests/storage_hardening.test.sql",
+      "exit_code": 0,
+      "assertions": 12,
+      "plan": 12,
+      "status": "PASS",
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/source-identity-batch/sql-full/storage_hardening.test.log"
+    }
+  ],
+  "source_migrations": [
+    {
+      "path": "supabase/migrations/20261110062933_h13_private_authority_foundation.sql",
+      "sha256": "253cd0c8bac4a59ad6f8bc54f591c16fb1371825413349853b70a785fc6d89e1"
+    },
+    {
+      "path": "supabase/migrations/20261110064024_h13_inactive_source_catalogs.sql",
+      "sha256": "4e81402e9233d0f77f099f681640a0db33db2ad437d2e8c6b70544f9fed59843"
+    },
+    {
+      "path": "supabase/migrations/20261110065858_h13_nominal_rank_components.sql",
+      "sha256": "453cdfdf069373d3153b39029d819d089c4679875f1105851de1b887fe65bd60"
+    },
+    {
+      "path": "supabase/migrations/20261110073150_h13_nominal_title_dimensions.sql",
+      "sha256": "13007dcb7af9282d867763ab294fd31710f29b7124531c85ac0d37d3dfac3c1d"
+    },
+    {
+      "path": "supabase/migrations/20261110074255_h13_private_academic_ancestry.sql",
+      "sha256": "2e6d8d42aa26098448eebdc66f122b04be9a6635e5d59503ceed02457d848e23"
+    },
+    {
+      "path": "supabase/migrations/20261110120722_h13_authority_source_restrictions.sql",
+      "sha256": "5210392888f4b560a2f855ad90a703344182bc0fe62bcdc61dba81a8afba5ff2"
+    },
+    {
+      "path": "supabase/migrations/20261110121205_h13_authority_source_scope_identity.sql",
+      "sha256": "43f16e9a6982a2e7dc68f0bc5bd8e2a088a07390feeeb71282d619e3e7ec82c7"
+    }
+  ],
+  "replay_limit": "First 56 files clean-replayed over reconstructed platform; latest two applied transactionally in order to that isolated disposable database. No claim of a separate pristine 58-file full-stack replay.",
+  "backfill_and_concurrency": {
+    "database": "h13_source_contract_8ef7636558b1",
+    "database_removed": true,
+    "platform_dependencies": "Minimal real Auth-user/college PK fixtures; production private migrations unchanged",
+    "scenarios": [
+      {
+        "scenario": "ambiguous source backfill",
+        "status": "PASS",
+        "sqlstate": "23505",
+        "partial_schema_absent": true,
+        "fixture_transaction_rolled_back": true
+      },
+      {
+        "scenario": "different-college concurrent first revisions",
+        "observed_lock_wait": true,
+        "committed_revisions": 1,
+        "second_transaction_sqlstate": "23503",
+        "status": "PASS"
+      },
+      {
+        "scenario": "same-college concurrent revisions",
+        "observed_lock_wait": true,
+        "committed_revisions": 2,
+        "second_transaction_sqlstate": "success",
+        "status": "PASS"
+      }
+    ]
+  },
+  "platform_builds": [
+    {
+      "check": "web",
+      "command": [
+        "/home/axe/.local/opt/flutter/bin/flutter",
+        "build",
+        "web",
+        "--release"
+      ],
+      "exit_code": 0,
+      "seconds": 85.82,
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/notification-route-batch/platform/web.log"
+    },
+    {
+      "check": "android",
+      "command": [
+        "/home/axe/.local/opt/flutter/bin/flutter",
+        "build",
+        "apk",
+        "--debug"
+      ],
+      "exit_code": 0,
+      "seconds": 66.92,
+      "log": "/home/axe/Documents/Codex/2026-10-24/home-axe-documents-app-horus-env/outputs/horus-academic-authorization-2026-11-10/notification-route-batch/platform/android.log"
+    }
+  ]
+}

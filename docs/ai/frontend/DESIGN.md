@@ -2,6 +2,10 @@
 
 **Purpose:** Single specialized reference for HORUS visual changes within this AI instruction package. This is a **policy and acceptance guide**, not a license to replace verified approved artwork or to assert that unreviewed proposals are implemented.
 
+## Enforced design-token ownership
+
+**Mandatory:** Follow `RESOURCE_OWNERSHIP.md` before modifying any visual constant or creating a shared component. Update colors through the canonical theme/color definitions, not individual screens. The same single-owner rule covers typography/fonts, spacing, shape/radii, shadows, animation and icons. Reuse established shared widgets or keep unique behavior feature-local. All developer-authored user-visible text belongs in complete Slang source catalogs across every enabled locale; see `LOCALIZATION.md`.
+
 ## Design source precedence
 
 1. Latest explicitly owner-approved HORUS visual decisions and exact approved assets.

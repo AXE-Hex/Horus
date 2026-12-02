@@ -2,9 +2,11 @@ import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:horus/core/i18n/schedule_labels.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/models/profile_model.dart';
@@ -17,15 +19,40 @@ import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-class ScheduleBuilderScreen extends ConsumerStatefulWidget {
+class ScheduleBuilderScreen extends ConsumerWidget {
   const ScheduleBuilderScreen({super.key});
 
   @override
-  ConsumerState<ScheduleBuilderScreen> createState() =>
+  Widget build(BuildContext context, WidgetRef ref) {
+    final actor = ref.watch(authControllerProvider);
+    final scope = ref.watch(authenticatedUiScopeProvider);
+    if (!actor.isReady) {
+      return HorusPageScaffold(
+        applyPagePadding: false,
+        body: Column(
+          children: [
+            AppBar(
+              title: Text(t.academic.schedule_builder),
+              leading: BackButton(onPressed: context.backToHorus),
+            ),
+            const Expanded(child: Center(child: CircularProgressIndicator())),
+          ],
+        ),
+      );
+    }
+    return _ScheduleBuilderEditor(key: ValueKey(scope));
+  }
+}
+
+class _ScheduleBuilderEditor extends ConsumerStatefulWidget {
+  const _ScheduleBuilderEditor({super.key});
+
+  @override
+  ConsumerState<_ScheduleBuilderEditor> createState() =>
       _ScheduleBuilderScreenState();
 }
 
-class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
+class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
     with SingleTickerProviderStateMixin {
   late final TabController _tabs = TabController(length: 2, vsync: this);
   final _room = TextEditingController();
@@ -57,6 +84,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
   DateTime? _closesAt;
   bool _loading = true;
   bool _saving = false;
+  bool _savingWindow = false;
   String? _error;
 
   static const _days = [
@@ -380,6 +408,11 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
   }
 
   Future<void> _saveWindow() async {
+    if (_savingWindow || !ref.read(authControllerProvider).isReady) return;
+    final scope = ref.read(authenticatedUiScopeProvider);
+    bool isCurrent() =>
+        mounted && ref.read(authenticatedUiScopeProvider) == scope;
+
     final profile = _profile;
     final course = _course;
     if (_semesterId == null ||
@@ -394,6 +427,10 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
       );
       return;
     }
+    setState(() {
+      _savingWindow = true;
+      _error = null;
+    });
     try {
       final String? departmentScope;
       if (_isDean) {
@@ -415,7 +452,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
             opensAt: _opensAt!,
             closesAt: _closesAt!,
           );
-      if (!mounted) return;
+      if (!mounted || !isCurrent()) return;
       setState(() => _error = null);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -423,7 +460,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         ),
       );
     } catch (error) {
-      if (mounted) {
+      if (isCurrent()) {
         setState(
           () => _error = error is AppException
               ? error.message
@@ -433,6 +470,8 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
                     .the_registration_window_could_not_be_saved,
         );
       }
+    } finally {
+      if (isCurrent()) setState(() => _savingWindow = false);
     }
   }
 
@@ -556,7 +595,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
     final page = _loading
         ? const Center(child: CircularProgressIndicator())
         : _error != null && _semesterId == null
-        ? Center(child: Text(_error!, textAlign: TextAlign.center))
+        ? HorusErrorState(message: _error!, onRetry: _load)
         : NestedScrollView(
             headerSliverBuilder: (context, innerBoxIsScrolled) => [
               SliverAppBar(
@@ -564,7 +603,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
                 forceElevated: innerBoxIsScrolled,
                 leading: IconButton(
                   tooltip: t.shared.back,
-                  icon: const Icon(LucideIcons.arrowLeft),
+                  icon: const BackButtonIcon(),
                   onPressed: () => context.backToHorus(),
                 ),
                 title: Text(t.academic.schedule_builder),
@@ -592,9 +631,20 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
               ),
             ),
           );
+    final framedPage = _loading || (_error != null && _semesterId == null)
+        ? Column(
+            children: [
+              AppBar(
+                title: Text(t.academic.schedule_builder),
+                leading: BackButton(onPressed: context.backToHorus),
+              ),
+              Expanded(child: page),
+            ],
+          )
+        : page;
     return isGlass
-        ? GlassScaffold(body: page)
-        : HorusPageScaffold(applyPagePadding: false, body: page);
+        ? GlassScaffold(body: framedPage)
+        : HorusPageScaffold(applyPagePadding: false, body: framedPage);
   }
 
   Widget _builderTab(bool isGlass, Color fg) => ListView(
@@ -914,7 +964,17 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         onChanged: (_) => _refreshConflicts(),
       ),
       const SizedBox(height: 12),
-      if (_conflicts == null) const LinearProgressIndicator(),
+      if (_course != null && _groups.isEmpty)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 12),
+          child: Text(t.academic.no_groups),
+        )
+      else if (_conflicts == null &&
+          _course != null &&
+          _group != null &&
+          _semesterId != null &&
+          _professorId != null)
+        const LinearProgressIndicator(),
       if (_conflicts?.isNotEmpty == true) ...[
         for (final conflict in _conflicts!) _conflictCard(conflict),
       ] else if (_conflicts?.isEmpty == true)
@@ -946,6 +1006,17 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
       for (final slot in _schedule) _scheduleCard(slot, isGlass),
     ],
   );
+
+  String _registrationDateTimeLabel(DateTime value) {
+    final locale = MaterialLocalizations.of(context);
+    final localTime = value.toLocal();
+    final date = locale.formatShortDate(localTime);
+    final time = locale.formatTimeOfDay(
+      TimeOfDay.fromDateTime(localTime),
+      alwaysUse24HourFormat: MediaQuery.alwaysUse24HourFormatOf(context),
+    );
+    return '$date $time';
+  }
 
   Widget _accessTab(bool isGlass, Color fg) => ListView(
     padding: const EdgeInsets.all(16),
@@ -993,28 +1064,35 @@ class _ScheduleBuilderScreenState extends ConsumerState<ScheduleBuilderScreen>
         ),
       ),
       OutlinedButton.icon(
-        onPressed: () => _chooseDateTime(true),
+        onPressed: _savingWindow ? null : () => _chooseDateTime(true),
         icon: const Icon(LucideIcons.clock),
         label: Text(
           _opensAt == null
               ? t.ui.schedule_builder.choose_opening_time
-              : t.ui.formats.opens_at(value: (_opensAt!.toLocal()).toString()),
+              : t.ui.formats.opens_at(
+                  value: _registrationDateTimeLabel(_opensAt!),
+                ),
         ),
       ),
       OutlinedButton.icon(
-        onPressed: () => _chooseDateTime(false),
+        onPressed: _savingWindow ? null : () => _chooseDateTime(false),
         icon: const Icon(LucideIcons.clock),
         label: Text(
           _closesAt == null
               ? t.ui.schedule_builder.choose_closing_time
               : t.ui.formats.closes_at(
-                  value: (_closesAt!.toLocal()).toString(),
+                  value: _registrationDateTimeLabel(_closesAt!),
                 ),
         ),
       ),
       FilledButton.icon(
-        onPressed: _saveWindow,
-        icon: const Icon(LucideIcons.save),
+        onPressed: _savingWindow ? null : _saveWindow,
+        icon: _savingWindow
+            ? const SizedBox.square(
+                dimension: 16,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : const Icon(LucideIcons.save),
         label: Text(t.ui.schedule_builder.save_registration_window),
       ),
       const SizedBox(height: 24),

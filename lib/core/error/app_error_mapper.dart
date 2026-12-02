@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:http/http.dart' as http;
 import 'package:horus/core/i18n/strings.g.dart';
 
 import 'app_exception.dart';
@@ -10,7 +11,9 @@ abstract final class AppErrorMapper {
   static AppException map(Object error) {
     if (error is AppException) return error;
 
-    if (error is SocketException || error is TimeoutException) {
+    if (error is SocketException ||
+        error is TimeoutException ||
+        error is http.ClientException) {
       return MappedAppException(
         kind: AppErrorKind.network,
         code: 'NET-CONNECTION',
@@ -42,6 +45,10 @@ abstract final class AppErrorMapper {
 
     if (error is PostgrestException) {
       final code = error.code ?? '';
+      // maybeSingle failures in the current SDK can carry the HTTP status.
+      if (code.length == 3 && int.tryParse(code) != null) {
+        return _fromStatus(code, 'DB', error);
+      }
       if (code == '42501') {
         return _mapped(AppErrorKind.forbidden, 'DB-DENIED', error);
       }

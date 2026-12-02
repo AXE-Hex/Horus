@@ -14,9 +14,14 @@ import 'package:horus/core/theme/app_theme.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/providers/student_grades_provider.dart';
 import 'package:horus/features/academic/presentation/screens/academic_progress_screen.dart';
+import 'package:horus/features/academic/presentation/screens/grades_screen.dart';
 import 'package:horus/features/academic/presentation/screens/transcript_screen.dart';
 
-GradeRecord _record(String semester, {bool unknown = false}) => GradeRecord(
+GradeRecord _record(
+  String semester, {
+  bool unknown = false,
+  String letter = 'A',
+}) => GradeRecord(
   id: semester,
   studentId: 'visual-fixture',
   courseId: semester,
@@ -24,7 +29,7 @@ GradeRecord _record(String semester, {bool unknown = false}) => GradeRecord(
   isPublished: true,
   createdAt: DateTime.utc(2026),
   updatedAt: DateTime.utc(2026),
-  gradeLetter: unknown ? null : 'A',
+  gradeLetter: unknown ? null : letter,
   gpaPoints: unknown ? null : 4,
   course: GradeCourseSummary(
     code: semester == '2026-Fall' ? 'KNOWN' : 'UNKNOWN',
@@ -96,6 +101,31 @@ void main() {
       await (FontLoader(family)..addFont(rootBundle.load(asset))).load();
     }
   });
+  for (final screen in [const GradesScreen(), const TranscriptScreen()]) {
+    testWidgets('${screen.runtimeType} keeps the grade symbol order in RTL', (
+      tester,
+    ) async {
+      await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.ar));
+      tester.view.physicalSize = const Size(390, 1000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        _host(
+          screen: screen,
+          load: () async => [_record('2026-Fall', letter: 'B+')],
+          scale: 2,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final grade = find.text('B+');
+      expect(Directionality.of(tester.element(grade)), TextDirection.rtl);
+      expect(tester.widget<Text>(grade).textDirection, TextDirection.ltr);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   for (final (width, locale, scale, dark) in [
     (320.0, AppLocale.ar, 2.0, true),
     (390.0, AppLocale.en, 1.0, false),

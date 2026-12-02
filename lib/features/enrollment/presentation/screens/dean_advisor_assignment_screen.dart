@@ -1,7 +1,9 @@
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:horus/features/enrollment/data/repositories/advisor_repository.dart';
@@ -26,9 +28,11 @@ class _DeanAdvisorAssignmentScreenState
     extends ConsumerState<DeanAdvisorAssignmentScreen> {
   String _searchQuery = '';
   bool _onlyUnassigned = false;
+  final _pendingAssignments = <(AuthenticatedUiScope, String)>{};
 
   @override
   Widget build(BuildContext context) {
+    ref.watch(authenticatedUiScopeProvider);
     final auth = ref.watch(authControllerProvider);
     final collegeId = auth.profile?.collegeId ?? '';
 
@@ -40,6 +44,7 @@ class _DeanAdvisorAssignmentScreenState
       slivers: [
         SliverAppBar(
           pinned: true,
+          leading: BackButton(onPressed: () => context.backToHorus()),
           title: Text(t.enrollment.advisor_assignment),
           centerTitle: true,
         ),
@@ -146,14 +151,24 @@ class _DeanAdvisorAssignmentScreenState
     AdvisorStudent student,
     List<AdvisorInfo> advisors,
   ) {
+    final scope = ref.read(authenticatedUiScopeProvider);
+    final auth = ref.read(authControllerProvider);
+    final collegeId = auth.profile?.collegeId ?? '';
+    bool ownsAction() =>
+        mounted &&
+        context.mounted &&
+        ref.read(authControllerProvider).isReady &&
+        ref.read(authenticatedUiScopeProvider) == scope;
     final studentId = student.id;
     final studentName = student.fullName;
     final studentIdNum = student.studentNumber ?? '';
     final currentAdvisorId = student.advisorId;
 
-    final currentAdvisor = advisors
-        .where((a) => a.id == currentAdvisorId)
-        .firstOrNull;
+    final currentAdvisorIsListed = advisors.any(
+      (a) => a.id == currentAdvisorId,
+    );
+    final assignment = (scope, studentId);
+    final saving = _pendingAssignments.contains(assignment);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -196,10 +211,10 @@ class _DeanAdvisorAssignmentScreenState
                 ),
 
                 HorusStatusChip(
-                  label: currentAdvisor != null
+                  label: currentAdvisorId != null
                       ? t.enrollment.assigned
                       : t.enrollment.unassigned,
-                  kind: currentAdvisor != null
+                  kind: currentAdvisorId != null
                       ? HorusStatusKind.success
                       : HorusStatusKind.warning,
                 ),
@@ -210,7 +225,9 @@ class _DeanAdvisorAssignmentScreenState
             const SizedBox(height: 12),
 
             DropdownButtonFormField<String?>(
+              key: ValueKey((assignment, currentAdvisorId, saving)),
               initialValue: currentAdvisorId,
+              isExpanded: true,
               decoration: InputDecoration(
                 labelText: t.enrollment.academic_advisor,
               ),
@@ -219,6 +236,12 @@ class _DeanAdvisorAssignmentScreenState
                   value: null,
                   child: Text(t.enrollment.no_advisor),
                 ),
+                if (currentAdvisorId != null && !currentAdvisorIsListed)
+                  DropdownMenuItem<String?>(
+                    value: currentAdvisorId,
+                    enabled: false,
+                    child: Text(t.course_workspace.not_available),
+                  ),
                 ...advisors.map(
                   (a) => DropdownMenuItem<String?>(
                     value: a.id,
@@ -226,25 +249,50 @@ class _DeanAdvisorAssignmentScreenState
                   ),
                 ),
               ],
-              onChanged: (newAdvisorId) async {
-                final repo = ref.read(advisorRepositoryProvider);
-                if (newAdvisorId == null) {
-                  await repo.removeAdvisorFromStudent(studentId);
-                } else {
-                  await repo.assignAdvisorToStudent(
-                    studentId: studentId,
-                    advisorId: newAdvisorId,
-                  );
-                }
-
-                ref.invalidate(collegeStudentsProvider);
-                if (!context.mounted) return;
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    content: Text(t.enrollment.advisor_updated_successfully),
-                  ),
-                );
-              },
+              onChanged: !auth.isReady || saving
+                  ? null
+                  : (newAdvisorId) async {
+                      if (!ownsAction() ||
+                          newAdvisorId == currentAdvisorId ||
+                          !_pendingAssignments.add(assignment)) {
+                        return;
+                      }
+                      setState(() {});
+                      final repo = ref.read(advisorRepositoryProvider);
+                      try {
+                        if (newAdvisorId == null) {
+                          await repo.removeAdvisorFromStudent(studentId);
+                        } else {
+                          await repo.assignAdvisorToStudent(
+                            studentId: studentId,
+                            advisorId: newAdvisorId,
+                          );
+                        }
+                        if (!context.mounted || !ownsAction()) return;
+                        ref.invalidate(collegeStudentsProvider(collegeId));
+                        ref.invalidate(
+                          unassignedStudentsCountProvider(collegeId),
+                        );
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              t.enrollment.advisor_updated_successfully,
+                            ),
+                          ),
+                        );
+                      } catch (_) {
+                        if (!context.mounted || !ownsAction()) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text(t.academic.error)),
+                        );
+                      } finally {
+                        if (mounted) {
+                          setState(
+                            () => _pendingAssignments.remove(assignment),
+                          );
+                        }
+                      }
+                    },
             ),
           ],
         ),

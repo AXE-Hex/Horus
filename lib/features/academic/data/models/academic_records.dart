@@ -202,6 +202,42 @@ class AttendanceRecord {
   }
 }
 
+class AttendanceSessionRecord {
+  const AttendanceSessionRecord({
+    required this.id,
+    required this.date,
+    required this.status,
+    required this.startTime,
+    required this.endTime,
+    this.courseCode,
+    this.courseName,
+    this.courseNameAr,
+  });
+
+  final String id;
+  final DateTime date;
+  final AttendanceStatus status;
+  final String startTime;
+  final String endTime;
+  final String? courseCode;
+  final String? courseName;
+  final String? courseNameAr;
+
+  factory AttendanceSessionRecord.fromJson(Map<String, dynamic> json) {
+    final row = DbRow(json, context: 'attendance session');
+    return AttendanceSessionRecord(
+      id: row.requiredString('id'),
+      date: row.requiredDateTime('occurrence_date'),
+      status: AttendanceStatusX.fromDatabase(row.requiredString('status')),
+      startTime: row.requiredString('start_time'),
+      endTime: row.requiredString('end_time'),
+      courseCode: row.optionalString('course_code'),
+      courseName: row.optionalString('course_name_en'),
+      courseNameAr: row.optionalString('course_name_ar'),
+    );
+  }
+}
+
 class AttendanceSubmission {
   const AttendanceSubmission({
     required this.studentId,
@@ -339,6 +375,8 @@ class ActionPlanItemRecord {
     this.gradeLetter,
     this.notes,
     this.courseName,
+    this.courseNameAr,
+    this.advisorNoteRevision,
   });
 
   final String id;
@@ -352,6 +390,8 @@ class ActionPlanItemRecord {
   final String? gradeLetter;
   final String? notes;
   final String? courseName;
+  final String? courseNameAr;
+  final int? advisorNoteRevision;
 
   factory ActionPlanItemRecord.fromJson(Map<String, dynamic> json) {
     final row = DbRow(json, context: 'action_plan_items');
@@ -372,6 +412,8 @@ class ActionPlanItemRecord {
       gradeLetter: row.optionalString('grade_letter'),
       notes: row.optionalString('notes'),
       courseName: course?.optionalString('name_en'),
+      courseNameAr: course?.optionalString('name_ar'),
+      advisorNoteRevision: row.optionalInt('advisor_note_revision'),
     );
   }
 }

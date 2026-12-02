@@ -63,7 +63,10 @@ class _CommentItem extends StatelessWidget {
                   left: AppSpacing.xs,
                 ),
                 child: Text(
-                  timeago.format(comment.createdAt),
+                  formatRelativeTime(
+                    comment.createdAt,
+                    languageCode: t.$meta.locale.languageCode,
+                  ),
                   style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     fontSize: 10,
                     color: AppColors.neutral500,

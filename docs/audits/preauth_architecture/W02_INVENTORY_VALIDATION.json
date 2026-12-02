@@ -1,0 +1,34 @@
+{
+  "unique_repository_paths": 3760,
+  "active_first_party_inspection_scope": 812,
+  "classifications": {
+    "SENSITIVE_CONFIGURATION_REVIEW": 1,
+    "FIRST_PARTY_SOURCE_OR_CONFIG": 769,
+    "GENERATED_SOURCE": 23,
+    "ENGINEERING_DOCUMENTATION": 42,
+    "GOVERNANCE_DOCUMENT": 1,
+    "REFERENCE_SNAPSHOT_DOCUMENTATION": 2709,
+    "ASSET_REVIEW": 196,
+    "VENDOR_BINARY": 1,
+    "VENDOR_SCRIPT": 2,
+    "LOCAL_MACHINE_CONFIGURATION": 1,
+    "MISSING_TRACKED_REVIEW": 1,
+    "AUDIT_EVIDENCE": 13,
+    "PRIVATE_RUNTIME_LOG": 1
+  },
+  "all_tracked_and_nonignored_untracked_paths_accounted_for": true,
+  "unknown_active_paths": 0,
+  "ignored_first_party_sources": 0,
+  "ignored_exclusion_counts": {
+    "GENERATED_OR_TOOL_OUTPUT": 6520,
+    "SENSITIVE_CONFIGURATION_REVIEW": 1,
+    "GENERATED_SOURCE": 6,
+    "VENDOR_BINARY": 1,
+    "VENDOR_SCRIPT": 2,
+    "LOCAL_MACHINE_CONFIGURATION": 1,
+    "PRIVATE_RUNTIME_LOG": 1
+  },
+  "rule_groups": 16,
+  "rule_links": 1288,
+  "scope_is_not_implementation_verification": true
+}

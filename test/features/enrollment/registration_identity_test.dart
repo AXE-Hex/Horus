@@ -10,6 +10,7 @@ import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
 import 'package:horus/features/enrollment/data/repositories/registration_repository.dart';
+import 'package:horus/features/enrollment/presentation/providers/registration_preview_provider.dart';
 import 'package:horus/features/enrollment/presentation/screens/registration_screen.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -46,6 +47,7 @@ class _Identity extends AuthController {
 class _RegistrationHarness {
   final identity = _Identity();
   String college = 'college-a';
+  String term = 'term';
   var loaded = Completer<void>();
   int courseRequests = 0;
   int statusRequests = 0;
@@ -83,7 +85,7 @@ class _RegistrationHarness {
       ],
       'courses' => scheduledCourses ?? _courses(college),
       'get_my_registration_status' => {
-        'semester_id': 'term',
+        'semester_id': term,
         'server_now': '2026-01-01T00:00:00Z',
         'status': 'unconfigured',
       },
@@ -131,10 +133,10 @@ class _RegistrationHarness {
           overrides: [
             authControllerProvider.overrideWith(() => identity),
             currentSemesterProvider.overrideWith(
-              (ref) async => const AcademicSemester(
-                id: 'term',
-                code: 'TERM',
-                nameEn: 'Term',
+              (ref) async => AcademicSemester(
+                id: term,
+                code: term.toUpperCase(),
+                nameEn: term,
               ),
             ),
             registrationRepositoryProvider.overrideWithValue(
@@ -145,10 +147,14 @@ class _RegistrationHarness {
         ),
       ),
     );
+    await tester.pump();
   }
 
   Future<void> settle(WidgetTester tester) async {
-    await tester.runAsync(() => loaded.future);
+    await tester.pump();
+    await tester.runAsync(
+      () => loaded.future.timeout(const Duration(seconds: 5)),
+    );
     await tester.pumpAndSettle();
   }
 
@@ -166,6 +172,66 @@ class _RegistrationHarness {
 }
 
 void main() {
+  testWidgets(
+    'a semester change discards the previous registration selection',
+    (tester) async {
+      final harness = _RegistrationHarness();
+      await harness.open(tester);
+      await harness.settle(tester);
+      await tester.tap(find.byType(CheckboxListTile).first);
+      await tester.pumpAndSettle();
+      expect(harness.selected(tester), isTrue);
+
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(RegistrationScreen)),
+      );
+      harness.loaded = Completer<void>();
+      harness.term = 'next-term';
+      container.invalidate(currentSemesterProvider);
+      await tester.pump();
+      await harness.settle(tester);
+      expect(harness.selected(tester), isFalse);
+      expect(harness.courseRequests, 2);
+      expect(tester.takeException(), isNull);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
+  testWidgets('opening registration requests the initial policy only once', (
+    tester,
+  ) async {
+    final harness = _RegistrationHarness();
+    await harness.open(tester);
+    await harness.settle(tester);
+    expect(find.byType(CheckboxListTile), findsOneWidget);
+    expect(harness.statusRequests, 1);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('rapid course selection validates only the final selection', (
+    tester,
+  ) async {
+    final harness = _RegistrationHarness();
+    harness.scheduledCourses = [
+      ...harness._courses('one'),
+      ...harness._courses('two'),
+    ];
+    await harness.open(tester);
+    await harness.settle(tester);
+    final before = harness.statusRequests;
+    final tiles = find.byType(CheckboxListTile);
+    await tester.tap(tiles.first);
+    await tester.pump();
+    expect(tester.widget<CheckboxListTile>(tiles.first).value, isTrue);
+    await tester.tap(tiles.last);
+    await tester.pump();
+    expect(tester.widget<CheckboxListTile>(tiles.last).value, isTrue);
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.pumpAndSettle();
+    expect(harness.statusRequests - before, 1);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   for (final priorityApplies in [false, true]) {
     testWidgets(
       'registration countdown respects server priority policy ($priorityApplies)',
@@ -430,10 +496,10 @@ void main() {
         await harness.open(tester);
         await harness.settle(tester);
         await tester.tap(find.byType(CheckboxListTile).first);
-        await tester.pump();
+        await tester.pump(RegistrationPreviewController.selectionDebounce);
         await tester.runAsync(() => oldStarted.future);
         await tester.tap(find.byType(CheckboxListTile).last);
-        await tester.pump();
+        await tester.pump(RegistrationPreviewController.selectionDebounce);
         await tester.runAsync(() => latestReturned.future);
         await tester.pumpAndSettle();
         final currentCredits = find.text(

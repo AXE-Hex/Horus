@@ -111,7 +111,7 @@ class UniversityHomeScreen extends ConsumerWidget {
           Icons.analytics_outlined,
           [
             _UniversityEntry(
-              strings.academic.transcript_title,
+              strings.transcript.title,
               '/transcript',
               Icons.receipt_long_outlined,
             ),
@@ -309,6 +309,7 @@ class _UniversityWorkspace extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
+      final servicesInSidebar = DashboardNavigationScope.inSidebarOf(context);
       final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
       final padding = EdgeInsets.symmetric(
         horizontal: constraints.maxWidth < 600 ? 12 : 20,
@@ -328,13 +329,14 @@ class _UniversityWorkspace extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            HorusFeatureBanner(
-              title: t.glass_ui.my_workspace,
-              subtitle: t.navigation.workspaceIntro,
-            ),
+            if (servicesInSidebar)
+              HorusFeatureBanner(
+                title: t.glass_ui.my_workspace,
+                subtitle: t.navigation.workspaceIntro,
+              ),
             if (showTodaySummary) const WorkspaceTodaySummary(),
-            const SizedBox(height: AppSpacing.xl),
-            if (!DashboardNavigationScope.inSidebarOf(context))
+            if (!servicesInSidebar) ...[
+              if (showTodaySummary) const SizedBox(height: AppSpacing.xl),
               Wrap(
                 spacing: AppSpacing.xl,
                 runSpacing: AppSpacing.xxl,
@@ -349,6 +351,7 @@ class _UniversityWorkspace extends StatelessWidget {
                     ),
                 ],
               ),
+            ],
           ],
         ),
       );

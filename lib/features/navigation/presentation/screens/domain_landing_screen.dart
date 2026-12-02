@@ -163,6 +163,11 @@ class ProfileMoreLandingScreen extends ConsumerWidget {
   List<_LandingSection> _moreSections(Translations strings) => [
     _LandingSection(strings.navigation.profile_identity, [
       _LandingEntry(
+        strings.access.title,
+        '/my-access',
+        Icons.verified_user_outlined,
+      ),
+      _LandingEntry(
         strings.navigation.view_profile,
         '/profile',
         Icons.person_outline,

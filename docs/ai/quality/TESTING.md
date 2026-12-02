@@ -118,3 +118,14 @@ Do not edit CI to silence a failing check. Record **not configured**, **not exec
 ## Definition of verified completion (for any authorized change)
 
 The scope is satisfied with relevant current-source evidence; backend security, role and tenant boundaries are preserved; appropriate format/analyzer/tests and device/build checks passed; actual commands and outcomes are recorded; no unrelated diff or secret exposure remains; and skipped/blocked work is clearly disclosed. Do not mark a feature verified based only on a documentation update, compilation, or a historical test count.
+
+## Additional quality gates for security, reliability and visual correctness
+
+Apply the *relevant* additional policies, not every tool to every trivial change:
+
+- Security-sensitive flows: `../security/SECURE_DEVELOPMENT.md` (STRIDE threat modeling, OWASP ASVS/MASVS mapping, SAST/secrets/dependency/license gates, privacy and negative access tests).
+- Messaging/offline/background flows: `../reliability/OFFLINE_SYNC_NOTIFICATIONS.md` (durable outbox, idempotency, account isolation, reconnect and push delivery tests).
+- Operational and release-impacting flows: `../operations/RELIABILITY_OBSERVABILITY_RECOVERY.md` (crash/telemetry, explicit SLO and budget decisions, safe backup restore, compatibility and rollback).
+- Shared UI, accessibility or responsive changes: `VISUAL_REGRESSION_ACCESSIBILITY.md` (approved screenshot baselines, visual regression, WCAG 2.2 AA-oriented checks and actual assistive-technology limits).
+
+Security or recovery policy gaps must be reported as `PENDING_DECISION`, `NOT_CONFIGURED`, `NOT_RUN`, or `BLOCKED` as appropriate. A new documentation rule is not proof the corresponding control, integration, CI job or real-device test is operating.

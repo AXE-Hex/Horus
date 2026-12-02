@@ -10,6 +10,21 @@ import 'package:horus/features/students/presentation/themes/digital_id_theme_cat
 void main() {
   tearDown(() async => LocaleSettings.setLocale(AppLocale.en));
 
+  test(
+    'Chinese academic credit labels consistently describe course units',
+    () async {
+      await LocaleSettings.setLocale(AppLocale.zh);
+      expect([
+        t.grades.credits,
+        t.academic.credits,
+        t.academic.credits_1,
+        t.enrollment.credits,
+        t.students.credits,
+        t.students.credits_label,
+      ], everyElement('学分'));
+    },
+  );
+
   for (final scenario in [
     (AppLocale.en, 'Return to Horus', TextDirection.ltr),
     (AppLocale.ar, 'العودة إلى حورس', TextDirection.rtl),

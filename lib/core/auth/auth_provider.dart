@@ -39,13 +39,13 @@ class AuthState {
   final String? error;
   final Set<String> permissionCodes;
 
-  const AuthState({
+  AuthState({
     this.user,
     this.profile,
     this.isLoading = false,
     this.error,
-    this.permissionCodes = const {},
-  });
+    Set<String> permissionCodes = const {},
+  }) : permissionCodes = Set.unmodifiable(permissionCodes);
 
   bool get isAuthenticated => user != null;
   AuthPhase get phase {
@@ -192,7 +192,7 @@ class AuthController extends _$AuthController {
         _profileLoadUserId = null;
         _roleExpiryTimer?.cancel();
         _unsubscribeFromProfile();
-        state = const AuthState();
+        state = AuthState();
       } else if ((event == AuthChangeEvent.tokenRefreshed ||
               event == AuthChangeEvent.userUpdated) &&
           session?.user != null) {
@@ -205,11 +205,11 @@ class AuthController extends _$AuthController {
 
   Future<void> signIn(String email, String password) async {
     if (!isUniversityEmail(email)) {
-      state = const AuthState(error: 'invalid_university_email');
+      state = AuthState(error: 'invalid_university_email');
       return;
     }
     // Never leave a prior account's identity or grants usable during sign-in.
-    state = const AuthState(isLoading: true);
+    state = AuthState(isLoading: true);
 
     try {
       final response = await _client.auth.signInWithPassword(
@@ -219,12 +219,12 @@ class AuthController extends _$AuthController {
       if (response.user != null && response.session != null) {
         await _loadProfile(response.user!);
       } else {
-        state = const AuthState(error: 'session_missing');
+        state = AuthState(error: 'session_missing');
       }
     } on AuthException catch (error) {
       state = AuthState(error: signInFailureCode(error.code, error.statusCode));
     } on TimeoutException {
-      state = const AuthState(error: 'network_error');
+      state = AuthState(error: 'network_error');
     } catch (error) {
       state = AuthState(error: _authFailureCode(error));
     }
@@ -238,10 +238,10 @@ class AuthController extends _$AuthController {
   }) async {
     final normalizedEmail = normalizeUniversityEmail(email);
     if (!isUniversityEmail(normalizedEmail)) {
-      state = const AuthState(error: 'invalid_university_email');
+      state = AuthState(error: 'invalid_university_email');
       return;
     }
-    state = const AuthState(isLoading: true);
+    state = AuthState(isLoading: true);
     try {
       final response = await _client.auth.signUp(
         email: normalizedEmail,
@@ -251,7 +251,7 @@ class AuthController extends _$AuthController {
       if (response.user != null && response.session != null) {
         await _loadProfile(response.user!);
       } else {
-        state = const AuthState(error: 'confirmation_required');
+        state = AuthState(error: 'confirmation_required');
       }
     } catch (error) {
       state = AuthState(
@@ -267,13 +267,13 @@ class AuthController extends _$AuthController {
     _profileLoadUserId = null;
     _roleExpiryTimer?.cancel();
     _unsubscribeFromProfile();
-    state = const AuthState();
+    state = AuthState();
     try {
       await _client.auth.signOut();
     } catch (_) {
       // GoTrue clears the local session before attempting remote revocation.
       // Keep the UI signed out if that remote request fails.
-      state = const AuthState(error: 'sign_out_failed');
+      state = AuthState(error: 'sign_out_failed');
     }
   }
 
@@ -495,7 +495,7 @@ class AuthController extends _$AuthController {
       _loadGeneration++;
       _roleExpiryTimer?.cancel();
       _unsubscribeFromProfile();
-      state = const AuthState();
+      state = AuthState();
       return;
     }
     _roleExpiryTimer?.cancel();

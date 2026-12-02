@@ -1,3 +1,12 @@
+import 'package:horus/features/messaging/domain/chat_message_limits.dart';
+import 'chat_attachment_menu.dart';
+import 'chat_image_editor.dart';
+import 'chat_participant_picker.dart';
+import 'chat_poll_composer.dart';
+import 'chat_event_preview.dart';
+import 'chat_emoji_picker.dart';
+import 'package:horus/shared/widgets/horus_coming_soon.dart';
+import 'package:horus/core/theme/app_spacing.dart';
 import '../providers/chat_privacy_provider.dart';
 import 'dart:typed_data';
 import 'dart:async';
@@ -12,8 +21,42 @@ import '../../data/repositories/chat_media_repository.dart';
 import '../../data/services/chat_local_media_file.dart';
 import '../providers/chat_media_provider.dart';
 import '../providers/chat_outbox_provider.dart';
-import 'chat_voice_recorder.dart';
 import 'chat_binary_player.dart';
+
+Future<List<XFile>> _pickChatMedia(int kind) async {
+  if (kind == 0) {
+    return ImagePicker().pickMultipleMedia(
+      maxWidth: 1920,
+      maxHeight: 1920,
+      imageQuality: 85,
+    );
+  }
+  if (kind == 3) {
+    final photo = await ImagePicker().pickImage(
+      source: ImageSource.camera,
+      maxWidth: 1920,
+      maxHeight: 1920,
+      imageQuality: 85,
+    );
+    return photo == null ? [] : [photo];
+  }
+  return openFiles(
+    acceptedTypeGroups: [
+      XTypeGroup(
+        label: kind == 1
+            ? t.messaging.media.documents
+            : t.messaging.media.audio,
+        extensions: kind == 1
+            ? ['pdf', 'txt', 'docx', 'pptx', 'xlsx']
+            : ['mp3', 'ogg', 'wav'],
+      ),
+    ],
+  );
+}
+
+/// External picker seam; native integration tests replace only the OS dialog.
+final chatAttachmentPickerProvider =
+    Provider<Future<List<XFile>> Function(int)>((ref) => _pickChatMedia);
 
 class ChatMediaComposerButton extends ConsumerWidget {
   const ChatMediaComposerButton({super.key, required this.conversationId});
@@ -21,32 +64,116 @@ class ChatMediaComposerButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final actor = ref.watch(authControllerProvider);
-    if (ref.watch(chatMediaSupportedProvider).asData?.value != true) {
+    if (!actor.isReady ||
+        !actor.hasPermission(RolePermission.accessMessaging)) {
       return const SizedBox.shrink();
     }
-    return IconButton(
-      tooltip: t.messaging.media.attach,
-      icon: const Icon(Icons.add_circle_outline),
-      onPressed: () {
-        if (!actor.isReady ||
-            !identical(ref.read(authControllerProvider), actor)) {
+    final support = ref.watch(chatMediaSupportedProvider);
+    if (support.asData?.value != true) {
+      return IconButton(
+        tooltip: support.isLoading ? t.shared.loading : t.shared.retry,
+        icon: const Icon(Icons.add_circle_outline),
+        onPressed: support.isLoading
+            ? null
+            : () => ref.invalidate(chatMediaSupportedProvider),
+      );
+    }
+    return ChatAttachmentMenu(
+      onSelected: (action) async {
+        if (!chatAuthorizationMatches(
+          ref.read(authControllerProvider),
+          actor,
+        )) {
           return;
         }
-        showModalBottomSheet<void>(
-          context: context,
-          useSafeArea: true,
-          isScrollControlled: true,
-          constraints: const BoxConstraints(maxWidth: 720),
-          builder: (_) =>
-              _MediaComposer(actor: actor, conversationId: conversationId),
-        );
+        final kind = switch (action) {
+          ChatAttachmentAction.media => 0,
+          ChatAttachmentAction.document => 1,
+          ChatAttachmentAction.audio => 2,
+          ChatAttachmentAction.camera => 3,
+          _ => null,
+        };
+        if (kind != null) {
+          try {
+            final files = await ref.read(chatAttachmentPickerProvider)(kind);
+            if (files.isEmpty ||
+                !context.mounted ||
+                !await awaitChatAuthorization(ref, actor)) {
+              return;
+            }
+            if (!context.mounted) return;
+            await showDialog<void>(
+              context: context,
+              useRootNavigator: true,
+              useSafeArea: false,
+              builder: (_) => Dialog.fullscreen(
+                child: _MediaComposer(
+                  actor: actor,
+                  conversationId: conversationId,
+                  initialFiles: files,
+                ),
+              ),
+            );
+          } catch (_) {
+            if (context.mounted &&
+                chatAuthorizationMatches(
+                  ref.read(authControllerProvider),
+                  actor,
+                )) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text(
+                    kind == 3
+                        ? t.messaging.media.camera_unavailable
+                        : t.messaging.media.selection_error,
+                  ),
+                ),
+              );
+            }
+          }
+          return;
+        }
+        if (action == ChatAttachmentAction.contact) {
+          final selected = await Navigator.of(context).push<Set<String>>(
+            MaterialPageRoute(
+              builder: (_) =>
+                  ChatParticipantPicker(title: t.messaging.media.contact),
+            ),
+          );
+          if (context.mounted &&
+              selected != null &&
+              chatAuthorizationMatches(
+                ref.read(authControllerProvider),
+                actor,
+              )) {
+            await showHorusComingSoon(
+              context,
+              feature: t.messaging.media.contact,
+            );
+          }
+        } else if (action == ChatAttachmentAction.poll) {
+          await Navigator.of(context).push<void>(
+            MaterialPageRoute(builder: (_) => const ChatPollComposer()),
+          );
+        } else if (action == ChatAttachmentAction.event) {
+          await Navigator.of(context).push<void>(
+            MaterialPageRoute(builder: (_) => const ChatEventPreview()),
+          );
+        } else {
+          await showChatEmojiPanel(context, initialTab: 2);
+        }
       },
     );
   }
 }
 
 class _MediaComposer extends ConsumerStatefulWidget {
-  const _MediaComposer({required this.actor, required this.conversationId});
+  const _MediaComposer({
+    required this.actor,
+    required this.conversationId,
+    this.initialFiles = const [],
+  });
+  final List<XFile> initialFiles;
   final AuthState actor;
   final String conversationId;
   @override
@@ -61,9 +188,18 @@ class _MediaComposerState extends ConsumerState<_MediaComposer> {
   bool _failed = false;
   bool _queued = false;
   String? _activePreview;
+  int _previewIndex = 0;
   bool get _current =>
       mounted &&
       chatAuthorizationMatches(ref.read(authControllerProvider), widget.actor);
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) unawaited(_prepareFiles(widget.initialFiles));
+    });
+  }
+
   @override
   void dispose() {
     _caption.dispose();
@@ -85,71 +221,32 @@ class _MediaComposerState extends ConsumerState<_MediaComposer> {
   }
 
   Future<void> _select(int kind) async {
+    if (_busy || !_current) return;
+    try {
+      final files = await ref.read(chatAttachmentPickerProvider)(kind);
+      if (_current) await _prepareFiles(files);
+    } catch (_) {
+      if (_current) setState(() => _failed = true);
+    }
+  }
+
+  Future<void> _prepareFiles(List<XFile> files) async {
+    if (!_current || files.isEmpty) return;
     setState(() {
       _busy = true;
       _failed = false;
     });
-    ChatLocalMediaHandle? recording;
-    var recordingAdopted = false;
     try {
-      List<XFile> files;
-      if (kind == 0) {
-        files = await ImagePicker().pickMultiImage(
-          maxWidth: 1920,
-          maxHeight: 1920,
-          imageQuality: 85,
-        );
-      } else if (kind == 1) {
-        final file = await ImagePicker().pickVideo(source: ImageSource.gallery);
-        files = file == null ? [] : [file];
-      } else if (kind == 2) {
-        files = await openFiles(
-          acceptedTypeGroups: [
-            XTypeGroup(
-              label: t.messaging.media.files,
-              extensions: [
-                'jpg',
-                'jpeg',
-                'png',
-                'webp',
-                'mp4',
-                'webm',
-                'mp3',
-                'ogg',
-                'wav',
-                'pdf',
-                'txt',
-                'docx',
-                'pptx',
-                'xlsx',
-              ],
-            ),
-          ],
-        );
-      } else {
-        recording = await showDialog<ChatLocalMediaHandle>(
-          context: context,
-          builder: (_) => ChatVoiceRecorder(actor: widget.actor),
-        );
-        files = recording == null ? [] : [recording.file];
-      }
-      if (!mounted || !await awaitChatAuthorization(ref, widget.actor)) {
-        await recording?.release();
-        return;
-      }
-      if (_selected.length + files.length > 10) {
+      if (!await awaitChatAuthorization(ref, widget.actor) || !mounted) return;
+      if (_selected.length + files.length >
+          ChatMessageLimits.attachmentsPerMessage) {
         throw StateError('Attachment count exceeds limit');
       }
       for (final file in files) {
         final attachment = await ref
             .read(chatMediaRepositoryProvider)
-            .prepare(
-              widget.actor.user!.id,
-              file,
-              ownedSource: recording != null,
-            );
+            .prepare(widget.actor.user!.id, file, ownedSource: false);
         if (!_current) {
-          await recording?.release();
           return;
         }
         if (attachment.mimeType.startsWith('image/')) {
@@ -157,12 +254,10 @@ class _MediaComposerState extends ConsumerState<_MediaComposer> {
         }
         if (!_current) return;
         setState(() => _selected.add(attachment));
-        recordingAdopted = recording != null;
       }
     } catch (_) {
       if (_current) setState(() => _failed = true);
     } finally {
-      if (!recordingAdopted) await recording?.release();
       if (mounted) setState(() => _busy = false);
     }
   }
@@ -189,7 +284,7 @@ class _MediaComposerState extends ConsumerState<_MediaComposer> {
   }
 
   Future<void> _send() async {
-    if (!_current || _selected.isEmpty) return;
+    if (_busy || !_current || _selected.isEmpty) return;
     setState(() => _busy = true);
     try {
       await ref.read(chatOutboxProvider.future);
@@ -217,6 +312,165 @@ class _MediaComposerState extends ConsumerState<_MediaComposer> {
     }
   }
 
+  Future<void> _editImage(ChatPendingAttachment attachment) async {
+    final original = _previews[attachment.id];
+    if (_busy || !_current || original == null) return;
+    final edited = await showDialog<Uint8List>(
+      context: context,
+      useSafeArea: false,
+      builder: (_) => Consumer(
+        builder: (context, ref, _) {
+          if (!chatAuthorizationMatches(
+            ref.watch(authControllerProvider),
+            widget.actor,
+          )) {
+            return const SizedBox.shrink();
+          }
+          return Dialog.fullscreen(
+            child: ChatImageEditor(bytes: original, authorized: () => _current),
+          );
+        },
+      ),
+    );
+    if (!_current || edited == null || identical(edited, original)) return;
+    setState(() => _busy = true);
+    ChatLocalMediaHandle? handle;
+    var adopted = false;
+    try {
+      handle = await createChatLocalMedia(
+        edited,
+        'image/png',
+        widget.actor.user!.id,
+      );
+      if (!_current) return;
+      final replacement = await ref
+          .read(chatMediaRepositoryProvider)
+          .prepare(widget.actor.user!.id, handle.file, ownedSource: true);
+      if (!_current) return;
+      final index = _selected.indexOf(attachment);
+      if (index < 0) return;
+      setState(() {
+        _selected[index] = replacement;
+        _previews.remove(attachment.id);
+        _previews[replacement.id] = edited;
+        adopted = true;
+      });
+      if (attachment.ownedSource) {
+        await deleteOwnedChatMedia(
+          attachment.sourcePath,
+          widget.actor.user!.id,
+        );
+      }
+    } catch (_) {
+      if (_current) setState(() => _failed = true);
+    } finally {
+      if (!adopted) await handle?.release();
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  void _remove(ChatPendingAttachment attachment) {
+    setState(() {
+      _selected.remove(attachment);
+      _previewIndex = _previewIndex.clamp(
+        0,
+        _selected.isEmpty ? 0 : _selected.length - 1,
+      );
+      _previews.remove(attachment.id);
+      if (_activePreview == attachment.id) _activePreview = null;
+    });
+    if (attachment.ownedSource) {
+      unawaited(
+        deleteOwnedChatMedia(attachment.sourcePath, widget.actor.user!.id),
+      );
+    }
+  }
+
+  Widget _thumbnail(int index) {
+    final attachment = _selected[index];
+    final bytes = _previews[attachment.id];
+    final selected = index == _previewIndex;
+    return Semantics(
+      selected: selected,
+      button: true,
+      label: attachment.filename,
+      child: Tooltip(
+        message: attachment.filename,
+        child: InkWell(
+          key: ValueKey('chat-preview-thumbnail-$index'),
+          onTap: _busy ? null : () => setState(() => _previewIndex = index),
+          borderRadius: BorderRadius.circular(AppRadius.xs),
+          child: Container(
+            width: 60,
+            padding: const EdgeInsets.all(2),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppRadius.xs),
+              border: Border.all(
+                width: selected ? 2 : 1,
+                color: selected
+                    ? Theme.of(context).colorScheme.primary
+                    : Theme.of(context).colorScheme.outlineVariant,
+              ),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(AppRadius.xs),
+              child: bytes != null && attachment.mimeType.startsWith('image/')
+                  ? Image.memory(
+                      bytes,
+                      fit: BoxFit.cover,
+                      excludeFromSemantics: true,
+                    )
+                  : Icon(
+                      attachment.mimeType.startsWith('video/')
+                          ? Icons.videocam_outlined
+                          : attachment.mimeType.startsWith('audio/')
+                          ? Icons.audio_file_outlined
+                          : Icons.description_outlined,
+                    ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _previewContent(ChatPendingAttachment attachment) {
+    final bytes = _previews[attachment.id];
+    if (attachment.mimeType.startsWith('image/') && bytes != null) {
+      return Image.memory(
+        bytes,
+        key: ValueKey('chat-selected-image-${attachment.id}'),
+        fit: BoxFit.contain,
+        semanticLabel: attachment.filename,
+        errorBuilder: (_, _, _) => const Icon(Icons.broken_image_outlined),
+      );
+    }
+    if (attachment.mimeType.startsWith('audio/') ||
+        attachment.mimeType.startsWith('video/')) {
+      if (_activePreview == attachment.id && bytes != null) {
+        return Center(
+          child: ChatBinaryPlayer(
+            key: ValueKey(attachment.id),
+            autoInitialize: true,
+            bytes: bytes,
+            mimeType: attachment.mimeType,
+            owner: widget.actor.user!.id,
+          ),
+        );
+      }
+      return Center(
+        child: TextButton.icon(
+          onPressed: _busy ? null : () => _preview(attachment),
+          icon: const Icon(Icons.play_arrow),
+          label: Text(t.messaging.media.play),
+        ),
+      );
+    }
+    return Center(
+      child: Icon(Icons.description_outlined, size: AppSpacing.huge),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final labels = t.messaging.media;
@@ -224,145 +478,189 @@ class _MediaComposerState extends ConsumerState<_MediaComposer> {
       ref.watch(authControllerProvider),
       widget.actor,
     )) {
-      return SizedBox(
-        height: 160,
-        child: Center(child: Text(t.shared.loading)),
-      );
+      return Scaffold(body: Center(child: Text(t.shared.loading)));
     }
-    return Padding(
-      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
-      child: FractionallySizedBox(
-        heightFactor: .85,
+    final selected = _selected.isEmpty
+        ? null
+        : _selected[_previewIndex.clamp(0, _selected.length - 1)];
+    return Scaffold(
+      key: const ValueKey('chat-media-preview-screen'),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: IconButton(
+          tooltip: t.shared.close,
+          onPressed: () => Navigator.pop(context),
+          icon: const Icon(Icons.close),
+        ),
+        title: Text(
+          selected?.filename ?? labels.preview,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        actions: [
+          if (selected != null && selected.mimeType.startsWith('image/'))
+            IconButton(
+              key: const ValueKey('chat-preview-edit-image'),
+              tooltip: labels.edit_image,
+              onPressed: _busy ? null : () => _editImage(selected),
+              icon: const Icon(Icons.edit_outlined),
+            ),
+          IconButton(
+            tooltip: labels.limits,
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (context) => Consumer(
+                builder: (context, ref, _) {
+                  if (!chatAuthorizationMatches(
+                    ref.watch(authControllerProvider),
+                    widget.actor,
+                  )) {
+                    return const SizedBox.shrink();
+                  }
+                  return AlertDialog(
+                    scrollable: true,
+                    title: Text(labels.preview),
+                    content: Text(
+                      [
+                        if (selected != null)
+                          labels.size_label(
+                            size: (selected.byteCount / 1048576)
+                                .toStringAsFixed(1),
+                          ),
+                        labels.limits,
+                      ].join('\n'),
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: Text(t.shared.close),
+                      ),
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
+          if (selected != null)
+            IconButton(
+              key: const ValueKey('chat-preview-discard'),
+              tooltip: labels.discard,
+              onPressed: _busy ? null : () => _remove(selected),
+              icon: const Icon(Icons.delete_outline),
+            ),
+        ],
+      ),
+      body: SafeArea(
+        top: false,
         child: Column(
           children: [
+            if (_busy) const LinearProgressIndicator(),
+            Expanded(
+              key: const ValueKey('chat-preview-canvas'),
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: SizedBox.expand(
+                  child: selected == null
+                      ? Center(
+                          child: Text(
+                            _busy ? labels.preparing : labels.preview,
+                          ),
+                        )
+                      : _previewContent(selected),
+                ),
+              ),
+            ),
+            if (_failed)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+                child: Text(
+                  labels.selection_error,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              ),
             Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.lg,
+                vertical: AppSpacing.sm,
+              ),
+              child: Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 720),
+                  child: TextField(
+                    key: const ValueKey('chat-preview-caption'),
+                    controller: _caption,
+                    minLines: 1,
+                    maxLines: 3,
+                    maxLength: ChatMessageLimits.textCharacters,
+                    decoration: InputDecoration(
+                      hintText: labels.caption,
+                      counterText: '',
+                      filled: true,
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(AppRadius.xl),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const Divider(height: 1),
+            Padding(
+              padding: const EdgeInsets.all(AppSpacing.sm),
               child: Row(
                 children: [
                   Expanded(
-                    child: Text(
-                      labels.preview,
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ),
-                  IconButton(
-                    tooltip: t.shared.close,
-                    onPressed: () => Navigator.pop(context),
-                    icon: const Icon(Icons.close),
-                  ),
-                ],
-              ),
-            ),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                children: [
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      for (final (index, title) in [
-                        labels.images,
-                        labels.videos,
-                        labels.files,
-                        labels.record_voice,
-                      ].indexed)
-                        TextButton(
-                          onPressed: _busy ? null : () => _select(index),
-                          child: Text(title),
-                        ),
-                    ],
-                  ),
-                  Text(labels.limits),
-                  for (final attachment in _selected)
-                    Card(
-                      child: Column(
-                        children: [
-                          if (_previews[attachment.id] != null &&
-                              attachment.mimeType.startsWith('image/'))
-                            SizedBox(
-                              height: 160,
-                              width: double.infinity,
-                              child: Image.memory(
-                                _previews[attachment.id]!,
-                                fit: BoxFit.contain,
-                                cacheWidth: 640,
-                                errorBuilder: (_, _, _) =>
-                                    const Icon(Icons.broken_image_outlined),
+                    child: SizedBox(
+                      key: const ValueKey('chat-preview-filmstrip'),
+                      height: 64,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: _selected.length + 1,
+                        separatorBuilder: (_, _) =>
+                            const SizedBox(width: AppSpacing.xs),
+                        itemBuilder: (_, index) => index < _selected.length
+                            ? _thumbnail(index)
+                            : SizedBox(
+                                width: 60,
+                                child: PopupMenuButton<int>(
+                                  key: const ValueKey('chat-preview-add'),
+                                  tooltip: labels.attach,
+                                  enabled: !_busy,
+                                  onSelected: _select,
+                                  icon: const Icon(Icons.add),
+                                  itemBuilder: (_) => [
+                                    for (final (kind, label) in [
+                                      labels.photos_videos,
+                                      labels.documents,
+                                      labels.audio,
+                                    ].indexed)
+                                      PopupMenuItem(
+                                        value: kind,
+                                        child: Text(label),
+                                      ),
+                                  ],
+                                ),
                               ),
-                            ),
-                          if (attachment.mimeType.startsWith('audio/') ||
-                              attachment.mimeType.startsWith('video/'))
-                            if (_activePreview == attachment.id &&
-                                _previews[attachment.id] != null)
-                              ChatBinaryPlayer(
-                                key: ValueKey(attachment.id),
-                                autoInitialize: true,
-                                bytes: _previews[attachment.id]!,
-                                mimeType: attachment.mimeType,
-                                owner: widget.actor.user!.id,
-                              )
-                            else
-                              TextButton.icon(
-                                onPressed: _busy
-                                    ? null
-                                    : () => _preview(attachment),
-                                icon: const Icon(Icons.play_arrow),
-                                label: Text(labels.play),
-                              ),
-                          ListTile(
-                            title: Text(
-                              attachment.filename,
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            subtitle: Text(
-                              labels.size_label(
-                                size: (attachment.byteCount / 1048576)
-                                    .toStringAsFixed(1),
-                              ),
-                            ),
-                            trailing: IconButton(
-                              tooltip: labels.discard,
-                              onPressed: _busy
-                                  ? null
-                                  : () => setState(() {
-                                      _selected.remove(attachment);
-                                      _previews.remove(attachment.id);
-                                      if (attachment.ownedSource) {
-                                        deleteOwnedChatMedia(
-                                          attachment.sourcePath,
-                                          widget.actor.user!.id,
-                                        );
-                                      }
-                                    }),
-                              icon: const Icon(Icons.close),
-                            ),
-                          ),
-                        ],
                       ),
                     ),
-                  TextField(
-                    controller: _caption,
-                    maxLines: 3,
-                    maxLength: 10000,
-                    decoration: InputDecoration(labelText: labels.caption),
                   ),
-                  if (_failed)
-                    Text(
-                      labels.selection_error,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Badge(
+                    label: Text('${_selected.length}'),
+                    isLabelVisible: _selected.isNotEmpty,
+                    child: IconButton.filled(
+                      key: const ValueKey('chat-preview-send'),
+                      tooltip: _busy
+                          ? labels.preparing
+                          : t.academic.send_message,
+                      onPressed: _busy || _selected.isEmpty ? null : _send,
+                      icon: const Icon(Icons.send),
                     ),
+                  ),
                 ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: FilledButton.icon(
-                onPressed: _busy || _selected.isEmpty ? null : _send,
-                icon: const Icon(Icons.send),
-                label: Text(_busy ? labels.preparing : t.academic.send_message),
               ),
             ),
           ],

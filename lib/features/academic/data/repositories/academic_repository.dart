@@ -1,8 +1,13 @@
+import 'dart:convert';
+
 import 'package:horus/features/academic/data/models/course_mapper.dart';
+import 'package:supabase_flutter/supabase_flutter.dart'
+    show PostgrestFilterBuilder;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/data/base_repository.dart';
 import 'package:horus/core/data/db_row.dart';
+import 'package:horus/core/error/app_error_mapper.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/domain/course.dart';
 import 'package:horus/features/institutional/institutional.dart';
@@ -73,6 +78,7 @@ class AcademicRepository extends BaseRepository {
           'id,department_id,code,name_en,name_ar,description,credit_hours,is_active',
         )
         .eq('professor_id', professorId)
+        .eq('is_active', true)
         .order('code');
     return rows.map((row) => CourseMapper.fromJson(row)).toList();
   }
@@ -147,9 +153,10 @@ class AcademicRepository extends BaseRepository {
         .select(
           'id,student_id,course_id,semester,semester_id,coursework,midterm,practical,final_exam,total,grade_letter,gpa_points,is_published,published_at,created_at,updated_at,courses(code,name_en,name_ar,credit_hours)',
         )
-        .eq('student_id', studentId);
+        .eq('student_id', studentId)
+        .eq('is_published', true);
     if (semester != null) {
-      query = query.eq('semester', semester).eq('is_published', true);
+      query = query.eq('semester', semester);
     }
     final result = await query;
     return result.map((row) => GradeRecord.fromJson(row)).toList();
@@ -169,18 +176,25 @@ class AcademicRepository extends BaseRepository {
     return GradeRecord.fromJson(row);
   }
 
-  Future<List<Map<String, dynamic>>> getSchedule({
+  Future<List<StudentScheduleRecord>> getSchedule({
     required String semester,
+    String? semesterId,
     String? courseId,
   }) async {
-    if (courseId != null) {
-      return fetchAll(
-        'schedules',
-        filters: {'course_id': courseId, 'semester': semester},
-        orderBy: 'start_time',
-      );
+    var query = _inSemester(
+      client.from('schedules').select(),
+      semester,
+      semesterId,
+    );
+    if (courseId != null) query = query.eq('course_id', courseId);
+
+    final List<Map<String, dynamic>> rows;
+    try {
+      rows = await query.order('start_time', ascending: true);
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }
-    return fetchWhere('schedules', 'semester', semester, orderBy: 'start_time');
+    return rows.map(StudentScheduleRecord.fromJson).toList(growable: false);
   }
 
   Future<List<ExamScheduleRecord>> getExamSchedule({
@@ -235,6 +249,25 @@ class AcademicRepository extends BaseRepository {
     return rows.map((row) => AttendanceRecord.fromJson(row)).toList();
   }
 
+  Future<List<AttendanceSessionRecord>> getMyAttendanceSessionRecords({
+    String? courseId,
+    required int pageOffset,
+    required int pageSize,
+  }) async {
+    final rows = await client.rpc<List<dynamic>>(
+      'list_my_attendance_session_marks',
+      params: {
+        'p_course_id': ?courseId,
+        'p_offset': pageOffset,
+        'p_limit': pageSize,
+      },
+    );
+    return rows
+        .cast<Map<String, dynamic>>()
+        .map(AttendanceSessionRecord.fromJson)
+        .toList(growable: false);
+  }
+
   Future<AttendanceRecord> recordAttendance(
     AttendanceSubmission submission,
   ) async {
@@ -252,17 +285,12 @@ class AcademicRepository extends BaseRepository {
     final rows = await client
         .from('action_plan_items')
         .select(
-          'id,student_id,semester,semester_id,year,course_id,status,grade_letter,notes,created_at,courses(name_en)',
+          'id,student_id,semester,semester_id,year,course_id,status,grade_letter,notes,created_at,courses(name_en,name_ar)',
         )
         .eq('student_id', studentId)
         .order('year');
     return rows.map((row) => ActionPlanItemRecord.fromJson(row)).toList();
   }
-
-  Future<Map<String, dynamic>> updateActionPlanItem(
-    String id,
-    Map<String, dynamic> data,
-  ) => update('action_plan_items', id, data);
 
   Future<List<GradeRecord>> getTranscript(String studentId) async {
     final result = await client
@@ -279,14 +307,18 @@ class AcademicRepository extends BaseRepository {
   Future<List<StudentScheduleRecord>> getStudentSchedule({
     required String studentId,
     required String semester,
+    String? semesterId,
   }) async {
-    final regResponse = await client
-        .from('student_course_registrations')
-        .select(
-          'course_id,section_name,sub_section_name,course_section_id,course_sub_section_id',
-        )
-        .eq('student_id', studentId)
-        .eq('semester', semester);
+    final regResponse = await _inSemester(
+      client
+          .from('student_course_registrations')
+          .select(
+            'course_id,section_name,sub_section_name,course_section_id,course_sub_section_id',
+          )
+          .eq('student_id', studentId),
+      semester,
+      semesterId,
+    );
 
     if ((regResponse as List).isEmpty) return [];
 
@@ -302,14 +334,18 @@ class AcademicRepository extends BaseRepository {
       );
     }
 
-    final scheduleRows = await client
-        .from('schedules')
-        .select(
-          'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,course_section_id,course_sub_section_id,professor_id,teaching_assistant_id,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name)),assigned_professor:profiles!schedules_professor_id_fkey(full_name),teaching_assistant:profiles!schedules_teaching_assistant_id_fkey(full_name)',
-        )
-        .eq('semester', semester)
-        .inFilter('course_id', registrations.keys.toList())
-        .order('start_time');
+    final scheduleRows =
+        await _inSemester(
+              client
+                  .from('schedules')
+                  .select(
+                    'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,course_section_id,course_sub_section_id,professor_id,teaching_assistant_id,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name)),assigned_professor:profiles!schedules_professor_id_fkey(full_name),teaching_assistant:profiles!schedules_teaching_assistant_id_fkey(full_name)',
+                  ),
+              semester,
+              semesterId,
+            )
+            .inFilter('course_id', registrations.keys.toList())
+            .order('start_time', ascending: true);
 
     return scheduleRows
         .where((row) {
@@ -318,8 +354,9 @@ class AcademicRepository extends BaseRepository {
               (selected.$4 != null
                   ? row['course_sub_section_id'] == null ||
                         row['course_sub_section_id'] == selected.$4
-                  : selected.$1 == null ||
-                        row['section_name'] == selected.$1) &&
+                  : row['section_name'] == selected.$1 &&
+                        (row['sub_section_name'] == null ||
+                            row['sub_section_name'] == selected.$2)) &&
               (selected.$3 == null || row['course_section_id'] == selected.$3);
         })
         .map((row) => StudentScheduleRecord.fromJson(row))
@@ -331,35 +368,62 @@ class AcademicRepository extends BaseRepository {
   Future<List<StudentScheduleRecord>> getTeachingStaffSchedule({
     required String profileId,
     required String semester,
+    String? semesterId,
   }) async {
-    final rows = await client
-        .from('schedules')
-        .select(
-          'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,course_section_id,course_sub_section_id,professor_id,teaching_assistant_id,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name)),assigned_professor:profiles!schedules_professor_id_fkey(full_name),teaching_assistant:profiles!schedules_teaching_assistant_id_fkey(full_name)',
-        )
-        .eq('semester', semester)
-        .or('professor_id.eq.$profileId,teaching_assistant_id.eq.$profileId')
-        .order('start_time');
+    final rows =
+        await _inSemester(
+              client
+                  .from('schedules')
+                  .select(
+                    'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,course_section_id,course_sub_section_id,professor_id,teaching_assistant_id,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name)),assigned_professor:profiles!schedules_professor_id_fkey(full_name),teaching_assistant:profiles!schedules_teaching_assistant_id_fkey(full_name)',
+                  ),
+              semester,
+              semesterId,
+            )
+            .or(
+              'professor_id.eq.$profileId,teaching_assistant_id.eq.$profileId',
+            )
+            .order('start_time', ascending: true);
 
     return rows
         .map((row) => StudentScheduleRecord.fromJson(row))
         .toList(growable: false);
   }
 
+  // Normalized term identity wins over a display label. Only rows without an
+  // ID may use the legacy code; a reused label must not cross academic terms.
+  PostgrestFilterBuilder<T> _inSemester<T>(
+    PostgrestFilterBuilder<T> query,
+    String semester,
+    String? semesterId,
+  ) {
+    if (semesterId == null) return query.eq('semester', semester);
+    if (!RegExp(
+      r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$',
+    ).hasMatch(semesterId)) {
+      throw ArgumentError.value(semesterId, 'semesterId');
+    }
+    return query.or(
+      'semester_id.eq.$semesterId,and(semester_id.is.null,semester.eq.${jsonEncode(semester)})',
+    );
+  }
+
   Future<List<Map<String, dynamic>>> getColleges() async {
     return fetchAll('colleges', orderBy: 'name_en');
   }
 
-  Future<List<Map<String, dynamic>>> getDepartments({String? collegeId}) async {
-    if (collegeId != null) {
-      return fetchWhere(
-        'departments',
-        'college_id',
-        collegeId,
-        orderBy: 'name_en',
-      );
-    }
-    return fetchAll('departments', orderBy: 'name_en');
+  // The active-only campus directory has a different read contract.
+  // Keep this academic query's existing inclusion/filter semantics.
+  Future<List<DepartmentModel>> getDepartments({String? collegeId}) async {
+    final rows = collegeId != null
+        ? await fetchWhere(
+            'departments',
+            'college_id',
+            collegeId,
+            orderBy: 'name_en',
+          )
+        : await fetchAll('departments', orderBy: 'name_en');
+    return rows.map(DepartmentModel.fromJson).toList(growable: false);
   }
 
   Future<List<DepartmentProjectModel>> getDepartmentProjects(

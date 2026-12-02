@@ -24,6 +24,7 @@ class ProfileMoreWorkspaceShell extends ConsumerWidget {
     final t = context.t;
     final entries = <_MoreEntryGroup>[
       _MoreEntryGroup(t.navigation.profile_identity, [
+        _MoreEntry(t.access.title, '/my-access', Icons.verified_user_outlined),
         _MoreEntry(t.navigation.view_profile, '/profile', Icons.person_outline),
         _MoreEntry(
           t.navigation.digital_id,

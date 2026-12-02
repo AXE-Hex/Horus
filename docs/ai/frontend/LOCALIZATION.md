@@ -1,5 +1,9 @@
 # HORUS — Slang Localization and Bidirectional UI
 
+## Complete-catalog requirement — every enabled language
+
+**Mandatory:** Every **new or changed developer-authored, user-visible string**, including accessibility, validation, error, empty, loading, navigation, notifications and button text, must have a key in the **actual Slang source catalogs** with complete, meaningful values across **every configured product locale**. Verify the locale list in the active checkout, preserve plural/interpolation parity and generate code rather than hand-editing outputs. Do not silently accept missing locales, fake translations, or fallback as completion. The complete scope, data exceptions and checks are in `RESOURCE_OWNERSHIP.md`.
+
 ## Communication vs product content
 
 - Agent-authored explanations, documentation, plans, reports and code comments are **English only**, unless the owner explicitly changes that rule.
