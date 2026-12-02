@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
@@ -118,8 +119,8 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
     ];
 
     return Wrap(
-      spacing: 8,
-      runSpacing: 8,
+      spacing: AppSpacing.itemSpacing,
+      runSpacing: AppSpacing.itemSpacing,
       children: filters.map((f) {
         final isSelected = _filterStatus == f.$1;
         return ChoiceChip(
@@ -174,7 +175,7 @@ class _AdvisorApprovalScreenState extends ConsumerState<AdvisorApprovalScreen> {
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               Wrap(
-                spacing: 8,
+                spacing: AppSpacing.itemSpacing,
                 runSpacing: 4,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
@@ -387,11 +388,11 @@ class _ReviewActionsState extends ConsumerState<_ReviewActions> {
             ];
             return compact
                 ? Column(
-                    spacing: 8,
+                    spacing: AppSpacing.itemSpacing,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: buttons,
                   )
-                : Wrap(spacing: 12, runSpacing: 8, children: buttons);
+                : Wrap(spacing: AppSpacing.gridSpacing, runSpacing: AppSpacing.itemSpacing, children: buttons);
           },
         ),
       ],

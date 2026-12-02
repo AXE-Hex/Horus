@@ -66,9 +66,9 @@ class _InvoiceCard extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           const Divider(height: 1),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           Wrap(
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,

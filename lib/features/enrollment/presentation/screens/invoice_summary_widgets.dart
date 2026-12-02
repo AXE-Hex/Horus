@@ -74,7 +74,7 @@ class _FinancialSummaryCard extends ConsumerWidget {
                   ),
               ],
             ),
-            const SizedBox(height: AppSpacing.xxl),
+            const SizedBox(height: AppSpacing.sectionSpacing),
             Text(
               formatInvoiceAmount(summary.totalBalance),
               style: theme.textTheme.headlineMedium?.copyWith(
@@ -91,7 +91,7 @@ class _FinancialSummaryCard extends ConsumerWidget {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
-            const SizedBox(height: AppSpacing.xxl),
+            const SizedBox(height: AppSpacing.sectionSpacing),
             LayoutBuilder(
               builder: (context, constraints) {
                 final itemWidth =
@@ -123,7 +123,7 @@ class _FinancialSummaryCard extends ConsumerWidget {
               },
             ),
             if (summary.totalBalance > 0) ...[
-              const SizedBox(height: AppSpacing.xxl),
+              const SizedBox(height: AppSpacing.sectionSpacing),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(

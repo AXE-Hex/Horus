@@ -116,13 +116,13 @@ class _CollegePortalScreenState extends ConsumerState<CollegePortalScreen> {
                 children: switch (_section) {
                   1 => [
                     _buildDeanSection(college, color, isArabic),
-                    const SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.fieldSpacing),
                     _buildStaffSection(college, color, isArabic),
                   ],
                   _ => [
                     if (college.id != 'nursing')
                       _buildStatsGrid(college, color, isArabic),
-                    const SizedBox(height: AppSpacing.lg),
+                    const SizedBox(height: AppSpacing.fieldSpacing),
                     _buildAboutSection(college, color, isArabic),
                   ],
                 },

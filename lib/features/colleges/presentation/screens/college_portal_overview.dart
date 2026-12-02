@@ -49,8 +49,8 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
             final itemWidth =
                 (constraints.maxWidth - 12 * (columns - 1)) / columns;
             return Wrap(
-              spacing: 12,
-              runSpacing: 12,
+              spacing: AppSpacing.gridSpacing,
+              runSpacing: AppSpacing.gridSpacing,
               children: [
                 for (final item in items)
                   _buildStatItem(
@@ -98,7 +98,7 @@ extension _CollegePortalOverview on _CollegePortalScreenState {
               ),
               child: Icon(icon, color: color, size: 20),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: AppSpacing.fieldSpacing),
             Text(value, style: Theme.of(context).textTheme.headlineSmall),
             Text(
               label,

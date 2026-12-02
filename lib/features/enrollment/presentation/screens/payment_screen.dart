@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -53,7 +54,7 @@ class PaymentScreen extends ConsumerWidget {
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
-                      const SizedBox(height: 20),
+                      const SizedBox(height: AppSpacing.sectionSpacing),
                       Align(
                         alignment: AlignmentDirectional.centerEnd,
                         child: OutlinedButton.icon(
@@ -110,7 +111,7 @@ class _PaymentMethodRow extends StatelessWidget {
         child: Row(
           children: [
             Icon(icon, color: theme.colorScheme.primary),
-            const SizedBox(width: 16),
+            const SizedBox(width: AppSpacing.gridSpacing),
             Expanded(child: Text(label, style: theme.textTheme.bodyLarge)),
           ],
         ),

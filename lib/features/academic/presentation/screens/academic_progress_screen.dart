@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/presentation/providers/academic_summary_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -36,7 +37,7 @@ class AcademicProgressScreen extends ConsumerWidget {
                     LucideIcons.graduationCap,
                     color: Theme.of(context).colorScheme.primary,
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: AppSpacing.fieldSpacing),
                   Wrap(
                     spacing: 40,
                     runSpacing: 20,
@@ -54,7 +55,7 @@ class AcademicProgressScreen extends ConsumerWidget {
                 ],
               ),
             ),
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.sectionSpacing),
             _RequirementRow(title: t.academic.university_requirements),
             _RequirementRow(title: t.academic.faculty_requirements),
             _RequirementRow(title: t.academic.major_requirements),
