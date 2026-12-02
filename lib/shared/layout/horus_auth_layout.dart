@@ -45,7 +45,7 @@ class HorusAuthLayout extends StatelessWidget {
             child: LayoutBuilder(
               builder: (context, constraints) {
                 final compact = constraints.maxWidth < 600;
-                final margin = compact ? AppSpacing.lg : AppSpacing.huge;
+                final margin = AppSpacing.pageGutterFor(constraints.maxWidth);
                 return SingleChildScrollView(
                   keyboardDismissBehavior:
                       ScrollViewKeyboardDismissBehavior.onDrag,
@@ -71,7 +71,7 @@ class HorusAuthLayout extends StatelessWidget {
                             ),
                             child: Padding(
                               padding: EdgeInsets.all(
-                                compact ? AppSpacing.xl : AppSpacing.xxxl,
+                                compact ? AppSpacing.panelPadding : AppSpacing.xxl,
                               ),
                               child: _content(context, authTheme),
                             ),

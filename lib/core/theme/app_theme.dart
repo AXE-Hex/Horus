@@ -126,6 +126,9 @@ abstract final class AppTheme {
       ),
       dividerTheme: DividerThemeData(color: outline, thickness: 1, space: 1),
       listTileTheme: ListTileThemeData(
+        contentPadding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+        horizontalTitleGap: AppSpacing.md,
+        minVerticalPadding: AppSpacing.sm,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadius.lg),
         ),
@@ -148,7 +151,7 @@ abstract final class AppTheme {
             ? colorScheme.surfaceContainerHigh
             : colorScheme.surfaceContainerLow,
         contentPadding: const EdgeInsets.symmetric(
-          horizontal: AppSpacing.lg,
+          horizontal: AppSpacing.md,
           vertical: AppSpacing.md,
         ),
         labelStyle: textTheme.labelLarge?.copyWith(
@@ -387,8 +390,8 @@ abstract final class AppTheme {
           colorScheme.surfaceContainerLow,
         ),
         dividerThickness: 1,
-        horizontalMargin: AppSpacing.lg,
-        columnSpacing: AppSpacing.xxl,
+        horizontalMargin: AppSpacing.md,
+        columnSpacing: AppSpacing.lg,
       ),
       tooltipTheme: TooltipThemeData(
         decoration: BoxDecoration(

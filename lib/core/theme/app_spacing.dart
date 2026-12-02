@@ -12,22 +12,41 @@ class AppSpacing {
   static const double xxxl = 32.0;
   static const double huge = 40.0;
 
-  // Screen layout constants
-  static const double screenHorizontalPadding = 20.0;
-  static const double screenTopPadding = 16.0;
-  static const double sectionSpacing = 24.0;
-  static const double itemSpacing = 10.0;
+  // Semantic spacing: reserve the larger scale values for intentional
+  // illustration, reading and onboarding compositions, not routine UI gaps.
+  static const double micro = 2.0;
+  static const double compact = 6.0;
+  static const double snug = 10.0;
+  static const double relaxed = 14.0;
+  static const double cardPadding = md;
+  static const double panelPadding = lg;
+  static const double fieldSpacing = md;
+  static const double gridSpacing = md;
+  static const double sectionSpacing = lg;
+  static const double itemSpacing = sm;
 
-  static const double tabletHorizontalPadding = 28.0;
-  static const double desktopHorizontalPadding = 40.0;
+  static const double narrowHorizontalPadding = sm;
+  static const double screenHorizontalPadding = md;
+  static const double screenTopPadding = md;
+  static const double tabletHorizontalPadding = lg;
+  static const double desktopHorizontalPadding = xxl;
+
+  /// Use the workspace width, not the monitor width: sidebars and detail
+  /// panes already consume part of the available horizontal space.
+  static double pageGutterFor(double availableWidth) {
+    if (availableWidth < 360) return narrowHorizontalPadding;
+    if (availableWidth < ResponsiveHelper.compactBreakpoint) {
+      return screenHorizontalPadding;
+    }
+    if (availableWidth < ResponsiveHelper.mediumBreakpoint) {
+      return tabletHorizontalPadding;
+    }
+    return desktopHorizontalPadding;
+  }
 
   static EdgeInsetsGeometry pagePaddingFor(double availableWidth) =>
       EdgeInsets.symmetric(
-        horizontal: availableWidth < ResponsiveHelper.compactBreakpoint
-            ? screenHorizontalPadding
-            : availableWidth < ResponsiveHelper.mediumBreakpoint
-            ? tabletHorizontalPadding
-            : desktopHorizontalPadding,
+        horizontal: pageGutterFor(availableWidth),
         vertical: screenTopPadding,
       );
 }

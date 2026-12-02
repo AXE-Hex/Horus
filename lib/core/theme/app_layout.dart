@@ -1,9 +1,11 @@
+import 'app_spacing.dart';
+
 /// Shared dimensions; reading/form bounds are independent of workspace width.
 abstract final class AppLayout {
   static int columnsFor(
     double availableWidth, {
     double minimumWidth = 320,
-    double gap = 16,
+    double gap = AppSpacing.gridSpacing,
     int maximumColumns = 6,
   }) => ((availableWidth + gap) / (minimumWidth + gap)).floor().clamp(
     1,

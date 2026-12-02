@@ -52,7 +52,7 @@ class GlassContainer extends ConsumerWidget {
       width: width,
       height: height,
       margin: margin,
-      padding: padding ?? const EdgeInsets.all(20),
+      padding: padding ?? const EdgeInsets.all(AppSpacing.cardPadding),
       decoration: BoxDecoration(
         color: color ?? Theme.of(context).colorScheme.surface,
         gradient: gradient,

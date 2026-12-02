@@ -108,7 +108,7 @@ class _AppCardState extends State<AppCard> {
             onHover: (value) => setState(() => _hovered = value),
             onFocusChange: (value) => setState(() => _focused = value),
             child: Padding(
-              padding: padding ?? const EdgeInsets.all(AppSpacing.lg),
+              padding: padding ?? const EdgeInsets.all(AppSpacing.cardPadding),
               child: child,
             ),
           ),
@@ -150,7 +150,7 @@ class UniversityCard extends StatelessWidget {
           onTap: onTap,
           borderRadius: radius,
           child: Padding(
-            padding: padding ?? const EdgeInsets.all(AppSpacing.lg),
+            padding: padding ?? const EdgeInsets.all(AppSpacing.cardPadding),
             child: child,
           ),
         ),

@@ -10,7 +10,7 @@ class HorusBottomSheet extends StatelessWidget {
     required this.child,
     this.title,
     this.maxHeightFactor = 0.9,
-    this.padding = const EdgeInsets.all(AppSpacing.xxl),
+    this.padding = const EdgeInsets.all(AppSpacing.panelPadding),
   }) : assert(maxHeightFactor > 0 && maxHeightFactor <= 1);
 
   final Widget child;

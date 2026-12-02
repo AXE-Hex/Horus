@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/widgets/horus_brand_logo.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_reference_surface.dart';
@@ -72,7 +73,9 @@ class HorusTopBar extends ConsumerWidget {
           bottom: false,
           child: Container(
             height: desktop ? 88 : 56,
-            padding: EdgeInsets.symmetric(horizontal: compact ? 8 : 20),
+            padding: EdgeInsets.symmetric(
+              horizontal: compact ? AppSpacing.sm : AppSpacing.lg,
+            ),
             decoration: BoxDecoration(
               border: Border(
                 bottom: BorderSide(color: theme.colorScheme.outlineVariant),
