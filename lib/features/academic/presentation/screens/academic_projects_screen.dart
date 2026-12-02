@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -212,8 +213,8 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
           Wrap(
             alignment: WrapAlignment.spaceBetween,
             crossAxisAlignment: WrapCrossAlignment.center,
-            spacing: 12,
-            runSpacing: 12,
+            spacing: AppSpacing.gridSpacing,
+            runSpacing: AppSpacing.gridSpacing,
             children: [
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -230,9 +231,9 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
                 ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           Wrap(
-            spacing: 8,
+            spacing: AppSpacing.itemSpacing,
             runSpacing: 4,
             children: [
               for (final view in _ProjectView.values)
@@ -290,7 +291,7 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
                               final item = items[index];
                               return Card(
                                 child: Padding(
-                                  padding: const EdgeInsets.all(16),
+                                  padding: const EdgeInsets.all(AppSpacing.cardPadding),
                                   child: Column(
                                     crossAxisAlignment: CrossAxisAlignment.start,
                                     children: [
@@ -302,7 +303,7 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
                                       ProjectTag(apText('status_${item.status}')),
                                       Text('${apText('expires')}: ${apDate(context, item.expiresAt)}'),
                                       if (item.status == 'pending')
-                                        Wrap(spacing: 8, children: [
+                                        Wrap(spacing: AppSpacing.itemSpacing, children: [
                                           FilledButton(
                                             onPressed: _busyInvite == null ? () => _respond(item, true) : null,
                                             child: Text(apText('accept')),
@@ -330,7 +331,7 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
                         : LayoutBuilder(builder: (context, constraints) {
                             final columns = constraints.maxWidth >= 1000 ? 3 :
                                 constraints.maxWidth >= 650 ? 2 : 1;
-                            final width = (constraints.maxWidth - (columns - 1) * 12) / columns;
+                            final width = (constraints.maxWidth - (columns - 1) * AppSpacing.gridSpacing) / columns;
                             return RefreshIndicator(
                               onRefresh: () async {
                                 _refresh();
@@ -339,8 +340,8 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
                               child: SingleChildScrollView(
                                 physics: const AlwaysScrollableScrollPhysics(),
                                 child: Wrap(
-                                  spacing: 12,
-                                  runSpacing: 12,
+                                  spacing: AppSpacing.gridSpacing,
+                                  runSpacing: AppSpacing.gridSpacing,
                                   children: [
                                     for (final project in filtered)
                                       SizedBox(
@@ -377,7 +378,7 @@ class _ProjectCard extends StatelessWidget {
     child: InkWell(
       onTap: onOpen,
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(AppSpacing.cardPadding),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

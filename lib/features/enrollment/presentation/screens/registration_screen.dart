@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/core/theme/horus_theme_extensions.dart';
 import 'package:horus/core/theme/app_colors.dart';
 import 'dart:async';
@@ -651,7 +652,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
           title: Text(t.registration.title),
         ),
         SliverPadding(
-          padding: const EdgeInsetsDirectional.fromSTEB(16, 8, 16, 28),
+          padding: const EdgeInsetsDirectional.fromSTEB(
+            AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.xl,
+          ),
           sliver: SliverToBoxAdapter(
             child: Center(
               child: ConstrainedBox(
@@ -701,7 +704,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
       if (_confirmationNotice case final notice?)
         _confirmationStatusCard(notice, isGlass),
       if (_error != null) _inlineError(_error!, isGlass),
-      const SizedBox(height: 16),
+      const SizedBox(height: AppSpacing.fieldSpacing),
     ];
     if (_courses.isEmpty) {
       return Column(
@@ -726,7 +729,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
         LayoutBuilder(builder: (context, constraints) {
           final columns = constraints.maxWidth >= 900 ? 2 : 1;
           final width = (constraints.maxWidth - (columns - 1) * 12) / columns;
-          return Wrap(spacing: 12, runSpacing: 4, children: [
+          return Wrap(spacing: AppSpacing.gridSpacing, runSpacing: 4, children: [
             for (final course in _courses)
               SizedBox(width: width, child: _courseCard(course, isGlass, isArabic)),
           ]);
@@ -777,7 +780,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
             ),
           ],
         ],
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.fieldSpacing),
         _line(
           t.ui.formats.selected_credits(
             value1: _selectedCredits.toString(),
@@ -801,7 +804,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
                   ? Theme.of(context).colorScheme.error : null,
             ),
           ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.fieldSpacing),
         _sectionTitle(t.ui.registration.live_timetable_preview, isGlass),
         if (_selectedCourseIds.isEmpty)
           _line(
@@ -829,7 +832,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
                 .published_timetable_conflict_registration_is_blocked_contact_academic_affairs,
             isGlass,
           ),
-        const SizedBox(height: 20),
+        const SizedBox(height: AppSpacing.sectionSpacing),
         FilledButton.icon(
           onPressed:
               !_validCredits ||
@@ -1051,7 +1054,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
       child: GlassContainer(
         borderRadius: BorderRadius.circular(18),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(AppSpacing.cardPadding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

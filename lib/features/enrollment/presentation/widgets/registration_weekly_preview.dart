@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:horus/core/i18n/schedule_labels.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -75,7 +76,7 @@ class RegistrationWeeklyPreview extends StatelessWidget {
           )),
         ),
         child: Padding(
-          padding: const EdgeInsets.all(12),
+          padding: const EdgeInsets.all(AppSpacing.cardPadding),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Icon(Icons.schedule_outlined, size: 16, color: colors.primary),
@@ -103,8 +104,8 @@ class RegistrationWeeklyPreview extends StatelessWidget {
     return LayoutBuilder(builder: (context, constraints) {
       final columns = constraints.maxWidth >= 1100 ? 3 :
           constraints.maxWidth >= 640 ? 2 : 1;
-      final width = (constraints.maxWidth - (columns - 1) * 12) / columns;
-      return Wrap(spacing: 12, runSpacing: 12, children: [
+      final width = (constraints.maxWidth - (columns - 1) * AppSpacing.gridSpacing) / columns;
+      return Wrap(spacing: AppSpacing.gridSpacing, runSpacing: AppSpacing.gridSpacing, children: [
         for (final day in grouped.entries)
           SizedBox(
             width: width,

@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -101,7 +102,7 @@ class RegistrationReceiptPanel extends ConsumerWidget {
   Widget _panel(BuildContext context, String title, List<Widget> children) => Card(
     margin: const EdgeInsets.only(bottom: 12),
     child: Padding(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(AppSpacing.cardPadding),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -172,7 +173,7 @@ class RegistrationReceiptPanel extends ConsumerWidget {
           padding: const EdgeInsets.only(bottom: 8),
           child: Text(error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
         ),
-      Wrap(spacing: 8, runSpacing: 8, children: [
+      Wrap(spacing: AppSpacing.itemSpacing, runSpacing: AppSpacing.itemSpacing, children: [
         if (canReadInvoice && data?.invoiceId != null && !registered)
           FilledButton.icon(
             onPressed: () async {
@@ -233,7 +234,7 @@ class RegistrationReceiptPanel extends ConsumerWidget {
       }
       return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(child: statusPanel),
-        const SizedBox(width: 16),
+        const SizedBox(width: AppSpacing.gridSpacing),
         Expanded(child: detailsPanel),
       ]);
     });
