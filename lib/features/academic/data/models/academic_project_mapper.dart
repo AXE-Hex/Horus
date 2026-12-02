@@ -95,7 +95,7 @@ abstract final class AcademicProjectMapper {
     scope: ProjectTeamScope.parse(row.requiredString('team_scope')),
     minMembers: row.requiredInt('min_members'),
     maxMembers: row.requiredInt('max_members'),
-    requirements: row.requiredString('requirements'),
+    requirements: row.optionalString('requirements') ?? '',
     deliverables: _readRows(row['deliverables'], _deliverable),
     rubric: _readRows(row['rubric'], _rubric),
     opensAt: row.requiredDateTime('opens_at'),

@@ -3,6 +3,35 @@ import 'package:horus/features/academic/data/models/academic_project_mapper.dart
 import 'package:horus/features/academic/domain/academic_project.dart';
 
 void main() {
+  test('catalog keeps published projects with optional blank requirements', () {
+    final projects = AcademicProjectMapper.projects([
+      {
+        'id': 'project',
+        'title_en': 'Published lab project',
+        'title_ar': 'مشروع المختبر',
+        'department_id': 'department',
+        'college_id': 'college',
+        'semester_id': 'term',
+        'study_level': 2,
+        'project_kind': 'specialization',
+        'team_scope': 'same_college',
+        'min_members': 1,
+        'max_members': 4,
+        'requirements': '',
+        'deliverables': [],
+        'rubric': [],
+        'opens_at': '2026-12-01T08:00:00Z',
+        'team_deadline': '2026-12-10T16:00:00Z',
+        'submission_deadline': '2026-12-20T16:00:00Z',
+        'lifecycle': 'published',
+        'server_now': '2026-12-02T08:00:00Z',
+      },
+    ]);
+
+    expect(projects.single.requirements, isEmpty);
+    expect(projects.single.teamRegistrationOpen, isTrue);
+  });
+
   test('team scope wire contracts match the backend', () {
     expect(ProjectTeamScope.values.map((item) => item.wire), [
       'same_section',
