@@ -29,10 +29,10 @@ class HorusOfflineState extends StatelessWidget {
               size: 40,
               color: Theme.of(context).colorScheme.onSurfaceVariant,
             ),
-            const SizedBox(height: AppSpacing.lg),
+            const SizedBox(height: AppSpacing.fieldSpacing),
             Text(message, textAlign: TextAlign.center),
             if (onRetry != null && retryLabel != null) ...[
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.fieldSpacing),
               OutlinedButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh),

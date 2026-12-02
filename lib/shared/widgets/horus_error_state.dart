@@ -26,9 +26,9 @@ class HorusErrorState extends StatelessWidget {
                 size: 40,
                 color: Theme.of(context).colorScheme.error,
               ),
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.fieldSpacing),
               Text(message, textAlign: TextAlign.center),
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.fieldSpacing),
               OutlinedButton.icon(
                 onPressed: onRetry,
                 icon: const Icon(Icons.refresh),

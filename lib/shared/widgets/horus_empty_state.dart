@@ -57,7 +57,7 @@ class HorusEmptyState extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 animatedIcon,
-                const SizedBox(height: AppSpacing.lg),
+                const SizedBox(height: AppSpacing.fieldSpacing),
                 Text(
                   title,
                   textAlign: TextAlign.center,
@@ -76,7 +76,7 @@ class HorusEmptyState extends StatelessWidget {
                   ),
                 ],
                 if (action != null) ...[
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.fieldSpacing),
                   action!,
                 ],
               ],
