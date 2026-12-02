@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:horus/core/models/profile_model.dart';
 
 /// A short, bounded reuse of verified same-account identity during routine
-/// resume/token/reconnect checks. Explicit security events remain fail closed.
+/// same-session and reconnect checks. Resume and token renewal fail closed.
 const authorizationFreshness = Duration(minutes: 5);
 
 bool canRefreshAuthorizationSilently({

@@ -162,7 +162,8 @@ class AuthController extends _$AuthController {
     });
 
     _lifecycleListener = AppLifecycleListener(
-      onResume: () => _refreshAuthorization(background: true),
+      // Authorization may have changed while the app was backgrounded.
+      onResume: _refreshAuthorization,
     );
 
     final currentUser = _client.auth.currentUser;
@@ -206,10 +207,8 @@ class AuthController extends _$AuthController {
         _roleExpiryTimer?.cancel();
         _unsubscribeFromProfile();
         state = AuthState();
-      } else if (event == AuthChangeEvent.tokenRefreshed &&
-          session?.user != null) {
-        _refreshAuthorization(user: session!.user, background: true);
-      } else if (event == AuthChangeEvent.userUpdated &&
+      } else if ((event == AuthChangeEvent.tokenRefreshed ||
+              event == AuthChangeEvent.userUpdated) &&
           session?.user != null) {
         _refreshAuthorization(user: session!.user);
       }

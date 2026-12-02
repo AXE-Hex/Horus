@@ -867,7 +867,7 @@ void main() {
   );
 
   test(
-    'all 21 ready roles can inspect only their own projection without extra grants',
+    'own projection requires an eligible role and grants no other access',
     () {
       final user = User(
         id: firstFeedUser,
@@ -889,7 +889,7 @@ void main() {
         final auth = AuthState(user: user, profile: profile);
         expect(
           canAccessRouteForState('/my-access', auth),
-          isTrue,
+          role != UserRole.guest,
           reason: role.name,
         );
         expect(
