@@ -149,6 +149,7 @@ void main() {
         expect(find.text(t.feed.postingAsAnnouncement), findsOneWidget);
         expect(find.byType(TextField), findsNWidgets(2));
         await tester.enterText(find.byType(TextField).last, 'example.org');
+        await tester.pump();
         expect(find.widgetWithText(FilledButton, t.extracted.post), findsOneWidget);
         final button = tester.widget<FilledButton>(
           find.widgetWithText(FilledButton, t.extracted.post),
