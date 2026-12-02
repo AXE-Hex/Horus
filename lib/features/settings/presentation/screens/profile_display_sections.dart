@@ -45,7 +45,7 @@ extension _ProfileDisplaySections on _ProfileScreenState {
           padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.xxxl),
           children: [
             _profileIdentityHeader(context, auth, avatarProvider),
-            const SizedBox(height: AppSpacing.xl),
+            const SizedBox(height: AppSpacing.sectionSpacing),
             HorusSectionHeader(title: t.extracted.personal_info),
             const SizedBox(height: AppSpacing.sm),
             HorusCard(
@@ -95,7 +95,7 @@ extension _ProfileDisplaySections on _ProfileScreenState {
                 ],
               ),
             ),
-            const SizedBox(height: AppSpacing.xl),
+            const SizedBox(height: AppSpacing.sectionSpacing),
             HorusSectionHeader(title: t.extracted.account_info),
             const SizedBox(height: AppSpacing.sm),
             HorusCard(
@@ -117,7 +117,7 @@ extension _ProfileDisplaySections on _ProfileScreenState {
                 ],
               ),
             ),
-            const SizedBox(height: AppSpacing.xl),
+            const SizedBox(height: AppSpacing.sectionSpacing),
             HorusButton(
               text: t.extracted.save_changes,
               onPressed: _isSaving ? null : _saveProfile,
@@ -224,7 +224,7 @@ extension _ProfileDisplaySections on _ProfileScreenState {
                     ),
                   ),
                 ),
-                const SizedBox(height: AppSpacing.lg),
+                const SizedBox(height: AppSpacing.fieldSpacing),
                 Text(
                   name.isEmpty ? t.extracted.user : name,
                   textAlign: TextAlign.center,

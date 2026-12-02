@@ -97,7 +97,7 @@ class _CurrentAccountAccess extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.xs),
               Text(t.access.subtitle, style: theme.textTheme.bodyMedium),
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.fieldSpacing),
               LayoutBuilder(
                 builder: (context, constraints) => constraints.maxWidth >= 900
                     ? Row(
@@ -117,7 +117,7 @@ class _CurrentAccountAccess extends ConsumerWidget {
                         ],
                       ),
               ),
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.fieldSpacing),
               if (scope.context != null && scope.userId == auth.user?.id)
                 PlatformOwnershipSummary(key: ValueKey(scope), scope: scope),
               HorusSectionHeader(title: t.access.permissions_title),
@@ -136,7 +136,7 @@ class _CurrentAccountAccess extends ConsumerWidget {
             ),
           ),
         ),
-        const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.lg)),
+        const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.fieldSpacing)),
         if (scope.context != null && scope.userId == auth.user?.id)
           SliverToBoxAdapter(
             child: OwnPermissionRequestHistory(

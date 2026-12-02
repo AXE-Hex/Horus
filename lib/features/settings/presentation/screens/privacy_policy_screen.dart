@@ -27,7 +27,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
             textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.bodySmall,
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           for (final section in sections) ...[
             HorusCard(
               margin: const EdgeInsets.only(bottom: AppSpacing.md),
@@ -47,7 +47,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
               ),
             ),
           ],
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           Text(
             t.ui.privacy.copyright,
             textAlign: TextAlign.center,

@@ -142,13 +142,13 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
       padding: const EdgeInsetsDirectional.only(bottom: AppSpacing.xl),
       children: [
         const Icon(Icons.lock_outline, size: 48),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.fieldSpacing),
         Text(
           t.settings.enter_your_new_password,
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.bodyMedium,
         ),
-        const SizedBox(height: AppSpacing.xl),
+        const SizedBox(height: AppSpacing.sectionSpacing),
         HorusTextField(
           label: t.settings.new_password,
           controller: _newPasswordController,
@@ -165,7 +165,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
           t.auth.password_policy.requirements,
           style: Theme.of(context).textTheme.bodySmall,
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.fieldSpacing),
         HorusTextField(
           label: t.settings.confirm_password,
           controller: _confirmPasswordController,
@@ -179,7 +179,7 @@ class _ChangePasswordScreenState extends ConsumerState<ChangePasswordScreen> {
             onPressed: () => setState(() => _obscureConfirm = !_obscureConfirm),
           ),
         ),
-        const SizedBox(height: AppSpacing.xl),
+        const SizedBox(height: AppSpacing.sectionSpacing),
         HorusButton(
           text: t.settings.change_password,
           icon: const Icon(Icons.lock_reset_outlined),

@@ -28,7 +28,7 @@ class AboutScreen extends StatelessWidget {
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
-        const SizedBox(height: AppSpacing.xl),
+        const SizedBox(height: AppSpacing.sectionSpacing),
         HorusCard(
           child: Column(
             children: [
@@ -62,14 +62,14 @@ class AboutScreen extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.fieldSpacing),
         HorusCard(
           child: Text(
             t.settings.horus_app_description,
             style: Theme.of(context).textTheme.bodyMedium,
           ),
         ),
-        const SizedBox(height: AppSpacing.lg),
+        const SizedBox(height: AppSpacing.fieldSpacing),
         Text(
           t.ui.about.copyright_2026_gt_all_rights_reserved,
           textAlign: TextAlign.center,
