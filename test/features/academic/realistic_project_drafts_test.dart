@@ -19,6 +19,7 @@ void main() {
     );
     expect(drafts.map((draft) => draft.maxMembers).toSet().length,
         greaterThanOrEqualTo(5));
+    expect(drafts, hasLength(9));
     expect(drafts.map((draft) => draft.titleEn).toSet().length, drafts.length);
   });
 
