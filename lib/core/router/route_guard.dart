@@ -172,9 +172,13 @@ bool canAccessRouteForState(String path, AuthState authState) {
   }
   if (path == '/specialization-projects') {
     final profile = authState.profile!;
+    final manager = profile.roles.any(
+      (role) => role == UserRole.dean || role == UserRole.departmentHead,
+    ) && authState.hasPermission(RolePermission.manageCourses);
     return authState.hasPermission(RolePermission.viewProfile) &&
-        profile.roles.any(_departmentProjectReaderRoles.contains) &&
-        (profile.departmentId?.trim().isNotEmpty ?? false);
+        (manager ||
+            (profile.roles.any(_departmentProjectReaderRoles.contains) &&
+                (profile.departmentId?.trim().isNotEmpty ?? false)));
   }
   if (shellRootRoutes.contains(path)) return true;
   // Schedule RPCs currently authorize only an assigned professor, a dean of
