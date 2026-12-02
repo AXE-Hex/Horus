@@ -170,7 +170,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
     HapticFeedback.mediumImpact();
     setState(() => _isLoading = true);
     var uploading = false;
-    var postCreated = false;
+    var postWriteAttempted = false;
     PostRepository? mediaRepository;
     final uploadedUrls = <String>[];
     try {
@@ -200,11 +200,12 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
           fileName: file.file.name,
           contentType: file.file.mimeType,
         );
+        // Track the completed upload before checking cancellation or identity.
+        uploadedUrls.add(url);
+        uploading = false;
         if (!mounted || !_canContinuePost(identity, generation, announcement)) {
           return;
         }
-        uploadedUrls.add(url);
-        uploading = false;
       }
       var collegeId = selectedCollege;
       if (asCollege) {
@@ -219,6 +220,9 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
       if (!mounted || !_canContinuePost(identity, generation, announcement)) {
         return;
       }
+      // A lost response is not proof that the insert failed. Never delete
+      // attachments after the write has started without server reconciliation.
+      postWriteAttempted = true;
       final post = await repository.createPost(
         content: content,
         type: type,
@@ -227,7 +231,6 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
         collegeId: collegeId,
         departmentId: selectedDepartment,
       );
-      postCreated = true;
       if (!mounted || !_canContinuePost(identity, generation, announcement)) {
         return;
       }
@@ -255,7 +258,9 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
         );
       }
     } finally {
-      if (!postCreated && uploadedUrls.isNotEmpty && mediaRepository != null) {
+      if (!postWriteAttempted &&
+          uploadedUrls.isNotEmpty &&
+          mediaRepository != null) {
         try {
           await mediaRepository.deleteUploadedMedia(uploadedUrls);
         } catch (_) {

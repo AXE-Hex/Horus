@@ -237,9 +237,18 @@ class PostRepository {
     final path = postMediaObjectPath(
       userId: userId,
       timestamp: DateTime.now(),
-      extension: RegExp(r'^\.[a-z0-9]{1,10}$').hasMatch(extension)
+      extension: inferredContentType != null
           ? extension
-          : '',
+          : switch (resolvedContentType) {
+              'image/jpeg' => '.jpg',
+              'image/png' => '.png',
+              'image/webp' => '.webp',
+              'image/gif' => '.gif',
+              'video/mp4' => '.mp4',
+              'video/webm' => '.webm',
+              'video/quicktime' => '.mov',
+              _ => throw StateError('Unsupported post media type.'),
+            },
       uniqueSuffix: const Uuid().v4(),
     );
     await _supabase.storage
@@ -281,10 +290,18 @@ class PostRepository {
         ''')
         .single();
 
-    return _withSignedMedia(Map<String, dynamic>.from(response));
+    // The insert is committed independently of the signed URL read.
+    // A signing denial must not turn a successful write into a failed post.
+    return _withSignedMedia(
+      Map<String, dynamic>.from(response),
+      allowUnavailableMedia: true,
+    );
   }
 
-  Future<PostModel> _withSignedMedia(Map<String, dynamic> row) async {
+  Future<PostModel> _withSignedMedia(
+    Map<String, dynamic> row, {
+    bool allowUnavailableMedia = false,
+  }) async {
     final storedPaths = row['media_urls'] as List<dynamic>? ?? const [];
     final signedUrls = <String>[];
     for (final value in storedPaths) {
@@ -292,11 +309,17 @@ class PostRepository {
       if (path == null) {
         signedUrls.add(value.toString());
       } else {
-        signedUrls.add(
-          await _supabase.storage
-              .from('post_media')
-              .createSignedUrl(path, 3600),
-        );
+        try {
+          signedUrls.add(
+            await _supabase.storage
+                .from('post_media')
+                .createSignedUrl(path, 3600),
+          );
+        } on StorageException {
+          if (!allowUnavailableMedia) rethrow;
+          // Keep the committed post and never expose its private object path.
+          // A subsequent authorized refresh can resolve the attachment.
+        }
       }
     }
     row['media_urls'] = signedUrls;
