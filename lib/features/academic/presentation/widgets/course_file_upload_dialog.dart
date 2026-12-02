@@ -225,14 +225,14 @@ class _CourseFileUploadDialogState
                   decoration: InputDecoration(labelText: t.academic.courses),
                   child: Text(widget.courseCode ?? t.academic.courses),
                 ),
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.fieldSpacing),
               HorusTextField(
                 label: t.academic.file_title,
                 controller: _title,
                 enabled: !_busy,
                 onChanged: (_) => setState(() {}),
               ),
-              const SizedBox(height: AppSpacing.lg),
+              const SizedBox(height: AppSpacing.fieldSpacing),
               OutlinedButton.icon(
                 onPressed: _busy ? null : _pickFile,
                 icon: const Icon(Icons.attach_file),
