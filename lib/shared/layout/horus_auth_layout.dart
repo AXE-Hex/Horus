@@ -153,7 +153,7 @@ class HorusAuthLayout extends StatelessWidget {
             ),
         ],
       ),
-      const SizedBox(height: AppSpacing.xl),
+      const SizedBox(height: AppSpacing.sectionSpacing),
       Semantics(
         header: true,
         child: Text(
@@ -172,9 +172,9 @@ class HorusAuthLayout extends StatelessWidget {
           height: 1.6,
         ),
       ),
-      const SizedBox(height: AppSpacing.xl),
+      const SizedBox(height: AppSpacing.sectionSpacing),
       child,
-      const SizedBox(height: AppSpacing.lg),
+      const SizedBox(height: AppSpacing.fieldSpacing),
       Text(
         t.auth.experience.automatic_preferences,
         textAlign: TextAlign.center,

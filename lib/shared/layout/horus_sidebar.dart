@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/shared/widgets/horus_brand_logo.dart';
 import 'package:horus/shared/widgets/horus_reference_surface.dart';
 import 'package:flutter/material.dart';
@@ -94,7 +95,7 @@ class _HorusSidebarState extends State<HorusSidebar> {
               children: [
                 if (widget.showBrand)
                   Padding(
-                    padding: const EdgeInsets.all(8),
+                    padding: const EdgeInsets.all(AppSpacing.sm),
                     child: HorusBrandLogo(
                       width: _expanded ? 144 : 60,
                       height: 56,
