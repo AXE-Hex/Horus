@@ -44,6 +44,18 @@ class _Identity extends AuthController {
   void refresh() => state = state.copyWith(isLoading: true);
 }
 
+class _RealtimeRegistrationRepository extends RegistrationRepository {
+  _RealtimeRegistrationRepository(super.client, this.events);
+  final Stream<int> events;
+
+  @override
+  Stream<int> watchRegistrationWindowChanges({
+    required String userId,
+    required String collegeId,
+    required String semesterId,
+  }) => events;
+}
+
 class _RegistrationHarness {
   final identity = _Identity();
   String college = 'college-a';
@@ -51,6 +63,7 @@ class _RegistrationHarness {
   var loaded = Completer<void>();
   int courseRequests = 0;
   int statusRequests = 0;
+  final windowEvents = StreamController<int>.broadcast();
   List<Map<String, Object>>? scheduledCourses;
   Future<http.Response> Function(http.Request)? statusResponse;
   Future<http.Response> Function(http.Request)? tuitionResponse;
@@ -127,6 +140,7 @@ class _RegistrationHarness {
       ),
     ))!;
     addTearDown(() => tester.runAsync(client.dispose));
+    addTearDown(windowEvents.close);
     await tester.pumpWidget(
       TranslationProvider(
         child: ProviderScope(
@@ -140,7 +154,7 @@ class _RegistrationHarness {
               ),
             ),
             registrationRepositoryProvider.overrideWithValue(
-              RegistrationRepository(client),
+              _RealtimeRegistrationRepository(client, windowEvents.stream),
             ),
           ],
           child: const MaterialApp(home: RegistrationScreen()),
@@ -205,6 +219,29 @@ void main() {
     await harness.settle(tester);
     expect(find.byType(CheckboxListTile), findsOneWidget);
     expect(harness.statusRequests, 1);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('window events silently revalidate without resetting selection', (
+    tester,
+  ) async {
+    final harness = _RegistrationHarness();
+    await harness.open(tester);
+    await harness.settle(tester);
+    await tester.tap(find.byType(CheckboxListTile).first);
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.pumpAndSettle();
+    final before = harness.statusRequests;
+    final coursesBefore = harness.courseRequests;
+    harness.windowEvents.add(1);
+    harness.windowEvents.add(2);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 350));
+    await tester.pumpAndSettle();
+    expect(harness.selected(tester), isTrue);
+    expect(harness.statusRequests, before + 1);
+    expect(harness.courseRequests, coursesBefore);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 

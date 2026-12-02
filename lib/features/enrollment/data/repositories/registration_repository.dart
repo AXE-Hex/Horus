@@ -1,5 +1,6 @@
 import 'package:horus/features/academic/data/models/course_mapper.dart';
 import 'dart:convert';
+import 'package:horus/features/enrollment/data/repositories/registration_window_realtime.dart';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/config/supabase_client.dart';
@@ -175,6 +176,19 @@ class RegistrationRepository {
       .eq('section_id', sectionId)
       .map((rows) => rows.map(RegistrationCapacity.fromJson).toList());
 
+  /// Changes are only invalidation signals; the registration RPC remains
+  /// authoritative for eligibility, priority and the effective window.
+  Stream<int> watchRegistrationWindowChanges({
+    required String userId,
+    required String collegeId,
+    required String semesterId,
+  }) => registrationWindowChanges(
+    _supabase,
+    userId: userId,
+    collegeId: collegeId,
+    semesterId: semesterId,
+  );
+
   Future<RegistrationConfirmationStatus> confirmStudentRegistration({
     required String semesterId,
     required String groupId,
@@ -332,7 +346,9 @@ class RegistrationRepository {
         },
       );
     } on PostgrestException catch (error, stackTrace) {
-      if (error.code == 'P0001' && error.message == 'conflict') {
+      if (error.code == 'P0001' &&
+          (error.message == 'conflict' ||
+              error.message == 'registration_window_active_start_locked')) {
         Error.throwWithStackTrace(
           MappedAppException(
             kind: AppErrorKind.conflict,

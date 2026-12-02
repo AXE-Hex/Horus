@@ -24,12 +24,14 @@ class RegistrationPreviewState {
     this.status,
     this.timetable = const [],
     this.refreshing = false,
+    this.backgroundRefresh = false,
     this.error,
   });
 
   final RegistrationWindowStatus? status;
   final List<Map<String, dynamic>> timetable;
   final bool refreshing;
+  final bool backgroundRefresh;
   final Object? error;
 }
 
@@ -99,7 +101,16 @@ class RegistrationPreviewController extends Notifier<RegistrationPreviewState> {
     bool forceTimetable = false,
   }) => _load(selection, _begin(selection), forceTimetable: forceTimetable);
 
-  int _begin(RegistrationPreviewSelection selection) {
+  Future<void> revalidateWindow(RegistrationPreviewSelection selection) {
+    final sameSelection = _timetableSelection == selection;
+    return _load(
+      selection,
+      _begin(selection, background: true),
+      statusOnly: sameSelection,
+    );
+  }
+
+  int _begin(RegistrationPreviewSelection selection, {bool background = false}) {
     _debounce?.cancel();
     final timetable = _timetableSelection == selection
         ? state.timetable
@@ -109,6 +120,7 @@ class RegistrationPreviewController extends Notifier<RegistrationPreviewState> {
       status: state.status,
       timetable: timetable,
       refreshing: true,
+      backgroundRefresh: background,
     );
     return ++_revision;
   }
@@ -123,6 +135,7 @@ class RegistrationPreviewController extends Notifier<RegistrationPreviewState> {
     RegistrationPreviewSelection selection,
     int revision, {
     bool forceTimetable = false,
+    bool statusOnly = false,
   }) async {
     if (!_isCurrent(revision) || selection.semesterId != _scope.semesterId) {
       return;
@@ -135,10 +148,15 @@ class RegistrationPreviewController extends Notifier<RegistrationPreviewState> {
       final status = await _readStatus(repository, selection, ids);
       if (!_isCurrent(revision)) return;
       _setStatusClock();
+      if (statusOnly) {
+        state = RegistrationPreviewState(status: status, timetable: state.timetable);
+        return;
+      }
       state = RegistrationPreviewState(
         status: status,
         timetable: state.timetable,
         refreshing: true,
+        backgroundRefresh: state.backgroundRefresh,
       );
       final group = selection.groupId;
       final section = selection.sectionId;

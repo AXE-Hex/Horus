@@ -35,6 +35,7 @@ class _Identity extends AuthController {
   );
 
   void clearIdentity() => state = AuthState();
+  void refresh() => state = state.copyWith(isLoading: true);
 }
 
 http.Response _term(String id, http.Request request) => http.Response(
@@ -78,6 +79,18 @@ void main() {
         (await container.read(currentSemesterProvider.future))?.id,
         'term-1',
       );
+      identity.activate('first');
+      expect(
+        (await container.read(currentSemesterProvider.future))?.id,
+        'term-1',
+      );
+      identity.refresh();
+      expect(
+        (await container.read(currentSemesterProvider.future))?.id,
+        'term-1',
+      );
+      identity.activate('first');
+      expect(requests, 1);
       identity.activate('second');
       expect(
         (await container.read(currentSemesterProvider.future))?.id,

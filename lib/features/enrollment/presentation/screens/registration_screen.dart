@@ -105,6 +105,8 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   Timer? _clock;
   late final AppLifecycleListener _lifecycle;
   Timer? _capacityDelay;
+  Timer? _windowRefreshDelay;
+  StreamSubscription<int>? _windowSubscription;
   int _capacityRevision = 0;
   StreamSubscription<List<RegistrationCapacity>>? _capacitySubscription;
   String? _semesterId;
@@ -140,6 +142,8 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
     _lifecycle.dispose();
     _capacityDelay?.cancel();
     _capacitySubscription?.cancel();
+    _windowRefreshDelay?.cancel();
+    _windowSubscription?.cancel();
     super.dispose();
   }
 
@@ -174,6 +178,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
     final now = _estimatedServerNow;
     final status = _status;
     return status != null &&
+        status.status != 'unconfigured' &&
         now != null &&
         status.priorityOpensAt != null &&
         status.registrationClosesAt != null &&
@@ -307,6 +312,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
       });
       _previewController.initialize(_previewSelection!, status);
       _listenToCapacity();
+      _listenToWindowChanges();
     } catch (error) {
       if (!_scopeIsCurrent) return;
       setState(() {
@@ -333,10 +339,45 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
     );
   }
 
-  void _reconcileAfterResume() {
-    if (!_registered) {
-      unawaited(_refreshTimetableAndWindow(forceTimetable: true));
-    }
+  void _reconcileAfterResume() => _queueWindowRefresh();
+
+  void _listenToWindowChanges() {
+    _windowSubscription?.cancel();
+    final actor = ref.read(authControllerProvider);
+    final userId = actor.user?.id;
+    final collegeId = actor.profile?.collegeId;
+    if (userId == null || collegeId == null || _registered) return;
+    _windowSubscription = ref
+        .read(registrationRepositoryProvider)
+        .watchRegistrationWindowChanges(
+          userId: userId,
+          collegeId: collegeId,
+          semesterId: widget.semester.id,
+        )
+        .listen((_) => _queueWindowRefresh(), onError: (Object error) {
+          if (kDebugMode) {
+            debugPrint('Registration window Realtime: ${error.runtimeType}');
+          }
+        });
+  }
+
+  void _queueWindowRefresh() {
+    _windowRefreshDelay?.cancel();
+    if (!_scopeIsCurrent || _registered || _previewSelection == null) return;
+    _windowRefreshDelay = Timer(
+      RegistrationPreviewController.selectionDebounce,
+      () {
+        final selection = _previewSelection;
+        if (!_scopeIsCurrent || _registered || selection == null) return;
+        // Let the latest selection finish; do not reuse a possibly older
+        // in-flight status response for a newer server change.
+        if (_preview.refreshing) {
+          _queueWindowRefresh();
+          return;
+        }
+        unawaited(_previewController.revalidateWindow(selection));
+      },
+    );
   }
 
   void _toggleCourse(Course course) {
@@ -718,7 +759,7 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
 
   Iterable<Widget> _previewFeedback(bool isGlass) sync* {
     final preview = _preview;
-    if (preview.refreshing) {
+    if (preview.refreshing && !preview.backgroundRefresh) {
       yield Padding(
         padding: const EdgeInsets.only(bottom: 12),
         child: LinearProgressIndicator(
