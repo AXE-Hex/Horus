@@ -84,8 +84,8 @@ class _MentionsRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.md),
       child: Wrap(
-        spacing: 8,
-        runSpacing: 8,
+        spacing: AppSpacing.itemSpacing,
+        runSpacing: AppSpacing.itemSpacing,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(

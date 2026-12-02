@@ -164,7 +164,7 @@ class _PostEditSheetState extends ConsumerState<_PostEditSheet> {
             label: t.extracted.edit_post,
             maxLines: 6,
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           FilledButton(
             onPressed: _isSaving ? null : _save,
             child: Text(t.extracted.save_changes),
