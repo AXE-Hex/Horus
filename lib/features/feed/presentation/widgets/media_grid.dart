@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
@@ -287,7 +288,7 @@ class _MediaGridState extends State<MediaGrid> {
   }) {
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return Padding(
-      padding: const EdgeInsets.all(4),
+      padding: const EdgeInsets.all(AppSpacing.xs),
       child: IconButton.filledTonal(
         tooltip: previous ? t.extracted.previous : t.extracted.next,
         onPressed: enabled ? () => _navigate(previous ? -1 : 1) : null,

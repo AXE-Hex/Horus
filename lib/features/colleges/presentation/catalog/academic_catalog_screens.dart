@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -142,7 +143,7 @@ class _AcademicDirectoryState extends ConsumerState<_AcademicDirectory> {
                           ? null
                           : academicKindIcon(department.kind),
                     ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.fieldSpacing),
                     AppTextField(
                       key: const ValueKey('academic-catalog-search'),
                       controller: _search,
@@ -162,8 +163,8 @@ class _AcademicDirectoryState extends ConsumerState<_AcademicDirectory> {
                     if (!widget.departments) ...[
                       const SizedBox(height: 12),
                       Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
+                        spacing: AppSpacing.itemSpacing,
+                        runSpacing: AppSpacing.itemSpacing,
                         children: [
                           for (final kind in <AcademicEntryKind?>[
                             null,
@@ -200,7 +201,7 @@ class _AcademicDirectoryState extends ConsumerState<_AcademicDirectory> {
                         ],
                       ),
                     ],
-                    const SizedBox(height: 16),
+                    const SizedBox(height: AppSpacing.fieldSpacing),
                   ],
                 ),
               ),
@@ -222,7 +223,7 @@ class _AcademicDirectoryState extends ConsumerState<_AcademicDirectory> {
                   itemBuilder: (context, index) =>
                       AcademicEntryRow(entry: entries[index]),
                 ),
-              const SliverToBoxAdapter(child: SizedBox(height: 24)),
+              const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sectionSpacing)),
             ],
           );
         },
@@ -342,8 +343,8 @@ class _AcademicDetail extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Wrap(
-          spacing: 8,
-          runSpacing: 8,
+          spacing: AppSpacing.itemSpacing,
+          runSpacing: AppSpacing.itemSpacing,
           children: [
             TextButton.icon(
               onPressed: () =>
@@ -366,7 +367,7 @@ class _AcademicDetail extends StatelessWidget {
             content: content,
           ),
         if (isDepartment) ...[
-          const SizedBox(height: 16),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           FilledButton.tonalIcon(
             key: const ValueKey('department-programs'),
             onPressed: () => context.push(
@@ -401,9 +402,9 @@ class _AcademicDetail extends StatelessWidget {
                   preview: true,
                   fallbackIcon: academicKindIcon(entry.kind),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.fieldSpacing),
                 details,
-                const SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.fieldSpacing),
               ],
             ),
           ),
@@ -413,7 +414,7 @@ class _AcademicDetail extends StatelessWidget {
               itemBuilder: (context, index) =>
                   AcademicEntryRow(entry: related[index]),
             ),
-          const SliverToBoxAdapter(child: SizedBox(height: 24)),
+          const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sectionSpacing)),
         ],
       ),
     );

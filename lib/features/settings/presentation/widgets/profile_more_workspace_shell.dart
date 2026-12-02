@@ -134,7 +134,7 @@ class _ProfileMoreContextPane extends StatelessWidget {
               style: Theme.of(context).textTheme.titleLarge,
             ),
           ),
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           InkWell(
             onTap: canAccessRouteForState('/profile', auth)
                 ? () => context.go('/profile')
@@ -217,7 +217,7 @@ class _ProfileMoreContextPane extends StatelessWidget {
                 ),
               ),
           ],
-          const SizedBox(height: AppSpacing.lg),
+          const SizedBox(height: AppSpacing.fieldSpacing),
           TextButton.icon(
             onPressed: () => context.go('/more'),
             icon: const BackButtonIcon(),

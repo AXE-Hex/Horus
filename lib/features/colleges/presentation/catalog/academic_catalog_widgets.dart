@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:horus/core/constants/colleges_data.dart';
@@ -119,7 +120,7 @@ class AcademicCatalogHero extends StatelessWidget {
               )
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [media, const SizedBox(height: 16), identity],
+                children: [media, const SizedBox(height: AppSpacing.fieldSpacing), identity],
               ),
       );
     },
@@ -132,7 +133,7 @@ class AcademicCatalogHero extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 1000),
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(AppSpacing.lg),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -253,7 +254,7 @@ class AcademicEntityCard extends StatelessWidget {
                       alignment: Alignment.bottomCenter,
                       child: Container(
                         width: double.infinity,
-                        padding: const EdgeInsets.all(8),
+                        padding: const EdgeInsets.all(AppSpacing.sm),
                         decoration: BoxDecoration(
                           color: AppColors.navy950.withValues(alpha: .88),
                           borderRadius: const BorderRadius.vertical(
@@ -267,7 +268,7 @@ class AcademicEntityCard extends StatelessWidget {
               ),
             ),
             if (separateLabels)
-              Padding(padding: const EdgeInsets.all(12), child: labels),
+              Padding(padding: const EdgeInsets.all(AppSpacing.md), child: labels),
           ],
         ),
       ),
@@ -294,13 +295,13 @@ class AcademicCardSliver extends StatelessWidget {
       final columns = ((width + 16) / (minimumWidth + 16)).floor().clamp(1, 4);
       return SliverList.separated(
         itemCount: (itemCount / columns).ceil(),
-        separatorBuilder: (context, index) => const SizedBox(height: 16),
+        separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.fieldSpacing),
         itemBuilder: (context, row) => IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (var column = 0; column < columns; column++) ...[
-                if (column > 0) const SizedBox(width: 16),
+                if (column > 0) const SizedBox(width: AppSpacing.gridSpacing),
                 Expanded(
                   child: row * columns + column < itemCount
                       ? itemBuilder(context, row * columns + column)
@@ -361,7 +362,7 @@ class AcademicEducationalSection extends StatelessWidget {
             style: Theme.of(context).textTheme.bodyLarge,
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: AppSpacing.fieldSpacing),
         LayoutBuilder(
           builder: (context, constraints) {
             final columns =

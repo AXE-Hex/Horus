@@ -1,3 +1,4 @@
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -308,7 +309,7 @@ class _FullScreenGalleryState extends State<FullScreenGallery> {
   Widget _arrow({required bool previous, required bool enabled}) {
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return Padding(
-      padding: const EdgeInsets.all(8),
+      padding: const EdgeInsets.all(AppSpacing.sm),
       child: IconButton.filledTonal(
         tooltip: previous ? t.extracted.previous : t.extracted.next,
         onPressed: enabled ? () => _navigate(previous ? -1 : 1) : null,
