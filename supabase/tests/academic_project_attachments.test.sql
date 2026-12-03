@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 set local search_path = public, extensions;
-select plan(16);
+select plan(23);
 
 insert into auth.users(id, aud, role, email) values
   ('a6000000-0000-4000-8000-000000000001', 'authenticated', 'authenticated', 'project-dean@example.invalid'),
@@ -142,6 +142,47 @@ select is(public.get_academic_project_attachment('a6080000-0000-4000-8000-000000
 set local role service_role;
 select is(public.discard_academic_project_attachment('a6000000-0000-4000-8000-000000000002',
   'a6080000-0000-4000-8000-000000000001'), false, 'A file linked to history cannot be discarded');
+
+reset role;
+insert into private.academic_project_attachments
+  (id,project_id,team_id,deliverable_id,owner_id,filename,mime,byte_count,sha256,state)
+select candidate.id::uuid, t.project_id, t.id,'report',t.leader_id,'unused.txt',
+  'text/plain',5,repeat('b',64),candidate.state
+from private.academic_project_teams t cross join (values
+  ('a6080000-0000-4000-8000-000000000002','discarded'),
+  ('a6080000-0000-4000-8000-000000000003','ready'),
+  ('a6080000-0000-4000-8000-000000000004','discarded')
+) as candidate(id,state)
+where t.id=current_setting('project_attachment_test.team_id')::uuid;
+insert into storage.objects (bucket_id,name) values
+  ('academic-project-attachments','a6080000-0000-4000-8000-000000000001'),
+  ('academic-project-attachments','a6080000-0000-4000-8000-000000000002'),
+  ('academic-project-attachments','a6080000-0000-4000-8000-000000000003');
+
+select ok(not has_function_privilege('anon',
+  'public.claim_discarded_project_attachment_cleanup()', 'execute'), 'Anonymous users cannot claim cleanup work');
+select ok(not has_function_privilege('authenticated',
+  'public.claim_discarded_project_attachment_cleanup()', 'execute'), 'Authenticated users cannot claim cleanup work');
+select ok(has_function_privilege('service_role',
+  'public.claim_discarded_project_attachment_cleanup()', 'execute'), 'The worker can claim its cleanup work');
+
+set local role service_role;
+select is(public.claim_discarded_project_attachment_cleanup(),
+  array['a6080000-0000-4000-8000-000000000002']::uuid[],
+  'Only the discarded file with a Storage object is eligible');
+select is(public.claim_discarded_project_attachment_cleanup(),array[]::uuid[],
+  'A second worker excludes the file while its claim is fresh');
+reset role;
+update private.academic_project_attachments
+  set cleanup_attempted_at=statement_timestamp()-interval '2 minutes'
+  where id='a6080000-0000-4000-8000-000000000002';
+set local role service_role;
+select is(public.claim_discarded_project_attachment_cleanup(),
+  array['a6080000-0000-4000-8000-000000000002']::uuid[],
+  'The file is retried after its claim expires if Storage still has it');
+reset role;
+select is((select count(*) from storage.objects where bucket_id='academic-project-attachments'
+  and name like 'a6080000-%'),3::bigint, 'The database claim never deletes Storage metadata directly');
 
 select * from finish();
 rollback;

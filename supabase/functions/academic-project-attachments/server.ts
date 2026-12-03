@@ -1,5 +1,6 @@
 import { inspectContent, writeContent } from "../academic-draft-upload/server.ts";
 import { UploadFailure } from "../academic-draft-upload/upload_failure.ts";
+import { canRunVideoCleanup as canRunCleanup } from "../academic-draft-upload/cleanup_authority.ts";
 
 const bucket = "academic-project-attachments";
 const uuid = /^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/;
@@ -7,11 +8,11 @@ const deliverableKey = /^[a-zA-Z0-9_-]{1,64}$/;
 const headers = {
   "access-control-allow-origin": "*",
   "access-control-allow-methods": "POST, OPTIONS",
-  "access-control-allow-headers": "authorization, apikey, x-client-info, content-type, x-horus-project-file",
+  "access-control-allow-headers": "authorization, apikey, x-client-info, content-type, x-horus-project-file, x-horus-project-cleanup, x-horus-cleanup-token",
   "cache-control": "private, no-store",
   "x-content-type-options": "nosniff",
 };
-type Config = { url: string; publicKey: string; serviceKey: string };
+type Config = { url: string; publicKey: string; serviceKey: string; cleanupToken?: string };
 type Action =
   | { action: "read" | "discard"; fileId: string }
   | { action: "upload"; fileId: string; teamId: string; deliverable: string; filename: string };
@@ -44,6 +45,18 @@ export function createProjectAttachmentsHandler(config: Config, transport = fetc
   const serviceAuthorization = `Bearer ${config.serviceKey}`;
   const serviceHeaders = { apikey: config.serviceKey, authorization: serviceAuthorization };
 
+  async function removeFiles(ids: string[]) {
+    const response = await transport(`${storage}/${bucket}`, {
+      method: "DELETE",
+      headers: { ...serviceHeaders, "content-type": "application/json" },
+      body: JSON.stringify({ prefixes: ids }),
+      redirect: "error",
+      signal: AbortSignal.timeout(20000),
+    });
+    await response.body?.cancel();
+    if (!response.ok) throw new UploadFailure(503, "upload_unavailable");
+  }
+
   return async (request: Request): Promise<Response> => {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers });
     try {
@@ -53,7 +66,6 @@ export function createProjectAttachmentsHandler(config: Config, transport = fetc
       }
       const authorization = request.headers.get("authorization");
       if (!authorization?.startsWith("Bearer ")) throw new UploadFailure(401, "not_authenticated");
-      const action = parseAction(request);
       const userHeaders = { apikey: config.publicKey, authorization };
 
       const rpc = async (name: string, params: Record<string, unknown>, privileged = false) => {
@@ -73,6 +85,21 @@ export function createProjectAttachmentsHandler(config: Config, transport = fetc
         throw new UploadFailure(503, "upload_unavailable");
       };
 
+      if (request.headers.get("x-horus-project-cleanup") === "discarded") {
+        if (!canRunCleanup(request.headers, config)) {
+          throw new UploadFailure(403, "attachment_unavailable");
+        }
+        await request.body?.cancel();
+        const ids: unknown = await rpc("claim_discarded_project_attachment_cleanup", {}, true);
+        if (!Array.isArray(ids) || ids.length > 50 ||
+            ids.some((id) => typeof id !== "string" || !uuid.test(id))) {
+          throw new UploadFailure(503, "upload_unavailable");
+        }
+        if (ids.length) await removeFiles(ids);
+        return Response.json({ submitted: ids.length }, { headers });
+      }
+
+      const action = parseAction(request);
       if (action.action === "read") {
         const access = await rpc("get_academic_project_attachment", { p_file_id: action.fileId });
         if (!access || access.id !== action.fileId) {
@@ -109,15 +136,7 @@ export function createProjectAttachmentsHandler(config: Config, transport = fetc
       if (action.action === "discard") {
         const removed = await rpc("discard_academic_project_attachment", file, true);
         if (removed !== true) throw new UploadFailure(409, "attachment_unavailable");
-        const response = await transport(`${storage}/${bucket}`, {
-          method: "DELETE",
-          headers: { ...serviceHeaders, "content-type": "application/json" },
-          body: JSON.stringify({ prefixes: [action.fileId] }),
-          redirect: "error",
-          signal: AbortSignal.timeout(20000),
-        });
-        await response.body?.cancel();
-        if (!response.ok) throw new UploadFailure(503, "upload_unavailable");
+        await removeFiles([action.fileId]);
         return Response.json({ id: action.fileId }, { headers });
       }
       if (action.action !== "upload") throw new UploadFailure(400, "invalid_upload");
