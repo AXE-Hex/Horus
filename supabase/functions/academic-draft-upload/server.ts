@@ -80,7 +80,7 @@ async function digest(bytes: Uint8Array<ArrayBuffer>) {
   return Array.from(hash, (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
-async function inspectContent(request: Request): Promise<VerifiedContent> {
+export async function inspectContent(request: Request): Promise<VerifiedContent> {
   const mime = request.headers.get("content-type");
   const text = isTextMime(mime);
   if (
@@ -140,10 +140,16 @@ function makeRpcClient(
   };
 }
 
-async function writeContent(config: Config, id: string, content: VerifiedContent, requestFetch: typeof fetch) {
+export async function writeContent(
+  config: Config,
+  id: string,
+  content: VerifiedContent,
+  requestFetch: typeof fetch,
+  bucket = "academic_drafts",
+) {
   const headers = { apikey: config.serviceKey, authorization: `Bearer ${config.serviceKey}` };
   const path = `${config.url}/storage/v1/object`;
-  const object = `academic_drafts/${id}`;
+  const object = `${bucket}/${id}`;
   const upload = await requestFetch(`${path}/${object}`, {
     method: "POST",
     headers: {
