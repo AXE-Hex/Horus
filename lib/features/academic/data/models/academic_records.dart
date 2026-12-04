@@ -329,6 +329,17 @@ class StudentScheduleRecord {
   final String? teachingAssistantName;
   final CourseScheduleSummary? course;
 
+  /// The person physically responsible for teaching this session, not the
+  /// academic owner of the course or the supervisor of an assistant.
+  String? get actualInstructorName {
+    final name = switch (scheduleType) {
+      ScheduleType.lecture || ScheduleType.online => professorName,
+      ScheduleType.lab || ScheduleType.tutorial => teachingAssistantName,
+      ScheduleType.unknown => null,
+    };
+    return name == null || name.trim().isEmpty ? null : name.trim();
+  }
+
   /// Ordinary schedule rows contain a canonical session designation, not
   /// permission to display the supervision badge to this viewer.
   factory StudentScheduleRecord.fromJson(
@@ -362,9 +373,7 @@ class StudentScheduleRecord {
       building: row.optionalString('building'),
       sectionName: row.optionalString('section_name'),
       subSectionName: row.optionalString('sub_section_name'),
-      professorName:
-          professor?.optionalString('full_name') ??
-          courseRow?.optionalRow('professor')?.optionalString('full_name'),
+      professorName: professor?.optionalString('full_name'),
       teachingAssistantName: teachingAssistant?.optionalString('full_name'),
       course: courseRow == null
           ? null

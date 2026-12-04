@@ -67,25 +67,26 @@ class RegistrationWeeklyPreview extends StatelessWidget {
     final course = _map(row['course']);
     final professor = _map(row['assigned_professor']);
     final assistant = _map(row['teaching_assistant']);
-    final owner = _map(course['professor']);
     final kind = row['schedule_type']?.toString();
     final courseName =
         (isArabic ? course['name_ar'] ?? course['name_en'] : course['name_en'])
             ?.toString() ??
         '';
-    final actualProfessor = professor['full_name'] ?? owner['full_name'];
+    final actualProfessor = professor['full_name'];
     final actualAssistant = assistant['full_name'];
     final room = [
       row['building'],
       row['room'],
     ].whereType<String>().where((value) => value.isNotEmpty).join(' · ');
     final details = <String>[
-      if (actualAssistant is String &&
-          actualAssistant.isNotEmpty &&
-          kind != 'lecture')
-        t.ui.formats.teaching_assistant_name(value: actualAssistant)
-      else if (actualProfessor is String && actualProfessor.isNotEmpty)
-        t.ui.formats.professor_name(value: actualProfessor),
+      if ((kind == 'lab' || kind == 'tutorial') &&
+          actualAssistant is String &&
+          actualAssistant.trim().isNotEmpty)
+        t.ui.formats.teaching_assistant_name(value: actualAssistant.trim()),
+      if ((kind == 'lecture' || kind == 'online') &&
+          actualProfessor is String &&
+          actualProfessor.trim().isNotEmpty)
+        t.ui.formats.professor_name(value: actualProfessor.trim()),
       if (room.isNotEmpty) room,
     ];
     return Padding(

@@ -126,19 +126,28 @@ void main() {
                   'end_time': '10:00',
                   'schedule_type': 'lecture',
                   'is_supervision': true,
+                  'assigned_professor': {'full_name': 'Actual lecturer'},
+                  'teaching_assistant': {'full_name': 'Wrong assistant'},
+                  'course': {
+                    'name_en': 'Lecture',
+                    'professor': {'full_name': 'Course owner'},
+                  },
                 },
                 {
                   'day': 'sunday',
                   'start_time': '10:00',
                   'end_time': '10:30',
-                  'schedule_type': 'lecture',
+                  'schedule_type': 'lab',
                   'is_supervision': false,
+                  'assigned_professor': {'full_name': 'Wrong supervisor'},
+                  'teaching_assistant': {'full_name': 'Actual assistant'},
                 },
                 {
                   'day': 'sunday',
                   'start_time': '10:30',
                   'end_time': '11:00',
-                  'schedule_type': 'lecture',
+                  'schedule_type': 'tutorial',
+                  'assigned_professor': {'full_name': 'Wrong fallback'},
                 },
               ],
             ),
@@ -149,7 +158,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(ScheduleSupervisionBadge), findsNothing);
     expect(find.text(t.schedule.supervision), findsNothing);
-    expect(find.text(t.schedule.type_lecture), findsNWidgets(3));
+    expect(find.text(t.schedule.type_lecture), findsOneWidget);
+    expect(find.textContaining('Actual lecturer'), findsOneWidget);
+    expect(find.textContaining('Actual assistant'), findsOneWidget);
+    for (final name in [
+      'Wrong assistant',
+      'Course owner',
+      'Wrong supervisor',
+      'Wrong fallback',
+    ]) {
+      expect(find.textContaining(name), findsNothing);
+    }
     expect(tester.takeException(), isNull);
   });
 

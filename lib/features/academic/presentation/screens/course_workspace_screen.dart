@@ -732,10 +732,7 @@ class _CourseSchedule extends ConsumerWidget {
                     .whereType<String>()
                     .where((value) => value.isNotEmpty)
                     .join(' · ');
-                final staff = [item.professorName, item.teachingAssistantName]
-                    .whereType<String>()
-                    .where((value) => value.isNotEmpty)
-                    .join(' · ');
+                final staff = item.actualInstructorName ?? '';
                 final details = [
                   room,
                   section,

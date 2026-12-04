@@ -8,6 +8,57 @@ import 'package:horus/features/academic/presentation/widgets/horus_schedule_view
 import 'package:horus/features/academic/presentation/widgets/schedule_presentation.dart';
 
 void main() {
+  test('session instructor never falls back to course owner or supervisor', () {
+    final row = <String, dynamic>{
+      'id': 'session',
+      'course_id': 'course',
+      'day': 'sunday',
+      'start_time': '09:30:00',
+      'end_time': '11:00:00',
+      'courses': {
+        'name_en': 'Course',
+        'professor': {'full_name': 'Course owner'},
+      },
+      'assigned_professor': {'full_name': 'Assigned professor'},
+      'teaching_assistant': {'full_name': 'Assigned assistant'},
+    };
+    for (final type in ['lab', 'tutorial']) {
+      expect(
+        StudentScheduleRecord.fromJson({
+          ...row,
+          'schedule_type': type,
+        }).actualInstructorName,
+        'Assigned assistant',
+      );
+      expect(
+        StudentScheduleRecord.fromJson({
+          ...row,
+          'schedule_type': type,
+          'teaching_assistant': null,
+        }).actualInstructorName,
+        isNull,
+      );
+    }
+    for (final type in ['lecture', 'online']) {
+      expect(
+        StudentScheduleRecord.fromJson({
+          ...row,
+          'schedule_type': type,
+        }).actualInstructorName,
+        'Assigned professor',
+      );
+      expect(
+        StudentScheduleRecord.fromJson({
+          ...row,
+          'schedule_type': type,
+          'assigned_professor': null,
+        }).actualInstructorName,
+        isNull,
+      );
+    }
+  });
+
+
   test('raw designation is never a viewer authorization', () {
     final row = {
       'id': 'practical',

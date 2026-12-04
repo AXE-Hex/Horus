@@ -282,11 +282,8 @@ class _WeeklyMeetingCard extends StatelessWidget {
         ? AppColors.gold500
         : AppColors.gold900;
     final details = [
-      if (slot.professorName ?? slot.course?.instructorName
-          case final String instructor)
+      if (slot.actualInstructorName case final String instructor)
         (Icons.person_outline, instructor),
-      if (slot.teachingAssistantName case final String assistant)
-        (Icons.person_outline, assistant),
       if ([
             slot.building,
             slot.room,
