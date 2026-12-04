@@ -160,6 +160,10 @@ jobs:
         run: |
           deno check --node-modules-dir=none supabase/functions/academic-draft-upload/index.ts
           deno test --node-modules-dir=none supabase/functions/academic-draft-upload/
+      - name: Academic project attachment Edge checks
+        run: |
+          deno check --node-modules-dir=none supabase/functions/academic-project-attachments/index.ts
+          deno test --node-modules-dir=none supabase/functions/academic-project-attachments/
       - name: Actual 21-role, message, presence and resumable-media API contracts
         run: |
           flutter test --no-pub --concurrency=1 --reporter expanded \

@@ -1,9 +1,10 @@
 import 'dart:async';
 import 'dart:convert';
-import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+// ignore: depend_on_referenced_packages
+import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -19,6 +20,8 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
     show AuthClientOptions, SupabaseClient, User;
+// ignore: depend_on_referenced_packages
+import 'package:yet_another_json_isolate/yet_another_json_isolate.dart';
 
 import '../../support/supabase_session.dart';
 import 'academic_draft_video_repository_test.dart'
@@ -52,6 +55,33 @@ class _Identity extends AuthController {
     ),
     permissionCodes: {RolePermission.uploadMaterials.code},
   );
+}
+
+class _TestJsonCodec extends YAJsonIsolate {
+  @override
+  Future<Object?> decode(String json) async => jsonDecode(json);
+
+  @override
+  Future<String> encode(Object? value) async => jsonEncode(value);
+
+  @override
+  Future<void> dispose() async {}
+}
+
+class _VideoPicker extends FileSelectorPlatform {
+  final _video = XFile.fromData(
+    Uint8List(chunkBytes + 9),
+    name: 'lecture.mp4',
+    path: 'lecture.mp4',
+    mimeType: 'video/mp4',
+  );
+
+  @override
+  Future<XFile?> openFile({
+    List<XTypeGroup>? acceptedTypeGroups,
+    String? initialDirectory,
+    String? confirmButtonText,
+  }) async => _video;
 }
 
 class _Server {
@@ -123,12 +153,9 @@ Future<void> _waitFor(
   String transition,
   bool Function() condition,
 ) async {
-  final timer = Stopwatch()..start();
-  // Picker I/O and Supabase response decoding run outside the widget clock.
-  while (!condition() && timer.elapsed < const Duration(seconds: 20)) {
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 10)),
-    );
+  // All file selection and transfer boundaries are controlled in this test.
+  // Advancing widget time keeps async work independent of runner scheduling.
+  for (var frame = 0; frame < 1000 && !condition(); frame++) {
     await tester.pump(const Duration(milliseconds: 20));
   }
   expect(condition(), isTrue, reason: transition);
@@ -144,27 +171,23 @@ Future<(_Identity, _Server)> _parkUpload(
   addTearDown(() {
     if (!server.releaseChunk.isCompleted) server.releaseChunk.complete();
   });
+  final codec = _TestJsonCodec();
+  addTearDown(codec.dispose);
   final client = (await tester.runAsync(() async {
     final client = SupabaseClient(
       'http://localhost:54321',
       'test-public-key',
       authOptions: const AuthClientOptions(autoRefreshToken: false),
       httpClient: MockClient(server.api),
+      isolate: codec,
     );
     await restoreTestSession(client, owner);
     return client;
   }))!;
   addTearDown(() => tester.runAsync(client.dispose));
-  final directory = (await tester.runAsync(
-    () => Directory.systemTemp.createTemp('horus-video-recovery-'),
-  ))!;
-  addTearDown(() => tester.runAsync(() => directory.delete(recursive: true)));
-  final video = File('${directory.path}/lecture.mp4');
-  await tester.runAsync(() => video.writeAsBytes(Uint8List(chunkBytes + 9)));
-  const picker = MethodChannel('plugins.flutter.io/file_selector');
-  final messenger = tester.binding.defaultBinaryMessenger;
-  messenger.setMockMethodCallHandler(picker, (_) async => [video.path]);
-  addTearDown(() => messenger.setMockMethodCallHandler(picker, null));
+  final picker = FileSelectorPlatform.instance;
+  FileSelectorPlatform.instance = _VideoPicker();
+  addTearDown(() => FileSelectorPlatform.instance = picker);
 
   FlutterSecureStorage.setMockInitialValues({});
   final origin = Uri.parse('http://localhost:54321');
