@@ -617,6 +617,7 @@ class _TranslationsScheduleZh extends TranslationsScheduleEn {
 	@override String get sunday => '星期日';
 	@override String get instructor => '讲师';
 	@override String get doctor => '博士';
+	@override String get supervision => '指导';
 	@override String get type_lecture => '讲座';
 	@override String get type_section => '小班课';
 	@override String get status_active => '待开始';
@@ -5602,6 +5603,7 @@ extension on TranslationsZh {
 			'schedule.sunday' => '星期日',
 			'schedule.instructor' => '讲师',
 			'schedule.doctor' => '博士',
+			'schedule.supervision' => '指导',
 			'schedule.type_lecture' => '讲座',
 			'schedule.type_section' => '小班课',
 			'schedule.status_active' => '待开始',
@@ -5957,9 +5959,9 @@ extension on TranslationsZh {
 			'academic.cumulative_gpa' => '累积绩点',
 			'academic.database_systems' => '数据库系统',
 			'academic.data_structures' => '数据结构',
-			'academic.d_mmmm' => 'MMMM',
 			_ => null,
 		} ?? switch (path) {
+			'academic.d_mmmm' => 'MMMM',
 			'academic.deep_learning' => '深度学习',
 			'academic.days' => '天',
 			'academic.english_composition' => '英语作文',
@@ -6471,9 +6473,9 @@ extension on TranslationsZh {
 			'extracted.quick_actions' => '快速行动',
 			'extracted.delete' => '删除',
 			'extracted.merged' => '合并',
-			'extracted.user_details' => '用户详细信息',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.user_details' => '用户详细信息',
 			'extracted.verification' => '确认',
 			'extracted.tags' => '标签',
 			'extracted.danger_zone' => '危险区',
@@ -6985,9 +6987,9 @@ extension on TranslationsZh {
 			'ui.registration.submit_registration' => '提交选课登记',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => '确认前请解决学分、容量或课表要求。',
 			'ui.registration.your_gpa' => '您的绩点',
-			'ui.registration.pending_publication' => '等待发布',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.pending_publication' => '等待发布',
 			'ui.registration.priority_tier' => '优先级',
 			'ui.registration.opens' => '开放',
 			'ui.registration.closes' => '截止',
@@ -7499,9 +7501,9 @@ extension on TranslationsZh {
 			'resource_errors.invalid_page' => '分页范围无效。',
 			'resource_errors.record_missing' => '找不到请求的记录。',
 			'resource_errors.invalid_link_duration' => '文件链接有效期无效。',
-			'resource_errors.course_file_unavailable' => '此课程文件不可用。',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.course_file_unavailable' => '此课程文件不可用。',
 			'resource_errors.upload_failed' => '无法完成文件上传。',
 			'resource_errors.unknown_name' => '未知',
 			'resource_errors.identifier_table' => '表',

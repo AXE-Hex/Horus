@@ -1,3 +1,4 @@
+import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/data/repositories/academic_repository.dart';
 import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
 import 'package:horus/features/academic/presentation/providers/student_attendance_provider.dart';
@@ -407,6 +408,7 @@ Future<void> _pumpWorkspace(
   UserRole role = UserRole.student,
   Set<String>? permissionCodes,
   List<SharedFileRecord> materials = const [],
+  List<StudentScheduleRecord> schedule = const [],
   bool legacyDraftFixture = false,
 }) async {
   await tester.runAsync(
@@ -477,7 +479,7 @@ Future<void> _pumpWorkspace(
           }),
           courseWorkspaceScheduleProvider.overrideWith((ref, courseId) async {
             expect(courseId, 'course-123');
-            return const [];
+            return schedule;
           }),
           courseWorkspaceAnnouncementsProvider.overrideWith((
             ref,
@@ -550,6 +552,32 @@ Future<void> _pumpWorkspace(
 }
 
 void main() {
+  testWidgets(
+    'course timetable labels a supervision session and its base type',
+    (tester) async {
+      await _pumpWorkspace(
+        tester,
+        section: CourseWorkspaceSection.schedule,
+        schedule: const [
+          StudentScheduleRecord(
+            id: 'lab',
+            courseId: 'course-123',
+            day: ScheduleDay.monday,
+            startTime: '10:00:00',
+            endTime: '11:00:00',
+            room: 'Room A',
+            scheduleType: ScheduleType.lab,
+            isSupervision: true,
+          ),
+        ],
+      );
+
+      expect(find.text(t.ui.schedule_builder.lab), findsOneWidget);
+      expect(find.text(t.schedule.supervision), findsOneWidget);
+      expect(find.text('Room A'), findsOneWidget);
+    },
+  );
+
   testWidgets('material filters use the current folder and background query', (
     tester,
   ) async {

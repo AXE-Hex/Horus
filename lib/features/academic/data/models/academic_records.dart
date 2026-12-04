@@ -304,6 +304,7 @@ class StudentScheduleRecord {
     required this.startTime,
     required this.endTime,
     required this.scheduleType,
+    this.isSupervision = false,
     this.room,
     this.building,
     this.sectionName,
@@ -319,6 +320,7 @@ class StudentScheduleRecord {
   final String startTime;
   final String endTime;
   final ScheduleType scheduleType;
+  final bool isSupervision;
   final String? room;
   final String? building;
   final String? sectionName;
@@ -345,6 +347,7 @@ class StudentScheduleRecord {
         (value) => value.name == row.optionalString('schedule_type'),
         orElse: () => ScheduleType.unknown,
       ),
+      isSupervision: row.boolOr('is_supervision', false),
       room: row.optionalString('room'),
       building: row.optionalString('building'),
       sectionName: row.optionalString('section_name'),

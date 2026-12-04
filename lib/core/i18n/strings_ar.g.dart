@@ -688,6 +688,7 @@ class _TranslationsScheduleAr extends TranslationsScheduleEn {
 	@override String get sunday => 'الأحد';
 	@override String get instructor => 'المحاضر';
 	@override String get doctor => 'د.';
+	@override String get supervision => 'إشراف';
 	@override String get type_lecture => 'محاضرة';
 	@override String get type_section => 'سكشن';
 	@override String get status_active => 'قادمة';
@@ -5664,6 +5665,7 @@ extension on TranslationsAr {
 			'schedule.sunday' => 'الأحد',
 			'schedule.instructor' => 'المحاضر',
 			'schedule.doctor' => 'د.',
+			'schedule.supervision' => 'إشراف',
 			'schedule.type_lecture' => 'محاضرة',
 			'schedule.type_section' => 'سكشن',
 			'schedule.status_active' => 'قادمة',
@@ -5957,9 +5959,9 @@ extension on TranslationsAr {
 			'extracted.description_english' => 'الوصف بالإنجليزية',
 			'extracted.description_arabic' => 'الوصف بالعربية',
 			'extracted.permissions' => 'الصلاحيات',
-			'extracted.role_created' => 'تم إنشاء الرتبة بنجاح',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.role_created' => 'تم إنشاء الرتبة بنجاح',
 			'extracted.merge_two_roles' => 'دمج رتبتين',
 			'extracted.select_two_roles_to_combine_their_permis' => 'اختر رتبتين لدمجهما وإنشاء رتبة مدمجة جديدة',
 			'extracted.first_role' => 'الرتبة الأولى',
@@ -6471,9 +6473,9 @@ extension on TranslationsAr {
 			'shared.support_title' => 'الدعم والمساعدة',
 			'shared.email_us' => 'راسلنا عبر البريد الإلكتروني',
 			'shared.call_us' => 'اتصل بنا',
-			'shared.whatsapp' => 'واتساب',
 			_ => null,
 		} ?? switch (path) {
+			'shared.whatsapp' => 'واتساب',
 			'shared.report_issue' => 'الإبلاغ عن مشكلة',
 			'shared.faq' => 'التعليمات',
 			'shared.tutorials_title' => 'دروس وأدلة',
@@ -6985,9 +6987,9 @@ extension on TranslationsAr {
 			'ui.registration.submit_registration' => 'إرسال طلب التسجيل',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'عالج متطلبات الساعات أو السعة أو الجدول قبل التأكيد.',
 			'ui.registration.your_gpa' => 'معدلك التراكمي',
-			'ui.registration.pending_publication' => 'بانتظار النشر',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.pending_publication' => 'بانتظار النشر',
 			'ui.registration.priority_tier' => 'شريحة الأولوية',
 			'ui.registration.opens' => 'يفتح',
 			'ui.registration.closes' => 'يغلق',
@@ -7499,9 +7501,9 @@ extension on TranslationsAr {
 			'resource_errors.invalid_page' => 'نطاق الصفحة غير صالح.',
 			'resource_errors.record_missing' => 'تعذر العثور على السجل المطلوب.',
 			'resource_errors.invalid_link_duration' => 'مدة رابط الملف غير صالحة.',
-			'resource_errors.course_file_unavailable' => 'ملف المقرر هذا غير متاح.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.course_file_unavailable' => 'ملف المقرر هذا غير متاح.',
 			'resource_errors.upload_failed' => 'تعذر إكمال رفع الملف.',
 			'resource_errors.unknown_name' => 'غير معروف',
 			'resource_errors.identifier_table' => 'الجدول',

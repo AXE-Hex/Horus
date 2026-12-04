@@ -1,5 +1,10 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:horus/core/data/db_row.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/theme/app_theme.dart';
+import 'package:horus/features/academic/academic.dart'
+    show ScheduleSupervisionBadge;
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:horus/features/enrollment/data/models/tuition_registration_receipt.dart';
 import 'package:horus/features/enrollment/presentation/widgets/registration_weekly_preview.dart';
@@ -92,6 +97,60 @@ void main() {
       }).courseFirstRegistration,
       isTrue,
     );
+  });
+
+  testWidgets('paid preview marks supervision independently of activity type', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 950);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.darkTheme,
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: const TextScaler.linear(2)),
+          child: child!,
+        ),
+        home: Scaffold(
+          body: SingleChildScrollView(
+            child: RegistrationWeeklyPreview(
+              isArabic: false,
+              rows: [
+                {
+                  'day': 'sunday',
+                  'start_time': '09:30',
+                  'end_time': '10:00',
+                  'schedule_type': 'lecture',
+                  'is_supervision': true,
+                },
+                {
+                  'day': 'sunday',
+                  'start_time': '10:00',
+                  'end_time': '10:30',
+                  'schedule_type': 'lecture',
+                  'is_supervision': false,
+                },
+                {
+                  'day': 'sunday',
+                  'start_time': '10:30',
+                  'end_time': '11:00',
+                  'schedule_type': 'lecture',
+                },
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(ScheduleSupervisionBadge), findsOneWidget);
+    expect(find.text(t.schedule.supervision), findsOneWidget);
+    expect(find.text(t.schedule.type_lecture), findsNWidgets(3));
+    expect(tester.takeException(), isNull);
   });
 
   test('weekly preview uses academic day order and chronological slots', () {

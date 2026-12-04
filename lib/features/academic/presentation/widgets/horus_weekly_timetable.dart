@@ -267,13 +267,7 @@ class _WeeklyMeetingCard extends StatelessWidget {
         ? slot.course?.nameAr ?? slot.course?.nameEn
         : slot.course?.nameEn;
     final lecture = slot.scheduleType == ScheduleType.lecture;
-    final label = switch (slot.scheduleType) {
-      ScheduleType.lecture => t.schedule.type_lecture,
-      ScheduleType.lab => t.ui.schedule_builder.lab,
-      ScheduleType.tutorial => t.schedule.type_section,
-      ScheduleType.online => t.schedule.status_online,
-      ScheduleType.unknown => t.schedule.time,
-    };
+    final label = timetableSessionTypeLabel(slot.scheduleType);
     final now = DateTime.now();
     final start = _ScheduleMeetingCard._minutes(slot.startTime);
     final end = _ScheduleMeetingCard._minutes(slot.endTime);
@@ -373,6 +367,7 @@ class _WeeklyMeetingCard extends StatelessWidget {
                         theme.textTheme.titleSmall,
                       )?.copyWith(fontWeight: FontWeight.w700),
                     ),
+                    if (slot.isSupervision) const ScheduleSupervisionBadge(),
                     if (active)
                       Text(
                         t.academic.live,

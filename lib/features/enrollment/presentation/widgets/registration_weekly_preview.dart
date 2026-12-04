@@ -2,6 +2,8 @@ import 'package:horus/core/theme/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:horus/core/i18n/schedule_labels.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/features/academic/academic.dart'
+    show ScheduleSupervisionBadge;
 
 /// Chronological, day-grouped preview. It represents a proposed timetable,
 /// never a confirmed enrollment or a payment receipt.
@@ -133,6 +135,11 @@ class RegistrationWeeklyPreview extends StatelessWidget {
                 ].join(' · '),
                 style: TextStyle(color: colors.onSurfaceVariant),
               ),
+              if (row['is_supervision'] == true)
+                const Padding(
+                  padding: EdgeInsets.only(top: AppSpacing.itemSpacing),
+                  child: ScheduleSupervisionBadge(),
+                ),
               for (final detail in details)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),

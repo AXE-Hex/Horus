@@ -2,6 +2,7 @@ import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/features/academic/presentation/providers/staff_attendance_provider.dart';
 import 'package:horus/features/academic/presentation/providers/professor_provider.dart';
 import 'package:horus/core/i18n/schedule_labels.dart';
+import 'package:horus/features/academic/presentation/widgets/schedule_presentation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -747,7 +748,30 @@ class _CourseSchedule extends ConsumerWidget {
                     title: Text(
                       '${scheduleDayLabel(item.day.name)} · ${_formatTime(context, item.startTime)}–${_formatTime(context, item.endTime)}',
                     ),
-                    subtitle: details.isEmpty ? null : Text(details),
+                    subtitle: item.isSupervision
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const SizedBox(height: AppSpacing.xs),
+                              Wrap(
+                                spacing: AppSpacing.sm,
+                                runSpacing: AppSpacing.xs,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  Text(
+                                    timetableSessionTypeLabel(
+                                      item.scheduleType,
+                                    ),
+                                  ),
+                                  const ScheduleSupervisionBadge(),
+                                ],
+                              ),
+                              if (details.isNotEmpty) Text(details),
+                            ],
+                          )
+                        : details.isEmpty
+                        ? null
+                        : Text(details),
                   ),
                 );
               },

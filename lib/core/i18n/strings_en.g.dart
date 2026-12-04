@@ -1531,6 +1531,9 @@ class TranslationsScheduleEn {
 	/// en: 'Dr.'
 	String get doctor => 'Dr.';
 
+	/// en: 'Supervision'
+	String get supervision => 'Supervision';
+
 	/// en: 'Lecture'
 	String get type_lecture => 'Lecture';
 
@@ -11027,6 +11030,7 @@ extension on Translations {
 			'schedule.sunday' => 'Sunday',
 			'schedule.instructor' => 'Instructor',
 			'schedule.doctor' => 'Dr.',
+			'schedule.supervision' => 'Supervision',
 			'schedule.type_lecture' => 'Lecture',
 			'schedule.type_section' => 'Section',
 			'schedule.status_active' => 'Upcoming',
@@ -11320,9 +11324,9 @@ extension on Translations {
 			'academic.cumulative_gpa' => 'Cumulative GPA',
 			'academic.d_mmmm' => 'd MMMM',
 			'academic.data_structures' => 'Data Structures',
-			'academic.database_systems' => 'Database Systems',
 			_ => null,
 		} ?? switch (path) {
+			'academic.database_systems' => 'Database Systems',
 			'academic.days' => 'Days',
 			'academic.deep_learning' => 'Deep Learning',
 			'academic.english_composition' => 'English Composition',
@@ -11834,9 +11838,9 @@ extension on Translations {
 			'extracted.delete_role' => 'Delete Role',
 			'extracted.delete_role_rolenameen_this_cannot_be_undone' => ({required Object role_nameEn}) => 'Delete "${role_nameEn}"? This cannot be undone.',
 			'extracted.delete' => 'Delete',
-			'extracted.leadership' => 'Leadership',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.leadership' => 'Leadership',
 			'extracted.teaching' => 'Teaching',
 			'extracted.student_affairs' => 'Student Affairs',
 			'extracted.facilities' => 'Facilities',
@@ -12348,9 +12352,9 @@ extension on Translations {
 			'ui.registration.submit_registration' => 'Submit registration',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Resolve the credit, capacity, or timetable requirement before confirmation.',
 			'ui.registration.your_gpa' => 'Your GPA',
-			'ui.registration.pending_publication' => 'Pending publication',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.pending_publication' => 'Pending publication',
 			'ui.registration.priority_tier' => 'Priority tier',
 			'ui.registration.opens' => 'Opens',
 			'ui.registration.closes' => 'Closes',
@@ -12862,9 +12866,9 @@ extension on Translations {
 			'resource_errors.invalid_page' => 'Invalid page range.',
 			'resource_errors.record_missing' => 'The requested record could not be found.',
 			'resource_errors.invalid_link_duration' => 'Invalid file link duration.',
-			'resource_errors.course_file_unavailable' => 'This course file is unavailable.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.course_file_unavailable' => 'This course file is unavailable.',
 			'resource_errors.upload_failed' => 'File upload could not be completed.',
 			'resource_errors.unknown_name' => 'Unknown',
 			'resource_errors.identifier_table' => 'table',

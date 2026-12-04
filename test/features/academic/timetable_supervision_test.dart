@@ -1,0 +1,109 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/theme/app_theme.dart';
+import 'package:horus/features/academic/data/models/academic_records.dart';
+import 'package:horus/features/academic/presentation/widgets/horus_schedule_view.dart';
+import 'package:horus/features/academic/presentation/widgets/schedule_presentation.dart';
+
+void main() {
+  const sessionTypes = {
+    ScheduleType.lecture: 'محاضرة',
+    ScheduleType.lab: 'معمل',
+    ScheduleType.tutorial: 'سكشن',
+  };
+
+  for (final type in sessionTypes.entries) {
+    testWidgets(
+      '${type.key.name} keeps its Arabic type in both timetable modes',
+      (tester) async {
+        await tester.runAsync(
+          () => LocaleSettings.setLocale(
+            AppLocale.ar,
+            listenToDeviceLocale: false,
+          ),
+        );
+        final semantics = tester.ensureSemantics();
+        tester.view.physicalSize = const Size(320, 1000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: const Locale('ar'),
+            supportedLocales: AppLocaleUtils.supportedLocales,
+            localizationsDelegates: GlobalMaterialLocalizations.delegates,
+            theme: AppTheme.darkTheme,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(
+                context,
+              ).copyWith(textScaler: TextScaler.linear(2)),
+              child: child!,
+            ),
+            home: Scaffold(
+              body: HorusScheduleView(
+                meetings: [
+                  _meeting(type.key, isSupervision: false),
+                  _meeting(type.key, isSupervision: true),
+                ],
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        void verify() {
+          expect(find.text(type.value), findsNWidgets(2));
+          expect(find.text('إشراف'), findsOneWidget);
+          expect(find.bySemanticsLabel(RegExp('إشراف')), findsOneWidget);
+          final badge = find.byType(ScheduleSupervisionBadge);
+          expect(Directionality.of(tester.element(badge)), TextDirection.rtl);
+          expect(Theme.of(tester.element(badge)).brightness, Brightness.dark);
+          final surface = tester.widget<Container>(
+            find.descendant(of: badge, matching: find.byType(Container)).first,
+          );
+          final background = (surface.decoration! as BoxDecoration).color!;
+          final foreground = tester
+              .widget<Text>(find.text('إشراف'))
+              .style!
+              .color!;
+          final luminances = [
+            background.computeLuminance(),
+            foreground.computeLuminance(),
+          ]..sort();
+          expect(
+            (luminances.last + .05) / (luminances.first + .05),
+            greaterThan(4.5),
+          );
+          expect(tester.takeException(), isNull);
+        }
+
+        verify();
+        await tester.tap(
+          find.byKey(const ValueKey('schedule-week-cards-true')),
+        );
+        await tester.pumpAndSettle();
+        verify();
+        semantics.dispose();
+      },
+    );
+  }
+}
+
+StudentScheduleRecord _meeting(
+  ScheduleType type, {
+  required bool isSupervision,
+}) => StudentScheduleRecord.fromJson({
+  'id': 'session-$isSupervision',
+  'course_id': 'course-1',
+  'day': 'saturday',
+  'start_time': isSupervision ? '10:00:00' : '08:00:00',
+  'end_time': isSupervision ? '11:00:00' : '09:00:00',
+  'schedule_type': type.name,
+  'is_supervision': isSupervision,
+  'courses': {
+    'name_en': 'Data integrity and authentication',
+    'name_ar': 'سلامة البيانات والمصادقة',
+  },
+});

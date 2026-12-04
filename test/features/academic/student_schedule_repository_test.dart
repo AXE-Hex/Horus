@@ -28,7 +28,11 @@ void main() {
             ],
             '/rest/v1/schedules' => [
               _row('group-lecture', 'group-i', null),
-              _row('my-section', 'group-i', 'sub-i2'),
+              {
+                ..._row('my-section', 'group-i', 'sub-i2'),
+                'schedule_type': 'tutorial',
+                'is_supervision': true,
+              },
               _row('other-section', 'group-i', 'sub-i3'),
               _row('other-group', 'group-ii', null),
             ],
@@ -51,9 +55,97 @@ void main() {
         'group-lecture',
         'my-section',
       ]);
+      expect(result.first.isSupervision, isFalse);
+      expect(result.last.isSupervision, isTrue);
+      expect(result.last.scheduleType.name, 'tutorial');
+      expect(
+        requests.last.queryParameters['select'],
+        contains('is_supervision'),
+      );
       expect(requests.first.queryParameters['student_id'], 'eq.student-1');
       expect(requests.first.queryParameters['semester'], 'eq.2026-1');
       expect(requests.last.queryParameters['semester'], 'eq.2026-1');
+    },
+  );
+  test(
+    'staff schedule retries legacy schemas without changing its scope',
+    () async {
+      final queries = <Map<String, String>>[];
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-public-key',
+        httpClient: MockClient((request) async {
+          queries.add(request.url.queryParameters);
+          final asksForSupervision = queries.last['select']!.contains(
+            'is_supervision',
+          );
+          return http.Response(
+            jsonEncode(
+              asksForSupervision
+                  ? {
+                      'code': '42703',
+                      'message':
+                          'column schedules.is_supervision does not exist',
+                    }
+                  : [_row('legacy-slot', 'group-i', null)],
+            ),
+            asksForSupervision ? 400 : 200,
+            request: request,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      );
+      addTearDown(client.dispose);
+      final result = await AcademicRepository(
+        client,
+      ).getTeachingStaffSchedule(profileId: 'staff-1', semester: '2026-1');
+      expect(result.single.isSupervision, isFalse);
+      expect(queries, hasLength(2));
+      final expectedLegacyQuery = Map.of(queries.first);
+      expect(
+        expectedLegacyQuery['or'],
+        '(professor_id.eq.staff-1,teaching_assistant_id.eq.staff-1)',
+      );
+      expect(expectedLegacyQuery['semester'], 'eq.2026-1');
+      expectedLegacyQuery.update(
+        'select',
+        (value) => value.replaceFirst('is_supervision,', ''),
+      );
+      expect(queries.last, expectedLegacyQuery);
+    },
+  );
+
+  test(
+    'staff schedule never retries a permission error as a legacy read',
+    () async {
+      var calls = 0;
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-public-key',
+        httpClient: MockClient((request) async {
+          calls++;
+          return http.Response(
+            '{"code":"42501","message":"permission denied for schedules.is_supervision"}',
+            403,
+            request: request,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      );
+      addTearDown(client.dispose);
+      await expectLater(
+        AcademicRepository(
+          client,
+        ).getTeachingStaffSchedule(profileId: 'staff-1', semester: '2026-1'),
+        throwsA(
+          isA<PostgrestException>().having(
+            (error) => error.code,
+            'code',
+            '42501',
+          ),
+        ),
+      );
+      expect(calls, 1);
     },
   );
 }

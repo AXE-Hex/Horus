@@ -16,3 +16,5 @@ export 'presentation/providers/professor_provider.dart'
 export 'presentation/providers/student_schedule_provider.dart'
     show studentScheduleProvider;
 export 'data/models/professor_profile_models.dart' show ProfessorProfile;
+export 'presentation/widgets/schedule_presentation.dart'
+    show ScheduleSupervisionBadge, timetableSessionTypeLabel;

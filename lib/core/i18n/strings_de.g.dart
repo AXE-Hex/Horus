@@ -617,6 +617,7 @@ class _TranslationsScheduleDe extends TranslationsScheduleEn {
 	@override String get sunday => 'Sonntag';
 	@override String get instructor => 'Dozent';
 	@override String get doctor => 'Dr.';
+	@override String get supervision => 'Betreuung';
 	@override String get type_lecture => 'Vorlesung';
 	@override String get type_section => 'Übung';
 	@override String get status_active => 'Anstehend';
@@ -5602,6 +5603,7 @@ extension on TranslationsDe {
 			'schedule.sunday' => 'Sonntag',
 			'schedule.instructor' => 'Dozent',
 			'schedule.doctor' => 'Dr.',
+			'schedule.supervision' => 'Betreuung',
 			'schedule.type_lecture' => 'Vorlesung',
 			'schedule.type_section' => 'Übung',
 			'schedule.status_active' => 'Anstehend',
@@ -5957,9 +5959,9 @@ extension on TranslationsDe {
 			'academic.cumulative_gpa' => 'Kumulierter GPA',
 			'academic.cs405_machine_learning' => 'CS405 Maschinelles Lernen',
 			'academic.data_structures' => 'Datenstrukturen',
-			'academic.database_systems' => 'Datenbanksysteme',
 			_ => null,
 		} ?? switch (path) {
+			'academic.database_systems' => 'Datenbanksysteme',
 			'academic.days' => 'Tage',
 			'academic.deep_learning' => 'Tiefes Lernen',
 			'academic.english_composition' => 'Englische Komposition',
@@ -6471,9 +6473,9 @@ extension on TranslationsDe {
 			'extracted.user_details' => 'Benutzerdetails',
 			'extracted.quick_actions' => 'Schnelle Aktionen',
 			'extracted.verification' => 'Überprüfung',
-			'extracted.second_role' => 'Zweite Rolle',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.second_role' => 'Zweite Rolle',
 			'extracted.merge_two_roles' => 'Zwei Rollen zusammenführen',
 			'extracted.first_role' => 'Erste Rolle',
 			'extracted.tags' => 'Schlagworte',
@@ -6985,9 +6987,9 @@ extension on TranslationsDe {
 			'ui.registration.submit_registration' => 'Registrierung einreichen',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Erfüllen Sie vor der Bestätigung die Anforderungen an Leistungspunkte, Kapazität oder Stundenplan.',
 			'ui.registration.your_gpa' => 'Ihr Notendurchschnitt',
-			'ui.registration.pending_publication' => 'Veröffentlichung ausstehend',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.pending_publication' => 'Veröffentlichung ausstehend',
 			'ui.registration.priority_tier' => 'Prioritätsstufe',
 			'ui.registration.opens' => 'Öffnet',
 			'ui.registration.closes' => 'Schließt',
@@ -7499,9 +7501,9 @@ extension on TranslationsDe {
 			'resource_errors.invalid_page' => 'Ungültiger Seitenbereich.',
 			'resource_errors.record_missing' => 'Der angeforderte Datensatz wurde nicht gefunden.',
 			'resource_errors.invalid_link_duration' => 'Ungültige Dateilinkdauer.',
-			'resource_errors.course_file_unavailable' => 'Diese Kursdatei ist nicht verfügbar.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.course_file_unavailable' => 'Diese Kursdatei ist nicht verfügbar.',
 			'resource_errors.upload_failed' => 'Der Datei-Upload konnte nicht abgeschlossen werden.',
 			'resource_errors.unknown_name' => 'Unbekannt',
 			'resource_errors.identifier_table' => 'Tabelle',

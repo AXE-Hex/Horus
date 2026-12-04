@@ -119,6 +119,10 @@ class _WorkspaceTodaySummaryState extends ConsumerState<WorkspaceTodaySummary> {
                       color: Theme.of(context).colorScheme.primary,
                     ),
                     Text(name, style: Theme.of(context).textTheme.titleMedium),
+                    if (meeting.isSupervision) ...[
+                      Text(timetableSessionTypeLabel(meeting.scheduleType)),
+                      const ScheduleSupervisionBadge(),
+                    ],
                     Text(
                       '$startTime – $endTime',
                       textDirection: TextDirection.ltr,

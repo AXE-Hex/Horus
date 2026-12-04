@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:horus/features/academic/data/models/course_mapper.dart';
 import 'package:supabase_flutter/supabase_flutter.dart'
-    show PostgrestFilterBuilder;
+    show PostgrestException, PostgrestFilterBuilder;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/data/base_repository.dart';
@@ -334,18 +334,12 @@ class AcademicRepository extends BaseRepository {
       );
     }
 
-    final scheduleRows =
-        await _inSemester(
-              client
-                  .from('schedules')
-                  .select(
-                    'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,course_section_id,course_sub_section_id,professor_id,teaching_assistant_id,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name)),assigned_professor:profiles!schedules_professor_id_fkey(full_name),teaching_assistant:profiles!schedules_teaching_assistant_id_fkey(full_name)',
-                  ),
-              semester,
-              semesterId,
-            )
-            .inFilter('course_id', registrations.keys.toList())
-            .order('start_time', ascending: true);
+    final scheduleRows = await _readScheduleWithPeople(
+      semester: semester,
+      semesterId: semesterId,
+      filter: (query) =>
+          query.inFilter('course_id', registrations.keys.toList()),
+    );
 
     return scheduleRows
         .where((row) {
@@ -370,24 +364,47 @@ class AcademicRepository extends BaseRepository {
     required String semester,
     String? semesterId,
   }) async {
-    final rows =
-        await _inSemester(
-              client
-                  .from('schedules')
-                  .select(
-                    'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,course_section_id,course_sub_section_id,professor_id,teaching_assistant_id,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name)),assigned_professor:profiles!schedules_professor_id_fkey(full_name),teaching_assistant:profiles!schedules_teaching_assistant_id_fkey(full_name)',
-                  ),
-              semester,
-              semesterId,
-            )
-            .or(
-              'professor_id.eq.$profileId,teaching_assistant_id.eq.$profileId',
-            )
-            .order('start_time', ascending: true);
+    final rows = await _readScheduleWithPeople(
+      semester: semester,
+      semesterId: semesterId,
+      filter: (query) => query.or(
+        'professor_id.eq.$profileId,teaching_assistant_id.eq.$profileId',
+      ),
+    );
 
     return rows
         .map((row) => StudentScheduleRecord.fromJson(row))
         .toList(growable: false);
+  }
+
+  Future<List<Map<String, dynamic>>> _readScheduleWithPeople({
+    required String semester,
+    required String? semesterId,
+    required PostgrestFilterBuilder<List<Map<String, dynamic>>> Function(
+      PostgrestFilterBuilder<List<Map<String, dynamic>>>,
+    )
+    filter,
+  }) async {
+    const fields =
+        'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,course_section_id,course_sub_section_id,professor_id,teaching_assistant_id,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name)),assigned_professor:profiles!schedules_professor_id_fkey(full_name),teaching_assistant:profiles!schedules_teaching_assistant_id_fkey(full_name)';
+    Future<List<Map<String, dynamic>>> read(String columns) => filter(
+      _inSemester(
+        client.from('schedules').select(columns),
+        semester,
+        semesterId,
+      ),
+    ).order('start_time', ascending: true);
+
+    try {
+      return await read('is_supervision,$fields');
+    } on PostgrestException catch (error) {
+      // A client can be upgraded before the additive schedules migration.
+      if (error.code != '42703' ||
+          !error.message.contains('schedules.is_supervision')) {
+        rethrow;
+      }
+      return read(fields);
+    }
   }
 
   // Normalized term identity wins over a display label. Only rows without an
