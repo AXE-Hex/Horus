@@ -79,42 +79,146 @@ extension _CollegePortalStaffSections on _CollegePortalScreenState {
     bool isArabic,
   ) {
     final staffAsync = ref.watch(legacyCollegeStaffProvider(college.id));
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _sectionHeading(t.extracted.faculty_staff, LucideIcons.users, color),
-        const SizedBox(height: 12),
-        staffAsync.when(
-          loading: () => const HorusLoadingState(),
-          error: (error, stackTrace) => HorusErrorState(
-            message: t.academic.error,
-            onRetry: () =>
-                ref.invalidate(legacyCollegeStaffProvider(college.id)),
+    return staffAsync.when(
+      loading: () => const HorusLoadingState(),
+      error: (error, stackTrace) => HorusErrorState(
+        message: t.academic.error,
+        onRetry: () => ref.invalidate(legacyCollegeStaffProvider(college.id)),
+      ),
+      data: (staff) {
+        final heads = staff
+            .where((member) =>
+                !member.roles.contains(UserRole.dean) &&
+                member.roles.contains(UserRole.departmentHead))
+            .toList();
+        final remaining = staff
+            .where((member) =>
+                !member.roles.contains(UserRole.dean) &&
+                !member.roles.contains(UserRole.departmentHead))
+            .toList();
+        final professors = remaining
+            .where(
+              (member) =>
+                  member.roles.contains(UserRole.professor) ||
+                  member.roles.contains(UserRole.lecturer),
+            )
+            .toList(growable: false);
+        final professorIds = professors.map((member) => member.id).toSet();
+        final assistants = remaining
+            .where(
+              (member) =>
+                  !professorIds.contains(member.id) &&
+                  member.roles.contains(UserRole.teachingAssistant),
+            )
+            .toList(growable: false);
+        final assistantIds = assistants.map((member) => member.id).toSet();
+        final otherStaff = remaining
+            .where(
+              (member) =>
+                  !professorIds.contains(member.id) &&
+                  !assistantIds.contains(member.id),
+            )
+            .toList(growable: false);
+        final groups = [
+          (
+            key: 'professors',
+            label: t.extracted.faculty_members,
+            icon: LucideIcons.graduationCap,
+            members: professors,
           ),
-          data: (staff) {
-            final dean = staff
-                .where((member) => member.roles.contains(UserRole.dean))
-                .firstOrNull;
-            final remaining = staff
-                .where((member) => member.id != dean?.id)
-                .toList();
-            if (remaining.isEmpty) {
-              return HorusEmptyState(
+          (
+            key: 'teaching-assistants',
+            label: t.colleges.details.teaching_assistants,
+            icon: LucideIcons.users,
+            members: assistants,
+          ),
+          (
+            key: 'other-staff',
+            label: t.extracted.faculty_staff,
+            icon: LucideIcons.users,
+            members: otherStaff,
+          ),
+        ];
+        final departments = heads.isEmpty
+            ? null
+            : ref.watch(legacyCollegeDepartmentsProvider(college.id));
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (heads.isNotEmpty) ...[
+              _sectionHeading(
+                t.roles.names.department_head,
+                LucideIcons.award,
+                color,
+              ),
+              const SizedBox(height: AppSpacing.md),
+              for (final member in heads)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    bottom: AppSpacing.sm,
+                  ),
+                  child: AppCard(
+                    variant: AppCardVariant.academic,
+                    padding: EdgeInsets.zero,
+                    child: ListTile(
+                      key: ValueKey('college-department-head-${member.id}'),
+                      leading: CircleAvatar(
+                        foregroundImage: member.avatarUrl == null
+                            ? null
+                            : NetworkImage(member.avatarUrl!),
+                        child: const Icon(LucideIcons.userRound),
+                      ),
+                      title: Text(
+                        isArabic
+                            ? member.fullNameAr ?? member.fullName
+                            : member.fullName,
+                      ),
+                      subtitle: Text([
+                        t.roles.names.department_head,
+                        for (final department in
+                            departments?.asData?.value ?? const [])
+                          if (department.headId == member.id &&
+                              department.collegeId == member.collegeId)
+                            isArabic ? department.nameAr : department.nameEn,
+                      ].join(' · ')),
+                    ),
+                  ),
+                ),
+              if (departments?.isLoading == true)
+                const HorusLoadingState(inline: true),
+              if (departments?.hasError == true)
+                HorusErrorState(
+                  message: t.academic.error,
+                  onRetry: () => ref.invalidate(
+                    legacyCollegeDepartmentsProvider(college.id),
+                  ),
+                ),
+              const SizedBox(height: AppSpacing.fieldSpacing),
+            ],
+            if (remaining.isEmpty && heads.isEmpty)
+              HorusEmptyState(
                 icon: LucideIcons.users,
                 title: staff.isEmpty
                     ? t.extracted.no_staff_registered_yet
                     : t.academic.no_data,
-              );
-            }
-            return Column(
-              children: [
-                for (final member in remaining)
+              ),
+            for (final group in groups)
+              if (group.members.isNotEmpty) ...[
+                KeyedSubtree(
+                  key: ValueKey('college-staff-group-${group.key}'),
+                  child: _sectionHeading(group.label, group.icon, color),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                for (final member in group.members)
                   Padding(
-                    padding: const EdgeInsetsDirectional.only(bottom: 8),
+                    padding: const EdgeInsetsDirectional.only(
+                      bottom: AppSpacing.sm,
+                    ),
                     child: AppCard(
                       variant: AppCardVariant.standard,
                       padding: EdgeInsets.zero,
                       child: ListTile(
+                        key: ValueKey('college-staff-${group.key}-${member.id}'),
                         minTileHeight: 68,
                         leading: CircleAvatar(
                           foregroundImage: member.avatarUrl == null
@@ -135,11 +239,11 @@ extension _CollegePortalStaffSections on _CollegePortalScreenState {
                       ),
                     ),
                   ),
+                const SizedBox(height: AppSpacing.sectionSpacing),
               ],
-            );
-          },
-        ),
-      ],
+          ],
+        );
+      },
     );
   }
 
