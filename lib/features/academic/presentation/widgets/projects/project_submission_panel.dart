@@ -258,10 +258,11 @@ class _ProjectAnswersDialogState extends ConsumerState<_ProjectAnswersDialog> {
                       ),
                       validator: (value) {
                         final answer = value?.trim() ?? '';
-                        if (answer.isEmpty)
+                        if (answer.isEmpty) {
                           return item.required
                               ? apText('required_field')
                               : null;
+                        }
                         if (item.kind == 'link') {
                           final uri = Uri.tryParse(answer);
                           if (uri == null ||
@@ -287,8 +288,9 @@ class _ProjectAnswersDialogState extends ConsumerState<_ProjectAnswersDialog> {
         FilledButton(
           onPressed: () {
             if (!_form.currentState!.validate() ||
-                !apScopeReady(ref, widget.identity))
+                !apScopeReady(ref, widget.identity)) {
               return;
+            }
             Navigator.pop(context, <String, String>{
               for (final entry in _controllers.entries)
                 if (entry.value.text.trim().isNotEmpty)
@@ -401,8 +403,9 @@ class _ProjectReviewDialogState extends ConsumerState<_ProjectReviewDialog> {
         FilledButton(
           onPressed: () {
             if (!_form.currentState!.validate() ||
-                !apScopeReady(ref, widget.identity))
+                !apScopeReady(ref, widget.identity)) {
               return;
+            }
             Navigator.pop(context, (
               scores: <String, double>{
                 for (final entry in _scores.entries)

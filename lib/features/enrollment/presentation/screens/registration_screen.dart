@@ -456,8 +456,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
 
   void _queueWindowRefresh({bool reconcileTimetable = false}) {
     _windowRefreshDelay?.cancel();
-    if (!_scopeIsCurrent || _selectionLocked || _previewSelection == null)
+    if (!_scopeIsCurrent || _selectionLocked || _previewSelection == null) {
       return;
+    }
     _resumeTimetablePending |= reconcileTimetable;
     _windowRefreshDelay = Timer(
       RegistrationPreviewController.selectionDebounce,
@@ -485,8 +486,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   void _toggleCourse(Course course) {
     if (_selectionLocked ||
         _confirming ||
-        _prerequisiteLocks[course.id] == true)
+        _prerequisiteLocks[course.id] == true) {
       return;
+    }
     setState(() {
       if (!_selectedCourseIds.add(course.id)) {
         _selectedCourseIds.remove(course.id);
@@ -512,8 +514,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
     final group = _selectedGroup;
     final section = _selectedSection;
     if (semesterId == null ||
-        (!_courseFirst && (group == null || section == null)))
+        (!_courseFirst && (group == null || section == null))) {
       return;
+    }
     setState(() {
       _confirming = true;
       _error = null;
@@ -541,8 +544,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
       });
       await _reconcileReceipt();
       if (!_scopeIsCurrent ||
-          outcome != RegistrationConfirmationStatus.registered)
+          outcome != RegistrationConfirmationStatus.registered) {
         return;
+      }
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -574,8 +578,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   void _selectGroup(String? id) {
     if ((_selectionLocked && !_choosingPaidSchedule) ||
         _confirming ||
-        _groupId == id)
+        _groupId == id) {
       return;
+    }
     RegistrationGroupChoice? group;
     for (final candidate in _groups) {
       if (candidate.id == id) group = candidate;
@@ -593,8 +598,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   void _selectSection(String? id) {
     if ((_selectionLocked && !_choosingPaidSchedule) ||
         _confirming ||
-        _sectionId == id)
+        _sectionId == id) {
       return;
+    }
     setState(() => _sectionId = id);
     _listenToCapacity(debounce: true);
     _schedulePreview();
@@ -757,8 +763,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
         receipt == null ||
         !receipt.scheduleSelectionRequired ||
         receipt.invoiceStatus != 'paid' ||
-        receipt.courses.isEmpty)
+        receipt.courses.isEmpty) {
       return;
+    }
     setState(() {
       _loading = true;
       _error = null;
@@ -818,8 +825,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
         _preview.error != null ||
         !_capacityAvailable ||
         _timetableConflict ||
-        _timetable.isEmpty)
+        _timetable.isEmpty) {
       return;
+    }
     setState(() {
       _confirming = true;
       _error = null;

@@ -291,8 +291,9 @@ class _ProjectEditorDialogState extends ConsumerState<ProjectEditorDialog> {
     final ready = ref.watch(
       authControllerProvider.select((actor) => actor.isReady),
     );
-    if (identity != widget.scope.identity || !ready)
+    if (identity != widget.scope.identity || !ready) {
       return const SizedBox.shrink();
+    }
     final options = widget.options;
     final selectedCourse = options.courses.any((item) => item.id == _course)
         ? _course

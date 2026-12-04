@@ -200,10 +200,12 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
     final search = _search.trim().toLowerCase();
     final filtered = all.where((project) {
       if (selected == _ProjectView.manage && !project.canManage) return false;
-      if (selected == _ProjectView.myTeams && project.myTeamId == null)
+      if (selected == _ProjectView.myTeams && project.myTeamId == null) {
         return false;
-      if (selected == _ProjectView.available && project.lifecycle == 'draft')
+      }
+      if (selected == _ProjectView.available && project.lifecycle == 'draft') {
         return false;
+      }
       if (_kind != null && project.kind != _kind) return false;
       final haystack =
           '${project.titleEn} ${project.titleAr} '

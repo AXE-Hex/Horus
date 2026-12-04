@@ -16,6 +16,8 @@
 
 **Normative precedence:** Revision 1.3 appendices and machine-readable registers below supersede earlier *proposed* defaults if a conflict exists. Institutional-law/authority verification can only constrain or confirm activation; it cannot be assumed. All prior catalog entries and original negative test scenarios remain part of this document.
 
+**Academic correction.** The [academic material and faculty timetable contracts](../ai/backend/AUTHORIZATION_RLS.md#academic-materials-and-faculty-timetables) control course file access, faculty timetable administration, and bounded delegation. Direct course materials are available to their verified academic audience upon committed folder creation and successful file validation. The separate file-draft and manual publication lifecycle is superseded. Current institutionally verified Dean appointments and explicit subordinate grants govern timetable writes in their exact scope.
+
 ## Quick navigation
 
 0. Operational model (Revision 1.1) and eight additional capabilities (Revision 1.2: templates, temporary grants, requests, audiences, SoD, continuity, simulation, draft recovery)
@@ -257,7 +259,7 @@ Add eight integrated modules to the existing **Faculty Access Management** works
 
 **Goal:** preserve work-in-progress without retaining sensitive content across accounts or bypassing current authorization.
 
-**Draftable screens:** feed posts, official announcement compositions, course materials/description edits, course assignments, project/task descriptions, direct/team/project message composers, academic notes/forms and permission request explanations; expand only to screens that actually offer unsent input. Mark each screen by sensitivity, ownership and retention requirement rather than storing all text in shared preferences.
+**Draftable screens:** feed posts, official announcement compositions, unsent course description edits, course assignments, project/task descriptions, direct/team/project message composers, academic notes/forms and permission request explanations; expand only to screens that actually offer unsent input. Mark each screen by sensitivity, ownership and retention requirement rather than storing all text in shared preferences.
 
 **Storage design:** in-session drafts use scoped state; device-persistent drafts must use an application-approved secure storage or encrypted local database approach with platform-appropriate key management, no raw credentials in cache, and migration/versioning. **Do not put private messages, sensitive student cases or sealed academic records into plaintext SharedPreferences or logs.** Keys and draft IDs are scoped by `(account_id, domain, resource_id, composer_instance_id, draft_schema_version)`; drafts for a prior account are never shown after account switch. Destroy or quarantine on logout according to user-facing retention policy (default: remove local private drafts). Lock/corruption/decryption failure yields a safe recover/discard path, not fallback to insecure plaintext.
 

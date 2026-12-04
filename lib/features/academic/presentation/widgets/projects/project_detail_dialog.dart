@@ -428,8 +428,9 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
     final ready = ref.watch(
       authControllerProvider.select((actor) => actor.isReady),
     );
-    if (identity != widget.scope.identity || !ready)
+    if (identity != widget.scope.identity || !ready) {
       return const SizedBox.shrink();
+    }
     final projects = ref.watch(academicProjectsProvider(widget.scope));
     final project = projects.value
         ?.where((item) => item.id == widget.projectId)
