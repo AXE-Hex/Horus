@@ -1,6 +1,7 @@
 import 'package:horus/features/academic/presentation/providers/exam_schedule_provider.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'dart:async';
+import 'package:go_router/go_router.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/presentation/widgets/schedule_presentation.dart';
 
@@ -24,7 +25,8 @@ part 'exam_countdown.dart';
 part 'exam_card.dart';
 
 class ExamScheduleScreen extends HookConsumerWidget {
-  const ExamScheduleScreen({super.key});
+  const ExamScheduleScreen({super.key, this.allowManagement = false});
+  final bool allowManagement;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -42,6 +44,15 @@ class ExamScheduleScreen extends HookConsumerWidget {
       appBar: AppBar(
         title: Text(t.academic.exam_schedule),
         leading: BackButton(onPressed: () => context.backToHorus()),
+        actions: [
+          if (allowManagement)
+            IconButton(
+              key: const ValueKey('exam-planning-open'),
+              tooltip: t.extracted.manage_schedules,
+              icon: const Icon(Icons.edit_calendar),
+              onPressed: () => context.push('/exam-schedule?manage=1'),
+            ),
+        ],
       ),
       body: semesterAsync.when(
         loading: () => const HorusLoadingState(),
