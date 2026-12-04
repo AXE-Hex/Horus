@@ -305,6 +305,8 @@ class StudentScheduleRecord {
     required this.endTime,
     required this.scheduleType,
     this.isSupervision = false,
+    this.isPersonalReference = false,
+    this.isOfficeHours = false,
     this.room,
     this.building,
     this.sectionName,
@@ -321,6 +323,8 @@ class StudentScheduleRecord {
   final String endTime;
   final ScheduleType scheduleType;
   final bool isSupervision;
+  final bool isPersonalReference;
+  final bool isOfficeHours;
   final String? room;
   final String? building;
   final String? sectionName;
@@ -328,6 +332,42 @@ class StudentScheduleRecord {
   final String? professorName;
   final String? teachingAssistantName;
   final CourseScheduleSummary? course;
+
+  /// Reference entries intentionally have no canonical course ID.
+  bool get canOpenCourse => !isPersonalReference && courseId.isNotEmpty;
+
+  /// Accept only entries returned for the currently authenticated staff owner.
+  static StudentScheduleRecord? fromPersonalReference(
+    Map<String, dynamic> json, {
+    required String verifiedStaffViewerId,
+  }) {
+    final row = DbRow(json, context: 'staff_reference_timetable');
+    final kind = row.optionalString('display_kind');
+    if (verifiedStaffViewerId.isEmpty ||
+        row.optionalString('actual_instructor_id') != verifiedStaffViewerId ||
+        (kind != 'printed_lecture' && kind != 'office_hours')) {
+      return null;
+    }
+    final office = kind == 'office_hours';
+    return StudentScheduleRecord(
+      id: row.requiredString('id'),
+      courseId: '',
+      day: row.enumValue('day', ScheduleDay.values, ScheduleDay.unknown),
+      startTime: row.requiredString('start_time'),
+      endTime: row.requiredString('end_time'),
+      scheduleType: office ? ScheduleType.unknown : ScheduleType.lecture,
+      isPersonalReference: true,
+      isOfficeHours: office,
+      building: row.optionalString('building'),
+      room: row.optionalString('room'),
+      sectionName: row.optionalString('section_name'),
+      professorName: row.optionalString('actual_instructor_name'),
+      course: CourseScheduleSummary(
+        nameEn: row.requiredString('course_name_en'),
+        nameAr: row.optionalString('course_name_ar'),
+      ),
+    );
+  }
 
   /// The person physically responsible for teaching this session, not the
   /// academic owner of the course or the supervisor of an assistant.

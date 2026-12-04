@@ -267,7 +267,9 @@ class _WeeklyMeetingCard extends StatelessWidget {
         ? slot.course?.nameAr ?? slot.course?.nameEn
         : slot.course?.nameEn;
     final lecture = slot.scheduleType == ScheduleType.lecture;
-    final label = timetableSessionTypeLabel(slot.scheduleType);
+    final label = slot.isOfficeHours
+        ? t.academic.office_hours
+        : timetableSessionTypeLabel(slot.scheduleType);
     final now = DateTime.now();
     final start = _ScheduleMeetingCard._minutes(slot.startTime);
     final end = _ScheduleMeetingCard._minutes(slot.endTime);
@@ -305,7 +307,7 @@ class _WeeklyMeetingCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         child: InkWell(
           borderRadius: BorderRadius.circular(10),
-          onTap: onOpenCourse == null
+          onTap: onOpenCourse == null || !slot.canOpenCourse
               ? null
               : () => onOpenCourse!(slot.courseId),
           child: Container(
@@ -343,7 +345,9 @@ class _WeeklyMeetingCard extends StatelessWidget {
                         crossAxisAlignment: WrapCrossAlignment.center,
                         children: [
                           Icon(
-                            lecture
+                            slot.isOfficeHours
+                                ? Icons.access_time_outlined
+                                : lecture
                                 ? Icons.menu_book_outlined
                                 : Icons.science_outlined,
                             size: 15,
@@ -358,12 +362,13 @@ class _WeeklyMeetingCard extends StatelessWidget {
                         ],
                       ),
                     ),
-                    Text(
-                      name ?? slot.courseId,
-                      style: scheduleTextStyle(
-                        theme.textTheme.titleSmall,
-                      )?.copyWith(fontWeight: FontWeight.w700),
-                    ),
+                    if (!slot.isOfficeHours)
+                      Text(
+                        name ?? slot.courseId,
+                        style: scheduleTextStyle(
+                          theme.textTheme.titleSmall,
+                        )?.copyWith(fontWeight: FontWeight.w700),
+                      ),
                     if (slot.isSupervision) const ScheduleSupervisionBadge(),
                     if (active)
                       Text(
