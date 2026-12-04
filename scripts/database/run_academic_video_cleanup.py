@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run scheduled academic video sweeps using a cleanup-only credential."""
+"""Run a scheduled academic media cleanup using a cleanup-only credential."""
 
 import argparse
 import base64
@@ -10,7 +10,11 @@ import re
 import stat
 import time
 from urllib.error import HTTPError, URLError
-from run_local_academic_video_cleanup import local_origin, request_sweep
+from run_local_academic_video_cleanup import (
+    local_origin,
+    request_cleanup_receipt,
+    request_sweep,
+)
 
 
 HORUS_HOSTED_ORIGIN = "https://reyvrbvdgojpnbecvzwn.supabase.co"
@@ -43,18 +47,32 @@ def read_credentials(path: Path) -> tuple[str, str]:
     return public_key, cleanup_token
 
 
-def run_sweep(origin: str, credential_file: Path) -> bool:
+def run_sweep(origin: str, credential_file: Path, target: str = "video") -> bool:
     try:
         public_key, cleanup_token = read_credentials(credential_file)
-        submitted, acknowledged = request_sweep(
-            origin,
-            {
-                "apikey": public_key,
-                "Authorization": f"Bearer {public_key}",
-                "X-Horus-Cleanup-Token": cleanup_token,
-            },
-        )
-        print(f"Sweep acknowledged {acknowledged} of {submitted} objects.", flush=True)
+        headers = {
+            "apikey": public_key,
+            "Authorization": f"Bearer {public_key}",
+            "X-Horus-Cleanup-Token": cleanup_token,
+        }
+        if target == "video":
+            submitted, acknowledged = request_sweep(origin, headers)
+            print(f"Sweep acknowledged {acknowledged} of {submitted} objects.", flush=True)
+        elif target == "project-attachments":
+            receipt = request_cleanup_receipt(
+                origin, "academic-project-attachments",
+                {**headers, "X-Horus-Project-Cleanup": "discarded"},
+                timeout=40,
+            )
+            submitted = receipt["submitted"]
+            if type(submitted) is not int or not 0 <= submitted <= 50:
+                raise ValueError("Unexpected project attachment cleanup receipt.")
+            print(
+                f"Project attachment cleanup accepted. Submitted objects = {submitted}.",
+                flush=True,
+            )
+        else:
+            raise ValueError("Unsupported cleanup target.")
         return True
     except HTTPError as error:
         print(f"Sweep failed: HTTP {error.code}.", flush=True)
@@ -68,6 +86,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--credentials", type=Path, required=True)
     parser.add_argument("--origin", required=True)
+    parser.add_argument(
+        "--target", choices=("video", "project-attachments"), default="video"
+    )
     parser.add_argument("--confirm-hosted", action="store_true")
     parser.add_argument("--interval-seconds", type=int, default=600)
     cadence = parser.add_mutually_exclusive_group()
@@ -88,7 +109,7 @@ def main() -> int:
     try:
         while args.continuous or attempts < args.runs:
             attempts += 1
-            succeeded = run_sweep(origin, args.credentials) and succeeded
+            succeeded = run_sweep(origin, args.credentials, args.target) and succeeded
             if args.continuous or attempts < args.runs:
                 time.sleep(args.interval_seconds)
     except KeyboardInterrupt:

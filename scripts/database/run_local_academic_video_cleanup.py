@@ -10,7 +10,7 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 
 
 class NoRedirect(HTTPRedirectHandler):
-    """Never forward the service credential to a redirected endpoint."""
+    """Never forward cleanup credentials to a redirected endpoint."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         return None
@@ -32,14 +32,24 @@ def local_origin(raw: str) -> str:
     return f"http://127.0.0.1:{parsed.port}"
 
 
-def request_sweep(origin: str, credentials: dict[str, str]) -> tuple[int, int]:
+def request_cleanup_receipt(
+    origin: str, function_name: str, headers: dict[str, str], *, timeout: float = 26
+) -> dict[str, object]:
     request = Request(
-        f"{origin}/functions/v1/academic-draft-upload",
-        method="POST",
-        headers={**credentials, "X-Horus-Upload-Action": "cleanup-video"},
+        f"{origin}/functions/v1/{function_name}", method="POST", headers=headers
     )
-    with build_opener(ProxyHandler({}), NoRedirect()).open(request, timeout=26) as response:
+    with build_opener(ProxyHandler({}), NoRedirect()).open(request, timeout=timeout) as response:
         receipt = json.loads(response.read(1024))
+    if not isinstance(receipt, dict):
+        raise ValueError("Unexpected sweep receipt.")
+    return receipt
+
+
+def request_sweep(origin: str, credentials: dict[str, str]) -> tuple[int, int]:
+    receipt = request_cleanup_receipt(
+        origin, "academic-draft-upload",
+        {**credentials, "X-Horus-Upload-Action": "cleanup-video"},
+    )
     submitted, acknowledged = receipt["submitted"], receipt["acknowledged"]
     if type(submitted) is not int or type(acknowledged) is not int or not (
         0 <= acknowledged == submitted <= 100

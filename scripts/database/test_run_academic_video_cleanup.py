@@ -22,20 +22,23 @@ class SchedulerTest(unittest.TestCase):
     def setUp(self):
         self.events = []
         self.replies = [503, 200]
-        events, replies = self.events, self.replies
+        self.bodies = []
+        events, replies, bodies = self.events, self.replies, self.bodies
 
         class Endpoint(BaseHTTPRequestHandler):
             def do_POST(self):
                 events.append((
                     self.path,
                     self.headers.get("Authorization"),
-                    self.headers.get("X-Horus-Upload-Action"),
+                    self.headers.get("X-Horus-Upload-Action")
+                    or self.headers.get("X-Horus-Project-Cleanup"),
                     self.headers.get("X-Horus-Cleanup-Token"),
                 ))
                 self.send_response(replies.pop(0))
                 self.send_header("Content-Type", "application/json")
                 self.end_headers()
-                self.wfile.write(b'{"submitted":1,"acknowledged":1}')
+                body = bodies.pop(0) if bodies else b'{"submitted":1,"acknowledged":1}'
+                self.wfile.write(body)
 
             def log_message(self, *args):
                 pass
@@ -74,6 +77,35 @@ class SchedulerTest(unittest.TestCase):
             "cleanup-video",
             self.token,
         )] * 2)
+
+    def test_discarded_attachment_worker_retries_with_its_cleanup_only_credential(self):
+        self.bodies.extend([b'{}', b'{"submitted":1}'])
+        result = self.run_worker(
+            "--target", "project-attachments", "--runs", "2",
+            "--interval-seconds", "1",
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertIn("HTTP 503", result.stdout)
+        self.assertIn("Submitted objects = 1", result.stdout)
+        self.assertNotIn(self.token, result.stdout + result.stderr)
+        self.assertEqual(self.events, [(
+            "/functions/v1/academic-project-attachments",
+            f"Bearer {self.public_key}",
+            "discarded",
+            self.token,
+        )] * 2)
+
+    def test_project_worker_rejects_an_out_of_bounds_or_non_integer_receipt(self):
+        self.replies[:] = [200, 200]
+        self.bodies.extend([b'{"submitted":51}', b'{"submitted":true}'])
+        result = self.run_worker(
+            "--target", "project-attachments", "--runs", "2",
+            "--interval-seconds", "1",
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertNotIn("Project attachment cleanup accepted", result.stdout)
+        self.assertEqual(result.stdout.count("Sweep failed:"), 2)
+        self.assertEqual(len(self.events), 2)
 
     def test_wide_permissions_and_symlinks_never_reach_worker(self):
         self.credentials.chmod(0o644)
