@@ -17,7 +17,6 @@ import 'package:horus/features/academic/presentation/providers/student_attendanc
 import 'package:horus/features/academic/presentation/widgets/student_session_attendance.dart';
 import 'package:horus/features/academic/data/repositories/staff_attendance_repository.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
-import 'package:horus/features/academic/presentation/widgets/course_file_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_audience_folders.dart';
 import 'package:horus/features/academic/presentation/course_file_size_format.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
@@ -408,53 +407,27 @@ class _CourseMaterials extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final files = ref.watch(courseWorkspaceMaterialsProvider(course.id));
-    final auth = ref.watch(authControllerProvider);
-    return Column(
-      children: [
-        if (auth.hasPermission(RolePermission.uploadMaterials))
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: FilledButton.icon(
-              onPressed: () async {
-                final uploaded = await showDialog<bool>(
-                  context: context,
-                  builder: (_) => CourseFileUploadDialog(
-                    courseId: course.id,
-                    courseCode: course.code,
-                  ),
-                );
-                if (context.mounted && uploaded == true) {
-                  ref.invalidate(courseWorkspaceMaterialsProvider(course.id));
-                }
-              },
-              icon: const Icon(Icons.upload_file_outlined),
-              label: Text(t.course_workspace.upload_material),
-            ),
+    final files = courseWorkspaceMaterialsProvider(course.id);
+    return CourseMaterialAudienceFolders(
+      courseId: course.id,
+      unfiled: ref
+          .watch(files)
+          .when(
+            loading: () => [const HorusLoadingState(inline: true)],
+            error: (_, _) => [
+              HorusErrorState(
+                message: t.academic.error,
+                onRetry: () => ref.invalidate(files),
+              ),
+            ],
+            data: (records) => [
+              for (final record in records)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.md),
+                  child: _MaterialRow(record: record),
+                ),
+            ],
           ),
-        if (auth.hasPermission(RolePermission.uploadMaterials))
-          const SizedBox(height: AppSpacing.md),
-        Expanded(
-          child: files.when(
-            loading: () => const HorusLoadingState(),
-            error: (_, _) => HorusErrorState(
-              message: t.academic.error,
-              onRetry: () =>
-                  ref.invalidate(courseWorkspaceMaterialsProvider(course.id)),
-            ),
-            data: (records) => CourseMaterialAudienceFolders(
-              courseId: course.id,
-              unfiled: [
-                for (final record in records)
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.md),
-                    child: _MaterialRow(record: record),
-                  ),
-              ],
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

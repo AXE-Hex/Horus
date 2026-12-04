@@ -160,8 +160,16 @@ class _FolderListing extends ConsumerStatefulWidget {
   ConsumerState<_FolderListing> createState() => _FolderListingState();
 }
 
+typedef _FolderListingSettings = ({
+  String searchText,
+  CourseMaterialSort? sort,
+  CourseMaterialKind kind,
+  int offset,
+});
+
 class _FolderListingState extends ConsumerState<_FolderListing> {
-  final _children = <CourseMaterialFolder>[];
+  final _children =
+      <({CourseMaterialFolder folder, _FolderListingSettings previous})>[];
   final _folderNames = <String, String>{};
   final _search = TextEditingController();
   Timer? _searchDelay;
@@ -209,6 +217,18 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     _offset = 0;
   }
 
+  void _returnToParent() {
+    _searchDelay?.cancel();
+    final previous = _children.removeLast().previous;
+    setState(() {
+      _search.text = previous.searchText;
+      _query = previous.searchText.trim();
+      _selectedSort = previous.sort;
+      _kind = previous.kind;
+      _offset = previous.offset;
+    });
+  }
+
   @override
   void dispose() {
     _searchDelay?.cancel();
@@ -217,7 +237,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
   }
 
   CourseMaterialFolder? get _current {
-    final folder = _children.lastOrNull ?? widget.firstFolder;
+    final folder = _children.lastOrNull?.folder ?? widget.firstFolder;
     if (folder == null) return null;
     return (id: folder.id, name: _folderNames[folder.id] ?? folder.name);
   }
@@ -226,7 +246,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     if (_children.isEmpty) return null;
     return _children.length == 1
         ? widget.firstFolder?.id
-        : _children[_children.length - 2].id;
+        : _children[_children.length - 2].folder.id;
   }
 
   void _open(CourseMaterialFolder folder) {
@@ -242,7 +262,16 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
       return;
     }
     setState(() {
-      _children.add(folder);
+      final searchText = _search.text;
+      _children.add((
+        folder: folder,
+        previous: (
+          searchText: searchText,
+          sort: _selectedSort,
+          kind: _kind,
+          offset: searchText.trim() == _query ? _offset : 0,
+        ),
+      ));
       _resetListing();
     });
   }
@@ -437,13 +466,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
       ),
       actions: [
         if (authorized && _children.isNotEmpty)
-          TextButton(
-            onPressed: () => setState(() {
-              _children.removeLast();
-              _resetListing();
-            }),
-            child: Text(t.shared.back),
-          ),
+          TextButton(onPressed: _returnToParent, child: Text(t.shared.back)),
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: Text(t.shared.close),
@@ -480,7 +503,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
         page.folders.length == CourseMaterialAudienceRepository.pageSize ||
         page.files.length == CourseMaterialAudienceRepository.pageSize;
     return ListView(
-      key: ValueKey((_current?.id, _offset)),
+      key: PageStorageKey(_page),
       children: [
         if (assign != null)
           Align(
@@ -517,10 +540,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                       ref.invalidate(_materialPages);
                     },
                     onMoved: () {
-                      setState(() {
-                        _children.removeLast();
-                        _resetListing();
-                      });
+                      _returnToParent();
                       ref.invalidate(_materialPages);
                     },
                     onCopied: () => ref.invalidate(_materialPages),
@@ -529,10 +549,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                       if (_children.isEmpty) {
                         Navigator.of(context).pop();
                       } else {
-                        setState(() {
-                          _children.removeLast();
-                          _resetListing();
-                        });
+                        _returnToParent();
                       }
                     },
                   ),
@@ -551,7 +568,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                 ),
                 if (upload != null)
                   PopupMenuButton<CourseDraftUploadKind>(
-                    tooltip: t.course_workspace.upload_material,
+                    tooltip: t.academic.upload_files,
                     icon: const Icon(Icons.upload_file_outlined),
                     onSelected: upload,
                     itemBuilder: (_) => [

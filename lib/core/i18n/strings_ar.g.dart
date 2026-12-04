@@ -1401,7 +1401,7 @@ class _TranslationsAcademicAr extends TranslationsAcademicEn {
 	@override String get ta_team_chat => 'دردشة فريق TA';
 	@override String get track_project_i => 'تتبع المشروع I';
 	@override String get type_a_message => 'اكتب رسالة...';
-	@override String get upload_files => 'تحميل الملفات';
+	@override String get upload_files => 'رفع الملفات';
 	@override String get upload => 'رفع';
 	@override String get upload_new_file => 'تحميل ملف جديد';
 	@override String get uploaded_successfully => 'تم الرفع بنجاح';
@@ -6304,7 +6304,7 @@ extension on TranslationsAr {
 			'academic.ta_team_chat' => 'دردشة فريق TA',
 			'academic.track_project_i' => 'تتبع المشروع I',
 			'academic.type_a_message' => 'اكتب رسالة...',
-			'academic.upload_files' => 'تحميل الملفات',
+			'academic.upload_files' => 'رفع الملفات',
 			'academic.upload' => 'رفع',
 			'academic.upload_new_file' => 'تحميل ملف جديد',
 			'academic.uploaded_successfully' => 'تم الرفع بنجاح',

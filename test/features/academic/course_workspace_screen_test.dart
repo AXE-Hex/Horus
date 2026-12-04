@@ -33,9 +33,14 @@ import 'package:supabase_flutter/supabase_flutter.dart'
     show User, SupabaseClient, AuthClientOptions;
 
 class _FixtureMaterials implements CourseMaterialAudienceRepository {
-  _FixtureMaterials({required this.hasFolders, this.writable = false});
+  _FixtureMaterials({
+    required this.hasFolders,
+    this.writable = false,
+    this.additionalHandoutFolders = const [],
+  });
 
   final bool writable;
+  final List<CourseMaterialFolder> additionalHandoutFolders;
   bool legacyAwaitingAudience = false;
   CourseMaterialAudience? legacyAudience;
   final created =
@@ -158,6 +163,7 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
       'handouts' => [
         (id: 'week-1', name: weekOneName),
         (id: 'week-2', name: 'Week two'),
+        ...additionalHandoutFolders,
       ],
       _ => const <CourseMaterialFolder>[],
     };
@@ -408,6 +414,7 @@ Future<void> _pumpWorkspace(
   UserRole role = UserRole.student,
   Set<String>? permissionCodes,
   List<SharedFileRecord> materials = const [],
+  Future<List<SharedFileRecord>> Function()? loadUnfiledMaterials,
   List<StudentScheduleRecord> schedule = const [],
   bool legacyDraftFixture = false,
 }) async {
@@ -490,7 +497,7 @@ Future<void> _pumpWorkspace(
           }),
           courseWorkspaceMaterialsProvider.overrideWith((ref, courseId) async {
             expect(courseId, 'course-123');
-            return materials;
+            return loadUnfiledMaterials?.call() ?? materials;
           }),
           courseWorkspaceExamsProvider.overrideWith((ref, courseId) async {
             expect(courseId, 'course-123');
@@ -595,6 +602,21 @@ void main() {
     );
     await tester.tap(find.text('Handouts'));
     await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField).last, 'Week');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byTooltip(t.course_workspace.material_sort).hitTestable(),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.draft_sort_created));
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.byTooltip(t.course_workspace.material_filter).hitTestable(),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.material_filter_document));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Week one'));
     await tester.pumpAndSettle();
     expect(find.text('Reading notes'), findsOneWidget);
@@ -622,11 +644,59 @@ void main() {
     expect(find.text(t.course_workspace.material_search_empty), findsOneWidget);
     await tester.tap(find.text(t.shared.back));
     await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(find.byType(TextField).last).controller?.text,
+      'Week',
+    );
     expect(materials.lastFileSearch, (
-      query: '',
-      sort: CourseMaterialSort.recent,
-      kind: CourseMaterialKind.all,
+      query: 'Week',
+      sort: CourseMaterialSort.created,
+      kind: CourseMaterialKind.document,
     ));
+  });
+
+  testWidgets('Back returns to the parent folder scroll position', (
+    tester,
+  ) async {
+    final materials = _FixtureMaterials(
+      hasFolders: true,
+      additionalHandoutFolders: [
+        for (var i = 1; i <= 18; i++) (id: 'extra-$i', name: 'Extra $i'),
+      ],
+    );
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      directMaterials: materials,
+    );
+    await tester.tap(find.text('Handouts'));
+    await tester.pumpAndSettle();
+
+    final parentList = find.descendant(
+      of: find.byType(AlertDialog),
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is Scrollable && widget.axisDirection == AxisDirection.down,
+      ),
+    );
+    final targetFolder = find.text('Extra 12');
+    await tester.scrollUntilVisible(targetFolder, 160, scrollable: parentList);
+    await tester.pumpAndSettle();
+    final previousOffset = Scrollable.of(
+      tester.element(targetFolder),
+    ).position.pixels;
+    expect(previousOffset, greaterThan(0));
+
+    await tester.tap(targetFolder);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.shared.back));
+    await tester.pumpAndSettle();
+
+    expect(targetFolder.hitTestable(), findsOneWidget);
+    expect(
+      Scrollable.of(tester.element(targetFolder)).position.pixels,
+      previousOffset,
+    );
   });
 
   testWidgets('staff must choose a real audience before creating a root', (
@@ -722,6 +792,36 @@ void main() {
     },
   );
 
+  testWidgets('a legacy file failure leaves direct folders usable', (
+    tester,
+  ) async {
+    var requests = 0;
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      hasMaterialFolders: true,
+      loadUnfiledMaterials: () async {
+        if (++requests == 1) throw StateError('Legacy read failed');
+        return [];
+      },
+    );
+
+    expect(find.text(t.academic.error), findsOneWidget);
+    await tester.tap(find.text('Handouts'));
+    await tester.pumpAndSettle();
+    expect(find.text('Week one'), findsOneWidget);
+    await tester.tap(find.text(t.shared.close));
+    await tester.pumpAndSettle();
+
+    final retry = find.widgetWithText(OutlinedButton, t.shared.retry);
+    await tester.ensureVisible(retry);
+    await tester.tap(retry);
+    await tester.pumpAndSettle();
+    expect(requests, 2);
+    expect(find.text(t.academic.error), findsNothing);
+    expect(find.text('Handouts'), findsOneWidget);
+  });
+
   testWidgets('direct upload is offered inside the selected writable folder', (
     tester,
   ) async {
@@ -738,9 +838,11 @@ void main() {
     );
     expect(find.text(t.course_workspace.draft_folders), findsNothing);
     expect(find.text(t.course_workspace.new_folder), findsOneWidget);
+    expect(find.text(t.course_workspace.upload_material), findsNothing);
+    expect(find.byTooltip(t.academic.upload_files), findsNothing);
     await tester.tap(find.text('Handouts'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip(t.course_workspace.upload_material));
+    await tester.tap(find.byTooltip(t.academic.upload_files));
     await tester.pumpAndSettle();
 
     expect(find.text(t.course_workspace.choose_draft_image), findsOneWidget);
@@ -756,6 +858,7 @@ void main() {
     expect(dialog.courseId, 'course-123');
     expect(dialog.kind, CourseDraftUploadKind.text);
     expect(dialog.audienceScoped, isTrue);
+    expect(find.text(t.academic.upload_files), findsOneWidget);
   });
 
   testWidgets('direct file replacement opens a dialog for the selected file', (
@@ -1143,7 +1246,7 @@ void main() {
     await tester.tap(find.text('Week one'));
     await tester.pumpAndSettle();
     expect(find.text('Reading notes'), findsOneWidget);
-    expect(find.byTooltip(t.course_workspace.upload_material), findsNothing);
+    expect(find.byTooltip(t.academic.upload_files), findsNothing);
     await tester.tap(find.byTooltip(t.course_workspace.open_material));
     await tester.pumpAndSettle();
     expect(find.text(t.course_workspace.download_material), findsOneWidget);

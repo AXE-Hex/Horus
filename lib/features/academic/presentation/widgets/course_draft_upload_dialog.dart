@@ -440,7 +440,7 @@ class _CourseDraftUploadDialogState
           replacement
               ? t.course_workspace.material_replace_file
               : widget.audienceScoped
-              ? t.course_workspace.upload_material
+              ? t.academic.upload_files
               : switch (widget.kind) {
                   CourseDraftUploadKind.image =>
                     t.course_workspace.upload_draft_image,
