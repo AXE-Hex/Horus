@@ -40,6 +40,7 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	Translations $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => Translations(meta: meta ?? this.$meta);
 
 	// Translations
+	late final TranslationsRegistrationGroupEditorEn registration_group_editor = TranslationsRegistrationGroupEditorEn.internal(_root);
 	late final TranslationsCommonEn common = TranslationsCommonEn.internal(_root);
 	late final TranslationsNavigationEn navigation = TranslationsNavigationEn.internal(_root);
 	late final TranslationsWelcomeEn welcome = TranslationsWelcomeEn.internal(_root);
@@ -85,6 +86,87 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsAccessEn access = TranslationsAccessEn.internal(_root);
 	late final TranslationsAcademicProjectsEn academic_projects = TranslationsAcademicProjectsEn.internal(_root);
 	late final TranslationsRegistrationReceiptEn registration_receipt = TranslationsRegistrationReceiptEn.internal(_root);
+}
+
+// Path: registration_group_editor
+class TranslationsRegistrationGroupEditorEn {
+	TranslationsRegistrationGroupEditorEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Edit seat allocations'
+	String get edit_allocations => 'Edit seat allocations';
+
+	/// en: 'Save these seat allocations?'
+	String get confirm_allocations => 'Save these seat allocations?';
+
+	/// en: 'Seat allocations saved.'
+	String get allocations_saved => 'Seat allocations saved.';
+
+	/// en: 'A capacity is below the number of occupied or reserved seats.'
+	String get capacity_below_occupancy => 'A capacity is below the number of occupied or reserved seats.';
+
+	/// en: 'The seat allocations could not be saved.'
+	String get allocations_unavailable => 'The seat allocations could not be saved.';
+
+	/// en: 'Set each section’s capacity. Keep the group and sections separate.'
+	String get edit_seats_help => 'Set each section’s capacity. Keep the group and sections separate.';
+
+	/// en: 'Section ${number}'
+	String section({required Object number}) => 'Section ${number}';
+
+	/// en: 'Remove section ${number}'
+	String remove_section({required Object number}) => 'Remove section ${number}';
+
+	/// en: 'Section name'
+	String get section_name => 'Section name';
+
+	/// en: 'Section capacity'
+	String get section_capacity => 'Section capacity';
+
+	/// en: 'Sections'
+	String get sections => 'Sections';
+
+	/// en: 'Add the sections for this group and allocate all available seats.'
+	String get section_help => 'Add the sections for this group and allocate all available seats.';
+
+	/// en: 'Add section'
+	String get add_section => 'Add section';
+
+	/// en: 'Split evenly'
+	String get split_evenly => 'Split evenly';
+
+	/// en: 'Seats allocated: ${allocated} of ${total}'
+	String allocation({required Object allocated, required Object total}) => 'Seats allocated: ${allocated} of ${total}';
+
+	/// en: 'Create this group with the displayed sections and capacities?'
+	String get confirm => 'Create this group with the displayed sections and capacities?';
+
+	/// en: 'Main group created.'
+	String get created => 'Main group created.';
+
+	/// en: 'Enter a group name from 1 to 100 characters.'
+	String get issue_groupName => 'Enter a group name from 1 to 100 characters.';
+
+	/// en: 'Enter a positive whole number for group capacity.'
+	String get issue_groupCapacity => 'Enter a positive whole number for group capacity.';
+
+	/// en: 'Add between 1 and 20 sections.'
+	String get issue_sectionCount => 'Add between 1 and 20 sections.';
+
+	/// en: 'Enter a name from 1 to 100 characters for each section.'
+	String get issue_sectionName => 'Enter a name from 1 to 100 characters for each section.';
+
+	/// en: 'Each section needs a unique name.'
+	String get issue_duplicateSection => 'Each section needs a unique name.';
+
+	/// en: 'Enter a positive whole number for each section capacity.'
+	String get issue_sectionCapacity => 'Enter a positive whole number for each section capacity.';
+
+	/// en: 'The section capacities must add up to the group capacity.'
+	String get issue_capacityTotal => 'The section capacities must add up to the group capacity.';
 }
 
 // Path: common
@@ -10213,6 +10295,30 @@ class TranslationsReferenceCopyCollegesLinguisticsAboutEn {
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'registration_group_editor.edit_allocations' => 'Edit seat allocations',
+			'registration_group_editor.confirm_allocations' => 'Save these seat allocations?',
+			'registration_group_editor.allocations_saved' => 'Seat allocations saved.',
+			'registration_group_editor.capacity_below_occupancy' => 'A capacity is below the number of occupied or reserved seats.',
+			'registration_group_editor.allocations_unavailable' => 'The seat allocations could not be saved.',
+			'registration_group_editor.edit_seats_help' => 'Set each section’s capacity. Keep the group and sections separate.',
+			'registration_group_editor.section' => ({required Object number}) => 'Section ${number}',
+			'registration_group_editor.remove_section' => ({required Object number}) => 'Remove section ${number}',
+			'registration_group_editor.section_name' => 'Section name',
+			'registration_group_editor.section_capacity' => 'Section capacity',
+			'registration_group_editor.sections' => 'Sections',
+			'registration_group_editor.section_help' => 'Add the sections for this group and allocate all available seats.',
+			'registration_group_editor.add_section' => 'Add section',
+			'registration_group_editor.split_evenly' => 'Split evenly',
+			'registration_group_editor.allocation' => ({required Object allocated, required Object total}) => 'Seats allocated: ${allocated} of ${total}',
+			'registration_group_editor.confirm' => 'Create this group with the displayed sections and capacities?',
+			'registration_group_editor.created' => 'Main group created.',
+			'registration_group_editor.issue_groupName' => 'Enter a group name from 1 to 100 characters.',
+			'registration_group_editor.issue_groupCapacity' => 'Enter a positive whole number for group capacity.',
+			'registration_group_editor.issue_sectionCount' => 'Add between 1 and 20 sections.',
+			'registration_group_editor.issue_sectionName' => 'Enter a name from 1 to 100 characters for each section.',
+			'registration_group_editor.issue_duplicateSection' => 'Each section needs a unique name.',
+			'registration_group_editor.issue_sectionCapacity' => 'Enter a positive whole number for each section capacity.',
+			'registration_group_editor.issue_capacityTotal' => 'The section capacities must add up to the group capacity.',
 			'common.close' => 'Close',
 			'common.cancel' => 'Cancel',
 			'common.confirm' => 'Confirm',
@@ -10701,6 +10807,8 @@ extension on Translations {
 			'course_workspace.scheduled_session' => 'Scheduled session',
 			'course_workspace.choose_session' => 'Choose a scheduled session',
 			'course_workspace.message_session_professor' => 'Message session professor',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.no_sessions' => 'You have no assigned sessions on this date.',
 			'course_workspace.session_time_zone' => 'Times shown in Cairo local time.',
 			'course_workspace.session_not_started' => 'Attendance opens when the session starts.',
@@ -10725,8 +10833,6 @@ extension on Translations {
 			'course_workspace.new_folder' => 'New folder',
 			'course_workspace.material_audience' => 'Audience',
 			'course_workspace.material_audience_course' => 'All enrolled students',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.material_choose_section' => 'Choose a section',
 			'course_workspace.material_choose_group' => 'Choose a group',
 			'course_workspace.material_choose_student' => 'Choose a student',
@@ -11215,6 +11321,8 @@ extension on Translations {
 			'academic.d_mmmm' => 'd MMMM',
 			'academic.data_structures' => 'Data Structures',
 			'academic.database_systems' => 'Database Systems',
+			_ => null,
+		} ?? switch (path) {
 			'academic.days' => 'Days',
 			'academic.deep_learning' => 'Deep Learning',
 			'academic.english_composition' => 'English Composition',
@@ -11239,8 +11347,6 @@ extension on Translations {
 			'academic.intro_to_programming' => 'Intro to Programming',
 			'academic.joined' => 'Joined',
 			'academic.lab_12' => 'Lab 12',
-			_ => null,
-		} ?? switch (path) {
 			'academic.lab_final' => 'Lab Final',
 			'academic.lecture' => 'Lecture',
 			'academic.lecture_hall_2' => 'Lecture Hall 2',
@@ -11729,6 +11835,8 @@ extension on Translations {
 			'extracted.delete_role_rolenameen_this_cannot_be_undone' => ({required Object role_nameEn}) => 'Delete "${role_nameEn}"? This cannot be undone.',
 			'extracted.delete' => 'Delete',
 			'extracted.leadership' => 'Leadership',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.teaching' => 'Teaching',
 			'extracted.student_affairs' => 'Student Affairs',
 			'extracted.facilities' => 'Facilities',
@@ -11753,8 +11861,6 @@ extension on Translations {
 			'extracted.account_verified' => 'Account Verified',
 			'extracted.not_verified' => 'Not Verified',
 			'extracted.user_identity_has_been_verified' => 'User identity has been verified',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.identity_not_yet_verified' => 'Identity not yet verified',
 			'extracted.user_banned' => 'User Banned',
 			'extracted.not_banned' => 'Not Banned',
@@ -12243,6 +12349,8 @@ extension on Translations {
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Resolve the credit, capacity, or timetable requirement before confirmation.',
 			'ui.registration.your_gpa' => 'Your GPA',
 			'ui.registration.pending_publication' => 'Pending publication',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.priority_tier' => 'Priority tier',
 			'ui.registration.opens' => 'Opens',
 			'ui.registration.closes' => 'Closes',
@@ -12267,8 +12375,6 @@ extension on Translations {
 			'ui.digital_id_theme_repository.respiratory_care' => 'Respiratory Care',
 			'ui.digital_id_theme_repository.dental_prosthetics' => 'Dental Prosthetics',
 			'ui.digital_id_theme_repository.health_admin' => 'Health Admin',
-			_ => null,
-		} ?? switch (path) {
 			'ui.digital_id_theme_repository.management' => 'Management',
 			'ui.digital_id_theme_repository.accounting_en' => 'Accounting (EN)',
 			'ui.digital_id_theme_repository.business_en' => 'Business (EN)',
@@ -12757,6 +12863,8 @@ extension on Translations {
 			'resource_errors.record_missing' => 'The requested record could not be found.',
 			'resource_errors.invalid_link_duration' => 'Invalid file link duration.',
 			'resource_errors.course_file_unavailable' => 'This course file is unavailable.',
+			_ => null,
+		} ?? switch (path) {
 			'resource_errors.upload_failed' => 'File upload could not be completed.',
 			'resource_errors.unknown_name' => 'Unknown',
 			'resource_errors.identifier_table' => 'table',
@@ -12781,8 +12889,6 @@ extension on Translations {
 			'registration_failures.conflict' => 'Registration changed. Refresh and review your selection.',
 			'registration_failures.network' => 'Check your connection and try again.',
 			'registration_failures.unknown' => 'Registration could not be completed. Try again.',
-			_ => null,
-		} ?? switch (path) {
 			'access.permission_requests' => 'Permission requests',
 			'access.permission_requests_empty' => 'You have no permission requests.',
 			'access.permission_request_draft' => 'Draft',

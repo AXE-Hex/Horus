@@ -39,6 +39,7 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	TranslationsZh $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsZh(meta: meta ?? this.$meta);
 
 	// Translations
+	@override late final _TranslationsRegistrationGroupEditorZh registration_group_editor = _TranslationsRegistrationGroupEditorZh._(_root);
 	@override late final _TranslationsCommonZh common = _TranslationsCommonZh._(_root);
 	@override late final _TranslationsNavigationZh navigation = _TranslationsNavigationZh._(_root);
 	@override late final _TranslationsWelcomeZh welcome = _TranslationsWelcomeZh._(_root);
@@ -84,6 +85,39 @@ class TranslationsZh extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsAccessZh access = _TranslationsAccessZh._(_root);
 	@override late final _TranslationsAcademicProjectsZh academic_projects = _TranslationsAcademicProjectsZh._(_root);
 	@override late final _TranslationsRegistrationReceiptZh registration_receipt = _TranslationsRegistrationReceiptZh._(_root);
+}
+
+// Path: registration_group_editor
+class _TranslationsRegistrationGroupEditorZh extends TranslationsRegistrationGroupEditorEn {
+	_TranslationsRegistrationGroupEditorZh._(TranslationsZh root) : this._root = root, super.internal(root);
+
+	final TranslationsZh _root; // ignore: unused_field
+
+	// Translations
+	@override String get edit_allocations => '编辑名额分配';
+	@override String get confirm_allocations => '保存此名额分配吗？';
+	@override String get allocations_saved => '名额分配已保存。';
+	@override String get capacity_below_occupancy => '容量小于已占用或已预留的名额。';
+	@override String get allocations_unavailable => '无法保存名额分配。';
+	@override String get edit_seats_help => '设置每个小节的容量。保留各组和小节的独立性。';
+	@override String section({required Object number}) => '分组 ${number}';
+	@override String remove_section({required Object number}) => '移除分组 ${number}';
+	@override String get section_name => '分组名称';
+	@override String get section_capacity => '分组容量';
+	@override String get sections => '分组';
+	@override String get section_help => '添加主组下的分组并分配所有可用名额。';
+	@override String get add_section => '添加分组';
+	@override String get split_evenly => '尽量均分';
+	@override String allocation({required Object allocated, required Object total}) => '已分配名额：${allocated} / ${total}';
+	@override String get confirm => '要按所显示的分组和容量创建此主组吗？';
+	@override String get created => '已创建主组。';
+	@override String get issue_groupName => '请输入 1 至 100 个字符的主组名称。';
+	@override String get issue_groupCapacity => '请输入正整数作为主组容量。';
+	@override String get issue_sectionCount => '请添加 1 至 20 个分组。';
+	@override String get issue_sectionName => '请为每个分组输入 1 至 100 个字符的名称。';
+	@override String get issue_duplicateSection => '各分组的名称不得重复。';
+	@override String get issue_sectionCapacity => '请为每个分组输入正整数作为容量。';
+	@override String get issue_capacityTotal => '各分组容量之和必须等于主组容量。';
 }
 
 // Path: common
@@ -4898,6 +4932,30 @@ class _TranslationsReferenceCopyCollegesLinguisticsAboutZh extends TranslationsR
 extension on TranslationsZh {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'registration_group_editor.edit_allocations' => '编辑名额分配',
+			'registration_group_editor.confirm_allocations' => '保存此名额分配吗？',
+			'registration_group_editor.allocations_saved' => '名额分配已保存。',
+			'registration_group_editor.capacity_below_occupancy' => '容量小于已占用或已预留的名额。',
+			'registration_group_editor.allocations_unavailable' => '无法保存名额分配。',
+			'registration_group_editor.edit_seats_help' => '设置每个小节的容量。保留各组和小节的独立性。',
+			'registration_group_editor.section' => ({required Object number}) => '分组 ${number}',
+			'registration_group_editor.remove_section' => ({required Object number}) => '移除分组 ${number}',
+			'registration_group_editor.section_name' => '分组名称',
+			'registration_group_editor.section_capacity' => '分组容量',
+			'registration_group_editor.sections' => '分组',
+			'registration_group_editor.section_help' => '添加主组下的分组并分配所有可用名额。',
+			'registration_group_editor.add_section' => '添加分组',
+			'registration_group_editor.split_evenly' => '尽量均分',
+			'registration_group_editor.allocation' => ({required Object allocated, required Object total}) => '已分配名额：${allocated} / ${total}',
+			'registration_group_editor.confirm' => '要按所显示的分组和容量创建此主组吗？',
+			'registration_group_editor.created' => '已创建主组。',
+			'registration_group_editor.issue_groupName' => '请输入 1 至 100 个字符的主组名称。',
+			'registration_group_editor.issue_groupCapacity' => '请输入正整数作为主组容量。',
+			'registration_group_editor.issue_sectionCount' => '请添加 1 至 20 个分组。',
+			'registration_group_editor.issue_sectionName' => '请为每个分组输入 1 至 100 个字符的名称。',
+			'registration_group_editor.issue_duplicateSection' => '各分组的名称不得重复。',
+			'registration_group_editor.issue_sectionCapacity' => '请为每个分组输入正整数作为容量。',
+			'registration_group_editor.issue_capacityTotal' => '各分组容量之和必须等于主组容量。',
 			'common.close' => '关闭',
 			'common.cancel' => '取消',
 			'common.confirm' => '确认',
@@ -5386,6 +5444,8 @@ extension on TranslationsZh {
 			'course_workspace.rename_draft' => '重命名',
 			'course_workspace.draft_move' => '移动',
 			'course_workspace.draft_move_destination' => '选择目标位置',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.draft_move_here' => '移动到这里',
 			'course_workspace.draft_copy' => '复制',
 			'course_workspace.draft_copy_here' => '复制到这里',
@@ -5410,8 +5470,6 @@ extension on TranslationsZh {
 			'course_workspace.draft_video_pause' => '暂停上传',
 			'course_workspace.draft_video_resume' => '继续上传',
 			'course_workspace.draft_video_reselect' => '重新选择原始 MP4 文件',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.draft_video_source_changed' => '此文件与原始视频不同。请选择原始文件以继续上传。',
 			'course_workspace.draft_video_verifying' => '正在验证视频…',
 			'course_workspace.draft_search_files' => '查找草稿文件',
@@ -5900,6 +5958,8 @@ extension on TranslationsZh {
 			'academic.database_systems' => '数据库系统',
 			'academic.data_structures' => '数据结构',
 			'academic.d_mmmm' => 'MMMM',
+			_ => null,
+		} ?? switch (path) {
 			'academic.deep_learning' => '深度学习',
 			'academic.days' => '天',
 			'academic.english_composition' => '英语作文',
@@ -5924,8 +5984,6 @@ extension on TranslationsZh {
 			'academic.intro_to_programming' => '编程入门',
 			'academic.joined' => '已加入',
 			'academic.lab_12' => '实验室12',
-			_ => null,
-		} ?? switch (path) {
 			'academic.lab_final' => '实验室决赛',
 			'academic.lecture' => '演讲',
 			'academic.lecture_hall_2' => '报告厅2',
@@ -6414,6 +6472,8 @@ extension on TranslationsZh {
 			'extracted.delete' => '删除',
 			'extracted.merged' => '合并',
 			'extracted.user_details' => '用户详细信息',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.verification' => '确认',
 			'extracted.tags' => '标签',
 			'extracted.danger_zone' => '危险区',
@@ -6438,8 +6498,6 @@ extension on TranslationsZh {
 			'extracted.add_tag' => '添加标签',
 			'extracted.last_login' => '上次登录',
 			'extracted.merged_role_name_arabic' => '合并的角色名称（阿拉伯语）',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.merged_role_name_english' => '合并后的角色名称（英文）',
 			'extracted.merged_permissions_preview' => '合并权限预览',
 			'extracted.roles_merged_successfully' => '角色合并成功',
@@ -6928,6 +6986,8 @@ extension on TranslationsZh {
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => '确认前请解决学分、容量或课表要求。',
 			'ui.registration.your_gpa' => '您的绩点',
 			'ui.registration.pending_publication' => '等待发布',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.priority_tier' => '优先级',
 			'ui.registration.opens' => '开放',
 			'ui.registration.closes' => '截止',
@@ -6952,8 +7012,6 @@ extension on TranslationsZh {
 			'ui.digital_id_theme_repository.respiratory_care' => '呼吸治疗',
 			'ui.digital_id_theme_repository.dental_prosthetics' => '口腔修复',
 			'ui.digital_id_theme_repository.health_admin' => '卫生管理',
-			_ => null,
-		} ?? switch (path) {
 			'ui.digital_id_theme_repository.management' => '管理',
 			'ui.digital_id_theme_repository.accounting_en' => '会计（英语）',
 			'ui.digital_id_theme_repository.business_en' => '工商管理（英语）',
@@ -7442,6 +7500,8 @@ extension on TranslationsZh {
 			'resource_errors.record_missing' => '找不到请求的记录。',
 			'resource_errors.invalid_link_duration' => '文件链接有效期无效。',
 			'resource_errors.course_file_unavailable' => '此课程文件不可用。',
+			_ => null,
+		} ?? switch (path) {
 			'resource_errors.upload_failed' => '无法完成文件上传。',
 			'resource_errors.unknown_name' => '未知',
 			'resource_errors.identifier_table' => '表',
@@ -7466,8 +7526,6 @@ extension on TranslationsZh {
 			'registration_failures.conflict' => '注册信息已更改。请刷新并检查您的选择。',
 			'registration_failures.network' => '请检查连接后重试。',
 			'registration_failures.unknown' => '无法完成注册。请重试。',
-			_ => null,
-		} ?? switch (path) {
 			'access.permission_requests' => '权限申请',
 			'access.permission_requests_empty' => '你没有权限申请。',
 			'access.permission_request_draft' => '草稿',

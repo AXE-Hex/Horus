@@ -14,8 +14,9 @@ import 'package:horus/core/models/profile_model.dart';
 import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/theme/style_provider.dart';
 import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
+import 'package:horus/features/academic/presentation/widgets/registration_group_editor.dart';
 import 'package:horus/features/enrollment/data/repositories/registration_repository.dart';
-import 'package:horus/features/shared/presentation/widgets/glass_container.dart';
+import 'package:horus/features/enrollment/domain/registration_group_draft.dart';
 import 'package:horus/features/shared/presentation/widgets/glass_scaffold.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -83,11 +84,6 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
   late final TabController _tabs = TabController(length: 2, vsync: this);
   final _room = TextEditingController();
   final _building = TextEditingController();
-  final _groupName = TextEditingController();
-  final _groupCapacity = TextEditingController(text: '90');
-  final _groupSections = TextEditingController(
-    text: t.ui.schedule_builder.b1_b2_b3,
-  );
   final List<TextEditingController> _bandThresholds = [];
   final List<TextEditingController> _bandOffsets = [];
   String? _semesterId;
@@ -98,6 +94,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
   List<Map<String, dynamic>> _schedule = [];
   String? _courseId;
   String? _groupId;
+  RegistrationGroupAllocation? _groupAllocation;
   String? _sectionId;
   String? _taId;
   String _day = 'monday';
@@ -112,6 +109,9 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
   bool _saving = false;
   bool _savingWindow = false;
   String? _error;
+  int _groupContextVersion = 0;
+  int _courseContextVersion = 0;
+  int _conflictVersion = 0;
 
   static const _days = [
     'sunday',
@@ -159,9 +159,6 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
     _tabs.dispose();
     _room.dispose();
     _building.dispose();
-    _groupName.dispose();
-    _groupCapacity.dispose();
-    _groupSections.dispose();
     for (final controller in [..._bandThresholds, ..._bandOffsets]) {
       controller.dispose();
     }
@@ -207,30 +204,56 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
     }
   }
 
-  Future<void> _loadGroupContext() async {
+  Future<bool> _loadGroupContext() async {
     final id = _groupId;
-    if (id == null) return;
+    final version = ++_groupContextVersion;
+    if (id == null) return false;
+    bool current() =>
+        mounted && id == _groupId && version == _groupContextVersion;
+
     final repo = ref.read(registrationRepositoryProvider);
-    final values = await Future.wait([
-      repo.fetchManagerSections(id),
-      repo.fetchManagerSchedule(id),
-    ]);
-    if (!mounted) return;
-    setState(() {
-      _sections = values[0];
-      _schedule = values[1];
-      if (!_sections.any((s) => s['id'] == _sectionId)) _sectionId = null;
-    });
+    final allocation = _isDean
+        ? repo.fetchGroupAllocations(id).onError((_, _) => null)
+        : Future<RegistrationGroupAllocation?>.value();
+    try {
+      final values = await Future.wait([
+        repo.fetchManagerSections(id),
+        repo.fetchManagerSchedule(id),
+      ]);
+      final edit = await allocation;
+      if (!current()) return false;
+      setState(() {
+        _sections = values[0];
+        _schedule = values[1];
+        _groupAllocation = edit;
+        if (!_sections.any((section) => section['id'] == _sectionId)) {
+          _sectionId = null;
+        }
+      });
+      return true;
+    } catch (error) {
+      if (current()) {
+        setState(
+          () => _error = error is AppException
+              ? error.message
+              : t.ui.schedule_builder.schedule_builder_could_not_be_loaded,
+        );
+      }
+      return false;
+    }
   }
 
   Future<void> _loadCourseContext() async {
     final id = _courseId;
+    final version = ++_courseContextVersion;
+    bool current() =>
+        mounted && id == _courseId && version == _courseContextVersion;
     if (id == null) return;
     try {
       final tas = await ref
           .read(registrationRepositoryProvider)
           .fetchTeachingAssistants(id);
-      if (!mounted) return;
+      if (!current()) return;
       setState(() {
         _tas = tas;
         if (!_tas.any((ta) => ta['profile_id'] == _taId)) _taId = null;
@@ -238,7 +261,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
       });
       await _refreshConflicts();
     } catch (_) {
-      if (mounted) {
+      if (current()) {
         setState(() {
           _tas = [];
           _taId = null;
@@ -285,6 +308,8 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
   }
 
   Future<void> _refreshConflicts() async {
+    final version = ++_conflictVersion;
+    bool current() => mounted && version == _conflictVersion;
     final course = _course;
     final group = _group;
     final semesterId = _semesterId;
@@ -293,7 +318,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
         group == null ||
         semesterId == null ||
         professor == null) {
-      if (mounted) {
+      if (current()) {
         setState(() {
           _timeSlots = [];
           _conflicts = null;
@@ -318,7 +343,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
                 ? null
                 : _building.text.trim(),
           );
-      if (mounted) {
+      if (current()) {
         final selected = result
             .where((row) => row['start_time'] == '$_start:00')
             .firstOrNull;
@@ -330,7 +355,7 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
         });
       }
     } catch (error) {
-      if (mounted) {
+      if (current()) {
         setState(() {
           _conflicts = [t.ui.schedule_builder.unable_to_verify_this_time_slot];
           _error = error is AppException
@@ -574,39 +599,118 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
   }
 
   Future<void> _createGroup() async {
-    if (!_isDean || _semesterId == null || _collegeId == null) return;
-    final sections = _groupSections.text
-        .split(',')
-        .map((s) => s.trim())
-        .where((s) => s.isNotEmpty)
-        .toList();
-    try {
-      await ref
-          .read(registrationRepositoryProvider)
-          .createRegistrationGroup(
-            semesterId: _semesterId!,
-            collegeId: _collegeId!,
-            name: _groupName.text.trim(),
-            capacity: int.parse(_groupCapacity.text),
-            sectionNames: sections,
+    final actor = ref.read(authControllerProvider);
+    final identity = ref.read(authenticatedUiScopeProvider);
+    final semesterId = _semesterId;
+    final collegeId = _collegeId;
+    if (!_isDean ||
+        semesterId == null ||
+        collegeId == null ||
+        !actor.isReady ||
+        identity.context == null) {
+      return;
+    }
+    bool current() =>
+        mounted &&
+        ref.read(authenticatedUiScopeProvider) == identity &&
+        ref.read(authControllerProvider).isReady;
+
+    final result = await showDialog<String>(
+      context: context,
+      useRootNavigator: false,
+      barrierDismissible: false,
+      builder: (_) => RegistrationGroupEditor(
+        identity: identity,
+        onCreate: (draft) {
+          if (!current()) {
+            throw const SecurityException(code: 'GROUP-SCOPE', message: null);
+          }
+          final even = RegistrationGroupDraft.evenAllocation(
+            draft.capacity,
+            draft.sections.length,
           );
-      _groupName.clear();
+          final capacities = [
+            for (final section in draft.sections) section.capacity!,
+          ];
+          final usesEvenSplit =
+              even != null &&
+              capacities.indexed.every((entry) => even[entry.$1] == entry.$2);
+          return ref
+              .read(registrationRepositoryProvider)
+              .createRegistrationGroup(
+                semesterId: semesterId,
+                collegeId: collegeId,
+                name: draft.name.trim(),
+                capacity: draft.capacity!,
+                sectionNames: [
+                  for (final section in draft.sections) section.name.trim(),
+                ],
+                sectionCapacities: usesEvenSplit ? null : capacities,
+              );
+        },
+      ),
+    );
+    if (!mounted || result == null || !current()) return;
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(t.registration_group_editor.created)),
+    );
+    await _reloadGroups(semesterId, current);
+  }
+
+  Future<void> _editGroupAllocations(
+    RegistrationGroupAllocation allocation,
+  ) async {
+    final identity = ref.read(authenticatedUiScopeProvider);
+    final semesterId = _semesterId;
+    bool current() =>
+        mounted &&
+        _groupId == allocation.id &&
+        ref.read(authenticatedUiScopeProvider) == identity &&
+        ref.read(authControllerProvider).isReady;
+
+    if (semesterId == null || identity.context == null || !current()) return;
+    final result = await showDialog<String>(
+      context: context,
+      useRootNavigator: false,
+      builder: (_) => RegistrationGroupEditor(
+        identity: identity,
+        existing: allocation.draft,
+        onCreate: (draft) async {
+          if (!current()) {
+            throw const SecurityException(code: 'GROUP-SCOPE', message: null);
+          }
+          await ref
+              .read(registrationRepositoryProvider)
+              .updateGroupAllocations(allocation, draft);
+          return allocation.id;
+        },
+      ),
+    );
+    if (!mounted || result == null || !current()) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(t.registration_group_editor.allocations_saved)),
+    );
+    await _reloadGroups(semesterId, current);
+  }
+
+  Future<void> _reloadGroups(String semesterId, bool Function() current) async {
+    try {
       final groups = await ref
           .read(registrationRepositoryProvider)
-          .fetchManagerGroups(_semesterId!);
-      if (mounted) {
-        setState(() {
-          _groups = groups;
-          _error = null;
-        });
-      }
+          .fetchManagerGroups(semesterId);
+      if (!current()) return;
+      setState(() {
+        _groups = groups;
+        _error = null;
+      });
       await _loadGroupContext();
     } catch (error) {
-      if (mounted) {
+      if (current()) {
         setState(
           () => _error = error is AppException
               ? error.message
-              : t.ui.schedule_builder.the_main_group_could_not_be_created,
+              : t.ui.schedule_builder.schedule_builder_could_not_be_loaded,
         );
       }
     }
@@ -677,7 +781,18 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
     padding: const EdgeInsets.all(AppSpacing.cardPadding),
     children: [
       if (_error != null) _errorCard(_error!),
-      if (_isDean && _collegeId != null) _groupCreationCard(isGlass, fg),
+      if (_isDean && _collegeId != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: AppSpacing.sectionSpacing),
+          child: Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: FilledButton.tonalIcon(
+              onPressed: _createGroup,
+              icon: const Icon(LucideIcons.plus),
+              label: Text(t.ui.schedule_builder.create_main_group),
+            ),
+          ),
+        ),
       _field(
         t.ui.schedule_builder.course,
         isGlass,
@@ -727,22 +842,39 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
               )
               .toList(),
           onChanged: (value) async {
+            if (value == _groupId) return;
             setState(() {
               _groupId = value;
               _sectionId = null;
+              _groupAllocation = null;
+              _sections = [];
+              _schedule = [];
+              _timeSlots = [];
+              _conflictVersion++;
               _conflicts = null;
             });
-            await _loadGroupContext();
-            await _refreshConflicts();
+            if (await _loadGroupContext() && mounted && _groupId == value) {
+              await _refreshConflicts();
+            }
           },
         ),
       ),
+      if (_groupAllocation case final allocation?)
+        Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: TextButton.icon(
+            onPressed: () => _editGroupAllocations(allocation),
+            icon: const Icon(Icons.edit_outlined),
+            label: Text(t.registration_group_editor.edit_allocations),
+          ),
+        ),
       _field(
         t.ui.schedule_builder.section_sub_section,
         isGlass,
         child: DropdownButtonFormField<String>(
           isExpanded: true,
           itemHeight: null,
+          key: ValueKey(('schedule-section', _groupId)),
           initialValue: _sectionId ?? '',
           items: [
             DropdownMenuItem(
@@ -1184,56 +1316,6 @@ class _ScheduleBuilderScreenState extends ConsumerState<_ScheduleBuilderEditor>
         ),
       ],
     ],
-  );
-
-  Widget _groupCreationCard(bool isGlass, Color fg) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: GlassContainer(
-      borderRadius: BorderRadius.circular(16),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              t.ui.schedule_builder.create_main_group,
-              style: GoogleFonts.outfit(color: fg, fontWeight: FontWeight.bold),
-            ),
-            TextField(
-              controller: _groupName,
-              decoration: InputDecoration(
-                labelText: t.ui.schedule_builder.group_name,
-              ),
-            ),
-            TextField(
-              controller: _groupCapacity,
-              keyboardType: TextInputType.number,
-              decoration: InputDecoration(
-                labelText: t.ui.schedule_builder.group_capacity,
-              ),
-            ),
-            TextField(
-              controller: _groupSections,
-              decoration: InputDecoration(
-                labelText: t.ui.schedule_builder.sections_comma_separated,
-              ),
-            ),
-            Text(
-              t
-                  .ui
-                  .schedule_builder
-                  .section_seats_are_distributed_evenly_any_remainder_is_spread,
-              style: TextStyle(color: fg.withValues(alpha: .65)),
-            ),
-            TextButton.icon(
-              onPressed: _createGroup,
-              icon: const Icon(LucideIcons.plus),
-              label: Text(t.ui.schedule_builder.create_group),
-            ),
-          ],
-        ),
-      ),
-    ),
   );
 
   Widget _field(String label, bool isGlass, {required Widget child}) => Padding(

@@ -39,6 +39,7 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	TranslationsDe $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsDe(meta: meta ?? this.$meta);
 
 	// Translations
+	@override late final _TranslationsRegistrationGroupEditorDe registration_group_editor = _TranslationsRegistrationGroupEditorDe._(_root);
 	@override late final _TranslationsCommonDe common = _TranslationsCommonDe._(_root);
 	@override late final _TranslationsNavigationDe navigation = _TranslationsNavigationDe._(_root);
 	@override late final _TranslationsWelcomeDe welcome = _TranslationsWelcomeDe._(_root);
@@ -84,6 +85,39 @@ class TranslationsDe extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsAccessDe access = _TranslationsAccessDe._(_root);
 	@override late final _TranslationsAcademicProjectsDe academic_projects = _TranslationsAcademicProjectsDe._(_root);
 	@override late final _TranslationsRegistrationReceiptDe registration_receipt = _TranslationsRegistrationReceiptDe._(_root);
+}
+
+// Path: registration_group_editor
+class _TranslationsRegistrationGroupEditorDe extends TranslationsRegistrationGroupEditorEn {
+	_TranslationsRegistrationGroupEditorDe._(TranslationsDe root) : this._root = root, super.internal(root);
+
+	final TranslationsDe _root; // ignore: unused_field
+
+	// Translations
+	@override String get edit_allocations => 'Sitzplatzverteilung bearbeiten';
+	@override String get confirm_allocations => 'Diese Sitzplatzverteilung speichern?';
+	@override String get allocations_saved => 'Sitzplatzverteilung gespeichert.';
+	@override String get capacity_below_occupancy => 'Eine Kapazität liegt unter der Zahl belegter oder reservierter Plätze.';
+	@override String get allocations_unavailable => 'Die Sitzplatzverteilung konnte nicht gespeichert werden.';
+	@override String get edit_seats_help => 'Legen Sie die Kapazität jeder Sektion fest. Gruppe und Sektionen bleiben getrennt.';
+	@override String section({required Object number}) => 'Gruppe ${number}';
+	@override String remove_section({required Object number}) => 'Gruppe ${number} entfernen';
+	@override String get section_name => 'Name der Untergruppe';
+	@override String get section_capacity => 'Plätze der Untergruppe';
+	@override String get sections => 'Untergruppen';
+	@override String get section_help => 'Fügen Sie die Untergruppen hinzu und verteilen Sie alle verfügbaren Plätze.';
+	@override String get add_section => 'Untergruppe hinzufügen';
+	@override String get split_evenly => 'Gleichmäßig verteilen';
+	@override String allocation({required Object allocated, required Object total}) => 'Verteilte Plätze: ${allocated} von ${total}';
+	@override String get confirm => 'Soll die Hauptgruppe mit den angezeigten Untergruppen und Platzzahlen erstellt werden?';
+	@override String get created => 'Hauptgruppe erstellt.';
+	@override String get issue_groupName => 'Geben Sie einen Gruppennamen mit 1 bis 100 Zeichen ein.';
+	@override String get issue_groupCapacity => 'Geben Sie eine positive ganze Zahl für die Plätze der Hauptgruppe ein.';
+	@override String get issue_sectionCount => 'Fügen Sie 1 bis 20 Untergruppen hinzu.';
+	@override String get issue_sectionName => 'Geben Sie für jede Untergruppe einen Namen mit 1 bis 100 Zeichen ein.';
+	@override String get issue_duplicateSection => 'Jede Untergruppe benötigt einen eindeutigen Namen.';
+	@override String get issue_sectionCapacity => 'Geben Sie für jede Untergruppe eine positive ganze Platzzahl ein.';
+	@override String get issue_capacityTotal => 'Die Platzzahlen der Untergruppen müssen zusammen der Platzzahl der Hauptgruppe entsprechen.';
 }
 
 // Path: common
@@ -4898,6 +4932,30 @@ class _TranslationsReferenceCopyCollegesLinguisticsAboutDe extends TranslationsR
 extension on TranslationsDe {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'registration_group_editor.edit_allocations' => 'Sitzplatzverteilung bearbeiten',
+			'registration_group_editor.confirm_allocations' => 'Diese Sitzplatzverteilung speichern?',
+			'registration_group_editor.allocations_saved' => 'Sitzplatzverteilung gespeichert.',
+			'registration_group_editor.capacity_below_occupancy' => 'Eine Kapazität liegt unter der Zahl belegter oder reservierter Plätze.',
+			'registration_group_editor.allocations_unavailable' => 'Die Sitzplatzverteilung konnte nicht gespeichert werden.',
+			'registration_group_editor.edit_seats_help' => 'Legen Sie die Kapazität jeder Sektion fest. Gruppe und Sektionen bleiben getrennt.',
+			'registration_group_editor.section' => ({required Object number}) => 'Gruppe ${number}',
+			'registration_group_editor.remove_section' => ({required Object number}) => 'Gruppe ${number} entfernen',
+			'registration_group_editor.section_name' => 'Name der Untergruppe',
+			'registration_group_editor.section_capacity' => 'Plätze der Untergruppe',
+			'registration_group_editor.sections' => 'Untergruppen',
+			'registration_group_editor.section_help' => 'Fügen Sie die Untergruppen hinzu und verteilen Sie alle verfügbaren Plätze.',
+			'registration_group_editor.add_section' => 'Untergruppe hinzufügen',
+			'registration_group_editor.split_evenly' => 'Gleichmäßig verteilen',
+			'registration_group_editor.allocation' => ({required Object allocated, required Object total}) => 'Verteilte Plätze: ${allocated} von ${total}',
+			'registration_group_editor.confirm' => 'Soll die Hauptgruppe mit den angezeigten Untergruppen und Platzzahlen erstellt werden?',
+			'registration_group_editor.created' => 'Hauptgruppe erstellt.',
+			'registration_group_editor.issue_groupName' => 'Geben Sie einen Gruppennamen mit 1 bis 100 Zeichen ein.',
+			'registration_group_editor.issue_groupCapacity' => 'Geben Sie eine positive ganze Zahl für die Plätze der Hauptgruppe ein.',
+			'registration_group_editor.issue_sectionCount' => 'Fügen Sie 1 bis 20 Untergruppen hinzu.',
+			'registration_group_editor.issue_sectionName' => 'Geben Sie für jede Untergruppe einen Namen mit 1 bis 100 Zeichen ein.',
+			'registration_group_editor.issue_duplicateSection' => 'Jede Untergruppe benötigt einen eindeutigen Namen.',
+			'registration_group_editor.issue_sectionCapacity' => 'Geben Sie für jede Untergruppe eine positive ganze Platzzahl ein.',
+			'registration_group_editor.issue_capacityTotal' => 'Die Platzzahlen der Untergruppen müssen zusammen der Platzzahl der Hauptgruppe entsprechen.',
 			'common.close' => 'Schließen',
 			'common.cancel' => 'Abbrechen',
 			'common.confirm' => 'Bestätigen',
@@ -5386,6 +5444,8 @@ extension on TranslationsDe {
 			'course_workspace.rename_draft' => 'Umbenennen',
 			'course_workspace.draft_move' => 'Verschieben',
 			'course_workspace.draft_move_destination' => 'Ziel auswählen',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.draft_move_here' => 'Hierher verschieben',
 			'course_workspace.draft_copy' => 'Kopieren',
 			'course_workspace.draft_copy_here' => 'Hierher kopieren',
@@ -5410,8 +5470,6 @@ extension on TranslationsDe {
 			'course_workspace.draft_video_pause' => 'Upload pausieren',
 			'course_workspace.draft_video_resume' => 'Upload fortsetzen',
 			'course_workspace.draft_video_reselect' => 'Ursprüngliche MP4-Datei erneut wählen',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.draft_video_source_changed' => 'Diese Datei unterscheidet sich vom ursprünglichen Video. Wähle die ursprüngliche Datei, um den Upload fortzusetzen.',
 			'course_workspace.draft_video_verifying' => 'Video wird geprüft…',
 			'course_workspace.draft_search_files' => 'Entwurfsdateien suchen',
@@ -5900,6 +5958,8 @@ extension on TranslationsDe {
 			'academic.cs405_machine_learning' => 'CS405 Maschinelles Lernen',
 			'academic.data_structures' => 'Datenstrukturen',
 			'academic.database_systems' => 'Datenbanksysteme',
+			_ => null,
+		} ?? switch (path) {
 			'academic.days' => 'Tage',
 			'academic.deep_learning' => 'Tiefes Lernen',
 			'academic.english_composition' => 'Englische Komposition',
@@ -5924,8 +5984,6 @@ extension on TranslationsDe {
 			'academic.intro_to_ai' => 'Einführung in die KI',
 			'academic.lab_12' => 'Labor 12',
 			'academic.lab_final' => 'Laborfinale',
-			_ => null,
-		} ?? switch (path) {
 			'academic.lecture_hall_2' => 'Hörsaal 2',
 			'academic.joined' => 'Beigetreten',
 			'academic.lecture' => 'Vortrag',
@@ -6414,6 +6472,8 @@ extension on TranslationsDe {
 			'extracted.quick_actions' => 'Schnelle Aktionen',
 			'extracted.verification' => 'Überprüfung',
 			'extracted.second_role' => 'Zweite Rolle',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.merge_two_roles' => 'Zwei Rollen zusammenführen',
 			'extracted.first_role' => 'Erste Rolle',
 			'extracted.tags' => 'Schlagworte',
@@ -6438,8 +6498,6 @@ extension on TranslationsDe {
 			'extracted.created' => 'Erstellt',
 			'extracted.current_level' => 'Aktuelles Niveau',
 			'extracted.verify_account' => 'Konto bestätigen',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.delete_role_nameen_this_cannot_be_undone' => ({required Object role_nameEn}) => '„${role_nameEn}“ löschen? Dies kann nicht rückgängig gemacht werden.',
 			'extracted.ban_management' => 'Verbotsverwaltung',
 			'extracted.unverify' => 'Nicht bestätigen',
@@ -6928,6 +6986,8 @@ extension on TranslationsDe {
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Erfüllen Sie vor der Bestätigung die Anforderungen an Leistungspunkte, Kapazität oder Stundenplan.',
 			'ui.registration.your_gpa' => 'Ihr Notendurchschnitt',
 			'ui.registration.pending_publication' => 'Veröffentlichung ausstehend',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.priority_tier' => 'Prioritätsstufe',
 			'ui.registration.opens' => 'Öffnet',
 			'ui.registration.closes' => 'Schließt',
@@ -6952,8 +7012,6 @@ extension on TranslationsDe {
 			'ui.digital_id_theme_repository.respiratory_care' => 'Atemtherapie',
 			'ui.digital_id_theme_repository.dental_prosthetics' => 'Zahnersatz',
 			'ui.digital_id_theme_repository.health_admin' => 'Gesundheitsverwaltung',
-			_ => null,
-		} ?? switch (path) {
 			'ui.digital_id_theme_repository.management' => 'Management',
 			'ui.digital_id_theme_repository.accounting_en' => 'Rechnungswesen (Englisch)',
 			'ui.digital_id_theme_repository.business_en' => 'Betriebswirtschaft (Englisch)',
@@ -7442,6 +7500,8 @@ extension on TranslationsDe {
 			'resource_errors.record_missing' => 'Der angeforderte Datensatz wurde nicht gefunden.',
 			'resource_errors.invalid_link_duration' => 'Ungültige Dateilinkdauer.',
 			'resource_errors.course_file_unavailable' => 'Diese Kursdatei ist nicht verfügbar.',
+			_ => null,
+		} ?? switch (path) {
 			'resource_errors.upload_failed' => 'Der Datei-Upload konnte nicht abgeschlossen werden.',
 			'resource_errors.unknown_name' => 'Unbekannt',
 			'resource_errors.identifier_table' => 'Tabelle',
@@ -7466,8 +7526,6 @@ extension on TranslationsDe {
 			'registration_failures.conflict' => 'Die Anmeldung wurde geändert. Aktualisieren und überprüfen Sie Ihre Auswahl.',
 			'registration_failures.network' => 'Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',
 			'registration_failures.unknown' => 'Die Anmeldung konnte nicht abgeschlossen werden. Versuchen Sie es erneut.',
-			_ => null,
-		} ?? switch (path) {
 			'access.permission_requests' => 'Berechtigungsanträge',
 			'access.permission_requests_empty' => 'Sie haben keine Berechtigungsanträge.',
 			'access.permission_request_draft' => 'Entwurf',

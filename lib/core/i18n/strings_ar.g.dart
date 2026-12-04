@@ -39,6 +39,7 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	TranslationsAr $copyWith({TranslationMetadata<AppLocale, Translations>? meta}) => TranslationsAr(meta: meta ?? this.$meta);
 
 	// Translations
+	@override late final _TranslationsRegistrationGroupEditorAr registration_group_editor = _TranslationsRegistrationGroupEditorAr._(_root);
 	@override late final _TranslationsCommonAr common = _TranslationsCommonAr._(_root);
 	@override late final _TranslationsNavigationAr navigation = _TranslationsNavigationAr._(_root);
 	@override late final _TranslationsWelcomeAr welcome = _TranslationsWelcomeAr._(_root);
@@ -84,6 +85,39 @@ class TranslationsAr extends Translations with BaseTranslations<AppLocale, Trans
 	@override late final _TranslationsAccessAr access = _TranslationsAccessAr._(_root);
 	@override late final _TranslationsAcademicProjectsAr academic_projects = _TranslationsAcademicProjectsAr._(_root);
 	@override late final _TranslationsRegistrationReceiptAr registration_receipt = _TranslationsRegistrationReceiptAr._(_root);
+}
+
+// Path: registration_group_editor
+class _TranslationsRegistrationGroupEditorAr extends TranslationsRegistrationGroupEditorEn {
+	_TranslationsRegistrationGroupEditorAr._(TranslationsAr root) : this._root = root, super.internal(root);
+
+	final TranslationsAr _root; // ignore: unused_field
+
+	// Translations
+	@override String get edit_allocations => 'تعديل توزيع المقاعد';
+	@override String get confirm_allocations => 'هل تريد حفظ توزيع المقاعد؟';
+	@override String get allocations_saved => 'تم حفظ توزيع المقاعد.';
+	@override String get capacity_below_occupancy => 'إحدى السعات أقل من عدد المقاعد المشغولة أو المحجوزة.';
+	@override String get allocations_unavailable => 'تعذّر حفظ توزيع المقاعد.';
+	@override String get edit_seats_help => 'حدّد سعة كل شعبة مع الحفاظ على استقلال المجموعة والشعب.';
+	@override String section({required Object number}) => 'الشعبة ${number}';
+	@override String remove_section({required Object number}) => 'إزالة الشعبة ${number}';
+	@override String get section_name => 'اسم الشعبة';
+	@override String get section_capacity => 'سعة الشعبة';
+	@override String get sections => 'الشعب';
+	@override String get section_help => 'أضف شعب المجموعة ووزّع جميع المقاعد المتاحة.';
+	@override String get add_section => 'إضافة شعبة';
+	@override String get split_evenly => 'توزيع بالتساوي';
+	@override String allocation({required Object allocated, required Object total}) => 'المقاعد الموزعة: ${allocated} من ${total}';
+	@override String get confirm => 'هل تريد إنشاء هذه المجموعة بالشعب والسعات المعروضة؟';
+	@override String get created => 'تم إنشاء المجموعة الرئيسية.';
+	@override String get issue_groupName => 'أدخل اسمًا للمجموعة من حرف واحد إلى ١٠٠ حرف.';
+	@override String get issue_groupCapacity => 'أدخل عددًا صحيحًا موجبًا لسعة المجموعة.';
+	@override String get issue_sectionCount => 'أضف من شعبة واحدة إلى ٢٠ شعبة.';
+	@override String get issue_sectionName => 'أدخل اسمًا من حرف واحد إلى ١٠٠ حرف لكل شعبة.';
+	@override String get issue_duplicateSection => 'يجب أن يكون اسم كل شعبة فريدًا.';
+	@override String get issue_sectionCapacity => 'أدخل عددًا صحيحًا موجبًا لسعة كل شعبة.';
+	@override String get issue_capacityTotal => 'يجب أن يكون مجموع سعات الشعب مساويًا لسعة المجموعة.';
 }
 
 // Path: common
@@ -4898,6 +4932,30 @@ class _TranslationsReferenceCopyCollegesLinguisticsAboutAr extends TranslationsR
 extension on TranslationsAr {
 	dynamic _flatMapFunction(String path) {
 		return switch (path) {
+			'registration_group_editor.edit_allocations' => 'تعديل توزيع المقاعد',
+			'registration_group_editor.confirm_allocations' => 'هل تريد حفظ توزيع المقاعد؟',
+			'registration_group_editor.allocations_saved' => 'تم حفظ توزيع المقاعد.',
+			'registration_group_editor.capacity_below_occupancy' => 'إحدى السعات أقل من عدد المقاعد المشغولة أو المحجوزة.',
+			'registration_group_editor.allocations_unavailable' => 'تعذّر حفظ توزيع المقاعد.',
+			'registration_group_editor.edit_seats_help' => 'حدّد سعة كل شعبة مع الحفاظ على استقلال المجموعة والشعب.',
+			'registration_group_editor.section' => ({required Object number}) => 'الشعبة ${number}',
+			'registration_group_editor.remove_section' => ({required Object number}) => 'إزالة الشعبة ${number}',
+			'registration_group_editor.section_name' => 'اسم الشعبة',
+			'registration_group_editor.section_capacity' => 'سعة الشعبة',
+			'registration_group_editor.sections' => 'الشعب',
+			'registration_group_editor.section_help' => 'أضف شعب المجموعة ووزّع جميع المقاعد المتاحة.',
+			'registration_group_editor.add_section' => 'إضافة شعبة',
+			'registration_group_editor.split_evenly' => 'توزيع بالتساوي',
+			'registration_group_editor.allocation' => ({required Object allocated, required Object total}) => 'المقاعد الموزعة: ${allocated} من ${total}',
+			'registration_group_editor.confirm' => 'هل تريد إنشاء هذه المجموعة بالشعب والسعات المعروضة؟',
+			'registration_group_editor.created' => 'تم إنشاء المجموعة الرئيسية.',
+			'registration_group_editor.issue_groupName' => 'أدخل اسمًا للمجموعة من حرف واحد إلى ١٠٠ حرف.',
+			'registration_group_editor.issue_groupCapacity' => 'أدخل عددًا صحيحًا موجبًا لسعة المجموعة.',
+			'registration_group_editor.issue_sectionCount' => 'أضف من شعبة واحدة إلى ٢٠ شعبة.',
+			'registration_group_editor.issue_sectionName' => 'أدخل اسمًا من حرف واحد إلى ١٠٠ حرف لكل شعبة.',
+			'registration_group_editor.issue_duplicateSection' => 'يجب أن يكون اسم كل شعبة فريدًا.',
+			'registration_group_editor.issue_sectionCapacity' => 'أدخل عددًا صحيحًا موجبًا لسعة كل شعبة.',
+			'registration_group_editor.issue_capacityTotal' => 'يجب أن يكون مجموع سعات الشعب مساويًا لسعة المجموعة.',
 			'common.close' => 'إغلاق',
 			'common.cancel' => 'إلغاء',
 			'common.confirm' => 'تأكيد',
@@ -5386,6 +5444,8 @@ extension on TranslationsAr {
 			'course_workspace.scheduled_session' => 'لقاء مجدول',
 			'course_workspace.choose_session' => 'اختر لقاءً مجدولًا',
 			'course_workspace.message_session_professor' => 'راسل أستاذ الجلسة',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.no_sessions' => 'لا توجد لقاءات مسندة إليك في هذا التاريخ.',
 			'course_workspace.session_time_zone' => 'الأوقات حسب التوقيت المحلي للقاهرة.',
 			'course_workspace.session_not_started' => 'يتاح تسجيل الحضور عند بدء اللقاء.',
@@ -5410,8 +5470,6 @@ extension on TranslationsAr {
 			'course_workspace.new_folder' => 'مجلد جديد',
 			'course_workspace.material_audience' => 'الجمهور',
 			'course_workspace.material_audience_course' => 'جميع الطلاب المسجلين',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.material_choose_section' => 'اختر شعبة',
 			'course_workspace.material_choose_group' => 'اختر مجموعة',
 			'course_workspace.material_choose_student' => 'اختر طالبًا',
@@ -5900,6 +5958,8 @@ extension on TranslationsAr {
 			'extracted.description_arabic' => 'الوصف بالعربية',
 			'extracted.permissions' => 'الصلاحيات',
 			'extracted.role_created' => 'تم إنشاء الرتبة بنجاح',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.merge_two_roles' => 'دمج رتبتين',
 			'extracted.select_two_roles_to_combine_their_permis' => 'اختر رتبتين لدمجهما وإنشاء رتبة مدمجة جديدة',
 			'extracted.first_role' => 'الرتبة الأولى',
@@ -5924,8 +5984,6 @@ extension on TranslationsAr {
 			'extracted.quick_actions' => 'إجراءات سريعة',
 			'extracted.verification' => 'التوثيق',
 			'extracted.ban_management' => 'الحظر',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.tags' => 'العلامات',
 			'extracted.warning_level' => 'مستوى التحذير',
 			'extracted.danger_zone' => 'منطقة الخطر',
@@ -6414,6 +6472,8 @@ extension on TranslationsAr {
 			'shared.email_us' => 'راسلنا عبر البريد الإلكتروني',
 			'shared.call_us' => 'اتصل بنا',
 			'shared.whatsapp' => 'واتساب',
+			_ => null,
+		} ?? switch (path) {
 			'shared.report_issue' => 'الإبلاغ عن مشكلة',
 			'shared.faq' => 'التعليمات',
 			'shared.tutorials_title' => 'دروس وأدلة',
@@ -6438,8 +6498,6 @@ extension on TranslationsAr {
 			'shared.delete' => 'يمسح',
 			'shared.active_sessions' => 'الجلسات النشطة',
 			'shared.authentication' => 'المصادقة',
-			_ => null,
-		} ?? switch (path) {
 			'shared.call_hotline' => 'اتصل بالخط الساخن',
 			'shared.edit' => 'يحرر',
 			'shared.change_password' => 'تغيير كلمة المرور',
@@ -6928,6 +6986,8 @@ extension on TranslationsAr {
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'عالج متطلبات الساعات أو السعة أو الجدول قبل التأكيد.',
 			'ui.registration.your_gpa' => 'معدلك التراكمي',
 			'ui.registration.pending_publication' => 'بانتظار النشر',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.priority_tier' => 'شريحة الأولوية',
 			'ui.registration.opens' => 'يفتح',
 			'ui.registration.closes' => 'يغلق',
@@ -6952,8 +7012,6 @@ extension on TranslationsAr {
 			'ui.digital_id_theme_repository.respiratory_care' => 'الرعاية التنفسية',
 			'ui.digital_id_theme_repository.dental_prosthetics' => 'الاستعاضة الصناعية للأسنان',
 			'ui.digital_id_theme_repository.health_admin' => 'الإدارة الصحية',
-			_ => null,
-		} ?? switch (path) {
 			'ui.digital_id_theme_repository.management' => 'الإدارة',
 			'ui.digital_id_theme_repository.accounting_en' => 'المحاسبة (بالإنجليزية)',
 			'ui.digital_id_theme_repository.business_en' => 'إدارة الأعمال (بالإنجليزية)',
@@ -7442,6 +7500,8 @@ extension on TranslationsAr {
 			'resource_errors.record_missing' => 'تعذر العثور على السجل المطلوب.',
 			'resource_errors.invalid_link_duration' => 'مدة رابط الملف غير صالحة.',
 			'resource_errors.course_file_unavailable' => 'ملف المقرر هذا غير متاح.',
+			_ => null,
+		} ?? switch (path) {
 			'resource_errors.upload_failed' => 'تعذر إكمال رفع الملف.',
 			'resource_errors.unknown_name' => 'غير معروف',
 			'resource_errors.identifier_table' => 'الجدول',
@@ -7466,8 +7526,6 @@ extension on TranslationsAr {
 			'registration_failures.conflict' => 'تغير التسجيل. حدّث الصفحة وراجع اختيارك.',
 			'registration_failures.network' => 'تحقق من اتصالك وحاول مجددًا.',
 			'registration_failures.unknown' => 'تعذر إكمال التسجيل. حاول مجددًا.',
-			_ => null,
-		} ?? switch (path) {
 			'access.permission_requests' => 'طلبات الصلاحيات',
 			'access.permission_requests_empty' => 'لا توجد لديك طلبات صلاحيات.',
 			'access.permission_request_draft' => 'مسودة',

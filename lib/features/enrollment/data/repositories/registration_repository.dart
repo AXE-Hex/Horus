@@ -11,6 +11,7 @@ import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/features/enrollment/data/models/registration_capacity.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
 import 'package:horus/features/enrollment/data/models/tuition_registration_receipt.dart';
+import 'package:horus/features/enrollment/domain/registration_group_draft.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 final registrationRepositoryProvider = Provider((ref) {
@@ -477,20 +478,86 @@ class RegistrationRepository {
     required String name,
     required int capacity,
     required List<String> sectionNames,
+    List<int>? sectionCapacities,
   }) async {
     try {
       return await _supabase.rpc(
-            'create_registration_group',
+            sectionCapacities == null
+                ? 'create_registration_group'
+                : 'create_registration_group_with_sections',
             params: {
               'p_semester_id': semesterId,
               'p_college_id': collegeId,
               'p_name': name,
               'p_capacity': capacity,
               'p_section_names': sectionNames,
+              'p_section_capacities': ?sectionCapacities,
             },
           )
           as String;
     } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
+  Future<RegistrationGroupAllocation?> fetchGroupAllocations(
+    String groupId,
+  ) async {
+    try {
+      final result = await _supabase.rpc(
+        'get_registration_group_allocations',
+        params: {'p_group_id': groupId},
+      );
+      if (result == null) return null;
+      final row = DbRow(result, context: 'registration group allocation');
+      final sections = (row['sections'] as List).map(DbRow.new).toList();
+      return RegistrationGroupAllocation(
+        id: row.requiredString('id'),
+        draft: RegistrationGroupDraft(
+          name: row.requiredString('name'),
+          capacity: row.requiredInt('capacity'),
+          sections: sections.map(
+            (section) => RegistrationSectionDraft(
+              name: section.requiredString('name'),
+              capacity: section.requiredInt('capacity'),
+            ),
+          ),
+        ),
+        sectionIds: sections.map((section) => section.requiredString('id')),
+      );
+    } on PostgrestException catch (error, stackTrace) {
+      if (error.code == 'PGRST202') return null;
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
+  Future<void> updateGroupAllocations(
+    RegistrationGroupAllocation original,
+    RegistrationGroupDraft edited,
+  ) async {
+    try {
+      await _supabase.rpc(
+        'set_registration_group_allocations',
+        params: {
+          'p_group_id': original.id,
+          'p_expected_capacity': original.draft.capacity,
+          'p_capacity': edited.capacity,
+          'p_section_ids': original.sectionIds,
+          'p_expected_section_capacities': [
+            for (final section in original.draft.sections) section.capacity,
+          ],
+          'p_section_capacities': [
+            for (final section in edited.sections) section.capacity,
+          ],
+        },
+      );
+    } on PostgrestException catch (error, stackTrace) {
+      if (error.message == 'capacity_below_occupancy') {
+        throw ValidationException(
+          code: 'GROUP-CAPACITY-OCCUPIED',
+          message: t.registration_group_editor.capacity_below_occupancy,
+        );
+      }
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }
   }

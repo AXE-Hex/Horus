@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:flutter/material.dart';
@@ -146,4 +147,97 @@ void main() {
     expect(find.textContaining('PRIVATE second-reloaded'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'a slower group lookup cannot replace the selected group sections',
+    (tester) async {
+      tester.view.physicalSize = const Size(900, 1100);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      GoogleFonts.config.allowRuntimeFetching = false;
+      final delayedSections = Completer<void>();
+      final client = (await tester.runAsync(
+        () async => SupabaseClient(
+          'http://localhost:56321',
+          'test-key',
+          authOptions: const AuthClientOptions(autoRefreshToken: false),
+          httpClient: MockClient((request) async {
+            Object data = <Object>[];
+            switch (request.url.pathSegments.last) {
+              case 'get_schedule_builder_groups':
+                data = [
+                  for (final name in ['Alpha', 'Beta', 'Gamma'])
+                    {'id': name, 'name': name, 'capacity': 90},
+                ];
+              case 'get_schedule_builder_sections':
+                final group = (jsonDecode(request.body) as Map)['p_group_id'];
+                if (group == 'Beta') await delayedSections.future;
+                data = [
+                  {
+                    'id': 'section-$group',
+                    'name': '$group laboratory',
+                    'capacity': 45,
+                  },
+                ];
+            }
+            return http.Response(
+              jsonEncode(data),
+              200,
+              request: request,
+              headers: {'content-type': 'application/json'},
+            );
+          }),
+        ),
+      ))!;
+      addTearDown(() => tester.runAsync(client.dispose));
+      await tester.pumpWidget(
+        TranslationProvider(
+          child: ProviderScope(
+            overrides: [
+              authControllerProvider.overrideWith(_Identity.new),
+              currentSemesterProvider.overrideWith(
+                (_) async => const AcademicSemester(
+                  id: 'term',
+                  code: 'TERM',
+                  nameEn: 'Term',
+                ),
+              ),
+              registrationRepositoryProvider.overrideWithValue(
+                RegistrationRepository(client),
+              ),
+            ],
+            child: const MaterialApp(home: ScheduleBuilderScreen()),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      Future<void> selectGroup(String current, String target) async {
+        final picker = find.widgetWithText(
+          DropdownButtonFormField<String>,
+          '$current (90)',
+        );
+        await tester.tap(picker);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('$target (90)').last);
+        await tester.pumpAndSettle();
+      }
+
+      await selectGroup('Alpha', 'Beta');
+      await selectGroup('Beta', 'Gamma');
+      delayedSections.complete();
+      await tester.pumpAndSettle();
+
+      final picker = find.widgetWithText(
+        DropdownButtonFormField<String>,
+        t.ui.schedule_builder.all_sections_main_group_meeting,
+      );
+      await tester.tap(picker);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Gamma laboratory'), findsOneWidget);
+      expect(find.textContaining('Beta laboratory'), findsNothing);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
