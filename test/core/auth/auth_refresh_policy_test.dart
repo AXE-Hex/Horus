@@ -27,10 +27,7 @@ void main() {
 
   test('unverified, stale, future and expired identities fail closed', () {
     expect(silent(), isFalse);
-    expect(
-      silent(verifiedAt: now.subtract(authorizationFreshness)),
-      isFalse,
-    );
+    expect(silent(verifiedAt: now.subtract(authorizationFreshness)), isFalse);
     expect(silent(verifiedAt: now.add(const Duration(seconds: 1))), isFalse);
     expect(silent(verifiedAt: now, sameReadyIdentity: false), isFalse);
     expect(silent(verifiedAt: now, sessionValid: false), isFalse);

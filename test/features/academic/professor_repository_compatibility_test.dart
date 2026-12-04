@@ -17,29 +17,35 @@ http.Response response(http.Request request, String body, int status) =>
     );
 
 void main() {
-  test('TA candidate lookup requires the authenticated faculty filter', () async {
-    final client = SupabaseClient(
-      'http://localhost:54321',
-      'test-public-key',
-      httpClient: MockClient((request) async {
-        expect(request.url.pathSegments.last, 'profile_directory');
-        expect(request.url.queryParameters['college_id'], 'eq.faculty-a');
-        expect(request.url.queryParameters['role_codes'], 'cs.{"teaching_assistant"}');
-        return http.Response(
-          '[{"id":"assistant-1","full_name":"Faculty assistant"}]',
-          200,
-          request: request,
-          headers: {'content-type': 'application/json'},
-        );
-      }),
-    );
-    addTearDown(client.dispose);
-    final candidates = await ProfessorRepository(
-      client,
-    ).getAvailableTAs(collegeId: 'faculty-a');
-    expect(candidates.single.id, 'assistant-1');
-    expect(candidates.single.name, 'Faculty assistant');
-  });
+  test(
+    'TA candidate lookup requires the authenticated faculty filter',
+    () async {
+      final client = SupabaseClient(
+        'http://localhost:54321',
+        'test-public-key',
+        httpClient: MockClient((request) async {
+          expect(request.url.pathSegments.last, 'profile_directory');
+          expect(request.url.queryParameters['college_id'], 'eq.faculty-a');
+          expect(
+            request.url.queryParameters['role_codes'],
+            'cs.{"teaching_assistant"}',
+          );
+          return http.Response(
+            '[{"id":"assistant-1","full_name":"Faculty assistant"}]',
+            200,
+            request: request,
+            headers: {'content-type': 'application/json'},
+          );
+        }),
+      );
+      addTearDown(client.dispose);
+      final candidates = await ProfessorRepository(
+        client,
+      ).getAvailableTAs(collegeId: 'faculty-a');
+      expect(candidates.single.id, 'assistant-1');
+      expect(candidates.single.name, 'Faculty assistant');
+    },
+  );
 
   for (final denied in [true, false]) {
     test(

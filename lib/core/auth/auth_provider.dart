@@ -342,28 +342,29 @@ class AuthController extends _$AuthController {
     _profileLoadUserId = user.id;
     final initialGeneration = ++_loadGeneration;
     late final Future<void> request;
-    request = Future<void>.microtask(() async {
-      var generation = initialGeneration;
-      while (ref.mounted &&
-          !_signedOutLocally &&
-          _profileLoadUserId == user.id &&
-          identical(_profileLoadInFlight, request)) {
-        final current = _client.auth.currentUser;
-        if (current == null || current.id != user.id) return;
-        if (_profileReloadRequested) {
-          _profileReloadRequested = false;
-          generation = ++_loadGeneration;
-        }
-        await _fetchProfile(current, generation);
-        if (!_profileReloadRequested) return;
-      }
-    }).whenComplete(() {
-      if (identical(_profileLoadInFlight, request)) {
-        _profileLoadInFlight = null;
-        _profileLoadUserId = null;
-        _profileReloadRequested = false;
-      }
-    });
+    request =
+        Future<void>.microtask(() async {
+          var generation = initialGeneration;
+          while (ref.mounted &&
+              !_signedOutLocally &&
+              _profileLoadUserId == user.id &&
+              identical(_profileLoadInFlight, request)) {
+            final current = _client.auth.currentUser;
+            if (current == null || current.id != user.id) return;
+            if (_profileReloadRequested) {
+              _profileReloadRequested = false;
+              generation = ++_loadGeneration;
+            }
+            await _fetchProfile(current, generation);
+            if (!_profileReloadRequested) return;
+          }
+        }).whenComplete(() {
+          if (identical(_profileLoadInFlight, request)) {
+            _profileLoadInFlight = null;
+            _profileLoadUserId = null;
+            _profileReloadRequested = false;
+          }
+        });
     _profileLoadInFlight = request;
     return request;
   }
@@ -434,7 +435,8 @@ class AuthController extends _$AuthController {
 
       final profile = ProfileModel.fromJson(profileData, roleCodes: roleCodes);
       if (profile.id != user.id) throw const _MissingProfileException();
-      if (!ref.mounted || generation != _loadGeneration ||
+      if (!ref.mounted ||
+          generation != _loadGeneration ||
           _client.auth.currentUser?.id != user.id) {
         return;
       }
@@ -461,7 +463,8 @@ class AuthController extends _$AuthController {
       }
 
       final previous = state;
-      final unchanged = previous.isReady &&
+      final unchanged =
+          previous.isReady &&
           previous.user?.id == user.id &&
           previous.user?.email == user.email &&
           previous.user?.phone == user.phone &&
@@ -478,7 +481,8 @@ class AuthController extends _$AuthController {
 
       _subscribeToAuthorizationChanges(user.id);
     } catch (e) {
-      if (!ref.mounted || generation != _loadGeneration ||
+      if (!ref.mounted ||
+          generation != _loadGeneration ||
           _client.auth.currentUser?.id != user.id) {
         return;
       }
@@ -579,22 +583,29 @@ class AuthController extends _$AuthController {
       return;
     }
     final session = _client.auth.currentSession;
-    final silent = background && canRefreshAuthorizationSilently(
-      now: DateTime.now().toUtc(),
-      verifiedAt: _lastAuthorizationCheck,
-      roleExpiresAt: _nextRoleExpiryAt,
-      sameReadyIdentity: state.isReady &&
-          state.user?.id == currentUser.id &&
-          state.profile?.id == currentUser.id,
-      sessionValid: session != null &&
-          session.user.id == currentUser.id && !session.isExpired,
-    );
+    final silent =
+        background &&
+        canRefreshAuthorizationSilently(
+          now: DateTime.now().toUtc(),
+          verifiedAt: _lastAuthorizationCheck,
+          roleExpiresAt: _nextRoleExpiryAt,
+          sameReadyIdentity:
+              state.isReady &&
+              state.user?.id == currentUser.id &&
+              state.profile?.id == currentUser.id,
+          sessionValid:
+              session != null &&
+              session.user.id == currentUser.id &&
+              !session.isExpired,
+        );
     if (silent) {
       unawaited(_loadProfile(currentUser));
       return;
     }
-    if (background && state.isLoading &&
-        _profileLoadUserId == currentUser.id && _profileLoadInFlight != null) {
+    if (background &&
+        state.isLoading &&
+        _profileLoadUserId == currentUser.id &&
+        _profileLoadInFlight != null) {
       return;
     }
     _roleExpiryTimer?.cancel();

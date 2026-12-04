@@ -83,6 +83,8 @@ class Translations with BaseTranslations<AppLocale, Translations> {
 	late final TranslationsResourceErrorsEn resource_errors = TranslationsResourceErrorsEn.internal(_root);
 	late final TranslationsRegistrationFailuresEn registration_failures = TranslationsRegistrationFailuresEn.internal(_root);
 	late final TranslationsAccessEn access = TranslationsAccessEn.internal(_root);
+	late final TranslationsAcademicProjectsEn academic_projects = TranslationsAcademicProjectsEn.internal(_root);
+	late final TranslationsRegistrationReceiptEn registration_receipt = TranslationsRegistrationReceiptEn.internal(_root);
 }
 
 // Path: common
@@ -5110,6 +5112,414 @@ class TranslationsAccessEn {
 
 	/// en: 'Your account information must finish loading and pass the current access checks.'
 	String get unavailable_description => 'Your account information must finish loading and pass the current access checks.';
+}
+
+// Path: academic_projects
+class TranslationsAcademicProjectsEn {
+	TranslationsAcademicProjectsEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Academic projects'
+	String get workspace => 'Academic projects';
+
+	/// en: 'New project'
+	String get new_project => 'New project';
+
+	/// en: 'Edit draft'
+	String get edit_project => 'Edit draft';
+
+	/// en: 'Available projects'
+	String get available => 'Available projects';
+
+	/// en: 'My teams'
+	String get myTeams => 'My teams';
+
+	/// en: 'Invitations'
+	String get invitations => 'Invitations';
+
+	/// en: 'Manage projects'
+	String get manage => 'Manage projects';
+
+	/// en: 'Search by project or course'
+	String get search => 'Search by project or course';
+
+	/// en: 'Project type'
+	String get project_kind => 'Project type';
+
+	/// en: 'All types'
+	String get all_types => 'All types';
+
+	/// en: 'Course project'
+	String get kind_course => 'Course project';
+
+	/// en: 'Specialization project'
+	String get kind_specialization => 'Specialization project';
+
+	/// en: 'Graduation project'
+	String get kind_graduation => 'Graduation project';
+
+	/// en: 'General project'
+	String get kind_general => 'General project';
+
+	/// en: 'Academic level'
+	String get study_level => 'Academic level';
+
+	/// en: 'Team size'
+	String get team_size => 'Team size';
+
+	/// en: 'Same group and section'
+	String get same_section => 'Same group and section';
+
+	/// en: 'Same group'
+	String get same_group => 'Same group';
+
+	/// en: 'Same specialization'
+	String get same_specialization => 'Same specialization';
+
+	/// en: 'Same college'
+	String get same_college => 'Same college';
+
+	/// en: 'Team eligibility'
+	String get team_scope => 'Team eligibility';
+
+	/// en: 'Team rules'
+	String get team_rules => 'Team rules';
+
+	/// en: 'Minimum members'
+	String get min_members => 'Minimum members';
+
+	/// en: 'Maximum members'
+	String get max_members => 'Maximum members';
+
+	/// en: 'Team formation deadline'
+	String get team_deadline => 'Team formation deadline';
+
+	/// en: 'Submission deadline'
+	String get submission_deadline => 'Submission deadline';
+
+	/// en: 'Opens at'
+	String get opens_at => 'Opens at';
+
+	/// en: 'Dates and deadlines'
+	String get deadlines => 'Dates and deadlines';
+
+	/// en: 'No active semester is configured.'
+	String get no_term => 'No active semester is configured.';
+
+	/// en: 'No projects available.'
+	String get no_projects => 'No projects available.';
+
+	/// en: 'No teams yet.'
+	String get no_teams => 'No teams yet.';
+
+	/// en: 'No invitations yet.'
+	String get no_invitations => 'No invitations yet.';
+
+	/// en: 'Refresh'
+	String get refresh => 'Refresh';
+
+	/// en: 'Expires'
+	String get expires => 'Expires';
+
+	/// en: 'Accept'
+	String get accept => 'Accept';
+
+	/// en: 'Decline'
+	String get decline => 'Decline';
+
+	/// en: 'English title'
+	String get title_en => 'English title';
+
+	/// en: 'Arabic title'
+	String get title_ar => 'Arabic title';
+
+	/// en: 'Description'
+	String get description => 'Description';
+
+	/// en: 'Academic scope'
+	String get academic_scope => 'Academic scope';
+
+	/// en: 'Course'
+	String get course => 'Course';
+
+	/// en: 'Department'
+	String get department => 'Department';
+
+	/// en: 'Study program'
+	String get program => 'Study program';
+
+	/// en: 'All eligible programs'
+	String get all_programs => 'All eligible programs';
+
+	/// en: 'Requirements and instructions'
+	String get requirements => 'Requirements and instructions';
+
+	/// en: 'Deliverables'
+	String get deliverables => 'Deliverables';
+
+	/// en: 'Deliverable title'
+	String get deliverable_title => 'Deliverable title';
+
+	/// en: 'Deliverable type'
+	String get deliverable_type => 'Deliverable type';
+
+	/// en: 'Text'
+	String get type_text => 'Text';
+
+	/// en: 'HTTPS link'
+	String get type_link => 'HTTPS link';
+
+	/// en: 'File'
+	String get type_file => 'File';
+
+	/// en: 'Required'
+	String get required_field => 'Required';
+
+	/// en: 'Optional'
+	String get optional => 'Optional';
+
+	/// en: 'Add deliverable'
+	String get add_deliverable => 'Add deliverable';
+
+	/// en: 'Remove'
+	String get remove => 'Remove';
+
+	/// en: 'Assessment rubric'
+	String get rubric => 'Assessment rubric';
+
+	/// en: 'Criterion'
+	String get criterion => 'Criterion';
+
+	/// en: 'Maximum points'
+	String get points => 'Maximum points';
+
+	/// en: 'Add criterion'
+	String get add_criterion => 'Add criterion';
+
+	/// en: 'Check academic scope, team sizes, scores and deadline order.'
+	String get invalid_configuration => 'Check academic scope, team sizes, scores and deadline order.';
+
+	/// en: 'Save draft'
+	String get save_draft => 'Save draft';
+
+	/// en: 'Project details'
+	String get project_details => 'Project details';
+
+	/// en: 'Publish project'
+	String get publish => 'Publish project';
+
+	/// en: 'Close project'
+	String get close_project => 'Close project';
+
+	/// en: 'Cancel project'
+	String get cancel_project => 'Cancel project';
+
+	/// en: 'Confirm this action before continuing.'
+	String get confirm_action => 'Confirm this action before continuing.';
+
+	/// en: 'None'
+	String get none => 'None';
+
+	/// en: 'Create team'
+	String get create_team => 'Create team';
+
+	/// en: 'Create your team, then invite eligible students by their university number.'
+	String get create_team_help => 'Create your team, then invite eligible students by their university number.';
+
+	/// en: 'Team formation is closed.'
+	String get team_registration_closed => 'Team formation is closed.';
+
+	/// en: 'Team name'
+	String get team_name => 'Team name';
+
+	/// en: 'Minimum team size reached.'
+	String get minimum_met => 'Minimum team size reached.';
+
+	/// en: 'More accepted members are required.'
+	String get minimum_not_met => 'More accepted members are required.';
+
+	/// en: 'Team leader'
+	String get leader => 'Team leader';
+
+	/// en: 'Transfer leadership'
+	String get transfer_leader => 'Transfer leadership';
+
+	/// en: 'Remove member'
+	String get remove_member => 'Remove member';
+
+	/// en: 'Enter exact university student numbers, separated by commas or new lines. Invitations do not reserve seats.'
+	String get invite_help => 'Enter exact university student numbers, separated by commas or new lines. Invitations do not reserve seats.';
+
+	/// en: 'University student numbers'
+	String get student_numbers => 'University student numbers';
+
+	/// en: 'Send invitations'
+	String get send_invites => 'Send invitations';
+
+	/// en: 'Enter 1–20 student numbers.'
+	String get invalid_student_numbers => 'Enter 1–20 student numbers.';
+
+	/// en: 'The team is full.'
+	String get team_full => 'The team is full.';
+
+	/// en: 'Confirm and lock team'
+	String get lock => 'Confirm and lock team';
+
+	/// en: 'Disband team'
+	String get disband => 'Disband team';
+
+	/// en: 'Leave team'
+	String get leave => 'Leave team';
+
+	/// en: 'Revoke invitation'
+	String get revoke_invite => 'Revoke invitation';
+
+	/// en: 'Teams'
+	String get teams => 'Teams';
+
+	/// en: 'Submissions'
+	String get submissions => 'Submissions';
+
+	/// en: 'No submissions yet.'
+	String get no_submissions => 'No submissions yet.';
+
+	/// en: 'Submit project'
+	String get submit => 'Submit project';
+
+	/// en: 'Submit new version'
+	String get submit_revision => 'Submit new version';
+
+	/// en: 'Version'
+	String get version => 'Version';
+
+	/// en: 'Grade'
+	String get grade => 'Grade';
+
+	/// en: 'Review submission'
+	String get review => 'Review submission';
+
+	/// en: 'Feedback'
+	String get feedback => 'Feedback';
+
+	/// en: 'Enter a score within the allowed range.'
+	String get invalid_score => 'Enter a score within the allowed range.';
+
+	/// en: 'Enter a valid HTTPS link.'
+	String get https_required => 'Enter a valid HTTPS link.';
+
+	/// en: 'Required file uploads are not yet enabled. Contact the project supervisor.'
+	String get file_not_available => 'Required file uploads are not yet enabled. Contact the project supervisor.';
+
+	/// en: 'Draft'
+	String get status_draft => 'Draft';
+
+	/// en: 'Published'
+	String get status_published => 'Published';
+
+	/// en: 'Closed'
+	String get status_closed => 'Closed';
+
+	/// en: 'Cancelled'
+	String get status_cancelled => 'Cancelled';
+
+	/// en: 'Forming'
+	String get status_forming => 'Forming';
+
+	/// en: 'Locked'
+	String get status_locked => 'Locked';
+
+	/// en: 'Submitted'
+	String get status_submitted => 'Submitted';
+
+	/// en: 'Disbanded'
+	String get status_disbanded => 'Disbanded';
+
+	/// en: 'Pending'
+	String get status_pending => 'Pending';
+
+	/// en: 'Accepted'
+	String get status_accepted => 'Accepted';
+
+	/// en: 'Declined'
+	String get status_declined => 'Declined';
+
+	/// en: 'Revoked or no longer eligible'
+	String get status_revoked => 'Revoked or no longer eligible';
+
+	/// en: 'Expired'
+	String get status_expired => 'Expired';
+
+	/// en: 'Student unavailable or not eligible'
+	String get status_unavailable => 'Student unavailable or not eligible';
+
+	/// en: 'Invitation limit reached'
+	String get status_rate_limited => 'Invitation limit reached';
+}
+
+// Path: registration_receipt
+class TranslationsRegistrationReceiptEn {
+	TranslationsRegistrationReceiptEn.internal(this._root);
+
+	final Translations _root; // ignore: unused_field
+
+	// Translations
+
+	/// en: 'Registration request submitted'
+	String get request_submitted => 'Registration request submitted';
+
+	/// en: 'Checking whether the request was received. Do not submit again.'
+	String get checking_request => 'Checking whether the request was received. Do not submit again.';
+
+	/// en: 'Timetable confirmed'
+	String get schedule_confirmed => 'Timetable confirmed';
+
+	/// en: 'Timetable selection is awaiting invoice payment.'
+	String get schedule_waiting_payment => 'Timetable selection is awaiting invoice payment.';
+
+	/// en: 'Timetable is locked until payment review is complete.'
+	String get schedule_payment_review => 'Timetable is locked until payment review is complete.';
+
+	/// en: 'Payment received; waiting for final timetable confirmation.'
+	String get schedule_finalization => 'Payment received; waiting for final timetable confirmation.';
+
+	/// en: 'Timetable hold expired; existing registration request remains locked.'
+	String get schedule_hold_expired => 'Timetable hold expired; existing registration request remains locked.';
+
+	/// en: 'Course selection'
+	String get course_selection => 'Course selection';
+
+	/// en: 'Submitted choices are locked for this semester.'
+	String get selection_locked => 'Submitted choices are locked for this semester.';
+
+	/// en: 'Timetable selection'
+	String get timetable_selection => 'Timetable selection';
+
+	/// en: 'Contact academic affairs to resolve the existing invoice and registration request before taking further action.'
+	String get hold_help => 'Contact academic affairs to resolve the existing invoice and registration request before taking further action.';
+
+	/// en: 'View invoice'
+	String get view_invoice => 'View invoice';
+
+	/// en: 'Check registration status'
+	String get check_status => 'Check registration status';
+
+	/// en: 'Submitted registration details'
+	String get request_details => 'Submitted registration details';
+
+	/// en: 'Price per credit hour'
+	String get credit_price => 'Price per credit hour';
+
+	/// en: 'Submitted at'
+	String get submitted_at => 'Submitted at';
+
+	/// en: 'Reservation expires'
+	String get hold_expires => 'Reservation expires';
+
+	/// en: 'Submitted courses'
+	String get submitted_courses => 'Submitted courses';
 }
 
 // Path: onboarding.language
@@ -12442,6 +12852,136 @@ extension on Translations {
 			'access.no_permissions' => 'No permission keys were returned for this account.',
 			'access.unavailable_title' => 'Account access is unavailable',
 			'access.unavailable_description' => 'Your account information must finish loading and pass the current access checks.',
+			'academic_projects.workspace' => 'Academic projects',
+			'academic_projects.new_project' => 'New project',
+			'academic_projects.edit_project' => 'Edit draft',
+			'academic_projects.available' => 'Available projects',
+			'academic_projects.myTeams' => 'My teams',
+			'academic_projects.invitations' => 'Invitations',
+			'academic_projects.manage' => 'Manage projects',
+			'academic_projects.search' => 'Search by project or course',
+			'academic_projects.project_kind' => 'Project type',
+			'academic_projects.all_types' => 'All types',
+			'academic_projects.kind_course' => 'Course project',
+			'academic_projects.kind_specialization' => 'Specialization project',
+			'academic_projects.kind_graduation' => 'Graduation project',
+			'academic_projects.kind_general' => 'General project',
+			'academic_projects.study_level' => 'Academic level',
+			'academic_projects.team_size' => 'Team size',
+			'academic_projects.same_section' => 'Same group and section',
+			'academic_projects.same_group' => 'Same group',
+			'academic_projects.same_specialization' => 'Same specialization',
+			'academic_projects.same_college' => 'Same college',
+			'academic_projects.team_scope' => 'Team eligibility',
+			'academic_projects.team_rules' => 'Team rules',
+			'academic_projects.min_members' => 'Minimum members',
+			'academic_projects.max_members' => 'Maximum members',
+			'academic_projects.team_deadline' => 'Team formation deadline',
+			'academic_projects.submission_deadline' => 'Submission deadline',
+			'academic_projects.opens_at' => 'Opens at',
+			'academic_projects.deadlines' => 'Dates and deadlines',
+			'academic_projects.no_term' => 'No active semester is configured.',
+			'academic_projects.no_projects' => 'No projects available.',
+			'academic_projects.no_teams' => 'No teams yet.',
+			'academic_projects.no_invitations' => 'No invitations yet.',
+			'academic_projects.refresh' => 'Refresh',
+			'academic_projects.expires' => 'Expires',
+			'academic_projects.accept' => 'Accept',
+			'academic_projects.decline' => 'Decline',
+			'academic_projects.title_en' => 'English title',
+			'academic_projects.title_ar' => 'Arabic title',
+			'academic_projects.description' => 'Description',
+			'academic_projects.academic_scope' => 'Academic scope',
+			'academic_projects.course' => 'Course',
+			'academic_projects.department' => 'Department',
+			'academic_projects.program' => 'Study program',
+			'academic_projects.all_programs' => 'All eligible programs',
+			'academic_projects.requirements' => 'Requirements and instructions',
+			'academic_projects.deliverables' => 'Deliverables',
+			'academic_projects.deliverable_title' => 'Deliverable title',
+			'academic_projects.deliverable_type' => 'Deliverable type',
+			'academic_projects.type_text' => 'Text',
+			'academic_projects.type_link' => 'HTTPS link',
+			'academic_projects.type_file' => 'File',
+			'academic_projects.required_field' => 'Required',
+			'academic_projects.optional' => 'Optional',
+			'academic_projects.add_deliverable' => 'Add deliverable',
+			'academic_projects.remove' => 'Remove',
+			'academic_projects.rubric' => 'Assessment rubric',
+			'academic_projects.criterion' => 'Criterion',
+			'academic_projects.points' => 'Maximum points',
+			'academic_projects.add_criterion' => 'Add criterion',
+			'academic_projects.invalid_configuration' => 'Check academic scope, team sizes, scores and deadline order.',
+			'academic_projects.save_draft' => 'Save draft',
+			'academic_projects.project_details' => 'Project details',
+			'academic_projects.publish' => 'Publish project',
+			'academic_projects.close_project' => 'Close project',
+			'academic_projects.cancel_project' => 'Cancel project',
+			'academic_projects.confirm_action' => 'Confirm this action before continuing.',
+			'academic_projects.none' => 'None',
+			'academic_projects.create_team' => 'Create team',
+			'academic_projects.create_team_help' => 'Create your team, then invite eligible students by their university number.',
+			'academic_projects.team_registration_closed' => 'Team formation is closed.',
+			'academic_projects.team_name' => 'Team name',
+			'academic_projects.minimum_met' => 'Minimum team size reached.',
+			'academic_projects.minimum_not_met' => 'More accepted members are required.',
+			'academic_projects.leader' => 'Team leader',
+			'academic_projects.transfer_leader' => 'Transfer leadership',
+			'academic_projects.remove_member' => 'Remove member',
+			'academic_projects.invite_help' => 'Enter exact university student numbers, separated by commas or new lines. Invitations do not reserve seats.',
+			'academic_projects.student_numbers' => 'University student numbers',
+			'academic_projects.send_invites' => 'Send invitations',
+			'academic_projects.invalid_student_numbers' => 'Enter 1–20 student numbers.',
+			'academic_projects.team_full' => 'The team is full.',
+			'academic_projects.lock' => 'Confirm and lock team',
+			'academic_projects.disband' => 'Disband team',
+			'academic_projects.leave' => 'Leave team',
+			'academic_projects.revoke_invite' => 'Revoke invitation',
+			'academic_projects.teams' => 'Teams',
+			'academic_projects.submissions' => 'Submissions',
+			'academic_projects.no_submissions' => 'No submissions yet.',
+			'academic_projects.submit' => 'Submit project',
+			'academic_projects.submit_revision' => 'Submit new version',
+			'academic_projects.version' => 'Version',
+			'academic_projects.grade' => 'Grade',
+			'academic_projects.review' => 'Review submission',
+			'academic_projects.feedback' => 'Feedback',
+			'academic_projects.invalid_score' => 'Enter a score within the allowed range.',
+			'academic_projects.https_required' => 'Enter a valid HTTPS link.',
+			'academic_projects.file_not_available' => 'Required file uploads are not yet enabled. Contact the project supervisor.',
+			'academic_projects.status_draft' => 'Draft',
+			'academic_projects.status_published' => 'Published',
+			'academic_projects.status_closed' => 'Closed',
+			'academic_projects.status_cancelled' => 'Cancelled',
+			'academic_projects.status_forming' => 'Forming',
+			'academic_projects.status_locked' => 'Locked',
+			'academic_projects.status_submitted' => 'Submitted',
+			'academic_projects.status_disbanded' => 'Disbanded',
+			'academic_projects.status_pending' => 'Pending',
+			'academic_projects.status_accepted' => 'Accepted',
+			'academic_projects.status_declined' => 'Declined',
+			'academic_projects.status_revoked' => 'Revoked or no longer eligible',
+			'academic_projects.status_expired' => 'Expired',
+			'academic_projects.status_unavailable' => 'Student unavailable or not eligible',
+			'academic_projects.status_rate_limited' => 'Invitation limit reached',
+			'registration_receipt.request_submitted' => 'Registration request submitted',
+			'registration_receipt.checking_request' => 'Checking whether the request was received. Do not submit again.',
+			'registration_receipt.schedule_confirmed' => 'Timetable confirmed',
+			'registration_receipt.schedule_waiting_payment' => 'Timetable selection is awaiting invoice payment.',
+			'registration_receipt.schedule_payment_review' => 'Timetable is locked until payment review is complete.',
+			'registration_receipt.schedule_finalization' => 'Payment received; waiting for final timetable confirmation.',
+			'registration_receipt.schedule_hold_expired' => 'Timetable hold expired; existing registration request remains locked.',
+			'registration_receipt.course_selection' => 'Course selection',
+			'registration_receipt.selection_locked' => 'Submitted choices are locked for this semester.',
+			'registration_receipt.timetable_selection' => 'Timetable selection',
+			'registration_receipt.hold_help' => 'Contact academic affairs to resolve the existing invoice and registration request before taking further action.',
+			'registration_receipt.view_invoice' => 'View invoice',
+			'registration_receipt.check_status' => 'Check registration status',
+			'registration_receipt.request_details' => 'Submitted registration details',
+			'registration_receipt.credit_price' => 'Price per credit hour',
+			'registration_receipt.submitted_at' => 'Submitted at',
+			'registration_receipt.hold_expires' => 'Reservation expires',
+			'registration_receipt.submitted_courses' => 'Submitted courses',
 			_ => null,
 		};
 	}

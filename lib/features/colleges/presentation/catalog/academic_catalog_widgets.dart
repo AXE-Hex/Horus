@@ -120,7 +120,11 @@ class AcademicCatalogHero extends StatelessWidget {
               )
             : Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [media, const SizedBox(height: AppSpacing.fieldSpacing), identity],
+                children: [
+                  media,
+                  const SizedBox(height: AppSpacing.fieldSpacing),
+                  identity,
+                ],
               ),
       );
     },
@@ -268,7 +272,10 @@ class AcademicEntityCard extends StatelessWidget {
               ),
             ),
             if (separateLabels)
-              Padding(padding: const EdgeInsets.all(AppSpacing.md), child: labels),
+              Padding(
+                padding: const EdgeInsets.all(AppSpacing.md),
+                child: labels,
+              ),
           ],
         ),
       ),
@@ -295,7 +302,8 @@ class AcademicCardSliver extends StatelessWidget {
       final columns = ((width + 16) / (minimumWidth + 16)).floor().clamp(1, 4);
       return SliverList.separated(
         itemCount: (itemCount / columns).ceil(),
-        separatorBuilder: (context, index) => const SizedBox(height: AppSpacing.fieldSpacing),
+        separatorBuilder: (context, index) =>
+            const SizedBox(height: AppSpacing.fieldSpacing),
         itemBuilder: (context, row) => IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,

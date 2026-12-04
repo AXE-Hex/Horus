@@ -208,7 +208,9 @@ class _FeedScreenState extends ConsumerState<FeedScreen> {
                               onRetry: controller.loadMore,
                             ),
                           ),
-                        const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sectionSpacing)),
+                        const SliverToBoxAdapter(
+                          child: SizedBox(height: AppSpacing.sectionSpacing),
+                        ),
                       ],
                     ),
                   ),

@@ -144,9 +144,7 @@ void main() {
       );
       addTearDown(router.dispose);
       await tester.pumpWidget(
-        TranslationProvider(
-          child: MaterialApp.router(routerConfig: router),
-        ),
+        TranslationProvider(child: MaterialApp.router(routerConfig: router)),
       );
       await tester.pump(const Duration(seconds: 4));
       expect(find.byType(SplashScreen), findsOneWidget);

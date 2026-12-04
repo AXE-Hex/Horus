@@ -71,7 +71,9 @@ class HorusAuthLayout extends StatelessWidget {
                             ),
                             child: Padding(
                               padding: EdgeInsets.all(
-                                compact ? AppSpacing.panelPadding : AppSpacing.xxl,
+                                compact
+                                    ? AppSpacing.panelPadding
+                                    : AppSpacing.xxl,
                               ),
                               child: _content(context, authTheme),
                             ),

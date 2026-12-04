@@ -28,9 +28,9 @@ String apError(Object error) =>
     error is AppException ? error.message : t.enrollment.error_loading;
 
 void apMessage(BuildContext context, String text) {
-  ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-    SnackBar(content: Text(text)),
-  );
+  ScaffoldMessenger.maybeOf(
+    context,
+  )?.showSnackBar(SnackBar(content: Text(text)));
 }
 
 Future<bool> apConfirm(BuildContext context, String action) async =>
@@ -51,7 +51,8 @@ Future<bool> apConfirm(BuildContext context, String action) async =>
           ),
         ],
       ),
-    ) ?? false;
+    ) ??
+    false;
 
 class ProjectPanel extends StatelessWidget {
   const ProjectPanel({super.key, required this.title, required this.children});

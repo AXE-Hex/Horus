@@ -136,7 +136,9 @@ class _CurrentAccountAccess extends ConsumerWidget {
             ),
           ),
         ),
-        const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.fieldSpacing)),
+        const SliverToBoxAdapter(
+          child: SizedBox(height: AppSpacing.fieldSpacing),
+        ),
         if (scope.context != null && scope.userId == auth.user?.id)
           SliverToBoxAdapter(
             child: OwnPermissionRequestHistory(

@@ -91,7 +91,11 @@ class ProfileMoreLandingScreen extends ConsumerWidget {
       builder: (context, constraints) {
         final compact = constraints.maxWidth < 760;
         final children = compact
-            ? [identity, const SizedBox(height: AppSpacing.sectionSpacing), navigation]
+            ? [
+                identity,
+                const SizedBox(height: AppSpacing.sectionSpacing),
+                navigation,
+              ]
             : [
                 SizedBox(width: 300, child: identity),
                 const SizedBox(width: AppSpacing.xl),

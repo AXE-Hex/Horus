@@ -13,18 +13,22 @@ void main() {
     expect(AppSpacing.sectionSpacing, 16);
   });
 
-  testWidgets('bounded content uses its own gutter on a wide monitor', (tester) async {
+  testWidgets('bounded content uses its own gutter on a wide monitor', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1440, 900);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     const key = ValueKey('bounded-content');
-    await tester.pumpWidget(const MaterialApp(
-      home: HorusPageScaffold(
-        maxContentWidth: 480,
-        body: SizedBox(key: key, width: double.infinity, height: 40),
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: HorusPageScaffold(
+          maxContentWidth: 480,
+          body: SizedBox(key: key, width: double.infinity, height: 40),
+        ),
       ),
-    ));
+    );
     expect(tester.getSize(find.byKey(key)).width, 456);
     expect(tester.takeException(), isNull);
   });
@@ -42,15 +46,15 @@ void main() {
         addTearDown(tester.view.resetPhysicalSize);
         addTearDown(tester.view.resetDevicePixelRatio);
         const key = ValueKey('workspace-content');
-        await tester.pumpWidget(MaterialApp(
-          builder: (context, child) => Directionality(
-            textDirection: direction,
-            child: child!,
+        await tester.pumpWidget(
+          MaterialApp(
+            builder: (context, child) =>
+                Directionality(textDirection: direction, child: child!),
+            home: const HorusPageScaffold(
+              body: SizedBox(key: key, width: double.infinity, height: 40),
+            ),
           ),
-          home: const HorusPageScaffold(
-            body: SizedBox(key: key, width: double.infinity, height: 40),
-          ),
-        ));
+        );
         final rect = tester.getRect(find.byKey(key));
         expect(rect.left, closeTo(gutter, 0.1));
         expect(rect.right, closeTo(width - gutter, 0.1));

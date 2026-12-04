@@ -84,12 +84,15 @@ class _CourseFileActionsState extends ConsumerState<CourseFileActions> {
     setState(() => _busy = true);
     try {
       final download = action == _CourseFileAction.download;
-      final url = await (widget.resolveAccess?.call(download) ??
-          ref.read(courseFileRepositoryProvider).accessUrl(
-                courseId: courseId,
-                fileId: fileId,
-                download: download,
-              ));
+      final url =
+          await (widget.resolveAccess?.call(download) ??
+              ref
+                  .read(courseFileRepositoryProvider)
+                  .accessUrl(
+                    courseId: courseId,
+                    fileId: fileId,
+                    download: download,
+                  ));
       if (!ownsAction()) {
         return;
       }

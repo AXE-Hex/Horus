@@ -222,9 +222,9 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
           return;
         }
         if (college == null) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(t.academic.error)),
-          );
+          ScaffoldMessenger.of(
+            context,
+          ).showSnackBar(SnackBar(content: Text(t.academic.error)));
           return;
         }
         collegeId = college.id;
@@ -403,8 +403,7 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         // ── Type selector banner ─────────────────────────────────
-                        if (_isAnnouncement)
-                          const _AnnouncementBanner(),
+                        if (_isAnnouncement) const _AnnouncementBanner(),
 
                         Padding(
                           padding: const EdgeInsets.fromLTRB(
@@ -514,9 +513,8 @@ class _CreatePostScreenState extends ConsumerState<CreatePostScreen> {
                           canPostAnnouncement: canPostAsCollege,
                           onPickImage: () => _pickMedia(false),
                           onPickVideo: () => _pickMedia(true),
-                          onToggleLink: () => setState(
-                            () => _showLinkField = !_showLinkField,
-                          ),
+                          onToggleLink: () =>
+                              setState(() => _showLinkField = !_showLinkField),
                           onToggleAnnouncement: () => setState(() {
                             if (_isAnnouncement) {
                               _announcementSelected = false;

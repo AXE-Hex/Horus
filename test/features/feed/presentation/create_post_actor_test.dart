@@ -117,51 +117,49 @@ void main() {
         ))
         .load();
   });
-  testWidgets(
-    'manual link and announcement can be selected together',
-    (tester) async {
-      GoogleFonts.config.allowRuntimeFetching = false;
-      await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.en));
-      final backend = _ComposeBackend();
-      final client = (await tester.runAsync(
-        () async => backend.createClient(),
-      ))!;
-      final container = (await tester.runAsync(
-        () => feedTestContainer(client),
-      ))!;
-      try {
-        await tester.pumpWidget(
-          UncontrolledProviderScope(
-            container: container,
-            child: TranslationProvider(
-              child: MaterialApp(
-                theme: AppTheme.lightTheme,
-                home: const CreatePostScreen(),
-              ),
+  testWidgets('manual link and announcement can be selected together', (
+    tester,
+  ) async {
+    GoogleFonts.config.allowRuntimeFetching = false;
+    await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.en));
+    final backend = _ComposeBackend();
+    final client = (await tester.runAsync(() async => backend.createClient()))!;
+    final container = (await tester.runAsync(() => feedTestContainer(client)))!;
+    try {
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: TranslationProvider(
+            child: MaterialApp(
+              theme: AppTheme.lightTheme,
+              home: const CreatePostScreen(),
             ),
           ),
-        );
-        await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip(t.feed.officialAnnouncement));
-        await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip(t.feed.manualLinkHint));
-        await tester.pumpAndSettle();
-        expect(find.text(t.feed.postingAsAnnouncement), findsOneWidget);
-        expect(find.byType(TextField), findsNWidgets(2));
-        await tester.enterText(find.byType(TextField).last, 'example.org');
-        await tester.pump();
-        expect(find.widgetWithText(FilledButton, t.extracted.post), findsOneWidget);
-        final button = tester.widget<FilledButton>(
-          find.widgetWithText(FilledButton, t.extracted.post),
-        );
-        expect(button.onPressed, isNotNull);
-      } finally {
-        await tester.pumpWidget(const SizedBox.shrink());
-        container.dispose();
-        await tester.runAsync(client.dispose);
-      }
-    },
-  );
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(t.feed.officialAnnouncement));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(t.feed.manualLinkHint));
+      await tester.pumpAndSettle();
+      expect(find.text(t.feed.postingAsAnnouncement), findsOneWidget);
+      expect(find.byType(TextField), findsNWidgets(2));
+      await tester.enterText(find.byType(TextField).last, 'example.org');
+      await tester.pump();
+      expect(
+        find.widgetWithText(FilledButton, t.extracted.post),
+        findsOneWidget,
+      );
+      final button = tester.widget<FilledButton>(
+        find.widgetWithText(FilledButton, t.extracted.post),
+      );
+      expect(button.onPressed, isNotNull);
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      container.dispose();
+      await tester.runAsync(client.dispose);
+    }
+  });
 
   testWidgets(
     'account switch during college lookup cannot post the old draft as the new account',

@@ -223,7 +223,9 @@ class _AcademicDirectoryState extends ConsumerState<_AcademicDirectory> {
                   itemBuilder: (context, index) =>
                       AcademicEntryRow(entry: entries[index]),
                 ),
-              const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sectionSpacing)),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: AppSpacing.sectionSpacing),
+              ),
             ],
           );
         },
@@ -414,7 +416,9 @@ class _AcademicDetail extends StatelessWidget {
               itemBuilder: (context, index) =>
                   AcademicEntryRow(entry: related[index]),
             ),
-          const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sectionSpacing)),
+          const SliverToBoxAdapter(
+            child: SizedBox(height: AppSpacing.sectionSpacing),
+          ),
         ],
       ),
     );

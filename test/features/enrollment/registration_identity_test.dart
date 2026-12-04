@@ -339,13 +339,21 @@ void main() {
           'group_name': 'Group B',
           'section_name': 'B3',
           'courses': [
-            {'id': 'course-a', 'code': 'CS101', 'name_en': 'Saved course', 'credit_hours': 3},
+            {
+              'id': 'course-a',
+              'code': 'CS101',
+              'name_en': 'Saved course',
+              'credit_hours': 3,
+            },
           ],
         });
       };
       await harness.open(tester);
       await harness.settle(tester);
-      expect(find.text(t.ui.registration.awaiting_tuition_payment), findsWidgets);
+      expect(
+        find.text(t.ui.registration.awaiting_tuition_payment),
+        findsWidgets,
+      );
       expect(find.text('Saved course'), findsOneWidget);
       expect(find.text('B3'), findsOneWidget);
       expect(find.byType(CheckboxListTile), findsNothing);

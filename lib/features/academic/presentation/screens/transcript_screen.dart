@@ -113,7 +113,9 @@ class TranscriptScreen extends HookConsumerWidget {
                           legacyGradeView(record, index),
                     ],
                   ),
-              const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sectionSpacing)),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: AppSpacing.sectionSpacing),
+              ),
             ],
           );
         },

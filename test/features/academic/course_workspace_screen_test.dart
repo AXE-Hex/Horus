@@ -461,7 +461,8 @@ Future<void> _pumpWorkspace(
       child: ProviderScope(
         overrides: [
           courseMaterialAudienceRepositoryProvider.overrideWithValue(
-            directMaterials ?? _FixtureMaterials(hasFolders: hasMaterialFolders),
+            directMaterials ??
+                _FixtureMaterials(hasFolders: hasMaterialFolders),
           ),
           authControllerProvider.overrideWith(
             () =>
@@ -659,11 +660,11 @@ void main() {
         tester,
         section: CourseWorkspaceSection.materials,
         directMaterials: materials,
-      role: UserRole.professor,
-      permissionCodes: {
-        RolePermission.viewProfile.code,
-        RolePermission.uploadMaterials.code,
-      },
+        role: UserRole.professor,
+        permissionCodes: {
+          RolePermission.viewProfile.code,
+          RolePermission.uploadMaterials.code,
+        },
       );
       await tester.tap(find.text('Handouts'));
       await tester.pumpAndSettle();
@@ -692,7 +693,6 @@ void main() {
       expect(find.text('Submissions'), findsOneWidget);
     },
   );
-
 
   testWidgets('direct upload is offered inside the selected writable folder', (
     tester,
@@ -819,11 +819,11 @@ void main() {
       tester,
       section: CourseWorkspaceSection.materials,
       directMaterials: materials,
-        role: UserRole.professor,
-        permissionCodes: {
-          RolePermission.viewProfile.code,
-          RolePermission.uploadMaterials.code,
-        },
+      role: UserRole.professor,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.uploadMaterials.code,
+      },
       draftFolders: repo,
     );
     await tester.tap(find.text('Handouts'));
@@ -869,7 +869,9 @@ void main() {
       await tester.pumpAndSettle();
       expect(materials.archived, isTrue);
       expect(find.text('Reading notes'), findsNothing);
-      await tester.tap(find.byTooltip(t.course_workspace.draft_show_archive).hitTestable());
+      await tester.tap(
+        find.byTooltip(t.course_workspace.draft_show_archive).hitTestable(),
+      );
       await tester.pumpAndSettle();
       expect(find.text('Reading notes'), findsOneWidget);
       await tester.tap(
@@ -1059,11 +1061,11 @@ void main() {
       tester,
       section: CourseWorkspaceSection.materials,
       directMaterials: materials,
-        role: UserRole.professor,
-        permissionCodes: {
-          RolePermission.viewProfile.code,
-          RolePermission.uploadMaterials.code,
-        },
+      role: UserRole.professor,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.uploadMaterials.code,
+      },
       draftFolders: _FixtureFileRepository(materials),
     );
     await tester.tap(find.text('Handouts'));
@@ -1264,10 +1266,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(t.course_workspace.new_folder));
     await tester.pumpAndSettle();
-    await tester.enterText(
-      find.byType(TextField).hitTestable(),
-      'Week 01',
-    );
+    await tester.enterText(find.byType(TextField).hitTestable(), 'Week 01');
     await tester.pumpAndSettle();
     await tester.tap(
       find.widgetWithText(FilledButton, t.course_workspace.new_folder).last,

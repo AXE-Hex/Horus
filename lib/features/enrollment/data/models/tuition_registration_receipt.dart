@@ -16,8 +16,13 @@ class TuitionRegistrationCourse {
 
 class TuitionRegistrationReceipt {
   TuitionRegistrationReceipt.fromRow(DbRow row)
-    : status = RegistrationConfirmationStatus.fromWire(row.requiredString('status')),
-      scheduleSelectionRequired = row.boolOr('schedule_selection_required', false),
+    : status = RegistrationConfirmationStatus.fromWire(
+        row.requiredString('status'),
+      ),
+      scheduleSelectionRequired = row.boolOr(
+        'schedule_selection_required',
+        false,
+      ),
       orderId = row.optionalString('order_id'),
       invoiceId = row.optionalString('invoice_id'),
       invoiceStatus = row.optionalString('invoice_status'),
@@ -35,7 +40,12 @@ class TuitionRegistrationReceipt {
 
   final RegistrationConfirmationStatus status;
   final bool scheduleSelectionRequired;
-  final String? orderId, invoiceId, invoiceStatus, groupName, sectionName, currency;
+  final String? orderId,
+      invoiceId,
+      invoiceStatus,
+      groupName,
+      sectionName,
+      currency;
   final int? credits;
   final double? amount, pricePerCredit;
   final DateTime? submittedAt, holdExpiresAt;

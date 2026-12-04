@@ -67,7 +67,11 @@ class AcademicProjectsScreen extends ConsumerWidget {
 }
 
 class _ProjectWorkspace extends ConsumerStatefulWidget {
-  const _ProjectWorkspace({super.key, required this.scope, required this.semesterName});
+  const _ProjectWorkspace({
+    super.key,
+    required this.scope,
+    required this.semesterName,
+  });
   final AcademicProjectScope scope;
   final String semesterName;
 
@@ -101,15 +105,19 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
     if (!_current || _busyInvite != null) return;
     setState(() => _busyInvite = invitation.id);
     try {
-      final status = await ref.read(academicProjectRepositoryProvider)
+      final status = await ref
+          .read(academicProjectRepositoryProvider)
           .respond(invitation.id, accept);
       if (!mounted || !_current) return;
       apMessage(context, apText('status_$status'));
       _refresh();
       if (status == 'accepted' && invitation.projectId != null) {
-        ref.invalidate(academicProjectTeamsProvider((
-          identity: _scope.identity, projectId: invitation.projectId!,
-        )));
+        ref.invalidate(
+          academicProjectTeamsProvider((
+            identity: _scope.identity,
+            projectId: invitation.projectId!,
+          )),
+        );
         setState(() => _view = _ProjectView.myTeams);
       }
     } catch (error) {
@@ -132,7 +140,10 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
     }
   }
 
-  Future<void> _open(AcademicProject project, ProjectCreationOptions? options) async {
+  Future<void> _open(
+    AcademicProject project,
+    ProjectCreationOptions? options,
+  ) async {
     if (!_current) return;
     await showDialog<void>(
       context: context,
@@ -149,14 +160,17 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
   @override
   Widget build(BuildContext context) {
     final actor = ref.watch(authControllerProvider);
-    final possibleManager = actor.hasPermission(RolePermission.manageCourses) ||
+    final possibleManager =
+        actor.hasPermission(RolePermission.manageCourses) ||
         actor.hasPermission(RolePermission.manageSchedules);
     final options = possibleManager
         ? ref.watch(academicProjectOptionsProvider(_scope)).value
         : null;
     final canCreate = options?.canCreate ?? false;
     final projects = ref.watch(academicProjectsProvider(_scope));
-    final invitations = ref.watch(academicProjectInvitationsProvider(_scope.identity));
+    final invitations = ref.watch(
+      academicProjectInvitationsProvider(_scope.identity),
+    );
     ref.listen(academicProjectEventsProvider(_scope.identity), (_, next) {
       if (!next.hasValue || !_current) return;
       _refreshDelay?.cancel();
@@ -165,9 +179,12 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
         _refresh();
         final project = next.value;
         if (project != null) {
-          ref.invalidate(academicProjectTeamsProvider((
-            identity: _scope.identity, projectId: project,
-          )));
+          ref.invalidate(
+            academicProjectTeamsProvider((
+              identity: _scope.identity,
+              projectId: project,
+            )),
+          );
         }
       });
     });
@@ -175,24 +192,29 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
     final all = projects.value ?? const <AcademicProject>[];
     final incoming = invitations.value ?? const <ProjectInvitation>[];
     final pending = incoming.where((item) => item.status == 'pending').length;
-    final manageAvailable = canCreate || all.any((project) => project.canManage);
+    final manageAvailable =
+        canCreate || all.any((project) => project.canManage);
     final selected = _view == _ProjectView.manage && !manageAvailable
-        ? _ProjectView.available : _view;
+        ? _ProjectView.available
+        : _view;
     final search = _search.trim().toLowerCase();
     final filtered = all.where((project) {
       if (selected == _ProjectView.manage && !project.canManage) return false;
-      if (selected == _ProjectView.myTeams && project.myTeamId == null) return false;
-      if (selected == _ProjectView.available && project.lifecycle == 'draft') return false;
+      if (selected == _ProjectView.myTeams && project.myTeamId == null)
+        return false;
+      if (selected == _ProjectView.available && project.lifecycle == 'draft')
+        return false;
       if (_kind != null && project.kind != _kind) return false;
-      final haystack = '${project.titleEn} ${project.titleAr} '
-          '${project.courseCode ?? ''} ${project.courseNameEn ?? ''} '
-          '${project.courseNameAr ?? ''}'.toLowerCase();
+      final haystack =
+          '${project.titleEn} ${project.titleAr} '
+                  '${project.courseCode ?? ''} ${project.courseNameEn ?? ''} '
+                  '${project.courseNameAr ?? ''}'
+              .toLowerCase();
       return search.isEmpty || haystack.contains(search);
     }).toList();
 
-    Widget empty(String title) => HorusEmptyState(
-      icon: Icons.folder_open_outlined, title: title,
-    );
+    Widget empty(String title) =>
+        HorusEmptyState(icon: Icons.folder_open_outlined, title: title);
 
     return HorusPageScaffold(
       maxContentWidth: 1320,
@@ -219,8 +241,14 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(apText('workspace'), style: Theme.of(context).textTheme.headlineSmall),
-                  Text(widget.semesterName, style: Theme.of(context).textTheme.bodyMedium),
+                  Text(
+                    apText('workspace'),
+                    style: Theme.of(context).textTheme.headlineSmall,
+                  ),
+                  Text(
+                    widget.semesterName,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
                 ],
               ),
               if (canCreate)
@@ -240,44 +268,64 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
                 if (view != _ProjectView.manage || manageAvailable)
                   ChoiceChip(
                     selected: selected == view,
-                    label: Text(view == _ProjectView.invitations
-                        ? '${apText('invitations')} ($pending)'
-                        : apText(view.name)),
+                    label: Text(
+                      view == _ProjectView.invitations
+                          ? '${apText('invitations')} ($pending)'
+                          : apText(view.name),
+                    ),
                     onSelected: (_) => setState(() => _view = view),
                   ),
             ],
           ),
           const SizedBox(height: 12),
           if (selected != _ProjectView.invitations)
-            LayoutBuilder(builder: (context, constraints) {
-              final searchField = TextField(
-                key: const ValueKey('project-search'),
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  hintText: apText('search'),
-                  border: const OutlineInputBorder(),
-                ),
-                onChanged: (value) => setState(() => _search = value),
-              );
-              final type = DropdownButtonFormField<AcademicProjectKind?>(
-                initialValue: _kind,
-                isExpanded: true,
-                decoration: InputDecoration(labelText: apText('project_kind')),
-                items: [
-                  DropdownMenuItem(value: null, child: Text(apText('all_types'))),
-                  for (final kind in AcademicProjectKind.values)
-                    DropdownMenuItem(value: kind, child: Text(apText('kind_${kind.name}'))),
-                ],
-                onChanged: (value) => setState(() => _kind = value),
-              );
-              return constraints.maxWidth < 600
-                  ? Column(children: [searchField, const SizedBox(height: 8), type])
-                  : Row(children: [
-                      Expanded(child: searchField),
-                      const SizedBox(width: 12),
-                      SizedBox(width: 240, child: type),
-                    ]);
-            }),
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final searchField = TextField(
+                  key: const ValueKey('project-search'),
+                  decoration: InputDecoration(
+                    prefixIcon: const Icon(Icons.search),
+                    hintText: apText('search'),
+                    border: const OutlineInputBorder(),
+                  ),
+                  onChanged: (value) => setState(() => _search = value),
+                );
+                final type = DropdownButtonFormField<AcademicProjectKind?>(
+                  initialValue: _kind,
+                  isExpanded: true,
+                  decoration: InputDecoration(
+                    labelText: apText('project_kind'),
+                  ),
+                  items: [
+                    DropdownMenuItem(
+                      value: null,
+                      child: Text(apText('all_types')),
+                    ),
+                    for (final kind in AcademicProjectKind.values)
+                      DropdownMenuItem(
+                        value: kind,
+                        child: Text(apText('kind_${kind.name}')),
+                      ),
+                  ],
+                  onChanged: (value) => setState(() => _kind = value),
+                );
+                return constraints.maxWidth < 600
+                    ? Column(
+                        children: [
+                          searchField,
+                          const SizedBox(height: 8),
+                          type,
+                        ],
+                      )
+                    : Row(
+                        children: [
+                          Expanded(child: searchField),
+                          const SizedBox(width: 12),
+                          SizedBox(width: 240, child: type),
+                        ],
+                      );
+              },
+            ),
           const SizedBox(height: 12),
           Expanded(
             child: selected == _ProjectView.invitations
@@ -291,28 +339,51 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
                               final item = items[index];
                               return Card(
                                 child: Padding(
-                                  padding: const EdgeInsets.all(AppSpacing.cardPadding),
+                                  padding: const EdgeInsets.all(
+                                    AppSpacing.cardPadding,
+                                  ),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      Text(apArabic ? item.projectTitleAr ?? item.projectTitleEn ?? '' : item.projectTitleEn ?? '',
-                                          style: Theme.of(context).textTheme.titleMedium),
+                                      Text(
+                                        apArabic
+                                            ? item.projectTitleAr ??
+                                                  item.projectTitleEn ??
+                                                  ''
+                                            : item.projectTitleEn ?? '',
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.titleMedium,
+                                      ),
                                       Text(item.teamName ?? ''),
-                                      if (item.inviterName != null) Text(item.inviterName!),
+                                      if (item.inviterName != null)
+                                        Text(item.inviterName!),
                                       const SizedBox(height: 8),
-                                      ProjectTag(apText('status_${item.status}')),
-                                      Text('${apText('expires')}: ${apDate(context, item.expiresAt)}'),
+                                      ProjectTag(
+                                        apText('status_${item.status}'),
+                                      ),
+                                      Text(
+                                        '${apText('expires')}: ${apDate(context, item.expiresAt)}',
+                                      ),
                                       if (item.status == 'pending')
-                                        Wrap(spacing: AppSpacing.itemSpacing, children: [
-                                          FilledButton(
-                                            onPressed: _busyInvite == null ? () => _respond(item, true) : null,
-                                            child: Text(apText('accept')),
-                                          ),
-                                          OutlinedButton(
-                                            onPressed: _busyInvite == null ? () => _respond(item, false) : null,
-                                            child: Text(apText('decline')),
-                                          ),
-                                        ]),
+                                        Wrap(
+                                          spacing: AppSpacing.itemSpacing,
+                                          children: [
+                                            FilledButton(
+                                              onPressed: _busyInvite == null
+                                                  ? () => _respond(item, true)
+                                                  : null,
+                                              child: Text(apText('accept')),
+                                            ),
+                                            OutlinedButton(
+                                              onPressed: _busyInvite == null
+                                                  ? () => _respond(item, false)
+                                                  : null,
+                                              child: Text(apText('decline')),
+                                            ),
+                                          ],
+                                        ),
                                     ],
                                   ),
                                 ),
@@ -321,44 +392,58 @@ class _ProjectWorkspaceState extends ConsumerState<_ProjectWorkspace> {
                           ),
                     loading: () => const HorusLoadingState(),
                     error: (error, _) => HorusErrorState(
-                      message: apError(error), onRetry: _refresh,
+                      message: apError(error),
+                      onRetry: _refresh,
                     ),
                   )
                 : projects.when(
                     skipLoadingOnRefresh: true,
                     data: (_) => filtered.isEmpty
                         ? empty(apText('no_projects'))
-                        : LayoutBuilder(builder: (context, constraints) {
-                            final columns = constraints.maxWidth >= 1000 ? 3 :
-                                constraints.maxWidth >= 650 ? 2 : 1;
-                            final width = (constraints.maxWidth - (columns - 1) * AppSpacing.gridSpacing) / columns;
-                            return RefreshIndicator(
-                              onRefresh: () async {
-                                _refresh();
-                                await ref.read(academicProjectsProvider(_scope).future);
-                              },
-                              child: SingleChildScrollView(
-                                physics: const AlwaysScrollableScrollPhysics(),
-                                child: Wrap(
-                                  spacing: AppSpacing.gridSpacing,
-                                  runSpacing: AppSpacing.gridSpacing,
-                                  children: [
-                                    for (final project in filtered)
-                                      SizedBox(
-                                        width: width,
-                                        child: _ProjectCard(
-                                          project: project,
-                                          onOpen: () => _open(project, options),
+                        : LayoutBuilder(
+                            builder: (context, constraints) {
+                              final columns = constraints.maxWidth >= 1000
+                                  ? 3
+                                  : constraints.maxWidth >= 650
+                                  ? 2
+                                  : 1;
+                              final width =
+                                  (constraints.maxWidth -
+                                      (columns - 1) * AppSpacing.gridSpacing) /
+                                  columns;
+                              return RefreshIndicator(
+                                onRefresh: () async {
+                                  _refresh();
+                                  await ref.read(
+                                    academicProjectsProvider(_scope).future,
+                                  );
+                                },
+                                child: SingleChildScrollView(
+                                  physics:
+                                      const AlwaysScrollableScrollPhysics(),
+                                  child: Wrap(
+                                    spacing: AppSpacing.gridSpacing,
+                                    runSpacing: AppSpacing.gridSpacing,
+                                    children: [
+                                      for (final project in filtered)
+                                        SizedBox(
+                                          width: width,
+                                          child: _ProjectCard(
+                                            project: project,
+                                            onOpen: () =>
+                                                _open(project, options),
+                                          ),
                                         ),
-                                      ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            );
-                          }),
+                              );
+                            },
+                          ),
                     loading: () => const HorusLoadingState(),
                     error: (error, _) => HorusErrorState(
-                      message: apError(error), onRetry: _refresh,
+                      message: apError(error),
+                      onRetry: _refresh,
                     ),
                   ),
           ),
@@ -382,23 +467,40 @@ class _ProjectCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Wrap(spacing: 6, runSpacing: 4, children: [
-              ProjectTag(apText('kind_${project.kind.name}')),
-              ProjectTag(apText('status_${project.lifecycle}')),
-            ]),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                ProjectTag(apText('kind_${project.kind.name}')),
+                ProjectTag(apText('status_${project.lifecycle}')),
+              ],
+            ),
             const SizedBox(height: 8),
-            Text(project.title(apArabic), style: Theme.of(context).textTheme.titleLarge),
+            Text(
+              project.title(apArabic),
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
             if (project.courseLabel(apArabic) case final course?) Text(course),
             const SizedBox(height: 8),
-            Text(project.description, maxLines: 3, overflow: TextOverflow.ellipsis),
+            Text(
+              project.description,
+              maxLines: 3,
+              overflow: TextOverflow.ellipsis,
+            ),
             const SizedBox(height: 8),
             Text('${apText('study_level')}: ${project.studyLevel}'),
-            Text('${apText('team_size')}: ${project.minMembers}–${project.maxMembers}'),
+            Text(
+              '${apText('team_size')}: ${project.minMembers}–${project.maxMembers}',
+            ),
             Text(apText(project.scope.wire)),
             const SizedBox(height: 12),
-            Text('${apText('team_deadline')}: ${apDate(context, project.teamDeadline)}'),
+            Text(
+              '${apText('team_deadline')}: ${apDate(context, project.teamDeadline)}',
+            ),
             const SizedBox(height: 4),
-            Text('${apText('submission_deadline')}: ${apDate(context, project.submissionDeadline)}'),
+            Text(
+              '${apText('submission_deadline')}: ${apDate(context, project.submissionDeadline)}',
+            ),
             const SizedBox(height: 12),
             Align(
               alignment: AlignmentDirectional.centerEnd,

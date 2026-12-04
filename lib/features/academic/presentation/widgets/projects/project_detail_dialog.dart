@@ -25,7 +25,8 @@ class ProjectDetailDialog extends ConsumerStatefulWidget {
   final ProjectCreationOptions? options;
 
   @override
-  ConsumerState<ProjectDetailDialog> createState() => _ProjectDetailDialogState();
+  ConsumerState<ProjectDetailDialog> createState() =>
+      _ProjectDetailDialogState();
 }
 
 class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
@@ -35,11 +36,10 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
   String? _error;
   final List<String> _inviteResults = [];
 
-  AcademicProjectDetailScope get _detail => (
-    identity: widget.scope.identity,
-    projectId: widget.projectId,
-  );
-  AcademicProjectRepository get _repository => ref.read(academicProjectRepositoryProvider);
+  AcademicProjectDetailScope get _detail =>
+      (identity: widget.scope.identity, projectId: widget.projectId);
+  AcademicProjectRepository get _repository =>
+      ref.read(academicProjectRepositoryProvider);
   bool get _current => mounted && apScopeReady(ref, widget.scope.identity);
 
   @override
@@ -60,7 +60,10 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
     if (!_current || _busy) return;
     if (confirm != null && !await apConfirm(context, confirm)) return;
     if (!_current || _busy) return;
-    setState(() { _busy = true; _error = null; });
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
     try {
       await action();
       if (_current) _refresh();
@@ -78,14 +81,17 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
       context: context,
       useRootNavigator: false,
       builder: (_) => ProjectEditorDialog(
-        scope: widget.scope, options: options, project: project,
+        scope: widget.scope,
+        options: options,
+        project: project,
       ),
     );
     if (_current) _refresh();
   }
 
   Future<void> _invite(ProjectTeam team) async {
-    final numbers = _numbers.text.split(RegExp(r'[\n,،;]+'))
+    final numbers = _numbers.text
+        .split(RegExp(r'[\n,،;]+'))
         .map((value) => value.trim())
         .where((value) => value.isNotEmpty)
         .toSet()
@@ -100,7 +106,9 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
         if (!_current) break;
         final status = await _repository.invite(team.id, number);
         if (!_current) break;
-        setState(() => _inviteResults.add('$number · ${apText('status_$status')}'));
+        setState(
+          () => _inviteResults.add('$number · ${apText('status_$status')}'),
+        );
         if (status == 'rate_limited') break;
       }
       if (_current) _numbers.clear();
@@ -108,64 +116,84 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
   }
 
   void _teamAction(ProjectTeam team, String action, {String? target}) {
-    _run(
-      () async { await _repository.manageTeam(team.id, action, targetId: target); },
-      confirm: apText(action),
-    );
+    _run(() async {
+      await _repository.manageTeam(team.id, action, targetId: target);
+    }, confirm: apText(action));
   }
 
   Widget _sectionInfo(AcademicProject project) => ProjectPanel(
     title: apText('project_details'),
     children: [
-      Wrap(spacing: 6, runSpacing: 4, children: [
-        ProjectTag(apText('kind_${project.kind.name}')),
-        ProjectTag(apText('status_${project.lifecycle}')),
-        ProjectTag('${apText('study_level')}: ${project.studyLevel}'),
-        ProjectTag('${apText('team_size')}: ${project.minMembers}–${project.maxMembers}'),
-      ]),
+      Wrap(
+        spacing: 6,
+        runSpacing: 4,
+        children: [
+          ProjectTag(apText('kind_${project.kind.name}')),
+          ProjectTag(apText('status_${project.lifecycle}')),
+          ProjectTag('${apText('study_level')}: ${project.studyLevel}'),
+          ProjectTag(
+            '${apText('team_size')}: ${project.minMembers}–${project.maxMembers}',
+          ),
+        ],
+      ),
       if (project.courseLabel(apArabic) case final course?)
         Padding(padding: const EdgeInsets.only(top: 8), child: Text(course)),
       if (project.description.isNotEmpty)
-        Padding(padding: const EdgeInsets.symmetric(vertical: 12), child: Text(project.description)),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 12),
+          child: Text(project.description),
+        ),
       Text('${apText('team_scope')}: ${apText(project.scope.wire)}'),
       const SizedBox(height: 8),
       Text('${apText('opens_at')}: ${apDate(context, project.opensAt)}'),
-      Text('${apText('team_deadline')}: ${apDate(context, project.teamDeadline)}'),
-      Text('${apText('submission_deadline')}: ${apDate(context, project.submissionDeadline)}'),
+      Text(
+        '${apText('team_deadline')}: ${apDate(context, project.teamDeadline)}',
+      ),
+      Text(
+        '${apText('submission_deadline')}: ${apDate(context, project.submissionDeadline)}',
+      ),
       if (project.canManage) ...[
         const SizedBox(height: 12),
-        Wrap(spacing: AppSpacing.itemSpacing, runSpacing: AppSpacing.itemSpacing, children: [
-          if (project.lifecycle == 'draft') ...[
-            if (widget.options != null)
+        Wrap(
+          spacing: AppSpacing.itemSpacing,
+          runSpacing: AppSpacing.itemSpacing,
+          children: [
+            if (project.lifecycle == 'draft') ...[
+              if (widget.options != null)
+                OutlinedButton(
+                  onPressed: _busy ? null : () => _edit(project),
+                  child: Text(apText('edit_project')),
+                ),
+              FilledButton(
+                onPressed: _busy
+                    ? null
+                    : () => _run(() async {
+                        await _repository.lifecycle(project.id, 'publish');
+                      }, confirm: apText('publish')),
+                child: Text(apText('publish')),
+              ),
+            ],
+            if (project.lifecycle == 'published')
               OutlinedButton(
-                onPressed: _busy ? null : () => _edit(project),
-                child: Text(apText('edit_project')),
+                onPressed: _busy
+                    ? null
+                    : () => _run(() async {
+                        await _repository.lifecycle(project.id, 'close');
+                      }, confirm: apText('close_project')),
+                child: Text(apText('close_project')),
               ),
-            FilledButton(
-              onPressed: _busy ? null : () => _run(
-                () async { await _repository.lifecycle(project.id, 'publish'); },
-                confirm: apText('publish'),
+            if (project.lifecycle == 'draft' ||
+                project.lifecycle == 'published')
+              OutlinedButton(
+                onPressed: _busy
+                    ? null
+                    : () => _run(() async {
+                        await _repository.lifecycle(project.id, 'cancel');
+                      }, confirm: apText('cancel_project')),
+                child: Text(apText('cancel_project')),
               ),
-              child: Text(apText('publish')),
-            ),
           ],
-          if (project.lifecycle == 'published')
-            OutlinedButton(
-              onPressed: _busy ? null : () => _run(
-                () async { await _repository.lifecycle(project.id, 'close'); },
-                confirm: apText('close_project'),
-              ),
-              child: Text(apText('close_project')),
-            ),
-          if (project.lifecycle == 'draft' || project.lifecycle == 'published')
-            OutlinedButton(
-              onPressed: _busy ? null : () => _run(
-                () async { await _repository.lifecycle(project.id, 'cancel'); },
-                confirm: apText('cancel_project'),
-              ),
-              child: Text(apText('cancel_project')),
-            ),
-        ]),
+        ),
       ],
     ],
   );
@@ -175,15 +203,24 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
     children: [
       if (project.requirements.isNotEmpty) Text(project.requirements),
       const SizedBox(height: 12),
-      Text(apText('deliverables'), style: Theme.of(context).textTheme.titleSmall),
+      Text(
+        apText('deliverables'),
+        style: Theme.of(context).textTheme.titleSmall,
+      ),
       if (project.deliverables.isEmpty) Text(apText('none')),
       for (final item in project.deliverables)
         ListTile(
           contentPadding: EdgeInsets.zero,
-          leading: Icon(item.required ? Icons.assignment_outlined : Icons.description_outlined),
+          leading: Icon(
+            item.required
+                ? Icons.assignment_outlined
+                : Icons.description_outlined,
+          ),
           title: Text(item.title),
-          subtitle: Text('${apText('type_${item.kind}')} · '
-              '${apText(item.required ? 'required_field' : 'optional')}'),
+          subtitle: Text(
+            '${apText('type_${item.kind}')} · '
+            '${apText(item.required ? 'required_field' : 'optional')}',
+          ),
         ),
       const Divider(),
       Text(apText('rubric'), style: Theme.of(context).textTheme.titleSmall),
@@ -200,7 +237,13 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
   Widget _createTeam(AcademicProject project) => ProjectPanel(
     title: apText('create_team'),
     children: [
-      Text(apText(project.teamRegistrationOpen ? 'create_team_help' : 'team_registration_closed')),
+      Text(
+        apText(
+          project.teamRegistrationOpen
+              ? 'create_team_help'
+              : 'team_registration_closed',
+        ),
+      ),
       if (project.teamRegistrationOpen) ...[
         const SizedBox(height: 12),
         TextField(
@@ -212,16 +255,18 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
           ),
         ),
         FilledButton.icon(
-          onPressed: _busy ? null : () {
-            if (_teamName.text.trim().isEmpty) {
-              setState(() => _error = apText('required_field'));
-              return;
-            }
-            _run(() async {
-              await _repository.createTeam(project.id, _teamName.text);
-              if (_current) _teamName.clear();
-            });
-          },
+          onPressed: _busy
+              ? null
+              : () {
+                  if (_teamName.text.trim().isEmpty) {
+                    setState(() => _error = apText('required_field'));
+                    return;
+                  }
+                  _run(() async {
+                    await _repository.createTeam(project.id, _teamName.text);
+                    if (_current) _teamName.clear();
+                  });
+                },
           icon: const Icon(Icons.group_add_outlined),
           label: Text(apText('create_team')),
         ),
@@ -239,13 +284,22 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
     return ProjectPanel(
       title: team.name,
       children: [
-        Wrap(spacing: AppSpacing.itemSpacing, runSpacing: 4, children: [
-          ProjectTag(apText('status_${team.status}')),
-          ProjectTag('${team.members.length}/${project.maxMembers}', icon: Icons.groups_outlined),
-        ]),
+        Wrap(
+          spacing: AppSpacing.itemSpacing,
+          runSpacing: 4,
+          children: [
+            ProjectTag(apText('status_${team.status}')),
+            ProjectTag(
+              '${team.members.length}/${project.maxMembers}',
+              icon: Icons.groups_outlined,
+            ),
+          ],
+        ),
         const SizedBox(height: 12),
         LinearProgressIndicator(
-          value: (team.members.length / project.maxMembers).clamp(0.0, 1.0).toDouble(),
+          value: (team.members.length / project.maxMembers)
+              .clamp(0.0, 1.0)
+              .toDouble(),
           semanticsLabel: apText('team_size'),
         ),
         const SizedBox(height: 8),
@@ -253,19 +307,32 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
         for (final item in team.members)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: CircleAvatar(child: Icon(item.isLeader ? Icons.star_outline : Icons.person_outline)),
+            leading: CircleAvatar(
+              child: Icon(
+                item.isLeader ? Icons.star_outline : Icons.person_outline,
+              ),
+            ),
             title: Text(apArabic ? item.nameAr ?? item.name : item.name),
-            subtitle: Text([
-              if (item.isLeader) apText('leader'),
-              if (item.studentNumber != null) item.studentNumber!,
-            ].join(' · ')),
+            subtitle: Text(
+              [
+                if (item.isLeader) apText('leader'),
+                if (item.studentNumber != null) item.studentNumber!,
+              ].join(' · '),
+            ),
             trailing: leader && forming && !item.isLeader
                 ? PopupMenuButton<String>(
                     enabled: !_busy,
-                    onSelected: (action) => _teamAction(team, action, target: item.id),
+                    onSelected: (action) =>
+                        _teamAction(team, action, target: item.id),
                     itemBuilder: (_) => [
-                      PopupMenuItem(value: 'transfer_leader', child: Text(apText('transfer_leader'))),
-                      PopupMenuItem(value: 'remove_member', child: Text(apText('remove_member'))),
+                      PopupMenuItem(
+                        value: 'transfer_leader',
+                        child: Text(apText('transfer_leader')),
+                      ),
+                      PopupMenuItem(
+                        value: 'remove_member',
+                        child: Text(apText('remove_member')),
+                      ),
                     ],
                   )
                 : null,
@@ -293,16 +360,22 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
           ] else
             Text(apText('team_full')),
           const SizedBox(height: 8),
-          Wrap(spacing: AppSpacing.itemSpacing, runSpacing: AppSpacing.itemSpacing, children: [
-            FilledButton(
-              onPressed: _busy || !enough ? null : () => _teamAction(team, 'lock'),
-              child: Text(apText('lock')),
-            ),
-            OutlinedButton(
-              onPressed: _busy ? null : () => _teamAction(team, 'disband'),
-              child: Text(apText('disband')),
-            ),
-          ]),
+          Wrap(
+            spacing: AppSpacing.itemSpacing,
+            runSpacing: AppSpacing.itemSpacing,
+            children: [
+              FilledButton(
+                onPressed: _busy || !enough
+                    ? null
+                    : () => _teamAction(team, 'lock'),
+                child: Text(apText('lock')),
+              ),
+              OutlinedButton(
+                onPressed: _busy ? null : () => _teamAction(team, 'disband'),
+                child: Text(apText('disband')),
+              ),
+            ],
+          ),
         ],
         if (member && !leader && forming)
           OutlinedButton(
@@ -311,16 +384,27 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
           ),
         if ((leader || project.canManage) && team.invitations.isNotEmpty) ...[
           const Divider(),
-          Text(apText('invitations'), style: Theme.of(context).textTheme.titleSmall),
+          Text(
+            apText('invitations'),
+            style: Theme.of(context).textTheme.titleSmall,
+          ),
           for (final invite in team.invitations)
             ListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(invite.inviteeName ?? ''),
-              subtitle: Text('${apText('status_${invite.status}')} · ${apDate(context, invite.expiresAt)}'),
+              subtitle: Text(
+                '${apText('status_${invite.status}')} · ${apDate(context, invite.expiresAt)}',
+              ),
               trailing: leader && forming && invite.status == 'pending'
                   ? IconButton(
                       tooltip: apText('revoke_invite'),
-                      onPressed: _busy ? null : () => _teamAction(team, 'revoke_invite', target: invite.id),
+                      onPressed: _busy
+                          ? null
+                          : () => _teamAction(
+                              team,
+                              'revoke_invite',
+                              target: invite.id,
+                            ),
                       icon: const Icon(Icons.close),
                     )
                   : null,
@@ -341,22 +425,39 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
   @override
   Widget build(BuildContext context) {
     final identity = ref.watch(authenticatedUiScopeProvider);
-    final ready = ref.watch(authControllerProvider.select((actor) => actor.isReady));
-    if (identity != widget.scope.identity || !ready) return const SizedBox.shrink();
+    final ready = ref.watch(
+      authControllerProvider.select((actor) => actor.isReady),
+    );
+    if (identity != widget.scope.identity || !ready)
+      return const SizedBox.shrink();
     final projects = ref.watch(academicProjectsProvider(widget.scope));
-    final project = projects.value?.where((item) => item.id == widget.projectId).firstOrNull;
+    final project = projects.value
+        ?.where((item) => item.id == widget.projectId)
+        .firstOrNull;
     if (project == null) {
       return AlertDialog(
         content: Text(apText('no_projects')),
-        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(t.common.close))],
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(t.common.close),
+          ),
+        ],
       );
     }
     final teams = ref.watch(academicProjectTeamsProvider(_detail));
     ref.listen(academicProjectEventsProvider(identity), (_, next) {
-      if (next.hasValue && (next.value == null || next.value == project.id) && _current) {
+      if (next.hasValue &&
+          (next.value == null || next.value == project.id) &&
+          _current) {
         _refresh();
         for (final team in teams.value ?? const <ProjectTeam>[]) {
-          ref.invalidate(academicProjectSubmissionsProvider((identity: identity, teamId: team.id)));
+          ref.invalidate(
+            academicProjectSubmissionsProvider((
+              identity: identity,
+              teamId: team.id,
+            )),
+          );
         }
       }
     });
@@ -369,14 +470,31 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Row(children: [
-                Expanded(child: Text(project.title(apArabic),
-                    style: Theme.of(context).textTheme.headlineSmall)),
-                IconButton(tooltip: apText('refresh'), onPressed: _refresh, icon: const Icon(Icons.refresh)),
-                IconButton(tooltip: t.common.close, onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close)),
-              ]),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      project.title(apArabic),
+                      style: Theme.of(context).textTheme.headlineSmall,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: apText('refresh'),
+                    onPressed: _refresh,
+                    icon: const Icon(Icons.refresh),
+                  ),
+                  IconButton(
+                    tooltip: t.common.close,
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.close),
+                  ),
+                ],
+              ),
               if (_error != null)
-                Text(_error!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+                Text(
+                  _error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
               const SizedBox(height: 12),
               Flexible(
                 child: ListView(
@@ -387,18 +505,31 @@ class _ProjectDetailDialogState extends ConsumerState<ProjectDetailDialog> {
                     teams.when(
                       skipLoadingOnRefresh: true,
                       data: (items) {
-                        if (items.isEmpty && !project.canManage && project.myTeamId == null) {
+                        if (items.isEmpty &&
+                            !project.canManage &&
+                            project.myTeamId == null) {
                           return _createTeam(project);
                         }
                         if (items.isEmpty) {
                           return ProjectPanel(
-                            title: apText('teams'), children: [Text(apText('no_teams'))],
+                            title: apText('teams'),
+                            children: [Text(apText('no_teams'))],
                           );
                         }
-                        return Column(children: [for (final team in items) _teamCard(project, team)]);
+                        return Column(
+                          children: [
+                            for (final team in items) _teamCard(project, team),
+                          ],
+                        );
                       },
-                      loading: () => const Padding(padding: EdgeInsets.all(AppSpacing.cardPadding), child: HorusLoadingState()),
-                      error: (error, _) => HorusErrorState(message: apError(error), onRetry: _refresh),
+                      loading: () => const Padding(
+                        padding: EdgeInsets.all(AppSpacing.cardPadding),
+                        child: HorusLoadingState(),
+                      ),
+                      error: (error, _) => HorusErrorState(
+                        message: apError(error),
+                        onRetry: _refresh,
+                      ),
                     ),
                   ],
                 ),

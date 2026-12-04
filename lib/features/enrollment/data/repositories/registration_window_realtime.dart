@@ -17,7 +17,8 @@ Stream<int> registrationWindowChanges(
   late final StreamController<int> controller;
 
   void notify() {
-    if (!cancelled && !controller.isClosed &&
+    if (!cancelled &&
+        !controller.isClosed &&
         client.auth.currentUser?.id == userId) {
       controller.add(++sequence);
     }
@@ -26,7 +27,9 @@ Stream<int> registrationWindowChanges(
   controller = StreamController<int>(
     onListen: () {
       channel = client
-          .channel('registration_windows_${userId}_${collegeId}_${semesterId}_${identityHashCode(controller)}')
+          .channel(
+            'registration_windows_${userId}_${collegeId}_${semesterId}_${identityHashCode(controller)}',
+          )
           .onPostgresChanges(
             event: PostgresChangeEvent.all,
             schema: 'public',

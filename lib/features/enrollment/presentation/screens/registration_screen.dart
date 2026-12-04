@@ -129,7 +129,8 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   bool _submissionCheckRequired = false;
   bool _checkingReceipt = false;
   DateTime? _lastReceiptCheck;
-  bool get _selectionLocked => _registered || _confirmationStatus != null || _submissionCheckRequired;
+  bool get _selectionLocked =>
+      _registered || _confirmationStatus != null || _submissionCheckRequired;
   bool _registered = false;
   bool _reviewing = false;
   bool _choosingPaidSchedule = false;
@@ -144,7 +145,8 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
       if (!mounted) return;
       if (_selectionLocked) {
         final last = _lastReceiptCheck;
-        if (last == null || DateTime.now().difference(last) >= const Duration(seconds: 20)) {
+        if (last == null ||
+            DateTime.now().difference(last) >= const Duration(seconds: 20)) {
           unawaited(_reconcileReceipt());
         }
       } else {
@@ -312,7 +314,10 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
       }
       final courses = await repo.fetchScheduledCourses(semester.id);
       if (!_scopeIsCurrent) return;
-      final missingPrerequisites = await repo.getUnsatisfiedPrerequisites(userId, courses);
+      final missingPrerequisites = await repo.getUnsatisfiedPrerequisites(
+        userId,
+        courses,
+      );
       if (!_scopeIsCurrent) return;
       final prerequisiteLocks = {
         for (final course in courses)
@@ -377,14 +382,17 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   }
 
   Future<void> _reconcileReceipt() async {
-    if (!_scopeIsCurrent || _checkingReceipt || _loading ||
+    if (!_scopeIsCurrent ||
+        _checkingReceipt ||
+        _loading ||
         !ref.read(authControllerProvider).isReady) {
       return;
     }
     _checkingReceipt = true;
     _lastReceiptCheck = DateTime.now();
     try {
-      final receipt = await ref.read(registrationRepositoryProvider)
+      final receipt = await ref
+          .read(registrationRepositoryProvider)
           .fetchMyTuitionRegistrationReceipt(widget.semester.id);
       if (!_scopeIsCurrent) return;
       if (receipt != null) {
@@ -403,16 +411,20 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
           _windowRefreshDelay?.cancel();
           _windowSubscription?.cancel();
         }
-      } else if (_submissionCheckRequired && _confirmationStatus == null && !_registered) {
+      } else if (_submissionCheckRequired &&
+          _confirmationStatus == null &&
+          !_registered) {
         // A definite, authenticated no-order response permits editing again.
         setState(() => _submissionCheckRequired = false);
       }
       // Never unlock a previously confirmed order on an absent response.
     } catch (error) {
       if (_scopeIsCurrent && _selectionLocked) {
-        setState(() => _error = error is AppException
-            ? error.message
-            : t.ui.registration.registration_details_could_not_be_refreshed);
+        setState(
+          () => _error = error is AppException
+              ? error.message
+              : t.ui.registration.registration_details_could_not_be_refreshed,
+        );
       }
     } finally {
       _checkingReceipt = false;
@@ -432,16 +444,20 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
           collegeId: collegeId,
           semesterId: widget.semester.id,
         )
-        .listen((_) => _queueWindowRefresh(), onError: (Object error) {
-          if (kDebugMode) {
-            debugPrint('Registration window Realtime: ${error.runtimeType}');
-          }
-        });
+        .listen(
+          (_) => _queueWindowRefresh(),
+          onError: (Object error) {
+            if (kDebugMode) {
+              debugPrint('Registration window Realtime: ${error.runtimeType}');
+            }
+          },
+        );
   }
 
   void _queueWindowRefresh({bool reconcileTimetable = false}) {
     _windowRefreshDelay?.cancel();
-    if (!_scopeIsCurrent || _selectionLocked || _previewSelection == null) return;
+    if (!_scopeIsCurrent || _selectionLocked || _previewSelection == null)
+      return;
     _resumeTimetablePending |= reconcileTimetable;
     _windowRefreshDelay = Timer(
       RegistrationPreviewController.selectionDebounce,
@@ -467,7 +483,10 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   }
 
   void _toggleCourse(Course course) {
-    if (_selectionLocked || _confirming || _prerequisiteLocks[course.id] == true) return;
+    if (_selectionLocked ||
+        _confirming ||
+        _prerequisiteLocks[course.id] == true)
+      return;
     setState(() {
       if (!_selectedCourseIds.add(course.id)) {
         _selectedCourseIds.remove(course.id);
@@ -477,15 +496,24 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   }
 
   Future<void> _confirm() async {
-    if (_confirming || _selectionLocked || !_validCredits || !_priorityOpen ||
-        (!_courseFirst && (!_capacityAvailable || _timetableConflict || _timetable.isEmpty)) || _selectedCourseIds.isEmpty) {
+    if (_confirming ||
+        _selectionLocked ||
+        !_validCredits ||
+        !_priorityOpen ||
+        (!_courseFirst &&
+            (!_capacityAvailable ||
+                _timetableConflict ||
+                _timetable.isEmpty)) ||
+        _selectedCourseIds.isEmpty) {
       return;
     }
     if (!_scopeIsCurrent || !ref.read(authControllerProvider).isReady) return;
     final semesterId = _semesterId;
     final group = _selectedGroup;
     final section = _selectedSection;
-    if (semesterId == null || (!_courseFirst && (group == null || section == null))) return;
+    if (semesterId == null ||
+        (!_courseFirst && (group == null || section == null)))
+      return;
     setState(() {
       _confirming = true;
       _error = null;
@@ -495,10 +523,15 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
       final ids = _selectedCourseIds.toList(growable: false);
       final outcome = _courseFirst
           ? await repo.beginCourseFirstRegistration(
-              semesterId: semesterId, courseIds: ids)
+              semesterId: semesterId,
+              courseIds: ids,
+            )
           : await repo.confirmStudentRegistration(
-              semesterId: semesterId, groupId: group!.id,
-              sectionId: section!.id, courseIds: ids);
+              semesterId: semesterId,
+              groupId: group!.id,
+              sectionId: section!.id,
+              courseIds: ids,
+            );
       if (!_scopeIsCurrent) return;
       setState(() {
         _confirmationStatus = outcome;
@@ -507,7 +540,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
         _submissionCheckRequired = false;
       });
       await _reconcileReceipt();
-      if (!_scopeIsCurrent || outcome != RegistrationConfirmationStatus.registered) return;
+      if (!_scopeIsCurrent ||
+          outcome != RegistrationConfirmationStatus.registered)
+        return;
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -537,7 +572,10 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   }
 
   void _selectGroup(String? id) {
-    if ((_selectionLocked && !_choosingPaidSchedule) || _confirming || _groupId == id) return;
+    if ((_selectionLocked && !_choosingPaidSchedule) ||
+        _confirming ||
+        _groupId == id)
+      return;
     RegistrationGroupChoice? group;
     for (final candidate in _groups) {
       if (candidate.id == id) group = candidate;
@@ -553,7 +591,10 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   }
 
   void _selectSection(String? id) {
-    if ((_selectionLocked && !_choosingPaidSchedule) || _confirming || _sectionId == id) return;
+    if ((_selectionLocked && !_choosingPaidSchedule) ||
+        _confirming ||
+        _sectionId == id)
+      return;
     setState(() => _sectionId = id);
     _listenToCapacity(debounce: true);
     _schedulePreview();
@@ -664,7 +705,10 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
         ),
         SliverPadding(
           padding: const EdgeInsetsDirectional.fromSTEB(
-            AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.xl,
+            AppSpacing.md,
+            AppSpacing.sm,
+            AppSpacing.md,
+            AppSpacing.xl,
           ),
           sliver: SliverToBoxAdapter(
             child: Center(
@@ -707,18 +751,30 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
 
   Future<void> _openPaidSchedule() async {
     final receipt = _receipt;
-    if (!_scopeIsCurrent || _loading || _confirming ||
-        receipt == null || !receipt.scheduleSelectionRequired ||
-        receipt.invoiceStatus != 'paid' || receipt.courses.isEmpty) return;
-    setState(() { _loading = true; _error = null; });
+    if (!_scopeIsCurrent ||
+        _loading ||
+        _confirming ||
+        receipt == null ||
+        !receipt.scheduleSelectionRequired ||
+        receipt.invoiceStatus != 'paid' ||
+        receipt.courses.isEmpty)
+      return;
+    setState(() {
+      _loading = true;
+      _error = null;
+    });
     try {
       final repo = ref.read(registrationRepositoryProvider);
       final groups = await repo.fetchPaidRegistrationGroups(widget.semester.id);
       if (!_scopeIsCurrent) return;
       final ids = receipt.courses.map((c) => c.id).toList(growable: false);
-      final status = await repo.fetchMyRegistrationStatus(widget.semester.id, courseIds: ids);
+      final status = await repo.fetchMyRegistrationStatus(
+        widget.semester.id,
+        courseIds: ids,
+      );
       if (!_scopeIsCurrent) return;
-      if (_registered || _receipt?.scheduleSelectionRequired != true ||
+      if (_registered ||
+          _receipt?.scheduleSelectionRequired != true ||
           _receipt?.invoiceStatus != 'paid') {
         setState(() => _loading = false);
         return;
@@ -730,7 +786,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
         _groupId = null;
         _sectionId = null;
         _liveCapacity = null;
-        _selectedCourseIds..clear()..addAll(ids);
+        _selectedCourseIds
+          ..clear()
+          ..addAll(ids);
         _choosingPaidSchedule = true;
         _loading = false;
       });
@@ -739,8 +797,9 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
       if (!_scopeIsCurrent) return;
       setState(() {
         _loading = false;
-        _error = error is AppException ? error.message :
-          t.ui.registration.registration_details_could_not_be_refreshed;
+        _error = error is AppException
+            ? error.message
+            : t.ui.registration.registration_details_could_not_be_refreshed;
       });
     }
   }
@@ -748,15 +807,31 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
   Future<void> _confirmPaidSchedule() async {
     final group = _groupId;
     final section = _sectionId;
-    if (!_scopeIsCurrent || !_choosingPaidSchedule || _confirming ||
-        _receipt?.scheduleSelectionRequired != true || _receipt?.invoiceStatus != 'paid' ||
-        group == null || section == null || _preview.refreshing || _preview.error != null ||
-        !_capacityAvailable || _timetableConflict || _timetable.isEmpty) return;
-    setState(() { _confirming = true; _error = null; });
+    if (!_scopeIsCurrent ||
+        !_choosingPaidSchedule ||
+        _confirming ||
+        _receipt?.scheduleSelectionRequired != true ||
+        _receipt?.invoiceStatus != 'paid' ||
+        group == null ||
+        section == null ||
+        _preview.refreshing ||
+        _preview.error != null ||
+        !_capacityAvailable ||
+        _timetableConflict ||
+        _timetable.isEmpty)
+      return;
+    setState(() {
+      _confirming = true;
+      _error = null;
+    });
     try {
-      final outcome = await ref.read(registrationRepositoryProvider)
+      final outcome = await ref
+          .read(registrationRepositoryProvider)
           .confirmPaidRegistrationTimetable(
-            semesterId: widget.semester.id, groupId: group, sectionId: section);
+            semesterId: widget.semester.id,
+            groupId: group,
+            sectionId: section,
+          );
       if (!_scopeIsCurrent) return;
       if (outcome == RegistrationConfirmationStatus.registered) {
         setState(() {
@@ -770,8 +845,14 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
       if (!_scopeIsCurrent) return;
       await _reconcileReceipt();
       if (!_scopeIsCurrent || _registered) return;
-      setState(() => _error = error is AppException ? error.message :
-        t.ui.registration.registration_could_not_be_completed_refresh_and_review_your);
+      setState(
+        () => _error = error is AppException
+            ? error.message
+            : t
+                  .ui
+                  .registration
+                  .registration_could_not_be_completed_refresh_and_review_your,
+      );
     } finally {
       if (_scopeIsCurrent) setState(() => _confirming = false);
     }
@@ -779,22 +860,36 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
 
   Widget _buildPaidSchedule(bool isGlass, bool isArabic) {
     final group = _selectedGroup;
-    final ready = !_confirming && !_preview.refreshing && _preview.error == null &&
-        _groupId != null && _sectionId != null && _capacityAvailable &&
-        !_timetableConflict && _timetable.isNotEmpty;
+    final ready =
+        !_confirming &&
+        !_preview.refreshing &&
+        _preview.error == null &&
+        _groupId != null &&
+        _sectionId != null &&
+        _capacityAvailable &&
+        !_timetableConflict &&
+        _timetable.isNotEmpty;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _sectionTitle(t.ui.registration.weekly_timetable, isGlass),
         _line(t.invoices.paid, isGlass, icon: LucideIcons.receipt),
-        for (final course in _receipt?.courses ?? const <TuitionRegistrationCourse>[])
-          _line('${course.code} · ${isArabic ? course.nameAr ?? course.nameEn : course.nameEn}',
-              isGlass, icon: LucideIcons.bookOpen),
+        for (final course
+            in _receipt?.courses ?? const <TuitionRegistrationCourse>[])
+          _line(
+            '${course.code} · ${isArabic ? course.nameAr ?? course.nameEn : course.nameEn}',
+            isGlass,
+            icon: LucideIcons.bookOpen,
+          ),
         const SizedBox(height: AppSpacing.fieldSpacing),
         DropdownButtonFormField<String>(
           initialValue: _groupId,
-          decoration: InputDecoration(labelText: t.ui.schedule_builder.main_group),
-          items: _groups.map((g) => DropdownMenuItem(value: g.id, child: Text(g.name))).toList(),
+          decoration: InputDecoration(
+            labelText: t.ui.schedule_builder.main_group,
+          ),
+          items: _groups
+              .map((g) => DropdownMenuItem(value: g.id, child: Text(g.name)))
+              .toList(),
           onChanged: _confirming ? null : _selectGroup,
         ),
         const SizedBox(height: AppSpacing.fieldSpacing),
@@ -803,18 +898,35 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
           initialValue: _sectionId,
           decoration: InputDecoration(labelText: t.enrollment.section),
           items: (group?.sections ?? const <RegistrationSectionChoice>[])
-              .map((section) => DropdownMenuItem(value: section.id,
-                  child: Text('${section.name} — ${section.availableSeats}'))).toList(),
+              .map(
+                (section) => DropdownMenuItem(
+                  value: section.id,
+                  child: Text('${section.name} — ${section.availableSeats}'),
+                ),
+              )
+              .toList(),
           onChanged: _confirming || group == null ? null : _selectSection,
         ),
         ..._previewFeedback(isGlass),
         if (_timetable.isNotEmpty)
           RegistrationWeeklyPreview(rows: _timetable, isArabic: isArabic)
         else
-          _line(t.ui.registration.no_published_timetable_is_available_for_this_combination_yet,
-              isGlass, icon: LucideIcons.calendarDays),
+          _line(
+            t
+                .ui
+                .registration
+                .no_published_timetable_is_available_for_this_combination_yet,
+            isGlass,
+            icon: LucideIcons.calendarDays,
+          ),
         if (_timetableConflict)
-          _inlineError(t.ui.registration.published_timetable_conflict_registration_is_blocked_contact_academic_affairs, isGlass),
+          _inlineError(
+            t
+                .ui
+                .registration
+                .published_timetable_conflict_registration_is_blocked_contact_academic_affairs,
+            isGlass,
+          ),
         if (_error != null) _inlineError(_error!, isGlass),
         const SizedBox(height: AppSpacing.sectionSpacing),
         FilledButton.icon(
@@ -823,11 +935,13 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
           label: Text(t.ui.registration.submit_registration),
         ),
         OutlinedButton(
-          onPressed: _confirming ? null : () {
-            _capacityDelay?.cancel();
-            _capacitySubscription?.cancel();
-            setState(() => _choosingPaidSchedule = false);
-          },
+          onPressed: _confirming
+              ? null
+              : () {
+                  _capacityDelay?.cancel();
+                  _capacitySubscription?.cancel();
+                  setState(() => _choosingPaidSchedule = false);
+                },
           child: Text(t.shared.back),
         ),
         OutlinedButton(
@@ -873,14 +987,23 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
       children: [
         ...statusSection,
         _sectionTitle(t.ui.registration.choose_courses, isGlass),
-        LayoutBuilder(builder: (context, constraints) {
-          final columns = constraints.maxWidth >= 900 ? 2 : 1;
-          final width = (constraints.maxWidth - (columns - 1) * 12) / columns;
-          return Wrap(spacing: AppSpacing.gridSpacing, runSpacing: 4, children: [
-            for (final course in _courses)
-              SizedBox(width: width, child: _courseCard(course, isGlass, isArabic)),
-          ]);
-        }),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final columns = constraints.maxWidth >= 900 ? 2 : 1;
+            final width = (constraints.maxWidth - (columns - 1) * 12) / columns;
+            return Wrap(
+              spacing: AppSpacing.gridSpacing,
+              runSpacing: 4,
+              children: [
+                for (final course in _courses)
+                  SizedBox(
+                    width: width,
+                    child: _courseCard(course, isGlass, isArabic),
+                  ),
+              ],
+            );
+          },
+        ),
         if (!_courseFirst && _groups.isNotEmpty) ...[
           const SizedBox(height: 14),
           _sectionTitle(
@@ -948,49 +1071,51 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
                 minimum: (status?.minimumCredits ?? '—').toString(),
               ),
               color: _selectedCredits > max
-                  ? Theme.of(context).colorScheme.error : null,
+                  ? Theme.of(context).colorScheme.error
+                  : null,
             ),
           ),
         const SizedBox(height: AppSpacing.fieldSpacing),
         if (!_courseFirst) ...[
-        _sectionTitle(t.ui.registration.live_timetable_preview, isGlass),
-        if (_selectedCourseIds.isEmpty)
-          _line(
-            t.ui.registration.select_courses_to_preview_the_timetable,
-            isGlass,
-            icon: LucideIcons.calendarDays,
-          )
-        else if (_timetable.isEmpty)
-          _line(
-            t
-                .ui
-                .registration
-                .no_published_timetable_is_available_for_this_combination_yet,
-            isGlass,
-            icon: LucideIcons.calendarDays,
-            color: AppColors.gold500,
-          )
-        else
-          RegistrationWeeklyPreview(rows: _timetable, isArabic: isArabic),
-        if (_timetableConflict)
-          _inlineError(
-            t
-                .ui
-                .registration
-                .published_timetable_conflict_registration_is_blocked_contact_academic_affairs,
-            isGlass,
-          ),
+          _sectionTitle(t.ui.registration.live_timetable_preview, isGlass),
+          if (_selectedCourseIds.isEmpty)
+            _line(
+              t.ui.registration.select_courses_to_preview_the_timetable,
+              isGlass,
+              icon: LucideIcons.calendarDays,
+            )
+          else if (_timetable.isEmpty)
+            _line(
+              t
+                  .ui
+                  .registration
+                  .no_published_timetable_is_available_for_this_combination_yet,
+              isGlass,
+              icon: LucideIcons.calendarDays,
+              color: AppColors.gold500,
+            )
+          else
+            RegistrationWeeklyPreview(rows: _timetable, isArabic: isArabic),
+          if (_timetableConflict)
+            _inlineError(
+              t
+                  .ui
+                  .registration
+                  .published_timetable_conflict_registration_is_blocked_contact_academic_affairs,
+              isGlass,
+            ),
         ],
         const SizedBox(height: AppSpacing.sectionSpacing),
         FilledButton.icon(
           onPressed:
               !_validCredits ||
                   _selectedCourseIds.isEmpty ||
-                  (!_courseFirst && (group == null ||
-                  section == null ||
-                  !_capacityAvailable ||
-                  _timetable.isEmpty ||
-                  _timetableConflict))
+                  (!_courseFirst &&
+                      (group == null ||
+                          section == null ||
+                          !_capacityAvailable ||
+                          _timetable.isEmpty ||
+                          _timetableConflict))
               ? null
               : () => setState(() => _reviewing = true),
           icon: const Icon(LucideIcons.clipboardCheck),
@@ -1068,10 +1193,15 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
     final canSubmit =
         _priorityOpen &&
         _validCredits &&
-        (_courseFirst || (group != null && section != null &&
-        _capacityAvailable && !_timetableConflict && _timetable.isNotEmpty)) &&
+        (_courseFirst ||
+            (group != null &&
+                section != null &&
+                _capacityAvailable &&
+                !_timetableConflict &&
+                _timetable.isNotEmpty)) &&
         _selectedCourses.isNotEmpty &&
-        !_confirming && !_selectionLocked;
+        !_confirming &&
+        !_selectionLocked;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -1086,14 +1216,15 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
           isGlass,
           icon: LucideIcons.calendar,
         ),
-        if (!_courseFirst) _line(
-          t.ui.formats.selected_group_section(
-            value1: (group?.name ?? '—').toString(),
-            value2: (section?.name ?? '—').toString(),
+        if (!_courseFirst)
+          _line(
+            t.ui.formats.selected_group_section(
+              value1: (group?.name ?? '—').toString(),
+              value2: (section?.name ?? '—').toString(),
+            ),
+            isGlass,
+            icon: LucideIcons.users,
           ),
-          isGlass,
-          icon: LucideIcons.users,
-        ),
         _line(
           t.ui.formats.allowed_credits(
             minimum: (status?.minimumCredits ?? '—').toString(),
@@ -1103,26 +1234,32 @@ class _RegistrationScreenState extends ConsumerState<_RegistrationEditor> {
           isGlass,
           icon: LucideIcons.bookOpen,
         ),
-        if (!_courseFirst) _line(
-          t.ui.formats.capacity_remaining(
-            value1: (_registeredCount).toString(),
-            value2: (_sectionCapacity).toString(),
-            value3: (_availableSeats).toString(),
+        if (!_courseFirst)
+          _line(
+            t.ui.formats.capacity_remaining(
+              value1: (_registeredCount).toString(),
+              value2: (_sectionCapacity).toString(),
+              value3: (_availableSeats).toString(),
+            ),
+            isGlass,
+            icon: LucideIcons.users,
           ),
-          isGlass,
-          icon: LucideIcons.users,
-        ),
         const SizedBox(height: 12),
         for (final course in _selectedCourses)
           _line(
-            _courseFirst ? '${course.code} · ${isArabic ? (course.nameAr ?? course.name) : course.name} · ${t.ui.formats.credit_hours(value: course.credits.toString())}' : t.ui.formats.course_registration_summary(
-              value1: (course.code).toString(),
-              value2: (isArabic ? (course.nameAr ?? course.name) : course.name)
-                  .toString(),
-              value3: (course.credits).toString(),
-              value4: (group?.name).toString(),
-              value5: (section?.name).toString(),
-            ),
+            _courseFirst
+                ? '${course.code} · ${isArabic ? (course.nameAr ?? course.name) : course.name} · ${t.ui.formats.credit_hours(value: course.credits.toString())}'
+                : t.ui.formats.course_registration_summary(
+                    value1: (course.code).toString(),
+                    value2:
+                        (isArabic
+                                ? (course.nameAr ?? course.name)
+                                : course.name)
+                            .toString(),
+                    value3: (course.credits).toString(),
+                    value4: (group?.name).toString(),
+                    value5: (section?.name).toString(),
+                  ),
             isGlass,
             icon: LucideIcons.bookOpen,
           ),

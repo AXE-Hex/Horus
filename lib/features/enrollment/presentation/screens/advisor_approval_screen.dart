@@ -392,7 +392,11 @@ class _ReviewActionsState extends ConsumerState<_ReviewActions> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: buttons,
                   )
-                : Wrap(spacing: AppSpacing.gridSpacing, runSpacing: AppSpacing.itemSpacing, children: buttons);
+                : Wrap(
+                    spacing: AppSpacing.gridSpacing,
+                    runSpacing: AppSpacing.itemSpacing,
+                    children: buttons,
+                  );
           },
         ),
       ],

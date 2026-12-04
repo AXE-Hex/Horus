@@ -23,12 +23,15 @@ class ProjectSubmissionPanel extends ConsumerStatefulWidget {
   final VoidCallback onChanged;
 
   @override
-  ConsumerState<ProjectSubmissionPanel> createState() => _ProjectSubmissionPanelState();
+  ConsumerState<ProjectSubmissionPanel> createState() =>
+      _ProjectSubmissionPanelState();
 }
 
-class _ProjectSubmissionPanelState extends ConsumerState<ProjectSubmissionPanel> {
+class _ProjectSubmissionPanelState
+    extends ConsumerState<ProjectSubmissionPanel> {
   bool _busy = false;
-  AcademicProjectSubmissionScope get _scope => (identity: widget.identity, teamId: widget.team.id);
+  AcademicProjectSubmissionScope get _scope =>
+      (identity: widget.identity, teamId: widget.team.id);
   bool get _current => mounted && apScopeReady(ref, widget.identity);
 
   Future<void> _run(Future<void> Function() task) async {
@@ -59,40 +62,55 @@ class _ProjectSubmissionPanelState extends ConsumerState<ProjectSubmissionPanel>
     );
     if (result == null || !_current) return;
     await _run(() async {
-      await ref.read(academicProjectRepositoryProvider).submit(widget.team.id, result);
+      await ref
+          .read(academicProjectRepositoryProvider)
+          .submit(widget.team.id, result);
     });
   }
 
   Future<void> _review(ProjectSubmission submission) async {
     if (!_current) return;
-    final result = await showDialog<({Map<String, double> scores, String feedback})>(
-      context: context,
-      useRootNavigator: false,
-      builder: (_) => _ProjectReviewDialog(
-        identity: widget.identity,
-        rubric: widget.project.rubric,
-        submission: submission,
-      ),
-    );
+    final result =
+        await showDialog<({Map<String, double> scores, String feedback})>(
+          context: context,
+          useRootNavigator: false,
+          builder: (_) => _ProjectReviewDialog(
+            identity: widget.identity,
+            rubric: widget.project.rubric,
+            submission: submission,
+          ),
+        );
     if (result == null || !_current) return;
-    await _run(() => ref.read(academicProjectRepositoryProvider)
-        .review(submission.id, result.scores, result.feedback));
+    await _run(
+      () => ref
+          .read(academicProjectRepositoryProvider)
+          .review(submission.id, result.scores, result.feedback),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     final values = ref.watch(academicProjectSubmissionsProvider(_scope));
     final project = widget.project;
-    final canSubmit = widget.team.leaderId == widget.identity.userId &&
+    final canSubmit =
+        widget.team.leaderId == widget.identity.userId &&
         project.lifecycle == 'published' &&
         project.serverNow.isBefore(project.submissionDeadline);
-    final requiredFile = project.deliverables.any((item) => item.kind == 'file' && item.required);
-    final max = project.rubric.fold<double>(0, (sum, item) => sum + item.points);
+    final requiredFile = project.deliverables.any(
+      (item) => item.kind == 'file' && item.required,
+    );
+    final max = project.rubric.fold<double>(
+      0,
+      (sum, item) => sum + item.points,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         const Divider(),
-        Text(apText('submissions'), style: Theme.of(context).textTheme.titleMedium),
+        Text(
+          apText('submissions'),
+          style: Theme.of(context).textTheme.titleMedium,
+        ),
         values.when(
           skipLoadingOnRefresh: true,
           data: (items) => Column(
@@ -100,23 +118,35 @@ class _ProjectSubmissionPanelState extends ConsumerState<ProjectSubmissionPanel>
             children: [
               if (items.isEmpty) Text(apText('no_submissions')),
               if (canSubmit)
-                if (requiredFile) Text(apText('file_not_available'))
-                else FilledButton.icon(
-                  onPressed: _busy ? null : () => _submit(items.firstOrNull),
-                  icon: const Icon(Icons.upload_file),
-                  label: Text(apText(items.isEmpty ? 'submit' : 'submit_revision')),
-                ),
+                if (requiredFile)
+                  Text(apText('file_not_available'))
+                else
+                  FilledButton.icon(
+                    onPressed: _busy ? null : () => _submit(items.firstOrNull),
+                    icon: const Icon(Icons.upload_file),
+                    label: Text(
+                      apText(items.isEmpty ? 'submit' : 'submit_revision'),
+                    ),
+                  ),
               for (final item in items)
                 Card(
                   child: ExpansionTile(
                     title: Text('${apText('version')} ${item.version}'),
                     subtitle: Text(apDate(context, item.submittedAt)),
-                    childrenPadding: const EdgeInsets.all(AppSpacing.cardPadding),
+                    childrenPadding: const EdgeInsets.all(
+                      AppSpacing.cardPadding,
+                    ),
                     children: [
                       for (final answer in item.answers.entries)
                         ListTile(
                           contentPadding: EdgeInsets.zero,
-                          title: Text(project.deliverables.where((d) => d.id == answer.key).firstOrNull?.title ?? answer.key),
+                          title: Text(
+                            project.deliverables
+                                    .where((d) => d.id == answer.key)
+                                    .firstOrNull
+                                    ?.title ??
+                                answer.key,
+                          ),
                           subtitle: SelectableText(answer.value),
                         ),
                       if (item.grade != null)
@@ -133,14 +163,20 @@ class _ProjectSubmissionPanelState extends ConsumerState<ProjectSubmissionPanel>
                 ),
             ],
           ),
-          loading: () => const Padding(padding: EdgeInsets.all(8), child: LinearProgressIndicator()),
-          error: (error, _) => Row(children: [
-            Expanded(child: Text(apError(error))),
-            TextButton(
-              onPressed: () => ref.invalidate(academicProjectSubmissionsProvider(_scope)),
-              child: Text(t.shared.retry),
-            ),
-          ]),
+          loading: () => const Padding(
+            padding: EdgeInsets.all(8),
+            child: LinearProgressIndicator(),
+          ),
+          error: (error, _) => Row(
+            children: [
+              Expanded(child: Text(apError(error))),
+              TextButton(
+                onPressed: () =>
+                    ref.invalidate(academicProjectSubmissionsProvider(_scope)),
+                child: Text(t.shared.retry),
+              ),
+            ],
+          ),
         ),
       ],
     );
@@ -148,12 +184,17 @@ class _ProjectSubmissionPanelState extends ConsumerState<ProjectSubmissionPanel>
 }
 
 class _ProjectAnswersDialog extends ConsumerStatefulWidget {
-  const _ProjectAnswersDialog({required this.identity, required this.deliverables, this.previous});
+  const _ProjectAnswersDialog({
+    required this.identity,
+    required this.deliverables,
+    this.previous,
+  });
   final AuthenticatedUiScope identity;
   final List<ProjectDeliverable> deliverables;
   final ProjectSubmission? previous;
   @override
-  ConsumerState<_ProjectAnswersDialog> createState() => _ProjectAnswersDialogState();
+  ConsumerState<_ProjectAnswersDialog> createState() =>
+      _ProjectAnswersDialogState();
 }
 
 class _ProjectAnswersDialogState extends ConsumerState<_ProjectAnswersDialog> {
@@ -163,21 +204,29 @@ class _ProjectAnswersDialogState extends ConsumerState<_ProjectAnswersDialog> {
   @override
   void initState() {
     super.initState();
-    for (final item in widget.deliverables.where((item) => item.kind != 'file')) {
-      _controllers[item.id] = TextEditingController(text: widget.previous?.answers[item.id]);
+    for (final item in widget.deliverables.where(
+      (item) => item.kind != 'file',
+    )) {
+      _controllers[item.id] = TextEditingController(
+        text: widget.previous?.answers[item.id],
+      );
     }
   }
 
   @override
   void dispose() {
-    for (final controller in _controllers.values) { controller.dispose(); }
+    for (final controller in _controllers.values) {
+      controller.dispose();
+    }
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final identity = ref.watch(authenticatedUiScopeProvider);
-    final ready = ref.watch(authControllerProvider.select((actor) => actor.isReady));
+    final ready = ref.watch(
+      authControllerProvider.select((actor) => actor.isReady),
+    );
     if (identity != widget.identity || !ready) return const SizedBox.shrink();
     return AlertDialog(
       title: Text(apText('submit')),
@@ -186,44 +235,64 @@ class _ProjectAnswersDialogState extends ConsumerState<_ProjectAnswersDialog> {
         child: SingleChildScrollView(
           child: Form(
             key: _form,
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              for (final item in widget.deliverables.where((item) => item.kind != 'file'))
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: TextFormField(
-                    controller: _controllers[item.id],
-                    maxLines: item.kind == 'text' ? 4 : 1,
-                    keyboardType: item.kind == 'link' ? TextInputType.url : TextInputType.multiline,
-                    decoration: InputDecoration(
-                      labelText: item.title,
-                      helperText: apText(item.required ? 'required_field' : 'optional'),
-                      border: const OutlineInputBorder(),
-                    ),
-                    validator: (value) {
-                      final answer = value?.trim() ?? '';
-                      if (answer.isEmpty) return item.required ? apText('required_field') : null;
-                      if (item.kind == 'link') {
-                        final uri = Uri.tryParse(answer);
-                        if (uri == null || uri.scheme != 'https' || uri.host.isEmpty) {
-                          return apText('https_required');
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final item in widget.deliverables.where(
+                  (item) => item.kind != 'file',
+                ))
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: TextFormField(
+                      controller: _controllers[item.id],
+                      maxLines: item.kind == 'text' ? 4 : 1,
+                      keyboardType: item.kind == 'link'
+                          ? TextInputType.url
+                          : TextInputType.multiline,
+                      decoration: InputDecoration(
+                        labelText: item.title,
+                        helperText: apText(
+                          item.required ? 'required_field' : 'optional',
+                        ),
+                        border: const OutlineInputBorder(),
+                      ),
+                      validator: (value) {
+                        final answer = value?.trim() ?? '';
+                        if (answer.isEmpty)
+                          return item.required
+                              ? apText('required_field')
+                              : null;
+                        if (item.kind == 'link') {
+                          final uri = Uri.tryParse(answer);
+                          if (uri == null ||
+                              uri.scheme != 'https' ||
+                              uri.host.isEmpty) {
+                            return apText('https_required');
+                          }
                         }
-                      }
-                      return null;
-                    },
+                        return null;
+                      },
+                    ),
                   ),
-                ),
-            ]),
+              ],
+            ),
           ),
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: Text(t.common.cancel)),
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(t.common.cancel),
+        ),
         FilledButton(
           onPressed: () {
-            if (!_form.currentState!.validate() || !apScopeReady(ref, widget.identity)) return;
+            if (!_form.currentState!.validate() ||
+                !apScopeReady(ref, widget.identity))
+              return;
             Navigator.pop(context, <String, String>{
               for (final entry in _controllers.entries)
-                if (entry.value.text.trim().isNotEmpty) entry.key: entry.value.text.trim(),
+                if (entry.value.text.trim().isNotEmpty)
+                  entry.key: entry.value.text.trim(),
             });
           },
           child: Text(t.common.confirm),
@@ -234,12 +303,17 @@ class _ProjectAnswersDialogState extends ConsumerState<_ProjectAnswersDialog> {
 }
 
 class _ProjectReviewDialog extends ConsumerStatefulWidget {
-  const _ProjectReviewDialog({required this.identity, required this.rubric, required this.submission});
+  const _ProjectReviewDialog({
+    required this.identity,
+    required this.rubric,
+    required this.submission,
+  });
   final AuthenticatedUiScope identity;
   final List<ProjectRubricItem> rubric;
   final ProjectSubmission submission;
   @override
-  ConsumerState<_ProjectReviewDialog> createState() => _ProjectReviewDialogState();
+  ConsumerState<_ProjectReviewDialog> createState() =>
+      _ProjectReviewDialogState();
 }
 
 class _ProjectReviewDialogState extends ConsumerState<_ProjectReviewDialog> {
@@ -251,20 +325,26 @@ class _ProjectReviewDialogState extends ConsumerState<_ProjectReviewDialog> {
   void initState() {
     super.initState();
     _feedback = TextEditingController(text: widget.submission.feedback);
-    for (final item in widget.rubric) { _scores[item.id] = TextEditingController(); }
+    for (final item in widget.rubric) {
+      _scores[item.id] = TextEditingController();
+    }
   }
 
   @override
   void dispose() {
     _feedback.dispose();
-    for (final controller in _scores.values) { controller.dispose(); }
+    for (final controller in _scores.values) {
+      controller.dispose();
+    }
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     final identity = ref.watch(authenticatedUiScopeProvider);
-    final ready = ref.watch(authControllerProvider.select((actor) => actor.isReady));
+    final ready = ref.watch(
+      authControllerProvider.select((actor) => actor.isReady),
+    );
     if (identity != widget.identity || !ready) return const SizedBox.shrink();
     return AlertDialog(
       title: Text(apText('review')),
@@ -273,45 +353,60 @@ class _ProjectReviewDialogState extends ConsumerState<_ProjectReviewDialog> {
         child: SingleChildScrollView(
           child: Form(
             key: _form,
-            child: Column(mainAxisSize: MainAxisSize.min, children: [
-              for (final item in widget.rubric)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: TextFormField(
-                    controller: _scores[item.id],
-                    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                    decoration: InputDecoration(
-                      labelText: item.title,
-                      helperText: '0–${item.points}',
-                      border: const OutlineInputBorder(),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final item in widget.rubric)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 12),
+                    child: TextFormField(
+                      controller: _scores[item.id],
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      decoration: InputDecoration(
+                        labelText: item.title,
+                        helperText: '0–${item.points}',
+                        border: const OutlineInputBorder(),
+                      ),
+                      validator: (value) {
+                        final score = double.tryParse(value ?? '');
+                        return score == null ||
+                                !score.isFinite ||
+                                score < 0 ||
+                                score > item.points
+                            ? apText('invalid_score')
+                            : null;
+                      },
                     ),
-                    validator: (value) {
-                      final score = double.tryParse(value ?? '');
-                      return score == null || !score.isFinite || score < 0 || score > item.points
-                          ? apText('invalid_score') : null;
-                    },
+                  ),
+                TextFormField(
+                  controller: _feedback,
+                  maxLines: 5,
+                  decoration: InputDecoration(
+                    labelText: apText('feedback'),
+                    border: const OutlineInputBorder(),
                   ),
                 ),
-              TextFormField(
-                controller: _feedback,
-                maxLines: 5,
-                decoration: InputDecoration(
-                  labelText: apText('feedback'),
-                  border: const OutlineInputBorder(),
-                ),
-              ),
-            ]),
+              ],
+            ),
           ),
         ),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: Text(t.common.cancel)),
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(t.common.cancel),
+        ),
         FilledButton(
           onPressed: () {
-            if (!_form.currentState!.validate() || !apScopeReady(ref, widget.identity)) return;
+            if (!_form.currentState!.validate() ||
+                !apScopeReady(ref, widget.identity))
+              return;
             Navigator.pop(context, (
               scores: <String, double>{
-                for (final entry in _scores.entries) entry.key: double.parse(entry.value.text),
+                for (final entry in _scores.entries)
+                  entry.key: double.parse(entry.value.text),
               },
               feedback: _feedback.text.trim(),
             ));

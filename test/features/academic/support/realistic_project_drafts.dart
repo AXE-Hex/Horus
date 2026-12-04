@@ -41,10 +41,9 @@ List<ProjectDraft> realisticProjectDrafts({
           kind: 'file',
           required: true,
           fileConstraints: ProjectFileConstraints(
-            allowedExtensions: RegExp(r'\(([^()]*)\)$')
-                .firstMatch(files[i])!
-                .group(1)!
-                .split('/'),
+            allowedExtensions: RegExp(
+              r'\(([^()]*)\)$',
+            ).firstMatch(files[i])!.group(1)!.split('/'),
             maxBytes: files[i].contains('MP4') || files[i].contains('ZIP')
                 ? 50 * 1024 * 1024
                 : 15 * 1024 * 1024,
@@ -86,7 +85,8 @@ List<ProjectDraft> realisticProjectDrafts({
       days: 21,
       scope: ProjectTeamScope.sameSection,
       level: 2,
-      requirements: 'Design a normalized relational database with synthetic student records. Deliver ERD, migrations, indexes, transactions, 15 queries and positive and negative integrity tests.',
+      requirements:
+          'Design a normalized relational database with synthetic student records. Deliver ERD, migrations, indexes, transactions, 15 queries and positive and negative integrity tests.',
       files: const [
         'Technical report (PDF)',
         'Defense (PPTX)',
@@ -110,7 +110,8 @@ List<ProjectDraft> realisticProjectDrafts({
       days: 14,
       scope: ProjectTeamScope.sameSection,
       level: 1,
-      requirements: 'Implement add, edit, delete, search, stable priority ordering and persistent storage. Include invalid input handling, build instructions and boundary tests.',
+      requirements:
+          'Implement add, edit, delete, search, stable priority ordering and persistent storage. Include invalid input handling, build instructions and boundary tests.',
       files: const [
         'Source and build instructions (ZIP)',
         'Design report (PDF)',
@@ -133,7 +134,8 @@ List<ProjectDraft> realisticProjectDrafts({
       days: 28,
       scope: ProjectTeamScope.sameGroup,
       level: 2,
-      requirements: 'Simulate three buildings in a closed lab. Provide IP plan, VLAN segmentation, routing, access rules, failover and permitted and denied connectivity tests.',
+      requirements:
+          'Simulate three buildings in a closed lab. Provide IP plan, VLAN segmentation, routing, access rules, failover and permitted and denied connectivity tests.',
       files: const [
         'Topology (PKT)',
         'Network diagram (PDF)',
@@ -156,7 +158,8 @@ List<ProjectDraft> realisticProjectDrafts({
       days: 56,
       scope: ProjectTeamScope.sameSpecialization,
       level: 3,
-      requirements: 'Build a lab-only evidence management workspace with synthetic authorized evidence, hashes, custody records, timeline, role boundaries and reproducible findings.',
+      requirements:
+          'Build a lab-only evidence management workspace with synthetic authorized evidence, hashes, custody records, timeline, role boundaries and reproducible findings.',
       files: const [
         'Technical report (PDF)',
         'Defense (PPTX)',
@@ -181,7 +184,8 @@ List<ProjectDraft> realisticProjectDrafts({
       days: 56,
       scope: ProjectTeamScope.sameSpecialization,
       level: 3,
-      requirements: 'Use authorized public or synthetic telemetry. Document provenance, separate training and test data, compare baselines, and report precision, recall, false alarms and runtime.',
+      requirements:
+          'Use authorized public or synthetic telemetry. Document provenance, separate training and test data, compare baselines, and report precision, recall, false alarms and runtime.',
       files: const [
         'Dataset manifest (ZIP)',
         'Notebook (IPYNB)',
@@ -205,7 +209,8 @@ List<ProjectDraft> realisticProjectDrafts({
       days: 168,
       scope: ProjectTeamScope.sameSpecialization,
       level: 4,
-      requirements: 'Develop a SOC case management prototype using synthetic incidents. Include scoped users, case workflow, evidence audit trails, threat modeling, API documentation and acceptance tests.',
+      requirements:
+          'Develop a SOC case management prototype using synthetic incidents. Include scoped users, case workflow, evidence audit trails, threat modeling, API documentation and acceptance tests.',
       files: const [
         'Thesis (PDF)',
         'Defense (PPTX)',
@@ -231,7 +236,8 @@ List<ProjectDraft> realisticProjectDrafts({
       days: 168,
       scope: ProjectTeamScope.sameCollege,
       level: 4,
-      requirements: 'Prototype synthetic academic workflows using least privilege, responsive layout, localization, audit trails and recovery. Verify role isolation and accessibility across device widths.',
+      requirements:
+          'Prototype synthetic academic workflows using least privilege, responsive layout, localization, audit trails and recovery. Verify role isolation and accessibility across device widths.',
       files: const [
         'Thesis (PDF)',
         'Defense (PPTX)',
@@ -257,7 +263,8 @@ List<ProjectDraft> realisticProjectDrafts({
       days: 42,
       scope: ProjectTeamScope.sameCollege,
       level: 1,
-      requirements: 'Analyze synthetic resource consumption, document assumptions, compare three alternatives, estimate costs and impact, and propose measurable improvements.',
+      requirements:
+          'Analyze synthetic resource consumption, document assumptions, compare three alternatives, estimate costs and impact, and propose measurable improvements.',
       files: const [
         'Research report (PDF)',
         'Workbook (XLSX)',
@@ -280,7 +287,8 @@ List<ProjectDraft> realisticProjectDrafts({
       days: 28,
       scope: ProjectTeamScope.sameCollege,
       level: 2,
-      requirements: 'Validate a campus problem using consented or synthetic feedback, compare alternatives, prototype a solution, evaluate usability and identify constraints.',
+      requirements:
+          'Validate a campus problem using consented or synthetic feedback, compare alternatives, prototype a solution, evaluate usability and identify constraints.',
       files: const [
         'Proposal (DOCX/PDF)',
         'Prototype (ZIP)',

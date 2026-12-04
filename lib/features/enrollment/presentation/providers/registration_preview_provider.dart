@@ -107,7 +107,8 @@ class RegistrationPreviewController extends Notifier<RegistrationPreviewState> {
   }) {
     // A previously failed preview needs a full retry; a window event must
     // never clear a timetable error without verifying that timetable.
-    final statusOnly = !reconcileTimetable &&
+    final statusOnly =
+        !reconcileTimetable &&
         _timetableSelection == selection &&
         state.error == null &&
         !state.refreshing;
@@ -118,7 +119,10 @@ class RegistrationPreviewController extends Notifier<RegistrationPreviewState> {
     );
   }
 
-  int _begin(RegistrationPreviewSelection selection, {bool background = false}) {
+  int _begin(
+    RegistrationPreviewSelection selection, {
+    bool background = false,
+  }) {
     _debounce?.cancel();
     final timetable = _timetableSelection == selection
         ? state.timetable

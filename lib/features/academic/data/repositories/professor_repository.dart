@@ -205,17 +205,19 @@ class ProfessorRepository extends BaseRepository {
       if (courseId != null) request = request.eq('course_id', courseId);
 
       final rows = await request;
-      return List.unmodifiable(rows.map((row) {
-        final profile = row['profiles'];
-        return TeachingAssistant(
-          id: row['id'].toString(),
-          profileId: profile['id'] as String?,
-          courseId: row['course_id'] as String?,
-          name: profile['full_name'],
-          email: '',
-          role: row['ta_role'] ?? 'TA',
-        );
-      }));
+      return List.unmodifiable(
+        rows.map((row) {
+          final profile = row['profiles'];
+          return TeachingAssistant(
+            id: row['id'].toString(),
+            profileId: profile['id'] as String?,
+            courseId: row['course_id'] as String?,
+            name: profile['full_name'],
+            email: '',
+            role: row['ta_role'] ?? 'TA',
+          );
+        }),
+      );
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }

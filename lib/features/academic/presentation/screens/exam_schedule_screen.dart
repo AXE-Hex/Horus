@@ -201,7 +201,9 @@ class ExamScheduleScreen extends HookConsumerWidget {
                         );
                       },
                     ),
-                  const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sectionSpacing)),
+                  const SliverToBoxAdapter(
+                    child: SizedBox(height: AppSpacing.sectionSpacing),
+                  ),
                 ],
               );
             },

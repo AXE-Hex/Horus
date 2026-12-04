@@ -195,7 +195,11 @@ class _RecordedSubjectDetail extends StatelessWidget {
             )
           : Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [summary, const SizedBox(height: AppSpacing.sectionSpacing), breakdown],
+              children: [
+                summary,
+                const SizedBox(height: AppSpacing.sectionSpacing),
+                breakdown,
+              ],
             ),
     );
   }

@@ -172,9 +172,11 @@ bool canAccessRouteForState(String path, AuthState authState) {
   }
   if (path == '/specialization-projects') {
     final profile = authState.profile!;
-    final manager = profile.roles.any(
-      (role) => role == UserRole.dean || role == UserRole.departmentHead,
-    ) && authState.hasPermission(RolePermission.manageCourses);
+    final manager =
+        profile.roles.any(
+          (role) => role == UserRole.dean || role == UserRole.departmentHead,
+        ) &&
+        authState.hasPermission(RolePermission.manageCourses);
     return authState.hasPermission(RolePermission.viewProfile) &&
         (manager ||
             (profile.roles.any(_departmentProjectReaderRoles.contains) &&

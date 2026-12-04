@@ -84,7 +84,6 @@ void main() {
     }
   });
 
-
   test(
     'post media object path binds upload to user and normalized extension',
     () {

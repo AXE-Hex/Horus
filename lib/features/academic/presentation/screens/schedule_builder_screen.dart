@@ -27,8 +27,8 @@ class ScheduleBuilderScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final actor = ref.watch(authControllerProvider);
     final scope = ref.watch(authenticatedUiScopeProvider);
-    final authorized = actor.isReady &&
-        actor.hasPermission(RolePermission.manageSchedules);
+    final authorized =
+        actor.isReady && actor.hasPermission(RolePermission.manageSchedules);
     final pending = actor.isLoading;
     return Stack(
       fit: StackFit.expand,
@@ -54,7 +54,12 @@ class ScheduleBuilderScreen extends ConsumerWidget {
                   child: Center(
                     child: pending
                         ? const CircularProgressIndicator()
-                        : Text(t.ui.schedule_builder.schedule_builder_could_not_be_loaded),
+                        : Text(
+                            t
+                                .ui
+                                .schedule_builder
+                                .schedule_builder_could_not_be_loaded,
+                          ),
                   ),
                 ),
               ],

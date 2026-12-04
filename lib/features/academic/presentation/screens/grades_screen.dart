@@ -159,7 +159,9 @@ class GradesScreen extends HookConsumerWidget {
                   child: _GradeCard(grade: current[index]),
                 ),
               ),
-              const SliverToBoxAdapter(child: SizedBox(height: AppSpacing.sectionSpacing)),
+              const SliverToBoxAdapter(
+                child: SizedBox(height: AppSpacing.sectionSpacing),
+              ),
             ],
           );
         },

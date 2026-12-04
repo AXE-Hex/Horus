@@ -66,27 +66,30 @@ void main() {
     expect(tracker.takeDestination(permissionsOnly), isNull);
   });
 
-  test('role redirect never survives sign-out or bypasses a blocked account', () {
-    final tracker = RoleChangeRedirect();
-    final student = _authenticatedState(permissions: {'profiles.read'});
-    final dean = _authenticatedState(
-      roles: const [UserRole.dean],
-      permissions: {'profiles.read'},
-    );
-    tracker.observe(student);
-    tracker.observe(dean);
-    final banned = _authenticatedState(
-      roles: const [UserRole.dean],
-      permissions: {'profiles.read'},
-      banned: true,
-    );
-    tracker.observe(banned);
-    expect(tracker.takeDestination(banned), isNull);
-    expect(redirectForAuthState('/feed', banned), '/access-pending');
-    tracker.observe(AuthState());
-    tracker.observe(dean);
-    expect(tracker.takeDestination(dean), isNull);
-  });
+  test(
+    'role redirect never survives sign-out or bypasses a blocked account',
+    () {
+      final tracker = RoleChangeRedirect();
+      final student = _authenticatedState(permissions: {'profiles.read'});
+      final dean = _authenticatedState(
+        roles: const [UserRole.dean],
+        permissions: {'profiles.read'},
+      );
+      tracker.observe(student);
+      tracker.observe(dean);
+      final banned = _authenticatedState(
+        roles: const [UserRole.dean],
+        permissions: {'profiles.read'},
+        banned: true,
+      );
+      tracker.observe(banned);
+      expect(tracker.takeDestination(banned), isNull);
+      expect(redirectForAuthState('/feed', banned), '/access-pending');
+      tracker.observe(AuthState());
+      tracker.observe(dean);
+      expect(tracker.takeDestination(dean), isNull);
+    },
+  );
 
   test('Guest accounts stay on public routes and the access gateway', () {
     final guest = _authenticatedState(

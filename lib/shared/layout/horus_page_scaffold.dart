@@ -36,7 +36,9 @@ class HorusPageScaffold extends StatelessWidget {
             child: applyPagePadding
                 ? Padding(
                     padding: AppSpacing.pagePaddingFor(
-                      constraints.maxWidth.clamp(0.0, maxContentWidth).toDouble(),
+                      constraints.maxWidth
+                          .clamp(0.0, maxContentWidth)
+                          .toDouble(),
                     ),
                     child: body,
                   )
