@@ -453,6 +453,20 @@ class AcademicRepository extends BaseRepository {
         );
       }
     }
+    final references = response['personal_reference'];
+    if (references is List) {
+      for (final raw in references) {
+        if (raw is! Map<String, dynamic> ||
+            raw['semester_id'] != semesterId) {
+          continue;
+        }
+        final reference = StudentScheduleRecord.fromPersonalReference(
+          raw,
+          verifiedStaffViewerId: profileId,
+        );
+        if (reference != null) result.add(reference);
+      }
+    }
     return result;
   }
 
