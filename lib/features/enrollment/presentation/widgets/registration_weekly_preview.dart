@@ -72,6 +72,12 @@ class RegistrationWeeklyPreview extends StatelessWidget {
         (isArabic ? course['name_ar'] ?? course['name_en'] : course['name_en'])
             ?.toString() ??
         '';
+    final activity = scheduleActivityLabel(kind);
+    final title = courseName.trim().isEmpty ? activity : courseName;
+    final activityDetails = [
+      if (course['code'] case final String code when code.isNotEmpty) code,
+      if (title != activity) activity,
+    ].join(' · ');
     final actualProfessor = professor['full_name'];
     final actualAssistant = assistant['full_name'];
     final room = [
@@ -124,16 +130,12 @@ class RegistrationWeeklyPreview extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 6),
-              Text(courseName, style: Theme.of(context).textTheme.titleSmall),
-              Text(
-                [
-                  if (course['code'] case final String code
-                      when code.isNotEmpty)
-                    code,
-                  scheduleActivityLabel(kind),
-                ].join(' · '),
-                style: TextStyle(color: colors.onSurfaceVariant),
-              ),
+              Text(title, style: Theme.of(context).textTheme.titleSmall),
+              if (activityDetails.isNotEmpty)
+                Text(
+                  activityDetails,
+                  style: TextStyle(color: colors.onSurfaceVariant),
+                ),
               for (final detail in details)
                 Padding(
                   padding: const EdgeInsets.only(top: 4),

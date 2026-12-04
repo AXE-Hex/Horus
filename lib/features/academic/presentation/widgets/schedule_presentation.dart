@@ -19,34 +19,38 @@ class ScheduleSupervisionBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = HorusSemanticColors.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-        vertical: AppSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: colors.infoContainer,
-        borderRadius: BorderRadius.circular(AppRadius.xs),
-        border: Border.all(color: colors.info),
-      ),
-      child: Wrap(
-        spacing: AppSpacing.xs,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          ExcludeSemantics(
-            child: Icon(
+    final label = t.schedule.supervision;
+    return Semantics(
+      container: true,
+      excludeSemantics: true,
+      label: label,
+      child: Container(
+        padding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.sm,
+          vertical: AppSpacing.xs,
+        ),
+        decoration: BoxDecoration(
+          color: colors.infoContainer,
+          borderRadius: BorderRadius.circular(AppRadius.xs),
+          border: Border.all(color: colors.info),
+        ),
+        child: Wrap(
+          spacing: AppSpacing.xs,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Icon(
               Icons.visibility_outlined,
               size: 16,
               color: colors.onInfoContainer,
             ),
-          ),
-          Text(
-            t.schedule.supervision,
-            style: Theme.of(
-              context,
-            ).textTheme.labelMedium?.copyWith(color: colors.onInfoContainer),
-          ),
-        ],
+            Text(
+              label,
+              style: Theme.of(
+                context,
+              ).textTheme.labelMedium?.copyWith(color: colors.onInfoContainer),
+            ),
+          ],
+        ),
       ),
     );
   }

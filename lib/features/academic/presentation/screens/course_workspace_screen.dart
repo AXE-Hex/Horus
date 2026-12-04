@@ -745,30 +745,23 @@ class _CourseSchedule extends ConsumerWidget {
                     title: Text(
                       '${scheduleDayLabel(item.day.name)} · ${_formatTime(context, item.startTime)}–${_formatTime(context, item.endTime)}',
                     ),
-                    subtitle: item.isSupervision
-                        ? Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const SizedBox(height: AppSpacing.xs),
-                              Wrap(
-                                spacing: AppSpacing.sm,
-                                runSpacing: AppSpacing.xs,
-                                crossAxisAlignment: WrapCrossAlignment.center,
-                                children: [
-                                  Text(
-                                    timetableSessionTypeLabel(
-                                      item.scheduleType,
-                                    ),
-                                  ),
-                                  const ScheduleSupervisionBadge(),
-                                ],
-                              ),
-                              if (details.isNotEmpty) Text(details),
-                            ],
-                          )
-                        : details.isEmpty
-                        ? null
-                        : Text(details),
+                    subtitle: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const SizedBox(height: AppSpacing.xs),
+                        Wrap(
+                          spacing: AppSpacing.sm,
+                          runSpacing: AppSpacing.xs,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(timetableSessionTypeLabel(item.scheduleType)),
+                            if (item.isSupervision)
+                              const ScheduleSupervisionBadge(),
+                          ],
+                        ),
+                        if (details.isNotEmpty) Text(details),
+                      ],
+                    ),
                   ),
                 );
               },

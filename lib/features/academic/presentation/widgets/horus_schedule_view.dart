@@ -101,8 +101,7 @@ class _HorusScheduleViewState extends State<HorusScheduleView> {
                   key: const ValueKey('schedule-personal-teaching'),
                   selected: !_showSupervision,
                   label: Text(t.schedule.title),
-                  onSelected: (_) =>
-                      setState(() => _showSupervision = false),
+                  onSelected: (_) => setState(() => _showSupervision = false),
                 ),
                 ChoiceChip(
                   key: const ValueKey('schedule-personal-supervision'),
@@ -110,8 +109,7 @@ class _HorusScheduleViewState extends State<HorusScheduleView> {
                   label: Text(
                     '${t.schedule.supervision} (${widget.meetings.where((meeting) => meeting.isSupervision).length})',
                   ),
-                  onSelected: (_) =>
-                      setState(() => _showSupervision = true),
+                  onSelected: (_) => setState(() => _showSupervision = true),
                 ),
               ],
             ),
@@ -182,7 +180,9 @@ class _HorusScheduleViewState extends State<HorusScheduleView> {
             );
           },
         ),
-        if (_visibleMeetings.any((slot) => slot.day == ScheduleDay.unknown)) ...[
+        if (_visibleMeetings.any(
+          (slot) => slot.day == ScheduleDay.unknown,
+        )) ...[
           const SizedBox(height: AppSpacing.fieldSpacing),
           for (final slot in _visibleMeetings.where(
             (slot) => slot.day == ScheduleDay.unknown,

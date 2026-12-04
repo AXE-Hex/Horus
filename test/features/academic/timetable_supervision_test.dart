@@ -8,46 +8,48 @@ import 'package:horus/features/academic/presentation/widgets/horus_schedule_view
 import 'package:horus/features/academic/presentation/widgets/schedule_presentation.dart';
 
 void main() {
-  test('personal reference entries require the verified owner and cannot open a course', () {
-    final row = <String, dynamic>{
-      'id': 'reference-1',
-      'display_kind': 'printed_lecture',
-      'actual_instructor_id': 'owner',
-      'actual_instructor_name': 'Assigned professor',
-      'day': 'saturday',
-      'start_time': '12:45:00',
-      'end_time': '14:15:00',
-      'course_name_en': 'Cryptography (Printed timetable)',
-      'course_name_ar': 'التشفير (الجدول الورقي)',
-      'section_name': 'GA Cyber',
-      'building': 'A',
-      'room': '201',
-    };
-    expect(
-      StudentScheduleRecord.fromPersonalReference(
+  test(
+    'personal reference entries require the verified owner and cannot open a course',
+    () {
+      final row = <String, dynamic>{
+        'id': 'reference-1',
+        'display_kind': 'printed_lecture',
+        'actual_instructor_id': 'owner',
+        'actual_instructor_name': 'Assigned professor',
+        'day': 'saturday',
+        'start_time': '12:45:00',
+        'end_time': '14:15:00',
+        'course_name_en': 'Cryptography (Printed timetable)',
+        'course_name_ar': 'التشفير (الجدول الورقي)',
+        'section_name': 'GA Cyber',
+        'building': 'A',
+        'room': '201',
+      };
+      expect(
+        StudentScheduleRecord.fromPersonalReference(
+          row,
+          verifiedStaffViewerId: 'different-user',
+        ),
+        isNull,
+      );
+      final lecture = StudentScheduleRecord.fromPersonalReference(
         row,
-        verifiedStaffViewerId: 'different-user',
-      ),
-      isNull,
-    );
-    final lecture = StudentScheduleRecord.fromPersonalReference(
-      row,
-      verifiedStaffViewerId: 'owner',
-    )!;
-    expect(lecture.isPersonalReference, isTrue);
-    expect(lecture.canOpenCourse, isFalse);
-    expect(lecture.courseId, isEmpty);
-    expect(lecture.isSupervision, isFalse);
-    expect(lecture.actualInstructorName, 'Assigned professor');
-    final hours = StudentScheduleRecord.fromPersonalReference(
-      {...row, 'display_kind': 'office_hours'},
-      verifiedStaffViewerId: 'owner',
-    )!;
-    expect(hours.isOfficeHours, isTrue);
-    expect(hours.canOpenCourse, isFalse);
-    expect(hours.isSupervision, isFalse);
-  });
-
+        verifiedStaffViewerId: 'owner',
+      )!;
+      expect(lecture.isPersonalReference, isTrue);
+      expect(lecture.canOpenCourse, isFalse);
+      expect(lecture.courseId, isEmpty);
+      expect(lecture.isSupervision, isFalse);
+      expect(lecture.actualInstructorName, 'Assigned professor');
+      final hours = StudentScheduleRecord.fromPersonalReference({
+        ...row,
+        'display_kind': 'office_hours',
+      }, verifiedStaffViewerId: 'owner')!;
+      expect(hours.isOfficeHours, isTrue);
+      expect(hours.canOpenCourse, isFalse);
+      expect(hours.isSupervision, isFalse);
+    },
+  );
 
   test('session instructor never falls back to course owner or supervisor', () {
     final row = <String, dynamic>{
@@ -99,7 +101,6 @@ void main() {
     }
   });
 
-
   test('raw designation is never a viewer authorization', () {
     final row = {
       'id': 'practical',
@@ -130,10 +131,10 @@ void main() {
       isTrue,
     );
     expect(
-      StudentScheduleRecord.fromJson(
-        {...row, 'relation': 'teaching'},
-        verifiedStaffViewerId: 'assigned-professor',
-      ).isSupervision,
+      StudentScheduleRecord.fromJson({
+        ...row,
+        'relation': 'teaching',
+      }, verifiedStaffViewerId: 'assigned-professor').isSupervision,
       isFalse,
     );
   });

@@ -203,8 +203,9 @@ class AcademicRepository extends BaseRepository {
         if (record.isSupervision) record.id: record,
     };
     return rows
-        .map((row) =>
-            supervised[row['id']] ?? StudentScheduleRecord.fromJson(row))
+        .map(
+          (row) => supervised[row['id']] ?? StudentScheduleRecord.fromJson(row),
+        )
         .toList(growable: false);
   }
 
@@ -425,8 +426,7 @@ class AcademicRepository extends BaseRepository {
         if (raw is! Map<String, dynamic> || raw['relation'] != relation) {
           continue;
         }
-        if (relation == 'supervision' &&
-            raw['supervisor_id'] != profileId) {
+        if (relation == 'supervision' && raw['supervisor_id'] != profileId) {
           continue;
         }
         if (relation == 'teaching' &&
@@ -456,8 +456,7 @@ class AcademicRepository extends BaseRepository {
     final references = response['personal_reference'];
     if (references is List) {
       for (final raw in references) {
-        if (raw is! Map<String, dynamic> ||
-            raw['semester_id'] != semesterId) {
+        if (raw is! Map<String, dynamic> || raw['semester_id'] != semesterId) {
           continue;
         }
         final reference = StudentScheduleRecord.fromPersonalReference(
