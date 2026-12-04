@@ -143,9 +143,9 @@ void main() {
         await tester.pumpAndSettle();
 
         void verify() {
-          expect(find.text(type.value), findsNWidgets(2));
+          expect(find.text(type.value), findsOneWidget);
           expect(find.text('إشراف'), findsOneWidget);
-          expect(find.bySemanticsLabel(RegExp('إشراف')), findsOneWidget);
+          expect(find.bySemanticsLabel('إشراف'), findsOneWidget);
           final badge = find.byType(ScheduleSupervisionBadge);
           expect(Directionality.of(tester.element(badge)), TextDirection.rtl);
           expect(Theme.of(tester.element(badge)).brightness, Brightness.dark);
@@ -168,12 +168,24 @@ void main() {
           expect(tester.takeException(), isNull);
         }
 
+        expect(find.text(type.value), findsOneWidget);
+        expect(find.byType(ScheduleSupervisionBadge), findsNothing);
+        await tester.tap(
+          find.byKey(const ValueKey('schedule-personal-supervision')),
+        );
+        await tester.pumpAndSettle();
         verify();
         await tester.tap(
           find.byKey(const ValueKey('schedule-week-cards-true')),
         );
         await tester.pumpAndSettle();
         verify();
+        await tester.tap(
+          find.byKey(const ValueKey('schedule-personal-teaching')),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(type.value), findsOneWidget);
+        expect(find.byType(ScheduleSupervisionBadge), findsNothing);
         semantics.dispose();
       },
     );

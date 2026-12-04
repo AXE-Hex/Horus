@@ -26,7 +26,24 @@ class HorusScheduleView extends StatefulWidget {
 
 class _HorusScheduleViewState extends State<HorusScheduleView> {
   bool _weekCards = false;
+  bool _showSupervision = false;
   Timer? _clock;
+
+  bool get _hasSupervision =>
+      widget.meetings.any((meeting) => meeting.isSupervision);
+
+  List<StudentScheduleRecord> get _visibleMeetings => widget.meetings
+      .where((meeting) => meeting.isSupervision == _showSupervision)
+      .toList(growable: false);
+
+  @override
+  void didUpdateWidget(covariant HorusScheduleView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // A new authorized schedule must default to physical teaching again.
+    if (!identical(oldWidget.meetings, widget.meetings) || !_hasSupervision) {
+      _showSupervision = false;
+    }
+  }
 
   @override
   void initState() {
@@ -56,7 +73,7 @@ class _HorusScheduleViewState extends State<HorusScheduleView> {
   }
 
   List<StudentScheduleRecord> _onDay(DateTime date) =>
-      widget.meetings
+      _visibleMeetings
           .where((slot) => slot.day.index + 1 == date.weekday)
           .toList()
         ..sort((a, b) {
@@ -73,6 +90,34 @@ class _HorusScheduleViewState extends State<HorusScheduleView> {
     return ListView(
       padding: const EdgeInsets.all(AppSpacing.xl),
       children: [
+        if (_hasSupervision) ...[
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Wrap(
+              spacing: AppSpacing.sm,
+              runSpacing: AppSpacing.xs,
+              children: [
+                ChoiceChip(
+                  key: const ValueKey('schedule-personal-teaching'),
+                  selected: !_showSupervision,
+                  label: Text(t.schedule.title),
+                  onSelected: (_) =>
+                      setState(() => _showSupervision = false),
+                ),
+                ChoiceChip(
+                  key: const ValueKey('schedule-personal-supervision'),
+                  selected: _showSupervision,
+                  label: Text(
+                    '${t.schedule.supervision} (${widget.meetings.where((meeting) => meeting.isSupervision).length})',
+                  ),
+                  onSelected: (_) =>
+                      setState(() => _showSupervision = true),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+        ],
         _WeeklyPresentationSwitcher(
           cards: _weekCards,
           onChanged: (cards) => setState(() => _weekCards = cards),
@@ -137,9 +182,9 @@ class _HorusScheduleViewState extends State<HorusScheduleView> {
             );
           },
         ),
-        if (widget.meetings.any((slot) => slot.day == ScheduleDay.unknown)) ...[
+        if (_visibleMeetings.any((slot) => slot.day == ScheduleDay.unknown)) ...[
           const SizedBox(height: AppSpacing.fieldSpacing),
-          for (final slot in widget.meetings.where(
+          for (final slot in _visibleMeetings.where(
             (slot) => slot.day == ScheduleDay.unknown,
           ))
             _ScheduleMeetingCard(

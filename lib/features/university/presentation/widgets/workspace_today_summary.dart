@@ -73,7 +73,8 @@ class _WorkspaceTodaySummaryState extends ConsumerState<WorkspaceTodaySummary> {
         final currentMinute = now.hour * 60 + now.minute;
         final remaining = meetings.where((meeting) {
           final end = _minutes(meeting.endTime);
-          return meeting.day != ScheduleDay.unknown &&
+          return !meeting.isSupervision &&
+              meeting.day != ScheduleDay.unknown &&
               meeting.day.index + 1 == now.weekday &&
               end != null &&
               end > currentMinute &&
@@ -119,10 +120,8 @@ class _WorkspaceTodaySummaryState extends ConsumerState<WorkspaceTodaySummary> {
                       color: Theme.of(context).colorScheme.primary,
                     ),
                     Text(name, style: Theme.of(context).textTheme.titleMedium),
-                    if (meeting.isSupervision) ...[
-                      Text(timetableSessionTypeLabel(meeting.scheduleType)),
-                      const ScheduleSupervisionBadge(),
-                    ],
+                    if (meeting.actualInstructorName case final String name)
+                      Text(name),
                     Text(
                       '$startTime – $endTime',
                       textDirection: TextDirection.ltr,
