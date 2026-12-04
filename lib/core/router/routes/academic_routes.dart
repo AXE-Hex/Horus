@@ -1,4 +1,8 @@
 import 'package:go_router/go_router.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/features/academic/data/repositories/exam_planning_repository.dart';
+import 'package:horus/features/academic/presentation/screens/exam_planning_screen.dart';
 import 'package:horus/features/academic/presentation/screens/transcript_screen.dart';
 import 'package:horus/features/academic/presentation/screens/academic_progress_screen.dart';
 import 'package:horus/features/academic/presentation/screens/grades_screen.dart';
@@ -50,7 +54,18 @@ final List<RouteBase> academicRoutes = [
   ),
   GoRoute(
     path: '/exam-schedule',
-    builder: (context, state) => ExamScheduleScreen(),
+    builder: (context, state) {
+      if (state.uri.queryParameters['manage'] == '1') {
+        return const ExamPlanningScreen();
+      }
+      return Consumer(
+        builder: (context, ref, _) => ExamScheduleScreen(
+          allowManagement: canManageExamPlanning(
+            ref.watch(authControllerProvider),
+          ),
+        ),
+      );
+    },
   ),
   GoRoute(
     path: '/attendance',
