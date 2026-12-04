@@ -182,7 +182,7 @@ class AcademicRepository extends BaseRepository {
     String? courseId,
   }) async {
     var query = _inSemester(
-      client.from('schedules').select(),
+      client.from('schedules').select(_scheduleFields),
       semester,
       semesterId,
     );
@@ -194,7 +194,18 @@ class AcademicRepository extends BaseRepository {
     } catch (error, stackTrace) {
       Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
     }
-    return rows.map(StudentScheduleRecord.fromJson).toList(growable: false);
+    final actor = client.auth.currentUser?.id;
+    final staff = actor == null
+        ? null
+        : await _readMyStaffTimetable(actor, semesterId);
+    final supervised = {
+      for (final record in staff ?? const <StudentScheduleRecord>[])
+        if (record.isSupervision) record.id: record,
+    };
+    return rows
+        .map((row) =>
+            supervised[row['id']] ?? StudentScheduleRecord.fromJson(row))
+        .toList(growable: false);
   }
 
   Future<List<ExamScheduleRecord>> getExamSchedule({
@@ -364,6 +375,9 @@ class AcademicRepository extends BaseRepository {
     required String semester,
     String? semesterId,
   }) async {
+    final scoped = await _readMyStaffTimetable(profileId, semesterId);
+    if (scoped != null) return scoped;
+
     final rows = await _readScheduleWithPeople(
       semester: semester,
       semesterId: semesterId,
@@ -377,6 +391,74 @@ class AcademicRepository extends BaseRepository {
         .toList(growable: false);
   }
 
+  // Only the authenticated, viewer-scoped staff response may authorize
+  // a supervision badge. Legacy direct reads fail closed for the badge.
+  Future<List<StudentScheduleRecord>?> _readMyStaffTimetable(
+    String profileId,
+    String? semesterId,
+  ) async {
+    if (semesterId == null || client.auth.currentUser?.id != profileId) {
+      return null;
+    }
+    final Map<String, dynamic> response;
+    try {
+      response = await client.rpc<Map<String, dynamic>>(
+        'get_my_staff_timetable',
+        params: {'p_semester_id': semesterId},
+      );
+    } on PostgrestException catch (error) {
+      if ((error.code == '42501' &&
+              error.message == 'staff_timetable_forbidden') ||
+          error.code == 'PGRST202' ||
+          error.code == '42883') {
+        return null;
+      }
+      rethrow;
+    }
+    // Discard responses that belong to an account which has signed out.
+    if (client.auth.currentUser?.id != profileId) return const [];
+    final result = <StudentScheduleRecord>[];
+    for (final relation in ['teaching', 'supervision']) {
+      final rows = response[relation];
+      if (rows is! List) continue;
+      for (final raw in rows) {
+        if (raw is! Map<String, dynamic> || raw['relation'] != relation) {
+          continue;
+        }
+        if (relation == 'supervision' &&
+            raw['supervisor_id'] != profileId) {
+          continue;
+        }
+        if (relation == 'teaching' &&
+            raw['actual_instructor_id'] != profileId) {
+          continue;
+        }
+        final practical = raw['assistant_led'] == true;
+        result.add(
+          StudentScheduleRecord.fromJson({
+            ...raw,
+            'courses': {
+              'name_en': raw['course_name_en'],
+              'name_ar': raw['course_name_ar'],
+            },
+            'assigned_professor': {
+              'full_name': practical
+                  ? raw['supervisor_name']
+                  : raw['actual_instructor_name'],
+            },
+            'teaching_assistant': {
+              'full_name': practical ? raw['actual_instructor_name'] : null,
+            },
+          }, verifiedStaffViewerId: profileId),
+        );
+      }
+    }
+    return result;
+  }
+
+  static const _scheduleFields =
+      'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,course_section_id,course_sub_section_id,professor_id,teaching_assistant_id,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name)),assigned_professor:profiles!schedules_professor_id_fkey(full_name),teaching_assistant:profiles!schedules_teaching_assistant_id_fkey(full_name)';
+
   Future<List<Map<String, dynamic>>> _readScheduleWithPeople({
     required String semester,
     required String? semesterId,
@@ -384,28 +466,13 @@ class AcademicRepository extends BaseRepository {
       PostgrestFilterBuilder<List<Map<String, dynamic>>>,
     )
     filter,
-  }) async {
-    const fields =
-        'id,course_id,day,start_time,end_time,schedule_type,room,building,section_name,sub_section_name,course_section_id,course_sub_section_id,professor_id,teaching_assistant_id,courses!inner(name_en,name_ar,professor:profiles!courses_professor_id_fkey(full_name)),assigned_professor:profiles!schedules_professor_id_fkey(full_name),teaching_assistant:profiles!schedules_teaching_assistant_id_fkey(full_name)';
-    Future<List<Map<String, dynamic>>> read(String columns) => filter(
-      _inSemester(
-        client.from('schedules').select(columns),
-        semester,
-        semesterId,
-      ),
-    ).order('start_time', ascending: true);
-
-    try {
-      return await read('is_supervision,$fields');
-    } on PostgrestException catch (error) {
-      // A client can be upgraded before the additive schedules migration.
-      if (error.code != '42703' ||
-          !error.message.contains('schedules.is_supervision')) {
-        rethrow;
-      }
-      return read(fields);
-    }
-  }
+  }) => filter(
+    _inSemester(
+      client.from('schedules').select(_scheduleFields),
+      semester,
+      semesterId,
+    ),
+  ).order('start_time', ascending: true);
 
   // Normalized term identity wins over a display label. Only rows without an
   // ID may use the legacy code; a reused label must not cross academic terms.

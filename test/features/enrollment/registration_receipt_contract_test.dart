@@ -99,7 +99,7 @@ void main() {
     );
   });
 
-  testWidgets('paid preview marks supervision independently of activity type', (
+  testWidgets('paid student preview ignores raw supervision designation', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(320, 950);
@@ -147,8 +147,8 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.byType(ScheduleSupervisionBadge), findsOneWidget);
-    expect(find.text(t.schedule.supervision), findsOneWidget);
+    expect(find.byType(ScheduleSupervisionBadge), findsNothing);
+    expect(find.text(t.schedule.supervision), findsNothing);
     expect(find.text(t.schedule.type_lecture), findsNWidgets(3));
     expect(tester.takeException(), isNull);
   });

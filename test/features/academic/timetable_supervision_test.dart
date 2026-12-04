@@ -8,6 +8,44 @@ import 'package:horus/features/academic/presentation/widgets/horus_schedule_view
 import 'package:horus/features/academic/presentation/widgets/schedule_presentation.dart';
 
 void main() {
+  test('raw designation is never a viewer authorization', () {
+    final row = {
+      'id': 'practical',
+      'course_id': 'course-1',
+      'day': 'sunday',
+      'start_time': '09:30:00',
+      'end_time': '11:00:00',
+      'schedule_type': 'lab',
+      'is_supervision': true,
+      'relation': 'supervision',
+      'supervisor_id': 'assigned-professor',
+    };
+    expect(StudentScheduleRecord.fromJson(row).isSupervision, isFalse);
+    for (final viewer in ['student', 'assistant', 'other-professor', 'dean']) {
+      expect(
+        StudentScheduleRecord.fromJson(
+          row,
+          verifiedStaffViewerId: viewer,
+        ).isSupervision,
+        isFalse,
+      );
+    }
+    expect(
+      StudentScheduleRecord.fromJson(
+        row,
+        verifiedStaffViewerId: 'assigned-professor',
+      ).isSupervision,
+      isTrue,
+    );
+    expect(
+      StudentScheduleRecord.fromJson(
+        {...row, 'relation': 'teaching'},
+        verifiedStaffViewerId: 'assigned-professor',
+      ).isSupervision,
+      isFalse,
+    );
+  });
+
   const sessionTypes = {
     ScheduleType.lecture: 'محاضرة',
     ScheduleType.lab: 'معمل',
@@ -102,8 +140,10 @@ StudentScheduleRecord _meeting(
   'end_time': isSupervision ? '11:00:00' : '09:00:00',
   'schedule_type': type.name,
   'is_supervision': isSupervision,
+  'relation': isSupervision ? 'supervision' : 'teaching',
+  'supervisor_id': 'assigned-professor',
   'courses': {
     'name_en': 'Data integrity and authentication',
     'name_ar': 'سلامة البيانات والمصادقة',
   },
-});
+}, verifiedStaffViewerId: 'assigned-professor');

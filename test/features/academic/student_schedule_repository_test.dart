@@ -56,11 +56,11 @@ void main() {
         'my-section',
       ]);
       expect(result.first.isSupervision, isFalse);
-      expect(result.last.isSupervision, isTrue);
+      expect(result.last.isSupervision, isFalse);
       expect(result.last.scheduleType.name, 'tutorial');
       expect(
         requests.last.queryParameters['select'],
-        contains('is_supervision'),
+        isNot(contains('is_supervision')),
       );
       expect(requests.first.queryParameters['student_id'], 'eq.student-1');
       expect(requests.first.queryParameters['semester'], 'eq.2026-1');
@@ -68,7 +68,7 @@ void main() {
     },
   );
   test(
-    'staff schedule retries legacy schemas without changing its scope',
+    'legacy staff schedule never requests raw supervision designation',
     () async {
       final queries = <Map<String, String>>[];
       final client = SupabaseClient(
@@ -76,20 +76,9 @@ void main() {
         'test-public-key',
         httpClient: MockClient((request) async {
           queries.add(request.url.queryParameters);
-          final asksForSupervision = queries.last['select']!.contains(
-            'is_supervision',
-          );
           return http.Response(
-            jsonEncode(
-              asksForSupervision
-                  ? {
-                      'code': '42703',
-                      'message':
-                          'column schedules.is_supervision does not exist',
-                    }
-                  : [_row('legacy-slot', 'group-i', null)],
-            ),
-            asksForSupervision ? 400 : 200,
+            jsonEncode([_row('legacy-slot', 'group-i', null)]),
+            200,
             request: request,
             headers: {'content-type': 'application/json'},
           );
@@ -100,18 +89,14 @@ void main() {
         client,
       ).getTeachingStaffSchedule(profileId: 'staff-1', semester: '2026-1');
       expect(result.single.isSupervision, isFalse);
-      expect(queries, hasLength(2));
+      expect(queries, hasLength(1));
       final expectedLegacyQuery = Map.of(queries.first);
       expect(
         expectedLegacyQuery['or'],
         '(professor_id.eq.staff-1,teaching_assistant_id.eq.staff-1)',
       );
       expect(expectedLegacyQuery['semester'], 'eq.2026-1');
-      expectedLegacyQuery.update(
-        'select',
-        (value) => value.replaceFirst('is_supervision,', ''),
-      );
-      expect(queries.last, expectedLegacyQuery);
+      expect(expectedLegacyQuery['select'], isNot(contains('is_supervision')));
     },
   );
 

@@ -553,27 +553,27 @@ Future<void> _pumpWorkspace(
 
 void main() {
   testWidgets(
-    'course timetable labels a supervision session and its base type',
+    'student course timetable retains base type without supervision label',
     (tester) async {
       await _pumpWorkspace(
         tester,
         section: CourseWorkspaceSection.schedule,
-        schedule: const [
-          StudentScheduleRecord(
-            id: 'lab',
-            courseId: 'course-123',
-            day: ScheduleDay.monday,
-            startTime: '10:00:00',
-            endTime: '11:00:00',
-            room: 'Room A',
-            scheduleType: ScheduleType.lab,
-            isSupervision: true,
-          ),
+        schedule: [
+          StudentScheduleRecord.fromJson({
+            'id': 'lab',
+            'course_id': 'course-123',
+            'day': 'monday',
+            'start_time': '10:00:00',
+            'end_time': '11:00:00',
+            'room': 'Room A',
+            'schedule_type': 'lab',
+            'is_supervision': true,
+          }),
         ],
       );
 
       expect(find.text(t.ui.schedule_builder.lab), findsOneWidget);
-      expect(find.text(t.schedule.supervision), findsOneWidget);
+      expect(find.text(t.schedule.supervision), findsNothing);
       expect(find.text('Room A'), findsOneWidget);
     },
   );

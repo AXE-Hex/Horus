@@ -329,7 +329,12 @@ class StudentScheduleRecord {
   final String? teachingAssistantName;
   final CourseScheduleSummary? course;
 
-  factory StudentScheduleRecord.fromJson(Map<String, dynamic> json) {
+  /// Ordinary schedule rows contain a canonical session designation, not
+  /// permission to display the supervision badge to this viewer.
+  factory StudentScheduleRecord.fromJson(
+    Map<String, dynamic> json, {
+    String? verifiedStaffViewerId,
+  }) {
     final row = DbRow(json, context: 'schedules');
     final courseRow = row.optionalRow('courses');
     final professor = row.optionalRow('assigned_professor');
@@ -347,7 +352,12 @@ class StudentScheduleRecord {
         (value) => value.name == row.optionalString('schedule_type'),
         orElse: () => ScheduleType.unknown,
       ),
-      isSupervision: row.boolOr('is_supervision', false),
+      isSupervision:
+          verifiedStaffViewerId != null &&
+          verifiedStaffViewerId.isNotEmpty &&
+          row.optionalString('relation') == 'supervision' &&
+          row.optionalString('supervisor_id') == verifiedStaffViewerId &&
+          row.boolOr('is_supervision', false),
       room: row.optionalString('room'),
       building: row.optionalString('building'),
       sectionName: row.optionalString('section_name'),
