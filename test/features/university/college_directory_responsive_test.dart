@@ -193,7 +193,7 @@ void main() {
     },
   );
 
-  testWidgets('college artwork fills its card with a compact title overlay', (
+  testWidgets('college artwork retains its full image and separate readable title', (
     tester,
   ) async {
     await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.en));
@@ -243,9 +243,54 @@ void main() {
     final imageRect = tester.getRect(image);
     final labelRect = tester.getRect(label);
     expect(imageRect.width / cardRect.width, greaterThan(.98));
-    expect(imageRect.height / cardRect.height, greaterThan(.98));
-    expect(labelRect.bottom, lessThanOrEqualTo(imageRect.bottom));
-    expect(labelRect.top, greaterThan(imageRect.center.dy));
+    expect(imageRect.height, lessThan(cardRect.height));
+    expect(labelRect.top, greaterThanOrEqualTo(imageRect.bottom));
+    expect(labelRect.bottom, lessThanOrEqualTo(cardRect.bottom));
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('phone directory uses a compact intro and two faculty columns', (
+    tester,
+  ) async {
+    await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.en));
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      TranslationProvider(
+        child: MaterialApp(
+          theme: AppTheme.lightTheme,
+          home: const CollegesScreen(
+            isOnboarding: false,
+            showSpotlight: true,
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final intro = find.byKey(const ValueKey('college-directory-intro'));
+    expect(intro, findsOneWidget);
+    expect(find.text(t.academic_catalog.placeholder), findsNothing);
+    expect(tester.getSize(intro).height, lessThan(200));
+    final grid = tester.widget<SliverGrid>(find.byType(SliverGrid));
+    expect(
+      (grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount)
+          .crossAxisCount,
+      2,
+    );
+    final first = find.byKey(ValueKey('college-${allColleges.first.id}'));
+    final second = find.byKey(ValueKey('college-${allColleges[1].id}'));
+    expect(tester.getRect(first).top, tester.getRect(second).top);
+    expect(tester.getSize(first).height, lessThan(300));
+    final count = find.byKey(const ValueKey('college-result-count'));
+    expect(find.descendant(of: count, matching: find.text('11')), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const ValueKey('college-search')),
+      allColleges.first.nameAr,
+    );
+    await tester.pumpAndSettle();
+    expect(find.descendant(of: count, matching: find.text('1')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
