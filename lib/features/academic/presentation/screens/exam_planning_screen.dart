@@ -62,51 +62,54 @@ class _ExamPlanningTermsState extends ConsumerState<_ExamPlanningTerms> {
 
   @override
   Widget build(BuildContext context) {
-    return ref.watch(examPlanningTermsProvider).when(
-      loading: () => const HorusLoadingState(),
-      error: (_, _) => HorusErrorState(
-        message: t.enrollment.error_loading,
-        onRetry: () => ref.invalidate(examPlanningTermsProvider),
-      ),
-      data: (terms) {
-        if (terms.isEmpty) return Center(child: Text(t.academic.no_data));
-        final term = terms.where((term) => term.id == _termId).firstOrNull ??
-            terms.where((term) => term.isCurrent).firstOrNull ??
-            terms.first;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            DropdownButtonFormField<String>(
-              key: ValueKey(term.id),
-              initialValue: term.id,
-              isExpanded: true,
-              decoration: InputDecoration(labelText: t.enrollment.semester),
-              items: [
-                for (final item in terms)
-                  DropdownMenuItem(
-                    value: item.id,
-                    child: Text(
-                      t.$meta.locale.languageCode == 'ar'
-                          ? item.nameAr ?? item.nameEn
-                          : item.nameEn,
-                      overflow: TextOverflow.ellipsis,
-                    ),
+    return ref
+        .watch(examPlanningTermsProvider)
+        .when(
+          loading: () => const HorusLoadingState(),
+          error: (_, _) => HorusErrorState(
+            message: t.enrollment.error_loading,
+            onRetry: () => ref.invalidate(examPlanningTermsProvider),
+          ),
+          data: (terms) {
+            if (terms.isEmpty) return Center(child: Text(t.academic.no_data));
+            final term =
+                terms.where((term) => term.id == _termId).firstOrNull ??
+                terms.where((term) => term.isCurrent).firstOrNull ??
+                terms.first;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                DropdownButtonFormField<String>(
+                  key: ValueKey(term.id),
+                  initialValue: term.id,
+                  isExpanded: true,
+                  decoration: InputDecoration(labelText: t.enrollment.semester),
+                  items: [
+                    for (final item in terms)
+                      DropdownMenuItem(
+                        value: item.id,
+                        child: Text(
+                          t.$meta.locale.languageCode == 'ar'
+                              ? item.nameAr ?? item.nameEn
+                              : item.nameEn,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                  ],
+                  onChanged: (value) => setState(() => _termId = value),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Expanded(
+                  child: _ExamPlanningList(
+                    key: ValueKey(term.id),
+                    collegeId: widget.collegeId,
+                    term: term,
                   ),
+                ),
               ],
-              onChanged: (value) => setState(() => _termId = value),
-            ),
-            const SizedBox(height: AppSpacing.md),
-            Expanded(
-              child: _ExamPlanningList(
-                key: ValueKey(term.id),
-                collegeId: widget.collegeId,
-                term: term,
-              ),
-            ),
-          ],
+            );
+          },
         );
-      },
-    );
   }
 }
 
@@ -172,19 +175,24 @@ class _ExamPlanningListState extends ConsumerState<_ExamPlanningList> {
       builder: (_) => _ExamPlanningEditor(
         term: widget.term,
         type: type,
-        rooms: workspace.rooms.where((room) => room.fits(group.capacity)).toList(),
+        rooms: workspace.rooms
+            .where((room) => room.fits(group.capacity))
+            .toList(),
         draft: draft,
       ),
     );
     if (values == null || !mounted) return;
-    await _run(actor, (repo) => repo.save(
-      group: group,
-      type: type,
-      date: values.date,
-      start: values.start,
-      end: values.end,
-      roomId: values.roomId,
-    ));
+    await _run(
+      actor,
+      (repo) => repo.save(
+        group: group,
+        type: type,
+        date: values.date,
+        start: values.start,
+        end: values.end,
+        roomId: values.roomId,
+      ),
+    );
   }
 
   Future<void> _review(ExamPlanningDraft draft, String action) async {
@@ -222,7 +230,10 @@ class _ExamPlanningListState extends ConsumerState<_ExamPlanningList> {
       if (confirmed != true) return;
     }
     if (!mounted) return;
-    await _run(actor, (repo) => repo.review(draft, action: action, comment: comment));
+    await _run(
+      actor,
+      (repo) => repo.review(draft, action: action, comment: comment),
+    );
   }
 
   @override
@@ -237,12 +248,13 @@ class _ExamPlanningListState extends ConsumerState<_ExamPlanningList> {
         onRetry: () => ref.invalidate(examPlanningWorkspaceProvider(_scope)),
       ),
       data: (workspace) {
-        final groups = workspace.groups.where(
-          (group) =>
-              '${group.courseCode} ${group.groupName}'
+        final groups = workspace.groups
+            .where(
+              (group) => '${group.courseCode} ${group.groupName}'
                   .toLowerCase()
                   .contains(_query.toLowerCase()),
-        ).toList(growable: false);
+            )
+            .toList(growable: false);
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -281,7 +293,9 @@ class _ExamPlanningListState extends ConsumerState<_ExamPlanningList> {
                                 group.courseCode,
                                 style: Theme.of(context).textTheme.titleMedium,
                               ),
-                              Text('${t.academic.group_label}: ${group.groupName}'),
+                              Text(
+                                '${t.academic.group_label}: ${group.groupName}',
+                              ),
                               for (final type in group.missingTypes)
                                 TextButton.icon(
                                   onPressed: _busy
@@ -295,8 +309,9 @@ class _ExamPlanningListState extends ConsumerState<_ExamPlanningList> {
                                 Text(_typeLabel(draft.type)),
                                 Text(_statusLabel(draft.status)),
                                 Text(
-                                  MaterialLocalizations.of(context)
-                                      .formatMediumDate(draft.date),
+                                  MaterialLocalizations.of(
+                                    context,
+                                  ).formatMediumDate(draft.date),
                                 ),
                                 Text(
                                   '${draft.start} – ${draft.end}',
@@ -313,9 +328,14 @@ class _ExamPlanningListState extends ConsumerState<_ExamPlanningList> {
                                   children: [
                                     if (draft.canEdit(workspace.canApprove))
                                       OutlinedButton(
-                                        onPressed: _busy ? null : () => _edit(
-                                          group, workspace, draft.type, draft,
-                                        ),
+                                        onPressed: _busy
+                                            ? null
+                                            : () => _edit(
+                                                group,
+                                                workspace,
+                                                draft.type,
+                                                draft,
+                                              ),
                                         child: Text(t.shared.edit),
                                       ),
                                     if (draft.canSubmit(workspace.canApprove))
@@ -323,15 +343,20 @@ class _ExamPlanningListState extends ConsumerState<_ExamPlanningList> {
                                         onPressed: _busy
                                             ? null
                                             : () => _review(draft, 'submit'),
-                                        child: Text(t.course_workspace.s2_grades.submit),
+                                        child: Text(
+                                          t.course_workspace.s2_grades.submit,
+                                        ),
                                       ),
                                     if (workspace.canApprove &&
-                                        draft.status == ExamPlanningStatus.submitted) ...[
+                                        draft.status ==
+                                            ExamPlanningStatus.submitted) ...[
                                       OutlinedButton(
                                         onPressed: _busy
                                             ? null
                                             : () => _review(draft, 'return'),
-                                        child: Text(t.course_workspace.s2_grades.returned),
+                                        child: Text(
+                                          t.course_workspace.s2_grades.returned,
+                                        ),
                                       ),
                                       FilledButton(
                                         onPressed: _busy

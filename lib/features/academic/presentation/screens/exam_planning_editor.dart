@@ -60,8 +60,8 @@ class _ExamPlanningEditorState extends State<_ExamPlanningEditor> {
     final initial = candidate.isBefore(first)
         ? first
         : candidate.isAfter(last)
-            ? last
-            : candidate;
+        ? last
+        : candidate;
     final value = await showDatePicker(
       context: context,
       initialDate: initial,
@@ -74,8 +74,8 @@ class _ExamPlanningEditorState extends State<_ExamPlanningEditor> {
   Future<void> _pickTime(bool start) async {
     final value = await showTimePicker(
       context: context,
-      initialTime: (start ? _start : _end) ??
-          const TimeOfDay(hour: 9, minute: 30),
+      initialTime:
+          (start ? _start : _end) ?? const TimeOfDay(hour: 9, minute: 30),
     );
     if (!mounted || value == null) return;
     setState(() {
@@ -89,7 +89,8 @@ class _ExamPlanningEditorState extends State<_ExamPlanningEditor> {
 
   @override
   Widget build(BuildContext context) {
-    final valid = _date != null &&
+    final valid =
+        _date != null &&
         !_date!.isBefore(DateUtils.dateOnly(widget.term.start)) &&
         !_date!.isAfter(DateUtils.dateOnly(widget.term.end)) &&
         _start != null &&
@@ -115,11 +116,15 @@ class _ExamPlanningEditorState extends State<_ExamPlanningEditor> {
           const SizedBox(height: AppSpacing.sm),
           OutlinedButton(
             onPressed: () => _pickTime(true),
-            child: Text('${t.messaging.presence.start}: ${_start?.format(context) ?? "—"}'),
+            child: Text(
+              '${t.messaging.presence.start}: ${_start?.format(context) ?? "—"}',
+            ),
           ),
           OutlinedButton(
             onPressed: () => _pickTime(false),
-            child: Text('${t.messaging.presence.end}: ${_end?.format(context) ?? "—"}'),
+            child: Text(
+              '${t.messaging.presence.end}: ${_end?.format(context) ?? "—"}',
+            ),
           ),
           const SizedBox(height: AppSpacing.md),
           DropdownButtonFormField<String>(
@@ -148,15 +153,12 @@ class _ExamPlanningEditorState extends State<_ExamPlanningEditor> {
         FilledButton(
           onPressed: !valid
               ? null
-              : () => Navigator.pop(
-                  context,
-                  (
-                    date: _date!,
-                    start: _formatTime(_start!),
-                    end: _formatTime(_end!),
-                    roomId: _roomId!,
-                  ),
-                ),
+              : () => Navigator.pop(context, (
+                  date: _date!,
+                  start: _formatTime(_start!),
+                  end: _formatTime(_end!),
+                  roomId: _roomId!,
+                )),
           child: Text(t.shared.save),
         ),
       ],

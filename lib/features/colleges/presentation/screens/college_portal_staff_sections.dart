@@ -87,14 +87,18 @@ extension _CollegePortalStaffSections on _CollegePortalScreenState {
       ),
       data: (staff) {
         final heads = staff
-            .where((member) =>
-                !member.roles.contains(UserRole.dean) &&
-                member.roles.contains(UserRole.departmentHead))
+            .where(
+              (member) =>
+                  !member.roles.contains(UserRole.dean) &&
+                  member.roles.contains(UserRole.departmentHead),
+            )
             .toList();
         final remaining = staff
-            .where((member) =>
-                !member.roles.contains(UserRole.dean) &&
-                !member.roles.contains(UserRole.departmentHead))
+            .where(
+              (member) =>
+                  !member.roles.contains(UserRole.dean) &&
+                  !member.roles.contains(UserRole.departmentHead),
+            )
             .toList();
         final professors = remaining
             .where(
@@ -173,14 +177,16 @@ extension _CollegePortalStaffSections on _CollegePortalScreenState {
                             ? member.fullNameAr ?? member.fullName
                             : member.fullName,
                       ),
-                      subtitle: Text([
-                        t.roles.names.department_head,
-                        for (final department in
-                            departments?.asData?.value ?? const [])
-                          if (department.headId == member.id &&
-                              department.collegeId == member.collegeId)
-                            isArabic ? department.nameAr : department.nameEn,
-                      ].join(' · ')),
+                      subtitle: Text(
+                        [
+                          t.roles.names.department_head,
+                          for (final department
+                              in departments?.asData?.value ?? const [])
+                            if (department.headId == member.id &&
+                                department.collegeId == member.collegeId)
+                              isArabic ? department.nameAr : department.nameEn,
+                        ].join(' · '),
+                      ),
                     ),
                   ),
                 ),
@@ -218,7 +224,9 @@ extension _CollegePortalStaffSections on _CollegePortalScreenState {
                       variant: AppCardVariant.standard,
                       padding: EdgeInsets.zero,
                       child: ListTile(
-                        key: ValueKey('college-staff-${group.key}-${member.id}'),
+                        key: ValueKey(
+                          'college-staff-${group.key}-${member.id}',
+                        ),
                         minTileHeight: 68,
                         leading: CircleAvatar(
                           foregroundImage: member.avatarUrl == null

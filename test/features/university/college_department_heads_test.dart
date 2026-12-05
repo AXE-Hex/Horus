@@ -20,14 +20,17 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     final college = allColleges.first;
-    DirectoryProfileModel member(String id, String name, List<UserRole> roles) =>
-        DirectoryProfileModel(
-          id: id,
-          fullName: name,
-          collegeId: 'college',
-          roles: roles,
-          createdAt: DateTime(2026),
-        );
+    DirectoryProfileModel member(
+      String id,
+      String name,
+      List<UserRole> roles,
+    ) => DirectoryProfileModel(
+      id: id,
+      fullName: name,
+      collegeId: 'college',
+      roles: roles,
+      createdAt: DateTime(2026),
+    );
     await tester.pumpWidget(
       TranslationProvider(
         child: ProviderScope(
@@ -35,33 +38,37 @@ void main() {
             academicCatalogProvider.overrideWith(
               (ref) async => const AcademicCatalog(entries: [], sources: {}),
             ),
-            legacyCollegeStatsProvider(college.id)
-                .overrideWith((ref) async => const {}),
-            legacyCollegeStaffProvider(college.id).overrideWith((ref) async => [
-              member('ta', 'Assistant fixture', [UserRole.teachingAssistant]),
-              member('dual', 'Dual-role fixture', [
-                UserRole.professor,
-                UserRole.teachingAssistant,
-              ]),
-              member('other', 'Deputy fixture', [UserRole.assistantHod]),
-              member('prof', 'Professor fixture', [UserRole.professor]),
-              member('head', 'Head fixture', [
-                UserRole.departmentHead,
-                UserRole.professor,
-              ]),
-              member('dean', 'Dean fixture', [UserRole.dean]),
-            ]),
-            legacyCollegeDepartmentsProvider(college.id)
-                .overrideWith((ref) async => [
-              DepartmentModel(
-                id: 'department',
-                collegeId: 'college',
-                nameEn: 'Cybersecurity fixture',
-                nameAr: 'الأمن السيبراني',
-                headId: 'head',
-                createdAt: DateTime(2026),
-              ),
-            ]),
+            legacyCollegeStatsProvider(
+              college.id,
+            ).overrideWith((ref) async => const {}),
+            legacyCollegeStaffProvider(college.id).overrideWith(
+              (ref) async => [
+                member('ta', 'Assistant fixture', [UserRole.teachingAssistant]),
+                member('dual', 'Dual-role fixture', [
+                  UserRole.professor,
+                  UserRole.teachingAssistant,
+                ]),
+                member('other', 'Deputy fixture', [UserRole.assistantHod]),
+                member('prof', 'Professor fixture', [UserRole.professor]),
+                member('head', 'Head fixture', [
+                  UserRole.departmentHead,
+                  UserRole.professor,
+                ]),
+                member('dean', 'Dean fixture', [UserRole.dean]),
+              ],
+            ),
+            legacyCollegeDepartmentsProvider(college.id).overrideWith(
+              (ref) async => [
+                DepartmentModel(
+                  id: 'department',
+                  collegeId: 'college',
+                  nameEn: 'Cybersecurity fixture',
+                  nameAr: 'الأمن السيبراني',
+                  headId: 'head',
+                  createdAt: DateTime(2026),
+                ),
+              ],
+            ),
           ],
           child: MaterialApp(home: CollegePortalScreen(college: college)),
         ),
@@ -78,7 +85,10 @@ void main() {
     expect(professor, findsOneWidget);
     expect(find.textContaining('Cybersecurity fixture'), findsOneWidget);
     expect(tester.getTopLeft(dean).dy, lessThan(tester.getTopLeft(head).dy));
-    expect(tester.getTopLeft(head).dy, lessThan(tester.getTopLeft(professor).dy));
+    expect(
+      tester.getTopLeft(head).dy,
+      lessThan(tester.getTopLeft(professor).dy),
+    );
     final assistant = find.text('Assistant fixture');
     final dual = find.text('Dual-role fixture');
     final deputy = find.text('Deputy fixture');

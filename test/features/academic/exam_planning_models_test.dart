@@ -30,8 +30,9 @@ void main() {
     final returned = ExamPlanningDraft.fromRow(draftRow('returned'));
     expect(returned.canSubmit(false), isTrue);
     expect(
-      ExamPlanningDraft.fromRow(draftRow('returned', published: true))
-          .canSubmit(false),
+      ExamPlanningDraft.fromRow(
+        draftRow('returned', published: true),
+      ).canSubmit(false),
       isFalse,
     );
     expect(approved.revision, '2026-12-04T23:36:06.123456+00:00');
@@ -46,13 +47,15 @@ void main() {
 
   test('rooms require approved type and sufficient group capacity', () {
     ExamPlanningRoom room(String kind, int capacity) =>
-        ExamPlanningRoom.fromRow(DbRow({
-          'id': 'room',
-          'room_name': '201',
-          'building': 'H',
-          'room_kind': kind,
-          'capacity': capacity,
-        }));
+        ExamPlanningRoom.fromRow(
+          DbRow({
+            'id': 'room',
+            'room_name': '201',
+            'building': 'H',
+            'room_kind': kind,
+            'capacity': capacity,
+          }),
+        );
     expect(room('lecture_hall', 90).fits(90), isTrue);
     expect(room('lecture_hall', 89).fits(90), isFalse);
     expect(room('lab', 100).fits(90), isFalse);
@@ -67,10 +70,16 @@ void main() {
       'capacity': 90,
       'drafts': [draftRow('draft').values],
     };
-    final workspace = ExamPlanningWorkspace.fromRows(DbRow({
-      'can_approve': true,
-      'course_groups': [row, {...row, 'study_level': 2}],
-    }), const []);
+    final workspace = ExamPlanningWorkspace.fromRows(
+      DbRow({
+        'can_approve': true,
+        'course_groups': [
+          row,
+          {...row, 'study_level': 2},
+        ],
+      }),
+      const [],
+    );
     expect(workspace.groups, hasLength(1));
     expect(workspace.groups.single.missingTypes, [PlannedExamType.midterm]);
   });

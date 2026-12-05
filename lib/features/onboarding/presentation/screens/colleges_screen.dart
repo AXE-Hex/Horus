@@ -97,8 +97,11 @@ class _CollegesScreenState extends State<CollegesScreen> {
                                 vertical: AppSpacing.xs,
                               ),
                               decoration: BoxDecoration(
-                                color: theme.colorScheme.surfaceContainerHighest,
-                                borderRadius: BorderRadius.circular(AppRadius.full),
+                                color:
+                                    theme.colorScheme.surfaceContainerHighest,
+                                borderRadius: BorderRadius.circular(
+                                  AppRadius.full,
+                                ),
                               ),
                               child: Text(
                                 '${colleges.length}',
@@ -128,8 +131,9 @@ class _CollegesScreenState extends State<CollegesScreen> {
                         suffixIcon: query.isEmpty
                             ? null
                             : IconButton(
-                                tooltip: MaterialLocalizations.of(context)
-                                    .deleteButtonTooltip,
+                                tooltip: MaterialLocalizations.of(
+                                  context,
+                                ).deleteButtonTooltip,
                                 onPressed: () => setState(_search.clear),
                                 icon: const Icon(Icons.close),
                               ),
@@ -309,18 +313,19 @@ class _CollegeGridMetrics {
     final largeText = scaler.scale(16) > 24;
     // Content-driven minimum widths, not additional device breakpoints.
     final minimumWidth = largeText ? 320.0 : (compact ? 140.0 : 200.0);
-    final columns = ((availableWidth + AppSpacing.gridSpacing) /
-            (minimumWidth + AppSpacing.gridSpacing))
-        .floor()
-        .clamp(1, compact ? 2 : 5);
+    final columns =
+        ((availableWidth + AppSpacing.gridSpacing) /
+                (minimumWidth + AppSpacing.gridSpacing))
+            .floor()
+            .clamp(1, compact ? 2 : 5);
     final cardWidth =
         (availableWidth - (columns - 1) * AppSpacing.gridSpacing) / columns;
     final artworkHeight = math.min(cardWidth, largeText ? 176.0 : 220.0);
     final defaultStyle = DefaultTextStyle.of(context).style;
     final titleStyle = defaultStyle.merge(
-      Theme.of(context).textTheme.titleSmall?.copyWith(
-        fontWeight: FontWeight.w600,
-      ),
+      Theme.of(
+        context,
+      ).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
     );
     final measuredStyle = MediaQuery.boldTextOf(context)
         ? titleStyle.merge(const TextStyle(fontWeight: FontWeight.bold))
@@ -343,8 +348,12 @@ class _CollegeGridMetrics {
     }
     return _CollegeGridMetrics(
       columns: columns,
-      cardHeight: artworkHeight + titleHeight.ceilToDouble() +
-          AppSpacing.md * 2 + AppSpacing.xs + 2,
+      cardHeight:
+          artworkHeight +
+          titleHeight.ceilToDouble() +
+          AppSpacing.md * 2 +
+          AppSpacing.xs +
+          2,
       artworkRatio: cardWidth / artworkHeight,
       titleStyle: titleStyle,
     );

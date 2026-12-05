@@ -2,7 +2,10 @@ import 'package:horus/core/data/db_row.dart';
 
 enum ExamPlanningStatus { draft, submitted, returned, approved }
 
-enum PlannedExamType { midterm, finalExam;
+enum PlannedExamType {
+  midterm,
+  finalExam;
+
   String get dbValue => this == midterm ? 'midterm' : 'final';
 
   static PlannedExamType fromDb(String value) => switch (value) {
@@ -104,11 +107,17 @@ class ExamPlanningWorkspace {
   ExamPlanningWorkspace.fromRows(DbRow row, Iterable<ExamPlanningRoom> rooms)
     : canApprove = row.boolOr('can_approve', false),
       rooms = List.unmodifiable(rooms),
-      groups = List.unmodifiable({
-        for (final group in row.rowsOrEmpty('course_groups'))
-          (group.requiredString('group_id'), group.requiredString('course_id')):
-              ExamPlanningGroup.fromRow(group),
-      }.values);
+      groups = List.unmodifiable(
+        {
+          for (final group in row.rowsOrEmpty('course_groups'))
+            (
+              group.requiredString('group_id'),
+              group.requiredString('course_id'),
+            ): ExamPlanningGroup.fromRow(
+              group,
+            ),
+        }.values,
+      );
 
   final bool canApprove;
   final List<ExamPlanningRoom> rooms;

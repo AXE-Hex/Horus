@@ -4,7 +4,7 @@ import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/core/config/supabase_client.dart';
 import 'package:horus/core/data/db_row.dart';
 import 'package:horus/features/academic/data/models/exam_planning_models.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' hide AuthState;
 
 bool canManageExamPlanning(AuthState auth) =>
     auth.isReady &&

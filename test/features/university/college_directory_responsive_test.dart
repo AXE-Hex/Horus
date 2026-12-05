@@ -193,61 +193,64 @@ void main() {
     },
   );
 
-  testWidgets('college artwork retains its full image and separate readable title', (
-    tester,
-  ) async {
-    await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.en));
-    tester.view.physicalSize = const Size(1200, 900);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      TranslationProvider(
-        child: MaterialApp(
-          theme: AppTheme.darkTheme,
-          home: const RepaintBoundary(
-            key: ValueKey('compact-college-capture'),
-            child: CollegesScreen(isOnboarding: false),
+  testWidgets(
+    'college artwork retains its full image and separate readable title',
+    (tester) async {
+      await tester.runAsync(() => LocaleSettings.setLocale(AppLocale.en));
+      tester.view.physicalSize = const Size(1200, 900);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        TranslationProvider(
+          child: MaterialApp(
+            theme: AppTheme.darkTheme,
+            home: const RepaintBoundary(
+              key: ValueKey('compact-college-capture'),
+              child: CollegesScreen(isOnboarding: false),
+            ),
           ),
         ),
-      ),
-    );
-    await tester.pumpAndSettle();
-    const output = String.fromEnvironment('HORUS_VISUAL_OUTPUT');
-    if (output.isNotEmpty) {
-      final boundary = tester.renderObject<RenderRepaintBoundary>(
-        find.byKey(const ValueKey('compact-college-capture')),
       );
-      await tester.runAsync(() async {
-        final image = await boundary.toImage();
-        try {
-          final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
-          final file = File('$output/college-artwork-cards.png');
-          await file.parent.create(recursive: true);
-          await file.writeAsBytes(bytes!.buffer.asUint8List());
-        } finally {
-          image.dispose();
-        }
-      });
-    }
-    final card = find.byKey(ValueKey('college-${allColleges.first.id}'));
-    final image = find.descendant(
-      of: card,
-      matching: find.byType(AcademicArtwork),
-    );
-    final label = find.descendant(
-      of: card,
-      matching: find.text(allColleges.first.nameEn),
-    );
-    final cardRect = tester.getRect(card);
-    final imageRect = tester.getRect(image);
-    final labelRect = tester.getRect(label);
-    expect(imageRect.width / cardRect.width, greaterThan(.98));
-    expect(imageRect.height, lessThan(cardRect.height));
-    expect(labelRect.top, greaterThanOrEqualTo(imageRect.bottom));
-    expect(labelRect.bottom, lessThanOrEqualTo(cardRect.bottom));
-    expect(tester.takeException(), isNull);
-  });
+      await tester.pumpAndSettle();
+      const output = String.fromEnvironment('HORUS_VISUAL_OUTPUT');
+      if (output.isNotEmpty) {
+        final boundary = tester.renderObject<RenderRepaintBoundary>(
+          find.byKey(const ValueKey('compact-college-capture')),
+        );
+        await tester.runAsync(() async {
+          final image = await boundary.toImage();
+          try {
+            final bytes = await image.toByteData(
+              format: ui.ImageByteFormat.png,
+            );
+            final file = File('$output/college-artwork-cards.png');
+            await file.parent.create(recursive: true);
+            await file.writeAsBytes(bytes!.buffer.asUint8List());
+          } finally {
+            image.dispose();
+          }
+        });
+      }
+      final card = find.byKey(ValueKey('college-${allColleges.first.id}'));
+      final image = find.descendant(
+        of: card,
+        matching: find.byType(AcademicArtwork),
+      );
+      final label = find.descendant(
+        of: card,
+        matching: find.text(allColleges.first.nameEn),
+      );
+      final cardRect = tester.getRect(card);
+      final imageRect = tester.getRect(image);
+      final labelRect = tester.getRect(label);
+      expect(imageRect.width / cardRect.width, greaterThan(.98));
+      expect(imageRect.height, lessThan(cardRect.height));
+      expect(labelRect.top, greaterThanOrEqualTo(imageRect.bottom));
+      expect(labelRect.bottom, lessThanOrEqualTo(cardRect.bottom));
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('phone directory uses a compact intro and two faculty columns', (
     tester,
@@ -261,10 +264,7 @@ void main() {
       TranslationProvider(
         child: MaterialApp(
           theme: AppTheme.lightTheme,
-          home: const CollegesScreen(
-            isOnboarding: false,
-            showSpotlight: true,
-          ),
+          home: const CollegesScreen(isOnboarding: false, showSpotlight: true),
         ),
       ),
     );
@@ -284,13 +284,19 @@ void main() {
     expect(tester.getRect(first).top, tester.getRect(second).top);
     expect(tester.getSize(first).height, lessThan(300));
     final count = find.byKey(const ValueKey('college-result-count'));
-    expect(find.descendant(of: count, matching: find.text('11')), findsOneWidget);
+    expect(
+      find.descendant(of: count, matching: find.text('11')),
+      findsOneWidget,
+    );
     await tester.enterText(
       find.byKey(const ValueKey('college-search')),
       allColleges.first.nameAr,
     );
     await tester.pumpAndSettle();
-    expect(find.descendant(of: count, matching: find.text('1')), findsOneWidget);
+    expect(
+      find.descendant(of: count, matching: find.text('1')),
+      findsOneWidget,
+    );
     expect(tester.takeException(), isNull);
   });
 
