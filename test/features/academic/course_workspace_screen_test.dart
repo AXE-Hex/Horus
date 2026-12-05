@@ -135,6 +135,8 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
 
   final bool hasFolders;
   String title = 'Reading notes';
+  int? byteCount;
+  DateTime? readyAt;
   ({String query, CourseMaterialSort sort, CourseMaterialKind kind})?
   lastFileSearch;
   bool archived = false;
@@ -189,9 +191,21 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
     if (kind == CourseMaterialKind.image) return const [];
     return [
       if (folderId == placement && !archived && !removed)
-        (id: 'note-1', title: title, mime: 'text/plain'),
+        (
+          id: 'note-1',
+          title: title,
+          mime: 'text/plain',
+          byteCount: byteCount,
+          readyAt: readyAt,
+        ),
       if (copy case final saved? when saved.destinationId == folderId)
-        (id: saved.copyId, title: title, mime: 'text/plain'),
+        (
+          id: saved.copyId,
+          title: title,
+          mime: 'text/plain',
+          byteCount: byteCount,
+          readyAt: readyAt,
+        ),
     ];
   }
 }
@@ -1223,6 +1237,69 @@ void main() {
     await tester.pumpAndSettle();
     expect(materials.removed, isTrue);
     expect(find.text('Reading notes'), findsNothing);
+  });
+
+  test('course material listing retains authorized file metadata', () async {
+    final client = SupabaseClient(
+      'http://localhost:56321',
+      'test-key',
+      authOptions: const AuthClientOptions(autoRefreshToken: false),
+      httpClient: MockClient((request) async {
+        expect(request.url.path, '/rest/v1/rpc/list_course_material_files');
+        return http.Response(
+          jsonEncode([
+            {
+              'id': 'note-1',
+              'title': 'Ready',
+              'mime_type': 'text/plain',
+              'byte_count': 1536,
+              'ready_at': '2026-11-30T12:00:00Z',
+            },
+            {'id': 'note-2', 'title': 'Older', 'mime_type': 'text/plain'},
+          ]),
+          200,
+          headers: {'content-type': 'application/json'},
+          request: request,
+        );
+      }),
+    );
+    addTearDown(client.dispose);
+    final rows = await CourseMaterialAudienceRepository(
+      client,
+    ).listFiles(courseId: 'course-123', folderId: 'week-1', offset: 0);
+    expect(rows.first.byteCount, 1536);
+    expect(rows.first.readyAt, DateTime.utc(2026, 11, 30, 12));
+    expect(rows.last.byteCount, isNull);
+    expect(rows.last.readyAt, isNull);
+  });
+
+  testWidgets('a scoped handout displays real size and availability date', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 760);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final materials = _FixtureMaterials(hasFolders: true)
+      ..byteCount = 1536
+      ..readyAt = DateTime(2026, 11, 30, 12);
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      directMaterials: materials,
+      textScale: 2,
+    );
+
+    await tester.tap(find.text('Handouts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Week one'));
+    await tester.pumpAndSettle();
+    expect(
+      find.text(t.ui.formats.file_size_kibibytes(value: '1.5')),
+      findsOneWidget,
+    );
+    expect(find.text('Nov 30, 2026'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('a student browses the assigned folder and nested handout', (

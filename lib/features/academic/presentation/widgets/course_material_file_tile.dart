@@ -8,6 +8,7 @@ import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
 import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
 import 'package:horus/features/academic/domain/academic_draft_text_format.dart';
+import 'package:horus/features/academic/presentation/course_file_size_format.dart';
 import 'package:horus/features/academic/presentation/widgets/academic_draft_name_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/academic_draft_destination_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_pdf_preview.dart';
@@ -19,6 +20,7 @@ import 'package:horus/features/academic/presentation/widgets/course_image_previe
 import 'package:horus/features/academic/presentation/widgets/course_pdf_document.dart';
 import 'package:horus/features/academic/presentation/widgets/course_video_preview.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:url_launcher/url_launcher.dart';
 import 'package:uuid/uuid.dart';
 
@@ -157,7 +159,7 @@ class _CourseMaterialFileTileState
         scope: scope,
         kind: kind,
         audienceScoped: true,
-        replacement: file,
+        replacement: (id: file.id, title: file.title, mime: file.mime),
       ),
     );
     if (uploaded == true && _ownsScope) widget.onChanged();
@@ -234,6 +236,13 @@ class _CourseMaterialFileTileState
   @override
   Widget build(BuildContext context) {
     final folderId = _saving ? null : widget.editableFolder;
+    final size = formatCourseFileSize(file.byteCount);
+    final readyAt = file.readyAt;
+    final availableDate = readyAt == null
+        ? null
+        : DateFormat.yMMMd(
+            Localizations.localeOf(context).toLanguageTag(),
+          ).format(readyAt.toLocal());
     final image = AcademicDraftFolderRepository.imageExtensions.containsKey(
       file.mime,
     );
@@ -289,6 +298,15 @@ class _CourseMaterialFileTileState
       contentPadding: EdgeInsets.zero,
       horizontalTitleGap: AppSpacing.sm,
       title: Text(file.title),
+      subtitle: size == null && availableDate == null
+          ? null
+          : Wrap(
+              spacing: AppSpacing.sm,
+              children: [
+                if (size != null) Text(size),
+                if (availableDate != null) Text(availableDate),
+              ],
+            ),
       onTap: pdfPreview
           ? () => showHorusDialog<void>(
               context: context,

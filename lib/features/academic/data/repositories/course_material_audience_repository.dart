@@ -12,7 +12,13 @@ final courseMaterialAudienceRepositoryProvider =
     );
 
 typedef CourseMaterialFolder = ({String id, String name});
-typedef CourseMaterialFile = ({String id, String title, String mime});
+typedef CourseMaterialFile = ({
+  String id,
+  String title,
+  String mime,
+  int? byteCount,
+  DateTime? readyAt,
+});
 
 typedef CourseMaterialVersion = ({
   String id,
@@ -102,6 +108,8 @@ class CourseMaterialAudienceRepository {
               id: row.requiredString('id'),
               title: row.requiredString('title'),
               mime: row.requiredString('mime_type'),
+              byteCount: row.optionalInt('byte_count'),
+              readyAt: row.optionalDateTime('ready_at'),
             );
           })
           .toList(growable: false);
