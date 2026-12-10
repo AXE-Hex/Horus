@@ -25,6 +25,7 @@ import 'package:horus/features/academic/presentation/screens/course_workspace_sc
 import 'package:horus/features/academic/presentation/widgets/course_draft_folders_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_audience_folders.dart';
+import 'package:horus/features/academic/presentation/widgets/course_material_folder_form.dart';
 import 'package:horus/features/academic/presentation/providers/course_catalog_provider.dart';
 import 'package:horus/features/academic/presentation/screens/courses_screen.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
@@ -780,6 +781,8 @@ void main() {
     );
     await tester.tap(find.text(t.course_workspace.new_folder));
     await tester.pumpAndSettle();
+    expect(find.byType(CourseMaterialFolderForm), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
     await tester.enterText(find.byType(TextFormField), 'Exam guides');
     await tester.pumpAndSettle();
     expect(
@@ -813,6 +816,56 @@ void main() {
       subject: 'student-1',
     ));
     expect(find.text('Exam guides'), findsOneWidget);
+  });
+
+  testWidgets('folder creation fits an Arabic phone at 200 percent text', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 620);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final materials = _FixtureMaterials(hasFolders: true, writable: true);
+    await _pumpWorkspace(
+      tester,
+      locale: AppLocale.ar,
+      textScale: 2,
+      section: CourseWorkspaceSection.materials,
+      directMaterials: materials,
+      role: UserRole.professor,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.uploadMaterials.code,
+      },
+    );
+    final open = find.text(t.course_workspace.new_folder);
+    await tester.ensureVisible(open);
+    await tester.tap(open);
+    await tester.pumpAndSettle();
+
+    final form = find.byType(CourseMaterialFolderForm);
+    expect(form, findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+    await tester.enterText(find.byType(TextFormField), 'Week two materials');
+    final audience = find.byType(
+      DropdownButtonFormField<CourseMaterialAudience>,
+    );
+    await tester.ensureVisible(audience);
+    await tester.tap(audience);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.material_audience_course));
+    await tester.pumpAndSettle();
+    final submit = find.widgetWithText(
+      FilledButton,
+      t.course_workspace.new_folder,
+    );
+    await tester.ensureVisible(submit);
+    await tester.tap(submit);
+    await tester.pumpAndSettle();
+
+    expect(materials.created.single.audience, CourseMaterialAudience.course);
+    expect(form, findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets(

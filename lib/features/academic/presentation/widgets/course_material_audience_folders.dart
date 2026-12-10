@@ -279,13 +279,13 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
       context.go(_folderLocation(widget.courseId, folder.id));
 
   Future<void> _createFolder(_MaterialPageKey page) async {
-    final created = await showHorusDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => CourseMaterialFolderForm(
-        courseId: page.courseId,
-        parentId: page.folderId,
-        scope: page.scope,
+    final created = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => CourseMaterialFolderForm(
+          courseId: page.courseId,
+          parentId: page.folderId,
+          scope: page.scope,
+        ),
       ),
     );
     if (mounted &&
@@ -297,14 +297,14 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
   }
 
   Future<void> _assignAudience(CourseMaterialFolder folder) async {
-    final updated = await showHorusDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (_) => CourseMaterialFolderForm(
-        courseId: widget.courseId,
-        parentId: null,
-        scope: widget.scope,
-        legacyFolder: folder,
+    final updated = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => CourseMaterialFolderForm(
+          courseId: widget.courseId,
+          parentId: null,
+          scope: widget.scope,
+          legacyFolder: folder,
+        ),
       ),
     );
     if (mounted &&

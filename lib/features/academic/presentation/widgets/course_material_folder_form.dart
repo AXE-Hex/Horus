@@ -4,10 +4,11 @@ import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
 import 'package:horus/features/academic/domain/course_material_audience.dart';
-import 'package:horus/shared/widgets/horus_dialog.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
 
@@ -159,105 +160,100 @@ class _CourseMaterialFolderFormState
         : t.course_workspace.material_assign_audience;
     return PopScope(
       canPop: !_saving,
-      child: HorusDialog(
-        title: Text(actionLabel),
-        content: allowed
-            ? SizedBox(
-                width: 430,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (legacy != null) ...[
-                      Text(
-                        legacy.name,
-                        style: Theme.of(context).textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: AppSpacing.sm),
-                      Text(t.course_workspace.material_legacy_audience_note),
-                    ] else
-                      TextFormField(
-                        enabled: !_saving,
-                        autofocus: true,
-                        maxLength: 120,
-                        decoration: InputDecoration(
-                          labelText: t.course_workspace.folder_name,
-                        ),
-                        onChanged: (value) =>
-                            setState(() => _name = value.trim()),
-                      ),
+      child: HorusPageScaffold(
+        maxContentWidth: AppLayout.formWidth,
+        appBar: AppBar(
+          title: Text(actionLabel),
+          automaticallyImplyLeading: false,
+          leading: _saving ? null : const BackButton(),
+        ),
+        body: allowed
+            ? ListView(
+                children: [
+                  if (legacy != null) ...[
+                    Text(
+                      legacy.name,
+                      style: Theme.of(context).textTheme.titleMedium,
+                    ),
                     const SizedBox(height: AppSpacing.sm),
-                    if (_inherited)
-                      Text(t.course_workspace.material_inherited_audience)
-                    else
-                      DropdownButtonFormField<CourseMaterialAudience>(
-                        isExpanded: true,
-                        isDense: false,
-                        itemHeight: null,
-                        initialValue: _audience,
-                        decoration: InputDecoration(
-                          labelText: t.course_workspace.material_audience,
-                        ),
-                        items: [
-                          for (final choice in CourseMaterialAudience.values)
-                            DropdownMenuItem(
-                              value: choice,
-                              child: Text(_audienceLabel(choice)),
-                            ),
-                        ],
-                        onChanged: _saving
-                            ? null
-                            : (choice) => setState(() {
-                                _audience = choice;
-                                _searchInput.clear();
-                                _search = '';
-                                _subject = null;
-                                _offset = 0;
-                              }),
+                    Text(t.course_workspace.material_legacy_audience_note),
+                  ] else
+                    TextFormField(
+                      enabled: !_saving,
+                      autofocus: true,
+                      maxLength: 120,
+                      decoration: InputDecoration(
+                        labelText: t.course_workspace.folder_name,
                       ),
-                    if (!_inherited && _requiresSubject) ...[
-                      const SizedBox(height: AppSpacing.md),
-                      TextField(
-                        enabled: !_saving,
-                        controller: _searchInput,
-                        maxLength: 120,
-                        textInputAction: TextInputAction.search,
-                        decoration: InputDecoration(
-                          labelText:
-                              t.course_workspace.material_recipient_search,
-                          suffixIcon: IconButton(
-                            onPressed: _saving ? null : _submitSearch,
-                            tooltip:
-                                t.course_workspace.material_recipient_search,
-                            icon: const Icon(Icons.search),
+                      onChanged: (value) =>
+                          setState(() => _name = value.trim()),
+                    ),
+                  const SizedBox(height: AppSpacing.sm),
+                  if (_inherited)
+                    Text(t.course_workspace.material_inherited_audience)
+                  else
+                    DropdownButtonFormField<CourseMaterialAudience>(
+                      isExpanded: true,
+                      isDense: false,
+                      itemHeight: null,
+                      initialValue: _audience,
+                      decoration: InputDecoration(
+                        labelText: t.course_workspace.material_audience,
+                      ),
+                      items: [
+                        for (final choice in CourseMaterialAudience.values)
+                          DropdownMenuItem(
+                            value: choice,
+                            child: Text(_audienceLabel(choice)),
                           ),
+                      ],
+                      onChanged: _saving
+                          ? null
+                          : (choice) => setState(() {
+                              _audience = choice;
+                              _searchInput.clear();
+                              _search = '';
+                              _subject = null;
+                              _offset = 0;
+                            }),
+                    ),
+                  if (!_inherited && _requiresSubject) ...[
+                    const SizedBox(height: AppSpacing.md),
+                    TextField(
+                      enabled: !_saving,
+                      controller: _searchInput,
+                      maxLength: 120,
+                      textInputAction: TextInputAction.search,
+                      decoration: InputDecoration(
+                        labelText: t.course_workspace.material_recipient_search,
+                        suffixIcon: IconButton(
+                          onPressed: _saving ? null : _submitSearch,
+                          tooltip: t.course_workspace.material_recipient_search,
+                          icon: const Icon(Icons.search),
                         ),
-                        onSubmitted: (_) => _submitSearch(),
                       ),
-                      _choices(),
-                    ],
-                    if (_saving) const LinearProgressIndicator(),
-                    if (_failed)
-                      Text(
-                        legacy == null
-                            ? t.course_workspace.folder_save_failed
-                            : t.course_workspace.file_action_failed,
-                      ),
+                      onSubmitted: (_) => _submitSearch(),
+                    ),
+                    _choices(),
                   ],
-                ),
+                  if (_saving) const LinearProgressIndicator(),
+                  if (_failed)
+                    Text(
+                      legacy == null
+                          ? t.course_workspace.folder_save_failed
+                          : t.course_workspace.file_action_failed,
+                    ),
+                  const SizedBox(height: AppSpacing.lg),
+                  Align(
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: FilledButton(
+                      onPressed: _valid && !_saving ? _create : null,
+                      child: Text(actionLabel),
+                    ),
+                  ),
+                ],
               )
-            : Text(t.resource_errors.forbidden),
-        actions: [
-          TextButton(
-            onPressed: _saving ? null : () => Navigator.of(context).pop(),
-            child: Text(t.shared.cancel),
-          ),
-          if (allowed)
-            FilledButton(
-              onPressed: _valid && !_saving ? _create : null,
-              child: Text(actionLabel),
-            ),
-        ],
+            : Center(child: Text(t.resource_errors.forbidden)),
       ),
     );
   }
