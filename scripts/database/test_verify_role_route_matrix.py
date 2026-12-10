@@ -60,6 +60,10 @@ class LocalQueryRowsTest(unittest.TestCase):
         self.assertEqual(
             capabilities["/courses/:courseId/:section"], capabilities["/courses"]
         )
+        self.assertEqual(
+            capabilities["/courses/:courseId/materials/folders/:folderId"],
+            capabilities["/courses"],
+        )
         self.assertIn("/conversations/:conversationId", capabilities)
 
     def test_effective_route_inventory_still_rejects_unfiltered_duplicates(self):

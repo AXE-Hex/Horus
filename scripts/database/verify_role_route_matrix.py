@@ -146,6 +146,7 @@ def route_contract() -> tuple[set[str], dict[str, set[str]]]:
         ":conversationId": "/conversations/:conversationId",
         ":courseId": "/courses/:courseId",
         ":section": "/courses/:courseId/:section",
+        "folders/:folderId": "/courses/:courseId/materials/folders/:folderId",
     }
     require(
         {path for path in declared if not path.startswith("/")} == set(nested),
@@ -154,11 +155,14 @@ def route_contract() -> tuple[set[str], dict[str, set[str]]]:
     require(
         "/courses" in capabilities
         and bool(capabilities["/courses"])
-        and "routeCapabilities['/courses']" in guard,
+        and "routeCapabilities['/courses']" in guard
+        and "isCourseMaterialFolderPath(path)" in guard,
         "Nested course routes lost their parent capability",
     )
     full_paths = {nested.get(path, path) for path in declared}
-    inherited_course_paths = {nested[":courseId"], nested[":section"]}
+    inherited_course_paths = {
+        nested[":courseId"], nested[":section"], nested["folders/:folderId"]
+    }
     for path in inherited_course_paths:
         capabilities[path] = set(capabilities["/courses"])
     require(
