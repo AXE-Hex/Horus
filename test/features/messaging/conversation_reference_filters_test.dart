@@ -236,7 +236,12 @@ void main() {
               .read(conversationsProvider.future)
               .timeout(const Duration(seconds: 10));
         });
-        await tester.pumpAndSettle();
+        // The resolved inbox is the wait condition. Settling every animation
+        // can time out while other shell indicators continue scheduling frames.
+        final newPeer = find.text('New account peer 2');
+        for (var frame = 0; frame < 20 && newPeer.evaluate().isEmpty; frame++) {
+          await tester.pump(const Duration(milliseconds: 50));
+        }
         expect(
           tester.widget<TextField>(find.byType(TextField)).controller!.text,
           isEmpty,

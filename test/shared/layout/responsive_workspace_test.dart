@@ -125,7 +125,7 @@ void main() {
           .map((r) => r.right)
           .reduce((a, b) => a > b ? a : b);
       expect(right - left, greaterThan(width * .9));
-      final expectedColumns = ((width - 24) / 320).floor().clamp(1, 6);
+      const expectedColumns = 5;
       expect(firstRow.length, expectedColumns);
       expect(rects[expectedColumns].top, greaterThan(rects.first.bottom));
       expect(

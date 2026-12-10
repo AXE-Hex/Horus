@@ -7,6 +7,7 @@ import 'package:horus/core/router/back_navigation.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/data/models/exam_planning_models.dart';
 import 'package:horus/features/academic/data/repositories/exam_planning_repository.dart';
+import 'package:horus/features/academic/presentation/providers/exam_planning_provider.dart';
 import 'package:horus/features/academic/presentation/providers/exam_schedule_provider.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/app_card.dart';

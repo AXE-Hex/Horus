@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
-import 'package:horus/features/academic/data/repositories/exam_planning_repository.dart';
+import 'package:horus/features/academic/presentation/providers/exam_planning_provider.dart';
 import 'package:horus/features/academic/presentation/screens/exam_planning_screen.dart';
 import 'package:horus/features/academic/presentation/screens/transcript_screen.dart';
 import 'package:horus/features/academic/presentation/screens/academic_progress_screen.dart';
