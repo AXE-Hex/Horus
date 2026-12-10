@@ -591,13 +591,14 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                 IconButton(
                   tooltip: t.course_workspace.draft_show_archive,
                   icon: const Icon(Icons.inventory_2_outlined),
-                  onPressed: () => showHorusDialog<void>(
-                    context: context,
-                    builder: (_) => CourseMaterialArchiveDialog(
-                      courseId: widget.courseId,
-                      folderId: editableFolder,
-                      scope: widget.scope,
-                      onRestored: onChanged,
+                  onPressed: () => Navigator.of(context).push<void>(
+                    MaterialPageRoute(
+                      builder: (_) => CourseMaterialArchiveScreen(
+                        courseId: widget.courseId,
+                        folderId: editableFolder,
+                        scope: widget.scope,
+                        onRestored: onChanged,
+                      ),
                     ),
                   ),
                 ),

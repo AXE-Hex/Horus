@@ -1162,13 +1162,18 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Reading notes'), findsOneWidget);
+      expect(
+        find.widgetWithText(AppBar, t.course_workspace.draft_show_archive),
+        findsOneWidget,
+      );
+      expect(find.byType(AlertDialog), findsNothing);
       await tester.tap(
         find.byTooltip(t.course_workspace.material_restore_file),
       );
       await tester.pumpAndSettle();
       expect(materials.archived, isFalse);
       expect(find.text(t.course_workspace.draft_archive_empty), findsOneWidget);
-      await tester.tap(find.text(t.shared.close).last);
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       expect(find.text('Reading notes'), findsOneWidget);
     },
@@ -1460,7 +1465,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(materials.rootArchived, isFalse);
-      await tester.tap(find.text(t.shared.close));
+      await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       expect(find.text('Handouts'), findsOneWidget);
     },

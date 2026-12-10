@@ -4,9 +4,10 @@ import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
-import 'package:horus/shared/widgets/horus_dialog.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
@@ -58,8 +59,8 @@ final _archivedMaterials = FutureProvider.autoDispose
           : empty;
     }, retry: (_, _) => null);
 
-class CourseMaterialArchiveDialog extends ConsumerStatefulWidget {
-  const CourseMaterialArchiveDialog({
+class CourseMaterialArchiveScreen extends ConsumerStatefulWidget {
+  const CourseMaterialArchiveScreen({
     super.key,
     required this.courseId,
     required this.folderId,
@@ -73,12 +74,12 @@ class CourseMaterialArchiveDialog extends ConsumerStatefulWidget {
   final VoidCallback onRestored;
 
   @override
-  ConsumerState<CourseMaterialArchiveDialog> createState() =>
-      _CourseMaterialArchiveDialogState();
+  ConsumerState<CourseMaterialArchiveScreen> createState() =>
+      _CourseMaterialArchiveScreenState();
 }
 
-class _CourseMaterialArchiveDialogState
-    extends ConsumerState<CourseMaterialArchiveDialog> {
+class _CourseMaterialArchiveScreenState
+    extends ConsumerState<CourseMaterialArchiveScreen> {
   int _offset = 0;
   bool _saving = false;
   String? _error;
@@ -147,34 +148,26 @@ class _CourseMaterialArchiveDialogState
     final provider = _archivedMaterials(_page);
     return PopScope(
       canPop: !_saving || !allowed,
-      child: HorusDialog(
-        title: Text(t.course_workspace.draft_show_archive),
-        scrollable: false,
-        content: SizedBox(
-          width: 500,
-          height: MediaQuery.sizeOf(context).height * .46,
-          child: allowed
-              ? ref
-                    .watch(provider)
-                    .when(
-                      skipLoadingOnRefresh: false,
-                      loading: () => const HorusLoadingState(inline: true),
-                      error: (_, _) => HorusErrorState(
-                        message: t.course_workspace.file_action_failed,
-                        onRetry: () => ref.invalidate(provider),
-                      ),
-                      data: _items,
-                    )
-              : Text(t.resource_errors.forbidden),
+      child: HorusPageScaffold(
+        maxContentWidth: AppLayout.readingWidth,
+        appBar: AppBar(
+          title: Text(t.course_workspace.draft_show_archive),
+          automaticallyImplyLeading: false,
+          leading: _saving && allowed ? null : const BackButton(),
         ),
-        actions: [
-          TextButton(
-            onPressed: _saving && allowed
-                ? null
-                : () => Navigator.of(context).pop(),
-            child: Text(t.shared.close),
-          ),
-        ],
+        body: allowed
+            ? ref
+                  .watch(provider)
+                  .when(
+                    skipLoadingOnRefresh: false,
+                    loading: () => const HorusLoadingState(inline: true),
+                    error: (_, _) => HorusErrorState(
+                      message: t.course_workspace.file_action_failed,
+                      onRetry: () => ref.invalidate(provider),
+                    ),
+                    data: _items,
+                  )
+            : Center(child: Text(t.resource_errors.forbidden)),
       ),
     );
   }
