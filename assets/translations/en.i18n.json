@@ -639,6 +639,8 @@
     "material_delete_notice": "Delete this file from course materials and the archive?",
     "material_assign_audience": "Assign audience",
     "material_find_folders": "Find material folders",
+    "material_show_folder_grid": "Show folders as a grid",
+    "material_show_folder_list": "Show folders as a list",
     "material_find_content": "Find files and folders",
     "material_sort": "Sort materials",
     "material_filter": "Filter by file type",

@@ -1235,6 +1235,64 @@ void main() {
     expect(find.text('Reading notes'), findsOneWidget);
   });
 
+  for (final (width, locale, scale) in [
+    (320.0, AppLocale.ar, 2.0),
+    (1024.0, AppLocale.en, 1.0),
+  ]) {
+    testWidgets('folder grid adapts, opens and restores at $width', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, 800);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final materials = _FixtureMaterials(hasFolders: true);
+      await _pumpWorkspace(
+        tester,
+        locale: locale,
+        textScale: scale,
+        initialFolderId: 'handouts',
+        directMaterials: materials,
+      );
+
+      final showGrid = t.course_workspace.material_show_folder_grid;
+      final showList = t.course_workspace.material_show_folder_list;
+      final weekOne = find.widgetWithText(ListTile, 'Week one');
+      final weekTwo = find.widgetWithText(ListTile, 'Week two');
+      expect(
+        tester.getTopLeft(weekOne).dy,
+        lessThan(tester.getTopLeft(weekTwo).dy),
+      );
+      await tester.tap(find.byTooltip(showGrid));
+      await tester.pumpAndSettle();
+      final first = tester.getTopLeft(weekOne);
+      final second = tester.getTopLeft(weekTwo);
+      if (width == 320) {
+        expect(first.dx, second.dx);
+        expect(first.dy, lessThan(second.dy));
+      } else {
+        expect(first.dy, second.dy);
+        expect(first.dx, lessThan(second.dx));
+      }
+
+      await tester.tap(weekOne);
+      await tester.pumpAndSettle();
+      expect(materials.openedFolderPaths.last, 'week-1');
+      expect(find.text('Reading notes'), findsOneWidget);
+      await tester.tap(find.byType(BackButton));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip(showList), findsOneWidget);
+      await tester.tap(find.byTooltip(showList));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip(showGrid), findsOneWidget);
+      expect(
+        tester.getTopLeft(weekOne).dy,
+        lessThan(tester.getTopLeft(weekTwo).dy),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
   testWidgets('direct move picker fits narrow Arabic at 200 percent', (
     tester,
   ) async {

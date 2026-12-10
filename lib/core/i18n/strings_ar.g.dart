@@ -564,6 +564,8 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get material_delete_notice => 'حذف هذا الملف من مواد المقرر والأرشيف؟';
 	@override String get material_assign_audience => 'تعيين الجمهور';
 	@override String get material_find_folders => 'البحث في مجلدات المواد';
+	@override String get material_show_folder_grid => 'عرض المجلدات في شبكة';
+	@override String get material_show_folder_list => 'عرض المجلدات في قائمة';
 	@override String get material_find_content => 'البحث في الملفات والمجلدات';
 	@override String get material_sort => 'ترتيب المواد';
 	@override String get material_filter => 'التصفية حسب نوع الملف';
@@ -5489,6 +5491,8 @@ extension on TranslationsAr {
 			'course_workspace.material_delete_notice' => 'حذف هذا الملف من مواد المقرر والأرشيف؟',
 			'course_workspace.material_assign_audience' => 'تعيين الجمهور',
 			'course_workspace.material_find_folders' => 'البحث في مجلدات المواد',
+			'course_workspace.material_show_folder_grid' => 'عرض المجلدات في شبكة',
+			'course_workspace.material_show_folder_list' => 'عرض المجلدات في قائمة',
 			'course_workspace.material_find_content' => 'البحث في الملفات والمجلدات',
 			'course_workspace.material_sort' => 'ترتيب المواد',
 			'course_workspace.material_filter' => 'التصفية حسب نوع الملف',
@@ -5958,10 +5962,10 @@ extension on TranslationsAr {
 			'extracted.name_english' => 'الاسم بالإنجليزية',
 			'extracted.name_arabic' => 'الاسم بالعربية',
 			'extracted.category' => 'القسم',
-			'extracted.description_english' => 'الوصف بالإنجليزية',
-			'extracted.description_arabic' => 'الوصف بالعربية',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.description_english' => 'الوصف بالإنجليزية',
+			'extracted.description_arabic' => 'الوصف بالعربية',
 			'extracted.permissions' => 'الصلاحيات',
 			'extracted.role_created' => 'تم إنشاء الرتبة بنجاح',
 			'extracted.merge_two_roles' => 'دمج رتبتين',
@@ -6472,10 +6476,10 @@ extension on TranslationsAr {
 			'shared.device' => 'جهاز',
 			'shared.location' => 'موقع',
 			'shared.contact_us' => 'اتصل بنا',
-			'shared.support_title' => 'الدعم والمساعدة',
-			'shared.email_us' => 'راسلنا عبر البريد الإلكتروني',
 			_ => null,
 		} ?? switch (path) {
+			'shared.support_title' => 'الدعم والمساعدة',
+			'shared.email_us' => 'راسلنا عبر البريد الإلكتروني',
 			'shared.call_us' => 'اتصل بنا',
 			'shared.whatsapp' => 'واتساب',
 			'shared.report_issue' => 'الإبلاغ عن مشكلة',
@@ -6986,10 +6990,10 @@ extension on TranslationsAr {
 			'ui.registration.weekly_timetable' => 'الجدول الأسبوعي',
 			'ui.registration.back_to_edit' => 'العودة للتعديل',
 			'ui.registration.confirming' => 'جارٍ التأكيد…',
-			'ui.registration.submit_registration' => 'إرسال طلب التسجيل',
-			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'عالج متطلبات الساعات أو السعة أو الجدول قبل التأكيد.',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.submit_registration' => 'إرسال طلب التسجيل',
+			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'عالج متطلبات الساعات أو السعة أو الجدول قبل التأكيد.',
 			'ui.registration.your_gpa' => 'معدلك التراكمي',
 			'ui.registration.pending_publication' => 'بانتظار النشر',
 			'ui.registration.priority_tier' => 'شريحة الأولوية',
@@ -7500,10 +7504,10 @@ extension on TranslationsAr {
 			'resource_errors.unknown' => 'حدث خطأ. يرجى المحاولة مجددًا.',
 			'resource_errors.invalid_repository' => ({required Object label}) => 'معرّف ${label} في المستودع غير صالح.',
 			'resource_errors.invalid_limit' => 'حد النتائج غير صالح.',
-			'resource_errors.invalid_page' => 'نطاق الصفحة غير صالح.',
-			'resource_errors.record_missing' => 'تعذر العثور على السجل المطلوب.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.invalid_page' => 'نطاق الصفحة غير صالح.',
+			'resource_errors.record_missing' => 'تعذر العثور على السجل المطلوب.',
 			'resource_errors.invalid_link_duration' => 'مدة رابط الملف غير صالحة.',
 			'resource_errors.course_file_unavailable' => 'ملف المقرر هذا غير متاح.',
 			'resource_errors.upload_failed' => 'تعذر إكمال رفع الملف.',

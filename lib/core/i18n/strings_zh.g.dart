@@ -498,6 +498,8 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get material_delete_notice => '从课程资料和存档中删除此文件吗？';
 	@override String get material_assign_audience => '指定受众';
 	@override String get material_find_folders => '查找资料文件夹';
+	@override String get material_show_folder_grid => '以网格显示文件夹';
+	@override String get material_show_folder_list => '以列表显示文件夹';
 	@override String get material_find_content => '查找文件和文件夹';
 	@override String get material_sort => '排序资料';
 	@override String get material_filter => '按文件类型筛选';
@@ -5430,6 +5432,8 @@ extension on TranslationsZh {
 			'course_workspace.material_delete_notice' => '从课程资料和存档中删除此文件吗？',
 			'course_workspace.material_assign_audience' => '指定受众',
 			'course_workspace.material_find_folders' => '查找资料文件夹',
+			'course_workspace.material_show_folder_grid' => '以网格显示文件夹',
+			'course_workspace.material_show_folder_list' => '以列表显示文件夹',
 			'course_workspace.material_find_content' => '查找文件和文件夹',
 			'course_workspace.material_sort' => '排序资料',
 			'course_workspace.material_filter' => '按文件类型筛选',
@@ -5444,10 +5448,10 @@ extension on TranslationsZh {
 			'course_workspace.draft_files' => '草稿文件',
 			'course_workspace.no_draft_files' => '此文件夹中没有文件。',
 			'course_workspace.rename_draft' => '重命名',
-			'course_workspace.draft_move' => '移动',
-			'course_workspace.draft_move_destination' => '选择目标位置',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.draft_move' => '移动',
+			'course_workspace.draft_move_destination' => '选择目标位置',
 			'course_workspace.draft_move_here' => '移动到这里',
 			'course_workspace.draft_copy' => '复制',
 			'course_workspace.draft_copy_here' => '复制到这里',
@@ -5958,10 +5962,10 @@ extension on TranslationsZh {
 			'academic.cs402_artificial_intelligence' => 'CS402 人工智能',
 			'academic.cs410_computer_vision' => 'CS410 计算机视觉',
 			'academic.cs405_machine_learning' => 'CS405 机器学习',
-			'academic.cumulative_gpa' => '累积绩点',
-			'academic.database_systems' => '数据库系统',
 			_ => null,
 		} ?? switch (path) {
+			'academic.cumulative_gpa' => '累积绩点',
+			'academic.database_systems' => '数据库系统',
 			'academic.data_structures' => '数据结构',
 			'academic.d_mmmm' => 'MMMM',
 			'academic.deep_learning' => '深度学习',
@@ -6472,10 +6476,10 @@ extension on TranslationsZh {
 			'extracted.teaching' => '教学',
 			'extracted.leadership' => '领导',
 			'extracted.external' => '外部的',
-			'extracted.quick_actions' => '快速行动',
-			'extracted.delete' => '删除',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.quick_actions' => '快速行动',
+			'extracted.delete' => '删除',
 			'extracted.merged' => '合并',
 			'extracted.user_details' => '用户详细信息',
 			'extracted.verification' => '确认',
@@ -6986,10 +6990,10 @@ extension on TranslationsZh {
 			'ui.registration.weekly_timetable' => '周课表',
 			'ui.registration.back_to_edit' => '返回编辑',
 			'ui.registration.confirming' => '正在确认…',
-			'ui.registration.submit_registration' => '提交选课登记',
-			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => '确认前请解决学分、容量或课表要求。',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.submit_registration' => '提交选课登记',
+			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => '确认前请解决学分、容量或课表要求。',
 			'ui.registration.your_gpa' => '您的绩点',
 			'ui.registration.pending_publication' => '等待发布',
 			'ui.registration.priority_tier' => '优先级',
@@ -7500,10 +7504,10 @@ extension on TranslationsZh {
 			'resource_errors.unknown' => '出现错误。请重试。',
 			'resource_errors.invalid_repository' => ({required Object label}) => '无效的存储库${label}。',
 			'resource_errors.invalid_limit' => '结果数量限制无效。',
-			'resource_errors.invalid_page' => '分页范围无效。',
-			'resource_errors.record_missing' => '找不到请求的记录。',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.invalid_page' => '分页范围无效。',
+			'resource_errors.record_missing' => '找不到请求的记录。',
 			'resource_errors.invalid_link_duration' => '文件链接有效期无效。',
 			'resource_errors.course_file_unavailable' => '此课程文件不可用。',
 			'resource_errors.upload_failed' => '无法完成文件上传。',

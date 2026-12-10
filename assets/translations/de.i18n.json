@@ -580,6 +580,8 @@
     "material_delete_notice": "Diese Datei aus den Kursmaterialien und dem Archiv löschen?",
     "material_assign_audience": "Zielgruppe zuweisen",
     "material_find_folders": "Materialordner finden",
+    "material_show_folder_grid": "Ordner als Raster anzeigen",
+    "material_show_folder_list": "Ordner als Liste anzeigen",
     "material_find_content": "Dateien und Ordner finden",
     "material_sort": "Materialien sortieren",
     "material_filter": "Nach Dateityp filtern",

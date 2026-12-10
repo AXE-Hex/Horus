@@ -498,6 +498,8 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get material_delete_notice => 'Diese Datei aus den Kursmaterialien und dem Archiv löschen?';
 	@override String get material_assign_audience => 'Zielgruppe zuweisen';
 	@override String get material_find_folders => 'Materialordner finden';
+	@override String get material_show_folder_grid => 'Ordner als Raster anzeigen';
+	@override String get material_show_folder_list => 'Ordner als Liste anzeigen';
 	@override String get material_find_content => 'Dateien und Ordner finden';
 	@override String get material_sort => 'Materialien sortieren';
 	@override String get material_filter => 'Nach Dateityp filtern';
@@ -5430,6 +5432,8 @@ extension on TranslationsDe {
 			'course_workspace.material_delete_notice' => 'Diese Datei aus den Kursmaterialien und dem Archiv löschen?',
 			'course_workspace.material_assign_audience' => 'Zielgruppe zuweisen',
 			'course_workspace.material_find_folders' => 'Materialordner finden',
+			'course_workspace.material_show_folder_grid' => 'Ordner als Raster anzeigen',
+			'course_workspace.material_show_folder_list' => 'Ordner als Liste anzeigen',
 			'course_workspace.material_find_content' => 'Dateien und Ordner finden',
 			'course_workspace.material_sort' => 'Materialien sortieren',
 			'course_workspace.material_filter' => 'Nach Dateityp filtern',
@@ -5444,10 +5448,10 @@ extension on TranslationsDe {
 			'course_workspace.draft_files' => 'Entwurfsdateien',
 			'course_workspace.no_draft_files' => 'Dieser Ordner enthält keine Dateien.',
 			'course_workspace.rename_draft' => 'Umbenennen',
-			'course_workspace.draft_move' => 'Verschieben',
-			'course_workspace.draft_move_destination' => 'Ziel auswählen',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.draft_move' => 'Verschieben',
+			'course_workspace.draft_move_destination' => 'Ziel auswählen',
 			'course_workspace.draft_move_here' => 'Hierher verschieben',
 			'course_workspace.draft_copy' => 'Kopieren',
 			'course_workspace.draft_copy_here' => 'Hierher kopieren',
@@ -5958,10 +5962,10 @@ extension on TranslationsDe {
 			'academic.credits_1' => 'Credits',
 			'academic.cs410_computer_vision' => 'CS410 Computer Vision',
 			'academic.d_mmmm' => 'd MMMM',
-			'academic.cumulative_gpa' => 'Kumulierter GPA',
-			'academic.cs405_machine_learning' => 'CS405 Maschinelles Lernen',
 			_ => null,
 		} ?? switch (path) {
+			'academic.cumulative_gpa' => 'Kumulierter GPA',
+			'academic.cs405_machine_learning' => 'CS405 Maschinelles Lernen',
 			'academic.data_structures' => 'Datenstrukturen',
 			'academic.database_systems' => 'Datenbanksysteme',
 			'academic.days' => 'Tage',
@@ -6472,10 +6476,10 @@ extension on TranslationsDe {
 			'extracted.facilities' => 'Einrichtungen',
 			'extracted.permissions_1' => 'Berechtigungen:',
 			'extracted.merged' => 'VERSCHMELZT',
-			'extracted.user_details' => 'Benutzerdetails',
-			'extracted.quick_actions' => 'Schnelle Aktionen',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.user_details' => 'Benutzerdetails',
+			'extracted.quick_actions' => 'Schnelle Aktionen',
 			'extracted.verification' => 'Überprüfung',
 			'extracted.second_role' => 'Zweite Rolle',
 			'extracted.merge_two_roles' => 'Zwei Rollen zusammenführen',
@@ -6986,10 +6990,10 @@ extension on TranslationsDe {
 			'ui.registration.weekly_timetable' => 'Wochenstundenplan',
 			'ui.registration.back_to_edit' => 'Zurück zur Bearbeitung',
 			'ui.registration.confirming' => 'Wird bestätigt…',
-			'ui.registration.submit_registration' => 'Registrierung einreichen',
-			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Erfüllen Sie vor der Bestätigung die Anforderungen an Leistungspunkte, Kapazität oder Stundenplan.',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.submit_registration' => 'Registrierung einreichen',
+			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Erfüllen Sie vor der Bestätigung die Anforderungen an Leistungspunkte, Kapazität oder Stundenplan.',
 			'ui.registration.your_gpa' => 'Ihr Notendurchschnitt',
 			'ui.registration.pending_publication' => 'Veröffentlichung ausstehend',
 			'ui.registration.priority_tier' => 'Prioritätsstufe',
@@ -7500,10 +7504,10 @@ extension on TranslationsDe {
 			'resource_errors.unknown' => 'Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.',
 			'resource_errors.invalid_repository' => ({required Object label}) => 'Ungültige Repository-Angabe: ${label}.',
 			'resource_errors.invalid_limit' => 'Ungültige Ergebnisbegrenzung.',
-			'resource_errors.invalid_page' => 'Ungültiger Seitenbereich.',
-			'resource_errors.record_missing' => 'Der angeforderte Datensatz wurde nicht gefunden.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.invalid_page' => 'Ungültiger Seitenbereich.',
+			'resource_errors.record_missing' => 'Der angeforderte Datensatz wurde nicht gefunden.',
 			'resource_errors.invalid_link_duration' => 'Ungültige Dateilinkdauer.',
 			'resource_errors.course_file_unavailable' => 'Diese Kursdatei ist nicht verfügbar.',
 			'resource_errors.upload_failed' => 'Der Datei-Upload konnte nicht abgeschlossen werden.',

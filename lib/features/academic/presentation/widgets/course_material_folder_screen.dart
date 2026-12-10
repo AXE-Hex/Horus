@@ -38,6 +38,10 @@ class CourseMaterialFolderScreen extends ConsumerWidget {
       folderId: folderId,
       scope: scope,
     ));
+    // Keep course-scoped browsing state alive while the next folder path loads.
+    final memory = ref.watch(
+      _folderBrowsingMemory((courseId: courseId, scope: scope)),
+    );
     final state = ref.watch(request);
     return state.when(
       skipLoadingOnRefresh: false,
@@ -61,9 +65,7 @@ class CourseMaterialFolderScreen extends ConsumerWidget {
               key: ValueKey((courseId, folderId, scope)),
               courseId: courseId,
               scope: scope,
-              memory: ref.watch(
-                _folderBrowsingMemory((courseId: courseId, scope: scope)),
-              ),
+              memory: memory,
               firstFolder: path.last,
               ancestors: path.take(path.length - 1).toList(growable: false),
             ),

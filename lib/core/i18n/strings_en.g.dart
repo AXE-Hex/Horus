@@ -1178,6 +1178,12 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Find material folders'
 	String get material_find_folders => 'Find material folders';
 
+	/// en: 'Show folders as a grid'
+	String get material_show_folder_grid => 'Show folders as a grid';
+
+	/// en: 'Show folders as a list'
+	String get material_show_folder_list => 'Show folders as a list';
+
 	/// en: 'Find files and folders'
 	String get material_find_content => 'Find files and folders';
 
@@ -10856,6 +10862,8 @@ extension on Translations {
 			'course_workspace.material_delete_notice' => 'Delete this file from course materials and the archive?',
 			'course_workspace.material_assign_audience' => 'Assign audience',
 			'course_workspace.material_find_folders' => 'Find material folders',
+			'course_workspace.material_show_folder_grid' => 'Show folders as a grid',
+			'course_workspace.material_show_folder_list' => 'Show folders as a list',
 			'course_workspace.material_find_content' => 'Find files and folders',
 			'course_workspace.material_sort' => 'Sort materials',
 			'course_workspace.material_filter' => 'Filter by file type',
@@ -11325,10 +11333,10 @@ extension on Translations {
 			'academic.cs402_artificial_intelligence' => 'CS402 Artificial Intelligence',
 			'academic.cs405_machine_learning' => 'CS405 Machine Learning',
 			'academic.cs410_computer_vision' => 'CS410 Computer Vision',
-			'academic.cumulative_gpa' => 'Cumulative GPA',
-			'academic.d_mmmm' => 'd MMMM',
 			_ => null,
 		} ?? switch (path) {
+			'academic.cumulative_gpa' => 'Cumulative GPA',
+			'academic.d_mmmm' => 'd MMMM',
 			'academic.data_structures' => 'Data Structures',
 			'academic.database_systems' => 'Database Systems',
 			'academic.days' => 'Days',
@@ -11839,10 +11847,10 @@ extension on Translations {
 			'extracted.roles_merged_successfully' => 'Roles merged successfully',
 			'extracted.edit_role' => 'Edit Role',
 			'extracted.role_updated' => 'Role updated',
-			'extracted.delete_role' => 'Delete Role',
-			'extracted.delete_role_rolenameen_this_cannot_be_undone' => ({required Object role_nameEn}) => 'Delete "${role_nameEn}"? This cannot be undone.',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.delete_role' => 'Delete Role',
+			'extracted.delete_role_rolenameen_this_cannot_be_undone' => ({required Object role_nameEn}) => 'Delete "${role_nameEn}"? This cannot be undone.',
 			'extracted.delete' => 'Delete',
 			'extracted.leadership' => 'Leadership',
 			'extracted.teaching' => 'Teaching',
@@ -12353,10 +12361,10 @@ extension on Translations {
 			'ui.registration.weekly_timetable' => 'Weekly timetable',
 			'ui.registration.back_to_edit' => 'Back to edit',
 			'ui.registration.confirming' => 'Confirming…',
-			'ui.registration.submit_registration' => 'Submit registration',
-			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Resolve the credit, capacity, or timetable requirement before confirmation.',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.submit_registration' => 'Submit registration',
+			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Resolve the credit, capacity, or timetable requirement before confirmation.',
 			'ui.registration.your_gpa' => 'Your GPA',
 			'ui.registration.pending_publication' => 'Pending publication',
 			'ui.registration.priority_tier' => 'Priority tier',
@@ -12867,10 +12875,10 @@ extension on Translations {
 			'resource_errors.unknown' => 'Something went wrong. Please try again.',
 			'resource_errors.invalid_repository' => ({required Object label}) => 'Invalid repository ${label}.',
 			'resource_errors.invalid_limit' => 'Invalid result limit.',
-			'resource_errors.invalid_page' => 'Invalid page range.',
-			'resource_errors.record_missing' => 'The requested record could not be found.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.invalid_page' => 'Invalid page range.',
+			'resource_errors.record_missing' => 'The requested record could not be found.',
 			'resource_errors.invalid_link_duration' => 'Invalid file link duration.',
 			'resource_errors.course_file_unavailable' => 'This course file is unavailable.',
 			'resource_errors.upload_failed' => 'File upload could not be completed.',

@@ -12,6 +12,8 @@ class CourseMaterialSearch extends StatelessWidget {
     required this.sort,
     required this.kind,
     required this.root,
+    required this.showGrid,
+    this.onToggleLayout,
     required this.onChanged,
     required this.onSort,
     required this.onKind,
@@ -21,6 +23,8 @@ class CourseMaterialSearch extends StatelessWidget {
   final CourseMaterialSort sort;
   final CourseMaterialKind kind;
   final bool root;
+  final bool showGrid;
+  final VoidCallback? onToggleLayout;
   final ValueChanged<String> onChanged;
   final ValueChanged<CourseMaterialSort> onSort;
   final ValueChanged<CourseMaterialKind> onKind;
@@ -91,6 +95,14 @@ class CourseMaterialSearch extends StatelessWidget {
                 }),
               ),
           ],
+        ),
+      if (onToggleLayout != null)
+        IconButton(
+          tooltip: showGrid
+              ? labels.material_show_folder_list
+              : labels.material_show_folder_grid,
+          icon: Icon(showGrid ? Icons.view_list_outlined : Icons.grid_view),
+          onPressed: onToggleLayout,
         ),
     ];
     return LayoutBuilder(

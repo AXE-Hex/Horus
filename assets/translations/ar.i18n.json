@@ -639,6 +639,8 @@
     "material_delete_notice": "حذف هذا الملف من مواد المقرر والأرشيف؟",
     "material_assign_audience": "تعيين الجمهور",
     "material_find_folders": "البحث في مجلدات المواد",
+    "material_show_folder_grid": "عرض المجلدات في شبكة",
+    "material_show_folder_list": "عرض المجلدات في قائمة",
     "material_find_content": "البحث في الملفات والمجلدات",
     "material_sort": "ترتيب المواد",
     "material_filter": "التصفية حسب نوع الملف",

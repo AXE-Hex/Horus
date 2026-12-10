@@ -14,6 +14,7 @@ import 'package:horus/features/academic/presentation/widgets/course_material_arc
 import 'package:horus/features/academic/presentation/widgets/course_material_file_tile.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_folder_form.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_folder_menu.dart';
+import 'package:horus/features/academic/presentation/widgets/course_material_folder_tiles.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_search.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
@@ -101,6 +102,7 @@ final _folderBrowsingMemory = Provider.autoDispose
 final class _FolderBrowsingMemory {
   final storage = PageStorageBucket();
   final filters = <String?, _FolderListingSettings>{};
+  bool showGrid = false;
 }
 
 final _canCreateFolder = FutureProvider.autoDispose
@@ -389,44 +391,43 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                 .value ==
             true;
     final assign = canAssign ? () => _assignAudience(folder) : null;
-    final content = authorized
-        ? ref
-              .watch(request)
-              .when(
-                skipLoadingOnRefresh: false,
-                data: (results) => _results(
-                  results,
-                  create,
-                  assign,
-                  canCreate && folder != null
-                      ? (kind) => _uploadFile(page, kind)
-                      : null,
-                  canCreate ? folder?.id : null,
-                  () {
-                    if (mounted &&
-                        _current?.id == page.folderId &&
-                        ref.read(authenticatedUiScopeProvider) == page.scope) {
-                      ref.invalidate(request);
-                    }
-                  },
-                ),
-                loading: () => ListView(
-                  children: [
-                    const HorusLoadingState(inline: true),
-                    if (folder == null) ...widget.unfiled,
-                  ],
-                ),
-                error: (_, _) => ListView(
-                  children: [
-                    HorusErrorState(
-                      message: t.course_workspace.file_action_failed,
-                      onRetry: () => ref.invalidate(request),
-                    ),
-                    if (folder == null) ...widget.unfiled,
-                  ],
-                ),
-              )
-        : Center(child: Text(t.resource_errors.forbidden));
+    final state = authorized ? ref.watch(request) : null;
+    final content =
+        state?.when(
+          skipLoadingOnRefresh: false,
+          data: (results) => _results(
+            results,
+            create,
+            assign,
+            canCreate && folder != null
+                ? (kind) => _uploadFile(page, kind)
+                : null,
+            canCreate ? folder?.id : null,
+            () {
+              if (mounted &&
+                  _current?.id == page.folderId &&
+                  ref.read(authenticatedUiScopeProvider) == page.scope) {
+                ref.invalidate(request);
+              }
+            },
+          ),
+          loading: () => ListView(
+            children: [
+              const HorusLoadingState(inline: true),
+              if (folder == null) ...widget.unfiled,
+            ],
+          ),
+          error: (_, _) => ListView(
+            children: [
+              HorusErrorState(
+                message: t.course_workspace.file_action_failed,
+                onRetry: () => ref.invalidate(request),
+              ),
+              if (folder == null) ...widget.unfiled,
+            ],
+          ),
+        ) ??
+        Center(child: Text(t.resource_errors.forbidden));
 
     final listing = authorized
         ? PageStorage(
@@ -438,6 +439,13 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                   sort: _sort,
                   kind: _kind,
                   root: folder == null,
+                  showGrid: widget.memory.showGrid,
+                  onToggleLayout: (state?.asData?.value.folders.length ?? 0) < 2
+                      ? null
+                      : () => setState(
+                          () =>
+                              widget.memory.showGrid = !widget.memory.showGrid,
+                        ),
                   onChanged: (value) {
                     _searchDelay?.cancel();
                     _searchDelay = Timer(
@@ -528,7 +536,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
         page.folders.length == CourseMaterialAudienceRepository.pageSize ||
         page.files.length == CourseMaterialAudienceRepository.pageSize;
     return ListView(
-      key: PageStorageKey(_page),
+      key: PageStorageKey((_page, widget.memory.showGrid)),
       children: [
         if (assign != null)
           Align(
@@ -618,12 +626,15 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
               ],
             ),
           ),
-        for (final folder in page.folders)
-          ListTile(
-            leading: const Icon(Icons.folder_outlined),
-            title: Text(folder.name),
-            onTap: () => _open(folder),
-          ),
+        if (widget.memory.showGrid && page.folders.isNotEmpty)
+          CourseMaterialFolderGrid(folders: page.folders, onOpen: _open)
+        else
+          for (final folder in page.folders)
+            ListTile(
+              leading: const Icon(Icons.folder_outlined),
+              title: Text(folder.name),
+              onTap: () => _open(folder),
+            ),
         for (final file in page.files)
           CourseMaterialFileTile(
             key: ValueKey(file.id),
