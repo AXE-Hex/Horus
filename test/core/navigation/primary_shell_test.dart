@@ -298,6 +298,19 @@ void main() {
     }
   });
 
+  test('folder deep links stay in the Courses branch', () {
+    expect(
+      primaryDestinationForLocation(
+        '/courses/course-1/materials/folders/folder-1',
+      ),
+      HorusPrimaryDestination.courses,
+    );
+    expect(
+      primaryDestinationForLocation('/courses/course-1/posts/folders/folder-1'),
+      isNull,
+    );
+  });
+
   test('application router retains the professor legacy URL mapping', () {
     final container = ProviderContainer(
       overrides: [

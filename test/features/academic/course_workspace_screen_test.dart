@@ -24,6 +24,7 @@ import 'package:horus/features/academic/data/repositories/staff_attendance_repos
 import 'package:horus/features/academic/presentation/screens/course_workspace_screen.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_folders_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
+import 'package:horus/features/academic/presentation/widgets/course_material_audience_folders.dart';
 import 'package:horus/features/academic/presentation/providers/course_catalog_provider.dart';
 import 'package:horus/features/academic/presentation/screens/courses_screen.dart';
 import 'package:horus/features/enrollment/data/models/registration_models.dart';
@@ -145,6 +146,24 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
   String placement = 'week-1';
   String weekOneName = 'Week one';
   AcademicDraftFileCopy? copy;
+  bool folderPathAllowed = true;
+  final openedFolderPaths = <String>[];
+
+  @override
+  Future<List<CourseMaterialFolder>> getFolderPath({
+    required String courseId,
+    required String folderId,
+  }) async {
+    expect(courseId, 'course-123');
+    openedFolderPaths.add(folderId);
+    if (!folderPathAllowed || rootArchived || !hasFolders) return const [];
+    const root = (id: 'handouts', name: 'Handouts');
+    return switch (folderId) {
+      'handouts' => [root],
+      'week-1' => [root, (id: 'week-1', name: weekOneName)],
+      _ => const [],
+    };
+  }
 
   @override
   Future<List<CourseMaterialFolder>> listFolders({
@@ -431,11 +450,14 @@ Future<void> _pumpWorkspace(
   Future<List<SharedFileRecord>> Function()? loadUnfiledMaterials,
   List<StudentScheduleRecord> schedule = const [],
   bool legacyDraftFixture = false,
+  String? initialFolderId,
 }) async {
   await tester.runAsync(
     () => LocaleSettings.setLocale(locale, listenToDeviceLocale: false),
   );
-  final initialPath = section == CourseWorkspaceSection.overview
+  final initialPath = initialFolderId != null
+      ? '/courses/course-123/materials/folders/$initialFolderId'
+      : section == CourseWorkspaceSection.overview
       ? '/courses/course-123'
       : '/courses/course-123/${section.path}';
   final router = GoRouter(
@@ -473,6 +495,15 @@ Future<void> _pumpWorkspace(
                 ),
               );
             },
+            routes: [
+              GoRoute(
+                path: 'folders/:folderId',
+                builder: (_, state) => CourseMaterialFolderScreen(
+                  courseId: state.pathParameters['courseId']!,
+                  folderId: state.pathParameters['folderId']!,
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -687,7 +718,7 @@ void main() {
     await tester.pumpAndSettle();
 
     final parentList = find.descendant(
-      of: find.byType(AlertDialog),
+      of: find.byType(CourseMaterialFolderScreen),
       matching: find.byWidgetPredicate(
         (widget) =>
             widget is Scrollable && widget.axisDirection == AxisDirection.down,
@@ -824,7 +855,7 @@ void main() {
     await tester.tap(find.text('Handouts'));
     await tester.pumpAndSettle();
     expect(find.text('Week one'), findsOneWidget);
-    await tester.tap(find.text(t.shared.close));
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     final retry = find.widgetWithText(OutlinedButton, t.shared.retry);
@@ -834,6 +865,45 @@ void main() {
     expect(requests, 2);
     expect(find.text(t.academic.error), findsNothing);
     expect(find.text('Handouts'), findsOneWidget);
+  });
+
+  testWidgets('deep-linked folder resolves the server path and breadcrumb', (
+    tester,
+  ) async {
+    final materials = _FixtureMaterials(hasFolders: true);
+    await _pumpWorkspace(
+      tester,
+      directMaterials: materials,
+      initialFolderId: 'week-1',
+    );
+
+    expect(find.byType(CourseMaterialFolderScreen), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(materials.openedFolderPaths, ['week-1']);
+    expect(find.text('Reading notes'), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, 'Handouts'));
+    await tester.pumpAndSettle();
+    expect(materials.openedFolderPaths, ['week-1', 'handouts']);
+    expect(find.text('Week two'), findsOneWidget);
+    expect(find.text('Reading notes'), findsNothing);
+  });
+
+  testWidgets('a denied folder link never opens its file listing', (
+    tester,
+  ) async {
+    final materials = _FixtureMaterials(hasFolders: true)
+      ..folderPathAllowed = false;
+    await _pumpWorkspace(
+      tester,
+      directMaterials: materials,
+      initialFolderId: 'week-1',
+    );
+
+    expect(materials.openedFolderPaths, ['week-1']);
+    expect(materials.lastFileSearch, isNull);
+    expect(find.text('Week one'), findsNothing);
+    expect(find.text('Reading notes'), findsNothing);
+    expect(find.text(t.resource_errors.forbidden), findsOneWidget);
   });
 
   testWidgets('direct upload is offered inside the selected writable folder', (
@@ -1338,7 +1408,7 @@ void main() {
     expect(find.text('Reading notes'), findsOneWidget);
 
     final container = ProviderScope.containerOf(
-      tester.element(find.byType(CourseWorkspaceScreen)),
+      tester.element(find.byType(CourseMaterialFolderScreen)),
     );
     (container.read(authControllerProvider.notifier) as _FixtureAuth)
         .signOutForTest();

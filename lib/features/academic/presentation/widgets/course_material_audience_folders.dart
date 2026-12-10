@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
@@ -18,6 +19,15 @@ import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
+
+part 'course_material_folder_screen.dart';
+
+String courseMaterialsLocation(String courseId) =>
+    '/courses/${Uri.encodeComponent(courseId)}/materials';
+
+String _folderLocation(String courseId, String folderId) =>
+    '${courseMaterialsLocation(courseId)}/folders/${Uri.encodeComponent(folderId)}';
 
 typedef _MaterialPageKey = ({
   String courseId,
@@ -148,12 +158,14 @@ class _FolderListing extends ConsumerStatefulWidget {
     required this.courseId,
     required this.scope,
     this.firstFolder,
+    this.ancestors = const [],
     this.unfiled = const [],
   });
 
   final String courseId;
   final AuthenticatedUiScope scope;
   final CourseMaterialFolder? firstFolder;
+  final List<CourseMaterialFolder> ancestors;
   final List<Widget> unfiled;
 
   @override
@@ -243,22 +255,31 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
   }
 
   String? get _parentId {
-    if (_children.isEmpty) return null;
+    if (_children.isEmpty) return widget.ancestors.lastOrNull?.id;
     return _children.length == 1
         ? widget.firstFolder?.id
         : _children[_children.length - 2].folder.id;
   }
 
+  CourseMaterialFolder? get _audienceRoot =>
+      widget.ancestors.firstOrNull ?? widget.firstFolder;
+
+  void _back() {
+    if (_children.isNotEmpty) {
+      _returnToParent();
+      return;
+    }
+    final parent = widget.ancestors.lastOrNull;
+    context.go(
+      parent == null
+          ? courseMaterialsLocation(widget.courseId)
+          : _folderLocation(widget.courseId, parent.id),
+    );
+  }
+
   void _open(CourseMaterialFolder folder) {
     if (widget.firstFolder == null) {
-      showHorusDialog<void>(
-        context: context,
-        builder: (_) => _FolderListing(
-          courseId: widget.courseId,
-          scope: widget.scope,
-          firstFolder: folder,
-        ),
-      );
+      context.go(_folderLocation(widget.courseId, folder.id));
       return;
     }
     setState(() {
@@ -456,22 +477,44 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
           )
         : content;
     if (folder == null) return listing;
-    return HorusDialog(
-      title: Text(authorized ? folder.name : t.course_workspace.materials),
-      scrollable: false,
-      content: SizedBox(
-        width: 560,
-        height: MediaQuery.sizeOf(context).height * .50,
-        child: listing,
-      ),
-      actions: [
-        if (authorized && _children.isNotEmpty)
-          TextButton(onPressed: _returnToParent, child: Text(t.shared.back)),
-        TextButton(
-          onPressed: () => Navigator.of(context).pop(),
-          child: Text(t.shared.close),
+    return PopScope(
+      canPop: _children.isEmpty,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _children.isNotEmpty) _returnToParent();
+      },
+      child: HorusPageScaffold(
+        appBar: AppBar(
+          leading: BackButton(onPressed: _back),
+          title: Text(authorized ? folder.name : t.course_workspace.materials),
         ),
-      ],
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (authorized)
+              Wrap(
+                spacing: AppSpacing.xs,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  TextButton(
+                    onPressed: () =>
+                        context.go(courseMaterialsLocation(widget.courseId)),
+                    child: Text(t.course_workspace.materials),
+                  ),
+                  for (final ancestor in widget.ancestors)
+                    TextButton(
+                      onPressed: () => context.go(
+                        _folderLocation(widget.courseId, ancestor.id),
+                      ),
+                      child: Text(ancestor.name),
+                    ),
+                  if (_children.isNotEmpty)
+                    TextButton(onPressed: _back, child: Text(t.shared.back)),
+                ],
+              ),
+            Expanded(child: listing),
+          ],
+        ),
+      ),
     );
   }
 
@@ -533,24 +576,20 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                     courseId: widget.courseId,
                     folder: _current!,
                     parentId: _parentId,
-                    audienceRoot: widget.firstFolder!,
+                    audienceRoot: _audienceRoot!,
                     scope: widget.scope,
                     onRenamed: (name) {
                       setState(() => _folderNames[editableFolder] = name);
                       ref.invalidate(_materialPages);
                     },
                     onMoved: () {
-                      _returnToParent();
                       ref.invalidate(_materialPages);
+                      _back();
                     },
                     onCopied: () => ref.invalidate(_materialPages),
                     onArchived: () {
                       ref.invalidate(_materialPages);
-                      if (_children.isEmpty) {
-                        Navigator.of(context).pop();
-                      } else {
-                        _returnToParent();
-                      }
+                      _back();
                     },
                   ),
                 IconButton(
@@ -604,7 +643,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
             courseId: widget.courseId,
             scope: widget.scope,
             editableFolder: editableFolder,
-            audienceRoot: editableFolder == null ? null : widget.firstFolder,
+            audienceRoot: editableFolder == null ? null : _audienceRoot,
             onChanged: onChanged,
           ),
         if (filtering && !hasResults)

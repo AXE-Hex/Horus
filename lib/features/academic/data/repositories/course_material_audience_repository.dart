@@ -32,6 +32,38 @@ class CourseMaterialAudienceRepository {
   final SupabaseClient _client;
   static const pageSize = 24;
 
+  Future<List<CourseMaterialFolder>> getFolderPath({
+    required String courseId,
+    required String folderId,
+  }) async {
+    const rpc = 'get_course_material_folder_path';
+    try {
+      final rows = await _client.rpc<List<dynamic>>(
+        rpc,
+        params: {'p_course_id': courseId, 'p_folder_id': folderId},
+      );
+      final path = <CourseMaterialFolder>[];
+      final ids = <String>{};
+      for (final json in rows) {
+        final row = DbRow(json, context: rpc);
+        final id = row.requiredString('id');
+        if (row.requiredInt('depth') != path.length || !ids.add(id)) {
+          throw const FormatException('Invalid material folder ancestry');
+        }
+        path.add((id: id, name: row.requiredString('name')));
+      }
+      if (path.isNotEmpty && path.last.id != folderId) {
+        throw const FormatException('Unexpected material folder destination');
+      }
+      return List.unmodifiable(path);
+    } on PostgrestException catch (error, stackTrace) {
+      if (error.code == '42501' || error.code == 'PGRST116') return const [];
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
   Future<List<CourseMaterialFolder>> listFolders({
     required String courseId,
     required String? parentId,

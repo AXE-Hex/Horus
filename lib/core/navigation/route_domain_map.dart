@@ -1,6 +1,6 @@
 import 'package:horus/core/navigation/horus_primary_destination.dart';
 
-/// UI-A1 future-domain projection for all 59 audited current route paths.
+/// UI-A1 future-domain projection for the audited route paths.
 /// Auth, shared, and system routes intentionally resolve to null.
 const Map<String, HorusPrimaryDestination?> currentRouteDomains = {
   '/': null,
@@ -24,6 +24,8 @@ const Map<String, HorusPrimaryDestination?> currentRouteDomains = {
   '/courses/:courseId/overview': HorusPrimaryDestination.courses,
   '/courses/:courseId/posts': HorusPrimaryDestination.courses,
   '/courses/:courseId/materials': HorusPrimaryDestination.courses,
+  '/courses/:courseId/materials/folders/:folderId':
+      HorusPrimaryDestination.courses,
   '/courses/:courseId/assignments': HorusPrimaryDestination.courses,
   '/courses/:courseId/attendance': HorusPrimaryDestination.courses,
   '/courses/:courseId/grades': HorusPrimaryDestination.courses,
@@ -80,13 +82,17 @@ const Map<String, HorusPrimaryDestination?> currentRouteDomains = {
 };
 
 /// Resolves literal routes and the currently parameterized message route.
+bool isCourseMaterialFolderPath(String path) =>
+    RegExp(r'^/courses/[^/]+/materials/folders/[^/]+$').hasMatch(path);
+
 HorusPrimaryDestination? primaryDestinationForLocation(String location) {
   final path = Uri.tryParse(location)?.path ?? location;
   if (currentRouteDomains.containsKey(path)) return currentRouteDomains[path];
   if (RegExp(r'^/conversations/[^/]+$').hasMatch(path)) {
     return HorusPrimaryDestination.messages;
   }
-  if (RegExp(r'^/courses/[^/]+(?:/[^/]+)?$').hasMatch(path)) {
+  if (RegExp(r'^/courses/[^/]+(?:/[^/]+)?$').hasMatch(path) ||
+      isCourseMaterialFolderPath(path)) {
     return HorusPrimaryDestination.courses;
   }
   return null;

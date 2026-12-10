@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:horus/core/router/route_arguments.dart';
 import 'package:horus/features/academic/presentation/screens/courses_screen.dart';
 import 'package:horus/features/academic/presentation/screens/course_workspace_screen.dart';
+import 'package:horus/features/academic/presentation/widgets/course_material_audience_folders.dart';
 import 'package:horus/features/feed/presentation/screens/feed_screen.dart';
 import 'package:horus/features/messaging/presentation/screens/conversation_list_screen.dart';
 import 'package:horus/features/messaging/presentation/screens/conversation_thread_screen.dart';
@@ -69,6 +71,34 @@ List<StatefulShellBranch> createHorusPrimaryBranches() => [
                     state.pathParameters['section'],
                   ),
                 ),
+                routes: [
+                  GoRoute(
+                    path: 'folders/:folderId',
+                    redirect: (_, state) {
+                      if (state.pathParameters['section'] == 'materials') {
+                        return null;
+                      }
+                      return courseMaterialsLocation(
+                        state.pathParameters['courseId']!,
+                      );
+                    },
+                    builder: (_, state) {
+                      final course = routeUuid(
+                        state.pathParameters['courseId'],
+                      );
+                      final folder = routeUuid(
+                        state.pathParameters['folderId'],
+                      );
+                      if (course == null || folder == null) {
+                        return const RouteArgumentRecoveryScreen();
+                      }
+                      return CourseMaterialFolderScreen(
+                        courseId: course.toLowerCase(),
+                        folderId: folder.toLowerCase(),
+                      );
+                    },
+                  ),
+                ],
               ),
             ],
           ),

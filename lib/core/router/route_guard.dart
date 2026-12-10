@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/navigation/route_domain_map.dart';
 
 const Set<String> publicRoutes = {
   '/splash',
@@ -137,7 +138,8 @@ Set<RolePermission>? requiredCapabilitiesForRoute(String path) =>
     routeCapabilities[path] ??
     (RegExp(r'^/conversations/[^/]+$').hasMatch(path)
         ? routeCapabilities['/conversations/:conversationId']
-        : RegExp(r'^/courses/[^/]+(?:/[^/]+)?$').hasMatch(path)
+        : RegExp(r'^/courses/[^/]+(?:/[^/]+)?$').hasMatch(path) ||
+              isCourseMaterialFolderPath(path)
         ? routeCapabilities['/courses']
         : null);
 
