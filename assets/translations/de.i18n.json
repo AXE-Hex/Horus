@@ -567,6 +567,7 @@
     "material_choose_group": "Gruppe auswählen",
     "material_choose_student": "Studierende Person auswählen",
     "material_recipient_search": "Berechtigte Empfänger suchen",
+    "material_clear_recipient": "Empfängerauswahl aufheben",
     "material_no_matching_recipients": "Keine berechtigten Empfänger gefunden",
     "material_inherited_audience": "Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.",
     "material_restore_file": "Datei wiederherstellen",

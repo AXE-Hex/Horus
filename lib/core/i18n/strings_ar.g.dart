@@ -551,6 +551,7 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get material_choose_group => 'اختر مجموعة';
 	@override String get material_choose_student => 'اختر طالبًا';
 	@override String get material_recipient_search => 'ابحث عن المستفيدين المؤهلين';
+	@override String get material_clear_recipient => 'مسح اختيار المستلم';
 	@override String get material_no_matching_recipients => 'لم يتم العثور على مستفيدين مؤهلين';
 	@override String get material_inherited_audience => 'يرث هذا المجلد جمهور المجلد الأصل.';
 	@override String get material_restore_file => 'استعادة الملف';
@@ -5478,6 +5479,7 @@ extension on TranslationsAr {
 			'course_workspace.material_choose_group' => 'اختر مجموعة',
 			'course_workspace.material_choose_student' => 'اختر طالبًا',
 			'course_workspace.material_recipient_search' => 'ابحث عن المستفيدين المؤهلين',
+			'course_workspace.material_clear_recipient' => 'مسح اختيار المستلم',
 			'course_workspace.material_no_matching_recipients' => 'لم يتم العثور على مستفيدين مؤهلين',
 			'course_workspace.material_inherited_audience' => 'يرث هذا المجلد جمهور المجلد الأصل.',
 			'course_workspace.material_restore_file' => 'استعادة الملف',
@@ -5961,9 +5963,9 @@ extension on TranslationsAr {
 			'extracted.create_new_role' => 'إنشاء رتبة جديدة',
 			'extracted.name_english' => 'الاسم بالإنجليزية',
 			'extracted.name_arabic' => 'الاسم بالعربية',
-			'extracted.category' => 'القسم',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.category' => 'القسم',
 			'extracted.description_english' => 'الوصف بالإنجليزية',
 			'extracted.description_arabic' => 'الوصف بالعربية',
 			'extracted.permissions' => 'الصلاحيات',
@@ -6475,9 +6477,9 @@ extension on TranslationsAr {
 			'shared.end_all_sessions' => 'إنهاء كافة الجلسات',
 			'shared.device' => 'جهاز',
 			'shared.location' => 'موقع',
-			'shared.contact_us' => 'اتصل بنا',
 			_ => null,
 		} ?? switch (path) {
+			'shared.contact_us' => 'اتصل بنا',
 			'shared.support_title' => 'الدعم والمساعدة',
 			'shared.email_us' => 'راسلنا عبر البريد الإلكتروني',
 			'shared.call_us' => 'اتصل بنا',
@@ -6989,9 +6991,9 @@ extension on TranslationsAr {
 			'ui.registration.review_before_confirming' => 'راجع قبل التأكيد',
 			'ui.registration.weekly_timetable' => 'الجدول الأسبوعي',
 			'ui.registration.back_to_edit' => 'العودة للتعديل',
-			'ui.registration.confirming' => 'جارٍ التأكيد…',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.confirming' => 'جارٍ التأكيد…',
 			'ui.registration.submit_registration' => 'إرسال طلب التسجيل',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'عالج متطلبات الساعات أو السعة أو الجدول قبل التأكيد.',
 			'ui.registration.your_gpa' => 'معدلك التراكمي',
@@ -7503,9 +7505,9 @@ extension on TranslationsAr {
 			'resource_errors.server' => 'الخدمة غير متاحة مؤقتًا. حاول مجددًا لاحقًا.',
 			'resource_errors.unknown' => 'حدث خطأ. يرجى المحاولة مجددًا.',
 			'resource_errors.invalid_repository' => ({required Object label}) => 'معرّف ${label} في المستودع غير صالح.',
-			'resource_errors.invalid_limit' => 'حد النتائج غير صالح.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.invalid_limit' => 'حد النتائج غير صالح.',
 			'resource_errors.invalid_page' => 'نطاق الصفحة غير صالح.',
 			'resource_errors.record_missing' => 'تعذر العثور على السجل المطلوب.',
 			'resource_errors.invalid_link_duration' => 'مدة رابط الملف غير صالحة.',

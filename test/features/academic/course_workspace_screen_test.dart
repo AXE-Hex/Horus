@@ -112,7 +112,8 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
     expect(courseId, 'course-123');
     expect(audience, CourseMaterialAudience.student);
     expect(offset, 0);
-    expect(search, '');
+    lastRecipientSearch = search;
+    if (search.isNotEmpty) return const [];
     return const [(id: 'student-1', label: 'Enrolled Student')];
   }
 
@@ -148,6 +149,7 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
   String weekOneName = 'Week one';
   AcademicDraftFileCopy? copy;
   bool folderPathAllowed = true;
+  String? lastRecipientSearch;
   final openedFolderPaths = <String>[];
 
   @override
@@ -805,6 +807,36 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Enrolled Student').last);
     await tester.pumpAndSettle();
+    expect(materials.lastRecipientSearch, '');
+    final selected = find.widgetWithText(InputChip, 'Enrolled Student');
+    expect(selected, findsOneWidget);
+    await tester.tap(
+      find.byTooltip(t.course_workspace.material_clear_recipient),
+    );
+    await tester.pumpAndSettle();
+    expect(selected, findsNothing);
+    final save = find.widgetWithText(
+      FilledButton,
+      t.course_workspace.new_folder,
+    );
+    expect(tester.widget<FilledButton>(save).onPressed, isNull);
+    await tester.tap(find.byType(DropdownButtonFormField<String>));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Enrolled Student').last);
+    await tester.pumpAndSettle();
+    expect(selected, findsOneWidget);
+    final recipientSearch = find
+        .widgetWithText(TextField, t.course_workspace.material_recipient_search)
+        .last;
+    await tester.enterText(recipientSearch, 'Unmatched name');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    expect(materials.lastRecipientSearch, 'Unmatched name');
+    expect(
+      find.text(t.course_workspace.material_no_matching_recipients),
+      findsOneWidget,
+    );
+    expect(selected, findsOneWidget);
     await tester.tap(
       find.widgetWithText(FilledButton, t.course_workspace.new_folder),
     );

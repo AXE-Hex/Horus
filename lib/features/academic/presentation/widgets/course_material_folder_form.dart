@@ -75,7 +75,7 @@ class _CourseMaterialFolderFormState
   String _name = '';
   String _search = '';
   CourseMaterialAudience? _audience;
-  String? _subject;
+  CourseMaterialAudienceChoice? _subject;
   int _offset = 0;
   bool _saving = false;
   bool _failed = false;
@@ -134,7 +134,7 @@ class _CourseMaterialFolderFormState
               courseId: widget.courseId,
               folderId: legacy.id,
               audience: _audience!,
-              subjectId: _subject,
+              subjectId: _subject?.id,
             );
       } else {
         await ref
@@ -144,7 +144,7 @@ class _CourseMaterialFolderFormState
               parentId: widget.parentId,
               name: _name,
               audience: _inherited ? null : _audience,
-              subjectId: _inherited ? null : _subject,
+              subjectId: _inherited ? null : _subject?.id,
             );
       }
       if (mounted && _current) Navigator.of(context).pop(true);
@@ -159,7 +159,6 @@ class _CourseMaterialFolderFormState
     setState(() {
       _search = _searchInput.text.trim();
       _offset = 0;
-      _subject = null;
     });
   }
 
@@ -250,6 +249,21 @@ class _CourseMaterialFolderFormState
                     ),
                   if (!_inherited && _requiresSubject) ...[
                     const SizedBox(height: AppSpacing.md),
+                    if (_subject case final recipient?)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                        child: Align(
+                          alignment: AlignmentDirectional.centerStart,
+                          child: InputChip(
+                            label: Text(recipient.label),
+                            deleteButtonTooltipMessage:
+                                t.course_workspace.material_clear_recipient,
+                            onDeleted: _saving
+                                ? null
+                                : () => setState(() => _subject = null),
+                          ),
+                        ),
+                      ),
                     TextField(
                       enabled: !_saving,
                       controller: _searchInput,
@@ -313,7 +327,7 @@ class _CourseMaterialFolderFormState
                 Text(t.course_workspace.material_no_matching_recipients)
               else
                 DropdownButtonFormField<String>(
-                  key: ValueKey((audience, _offset, _search)),
+                  key: ValueKey((audience, _offset, _search, _subject?.id)),
                   isExpanded: true,
                   isDense: false,
                   itemHeight: null,
@@ -333,7 +347,13 @@ class _CourseMaterialFolderFormState
                   ],
                   onChanged: _saving
                       ? null
-                      : (choice) => setState(() => _subject = choice),
+                      : (id) {
+                          if (id == null) return;
+                          final recipient = choices.firstWhere(
+                            (choice) => choice.id == id,
+                          );
+                          setState(() => _subject = recipient);
+                        },
                 ),
               if (_offset > 0 ||
                   choices.length == CourseMaterialAudienceRepository.pageSize)
@@ -360,6 +380,5 @@ class _CourseMaterialFolderFormState
 
   void _page(int direction) => setState(() {
     _offset += direction * CourseMaterialAudienceRepository.pageSize;
-    _subject = null;
   });
 }

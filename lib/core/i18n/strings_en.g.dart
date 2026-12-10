@@ -1139,6 +1139,9 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Search eligible recipients'
 	String get material_recipient_search => 'Search eligible recipients';
 
+	/// en: 'Clear the selected recipient'
+	String get material_clear_recipient => 'Clear the selected recipient';
+
 	/// en: 'No eligible recipients found'
 	String get material_no_matching_recipients => 'No eligible recipients found';
 
@@ -10849,6 +10852,7 @@ extension on Translations {
 			'course_workspace.material_choose_group' => 'Choose a group',
 			'course_workspace.material_choose_student' => 'Choose a student',
 			'course_workspace.material_recipient_search' => 'Search eligible recipients',
+			'course_workspace.material_clear_recipient' => 'Clear the selected recipient',
 			'course_workspace.material_no_matching_recipients' => 'No eligible recipients found',
 			'course_workspace.material_inherited_audience' => 'This folder inherits the audience of its parent.',
 			'course_workspace.material_restore_file' => 'Restore file',
@@ -11332,9 +11336,9 @@ extension on Translations {
 			'academic.credits_1' => 'Credits',
 			'academic.cs402_artificial_intelligence' => 'CS402 Artificial Intelligence',
 			'academic.cs405_machine_learning' => 'CS405 Machine Learning',
-			'academic.cs410_computer_vision' => 'CS410 Computer Vision',
 			_ => null,
 		} ?? switch (path) {
+			'academic.cs410_computer_vision' => 'CS410 Computer Vision',
 			'academic.cumulative_gpa' => 'Cumulative GPA',
 			'academic.d_mmmm' => 'd MMMM',
 			'academic.data_structures' => 'Data Structures',
@@ -11846,9 +11850,9 @@ extension on Translations {
 			'extracted.merged_permissions_preview' => 'Merged Permissions Preview',
 			'extracted.roles_merged_successfully' => 'Roles merged successfully',
 			'extracted.edit_role' => 'Edit Role',
-			'extracted.role_updated' => 'Role updated',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.role_updated' => 'Role updated',
 			'extracted.delete_role' => 'Delete Role',
 			'extracted.delete_role_rolenameen_this_cannot_be_undone' => ({required Object role_nameEn}) => 'Delete "${role_nameEn}"? This cannot be undone.',
 			'extracted.delete' => 'Delete',
@@ -12360,9 +12364,9 @@ extension on Translations {
 			'ui.registration.review_before_confirming' => 'Review before confirming',
 			'ui.registration.weekly_timetable' => 'Weekly timetable',
 			'ui.registration.back_to_edit' => 'Back to edit',
-			'ui.registration.confirming' => 'Confirming…',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.confirming' => 'Confirming…',
 			'ui.registration.submit_registration' => 'Submit registration',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Resolve the credit, capacity, or timetable requirement before confirmation.',
 			'ui.registration.your_gpa' => 'Your GPA',
@@ -12874,9 +12878,9 @@ extension on Translations {
 			'resource_errors.server' => 'The service is temporarily unavailable. Try again later.',
 			'resource_errors.unknown' => 'Something went wrong. Please try again.',
 			'resource_errors.invalid_repository' => ({required Object label}) => 'Invalid repository ${label}.',
-			'resource_errors.invalid_limit' => 'Invalid result limit.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.invalid_limit' => 'Invalid result limit.',
 			'resource_errors.invalid_page' => 'Invalid page range.',
 			'resource_errors.record_missing' => 'The requested record could not be found.',
 			'resource_errors.invalid_link_duration' => 'Invalid file link duration.',

@@ -485,6 +485,7 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get material_choose_group => '选择小组';
 	@override String get material_choose_student => '选择学生';
 	@override String get material_recipient_search => '搜索符合条件的接收者';
+	@override String get material_clear_recipient => '清除已选接收者';
 	@override String get material_no_matching_recipients => '未找到符合条件的接收者';
 	@override String get material_inherited_audience => '此文件夹继承其父文件夹的受众。';
 	@override String get material_restore_file => '恢复文件';
@@ -5419,6 +5420,7 @@ extension on TranslationsZh {
 			'course_workspace.material_choose_group' => '选择小组',
 			'course_workspace.material_choose_student' => '选择学生',
 			'course_workspace.material_recipient_search' => '搜索符合条件的接收者',
+			'course_workspace.material_clear_recipient' => '清除已选接收者',
 			'course_workspace.material_no_matching_recipients' => '未找到符合条件的接收者',
 			'course_workspace.material_inherited_audience' => '此文件夹继承其父文件夹的受众。',
 			'course_workspace.material_restore_file' => '恢复文件',
@@ -5447,9 +5449,9 @@ extension on TranslationsZh {
 			'course_workspace.no_draft_folders' => '此处没有草稿文件夹。',
 			'course_workspace.draft_files' => '草稿文件',
 			'course_workspace.no_draft_files' => '此文件夹中没有文件。',
-			'course_workspace.rename_draft' => '重命名',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.rename_draft' => '重命名',
 			'course_workspace.draft_move' => '移动',
 			'course_workspace.draft_move_destination' => '选择目标位置',
 			'course_workspace.draft_move_here' => '移动到这里',
@@ -5961,9 +5963,9 @@ extension on TranslationsZh {
 			'academic.coursework' => '课程作业',
 			'academic.cs402_artificial_intelligence' => 'CS402 人工智能',
 			'academic.cs410_computer_vision' => 'CS410 计算机视觉',
-			'academic.cs405_machine_learning' => 'CS405 机器学习',
 			_ => null,
 		} ?? switch (path) {
+			'academic.cs405_machine_learning' => 'CS405 机器学习',
 			'academic.cumulative_gpa' => '累积绩点',
 			'academic.database_systems' => '数据库系统',
 			'academic.data_structures' => '数据结构',
@@ -6475,9 +6477,9 @@ extension on TranslationsZh {
 			'extracted.student_affairs' => '学生事务',
 			'extracted.teaching' => '教学',
 			'extracted.leadership' => '领导',
-			'extracted.external' => '外部的',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.external' => '外部的',
 			'extracted.quick_actions' => '快速行动',
 			'extracted.delete' => '删除',
 			'extracted.merged' => '合并',
@@ -6989,9 +6991,9 @@ extension on TranslationsZh {
 			'ui.registration.review_before_confirming' => '确认前检查',
 			'ui.registration.weekly_timetable' => '周课表',
 			'ui.registration.back_to_edit' => '返回编辑',
-			'ui.registration.confirming' => '正在确认…',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.confirming' => '正在确认…',
 			'ui.registration.submit_registration' => '提交选课登记',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => '确认前请解决学分、容量或课表要求。',
 			'ui.registration.your_gpa' => '您的绩点',
@@ -7503,9 +7505,9 @@ extension on TranslationsZh {
 			'resource_errors.server' => '服务暂时不可用。请稍后重试。',
 			'resource_errors.unknown' => '出现错误。请重试。',
 			'resource_errors.invalid_repository' => ({required Object label}) => '无效的存储库${label}。',
-			'resource_errors.invalid_limit' => '结果数量限制无效。',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.invalid_limit' => '结果数量限制无效。',
 			'resource_errors.invalid_page' => '分页范围无效。',
 			'resource_errors.record_missing' => '找不到请求的记录。',
 			'resource_errors.invalid_link_duration' => '文件链接有效期无效。',

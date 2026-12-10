@@ -626,6 +626,7 @@
     "material_choose_group": "Choose a group",
     "material_choose_student": "Choose a student",
     "material_recipient_search": "Search eligible recipients",
+    "material_clear_recipient": "Clear the selected recipient",
     "material_no_matching_recipients": "No eligible recipients found",
     "material_inherited_audience": "This folder inherits the audience of its parent.",
     "material_restore_file": "Restore file",

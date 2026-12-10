@@ -485,6 +485,7 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get material_choose_group => 'Gruppe auswählen';
 	@override String get material_choose_student => 'Studierende Person auswählen';
 	@override String get material_recipient_search => 'Berechtigte Empfänger suchen';
+	@override String get material_clear_recipient => 'Empfängerauswahl aufheben';
 	@override String get material_no_matching_recipients => 'Keine berechtigten Empfänger gefunden';
 	@override String get material_inherited_audience => 'Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.';
 	@override String get material_restore_file => 'Datei wiederherstellen';
@@ -5419,6 +5420,7 @@ extension on TranslationsDe {
 			'course_workspace.material_choose_group' => 'Gruppe auswählen',
 			'course_workspace.material_choose_student' => 'Studierende Person auswählen',
 			'course_workspace.material_recipient_search' => 'Berechtigte Empfänger suchen',
+			'course_workspace.material_clear_recipient' => 'Empfängerauswahl aufheben',
 			'course_workspace.material_no_matching_recipients' => 'Keine berechtigten Empfänger gefunden',
 			'course_workspace.material_inherited_audience' => 'Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.',
 			'course_workspace.material_restore_file' => 'Datei wiederherstellen',
@@ -5447,9 +5449,9 @@ extension on TranslationsDe {
 			'course_workspace.no_draft_folders' => 'Hier sind keine Entwurfsordner vorhanden.',
 			'course_workspace.draft_files' => 'Entwurfsdateien',
 			'course_workspace.no_draft_files' => 'Dieser Ordner enthält keine Dateien.',
-			'course_workspace.rename_draft' => 'Umbenennen',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.rename_draft' => 'Umbenennen',
 			'course_workspace.draft_move' => 'Verschieben',
 			'course_workspace.draft_move_destination' => 'Ziel auswählen',
 			'course_workspace.draft_move_here' => 'Hierher verschieben',
@@ -5961,9 +5963,9 @@ extension on TranslationsDe {
 			'academic.cs402_artificial_intelligence' => 'CS402 Künstliche Intelligenz',
 			'academic.credits_1' => 'Credits',
 			'academic.cs410_computer_vision' => 'CS410 Computer Vision',
-			'academic.d_mmmm' => 'd MMMM',
 			_ => null,
 		} ?? switch (path) {
+			'academic.d_mmmm' => 'd MMMM',
 			'academic.cumulative_gpa' => 'Kumulierter GPA',
 			'academic.cs405_machine_learning' => 'CS405 Maschinelles Lernen',
 			'academic.data_structures' => 'Datenstrukturen',
@@ -6475,9 +6477,9 @@ extension on TranslationsDe {
 			'extracted.student_affairs' => 'Studentenangelegenheiten',
 			'extracted.facilities' => 'Einrichtungen',
 			'extracted.permissions_1' => 'Berechtigungen:',
-			'extracted.merged' => 'VERSCHMELZT',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.merged' => 'VERSCHMELZT',
 			'extracted.user_details' => 'Benutzerdetails',
 			'extracted.quick_actions' => 'Schnelle Aktionen',
 			'extracted.verification' => 'Überprüfung',
@@ -6989,9 +6991,9 @@ extension on TranslationsDe {
 			'ui.registration.review_before_confirming' => 'Vor Bestätigung prüfen',
 			'ui.registration.weekly_timetable' => 'Wochenstundenplan',
 			'ui.registration.back_to_edit' => 'Zurück zur Bearbeitung',
-			'ui.registration.confirming' => 'Wird bestätigt…',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.confirming' => 'Wird bestätigt…',
 			'ui.registration.submit_registration' => 'Registrierung einreichen',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Erfüllen Sie vor der Bestätigung die Anforderungen an Leistungspunkte, Kapazität oder Stundenplan.',
 			'ui.registration.your_gpa' => 'Ihr Notendurchschnitt',
@@ -7503,9 +7505,9 @@ extension on TranslationsDe {
 			'resource_errors.server' => 'Der Dienst ist vorübergehend nicht verfügbar. Versuchen Sie es später erneut.',
 			'resource_errors.unknown' => 'Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.',
 			'resource_errors.invalid_repository' => ({required Object label}) => 'Ungültige Repository-Angabe: ${label}.',
-			'resource_errors.invalid_limit' => 'Ungültige Ergebnisbegrenzung.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.invalid_limit' => 'Ungültige Ergebnisbegrenzung.',
 			'resource_errors.invalid_page' => 'Ungültiger Seitenbereich.',
 			'resource_errors.record_missing' => 'Der angeforderte Datensatz wurde nicht gefunden.',
 			'resource_errors.invalid_link_duration' => 'Ungültige Dateilinkdauer.',
