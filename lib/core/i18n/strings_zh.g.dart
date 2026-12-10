@@ -492,8 +492,6 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get material_replace_file => '替换文件';
 	@override String get material_version_history => '版本历史';
 	@override String get material_file_details => '文件详情';
-	@override String get material_file_type => '文件类型';
-	@override String get material_file_size => '文件大小';
 	@override String get material_file_available => '可用时间';
 	@override String get material_file_modified => '最后修改时间';
 	@override String get material_file_scope_section => '课程分班';
@@ -5436,8 +5434,6 @@ extension on TranslationsZh {
 			'course_workspace.material_replace_file' => '替换文件',
 			'course_workspace.material_version_history' => '版本历史',
 			'course_workspace.material_file_details' => '文件详情',
-			'course_workspace.material_file_type' => '文件类型',
-			'course_workspace.material_file_size' => '文件大小',
 			'course_workspace.material_file_available' => '可用时间',
 			'course_workspace.material_file_modified' => '最后修改时间',
 			'course_workspace.material_file_scope_section' => '课程分班',
@@ -5458,10 +5454,10 @@ extension on TranslationsZh {
 			'course_workspace.material_sort' => '排序资料',
 			'course_workspace.material_filter' => '按文件类型筛选',
 			'course_workspace.material_filter_all' => '所有文件类型',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.material_filter_image' => '图片',
 			'course_workspace.material_filter_video' => '视频',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.material_filter_document' => '文档',
 			'course_workspace.material_search_empty' => '没有匹配的资料',
 			'course_workspace.material_legacy_audience_note' => '请选择可以读取此文件夹及其子文件夹中已验证文件的人员。在指定受众之前，此文件夹保持私有。',
@@ -5972,10 +5968,10 @@ extension on TranslationsZh {
 			'academic.clicked' => '点击',
 			'academic.code_review' => '代码审查',
 			'academic.completed_1' => '完全的',
-			_ => null,
-		} ?? switch (path) {
 			'academic.completion_rate' => '完成率',
 			'academic.confirm_removal' => '确认删除',
+			_ => null,
+		} ?? switch (path) {
 			'academic.comp_organization' => '计算机组织',
 			'academic.computer_programming' => '计算机编程',
 			'academic.course_management' => '课程管理',
@@ -6486,10 +6482,10 @@ extension on TranslationsZh {
 			'extracted.merge_two_roles' => '合并两个角色',
 			'extracted.create_new_role' => '创建新角色',
 			'extracted.first_role' => '第一个角色',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.name_arabic' => '姓名（阿拉伯语）',
 			'extracted.second_role' => '第二个角色',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.no_custom_roles_yet' => '还没有自定义角色',
 			'extracted.edit_role' => '编辑角色',
 			'extracted.delete_role' => '删除角色',
@@ -7000,10 +6996,10 @@ extension on TranslationsZh {
 			'ui.registration.your_registration_is_confirmed_and_locked_for_this_semester' => '您本学期的注册已确认并锁定。',
 			'ui.registration.choose_courses' => '选择课程',
 			'ui.registration.one_group_for_all_selected_courses' => '所有所选课程使用同一组',
-			_ => null,
-		} ?? switch (path) {
 			'ui.registration.live_timetable_preview' => '实时课表预览',
 			'ui.registration.select_courses_to_preview_the_timetable' => '选择课程以预览课表。',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => '此组合尚无已发布课表。',
 			'ui.registration.published_timetable_conflict_registration_is_blocked_contact_academic_affairs' => '已发布课表存在冲突，注册已被阻止，请联系教务处。',
 			'ui.registration.review_registration' => '检查注册',
@@ -7514,10 +7510,10 @@ extension on TranslationsZh {
 			'academic_catalog.career_directions' => '职业方向',
 			'academic_catalog.educational_note' => 'HORUS 教育概览。这些主题介绍该学科，并非官方培养方案或就业保证。',
 			'resource_errors.unauthorized' => '无法验证您的登录。请重新登录。',
-			_ => null,
-		} ?? switch (path) {
 			'resource_errors.forbidden' => '您没有执行此操作的权限。',
 			'resource_errors.notFound' => '找不到请求的信息。',
+			_ => null,
+		} ?? switch (path) {
 			'resource_errors.validation' => '部分信息无效。请检查后重试。',
 			'resource_errors.conflict' => '此更改与当前记录冲突。请刷新后重试。',
 			'resource_errors.network' => '发生网络错误。请检查连接后重试。',

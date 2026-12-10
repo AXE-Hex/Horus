@@ -104,8 +104,8 @@ class _FileDetailsList extends StatelessWidget {
     final locale = Localizations.localeOf(context).toLanguageTag();
     final dateAndTime = DateFormat.yMMMd(locale).add_jm();
     final fields = [
-      (labels.material_file_type, details.mime),
-      if (size != null) (labels.material_file_size, size),
+      (labels.draft_sort_type, details.mime),
+      if (size != null) (labels.draft_sort_size, size),
       (
         labels.material_file_available,
         dateAndTime.format(details.availableAt.toLocal()),

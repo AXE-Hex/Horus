@@ -558,8 +558,6 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get material_replace_file => 'استبدال الملف';
 	@override String get material_version_history => 'سجل الإصدارات';
 	@override String get material_file_details => 'تفاصيل الملف';
-	@override String get material_file_type => 'نوع الملف';
-	@override String get material_file_size => 'حجم الملف';
 	@override String get material_file_available => 'متاح منذ';
 	@override String get material_file_modified => 'آخر تعديل';
 	@override String get material_file_scope_section => 'الشعبة الدراسية';
@@ -5495,8 +5493,6 @@ extension on TranslationsAr {
 			'course_workspace.material_replace_file' => 'استبدال الملف',
 			'course_workspace.material_version_history' => 'سجل الإصدارات',
 			'course_workspace.material_file_details' => 'تفاصيل الملف',
-			'course_workspace.material_file_type' => 'نوع الملف',
-			'course_workspace.material_file_size' => 'حجم الملف',
 			'course_workspace.material_file_available' => 'متاح منذ',
 			'course_workspace.material_file_modified' => 'آخر تعديل',
 			'course_workspace.material_file_scope_section' => 'الشعبة الدراسية',
@@ -5972,10 +5968,10 @@ extension on TranslationsAr {
 			'extracted.custom' => 'مخصصة',
 			'extracted.no_results' => 'لا توجد نتائج',
 			'extracted.no_roles' => 'لا توجد رتب',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.no_custom_roles_yet' => 'لا توجد رتب مخصصة بعد',
 			'extracted.create_a_new_role_or_merge_two_roles' => 'أنشئ رتبة جديدة أو ادمج رتبتين',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.create' => 'إنشاء',
 			'extracted.merge' => 'دمج',
 			'extracted.could_not_load_custom_roles' => 'لا يمكن تحميل الرتب المخصصة',
@@ -6486,10 +6482,10 @@ extension on TranslationsAr {
 			'shared.notifications_empty' => 'لا توجد إشعارات جديدة',
 			'shared.security_title' => 'إعدادات الأمان',
 			'shared.biometrics_title' => 'القياسات الحيوية',
-			_ => null,
-		} ?? switch (path) {
 			'shared.fingerprint' => 'بصمة',
 			'shared.face_id' => 'معرف الوجه',
+			_ => null,
+		} ?? switch (path) {
 			'shared.sessions_title' => 'الجلسات النشطة',
 			'shared.current_session' => 'الجلسة الحالية',
 			'shared.enable_biometrics' => 'تمكين القياسات الحيوية',
@@ -7000,10 +6996,10 @@ extension on TranslationsAr {
 			'ui.registration.your_registration_is_confirmed_and_locked_for_this_semester' => 'تسجيلك مؤكّد ومقفل لهذا الفصل الدراسي.',
 			'ui.registration.choose_courses' => 'اختر المقررات',
 			'ui.registration.one_group_for_all_selected_courses' => 'مجموعة واحدة لجميع المقررات المختارة',
-			_ => null,
-		} ?? switch (path) {
 			'ui.registration.live_timetable_preview' => 'معاينة مباشرة للجدول',
 			'ui.registration.select_courses_to_preview_the_timetable' => 'اختر مقررات لمعاينة الجدول.',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => 'لا يوجد جدول منشور لهذه المجموعة من الاختيارات بعد.',
 			'ui.registration.published_timetable_conflict_registration_is_blocked_contact_academic_affairs' => 'يوجد تعارض في الجدول المنشور. التسجيل متوقف؛ تواصل مع الشؤون الأكاديمية.',
 			'ui.registration.review_registration' => 'مراجعة التسجيل',
@@ -7514,10 +7510,10 @@ extension on TranslationsAr {
 			'academic_catalog.career_directions' => 'المسارات المهنية',
 			'academic_catalog.educational_note' => 'عرض تعليمي من HORUS. تصف هذه الموضوعات المجال العلمي، ولا تمثل خطة دراسية رسمية أو نتيجة مهنية مضمونة.',
 			'resource_errors.unauthorized' => 'تعذر التحقق من تسجيل الدخول. يرجى تسجيل الدخول مرة أخرى.',
-			_ => null,
-		} ?? switch (path) {
 			'resource_errors.forbidden' => 'ليس لديك إذن لإكمال هذا الإجراء.',
 			'resource_errors.notFound' => 'تعذر العثور على المعلومات المطلوبة.',
+			_ => null,
+		} ?? switch (path) {
 			'resource_errors.validation' => 'بعض المعلومات غير صحيحة. راجعها وحاول مجددًا.',
 			'resource_errors.conflict' => 'يتعارض هذا التغيير مع السجل الحالي. حدّث الصفحة وحاول مجددًا.',
 			'resource_errors.network' => 'حدث خطأ في الشبكة. تحقق من الاتصال وحاول مجددًا.',

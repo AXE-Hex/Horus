@@ -1160,12 +1160,6 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'File details'
 	String get material_file_details => 'File details';
 
-	/// en: 'File type'
-	String get material_file_type => 'File type';
-
-	/// en: 'File size'
-	String get material_file_size => 'File size';
-
 	/// en: 'Available since'
 	String get material_file_available => 'Available since';
 
@@ -10886,8 +10880,6 @@ extension on Translations {
 			'course_workspace.material_replace_file' => 'Replace file',
 			'course_workspace.material_version_history' => 'Version history',
 			'course_workspace.material_file_details' => 'File details',
-			'course_workspace.material_file_type' => 'File type',
-			'course_workspace.material_file_size' => 'File size',
 			'course_workspace.material_file_available' => 'Available since',
 			'course_workspace.material_file_modified' => 'Last modified',
 			'course_workspace.material_file_scope_section' => 'Course section',
@@ -11363,10 +11355,10 @@ extension on Translations {
 			'academic.clicked' => 'Clicked',
 			'academic.code_review' => 'Code Review',
 			'academic.comp_organization' => 'Computer Organization',
-			_ => null,
-		} ?? switch (path) {
 			'academic.completed_1' => 'Completed',
 			'academic.completion_rate' => 'Completion Rate',
+			_ => null,
+		} ?? switch (path) {
 			'academic.computer_programming' => 'Computer Programming',
 			'academic.confirm_removal' => 'Confirm Removal',
 			'academic.course_management' => 'Course Management',
@@ -11877,10 +11869,10 @@ extension on Translations {
 			'extracted.description_arabic' => 'Description (Arabic)',
 			'extracted.permissions' => 'Permissions',
 			'extracted.role_created' => 'Role created',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.merge_two_roles' => 'Merge Two Roles',
 			'extracted.select_two_roles_to_combine_their_permis' => 'Select two roles to combine their permissions',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.first_role' => 'First Role',
 			'extracted.second_role' => 'Second Role',
 			'extracted.merged_role_name_english' => 'Merged Role Name (English)',
@@ -12391,10 +12383,10 @@ extension on Translations {
 			'ui.registration.your_registration_is_confirmed_and_locked_for_this_semester' => 'Your registration is confirmed and locked for this semester.',
 			'ui.registration.choose_courses' => 'Choose courses',
 			'ui.registration.one_group_for_all_selected_courses' => 'One group for all selected courses',
-			_ => null,
-		} ?? switch (path) {
 			'ui.registration.live_timetable_preview' => 'Live timetable preview',
 			'ui.registration.select_courses_to_preview_the_timetable' => 'Select courses to preview the timetable.',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => 'No published timetable is available for this combination yet.',
 			'ui.registration.published_timetable_conflict_registration_is_blocked_contact_academic_affairs' => 'Published timetable conflict. Registration is blocked; contact academic affairs.',
 			'ui.registration.review_registration' => 'Review registration',
@@ -12905,10 +12897,10 @@ extension on Translations {
 			'academic_catalog.career_directions' => 'Career directions',
 			'academic_catalog.educational_note' => 'HORUS educational overview. These themes describe the discipline, not an official study plan or guaranteed career outcome.',
 			'resource_errors.unauthorized' => 'Your sign-in could not be verified. Please sign in again.',
-			_ => null,
-		} ?? switch (path) {
 			'resource_errors.forbidden' => 'You do not have permission to complete this action.',
 			'resource_errors.notFound' => 'The requested information could not be found.',
+			_ => null,
+		} ?? switch (path) {
 			'resource_errors.validation' => 'Some information is invalid. Review it and try again.',
 			'resource_errors.conflict' => 'This change conflicts with the current record. Refresh and try again.',
 			'resource_errors.network' => 'A network error occurred. Check your connection and try again.',
