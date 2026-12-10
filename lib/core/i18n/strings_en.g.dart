@@ -1157,6 +1157,33 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Version history'
 	String get material_version_history => 'Version history';
 
+	/// en: 'File details'
+	String get material_file_details => 'File details';
+
+	/// en: 'File type'
+	String get material_file_type => 'File type';
+
+	/// en: 'File size'
+	String get material_file_size => 'File size';
+
+	/// en: 'Available since'
+	String get material_file_available => 'Available since';
+
+	/// en: 'Last modified'
+	String get material_file_modified => 'Last modified';
+
+	/// en: 'Course section'
+	String get material_file_scope_section => 'Course section';
+
+	/// en: 'Registration group'
+	String get material_file_scope_group => 'Registration group';
+
+	/// en: 'Selected student'
+	String get material_file_scope_student => 'Selected student';
+
+	/// en: 'Private to the uploader'
+	String get material_file_scope_private => 'Private to the uploader';
+
 	/// en: 'There are no previous versions of this file.'
 	String get material_no_previous_versions => 'There are no previous versions of this file.';
 
@@ -10858,6 +10885,15 @@ extension on Translations {
 			'course_workspace.material_restore_file' => 'Restore file',
 			'course_workspace.material_replace_file' => 'Replace file',
 			'course_workspace.material_version_history' => 'Version history',
+			'course_workspace.material_file_details' => 'File details',
+			'course_workspace.material_file_type' => 'File type',
+			'course_workspace.material_file_size' => 'File size',
+			'course_workspace.material_file_available' => 'Available since',
+			'course_workspace.material_file_modified' => 'Last modified',
+			'course_workspace.material_file_scope_section' => 'Course section',
+			'course_workspace.material_file_scope_group' => 'Registration group',
+			'course_workspace.material_file_scope_student' => 'Selected student',
+			'course_workspace.material_file_scope_private' => 'Private to the uploader',
 			'course_workspace.material_no_previous_versions' => 'There are no previous versions of this file.',
 			'course_workspace.material_replace_help' => 'Choose a file in the same format. The previous version moves to the archive after verification.',
 			'course_workspace.material_replace_same_format' => 'Choose a replacement in the same format.',
@@ -11327,6 +11363,8 @@ extension on Translations {
 			'academic.clicked' => 'Clicked',
 			'academic.code_review' => 'Code Review',
 			'academic.comp_organization' => 'Computer Organization',
+			_ => null,
+		} ?? switch (path) {
 			'academic.completed_1' => 'Completed',
 			'academic.completion_rate' => 'Completion Rate',
 			'academic.computer_programming' => 'Computer Programming',
@@ -11336,8 +11374,6 @@ extension on Translations {
 			'academic.credits_1' => 'Credits',
 			'academic.cs402_artificial_intelligence' => 'CS402 Artificial Intelligence',
 			'academic.cs405_machine_learning' => 'CS405 Machine Learning',
-			_ => null,
-		} ?? switch (path) {
 			'academic.cs410_computer_vision' => 'CS410 Computer Vision',
 			'academic.cumulative_gpa' => 'Cumulative GPA',
 			'academic.d_mmmm' => 'd MMMM',
@@ -11841,6 +11877,8 @@ extension on Translations {
 			'extracted.description_arabic' => 'Description (Arabic)',
 			'extracted.permissions' => 'Permissions',
 			'extracted.role_created' => 'Role created',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.merge_two_roles' => 'Merge Two Roles',
 			'extracted.select_two_roles_to_combine_their_permis' => 'Select two roles to combine their permissions',
 			'extracted.first_role' => 'First Role',
@@ -11850,8 +11888,6 @@ extension on Translations {
 			'extracted.merged_permissions_preview' => 'Merged Permissions Preview',
 			'extracted.roles_merged_successfully' => 'Roles merged successfully',
 			'extracted.edit_role' => 'Edit Role',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.role_updated' => 'Role updated',
 			'extracted.delete_role' => 'Delete Role',
 			'extracted.delete_role_rolenameen_this_cannot_be_undone' => ({required Object role_nameEn}) => 'Delete "${role_nameEn}"? This cannot be undone.',
@@ -12355,6 +12391,8 @@ extension on Translations {
 			'ui.registration.your_registration_is_confirmed_and_locked_for_this_semester' => 'Your registration is confirmed and locked for this semester.',
 			'ui.registration.choose_courses' => 'Choose courses',
 			'ui.registration.one_group_for_all_selected_courses' => 'One group for all selected courses',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.live_timetable_preview' => 'Live timetable preview',
 			'ui.registration.select_courses_to_preview_the_timetable' => 'Select courses to preview the timetable.',
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => 'No published timetable is available for this combination yet.',
@@ -12364,8 +12402,6 @@ extension on Translations {
 			'ui.registration.review_before_confirming' => 'Review before confirming',
 			'ui.registration.weekly_timetable' => 'Weekly timetable',
 			'ui.registration.back_to_edit' => 'Back to edit',
-			_ => null,
-		} ?? switch (path) {
 			'ui.registration.confirming' => 'Confirming…',
 			'ui.registration.submit_registration' => 'Submit registration',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Resolve the credit, capacity, or timetable requirement before confirmation.',
@@ -12869,6 +12905,8 @@ extension on Translations {
 			'academic_catalog.career_directions' => 'Career directions',
 			'academic_catalog.educational_note' => 'HORUS educational overview. These themes describe the discipline, not an official study plan or guaranteed career outcome.',
 			'resource_errors.unauthorized' => 'Your sign-in could not be verified. Please sign in again.',
+			_ => null,
+		} ?? switch (path) {
 			'resource_errors.forbidden' => 'You do not have permission to complete this action.',
 			'resource_errors.notFound' => 'The requested information could not be found.',
 			'resource_errors.validation' => 'Some information is invalid. Review it and try again.',
@@ -12878,8 +12916,6 @@ extension on Translations {
 			'resource_errors.server' => 'The service is temporarily unavailable. Try again later.',
 			'resource_errors.unknown' => 'Something went wrong. Please try again.',
 			'resource_errors.invalid_repository' => ({required Object label}) => 'Invalid repository ${label}.',
-			_ => null,
-		} ?? switch (path) {
 			'resource_errors.invalid_limit' => 'Invalid result limit.',
 			'resource_errors.invalid_page' => 'Invalid page range.',
 			'resource_errors.record_missing' => 'The requested record could not be found.',

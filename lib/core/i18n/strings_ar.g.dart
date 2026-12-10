@@ -557,6 +557,15 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get material_restore_file => 'استعادة الملف';
 	@override String get material_replace_file => 'استبدال الملف';
 	@override String get material_version_history => 'سجل الإصدارات';
+	@override String get material_file_details => 'تفاصيل الملف';
+	@override String get material_file_type => 'نوع الملف';
+	@override String get material_file_size => 'حجم الملف';
+	@override String get material_file_available => 'متاح منذ';
+	@override String get material_file_modified => 'آخر تعديل';
+	@override String get material_file_scope_section => 'الشعبة الدراسية';
+	@override String get material_file_scope_group => 'مجموعة التسجيل';
+	@override String get material_file_scope_student => 'الطالب المحدد';
+	@override String get material_file_scope_private => 'خاص بمن رفع الملف';
 	@override String get material_no_previous_versions => 'لا توجد إصدارات سابقة لهذا الملف.';
 	@override String get material_replace_help => 'اختر ملفًا بالتنسيق نفسه. ينتقل الإصدار السابق إلى الأرشيف بعد التحقق.';
 	@override String get material_replace_same_format => 'اختر ملفًا بديلًا بالتنسيق نفسه.';
@@ -5485,6 +5494,15 @@ extension on TranslationsAr {
 			'course_workspace.material_restore_file' => 'استعادة الملف',
 			'course_workspace.material_replace_file' => 'استبدال الملف',
 			'course_workspace.material_version_history' => 'سجل الإصدارات',
+			'course_workspace.material_file_details' => 'تفاصيل الملف',
+			'course_workspace.material_file_type' => 'نوع الملف',
+			'course_workspace.material_file_size' => 'حجم الملف',
+			'course_workspace.material_file_available' => 'متاح منذ',
+			'course_workspace.material_file_modified' => 'آخر تعديل',
+			'course_workspace.material_file_scope_section' => 'الشعبة الدراسية',
+			'course_workspace.material_file_scope_group' => 'مجموعة التسجيل',
+			'course_workspace.material_file_scope_student' => 'الطالب المحدد',
+			'course_workspace.material_file_scope_private' => 'خاص بمن رفع الملف',
 			'course_workspace.material_no_previous_versions' => 'لا توجد إصدارات سابقة لهذا الملف.',
 			'course_workspace.material_replace_help' => 'اختر ملفًا بالتنسيق نفسه. ينتقل الإصدار السابق إلى الأرشيف بعد التحقق.',
 			'course_workspace.material_replace_same_format' => 'اختر ملفًا بديلًا بالتنسيق نفسه.',
@@ -5954,6 +5972,8 @@ extension on TranslationsAr {
 			'extracted.custom' => 'مخصصة',
 			'extracted.no_results' => 'لا توجد نتائج',
 			'extracted.no_roles' => 'لا توجد رتب',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.no_custom_roles_yet' => 'لا توجد رتب مخصصة بعد',
 			'extracted.create_a_new_role_or_merge_two_roles' => 'أنشئ رتبة جديدة أو ادمج رتبتين',
 			'extracted.create' => 'إنشاء',
@@ -5963,8 +5983,6 @@ extension on TranslationsAr {
 			'extracted.create_new_role' => 'إنشاء رتبة جديدة',
 			'extracted.name_english' => 'الاسم بالإنجليزية',
 			'extracted.name_arabic' => 'الاسم بالعربية',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.category' => 'القسم',
 			'extracted.description_english' => 'الوصف بالإنجليزية',
 			'extracted.description_arabic' => 'الوصف بالعربية',
@@ -6468,6 +6486,8 @@ extension on TranslationsAr {
 			'shared.notifications_empty' => 'لا توجد إشعارات جديدة',
 			'shared.security_title' => 'إعدادات الأمان',
 			'shared.biometrics_title' => 'القياسات الحيوية',
+			_ => null,
+		} ?? switch (path) {
 			'shared.fingerprint' => 'بصمة',
 			'shared.face_id' => 'معرف الوجه',
 			'shared.sessions_title' => 'الجلسات النشطة',
@@ -6477,8 +6497,6 @@ extension on TranslationsAr {
 			'shared.end_all_sessions' => 'إنهاء كافة الجلسات',
 			'shared.device' => 'جهاز',
 			'shared.location' => 'موقع',
-			_ => null,
-		} ?? switch (path) {
 			'shared.contact_us' => 'اتصل بنا',
 			'shared.support_title' => 'الدعم والمساعدة',
 			'shared.email_us' => 'راسلنا عبر البريد الإلكتروني',
@@ -6982,6 +7000,8 @@ extension on TranslationsAr {
 			'ui.registration.your_registration_is_confirmed_and_locked_for_this_semester' => 'تسجيلك مؤكّد ومقفل لهذا الفصل الدراسي.',
 			'ui.registration.choose_courses' => 'اختر المقررات',
 			'ui.registration.one_group_for_all_selected_courses' => 'مجموعة واحدة لجميع المقررات المختارة',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.live_timetable_preview' => 'معاينة مباشرة للجدول',
 			'ui.registration.select_courses_to_preview_the_timetable' => 'اختر مقررات لمعاينة الجدول.',
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => 'لا يوجد جدول منشور لهذه المجموعة من الاختيارات بعد.',
@@ -6991,8 +7011,6 @@ extension on TranslationsAr {
 			'ui.registration.review_before_confirming' => 'راجع قبل التأكيد',
 			'ui.registration.weekly_timetable' => 'الجدول الأسبوعي',
 			'ui.registration.back_to_edit' => 'العودة للتعديل',
-			_ => null,
-		} ?? switch (path) {
 			'ui.registration.confirming' => 'جارٍ التأكيد…',
 			'ui.registration.submit_registration' => 'إرسال طلب التسجيل',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'عالج متطلبات الساعات أو السعة أو الجدول قبل التأكيد.',
@@ -7496,6 +7514,8 @@ extension on TranslationsAr {
 			'academic_catalog.career_directions' => 'المسارات المهنية',
 			'academic_catalog.educational_note' => 'عرض تعليمي من HORUS. تصف هذه الموضوعات المجال العلمي، ولا تمثل خطة دراسية رسمية أو نتيجة مهنية مضمونة.',
 			'resource_errors.unauthorized' => 'تعذر التحقق من تسجيل الدخول. يرجى تسجيل الدخول مرة أخرى.',
+			_ => null,
+		} ?? switch (path) {
 			'resource_errors.forbidden' => 'ليس لديك إذن لإكمال هذا الإجراء.',
 			'resource_errors.notFound' => 'تعذر العثور على المعلومات المطلوبة.',
 			'resource_errors.validation' => 'بعض المعلومات غير صحيحة. راجعها وحاول مجددًا.',
@@ -7505,8 +7525,6 @@ extension on TranslationsAr {
 			'resource_errors.server' => 'الخدمة غير متاحة مؤقتًا. حاول مجددًا لاحقًا.',
 			'resource_errors.unknown' => 'حدث خطأ. يرجى المحاولة مجددًا.',
 			'resource_errors.invalid_repository' => ({required Object label}) => 'معرّف ${label} في المستودع غير صالح.',
-			_ => null,
-		} ?? switch (path) {
 			'resource_errors.invalid_limit' => 'حد النتائج غير صالح.',
 			'resource_errors.invalid_page' => 'نطاق الصفحة غير صالح.',
 			'resource_errors.record_missing' => 'تعذر العثور على السجل المطلوب.',

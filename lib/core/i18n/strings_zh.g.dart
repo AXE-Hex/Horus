@@ -491,6 +491,15 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get material_restore_file => '恢复文件';
 	@override String get material_replace_file => '替换文件';
 	@override String get material_version_history => '版本历史';
+	@override String get material_file_details => '文件详情';
+	@override String get material_file_type => '文件类型';
+	@override String get material_file_size => '文件大小';
+	@override String get material_file_available => '可用时间';
+	@override String get material_file_modified => '最后修改时间';
+	@override String get material_file_scope_section => '课程分班';
+	@override String get material_file_scope_group => '注册组';
+	@override String get material_file_scope_student => '选定的学生';
+	@override String get material_file_scope_private => '仅上传者可见';
 	@override String get material_no_previous_versions => '此文件没有早期版本。';
 	@override String get material_replace_help => '选择格式相同的文件。验证完成后，原版本将移至存档。';
 	@override String get material_replace_same_format => '请选择格式相同的替换文件。';
@@ -5426,6 +5435,15 @@ extension on TranslationsZh {
 			'course_workspace.material_restore_file' => '恢复文件',
 			'course_workspace.material_replace_file' => '替换文件',
 			'course_workspace.material_version_history' => '版本历史',
+			'course_workspace.material_file_details' => '文件详情',
+			'course_workspace.material_file_type' => '文件类型',
+			'course_workspace.material_file_size' => '文件大小',
+			'course_workspace.material_file_available' => '可用时间',
+			'course_workspace.material_file_modified' => '最后修改时间',
+			'course_workspace.material_file_scope_section' => '课程分班',
+			'course_workspace.material_file_scope_group' => '注册组',
+			'course_workspace.material_file_scope_student' => '选定的学生',
+			'course_workspace.material_file_scope_private' => '仅上传者可见',
 			'course_workspace.material_no_previous_versions' => '此文件没有早期版本。',
 			'course_workspace.material_replace_help' => '选择格式相同的文件。验证完成后，原版本将移至存档。',
 			'course_workspace.material_replace_same_format' => '请选择格式相同的替换文件。',
@@ -5440,6 +5458,8 @@ extension on TranslationsZh {
 			'course_workspace.material_sort' => '排序资料',
 			'course_workspace.material_filter' => '按文件类型筛选',
 			'course_workspace.material_filter_all' => '所有文件类型',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.material_filter_image' => '图片',
 			'course_workspace.material_filter_video' => '视频',
 			'course_workspace.material_filter_document' => '文档',
@@ -5449,8 +5469,6 @@ extension on TranslationsZh {
 			'course_workspace.no_draft_folders' => '此处没有草稿文件夹。',
 			'course_workspace.draft_files' => '草稿文件',
 			'course_workspace.no_draft_files' => '此文件夹中没有文件。',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.rename_draft' => '重命名',
 			'course_workspace.draft_move' => '移动',
 			'course_workspace.draft_move_destination' => '选择目标位置',
@@ -5954,6 +5972,8 @@ extension on TranslationsZh {
 			'academic.clicked' => '点击',
 			'academic.code_review' => '代码审查',
 			'academic.completed_1' => '完全的',
+			_ => null,
+		} ?? switch (path) {
 			'academic.completion_rate' => '完成率',
 			'academic.confirm_removal' => '确认删除',
 			'academic.comp_organization' => '计算机组织',
@@ -5963,8 +5983,6 @@ extension on TranslationsZh {
 			'academic.coursework' => '课程作业',
 			'academic.cs402_artificial_intelligence' => 'CS402 人工智能',
 			'academic.cs410_computer_vision' => 'CS410 计算机视觉',
-			_ => null,
-		} ?? switch (path) {
 			'academic.cs405_machine_learning' => 'CS405 机器学习',
 			'academic.cumulative_gpa' => '累积绩点',
 			'academic.database_systems' => '数据库系统',
@@ -6468,6 +6486,8 @@ extension on TranslationsZh {
 			'extracted.merge_two_roles' => '合并两个角色',
 			'extracted.create_new_role' => '创建新角色',
 			'extracted.first_role' => '第一个角色',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.name_arabic' => '姓名（阿拉伯语）',
 			'extracted.second_role' => '第二个角色',
 			'extracted.no_custom_roles_yet' => '还没有自定义角色',
@@ -6477,8 +6497,6 @@ extension on TranslationsZh {
 			'extracted.student_affairs' => '学生事务',
 			'extracted.teaching' => '教学',
 			'extracted.leadership' => '领导',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.external' => '外部的',
 			'extracted.quick_actions' => '快速行动',
 			'extracted.delete' => '删除',
@@ -6982,6 +7000,8 @@ extension on TranslationsZh {
 			'ui.registration.your_registration_is_confirmed_and_locked_for_this_semester' => '您本学期的注册已确认并锁定。',
 			'ui.registration.choose_courses' => '选择课程',
 			'ui.registration.one_group_for_all_selected_courses' => '所有所选课程使用同一组',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.live_timetable_preview' => '实时课表预览',
 			'ui.registration.select_courses_to_preview_the_timetable' => '选择课程以预览课表。',
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => '此组合尚无已发布课表。',
@@ -6991,8 +7011,6 @@ extension on TranslationsZh {
 			'ui.registration.review_before_confirming' => '确认前检查',
 			'ui.registration.weekly_timetable' => '周课表',
 			'ui.registration.back_to_edit' => '返回编辑',
-			_ => null,
-		} ?? switch (path) {
 			'ui.registration.confirming' => '正在确认…',
 			'ui.registration.submit_registration' => '提交选课登记',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => '确认前请解决学分、容量或课表要求。',
@@ -7496,6 +7514,8 @@ extension on TranslationsZh {
 			'academic_catalog.career_directions' => '职业方向',
 			'academic_catalog.educational_note' => 'HORUS 教育概览。这些主题介绍该学科，并非官方培养方案或就业保证。',
 			'resource_errors.unauthorized' => '无法验证您的登录。请重新登录。',
+			_ => null,
+		} ?? switch (path) {
 			'resource_errors.forbidden' => '您没有执行此操作的权限。',
 			'resource_errors.notFound' => '找不到请求的信息。',
 			'resource_errors.validation' => '部分信息无效。请检查后重试。',
@@ -7505,8 +7525,6 @@ extension on TranslationsZh {
 			'resource_errors.server' => '服务暂时不可用。请稍后重试。',
 			'resource_errors.unknown' => '出现错误。请重试。',
 			'resource_errors.invalid_repository' => ({required Object label}) => '无效的存储库${label}。',
-			_ => null,
-		} ?? switch (path) {
 			'resource_errors.invalid_limit' => '结果数量限制无效。',
 			'resource_errors.invalid_page' => '分页范围无效。',
 			'resource_errors.record_missing' => '找不到请求的记录。',

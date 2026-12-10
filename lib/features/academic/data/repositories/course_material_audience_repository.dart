@@ -150,6 +150,39 @@ class CourseMaterialAudienceRepository {
     }
   }
 
+  Future<CourseMaterialFileDetails?> getFileDetails({
+    required String courseId,
+    required String folderId,
+    required String fileId,
+  }) async {
+    const rpc = 'get_course_material_file_details';
+    try {
+      final rows = await _client.rpc<List<dynamic>>(
+        rpc,
+        params: {
+          'p_course_id': courseId,
+          'p_folder_id': folderId,
+          'p_file_id': fileId,
+        },
+      );
+      if (rows.isEmpty) return null;
+      final row = DbRow(rows.single, context: rpc);
+      final audience = row.optionalString('audience_kind');
+      return (
+        title: row.requiredString('title'),
+        mime: row.requiredString('mime_type'),
+        byteCount: row.optionalInt('byte_count'),
+        availableAt: row.requiredDateTime('available_at'),
+        modifiedAt: row.requiredDateTime('modified_at'),
+        audience: audience == null
+            ? null
+            : CourseMaterialAudience.values.byName(audience),
+      );
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
   Future<List<CourseMaterialVersion>> listVersions({
     required String courseId,
     required String folderId,

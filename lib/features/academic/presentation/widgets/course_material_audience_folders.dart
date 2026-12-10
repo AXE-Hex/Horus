@@ -636,16 +636,18 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
               title: Text(folder.name),
               onTap: () => _open(folder),
             ),
-        for (final file in page.files)
-          CourseMaterialFileTile(
-            key: ValueKey(file.id),
-            file: file,
-            courseId: widget.courseId,
-            scope: widget.scope,
-            editableFolder: editableFolder,
-            audienceRoot: editableFolder == null ? null : _audienceRoot,
-            onChanged: onChanged,
-          ),
+        if (_current case final folder?)
+          for (final file in page.files)
+            CourseMaterialFileTile(
+              key: ValueKey(file.id),
+              file: file,
+              courseId: widget.courseId,
+              folderId: folder.id,
+              scope: widget.scope,
+              editableFolder: editableFolder,
+              audienceRoot: editableFolder == null ? null : _audienceRoot,
+              onChanged: onChanged,
+            ),
         if (filtering && !hasResults)
           Padding(
             padding: const EdgeInsets.all(AppSpacing.md),

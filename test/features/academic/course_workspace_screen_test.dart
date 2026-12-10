@@ -152,6 +152,30 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
   String? lastRecipientSearch;
   final openedFolderPaths = <String>[];
 
+  bool fileDetailsAllowed = true;
+  Future<CourseMaterialFileDetails?>? pendingDetails;
+  int fileDetailsRequests = 0;
+
+  @override
+  Future<CourseMaterialFileDetails?> getFileDetails({
+    required String courseId,
+    required String folderId,
+    required String fileId,
+  }) async {
+    expect((courseId, folderId, fileId), ('course-123', 'week-1', 'note-1'));
+    fileDetailsRequests++;
+    if (!fileDetailsAllowed) return null;
+    if (pendingDetails case final pending?) return pending;
+    return (
+      title: 'Verified details fixture',
+      mime: 'text/plain',
+      byteCount: 2048,
+      availableAt: DateTime.utc(2026, 11, 22, 8),
+      modifiedAt: DateTime.utc(2026, 11, 24, 9),
+      audience: CourseMaterialAudience.student,
+    );
+  }
+
   @override
   Future<List<CourseMaterialFolder>> getFolderPath({
     required String courseId,
@@ -1368,6 +1392,93 @@ void main() {
     expect(confirm.hitTestable(), findsOneWidget);
     expect(tester.widget<FilledButton>(confirm).onPressed, isNotNull);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('student reads only the authorized file details at 320px', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 780);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final materials = _FixtureMaterials(hasFolders: true);
+    await _pumpWorkspace(
+      tester,
+      locale: AppLocale.ar,
+      textScale: 2,
+      initialFolderId: 'week-1',
+      directMaterials: materials,
+    );
+    Future<void> openDetails() async {
+      await tester.tap(find.byTooltip(t.course_workspace.open_material));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(t.course_workspace.material_file_details));
+      await tester.pumpAndSettle();
+    }
+
+    await openDetails();
+    expect(find.text('Verified details fixture'), findsOneWidget);
+    expect(find.text('text/plain'), findsOneWidget);
+    expect(
+      find.text(t.course_workspace.material_file_available),
+      findsOneWidget,
+    );
+    final modified = find.text(t.course_workspace.material_file_modified);
+    await tester.scrollUntilVisible(modified, 120);
+    await tester.pumpAndSettle();
+    expect(modified.hitTestable(), findsOneWidget);
+    final audience = find.text(t.course_workspace.material_file_scope_student);
+    await tester.scrollUntilVisible(audience, 120);
+    await tester.pumpAndSettle();
+    expect(audience.hitTestable(), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.text('Reading notes'), findsOneWidget);
+
+    materials.fileDetailsAllowed = false;
+    await openDetails();
+    expect(find.text(t.resource_errors.forbidden), findsOneWidget);
+    expect(find.text('Verified details fixture'), findsNothing);
+    expect(find.text(t.course_workspace.material_file_modified), findsNothing);
+  });
+
+  testWidgets('an old file details response is discarded at sign-out', (
+    tester,
+  ) async {
+    final identity = _FixtureAuth(_auth(role: UserRole.student));
+    final response = Completer<CourseMaterialFileDetails?>();
+    final materials = _FixtureMaterials(hasFolders: true)
+      ..pendingDetails = response.future;
+    await _pumpWorkspace(
+      tester,
+      identity: identity,
+      initialFolderId: 'week-1',
+      directMaterials: materials,
+    );
+    await tester.tap(find.byTooltip(t.course_workspace.open_material));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.material_file_details));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(
+      find.widgetWithText(AppBar, t.course_workspace.material_file_details),
+      findsOneWidget,
+    );
+    expect(materials.fileDetailsRequests, 1);
+
+    identity.signOutForTest();
+    response.complete((
+      title: 'Previous account metadata',
+      mime: 'text/plain',
+      byteCount: 1024,
+      availableAt: DateTime.utc(2026, 11, 22),
+      modifiedAt: DateTime.utc(2026, 11, 23),
+      audience: CourseMaterialAudience.student,
+    ));
+    await tester.pumpAndSettle();
+    expect(find.text('Previous account metadata'), findsNothing);
+    expect(find.text(t.course_workspace.material_file_modified), findsNothing);
   });
 
   testWidgets('direct folder rename keeps the same folder open', (

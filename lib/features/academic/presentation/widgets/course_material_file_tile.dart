@@ -15,6 +15,7 @@ import 'package:horus/features/academic/presentation/widgets/course_draft_pdf_pr
 import 'package:horus/features/academic/presentation/widgets/course_draft_text_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_file_actions.dart';
+import 'package:horus/features/academic/presentation/widgets/course_material_file_details.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_version_history_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_image_preview.dart';
 import 'package:horus/features/academic/presentation/widgets/course_pdf_document.dart';
@@ -29,6 +30,7 @@ class CourseMaterialFileTile extends ConsumerStatefulWidget {
     super.key,
     required this.file,
     required this.courseId,
+    required this.folderId,
     required this.scope,
     required this.editableFolder,
     required this.audienceRoot,
@@ -37,6 +39,7 @@ class CourseMaterialFileTile extends ConsumerStatefulWidget {
 
   final CourseMaterialFile file;
   final String courseId;
+  final String folderId;
   final AuthenticatedUiScope scope;
   final String? editableFolder;
   final CourseMaterialFolder? audienceRoot;
@@ -352,6 +355,16 @@ class _CourseMaterialFileTileState
         courseId: courseId,
         fileId: file.id,
         resolveAccess: resolveAccess,
+        onDetails: () => Navigator.of(context).push<void>(
+          MaterialPageRoute(
+            builder: (_) => CourseMaterialFileDetailsScreen(
+              courseId: courseId,
+              folderId: widget.folderId,
+              fileId: file.id,
+              scope: scope,
+            ),
+          ),
+        ),
         onRename: folderId == null ? null : () => _rename(folderId),
         onArchive: folderId == null ? null : () => _archive(folderId),
         onMove: folderId == null || widget.audienceRoot == null

@@ -491,6 +491,15 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get material_restore_file => 'Datei wiederherstellen';
 	@override String get material_replace_file => 'Datei ersetzen';
 	@override String get material_version_history => 'Versionsverlauf';
+	@override String get material_file_details => 'Dateidetails';
+	@override String get material_file_type => 'Dateityp';
+	@override String get material_file_size => 'Dateigröße';
+	@override String get material_file_available => 'Verfügbar seit';
+	@override String get material_file_modified => 'Zuletzt geändert';
+	@override String get material_file_scope_section => 'Kurssektion';
+	@override String get material_file_scope_group => 'Registrierungsgruppe';
+	@override String get material_file_scope_student => 'Ausgewählter Studierender';
+	@override String get material_file_scope_private => 'Privat für die hochladende Person';
 	@override String get material_no_previous_versions => 'Für diese Datei gibt es keine früheren Versionen.';
 	@override String get material_replace_help => 'Wählen Sie eine Datei im gleichen Format. Die vorherige Version wird nach der Prüfung ins Archiv verschoben.';
 	@override String get material_replace_same_format => 'Wählen Sie eine Ersatzdatei im gleichen Format.';
@@ -5426,6 +5435,15 @@ extension on TranslationsDe {
 			'course_workspace.material_restore_file' => 'Datei wiederherstellen',
 			'course_workspace.material_replace_file' => 'Datei ersetzen',
 			'course_workspace.material_version_history' => 'Versionsverlauf',
+			'course_workspace.material_file_details' => 'Dateidetails',
+			'course_workspace.material_file_type' => 'Dateityp',
+			'course_workspace.material_file_size' => 'Dateigröße',
+			'course_workspace.material_file_available' => 'Verfügbar seit',
+			'course_workspace.material_file_modified' => 'Zuletzt geändert',
+			'course_workspace.material_file_scope_section' => 'Kurssektion',
+			'course_workspace.material_file_scope_group' => 'Registrierungsgruppe',
+			'course_workspace.material_file_scope_student' => 'Ausgewählter Studierender',
+			'course_workspace.material_file_scope_private' => 'Privat für die hochladende Person',
 			'course_workspace.material_no_previous_versions' => 'Für diese Datei gibt es keine früheren Versionen.',
 			'course_workspace.material_replace_help' => 'Wählen Sie eine Datei im gleichen Format. Die vorherige Version wird nach der Prüfung ins Archiv verschoben.',
 			'course_workspace.material_replace_same_format' => 'Wählen Sie eine Ersatzdatei im gleichen Format.',
@@ -5440,6 +5458,8 @@ extension on TranslationsDe {
 			'course_workspace.material_sort' => 'Materialien sortieren',
 			'course_workspace.material_filter' => 'Nach Dateityp filtern',
 			'course_workspace.material_filter_all' => 'Alle Dateitypen',
+			_ => null,
+		} ?? switch (path) {
 			'course_workspace.material_filter_image' => 'Bilder',
 			'course_workspace.material_filter_video' => 'Videos',
 			'course_workspace.material_filter_document' => 'Dokumente',
@@ -5449,8 +5469,6 @@ extension on TranslationsDe {
 			'course_workspace.no_draft_folders' => 'Hier sind keine Entwurfsordner vorhanden.',
 			'course_workspace.draft_files' => 'Entwurfsdateien',
 			'course_workspace.no_draft_files' => 'Dieser Ordner enthält keine Dateien.',
-			_ => null,
-		} ?? switch (path) {
 			'course_workspace.rename_draft' => 'Umbenennen',
 			'course_workspace.draft_move' => 'Verschieben',
 			'course_workspace.draft_move_destination' => 'Ziel auswählen',
@@ -5954,6 +5972,8 @@ extension on TranslationsDe {
 			'academic.clicked' => 'Angeklickt',
 			'academic.calculus_i' => 'Kalkül I',
 			'academic.completed_1' => 'Vollendet',
+			_ => null,
+		} ?? switch (path) {
 			'academic.completion_rate' => 'Abschlussrate',
 			'academic.comp_organization' => 'Computerorganisation',
 			'academic.computer_programming' => 'Computerprogrammierung',
@@ -5963,8 +5983,6 @@ extension on TranslationsDe {
 			'academic.cs402_artificial_intelligence' => 'CS402 Künstliche Intelligenz',
 			'academic.credits_1' => 'Credits',
 			'academic.cs410_computer_vision' => 'CS410 Computer Vision',
-			_ => null,
-		} ?? switch (path) {
 			'academic.d_mmmm' => 'd MMMM',
 			'academic.cumulative_gpa' => 'Kumulierter GPA',
 			'academic.cs405_machine_learning' => 'CS405 Maschinelles Lernen',
@@ -6468,6 +6486,8 @@ extension on TranslationsDe {
 			'extracted.name_english' => 'Name (Englisch)',
 			'extracted.create_new_role' => 'Neue Rolle erstellen',
 			'extracted.no_custom_roles_yet' => 'Noch keine benutzerdefinierten Rollen',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.delete_role' => 'Rolle löschen',
 			'extracted.delete' => 'Löschen',
 			'extracted.role_updated' => 'Rolle aktualisiert',
@@ -6477,8 +6497,6 @@ extension on TranslationsDe {
 			'extracted.student_affairs' => 'Studentenangelegenheiten',
 			'extracted.facilities' => 'Einrichtungen',
 			'extracted.permissions_1' => 'Berechtigungen:',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.merged' => 'VERSCHMELZT',
 			'extracted.user_details' => 'Benutzerdetails',
 			'extracted.quick_actions' => 'Schnelle Aktionen',
@@ -6982,6 +7000,8 @@ extension on TranslationsDe {
 			'ui.registration.your_registration_is_confirmed_and_locked_for_this_semester' => 'Ihre Registrierung ist für dieses Semester bestätigt und gesperrt.',
 			'ui.registration.choose_courses' => 'Kurse auswählen',
 			'ui.registration.one_group_for_all_selected_courses' => 'Eine Gruppe für alle ausgewählten Kurse',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.live_timetable_preview' => 'Live-Vorschau des Stundenplans',
 			'ui.registration.select_courses_to_preview_the_timetable' => 'Wählen Sie Kurse für die Stundenplanvorschau.',
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => 'Für diese Auswahl ist noch kein veröffentlichter Stundenplan verfügbar.',
@@ -6991,8 +7011,6 @@ extension on TranslationsDe {
 			'ui.registration.review_before_confirming' => 'Vor Bestätigung prüfen',
 			'ui.registration.weekly_timetable' => 'Wochenstundenplan',
 			'ui.registration.back_to_edit' => 'Zurück zur Bearbeitung',
-			_ => null,
-		} ?? switch (path) {
 			'ui.registration.confirming' => 'Wird bestätigt…',
 			'ui.registration.submit_registration' => 'Registrierung einreichen',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Erfüllen Sie vor der Bestätigung die Anforderungen an Leistungspunkte, Kapazität oder Stundenplan.',
@@ -7496,6 +7514,8 @@ extension on TranslationsDe {
 			'academic_catalog.career_directions' => 'Berufliche Richtungen',
 			'academic_catalog.educational_note' => 'Bildungsüberblick von HORUS. Die Themen beschreiben das Fachgebiet, keinen offiziellen Studienplan oder garantierten Berufserfolg.',
 			'resource_errors.unauthorized' => 'Ihre Anmeldung konnte nicht überprüft werden. Bitte melden Sie sich erneut an.',
+			_ => null,
+		} ?? switch (path) {
 			'resource_errors.forbidden' => 'Sie haben keine Berechtigung für diese Aktion.',
 			'resource_errors.notFound' => 'Die angeforderten Informationen wurden nicht gefunden.',
 			'resource_errors.validation' => 'Einige Angaben sind ungültig. Überprüfen Sie sie und versuchen Sie es erneut.',
@@ -7505,8 +7525,6 @@ extension on TranslationsDe {
 			'resource_errors.server' => 'Der Dienst ist vorübergehend nicht verfügbar. Versuchen Sie es später erneut.',
 			'resource_errors.unknown' => 'Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut.',
 			'resource_errors.invalid_repository' => ({required Object label}) => 'Ungültige Repository-Angabe: ${label}.',
-			_ => null,
-		} ?? switch (path) {
 			'resource_errors.invalid_limit' => 'Ungültige Ergebnisbegrenzung.',
 			'resource_errors.invalid_page' => 'Ungültiger Seitenbereich.',
 			'resource_errors.record_missing' => 'Der angeforderte Datensatz wurde nicht gefunden.',
