@@ -71,6 +71,19 @@ class AcademicRepository extends BaseRepository {
     return getCourse(courseId);
   }
 
+  Future<int?> getCourseWorkspaceEnrollmentCount(String courseId) async {
+    try {
+      return await client.rpc<int?>(
+        'get_course_workspace_enrollment_count',
+        params: {'p_course_id': courseId},
+      );
+    } on PostgrestException catch (error, stack) {
+      // Older backend revisions omit this optional course summary.
+      if (error.code == 'PGRST202' || error.code == '42501') return null;
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stack);
+    }
+  }
+
   Future<List<Course>> getCoursesByProfessor(String professorId) async {
     final rows = await client
         .from('courses')

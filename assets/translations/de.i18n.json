@@ -652,6 +652,7 @@
     "draft_image_format_error": "Wählen Sie ein gültiges PNG-, JPEG- oder statisches WebP-Bild aus.",
     "folder_save_failed": "Der Ordner konnte nicht erstellt werden. Prüfen Sie den Namen und versuchen Sie es erneut.",
     "legacy_scope_notice": "Diese Verwaltungsansichten verwenden dein Lehrprofil und filtern Datensätze noch nicht nach diesem Kurs.",
+    "course_enrollment_count": "Eingeschriebene Studierende in diesem Kurs ($count)",
     "registered_section": "Meine registrierte Gruppe und mein Abschnitt",
     "exam_midterm": "Zwischenprüfung",
     "exam_final": "Abschlussprüfung",

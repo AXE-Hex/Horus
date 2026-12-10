@@ -570,6 +570,7 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get draft_image_format_error => 'Wählen Sie ein gültiges PNG-, JPEG- oder statisches WebP-Bild aus.';
 	@override String get folder_save_failed => 'Der Ordner konnte nicht erstellt werden. Prüfen Sie den Namen und versuchen Sie es erneut.';
 	@override String get legacy_scope_notice => 'Diese Verwaltungsansichten verwenden dein Lehrprofil und filtern Datensätze noch nicht nach diesem Kurs.';
+	@override String course_enrollment_count({required Object count}) => 'Eingeschriebene Studierende in diesem Kurs (${count})';
 	@override String get registered_section => 'Meine registrierte Gruppe und mein Abschnitt';
 	@override String get exam_midterm => 'Zwischenprüfung';
 	@override String get exam_final => 'Abschlussprüfung';
@@ -5503,6 +5504,7 @@ extension on TranslationsDe {
 			'course_workspace.draft_image_format_error' => 'Wählen Sie ein gültiges PNG-, JPEG- oder statisches WebP-Bild aus.',
 			'course_workspace.folder_save_failed' => 'Der Ordner konnte nicht erstellt werden. Prüfen Sie den Namen und versuchen Sie es erneut.',
 			'course_workspace.legacy_scope_notice' => 'Diese Verwaltungsansichten verwenden dein Lehrprofil und filtern Datensätze noch nicht nach diesem Kurs.',
+			'course_workspace.course_enrollment_count' => ({required Object count}) => 'Eingeschriebene Studierende in diesem Kurs (${count})',
 			'course_workspace.registered_section' => 'Meine registrierte Gruppe und mein Abschnitt',
 			'course_workspace.exam_midterm' => 'Zwischenprüfung',
 			'course_workspace.exam_final' => 'Abschlussprüfung',
@@ -5958,9 +5960,9 @@ extension on TranslationsDe {
 			'academic.d_mmmm' => 'd MMMM',
 			'academic.cumulative_gpa' => 'Kumulierter GPA',
 			'academic.cs405_machine_learning' => 'CS405 Maschinelles Lernen',
-			'academic.data_structures' => 'Datenstrukturen',
 			_ => null,
 		} ?? switch (path) {
+			'academic.data_structures' => 'Datenstrukturen',
 			'academic.database_systems' => 'Datenbanksysteme',
 			'academic.days' => 'Tage',
 			'academic.deep_learning' => 'Tiefes Lernen',
@@ -6472,9 +6474,9 @@ extension on TranslationsDe {
 			'extracted.merged' => 'VERSCHMELZT',
 			'extracted.user_details' => 'Benutzerdetails',
 			'extracted.quick_actions' => 'Schnelle Aktionen',
-			'extracted.verification' => 'Überprüfung',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.verification' => 'Überprüfung',
 			'extracted.second_role' => 'Zweite Rolle',
 			'extracted.merge_two_roles' => 'Zwei Rollen zusammenführen',
 			'extracted.first_role' => 'Erste Rolle',
@@ -6986,9 +6988,9 @@ extension on TranslationsDe {
 			'ui.registration.confirming' => 'Wird bestätigt…',
 			'ui.registration.submit_registration' => 'Registrierung einreichen',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Erfüllen Sie vor der Bestätigung die Anforderungen an Leistungspunkte, Kapazität oder Stundenplan.',
-			'ui.registration.your_gpa' => 'Ihr Notendurchschnitt',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.your_gpa' => 'Ihr Notendurchschnitt',
 			'ui.registration.pending_publication' => 'Veröffentlichung ausstehend',
 			'ui.registration.priority_tier' => 'Prioritätsstufe',
 			'ui.registration.opens' => 'Öffnet',
@@ -7500,9 +7502,9 @@ extension on TranslationsDe {
 			'resource_errors.invalid_limit' => 'Ungültige Ergebnisbegrenzung.',
 			'resource_errors.invalid_page' => 'Ungültiger Seitenbereich.',
 			'resource_errors.record_missing' => 'Der angeforderte Datensatz wurde nicht gefunden.',
-			'resource_errors.invalid_link_duration' => 'Ungültige Dateilinkdauer.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.invalid_link_duration' => 'Ungültige Dateilinkdauer.',
 			'resource_errors.course_file_unavailable' => 'Diese Kursdatei ist nicht verfügbar.',
 			'resource_errors.upload_failed' => 'Der Datei-Upload konnte nicht abgeschlossen werden.',
 			'resource_errors.unknown_name' => 'Unbekannt',

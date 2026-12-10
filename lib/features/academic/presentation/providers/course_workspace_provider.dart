@@ -1,6 +1,7 @@
 import 'package:horus/features/academic/presentation/providers/student_schedule_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
+import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/features/academic/data/models/academic_records.dart';
 import 'package:horus/features/academic/data/repositories/academic_repository.dart';
 import 'package:horus/features/academic/presentation/providers/semester_provider.dart';
@@ -25,6 +26,23 @@ final courseWorkspaceAnnouncementsProvider = FutureProvider.autoDispose
           .watch(sharedRepositoryProvider)
           .getAnnouncements(courseId: courseId);
     });
+
+final courseWorkspaceEnrollmentCountProvider = FutureProvider.autoDispose
+    .family<int?, String>((ref, courseId) async {
+      final auth = ref.watch(authControllerProvider);
+      if (!auth.isReady ||
+          !(auth.hasPermission(RolePermission.manageCourses) ||
+              auth.hasPermission(RolePermission.manageGrades))) {
+        return null;
+      }
+      final scope = ref.watch(authenticatedUiScopeProvider);
+      final count = await ref
+          .watch(academicRepositoryProvider)
+          .getCourseWorkspaceEnrollmentCount(courseId);
+      return ref.mounted && ref.read(authenticatedUiScopeProvider) == scope
+          ? count
+          : null;
+    }, retry: (_, _) => null);
 
 final courseWorkspaceMaterialsProvider = FutureProvider.autoDispose
     .family<List<SharedFileRecord>, String>((ref, courseId) {

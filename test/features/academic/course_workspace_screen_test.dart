@@ -1416,6 +1416,56 @@ void main() {
     expect(rows.last.readyAt, isNull);
   });
 
+  testWidgets(
+    'course owner sees the authorized enrollment total until logout',
+    (tester) async {
+      var requests = 0;
+      final client = (await tester.runAsync(
+        () async => SupabaseClient(
+          'http://localhost:56321',
+          'test-key',
+          authOptions: const AuthClientOptions(autoRefreshToken: false),
+          httpClient: MockClient((request) async {
+            expect(
+              request.url.path,
+              '/rest/v1/rpc/get_course_workspace_enrollment_count',
+            );
+            expect(jsonDecode(request.body), {'p_course_id': 'course-123'});
+            requests++;
+            return http.Response(
+              '3',
+              200,
+              request: request,
+              headers: {'content-type': 'application/json'},
+            );
+          }),
+        ),
+      ))!;
+      addTearDown(() => tester.runAsync(client.dispose));
+      final identity = _FixtureAuth(
+        _auth(
+          role: UserRole.professor,
+          permissionCodes: {RolePermission.manageGrades.code},
+        ),
+      );
+      await _pumpWorkspace(
+        tester,
+        studentRepository: AcademicRepository(client),
+        identity: identity,
+      );
+      final total = find.text(
+        t.course_workspace.course_enrollment_count(count: '3'),
+      );
+      expect(requests, 1);
+      expect(total, findsOneWidget);
+
+      identity.signOutForTest();
+      await tester.pumpAndSettle();
+      expect(total, findsNothing);
+      expect(requests, 1);
+    },
+  );
+
   testWidgets('a scoped handout displays real size and availability date', (
     tester,
   ) async {

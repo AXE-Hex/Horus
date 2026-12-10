@@ -1394,6 +1394,9 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'These existing management views use your teaching profile scope; they do not filter records to this course yet.'
 	String get legacy_scope_notice => 'These existing management views use your teaching profile scope; they do not filter records to this course yet.';
 
+	/// en: 'Enrolled students in this course ($count)'
+	String course_enrollment_count({required Object count}) => 'Enrolled students in this course (${count})';
+
 	/// en: 'My registered group and section'
 	String get registered_section => 'My registered group and section';
 
@@ -10925,6 +10928,7 @@ extension on Translations {
 			'course_workspace.draft_image_format_error' => 'Select a valid PNG, JPEG or still WebP image.',
 			'course_workspace.folder_save_failed' => 'Unable to create the folder. Check the name and try again.',
 			'course_workspace.legacy_scope_notice' => 'These existing management views use your teaching profile scope; they do not filter records to this course yet.',
+			'course_workspace.course_enrollment_count' => ({required Object count}) => 'Enrolled students in this course (${count})',
 			'course_workspace.registered_section' => 'My registered group and section',
 			'course_workspace.exam_midterm' => 'Midterm',
 			'course_workspace.exam_final' => 'Final exam',
@@ -11323,9 +11327,9 @@ extension on Translations {
 			'academic.cs410_computer_vision' => 'CS410 Computer Vision',
 			'academic.cumulative_gpa' => 'Cumulative GPA',
 			'academic.d_mmmm' => 'd MMMM',
-			'academic.data_structures' => 'Data Structures',
 			_ => null,
 		} ?? switch (path) {
+			'academic.data_structures' => 'Data Structures',
 			'academic.database_systems' => 'Database Systems',
 			'academic.days' => 'Days',
 			'academic.deep_learning' => 'Deep Learning',
@@ -11837,9 +11841,9 @@ extension on Translations {
 			'extracted.role_updated' => 'Role updated',
 			'extracted.delete_role' => 'Delete Role',
 			'extracted.delete_role_rolenameen_this_cannot_be_undone' => ({required Object role_nameEn}) => 'Delete "${role_nameEn}"? This cannot be undone.',
-			'extracted.delete' => 'Delete',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.delete' => 'Delete',
 			'extracted.leadership' => 'Leadership',
 			'extracted.teaching' => 'Teaching',
 			'extracted.student_affairs' => 'Student Affairs',
@@ -12351,9 +12355,9 @@ extension on Translations {
 			'ui.registration.confirming' => 'Confirming…',
 			'ui.registration.submit_registration' => 'Submit registration',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'Resolve the credit, capacity, or timetable requirement before confirmation.',
-			'ui.registration.your_gpa' => 'Your GPA',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.your_gpa' => 'Your GPA',
 			'ui.registration.pending_publication' => 'Pending publication',
 			'ui.registration.priority_tier' => 'Priority tier',
 			'ui.registration.opens' => 'Opens',
@@ -12865,9 +12869,9 @@ extension on Translations {
 			'resource_errors.invalid_limit' => 'Invalid result limit.',
 			'resource_errors.invalid_page' => 'Invalid page range.',
 			'resource_errors.record_missing' => 'The requested record could not be found.',
-			'resource_errors.invalid_link_duration' => 'Invalid file link duration.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.invalid_link_duration' => 'Invalid file link duration.',
 			'resource_errors.course_file_unavailable' => 'This course file is unavailable.',
 			'resource_errors.upload_failed' => 'File upload could not be completed.',
 			'resource_errors.unknown_name' => 'Unknown',

@@ -636,6 +636,7 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get draft_image_format_error => 'اختر صورة PNG أو JPEG أو WebP ثابتة صالحة.';
 	@override String get folder_save_failed => 'تعذر إنشاء المجلد. تحقق من الاسم وحاول مجددًا.';
 	@override String get legacy_scope_notice => 'تستخدم شاشات الإدارة الحالية نطاق ملفك التدريسي ولا تصفي السجلات حسب هذا المقرر بعد.';
+	@override String course_enrollment_count({required Object count}) => 'الطلاب المسجلون في هذا المقرر (${count})';
 	@override String get registered_section => 'المجموعة والشعبة المسجل بهما';
 	@override String get exam_midterm => 'اختبار منتصف الفصل';
 	@override String get exam_final => 'الاختبار النهائي';
@@ -5560,6 +5561,7 @@ extension on TranslationsAr {
 			'course_workspace.draft_image_format_error' => 'اختر صورة PNG أو JPEG أو WebP ثابتة صالحة.',
 			'course_workspace.folder_save_failed' => 'تعذر إنشاء المجلد. تحقق من الاسم وحاول مجددًا.',
 			'course_workspace.legacy_scope_notice' => 'تستخدم شاشات الإدارة الحالية نطاق ملفك التدريسي ولا تصفي السجلات حسب هذا المقرر بعد.',
+			'course_workspace.course_enrollment_count' => ({required Object count}) => 'الطلاب المسجلون في هذا المقرر (${count})',
 			'course_workspace.registered_section' => 'المجموعة والشعبة المسجل بهما',
 			'course_workspace.exam_midterm' => 'اختبار منتصف الفصل',
 			'course_workspace.exam_final' => 'الاختبار النهائي',
@@ -5958,9 +5960,9 @@ extension on TranslationsAr {
 			'extracted.category' => 'القسم',
 			'extracted.description_english' => 'الوصف بالإنجليزية',
 			'extracted.description_arabic' => 'الوصف بالعربية',
-			'extracted.permissions' => 'الصلاحيات',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.permissions' => 'الصلاحيات',
 			'extracted.role_created' => 'تم إنشاء الرتبة بنجاح',
 			'extracted.merge_two_roles' => 'دمج رتبتين',
 			'extracted.select_two_roles_to_combine_their_permis' => 'اختر رتبتين لدمجهما وإنشاء رتبة مدمجة جديدة',
@@ -6472,9 +6474,9 @@ extension on TranslationsAr {
 			'shared.contact_us' => 'اتصل بنا',
 			'shared.support_title' => 'الدعم والمساعدة',
 			'shared.email_us' => 'راسلنا عبر البريد الإلكتروني',
-			'shared.call_us' => 'اتصل بنا',
 			_ => null,
 		} ?? switch (path) {
+			'shared.call_us' => 'اتصل بنا',
 			'shared.whatsapp' => 'واتساب',
 			'shared.report_issue' => 'الإبلاغ عن مشكلة',
 			'shared.faq' => 'التعليمات',
@@ -6986,9 +6988,9 @@ extension on TranslationsAr {
 			'ui.registration.confirming' => 'جارٍ التأكيد…',
 			'ui.registration.submit_registration' => 'إرسال طلب التسجيل',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => 'عالج متطلبات الساعات أو السعة أو الجدول قبل التأكيد.',
-			'ui.registration.your_gpa' => 'معدلك التراكمي',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.your_gpa' => 'معدلك التراكمي',
 			'ui.registration.pending_publication' => 'بانتظار النشر',
 			'ui.registration.priority_tier' => 'شريحة الأولوية',
 			'ui.registration.opens' => 'يفتح',
@@ -7500,9 +7502,9 @@ extension on TranslationsAr {
 			'resource_errors.invalid_limit' => 'حد النتائج غير صالح.',
 			'resource_errors.invalid_page' => 'نطاق الصفحة غير صالح.',
 			'resource_errors.record_missing' => 'تعذر العثور على السجل المطلوب.',
-			'resource_errors.invalid_link_duration' => 'مدة رابط الملف غير صالحة.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.invalid_link_duration' => 'مدة رابط الملف غير صالحة.',
 			'resource_errors.course_file_unavailable' => 'ملف المقرر هذا غير متاح.',
 			'resource_errors.upload_failed' => 'تعذر إكمال رفع الملف.',
 			'resource_errors.unknown_name' => 'غير معروف',

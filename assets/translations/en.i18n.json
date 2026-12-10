@@ -711,6 +711,7 @@
     "draft_image_format_error": "Select a valid PNG, JPEG or still WebP image.",
     "folder_save_failed": "Unable to create the folder. Check the name and try again.",
     "legacy_scope_notice": "These existing management views use your teaching profile scope; they do not filter records to this course yet.",
+    "course_enrollment_count": "Enrolled students in this course ($count)",
     "registered_section": "My registered group and section",
     "exam_midterm": "Midterm",
     "exam_final": "Final exam",

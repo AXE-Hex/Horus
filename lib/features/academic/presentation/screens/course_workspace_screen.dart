@@ -263,6 +263,10 @@ class _CourseOverview extends ConsumerWidget {
         ? course.nameAr!
         : course.name;
     final auth = ref.watch(authControllerProvider);
+    final enrollmentCount = ref
+        .watch(courseWorkspaceEnrollmentCountProvider(course.id))
+        .asData
+        ?.value;
     final registeredSchedule = auth.hasPermission(RolePermission.enrollCourses)
         ? ref.watch(courseWorkspaceScheduleProvider(course.id))
         : null;
@@ -281,6 +285,17 @@ class _CourseOverview extends ConsumerWidget {
                 '${course.credits} ${t.academic.credits}',
                 style: Theme.of(context).textTheme.bodyLarge,
               ),
+              if (enrollmentCount != null) ...[
+                const SizedBox(height: AppSpacing.fieldSpacing),
+                Text(
+                  t.course_workspace.course_enrollment_count(
+                    count: MaterialLocalizations.of(
+                      context,
+                    ).formatDecimal(enrollmentCount),
+                  ),
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+              ],
               if (course.description?.trim().isNotEmpty == true) ...[
                 const SizedBox(height: AppSpacing.fieldSpacing),
                 Text(

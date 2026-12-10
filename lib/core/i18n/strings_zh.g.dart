@@ -570,6 +570,7 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get draft_image_format_error => '请选择有效的 PNG、JPEG 或静态 WebP 图像。';
 	@override String get folder_save_failed => '无法创建文件夹。请检查名称后重试。';
 	@override String get legacy_scope_notice => '这些现有管理页面使用您的教学档案范围，尚未按此课程筛选记录。';
+	@override String course_enrollment_count({required Object count}) => '本课程已注册学生（${count}）';
 	@override String get registered_section => '我已注册的小组和班级';
 	@override String get exam_midterm => '期中考试';
 	@override String get exam_final => '期末考试';
@@ -5503,6 +5504,7 @@ extension on TranslationsZh {
 			'course_workspace.draft_image_format_error' => '请选择有效的 PNG、JPEG 或静态 WebP 图像。',
 			'course_workspace.folder_save_failed' => '无法创建文件夹。请检查名称后重试。',
 			'course_workspace.legacy_scope_notice' => '这些现有管理页面使用您的教学档案范围，尚未按此课程筛选记录。',
+			'course_workspace.course_enrollment_count' => ({required Object count}) => '本课程已注册学生（${count}）',
 			'course_workspace.registered_section' => '我已注册的小组和班级',
 			'course_workspace.exam_midterm' => '期中考试',
 			'course_workspace.exam_final' => '期末考试',
@@ -5958,9 +5960,9 @@ extension on TranslationsZh {
 			'academic.cs405_machine_learning' => 'CS405 机器学习',
 			'academic.cumulative_gpa' => '累积绩点',
 			'academic.database_systems' => '数据库系统',
-			'academic.data_structures' => '数据结构',
 			_ => null,
 		} ?? switch (path) {
+			'academic.data_structures' => '数据结构',
 			'academic.d_mmmm' => 'MMMM',
 			'academic.deep_learning' => '深度学习',
 			'academic.days' => '天',
@@ -6472,9 +6474,9 @@ extension on TranslationsZh {
 			'extracted.external' => '外部的',
 			'extracted.quick_actions' => '快速行动',
 			'extracted.delete' => '删除',
-			'extracted.merged' => '合并',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.merged' => '合并',
 			'extracted.user_details' => '用户详细信息',
 			'extracted.verification' => '确认',
 			'extracted.tags' => '标签',
@@ -6986,9 +6988,9 @@ extension on TranslationsZh {
 			'ui.registration.confirming' => '正在确认…',
 			'ui.registration.submit_registration' => '提交选课登记',
 			'ui.registration.resolve_the_credit_capacity_or_timetable_requirement_before_confirmation' => '确认前请解决学分、容量或课表要求。',
-			'ui.registration.your_gpa' => '您的绩点',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.your_gpa' => '您的绩点',
 			'ui.registration.pending_publication' => '等待发布',
 			'ui.registration.priority_tier' => '优先级',
 			'ui.registration.opens' => '开放',
@@ -7500,9 +7502,9 @@ extension on TranslationsZh {
 			'resource_errors.invalid_limit' => '结果数量限制无效。',
 			'resource_errors.invalid_page' => '分页范围无效。',
 			'resource_errors.record_missing' => '找不到请求的记录。',
-			'resource_errors.invalid_link_duration' => '文件链接有效期无效。',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.invalid_link_duration' => '文件链接有效期无效。',
 			'resource_errors.course_file_unavailable' => '此课程文件不可用。',
 			'resource_errors.upload_failed' => '无法完成文件上传。',
 			'resource_errors.unknown_name' => '未知',

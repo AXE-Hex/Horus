@@ -652,6 +652,7 @@
     "draft_image_format_error": "请选择有效的 PNG、JPEG 或静态 WebP 图像。",
     "folder_save_failed": "无法创建文件夹。请检查名称后重试。",
     "legacy_scope_notice": "这些现有管理页面使用您的教学档案范围，尚未按此课程筛选记录。",
+    "course_enrollment_count": "本课程已注册学生（$count）",
     "registered_section": "我已注册的小组和班级",
     "exam_midterm": "期中考试",
     "exam_final": "期末考试",

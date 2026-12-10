@@ -711,6 +711,7 @@
     "draft_image_format_error": "اختر صورة PNG أو JPEG أو WebP ثابتة صالحة.",
     "folder_save_failed": "تعذر إنشاء المجلد. تحقق من الاسم وحاول مجددًا.",
     "legacy_scope_notice": "تستخدم شاشات الإدارة الحالية نطاق ملفك التدريسي ولا تصفي السجلات حسب هذا المقرر بعد.",
+    "course_enrollment_count": "الطلاب المسجلون في هذا المقرر ($count)",
     "registered_section": "المجموعة والشعبة المسجل بهما",
     "exam_midterm": "اختبار منتصف الفصل",
     "exam_final": "الاختبار النهائي",
