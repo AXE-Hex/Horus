@@ -1244,7 +1244,18 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(t.course_workspace.rename_draft));
     await tester.pumpAndSettle();
+    expect(find.byType(CourseMaterialFolderForm), findsOneWidget);
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(
+      tester.widget<TextFormField>(find.byType(TextFormField)).initialValue,
+      'Week one',
+    );
+    expect(
+      find.byType(DropdownButtonFormField<CourseMaterialAudience>),
+      findsNothing,
+    );
     await tester.enterText(find.byType(TextFormField), 'Reviewed week');
+    await tester.pump();
     await tester.tap(
       find.widgetWithText(FilledButton, t.course_workspace.rename_draft),
     );

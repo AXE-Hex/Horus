@@ -560,7 +560,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                     parentId: _parentId,
                     audienceRoot: _audienceRoot!,
                     scope: widget.scope,
-                    onRenamed: (_) {
+                    onRenamed: () {
                       ref.invalidate(
                         _folderPath((
                           courseId: widget.courseId,

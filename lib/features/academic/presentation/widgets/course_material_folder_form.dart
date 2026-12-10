@@ -6,6 +6,7 @@ import 'package:horus/core/error/app_exception.dart';
 import 'package:horus/core/i18n/strings.g.dart';
 import 'package:horus/core/theme/app_layout.dart';
 import 'package:horus/core/theme/app_spacing.dart';
+import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
 import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
 import 'package:horus/features/academic/domain/course_material_audience.dart';
 import 'package:horus/shared/layout/horus_page_scaffold.dart';
@@ -52,12 +53,16 @@ class CourseMaterialFolderForm extends ConsumerStatefulWidget {
     required this.parentId,
     required this.scope,
     this.legacyFolder,
-  }) : assert(parentId == null || legacyFolder == null);
+    this.editingFolder,
+  }) : assert(
+         legacyFolder == null || (parentId == null && editingFolder == null),
+       );
 
   final String courseId;
   final String? parentId;
   final AuthenticatedUiScope scope;
   final CourseMaterialFolder? legacyFolder;
+  final CourseMaterialFolder? editingFolder;
 
   @override
   ConsumerState<CourseMaterialFolderForm> createState() =>
@@ -78,10 +83,14 @@ class _CourseMaterialFolderFormState
   bool get _inherited => widget.parentId != null;
   bool get _requiresSubject =>
       _audience != null && _audience != CourseMaterialAudience.course;
-  bool get _valid =>
-      (widget.legacyFolder != null || _name.isNotEmpty) &&
-      (_inherited ||
-          (_audience != null && (!_requiresSubject || _subject != null)));
+  bool get _valid {
+    if (widget.editingFolder case final folder?) {
+      return _name.isNotEmpty && _name != folder.name;
+    }
+    return (widget.legacyFolder != null || _name.isNotEmpty) &&
+        (_inherited ||
+            (_audience != null && (!_requiresSubject || _subject != null)));
+  }
 
   bool get _current =>
       mounted &&
@@ -91,35 +100,52 @@ class _CourseMaterialFolderFormState
           .hasPermission(RolePermission.uploadMaterials);
 
   @override
+  void initState() {
+    super.initState();
+    _name = widget.editingFolder?.name ?? '';
+  }
+
+  @override
   void dispose() {
     _searchInput.dispose();
     super.dispose();
   }
 
-  Future<void> _create() async {
+  Future<void> _submit() async {
     if (_saving || !_valid || !_current) return;
     setState(() {
       _saving = true;
       _failed = false;
     });
     try {
-      final repository = ref.read(courseMaterialAudienceRepositoryProvider);
       final legacy = widget.legacyFolder;
-      if (legacy != null) {
-        await repository.assignLegacyAudience(
-          courseId: widget.courseId,
-          folderId: legacy.id,
-          audience: _audience!,
-          subjectId: _subject,
-        );
+      if (widget.editingFolder case final folder?) {
+        await ref
+            .read(academicDraftFolderRepositoryProvider)
+            .renameFolder(
+              courseId: widget.courseId,
+              folder: folder,
+              newName: _name,
+            );
+      } else if (legacy != null) {
+        await ref
+            .read(courseMaterialAudienceRepositoryProvider)
+            .assignLegacyAudience(
+              courseId: widget.courseId,
+              folderId: legacy.id,
+              audience: _audience!,
+              subjectId: _subject,
+            );
       } else {
-        await repository.createFolder(
-          courseId: widget.courseId,
-          parentId: widget.parentId,
-          name: _name,
-          audience: _inherited ? null : _audience,
-          subjectId: _inherited ? null : _subject,
-        );
+        await ref
+            .read(courseMaterialAudienceRepositoryProvider)
+            .createFolder(
+              courseId: widget.courseId,
+              parentId: widget.parentId,
+              name: _name,
+              audience: _inherited ? null : _audience,
+              subjectId: _inherited ? null : _subject,
+            );
       }
       if (mounted && _current) Navigator.of(context).pop(true);
     } on AppException {
@@ -155,9 +181,12 @@ class _CourseMaterialFolderFormState
             .watch(authControllerProvider)
             .hasPermission(RolePermission.uploadMaterials);
     final legacy = widget.legacyFolder;
-    final actionLabel = legacy == null
-        ? t.course_workspace.new_folder
-        : t.course_workspace.material_assign_audience;
+    final editing = widget.editingFolder;
+    final actionLabel = editing != null
+        ? t.course_workspace.rename_draft
+        : legacy != null
+        ? t.course_workspace.material_assign_audience
+        : t.course_workspace.new_folder;
     return PopScope(
       canPop: !_saving,
       child: HorusPageScaffold(
@@ -179,6 +208,7 @@ class _CourseMaterialFolderFormState
                     Text(t.course_workspace.material_legacy_audience_note),
                   ] else
                     TextFormField(
+                      initialValue: editing?.name,
                       enabled: !_saving,
                       autofocus: true,
                       maxLength: 120,
@@ -187,11 +217,12 @@ class _CourseMaterialFolderFormState
                       ),
                       onChanged: (value) =>
                           setState(() => _name = value.trim()),
+                      onFieldSubmitted: (_) => _submit(),
                     ),
                   const SizedBox(height: AppSpacing.sm),
-                  if (_inherited)
+                  if (editing == null && _inherited)
                     Text(t.course_workspace.material_inherited_audience)
-                  else
+                  else if (editing == null)
                     DropdownButtonFormField<CourseMaterialAudience>(
                       isExpanded: true,
                       isDense: false,
@@ -239,7 +270,7 @@ class _CourseMaterialFolderFormState
                   if (_saving) const LinearProgressIndicator(),
                   if (_failed)
                     Text(
-                      legacy == null
+                      legacy == null && editing == null
                           ? t.course_workspace.folder_save_failed
                           : t.course_workspace.file_action_failed,
                     ),
@@ -247,7 +278,7 @@ class _CourseMaterialFolderFormState
                   Align(
                     alignment: AlignmentDirectional.centerEnd,
                     child: FilledButton(
-                      onPressed: _valid && !_saving ? _create : null,
+                      onPressed: _valid && !_saving ? _submit : null,
                       child: Text(actionLabel),
                     ),
                   ),

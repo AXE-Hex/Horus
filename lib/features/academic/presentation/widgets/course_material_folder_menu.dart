@@ -8,6 +8,7 @@ import 'package:horus/features/academic/data/repositories/academic_draft_folder_
 import 'package:horus/features/academic/data/repositories/course_material_audience_repository.dart';
 import 'package:horus/features/academic/presentation/widgets/academic_draft_destination_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/academic_draft_name_dialog.dart';
+import 'package:horus/features/academic/presentation/widgets/course_material_folder_form.dart';
 import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:uuid/uuid.dart';
 
@@ -32,7 +33,7 @@ class CourseMaterialFolderMenu extends ConsumerStatefulWidget {
   final String? parentId;
   final CourseMaterialFolder audienceRoot;
   final AuthenticatedUiScope scope;
-  final ValueChanged<String> onRenamed;
+  final VoidCallback onRenamed;
   final VoidCallback onMoved;
   final VoidCallback onCopied;
   final VoidCallback onArchived;
@@ -94,18 +95,17 @@ class _CourseMaterialFolderMenuState
   }
 
   Future<void> _rename() async {
-    final source = widget.folder;
-    final name = await promptAcademicDraftName(
-      context,
-      fieldLabel: t.course_workspace.folder_name,
-      scope: widget.scope,
-      initial: source.name,
+    final renamed = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => CourseMaterialFolderForm(
+          courseId: widget.courseId,
+          parentId: widget.parentId,
+          scope: widget.scope,
+          editingFolder: widget.folder,
+        ),
+      ),
     );
-    if (!_ownsScope || name == null || name == source.name) return;
-    await ref
-        .read(academicDraftFolderRepositoryProvider)
-        .renameFolder(courseId: widget.courseId, folder: source, newName: name);
-    if (_ownsScope) widget.onRenamed(name);
+    if (_ownsScope && renamed == true) widget.onRenamed();
   }
 
   Future<void> _place({required bool copy}) async {
