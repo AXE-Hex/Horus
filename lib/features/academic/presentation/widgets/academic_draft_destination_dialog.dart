@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:horus/core/auth/auth_provider.dart';
 import 'package:horus/core/auth/authenticated_ui_scope_provider.dart';
 import 'package:horus/core/i18n/strings.g.dart';
+import 'package:horus/core/theme/app_layout.dart';
+import 'package:horus/core/theme/app_spacing.dart';
 import 'package:horus/features/academic/data/repositories/academic_draft_folder_repository.dart';
 import 'package:horus/features/academic/presentation/providers/academic_draft_folders_provider.dart';
 import 'package:horus/shared/utils/directional_icons.dart';
@@ -10,6 +12,7 @@ import 'package:horus/shared/widgets/horus_dialog.dart';
 import 'package:horus/shared/widgets/horus_empty_state.dart';
 import 'package:horus/shared/widgets/horus_error_state.dart';
 import 'package:horus/shared/widgets/horus_loading_state.dart';
+import 'package:horus/shared/layout/horus_page_scaffold.dart';
 
 enum AcademicDraftPlacementAction { move, copy }
 
@@ -25,16 +28,25 @@ Future<List<AcademicDraftFolder>?> pickAcademicDraftDestination(
   BuildContext context,
   AcademicDraftDestinationScope target, {
   AcademicDraftFolder? restrictedRoot,
-}) => showHorusDialog<List<AcademicDraftFolder>>(
-  context: context,
-  builder: (_) => _AcademicDraftDestinationDialog(
-    target: target,
-    restrictedRoot: restrictedRoot,
-  ),
-);
+}) {
+  if (restrictedRoot != null) {
+    return Navigator.of(context).push<List<AcademicDraftFolder>>(
+      MaterialPageRoute(
+        builder: (_) => _AcademicDraftDestinationPicker(
+          target: target,
+          restrictedRoot: restrictedRoot,
+        ),
+      ),
+    );
+  }
+  return showHorusDialog<List<AcademicDraftFolder>>(
+    context: context,
+    builder: (_) => _AcademicDraftDestinationPicker(target: target),
+  );
+}
 
-class _AcademicDraftDestinationDialog extends ConsumerStatefulWidget {
-  const _AcademicDraftDestinationDialog({
+class _AcademicDraftDestinationPicker extends ConsumerStatefulWidget {
+  const _AcademicDraftDestinationPicker({
     required this.target,
     this.restrictedRoot,
   });
@@ -43,12 +55,12 @@ class _AcademicDraftDestinationDialog extends ConsumerStatefulWidget {
   final AcademicDraftFolder? restrictedRoot;
 
   @override
-  ConsumerState<_AcademicDraftDestinationDialog> createState() =>
-      _AcademicDraftDestinationDialogState();
+  ConsumerState<_AcademicDraftDestinationPicker> createState() =>
+      _AcademicDraftDestinationPickerState();
 }
 
-class _AcademicDraftDestinationDialogState
-    extends ConsumerState<_AcademicDraftDestinationDialog> {
+class _AcademicDraftDestinationPickerState
+    extends ConsumerState<_AcademicDraftDestinationPicker> {
   final _path = <AcademicDraftFolder>[];
   int _offset = 0;
 
@@ -80,56 +92,77 @@ class _AcademicDraftDestinationDialogState
         ? ref.watch(academicDraftFoldersProvider(page))
         : null;
     final canSelect =
-        folders?.hasValue == true &&
+        folders?.asData != null &&
+        !folders!.isLoading &&
         (widget.target.action == AcademicDraftPlacementAction.copy ||
             page.parentId != widget.target.excludedFolderId) &&
         (page.parentId != null || widget.target.excludedSubtreeId != null);
+    final content = folders == null
+        ? Center(child: Text(t.resource_errors.forbidden))
+        : Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _locationHeader(context),
+              Expanded(
+                child: folders.when(
+                  skipLoadingOnRefresh: false,
+                  loading: () => const HorusLoadingState(),
+                  error: (_, _) => HorusErrorState(
+                    message: t.course_workspace.file_action_failed,
+                    onRetry: () =>
+                        ref.invalidate(academicDraftFoldersProvider(page)),
+                  ),
+                  data: _folderList,
+                ),
+              ),
+              _pagination(folders.asData?.value.length),
+            ],
+          );
+    final confirm = FilledButton(
+      onPressed: canSelect
+          ? () => Navigator.of(
+              context,
+            ).pop(List<AcademicDraftFolder>.unmodifiable(_path))
+          : null,
+      child: Text(switch (widget.target.action) {
+        AcademicDraftPlacementAction.move => t.course_workspace.draft_move_here,
+        AcademicDraftPlacementAction.copy => t.course_workspace.draft_copy_here,
+      }),
+    );
+    final title = Text(t.course_workspace.draft_move_destination);
+    if (widget.restrictedRoot != null) {
+      return HorusPageScaffold(
+        maxContentWidth: AppLayout.formWidth,
+        appBar: AppBar(title: title),
+        body: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(child: content),
+            if (allowed)
+              Padding(
+                padding: const EdgeInsetsDirectional.only(top: AppSpacing.sm),
+                child: Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: confirm,
+                ),
+              ),
+          ],
+        ),
+      );
+    }
     return HorusDialog(
-      title: Text(t.course_workspace.draft_move_destination),
+      title: title,
       content: SizedBox(
         width: 520,
         height: MediaQuery.sizeOf(context).height * .42,
-        child: folders == null
-            ? Text(t.resource_errors.forbidden)
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _locationHeader(context),
-                  Expanded(
-                    child: folders.when(
-                      skipLoadingOnRefresh: false,
-                      loading: () => const HorusLoadingState(),
-                      error: (_, _) => HorusErrorState(
-                        message: t.course_workspace.file_action_failed,
-                        onRetry: () =>
-                            ref.invalidate(academicDraftFoldersProvider(page)),
-                      ),
-                      data: _folderList,
-                    ),
-                  ),
-                  _pagination(folders.asData?.value.length),
-                ],
-              ),
+        child: content,
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(),
           child: Text(t.shared.cancel),
         ),
-        if (allowed)
-          FilledButton(
-            onPressed: canSelect
-                ? () => Navigator.of(
-                    context,
-                  ).pop(List<AcademicDraftFolder>.unmodifiable(_path))
-                : null,
-            child: Text(switch (widget.target.action) {
-              AcademicDraftPlacementAction.move =>
-                t.course_workspace.draft_move_here,
-              AcademicDraftPlacementAction.copy =>
-                t.course_workspace.draft_copy_here,
-            }),
-          ),
+        if (allowed) confirm,
       ],
     );
   }

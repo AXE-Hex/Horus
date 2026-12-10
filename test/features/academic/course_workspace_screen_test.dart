@@ -1197,6 +1197,20 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(t.course_workspace.draft_move));
     await tester.pumpAndSettle();
+    expect(
+      find.widgetWithText(AppBar, t.course_workspace.draft_move_destination),
+      findsOneWidget,
+    );
+    expect(find.byType(AlertDialog), findsNothing);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(materials.placement, 'week-1');
+    expect(find.text('Reading notes'), findsOneWidget);
+
+    await tester.tap(find.byTooltip(t.course_workspace.open_material));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.draft_move));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Week two'));
     await tester.pumpAndSettle();
     await tester.tap(find.text(t.course_workspace.draft_move_here));
@@ -1219,6 +1233,46 @@ void main() {
     expect(materials.copy?.destinationId, 'week-1');
     expect(materials.copy?.copyId, isNot('note-1'));
     expect(find.text('Reading notes'), findsOneWidget);
+  });
+
+  testWidgets('direct move picker fits narrow Arabic at 200 percent', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 620);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final materials = _FixtureMaterials(hasFolders: true, writable: true);
+    await _pumpWorkspace(
+      tester,
+      locale: AppLocale.ar,
+      textScale: 2,
+      initialFolderId: 'week-1',
+      directMaterials: materials,
+      role: UserRole.professor,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.uploadMaterials.code,
+      },
+      draftFolders: _FixtureFileRepository(materials),
+    );
+
+    await tester.tap(find.byTooltip(t.navigation.more).hitTestable());
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(t.course_workspace.draft_move).hitTestable());
+    await tester.pumpAndSettle();
+
+    final confirm = find.widgetWithText(
+      FilledButton,
+      t.course_workspace.draft_move_here,
+    );
+    expect(find.text('Week one'), findsNothing);
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNull);
+    await tester.tap(find.text('Week two').hitTestable());
+    await tester.pumpAndSettle();
+    expect(confirm.hitTestable(), findsOneWidget);
+    expect(tester.widget<FilledButton>(confirm).onPressed, isNotNull);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('direct folder rename keeps the same folder open', (
