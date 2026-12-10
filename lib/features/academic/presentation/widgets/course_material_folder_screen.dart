@@ -61,6 +61,9 @@ class CourseMaterialFolderScreen extends ConsumerWidget {
               key: ValueKey((courseId, folderId, scope)),
               courseId: courseId,
               scope: scope,
+              memory: ref.watch(
+                _folderBrowsingMemory((courseId: courseId, scope: scope)),
+              ),
               firstFolder: path.last,
               ancestors: path.take(path.length - 1).toList(growable: false),
             ),

@@ -92,6 +92,17 @@ typedef _MaterialParent = ({
   AuthenticatedUiScope scope,
 });
 
+final _folderBrowsingMemory = Provider.autoDispose
+    .family<
+      _FolderBrowsingMemory,
+      ({String courseId, AuthenticatedUiScope scope})
+    >((_, _) => _FolderBrowsingMemory());
+
+final class _FolderBrowsingMemory {
+  final storage = PageStorageBucket();
+  final filters = <String?, _FolderListingSettings>{};
+}
+
 final _canCreateFolder = FutureProvider.autoDispose
     .family<bool, _MaterialParent>((ref, parent) async {
       if (ref.watch(authenticatedUiScopeProvider) != parent.scope ||
@@ -147,6 +158,9 @@ class CourseMaterialAudienceFolders extends ConsumerWidget {
       key: ValueKey((courseId, scope)),
       courseId: courseId,
       scope: scope,
+      memory: ref.watch(
+        _folderBrowsingMemory((courseId: courseId, scope: scope)),
+      ),
       unfiled: unfiled,
     );
   }
@@ -157,6 +171,7 @@ class _FolderListing extends ConsumerStatefulWidget {
     super.key,
     required this.courseId,
     required this.scope,
+    required this.memory,
     this.firstFolder,
     this.ancestors = const [],
     this.unfiled = const [],
@@ -164,6 +179,7 @@ class _FolderListing extends ConsumerStatefulWidget {
 
   final String courseId;
   final AuthenticatedUiScope scope;
+  final _FolderBrowsingMemory memory;
   final CourseMaterialFolder? firstFolder;
   final List<CourseMaterialFolder> ancestors;
   final List<Widget> unfiled;
@@ -180,9 +196,6 @@ typedef _FolderListingSettings = ({
 });
 
 class _FolderListingState extends ConsumerState<_FolderListing> {
-  final _children =
-      <({CourseMaterialFolder folder, _FolderListingSettings previous})>[];
-  final _folderNames = <String, String>{};
   final _search = TextEditingController();
   Timer? _searchDelay;
   String _query = '';
@@ -220,82 +233,50 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     });
   }
 
-  void _resetListing() {
-    _searchDelay?.cancel();
-    _search.clear();
-    _query = '';
-    _selectedSort = null;
-    _kind = CourseMaterialKind.all;
-    _offset = 0;
-  }
-
-  void _returnToParent() {
-    _searchDelay?.cancel();
-    final previous = _children.removeLast().previous;
-    setState(() {
-      _search.text = previous.searchText;
-      _query = previous.searchText.trim();
-      _selectedSort = previous.sort;
-      _kind = previous.kind;
-      _offset = previous.offset;
-    });
+  @override
+  void initState() {
+    super.initState();
+    final previous = widget.memory.filters[widget.firstFolder?.id];
+    if (previous == null) return;
+    _search.text = previous.searchText;
+    _query = previous.searchText.trim();
+    _selectedSort = previous.sort;
+    _kind = previous.kind;
+    _offset = previous.offset;
   }
 
   @override
   void dispose() {
     _searchDelay?.cancel();
+    final searchText = _search.text;
+    widget.memory.filters[widget.firstFolder?.id] = (
+      searchText: searchText,
+      sort: _selectedSort,
+      kind: _kind,
+      offset: searchText.trim() == _query ? _offset : 0,
+    );
     _search.dispose();
     super.dispose();
   }
 
-  CourseMaterialFolder? get _current {
-    final folder = _children.lastOrNull?.folder ?? widget.firstFolder;
-    if (folder == null) return null;
-    return (id: folder.id, name: _folderNames[folder.id] ?? folder.name);
-  }
+  CourseMaterialFolder? get _current => widget.firstFolder;
 
-  String? get _parentId {
-    if (_children.isEmpty) return widget.ancestors.lastOrNull?.id;
-    return _children.length == 1
-        ? widget.firstFolder?.id
-        : _children[_children.length - 2].folder.id;
-  }
+  String? get _parentId => widget.ancestors.lastOrNull?.id;
 
   CourseMaterialFolder? get _audienceRoot =>
       widget.ancestors.firstOrNull ?? widget.firstFolder;
 
   void _back() {
-    if (_children.isNotEmpty) {
-      _returnToParent();
-      return;
-    }
-    final parent = widget.ancestors.lastOrNull;
+    final parent = _parentId;
     context.go(
       parent == null
           ? courseMaterialsLocation(widget.courseId)
-          : _folderLocation(widget.courseId, parent.id),
+          : _folderLocation(widget.courseId, parent),
     );
   }
 
-  void _open(CourseMaterialFolder folder) {
-    if (widget.firstFolder == null) {
+  void _open(CourseMaterialFolder folder) =>
       context.go(_folderLocation(widget.courseId, folder.id));
-      return;
-    }
-    setState(() {
-      final searchText = _search.text;
-      _children.add((
-        folder: folder,
-        previous: (
-          searchText: searchText,
-          sort: _selectedSort,
-          kind: _kind,
-          offset: searchText.trim() == _query ? _offset : 0,
-        ),
-      ));
-      _resetListing();
-    });
-  }
 
   Future<void> _createFolder(_MaterialPageKey page) async {
     final created = await showHorusDialog<bool>(
@@ -448,39 +429,42 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
         : Center(child: Text(t.resource_errors.forbidden));
 
     final listing = authorized
-        ? Column(
-            children: [
-              CourseMaterialSearch(
-                controller: _search,
-                sort: _sort,
-                kind: _kind,
-                root: folder == null,
-                onChanged: (value) {
-                  _searchDelay?.cancel();
-                  _searchDelay = Timer(
-                    const Duration(milliseconds: 250),
-                    () => _setSearch(value, _sort, _kind),
-                  );
-                },
-                onSort: (sort) {
-                  _searchDelay?.cancel();
-                  _setSearch(_search.text, sort, _kind);
-                },
-                onKind: (kind) {
-                  _searchDelay?.cancel();
-                  _setSearch(_search.text, _sort, kind);
-                },
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Expanded(child: content),
-            ],
+        ? PageStorage(
+            bucket: widget.memory.storage,
+            child: Column(
+              children: [
+                CourseMaterialSearch(
+                  controller: _search,
+                  sort: _sort,
+                  kind: _kind,
+                  root: folder == null,
+                  onChanged: (value) {
+                    _searchDelay?.cancel();
+                    _searchDelay = Timer(
+                      const Duration(milliseconds: 250),
+                      () => _setSearch(value, _sort, _kind),
+                    );
+                  },
+                  onSort: (sort) {
+                    _searchDelay?.cancel();
+                    _setSearch(_search.text, sort, _kind);
+                  },
+                  onKind: (kind) {
+                    _searchDelay?.cancel();
+                    _setSearch(_search.text, _sort, kind);
+                  },
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Expanded(child: content),
+              ],
+            ),
           )
         : content;
     if (folder == null) return listing;
     return PopScope(
-      canPop: _children.isEmpty,
+      canPop: _parentId == null,
       onPopInvokedWithResult: (didPop, _) {
-        if (!didPop && _children.isNotEmpty) _returnToParent();
+        if (!didPop && _parentId != null) _back();
       },
       child: HorusPageScaffold(
         appBar: AppBar(
@@ -507,8 +491,6 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                       ),
                       child: Text(ancestor.name),
                     ),
-                  if (_children.isNotEmpty)
-                    TextButton(onPressed: _back, child: Text(t.shared.back)),
                 ],
               ),
             Expanded(child: listing),
@@ -578,8 +560,14 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                     parentId: _parentId,
                     audienceRoot: _audienceRoot!,
                     scope: widget.scope,
-                    onRenamed: (name) {
-                      setState(() => _folderNames[editableFolder] = name);
+                    onRenamed: (_) {
+                      ref.invalidate(
+                        _folderPath((
+                          courseId: widget.courseId,
+                          folderId: editableFolder,
+                          scope: widget.scope,
+                        )),
+                      );
                       ref.invalidate(_materialPages);
                     },
                     onMoved: () {

@@ -9520,10 +9520,10 @@ Cross-references: **P02** design system, **P07** security, **P09** academic auth
 
 | # | Required scenario | Status | Observed evidence or gap |
 | --- | --- | --- | --- |
-| 1 | A3 student sees authorized Group A content | PARTIALLY_IMPLEMENTED | A real canonical group fixture passes legacy SQL/API; the exact A3 case in the required six-subsection fixture remains open. |
+| 1 | A3 student sees authorized Group A content | PARTIALLY_IMPLEMENTED | The two-group, six-subsection fixture verifies A3 listing and nested folder-path access in pgTAP. The exact browser and hosted academic persona checks remain open. |
 | 2 | A3 student sees A3-only content | NOT_IMPLEMENTED | Targeting is at course-section level; no actual A3 target. |
 | 3 | A3 student cannot see A1-only content | NOT_IMPLEMENTED | Exact subsection read cut requires a distinct subsection target policy. |
-| 4 | Group B student cannot see Group A-only content | PARTIALLY_IMPLEMENTED | Historical group-scope exclusion passes; full A/B matrix still needed. |
+| 4 | Group B student cannot see Group A-only content | PARTIALLY_IMPLEMENTED | The B1 persona cannot list Group A or resolve its nested folder path in the two-group pgTAP fixture. Exact browser/API acceptance with B1 remains open. |
 | 5 | Unrelated student cannot discover private folders | PARTIALLY_IMPLEMENTED | Existing list/search and synthetic endpoint negative evidence; full dedicated-route acceptance is pending. |
 | 6 | Group A professor can manage Group A lecture content | NOT_IMPLEMENTED | Existing staff actions have no lecture category/group assignment contract. |
 | 7 | Group A professor cannot manage Group B lectures by default | NOT_IMPLEMENTED | Specific group-based write denial is missing. |
@@ -9539,7 +9539,7 @@ Cross-references: **P02** design system, **P07** security, **P09** academic auth
 | 17 | Enrollment counts are accurate and deduplicated | NOT_IMPLEMENTED | Missing scoped overview count and distinct-active-enrollment fixture. |
 | 18 | Upload controls appear only in authorized folders | PARTIALLY_IMPLEMENTED | Root action removed, scoped positive and student negative widget checks pass; exact staff/group/subsection rules remain open. |
 | 19 | Open folder as a dedicated screen | PARTIALLY_IMPLEMENTED | Folder browsing now uses a dedicated screen with an authorized path and breadcrumbs. Isolated Auth/RPC and Chromium at 320/768/1440 passed for root navigation, nested links and denied paths. Hosted and native acceptance are pending. |
-| 20 | Back returns full prior folder state | PARTIALLY_IMPLEMENTED | Dedicated browsing preserves search, filter, sort and scroll on nested Back in widget tests. Chromium exercised in-app Back. Browser history for nested transitions and full restoration acceptance remain open. |
+| 20 | Back returns full prior folder state | PARTIALLY_IMPLEMENTED | Focused Flutter tests verify search, sort, filter and scroll restoration. Chromium verified nested URL changes, Back/Forward and breadcrumbs at 320/768/1440. Native and hosted coverage remain open. |
 | 21 | Arabic RTL and LTR layouts remain correct | PARTIALLY_IMPLEMENTED | Existing narrow/large widgets and previous device widths verified within their feature set. Full redesign and accessibility acceptance remain open. |
 | 22 | Account switch cannot expose old content | PARTIALLY_IMPLEMENTED | Current widget identity fixture passes. Hosted roles and account change during all upload operations require acceptance. |
 | 23 | Archive/deletion follows approved access and retention | PARTIALLY_IMPLEMENTED | Folder archive/restore and logical file deletion covered; permanent folder deletion and full retention policy acceptance are incomplete. |

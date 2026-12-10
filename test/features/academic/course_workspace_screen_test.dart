@@ -161,7 +161,17 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
     return switch (folderId) {
       'handouts' => [root],
       'week-1' => [root, (id: 'week-1', name: weekOneName)],
-      _ => const [],
+      'week-2' => [root, (id: 'week-2', name: 'Week two')],
+      _ => [
+        for (final extra in additionalHandoutFolders)
+          if (extra.id == folderId) ...[root, extra],
+        for (final (index, entry) in created.indexed)
+          if ('created-${index + 1}' == folderId &&
+              entry.parent == 'handouts') ...[
+            root,
+            (id: folderId, name: entry.name),
+          ],
+      ],
     };
   }
 
@@ -665,6 +675,12 @@ void main() {
     await tester.tap(find.text('Week one'));
     await tester.pumpAndSettle();
     expect(find.text('Reading notes'), findsOneWidget);
+    final screen = find.byType(CourseMaterialFolderScreen);
+    final router = GoRouter.of(tester.element(screen));
+    expect(
+      router.routeInformationProvider.value.uri.path,
+      '/courses/course-123/materials/folders/week-1',
+    );
     await tester.enterText(find.byType(TextField).last, 'Reading');
     await tester.pump(const Duration(milliseconds: 300));
     await tester.pumpAndSettle();
@@ -687,8 +703,12 @@ void main() {
     ));
     expect(find.text('Reading notes'), findsNothing);
     expect(find.text(t.course_workspace.material_search_empty), findsOneWidget);
-    await tester.tap(find.text(t.shared.back));
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
+    expect(
+      router.routeInformationProvider.value.uri.path,
+      '/courses/course-123/materials/folders/handouts',
+    );
     expect(
       tester.widget<TextField>(find.byType(TextField).last).controller?.text,
       'Week',
@@ -734,7 +754,7 @@ void main() {
 
     await tester.tap(targetFolder);
     await tester.pumpAndSettle();
-    await tester.tap(find.text(t.shared.back));
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
 
     expect(targetFolder.hitTestable(), findsOneWidget);
@@ -1131,7 +1151,7 @@ void main() {
     expect(materials.placement, 'week-2');
     expect(find.text('Reading notes'), findsNothing);
 
-    await tester.tap(find.text(t.shared.back));
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Week two'));
     await tester.pumpAndSettle();
@@ -1399,7 +1419,7 @@ void main() {
     expect(find.text(t.course_workspace.download_material), findsOneWidget);
     await tester.tapAt(const Offset(5, 10));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(t.shared.back));
+    await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
     expect(find.text('Reading notes'), findsNothing);
     expect(find.text('Week one'), findsOneWidget);
