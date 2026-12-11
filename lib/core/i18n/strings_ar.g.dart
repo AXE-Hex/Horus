@@ -633,6 +633,13 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get upload_draft_pdf => 'رفع PDF للمسودة';
 	@override String get upload_draft_text => 'رفع مستند نصي';
 	@override String get choose_draft_text => 'اختر ملف TXT أو CSV أو Markdown';
+	@override String get material_batch_upload => 'رفع عدة ملفات';
+	@override String get material_batch_choose => 'اختيار صور وملفات PDF ومستندات نصية';
+	@override String get material_batch_unsupported => 'نوع الملف غير مدعوم للرفع الجماعي.';
+	@override String get material_batch_uploaded => 'تم الرفع';
+	@override String get material_batch_queued => 'في قائمة الانتظار';
+	@override String get material_batch_stop => 'التوقف بعد الملف الحالي';
+	@override String get material_batch_continue => 'متابعة الملفات المتبقية';
 	@override String get draft_text_format_error => 'اختر مستند TXT أو CSV أو Markdown صالحًا بترميز UTF-8.';
 	@override String get draft_text_size_error => 'يجب ألا يزيد حجم المستند النصي عن 512 كيلوبايت.';
 	@override String get preview_draft_text => 'معاينة المستند النصي';
@@ -5569,6 +5576,13 @@ extension on TranslationsAr {
 			'course_workspace.upload_draft_pdf' => 'رفع PDF للمسودة',
 			'course_workspace.upload_draft_text' => 'رفع مستند نصي',
 			'course_workspace.choose_draft_text' => 'اختر ملف TXT أو CSV أو Markdown',
+			'course_workspace.material_batch_upload' => 'رفع عدة ملفات',
+			'course_workspace.material_batch_choose' => 'اختيار صور وملفات PDF ومستندات نصية',
+			'course_workspace.material_batch_unsupported' => 'نوع الملف غير مدعوم للرفع الجماعي.',
+			'course_workspace.material_batch_uploaded' => 'تم الرفع',
+			'course_workspace.material_batch_queued' => 'في قائمة الانتظار',
+			'course_workspace.material_batch_stop' => 'التوقف بعد الملف الحالي',
+			'course_workspace.material_batch_continue' => 'متابعة الملفات المتبقية',
 			'course_workspace.draft_text_format_error' => 'اختر مستند TXT أو CSV أو Markdown صالحًا بترميز UTF-8.',
 			'course_workspace.draft_text_size_error' => 'يجب ألا يزيد حجم المستند النصي عن 512 كيلوبايت.',
 			'course_workspace.preview_draft_text' => 'معاينة المستند النصي',
@@ -5964,6 +5978,8 @@ extension on TranslationsAr {
 			'extracted.confirm_removal' => 'تأكيد الإزالة',
 			'extracted.remove_stafffullname_from_this_department' => ({required Object staff_fullName}) => 'هل تريد إزالة ${staff_fullName} من هذا القسم؟',
 			'extracted.roles_management' => 'إدارة الرتب',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.merge_roles' => 'دمج رتبتين',
 			'extracted.create_role' => 'إنشاء رتبة جديدة',
 			'extracted.search_roles' => 'بحث عن رتبة...',
@@ -5971,8 +5987,6 @@ extension on TranslationsAr {
 			'extracted.no_results' => 'لا توجد نتائج',
 			'extracted.no_roles' => 'لا توجد رتب',
 			'extracted.no_custom_roles_yet' => 'لا توجد رتب مخصصة بعد',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.create_a_new_role_or_merge_two_roles' => 'أنشئ رتبة جديدة أو ادمج رتبتين',
 			'extracted.create' => 'إنشاء',
 			'extracted.merge' => 'دمج',
@@ -6478,6 +6492,8 @@ extension on TranslationsAr {
 			'enrollment.no_schedules_available' => 'No schedules available',
 			'enrollment.registration_success_message' => 'Registration successful!',
 			'enrollment.advisor_name_label' => ({required Object name}) => 'Advisor: ${name}',
+			_ => null,
+		} ?? switch (path) {
 			'enrollment.semester_label_with_value' => ({required Object semester}) => 'Semester: ${semester}',
 			'shared.no_notifications_yet' => 'لا توجد إخطارات حتى الآن',
 			'shared.notifications' => 'إشعارات',
@@ -6485,8 +6501,6 @@ extension on TranslationsAr {
 			'shared.security_title' => 'إعدادات الأمان',
 			'shared.biometrics_title' => 'القياسات الحيوية',
 			'shared.fingerprint' => 'بصمة',
-			_ => null,
-		} ?? switch (path) {
 			'shared.face_id' => 'معرف الوجه',
 			'shared.sessions_title' => 'الجلسات النشطة',
 			'shared.current_session' => 'الجلسة الحالية',
@@ -6992,6 +7006,8 @@ extension on TranslationsAr {
 			'ui.registration.registration_hold_expired' => 'انتهت مدة حجز التسجيل.',
 			'ui.registration.registration_confirmed_and_locked' => 'تم تأكيد التسجيل وقَفله.',
 			'ui.registration.registration_could_not_be_completed_refresh_and_review_your' => 'تعذّر إكمال التسجيل. حدّث الصفحة وراجع اختياراتك.',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.registration_schedule_is_not_configured' => 'لم يُضبط جدول التسجيل بعد.',
 			'ui.registration.registration_closed' => 'التسجيل مغلق',
 			'ui.registration.registration_open' => 'التسجيل مفتوح',
@@ -6999,8 +7015,6 @@ extension on TranslationsAr {
 			'ui.registration.choose_courses' => 'اختر المقررات',
 			'ui.registration.one_group_for_all_selected_courses' => 'مجموعة واحدة لجميع المقررات المختارة',
 			'ui.registration.live_timetable_preview' => 'معاينة مباشرة للجدول',
-			_ => null,
-		} ?? switch (path) {
 			'ui.registration.select_courses_to_preview_the_timetable' => 'اختر مقررات لمعاينة الجدول.',
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => 'لا يوجد جدول منشور لهذه المجموعة من الاختيارات بعد.',
 			'ui.registration.published_timetable_conflict_registration_is_blocked_contact_academic_affairs' => 'يوجد تعارض في الجدول المنشور. التسجيل متوقف؛ تواصل مع الشؤون الأكاديمية.',
@@ -7506,6 +7520,8 @@ extension on TranslationsAr {
 			'academic_catalog.notes.arts_offerings' => 'توثق صفحة الدرجات هذا البرنامج، بينما تعرض الأسئلة الشائعة عددًا أقل من البرامج النشطة. يلزم تأكيد التشغيل الحالي.',
 			'academic_catalog.notes.spanish_offering' => 'تظهر اللغة الإسبانية في خيارات التقديم لعام 2026–2027. لم يتم تأكيد الارتباط بقسم رسمي أو التفاصيل التشغيلية.',
 			'academic_catalog.notes.arabic_department' => 'تظهر العربية كاسم قسم في دليل أعضاء هيئة التدريس. لم يتم تأكيد وضعه كقسم رسمي أو وجود برنامج دراسي له.',
+			_ => null,
+		} ?? switch (path) {
 			'academic_catalog.knowledge_areas' => 'مجالات المعرفة',
 			'academic_catalog.practical_skills' => 'المهارات العملية',
 			'academic_catalog.learning_activities' => 'أمثلة لأنشطة التعلم',
@@ -7513,8 +7529,6 @@ extension on TranslationsAr {
 			'academic_catalog.educational_note' => 'عرض تعليمي من HORUS. تصف هذه الموضوعات المجال العلمي، ولا تمثل خطة دراسية رسمية أو نتيجة مهنية مضمونة.',
 			'resource_errors.unauthorized' => 'تعذر التحقق من تسجيل الدخول. يرجى تسجيل الدخول مرة أخرى.',
 			'resource_errors.forbidden' => 'ليس لديك إذن لإكمال هذا الإجراء.',
-			_ => null,
-		} ?? switch (path) {
 			'resource_errors.notFound' => 'تعذر العثور على المعلومات المطلوبة.',
 			'resource_errors.validation' => 'بعض المعلومات غير صحيحة. راجعها وحاول مجددًا.',
 			'resource_errors.conflict' => 'يتعارض هذا التغيير مع السجل الحالي. حدّث الصفحة وحاول مجددًا.',

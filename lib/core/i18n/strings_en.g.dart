@@ -1385,6 +1385,27 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Choose TXT, CSV or Markdown'
 	String get choose_draft_text => 'Choose TXT, CSV or Markdown';
 
+	/// en: 'Upload multiple files'
+	String get material_batch_upload => 'Upload multiple files';
+
+	/// en: 'Choose images, PDFs, and text documents'
+	String get material_batch_choose => 'Choose images, PDFs, and text documents';
+
+	/// en: 'This file type is unavailable for batch upload.'
+	String get material_batch_unsupported => 'This file type is unavailable for batch upload.';
+
+	/// en: 'Uploaded'
+	String get material_batch_uploaded => 'Uploaded';
+
+	/// en: 'Queued'
+	String get material_batch_queued => 'Queued';
+
+	/// en: 'Stop after current file'
+	String get material_batch_stop => 'Stop after current file';
+
+	/// en: 'Continue remaining files'
+	String get material_batch_continue => 'Continue remaining files';
+
 	/// en: 'Choose a valid UTF-8 TXT, CSV or Markdown document.'
 	String get draft_text_format_error => 'Choose a valid UTF-8 TXT, CSV or Markdown document.';
 
@@ -10958,6 +10979,13 @@ extension on Translations {
 			'course_workspace.upload_draft_pdf' => 'Upload draft PDF',
 			'course_workspace.upload_draft_text' => 'Upload text document',
 			'course_workspace.choose_draft_text' => 'Choose TXT, CSV or Markdown',
+			'course_workspace.material_batch_upload' => 'Upload multiple files',
+			'course_workspace.material_batch_choose' => 'Choose images, PDFs, and text documents',
+			'course_workspace.material_batch_unsupported' => 'This file type is unavailable for batch upload.',
+			'course_workspace.material_batch_uploaded' => 'Uploaded',
+			'course_workspace.material_batch_queued' => 'Queued',
+			'course_workspace.material_batch_stop' => 'Stop after current file',
+			'course_workspace.material_batch_continue' => 'Continue remaining files',
 			'course_workspace.draft_text_format_error' => 'Choose a valid UTF-8 TXT, CSV or Markdown document.',
 			'course_workspace.draft_text_size_error' => 'Text documents must be no larger than 512 KB.',
 			'course_workspace.preview_draft_text' => 'Preview text document',
@@ -11353,6 +11381,8 @@ extension on Translations {
 			'academic.advanced_mathematics' => 'Advanced Mathematics',
 			'academic.advisor_assignment' => 'Advisor Assignment',
 			'academic.algorithms' => 'Algorithms',
+			_ => null,
+		} ?? switch (path) {
 			'academic.are_you_sure_you_want_to_remov' => 'Are you sure you want to remove this TA?',
 			'academic.artificial_intelligence' => 'Artificial Intelligence',
 			'academic.calculus_i' => 'Calculus I',
@@ -11360,8 +11390,6 @@ extension on Translations {
 			'academic.code_review' => 'Code Review',
 			'academic.comp_organization' => 'Computer Organization',
 			'academic.completed_1' => 'Completed',
-			_ => null,
-		} ?? switch (path) {
 			'academic.completion_rate' => 'Completion Rate',
 			'academic.computer_programming' => 'Computer Programming',
 			'academic.confirm_removal' => 'Confirm Removal',
@@ -11867,6 +11895,8 @@ extension on Translations {
 			'extracted.make_sure_roles_table_exists_in_supabase' => 'Make sure "roles" table exists in Supabase',
 			'extracted.create_new_role' => 'Create New Role',
 			'extracted.name_english' => 'Name (English)',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.name_arabic' => 'Name (Arabic)',
 			'extracted.category' => 'Category',
 			'extracted.description_english' => 'Description (English)',
@@ -11874,8 +11904,6 @@ extension on Translations {
 			'extracted.permissions' => 'Permissions',
 			'extracted.role_created' => 'Role created',
 			'extracted.merge_two_roles' => 'Merge Two Roles',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.select_two_roles_to_combine_their_permis' => 'Select two roles to combine their permissions',
 			'extracted.first_role' => 'First Role',
 			'extracted.second_role' => 'Second Role',
@@ -12381,6 +12409,8 @@ extension on Translations {
 			'ui.registration.registration_hold_expired' => 'Your registration hold has expired.',
 			'ui.registration.registration_confirmed_and_locked' => 'Registration confirmed and locked.',
 			'ui.registration.registration_could_not_be_completed_refresh_and_review_your' => 'Registration could not be completed. Refresh and review your selection.',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.registration_schedule_is_not_configured' => 'Registration schedule is not configured.',
 			'ui.registration.registration_closed' => 'Registration Closed',
 			'ui.registration.registration_open' => 'Registration Open',
@@ -12388,8 +12418,6 @@ extension on Translations {
 			'ui.registration.choose_courses' => 'Choose courses',
 			'ui.registration.one_group_for_all_selected_courses' => 'One group for all selected courses',
 			'ui.registration.live_timetable_preview' => 'Live timetable preview',
-			_ => null,
-		} ?? switch (path) {
 			'ui.registration.select_courses_to_preview_the_timetable' => 'Select courses to preview the timetable.',
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => 'No published timetable is available for this combination yet.',
 			'ui.registration.published_timetable_conflict_registration_is_blocked_contact_academic_affairs' => 'Published timetable conflict. Registration is blocked; contact academic affairs.',
@@ -12895,6 +12923,8 @@ extension on Translations {
 			'academic_catalog.notes.arts_offerings' => 'The degree page documents this program, while the faculty FAQ lists fewer active programs. Current operation requires confirmation.',
 			'academic_catalog.notes.spanish_offering' => 'Spanish appears in the 2026–2027 application choices. Formal departmental affiliation and operational details are not confirmed.',
 			'academic_catalog.notes.arabic_department' => 'Arabic appears as a staff-directory department label. Its formal department status and any degree program are unconfirmed.',
+			_ => null,
+		} ?? switch (path) {
 			'academic_catalog.knowledge_areas' => 'Knowledge areas',
 			'academic_catalog.practical_skills' => 'Practical skills',
 			'academic_catalog.learning_activities' => 'Illustrative learning activities',
@@ -12902,8 +12932,6 @@ extension on Translations {
 			'academic_catalog.educational_note' => 'HORUS educational overview. These themes describe the discipline, not an official study plan or guaranteed career outcome.',
 			'resource_errors.unauthorized' => 'Your sign-in could not be verified. Please sign in again.',
 			'resource_errors.forbidden' => 'You do not have permission to complete this action.',
-			_ => null,
-		} ?? switch (path) {
 			'resource_errors.notFound' => 'The requested information could not be found.',
 			'resource_errors.validation' => 'Some information is invalid. Review it and try again.',
 			'resource_errors.conflict' => 'This change conflicts with the current record. Refresh and try again.',

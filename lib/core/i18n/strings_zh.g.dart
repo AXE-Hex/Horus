@@ -567,6 +567,13 @@ class _TranslationsCourseWorkspaceZh extends TranslationsCourseWorkspaceEn {
 	@override String get upload_draft_pdf => '上传 PDF 草稿';
 	@override String get upload_draft_text => '上传文本文档';
 	@override String get choose_draft_text => '选择 TXT、CSV 或 Markdown';
+	@override String get material_batch_upload => '上传多个文件';
+	@override String get material_batch_choose => '选择图片、PDF 和文本文档';
+	@override String get material_batch_unsupported => '此文件类型不支持批量上传。';
+	@override String get material_batch_uploaded => '已上传';
+	@override String get material_batch_queued => '等待上传';
+	@override String get material_batch_stop => '上传完当前文件后停止';
+	@override String get material_batch_continue => '继续上传剩余文件';
 	@override String get draft_text_format_error => '请选择采用 UTF-8 编码的有效 TXT、CSV 或 Markdown 文档。';
 	@override String get draft_text_size_error => '文本文档不得超过 512 KB。';
 	@override String get preview_draft_text => '预览文本文档';
@@ -5512,6 +5519,13 @@ extension on TranslationsZh {
 			'course_workspace.upload_draft_pdf' => '上传 PDF 草稿',
 			'course_workspace.upload_draft_text' => '上传文本文档',
 			'course_workspace.choose_draft_text' => '选择 TXT、CSV 或 Markdown',
+			'course_workspace.material_batch_upload' => '上传多个文件',
+			'course_workspace.material_batch_choose' => '选择图片、PDF 和文本文档',
+			'course_workspace.material_batch_unsupported' => '此文件类型不支持批量上传。',
+			'course_workspace.material_batch_uploaded' => '已上传',
+			'course_workspace.material_batch_queued' => '等待上传',
+			'course_workspace.material_batch_stop' => '上传完当前文件后停止',
+			'course_workspace.material_batch_continue' => '继续上传剩余文件',
 			'course_workspace.draft_text_format_error' => '请选择采用 UTF-8 编码的有效 TXT、CSV 或 Markdown 文档。',
 			'course_workspace.draft_text_size_error' => '文本文档不得超过 512 KB。',
 			'course_workspace.preview_draft_text' => '预览文本文档',
@@ -5964,6 +5978,8 @@ extension on TranslationsZh {
 			'academic.advisor_assignment' => '顾问分配',
 			'academic.added_successfully' => '添加成功',
 			'academic.algorithms' => '算法',
+			_ => null,
+		} ?? switch (path) {
 			'academic.artificial_intelligence' => '人工智能',
 			'academic.are_you_sure_you_want_to_remov' => '您确定要删除该 TA 吗？',
 			'academic.calculus_i' => '微积分一',
@@ -5971,8 +5987,6 @@ extension on TranslationsZh {
 			'academic.code_review' => '代码审查',
 			'academic.completed_1' => '完全的',
 			'academic.completion_rate' => '完成率',
-			_ => null,
-		} ?? switch (path) {
 			'academic.confirm_removal' => '确认删除',
 			'academic.comp_organization' => '计算机组织',
 			'academic.computer_programming' => '计算机编程',
@@ -6478,6 +6492,8 @@ extension on TranslationsZh {
 			'extracted.permissions' => '权限',
 			'extracted.name_english' => '姓名（英文）',
 			'extracted.role_created' => '角色已创建',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.description_arabic' => '说明（阿拉伯语）',
 			'extracted.description_english' => '说明（英文）',
 			'extracted.no_roles' => '没有角色',
@@ -6485,8 +6501,6 @@ extension on TranslationsZh {
 			'extracted.create_new_role' => '创建新角色',
 			'extracted.first_role' => '第一个角色',
 			'extracted.name_arabic' => '姓名（阿拉伯语）',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.second_role' => '第二个角色',
 			'extracted.no_custom_roles_yet' => '还没有自定义角色',
 			'extracted.edit_role' => '编辑角色',
@@ -6992,6 +7006,8 @@ extension on TranslationsZh {
 			'ui.registration.registration_hold_expired' => '您的选课保留名额已过期。',
 			'ui.registration.registration_confirmed_and_locked' => '注册已确认并锁定。',
 			'ui.registration.registration_could_not_be_completed_refresh_and_review_your' => '无法完成注册，请刷新并检查所选课程。',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.registration_schedule_is_not_configured' => '尚未配置注册时间表。',
 			'ui.registration.registration_closed' => '注册已关闭',
 			'ui.registration.registration_open' => '注册已开放',
@@ -6999,8 +7015,6 @@ extension on TranslationsZh {
 			'ui.registration.choose_courses' => '选择课程',
 			'ui.registration.one_group_for_all_selected_courses' => '所有所选课程使用同一组',
 			'ui.registration.live_timetable_preview' => '实时课表预览',
-			_ => null,
-		} ?? switch (path) {
 			'ui.registration.select_courses_to_preview_the_timetable' => '选择课程以预览课表。',
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => '此组合尚无已发布课表。',
 			'ui.registration.published_timetable_conflict_registration_is_blocked_contact_academic_affairs' => '已发布课表存在冲突，注册已被阻止，请联系教务处。',
@@ -7506,6 +7520,8 @@ extension on TranslationsZh {
 			'academic_catalog.notes.arts_offerings' => 'The degree page documents this program, while the faculty FAQ lists fewer active programs. Current operation requires confirmation.',
 			'academic_catalog.notes.spanish_offering' => 'Spanish appears in the 2026–2027 application choices. Formal departmental affiliation and operational details are not confirmed.',
 			'academic_catalog.notes.arabic_department' => 'Arabic appears as a staff-directory department label. Its formal department status and any degree program are unconfirmed.',
+			_ => null,
+		} ?? switch (path) {
 			'academic_catalog.knowledge_areas' => '知识领域',
 			'academic_catalog.practical_skills' => '实践技能',
 			'academic_catalog.learning_activities' => '学习活动示例',
@@ -7513,8 +7529,6 @@ extension on TranslationsZh {
 			'academic_catalog.educational_note' => 'HORUS 教育概览。这些主题介绍该学科，并非官方培养方案或就业保证。',
 			'resource_errors.unauthorized' => '无法验证您的登录。请重新登录。',
 			'resource_errors.forbidden' => '您没有执行此操作的权限。',
-			_ => null,
-		} ?? switch (path) {
 			'resource_errors.notFound' => '找不到请求的信息。',
 			'resource_errors.validation' => '部分信息无效。请检查后重试。',
 			'resource_errors.conflict' => '此更改与当前记录冲突。请刷新后重试。',

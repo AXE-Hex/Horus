@@ -567,6 +567,13 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get upload_draft_pdf => 'PDF-Entwurf hochladen';
 	@override String get upload_draft_text => 'Textdokument hochladen';
 	@override String get choose_draft_text => 'TXT, CSV oder Markdown auswählen';
+	@override String get material_batch_upload => 'Mehrere Dateien hochladen';
+	@override String get material_batch_choose => 'Bilder, PDFs und Textdateien auswählen';
+	@override String get material_batch_unsupported => 'Dieser Dateityp ist für den Mehrfach-Upload nicht verfügbar.';
+	@override String get material_batch_uploaded => 'Hochgeladen';
+	@override String get material_batch_queued => 'In der Warteschlange';
+	@override String get material_batch_stop => 'Nach aktueller Datei anhalten';
+	@override String get material_batch_continue => 'Mit verbleibenden Dateien fortfahren';
 	@override String get draft_text_format_error => 'Wählen Sie ein gültiges TXT-, CSV- oder Markdown-Dokument in UTF-8 aus.';
 	@override String get draft_text_size_error => 'Textdokumente dürfen höchstens 512 KB groß sein.';
 	@override String get preview_draft_text => 'Textdokument ansehen';
@@ -5512,6 +5519,13 @@ extension on TranslationsDe {
 			'course_workspace.upload_draft_pdf' => 'PDF-Entwurf hochladen',
 			'course_workspace.upload_draft_text' => 'Textdokument hochladen',
 			'course_workspace.choose_draft_text' => 'TXT, CSV oder Markdown auswählen',
+			'course_workspace.material_batch_upload' => 'Mehrere Dateien hochladen',
+			'course_workspace.material_batch_choose' => 'Bilder, PDFs und Textdateien auswählen',
+			'course_workspace.material_batch_unsupported' => 'Dieser Dateityp ist für den Mehrfach-Upload nicht verfügbar.',
+			'course_workspace.material_batch_uploaded' => 'Hochgeladen',
+			'course_workspace.material_batch_queued' => 'In der Warteschlange',
+			'course_workspace.material_batch_stop' => 'Nach aktueller Datei anhalten',
+			'course_workspace.material_batch_continue' => 'Mit verbleibenden Dateien fortfahren',
 			'course_workspace.draft_text_format_error' => 'Wählen Sie ein gültiges TXT-, CSV- oder Markdown-Dokument in UTF-8 aus.',
 			'course_workspace.draft_text_size_error' => 'Textdokumente dürfen höchstens 512 KB groß sein.',
 			'course_workspace.preview_draft_text' => 'Textdokument ansehen',
@@ -5964,6 +5978,8 @@ extension on TranslationsDe {
 			'academic.advanced_mathematics' => 'Fortgeschrittene Mathematik',
 			'academic.advisor_assignment' => 'Berateraufgabe',
 			'academic.algorithms' => 'Algorithmen',
+			_ => null,
+		} ?? switch (path) {
 			'academic.are_you_sure_you_want_to_remov' => 'Sind Sie sicher, dass Sie diesen TA entfernen möchten?',
 			'academic.artificial_intelligence' => 'Künstliche Intelligenz',
 			'academic.code_review' => 'Codeüberprüfung',
@@ -5971,8 +5987,6 @@ extension on TranslationsDe {
 			'academic.calculus_i' => 'Kalkül I',
 			'academic.completed_1' => 'Vollendet',
 			'academic.completion_rate' => 'Abschlussrate',
-			_ => null,
-		} ?? switch (path) {
 			'academic.comp_organization' => 'Computerorganisation',
 			'academic.computer_programming' => 'Computerprogrammierung',
 			'academic.course_management' => 'Kursmanagement',
@@ -6478,6 +6492,8 @@ extension on TranslationsDe {
 			'extracted.remove_staff_fullname_from_this_departme' => ({required Object staff_fullName}) => '${staff_fullName}aus dieser Abteilung entfernen?',
 			'extracted.no_faculty_members_assigned' => 'Keine Fakultätsmitglieder zugewiesen',
 			'extracted.edit_role' => 'Rolle bearbeiten',
+			_ => null,
+		} ?? switch (path) {
 			'extracted.no_roles' => 'Keine Rollen',
 			'extracted.name_arabic' => 'Name (Arabisch)',
 			'extracted.role_created' => 'Rolle erstellt',
@@ -6485,8 +6501,6 @@ extension on TranslationsDe {
 			'extracted.create_new_role' => 'Neue Rolle erstellen',
 			'extracted.no_custom_roles_yet' => 'Noch keine benutzerdefinierten Rollen',
 			'extracted.delete_role' => 'Rolle löschen',
-			_ => null,
-		} ?? switch (path) {
 			'extracted.delete' => 'Löschen',
 			'extracted.role_updated' => 'Rolle aktualisiert',
 			'extracted.leadership' => 'Führung',
@@ -6992,6 +7006,8 @@ extension on TranslationsDe {
 			'ui.registration.registration_hold_expired' => 'Die Reservierung für Ihre Registrierung ist abgelaufen.',
 			'ui.registration.registration_confirmed_and_locked' => 'Registrierung bestätigt und gesperrt.',
 			'ui.registration.registration_could_not_be_completed_refresh_and_review_your' => 'Die Registrierung konnte nicht abgeschlossen werden. Aktualisieren und prüfen Sie Ihre Auswahl.',
+			_ => null,
+		} ?? switch (path) {
 			'ui.registration.registration_schedule_is_not_configured' => 'Der Registrierungszeitplan ist nicht eingerichtet.',
 			'ui.registration.registration_closed' => 'Registrierung geschlossen',
 			'ui.registration.registration_open' => 'Registrierung geöffnet',
@@ -6999,8 +7015,6 @@ extension on TranslationsDe {
 			'ui.registration.choose_courses' => 'Kurse auswählen',
 			'ui.registration.one_group_for_all_selected_courses' => 'Eine Gruppe für alle ausgewählten Kurse',
 			'ui.registration.live_timetable_preview' => 'Live-Vorschau des Stundenplans',
-			_ => null,
-		} ?? switch (path) {
 			'ui.registration.select_courses_to_preview_the_timetable' => 'Wählen Sie Kurse für die Stundenplanvorschau.',
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => 'Für diese Auswahl ist noch kein veröffentlichter Stundenplan verfügbar.',
 			'ui.registration.published_timetable_conflict_registration_is_blocked_contact_academic_affairs' => 'Konflikt im veröffentlichten Stundenplan. Die Registrierung ist gesperrt; wenden Sie sich an das Studienbüro.',
@@ -7506,6 +7520,8 @@ extension on TranslationsDe {
 			'academic_catalog.notes.arts_offerings' => 'The degree page documents this program, while the faculty FAQ lists fewer active programs. Current operation requires confirmation.',
 			'academic_catalog.notes.spanish_offering' => 'Spanish appears in the 2026–2027 application choices. Formal departmental affiliation and operational details are not confirmed.',
 			'academic_catalog.notes.arabic_department' => 'Arabic appears as a staff-directory department label. Its formal department status and any degree program are unconfirmed.',
+			_ => null,
+		} ?? switch (path) {
 			'academic_catalog.knowledge_areas' => 'Wissensbereiche',
 			'academic_catalog.practical_skills' => 'Praktische Fähigkeiten',
 			'academic_catalog.learning_activities' => 'Beispielhafte Lernaktivitäten',
@@ -7513,8 +7529,6 @@ extension on TranslationsDe {
 			'academic_catalog.educational_note' => 'Bildungsüberblick von HORUS. Die Themen beschreiben das Fachgebiet, keinen offiziellen Studienplan oder garantierten Berufserfolg.',
 			'resource_errors.unauthorized' => 'Ihre Anmeldung konnte nicht überprüft werden. Bitte melden Sie sich erneut an.',
 			'resource_errors.forbidden' => 'Sie haben keine Berechtigung für diese Aktion.',
-			_ => null,
-		} ?? switch (path) {
 			'resource_errors.notFound' => 'Die angeforderten Informationen wurden nicht gefunden.',
 			'resource_errors.validation' => 'Einige Angaben sind ungültig. Überprüfen Sie sie und versuchen Sie es erneut.',
 			'resource_errors.conflict' => 'Diese Änderung steht im Konflikt mit dem aktuellen Datensatz. Aktualisieren Sie und versuchen Sie es erneut.',

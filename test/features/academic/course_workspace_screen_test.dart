@@ -4,6 +4,9 @@ import 'package:horus/features/academic/data/repositories/academic_draft_folder_
 import 'package:horus/features/academic/presentation/providers/student_attendance_provider.dart';
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
+// ignore: depend_on_referenced_packages
+import 'package:file_selector_platform_interface/file_selector_platform_interface.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:horus/features/academic/presentation/providers/staff_attendance_provider.dart';
@@ -292,6 +295,55 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
         ),
     ];
   }
+}
+
+class _BatchFileSelector extends FileSelectorPlatform {
+  _BatchFileSelector(this.files);
+
+  final List<XFile> files;
+
+  @override
+  Future<List<XFile>> openFiles({
+    List<XTypeGroup>? acceptedTypeGroups,
+    String? initialDirectory,
+    String? confirmButtonText,
+  }) async => files;
+}
+
+class _BatchMaterialRepository extends _FixtureFileRepository {
+  _BatchMaterialRepository(super.materials);
+
+  final uploads = <AcademicDraftFileUpload>[];
+  Future<void> Function(AcademicDraftFileUpload upload)? onUpload;
+
+  @override
+  Future<void> uploadFile(AcademicDraftFileUpload upload) async {
+    uploads.add(upload);
+    await onUpload?.call(upload);
+  }
+}
+
+XFile _syntheticFile(String name) => XFile.fromData(
+  Uint8List.fromList(utf8.encode('Sample course data')),
+  path: name,
+  name: name,
+);
+
+void _installBatchSelector(List<String> names) {
+  final previous = FileSelectorPlatform.instance;
+  FileSelectorPlatform.instance = _BatchFileSelector(
+    names.map(_syntheticFile).toList(),
+  );
+  addTearDown(() => FileSelectorPlatform.instance = previous);
+}
+
+Future<void> _selectBatch(WidgetTester tester) async {
+  await tester.tap(find.byTooltip(t.academic.upload_files));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(t.course_workspace.material_batch_upload));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(t.course_workspace.material_batch_choose));
+  await tester.pumpAndSettle();
 }
 
 class _FixtureFileRepository implements AcademicDraftFolderRepository {
@@ -1169,6 +1221,144 @@ void main() {
     expect(dialog.kind, CourseDraftUploadKind.text);
     expect(dialog.audienceScoped, isTrue);
     expect(find.text(t.academic.upload_files), findsOneWidget);
+  });
+
+  testWidgets(
+    'buffered batch retries only failed items with their original ids',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 760);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      _installBatchSelector(['week.csv', 'slides.pdf', 'unsupported.mp4']);
+      final materials = _FixtureMaterials(hasFolders: true, writable: true);
+      final files = _BatchMaterialRepository(materials);
+      files.onUpload = (item) async {
+        if (item.title == 'slides.pdf') throw StateError('Synthetic rejection');
+      };
+      await _pumpWorkspace(
+        tester,
+        locale: AppLocale.ar,
+        textScale: 2,
+        directMaterials: materials,
+        draftFolders: files,
+        initialFolderId: 'week-1',
+        role: UserRole.professor,
+        permissionCodes: {
+          RolePermission.viewProfile.code,
+          RolePermission.uploadMaterials.code,
+        },
+      );
+      await _selectBatch(tester);
+      final send = find.widgetWithText(FilledButton, t.academic.upload);
+      await tester.tap(send);
+      await tester.pumpAndSettle();
+      expect(files.uploads.map((file) => file.title), [
+        'week.csv',
+        'slides.pdf',
+      ]);
+      expect(files.uploads.first.mime, 'text/csv');
+      expect(files.uploads.last.mime, 'application/pdf');
+      expect(files.uploads.every((file) => file.folderId == 'week-1'), isTrue);
+      final rejected = files.uploads.last;
+      expect(
+        find.text(t.course_workspace.material_batch_uploaded),
+        findsOneWidget,
+      );
+
+      files.onUpload = null;
+      await tester.tap(
+        find.widgetWithText(
+          FilledButton,
+          t.course_workspace.material_batch_continue,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(files.uploads.map((file) => file.title), [
+        'week.csv',
+        'slides.pdf',
+        'slides.pdf',
+      ]);
+      expect(files.uploads.last.id, rejected.id);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'buffered batch stops after the active upload and resumes explicitly',
+    (tester) async {
+      _installBatchSelector(['one.txt', 'two.md']);
+      final materials = _FixtureMaterials(hasFolders: true, writable: true);
+      final files = _BatchMaterialRepository(materials);
+      final first = Completer<void>();
+      files.onUpload = (item) =>
+          item.title == 'one.txt' ? first.future : Future.value();
+      await _pumpWorkspace(
+        tester,
+        directMaterials: materials,
+        draftFolders: files,
+        initialFolderId: 'week-1',
+        role: UserRole.professor,
+        permissionCodes: {
+          RolePermission.viewProfile.code,
+          RolePermission.uploadMaterials.code,
+        },
+      );
+      await _selectBatch(tester);
+      await tester.tap(find.widgetWithText(FilledButton, t.academic.upload));
+      await tester.pump();
+      expect(files.uploads.single.title, 'one.txt');
+      await tester.tap(find.text(t.course_workspace.material_batch_stop));
+      first.complete();
+      await tester.pumpAndSettle();
+      expect(files.uploads.single.title, 'one.txt');
+      await tester.tap(
+        find.widgetWithText(
+          FilledButton,
+          t.course_workspace.material_batch_continue,
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(files.uploads.map((file) => file.title), ['one.txt', 'two.md']);
+    },
+  );
+
+  testWidgets('changing college hides a batch and stops its unsent files', (
+    tester,
+  ) async {
+    _installBatchSelector(['private-one.txt', 'private-two.md']);
+    final materials = _FixtureMaterials(hasFolders: true, writable: true);
+    final files = _BatchMaterialRepository(materials);
+    final first = Completer<void>();
+    files.onUpload = (_) => first.future;
+    final identity = _FixtureAuth(
+      _auth(
+        role: UserRole.professor,
+        collegeId: 'original-college',
+        permissionCodes: {
+          RolePermission.viewProfile.code,
+          RolePermission.uploadMaterials.code,
+        },
+      ),
+    );
+    await _pumpWorkspace(
+      tester,
+      directMaterials: materials,
+      draftFolders: files,
+      initialFolderId: 'week-1',
+      identity: identity,
+      role: UserRole.professor,
+    );
+    await _selectBatch(tester);
+    await tester.tap(find.widgetWithText(FilledButton, t.academic.upload));
+    await tester.pump();
+    expect(files.uploads.single.title, 'private-one.txt');
+    identity.changeCollege();
+    first.complete();
+    await tester.pumpAndSettle();
+    expect(files.uploads.single.title, 'private-one.txt');
+    expect(find.text('private-two.md'), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('direct file replacement opens a dialog for the selected file', (

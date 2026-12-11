@@ -11,6 +11,7 @@ import 'package:horus/features/academic/data/repositories/course_material_audien
 import 'package:horus/features/academic/domain/course_material_audience.dart';
 import 'package:horus/features/academic/presentation/widgets/course_draft_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_archive_dialog.dart';
+import 'package:horus/features/academic/presentation/widgets/course_material_batch_upload_dialog.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_file_tile.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_folder_form.dart';
 import 'package:horus/features/academic/presentation/widgets/course_material_folder_menu.dart';
@@ -321,11 +322,24 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
 
   Future<void> _uploadFile(
     _MaterialPageKey page,
-    CourseDraftUploadKind kind,
+    CourseDraftUploadKind? kind,
   ) async {
     final folderId = page.folderId;
     if (folderId == null ||
         ref.read(authenticatedUiScopeProvider) != page.scope) {
+      return;
+    }
+    if (kind == null) {
+      await showHorusDialog<void>(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) => CourseMaterialBatchUploadDialog(
+          courseId: page.courseId,
+          folderId: folderId,
+          scope: page.scope,
+          onUploaded: () => _refreshAfterUpload(page, folderId),
+        ),
+      );
       return;
     }
     final uploaded = await showHorusDialog<bool>(
@@ -339,8 +353,11 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
         audienceScoped: true,
       ),
     );
+    if (uploaded == true) _refreshAfterUpload(page, folderId);
+  }
+
+  void _refreshAfterUpload(_MaterialPageKey page, String folderId) {
     if (mounted &&
-        uploaded == true &&
         ref.read(authenticatedUiScopeProvider) == page.scope &&
         _current?.id == folderId) {
       setState(() => _offset = 0);
@@ -512,7 +529,7 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
     _MaterialPage page,
     VoidCallback? create,
     VoidCallback? assign,
-    ValueChanged<CourseDraftUploadKind>? upload,
+    ValueChanged<CourseDraftUploadKind?>? upload,
     String? editableFolder,
     VoidCallback onChanged,
   ) {
@@ -603,14 +620,18 @@ class _FolderListingState extends ConsumerState<_FolderListing> {
                   ),
                 ),
                 if (upload != null)
-                  PopupMenuButton<CourseDraftUploadKind>(
+                  PopupMenuButton<({CourseDraftUploadKind? kind})>(
                     tooltip: t.academic.upload_files,
                     icon: const Icon(Icons.upload_file_outlined),
-                    onSelected: upload,
+                    onSelected: (action) => upload(action.kind),
                     itemBuilder: (_) => [
+                      PopupMenuItem(
+                        value: (kind: null),
+                        child: Text(t.course_workspace.material_batch_upload),
+                      ),
                       for (final kind in CourseDraftUploadKind.values)
                         PopupMenuItem(
-                          value: kind,
+                          value: (kind: kind),
                           child: Text(switch (kind) {
                             CourseDraftUploadKind.image =>
                               t.course_workspace.choose_draft_image,
