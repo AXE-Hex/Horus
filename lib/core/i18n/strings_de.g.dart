@@ -486,6 +486,7 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get material_choose_student => 'Studierende Person auswählen';
 	@override String get material_recipient_search => 'Berechtigte Empfänger suchen';
 	@override String get material_clear_recipient => 'Empfängerauswahl aufheben';
+	@override String material_selected_recipients({required Object count}) => 'Ausgewählte Empfänger (${count})';
 	@override String get material_no_matching_recipients => 'Keine berechtigten Empfänger gefunden';
 	@override String get material_inherited_audience => 'Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.';
 	@override String get material_restore_file => 'Datei wiederherstellen';
@@ -496,7 +497,7 @@ class _TranslationsCourseWorkspaceDe extends TranslationsCourseWorkspaceEn {
 	@override String get material_file_modified => 'Zuletzt geändert';
 	@override String get material_file_scope_section => 'Kurssektion';
 	@override String get material_file_scope_group => 'Registrierungsgruppe';
-	@override String get material_file_scope_student => 'Ausgewählter Studierender';
+	@override String get material_file_scope_student => 'Ausgewählte Studierende';
 	@override String get material_file_scope_private => 'Privat für die hochladende Person';
 	@override String get material_no_previous_versions => 'Für diese Datei gibt es keine früheren Versionen.';
 	@override String get material_replace_help => 'Wählen Sie eine Datei im gleichen Format. Die vorherige Version wird nach der Prüfung ins Archiv verschoben.';
@@ -5428,6 +5429,7 @@ extension on TranslationsDe {
 			'course_workspace.material_choose_student' => 'Studierende Person auswählen',
 			'course_workspace.material_recipient_search' => 'Berechtigte Empfänger suchen',
 			'course_workspace.material_clear_recipient' => 'Empfängerauswahl aufheben',
+			'course_workspace.material_selected_recipients' => ({required Object count}) => 'Ausgewählte Empfänger (${count})',
 			'course_workspace.material_no_matching_recipients' => 'Keine berechtigten Empfänger gefunden',
 			'course_workspace.material_inherited_audience' => 'Dieser Ordner übernimmt die Zielgruppe seines übergeordneten Ordners.',
 			'course_workspace.material_restore_file' => 'Datei wiederherstellen',
@@ -5438,7 +5440,7 @@ extension on TranslationsDe {
 			'course_workspace.material_file_modified' => 'Zuletzt geändert',
 			'course_workspace.material_file_scope_section' => 'Kurssektion',
 			'course_workspace.material_file_scope_group' => 'Registrierungsgruppe',
-			'course_workspace.material_file_scope_student' => 'Ausgewählter Studierender',
+			'course_workspace.material_file_scope_student' => 'Ausgewählte Studierende',
 			'course_workspace.material_file_scope_private' => 'Privat für die hochladende Person',
 			'course_workspace.material_no_previous_versions' => 'Für diese Datei gibt es keine früheren Versionen.',
 			'course_workspace.material_replace_help' => 'Wählen Sie eine Datei im gleichen Format. Die vorherige Version wird nach der Prüfung ins Archiv verschoben.',
@@ -5455,9 +5457,9 @@ extension on TranslationsDe {
 			'course_workspace.material_filter' => 'Nach Dateityp filtern',
 			'course_workspace.material_filter_all' => 'Alle Dateitypen',
 			'course_workspace.material_filter_image' => 'Bilder',
-			'course_workspace.material_filter_video' => 'Videos',
 			_ => null,
 		} ?? switch (path) {
+			'course_workspace.material_filter_video' => 'Videos',
 			'course_workspace.material_filter_document' => 'Dokumente',
 			'course_workspace.material_search_empty' => 'Keine passenden Materialien',
 			'course_workspace.material_legacy_audience_note' => 'Wählen Sie aus, wer die geprüften Dateien in diesem Ordner und seinen Unterordnern lesen darf. Bis dahin bleibt der Ordner privat.',
@@ -5969,9 +5971,9 @@ extension on TranslationsDe {
 			'academic.calculus_i' => 'Kalkül I',
 			'academic.completed_1' => 'Vollendet',
 			'academic.completion_rate' => 'Abschlussrate',
-			'academic.comp_organization' => 'Computerorganisation',
 			_ => null,
 		} ?? switch (path) {
+			'academic.comp_organization' => 'Computerorganisation',
 			'academic.computer_programming' => 'Computerprogrammierung',
 			'academic.course_management' => 'Kursmanagement',
 			'academic.coursework' => 'Kursarbeit',
@@ -6483,9 +6485,9 @@ extension on TranslationsDe {
 			'extracted.create_new_role' => 'Neue Rolle erstellen',
 			'extracted.no_custom_roles_yet' => 'Noch keine benutzerdefinierten Rollen',
 			'extracted.delete_role' => 'Rolle löschen',
-			'extracted.delete' => 'Löschen',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.delete' => 'Löschen',
 			'extracted.role_updated' => 'Rolle aktualisiert',
 			'extracted.leadership' => 'Führung',
 			'extracted.teaching' => 'Lehre',
@@ -6997,9 +6999,9 @@ extension on TranslationsDe {
 			'ui.registration.choose_courses' => 'Kurse auswählen',
 			'ui.registration.one_group_for_all_selected_courses' => 'Eine Gruppe für alle ausgewählten Kurse',
 			'ui.registration.live_timetable_preview' => 'Live-Vorschau des Stundenplans',
-			'ui.registration.select_courses_to_preview_the_timetable' => 'Wählen Sie Kurse für die Stundenplanvorschau.',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.select_courses_to_preview_the_timetable' => 'Wählen Sie Kurse für die Stundenplanvorschau.',
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => 'Für diese Auswahl ist noch kein veröffentlichter Stundenplan verfügbar.',
 			'ui.registration.published_timetable_conflict_registration_is_blocked_contact_academic_affairs' => 'Konflikt im veröffentlichten Stundenplan. Die Registrierung ist gesperrt; wenden Sie sich an das Studienbüro.',
 			'ui.registration.review_registration' => 'Registrierung prüfen',
@@ -7511,9 +7513,9 @@ extension on TranslationsDe {
 			'academic_catalog.educational_note' => 'Bildungsüberblick von HORUS. Die Themen beschreiben das Fachgebiet, keinen offiziellen Studienplan oder garantierten Berufserfolg.',
 			'resource_errors.unauthorized' => 'Ihre Anmeldung konnte nicht überprüft werden. Bitte melden Sie sich erneut an.',
 			'resource_errors.forbidden' => 'Sie haben keine Berechtigung für diese Aktion.',
-			'resource_errors.notFound' => 'Die angeforderten Informationen wurden nicht gefunden.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.notFound' => 'Die angeforderten Informationen wurden nicht gefunden.',
 			'resource_errors.validation' => 'Einige Angaben sind ungültig. Überprüfen Sie sie und versuchen Sie es erneut.',
 			'resource_errors.conflict' => 'Diese Änderung steht im Konflikt mit dem aktuellen Datensatz. Aktualisieren Sie und versuchen Sie es erneut.',
 			'resource_errors.network' => 'Ein Netzwerkfehler ist aufgetreten. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.',

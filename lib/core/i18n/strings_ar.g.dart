@@ -552,6 +552,7 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get material_choose_student => 'اختر طالبًا';
 	@override String get material_recipient_search => 'ابحث عن المستفيدين المؤهلين';
 	@override String get material_clear_recipient => 'مسح اختيار المستلم';
+	@override String material_selected_recipients({required Object count}) => 'المستلمون المحددون (${count})';
 	@override String get material_no_matching_recipients => 'لم يتم العثور على مستفيدين مؤهلين';
 	@override String get material_inherited_audience => 'يرث هذا المجلد جمهور المجلد الأصل.';
 	@override String get material_restore_file => 'استعادة الملف';
@@ -562,7 +563,7 @@ class _TranslationsCourseWorkspaceAr extends TranslationsCourseWorkspaceEn {
 	@override String get material_file_modified => 'آخر تعديل';
 	@override String get material_file_scope_section => 'الشعبة الدراسية';
 	@override String get material_file_scope_group => 'مجموعة التسجيل';
-	@override String get material_file_scope_student => 'الطالب المحدد';
+	@override String get material_file_scope_student => 'الطلاب المحددون';
 	@override String get material_file_scope_private => 'خاص بمن رفع الملف';
 	@override String get material_no_previous_versions => 'لا توجد إصدارات سابقة لهذا الملف.';
 	@override String get material_replace_help => 'اختر ملفًا بالتنسيق نفسه. ينتقل الإصدار السابق إلى الأرشيف بعد التحقق.';
@@ -5487,6 +5488,7 @@ extension on TranslationsAr {
 			'course_workspace.material_choose_student' => 'اختر طالبًا',
 			'course_workspace.material_recipient_search' => 'ابحث عن المستفيدين المؤهلين',
 			'course_workspace.material_clear_recipient' => 'مسح اختيار المستلم',
+			'course_workspace.material_selected_recipients' => ({required Object count}) => 'المستلمون المحددون (${count})',
 			'course_workspace.material_no_matching_recipients' => 'لم يتم العثور على مستفيدين مؤهلين',
 			'course_workspace.material_inherited_audience' => 'يرث هذا المجلد جمهور المجلد الأصل.',
 			'course_workspace.material_restore_file' => 'استعادة الملف',
@@ -5497,7 +5499,7 @@ extension on TranslationsAr {
 			'course_workspace.material_file_modified' => 'آخر تعديل',
 			'course_workspace.material_file_scope_section' => 'الشعبة الدراسية',
 			'course_workspace.material_file_scope_group' => 'مجموعة التسجيل',
-			'course_workspace.material_file_scope_student' => 'الطالب المحدد',
+			'course_workspace.material_file_scope_student' => 'الطلاب المحددون',
 			'course_workspace.material_file_scope_private' => 'خاص بمن رفع الملف',
 			'course_workspace.material_no_previous_versions' => 'لا توجد إصدارات سابقة لهذا الملف.',
 			'course_workspace.material_replace_help' => 'اختر ملفًا بالتنسيق نفسه. ينتقل الإصدار السابق إلى الأرشيف بعد التحقق.',
@@ -5969,9 +5971,9 @@ extension on TranslationsAr {
 			'extracted.no_results' => 'لا توجد نتائج',
 			'extracted.no_roles' => 'لا توجد رتب',
 			'extracted.no_custom_roles_yet' => 'لا توجد رتب مخصصة بعد',
-			'extracted.create_a_new_role_or_merge_two_roles' => 'أنشئ رتبة جديدة أو ادمج رتبتين',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.create_a_new_role_or_merge_two_roles' => 'أنشئ رتبة جديدة أو ادمج رتبتين',
 			'extracted.create' => 'إنشاء',
 			'extracted.merge' => 'دمج',
 			'extracted.could_not_load_custom_roles' => 'لا يمكن تحميل الرتب المخصصة',
@@ -6483,9 +6485,9 @@ extension on TranslationsAr {
 			'shared.security_title' => 'إعدادات الأمان',
 			'shared.biometrics_title' => 'القياسات الحيوية',
 			'shared.fingerprint' => 'بصمة',
-			'shared.face_id' => 'معرف الوجه',
 			_ => null,
 		} ?? switch (path) {
+			'shared.face_id' => 'معرف الوجه',
 			'shared.sessions_title' => 'الجلسات النشطة',
 			'shared.current_session' => 'الجلسة الحالية',
 			'shared.enable_biometrics' => 'تمكين القياسات الحيوية',
@@ -6997,9 +6999,9 @@ extension on TranslationsAr {
 			'ui.registration.choose_courses' => 'اختر المقررات',
 			'ui.registration.one_group_for_all_selected_courses' => 'مجموعة واحدة لجميع المقررات المختارة',
 			'ui.registration.live_timetable_preview' => 'معاينة مباشرة للجدول',
-			'ui.registration.select_courses_to_preview_the_timetable' => 'اختر مقررات لمعاينة الجدول.',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.select_courses_to_preview_the_timetable' => 'اختر مقررات لمعاينة الجدول.',
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => 'لا يوجد جدول منشور لهذه المجموعة من الاختيارات بعد.',
 			'ui.registration.published_timetable_conflict_registration_is_blocked_contact_academic_affairs' => 'يوجد تعارض في الجدول المنشور. التسجيل متوقف؛ تواصل مع الشؤون الأكاديمية.',
 			'ui.registration.review_registration' => 'مراجعة التسجيل',
@@ -7511,9 +7513,9 @@ extension on TranslationsAr {
 			'academic_catalog.educational_note' => 'عرض تعليمي من HORUS. تصف هذه الموضوعات المجال العلمي، ولا تمثل خطة دراسية رسمية أو نتيجة مهنية مضمونة.',
 			'resource_errors.unauthorized' => 'تعذر التحقق من تسجيل الدخول. يرجى تسجيل الدخول مرة أخرى.',
 			'resource_errors.forbidden' => 'ليس لديك إذن لإكمال هذا الإجراء.',
-			'resource_errors.notFound' => 'تعذر العثور على المعلومات المطلوبة.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.notFound' => 'تعذر العثور على المعلومات المطلوبة.',
 			'resource_errors.validation' => 'بعض المعلومات غير صحيحة. راجعها وحاول مجددًا.',
 			'resource_errors.conflict' => 'يتعارض هذا التغيير مع السجل الحالي. حدّث الصفحة وحاول مجددًا.',
 			'resource_errors.network' => 'حدث خطأ في الشبكة. تحقق من الاتصال وحاول مجددًا.',

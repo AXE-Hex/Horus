@@ -46,6 +46,22 @@ final _recipientChoices = FutureProvider.autoDispose
           : const [];
     }, retry: (_, _) => null);
 
+final _multipleStudentAudience = FutureProvider.autoDispose
+    .family<bool, ({String courseId, AuthenticatedUiScope scope})>((
+      ref,
+      request,
+    ) async {
+      if (ref.watch(authenticatedUiScopeProvider) != request.scope) {
+        return false;
+      }
+      final supported = await ref
+          .watch(courseMaterialAudienceRepositoryProvider)
+          .canCreateForStudents(courseId: request.courseId);
+      return supported &&
+          ref.mounted &&
+          ref.read(authenticatedUiScopeProvider) == request.scope;
+    }, retry: (_, _) => null);
+
 class CourseMaterialFolderForm extends ConsumerStatefulWidget {
   const CourseMaterialFolderForm({
     super.key,
@@ -75,7 +91,7 @@ class _CourseMaterialFolderFormState
   String _name = '';
   String _search = '';
   CourseMaterialAudience? _audience;
-  CourseMaterialAudienceChoice? _subject;
+  final _recipients = <CourseMaterialAudienceChoice>[];
   int _offset = 0;
   bool _saving = false;
   bool _failed = false;
@@ -83,13 +99,18 @@ class _CourseMaterialFolderFormState
   bool get _inherited => widget.parentId != null;
   bool get _requiresSubject =>
       _audience != null && _audience != CourseMaterialAudience.course;
+  bool get _canSelectMultipleStudents =>
+      !_inherited &&
+      widget.legacyFolder == null &&
+      _audience == CourseMaterialAudience.student;
   bool get _valid {
     if (widget.editingFolder case final folder?) {
       return _name.isNotEmpty && _name != folder.name;
     }
     return (widget.legacyFolder != null || _name.isNotEmpty) &&
         (_inherited ||
-            (_audience != null && (!_requiresSubject || _subject != null)));
+            (_audience != null &&
+                (!_requiresSubject || _recipients.isNotEmpty)));
   }
 
   bool get _current =>
@@ -134,7 +155,15 @@ class _CourseMaterialFolderFormState
               courseId: widget.courseId,
               folderId: legacy.id,
               audience: _audience!,
-              subjectId: _subject?.id,
+              subjectId: _recipients.singleOrNull?.id,
+            );
+      } else if (_recipients.length > 1) {
+        await ref
+            .read(courseMaterialAudienceRepositoryProvider)
+            .createFolderForStudents(
+              courseId: widget.courseId,
+              name: _name,
+              studentIds: _recipients.map((recipient) => recipient.id).toList(),
             );
       } else {
         await ref
@@ -144,7 +173,7 @@ class _CourseMaterialFolderFormState
               parentId: widget.parentId,
               name: _name,
               audience: _inherited ? null : _audience,
-              subjectId: _inherited ? null : _subject?.id,
+              subjectId: _inherited ? null : _recipients.singleOrNull?.id,
             );
       }
       if (mounted && _current) Navigator.of(context).pop(true);
@@ -186,6 +215,19 @@ class _CourseMaterialFolderFormState
         : legacy != null
         ? t.course_workspace.material_assign_audience
         : t.course_workspace.new_folder;
+    final allowsMultiple =
+        allowed &&
+        _canSelectMultipleStudents &&
+        ref
+                .watch(
+                  _multipleStudentAudience((
+                    courseId: widget.courseId,
+                    scope: widget.scope,
+                  )),
+                )
+                .asData
+                ?.value ==
+            true;
     return PopScope(
       canPop: !_saving,
       child: HorusPageScaffold(
@@ -196,91 +238,124 @@ class _CourseMaterialFolderFormState
           leading: _saving ? null : const BackButton(),
         ),
         body: allowed
-            ? ListView(
+            ? Column(
                 children: [
-                  if (legacy != null) ...[
-                    Text(
-                      legacy.name,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: AppSpacing.sm),
-                    Text(t.course_workspace.material_legacy_audience_note),
-                  ] else
-                    TextFormField(
-                      initialValue: editing?.name,
-                      enabled: !_saving,
-                      autofocus: true,
-                      maxLength: 120,
-                      decoration: InputDecoration(
-                        labelText: t.course_workspace.folder_name,
-                      ),
-                      onChanged: (value) =>
-                          setState(() => _name = value.trim()),
-                      onFieldSubmitted: (_) => _submit(),
-                    ),
-                  const SizedBox(height: AppSpacing.sm),
-                  if (editing == null && _inherited)
-                    Text(t.course_workspace.material_inherited_audience)
-                  else if (editing == null)
-                    DropdownButtonFormField<CourseMaterialAudience>(
-                      isExpanded: true,
-                      isDense: false,
-                      itemHeight: null,
-                      initialValue: _audience,
-                      decoration: InputDecoration(
-                        labelText: t.course_workspace.material_audience,
-                      ),
-                      items: [
-                        for (final choice in CourseMaterialAudience.values)
-                          DropdownMenuItem(
-                            value: choice,
-                            child: Text(_audienceLabel(choice)),
+                  Expanded(
+                    child: ListView(
+                      children: [
+                        if (legacy != null) ...[
+                          Text(
+                            legacy.name,
+                            style: Theme.of(context).textTheme.titleMedium,
                           ),
-                      ],
-                      onChanged: _saving
-                          ? null
-                          : (choice) => setState(() {
-                              _audience = choice;
-                              _searchInput.clear();
-                              _search = '';
-                              _subject = null;
-                              _offset = 0;
-                            }),
-                    ),
-                  if (!_inherited && _requiresSubject) ...[
-                    const SizedBox(height: AppSpacing.md),
-                    if (_subject case final recipient?)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                        child: Align(
-                          alignment: AlignmentDirectional.centerStart,
-                          child: InputChip(
-                            label: Text(recipient.label),
-                            deleteButtonTooltipMessage:
-                                t.course_workspace.material_clear_recipient,
-                            onDeleted: _saving
+                          const SizedBox(height: AppSpacing.sm),
+                          Text(
+                            t.course_workspace.material_legacy_audience_note,
+                          ),
+                        ] else
+                          TextFormField(
+                            initialValue: editing?.name,
+                            enabled: !_saving,
+                            autofocus: true,
+                            maxLength: 120,
+                            decoration: InputDecoration(
+                              labelText: t.course_workspace.folder_name,
+                            ),
+                            onChanged: (value) =>
+                                setState(() => _name = value.trim()),
+                            onFieldSubmitted: (_) => _submit(),
+                          ),
+                        const SizedBox(height: AppSpacing.sm),
+                        if (editing == null && _inherited)
+                          Text(t.course_workspace.material_inherited_audience)
+                        else if (editing == null)
+                          DropdownButtonFormField<CourseMaterialAudience>(
+                            isExpanded: true,
+                            isDense: false,
+                            itemHeight: null,
+                            initialValue: _audience,
+                            decoration: InputDecoration(
+                              labelText: t.course_workspace.material_audience,
+                            ),
+                            items: [
+                              for (final choice
+                                  in CourseMaterialAudience.values)
+                                DropdownMenuItem(
+                                  value: choice,
+                                  child: Text(_audienceLabel(choice)),
+                                ),
+                            ],
+                            onChanged: _saving
                                 ? null
-                                : () => setState(() => _subject = null),
+                                : (choice) => setState(() {
+                                    _audience = choice;
+                                    _searchInput.clear();
+                                    _search = '';
+                                    _recipients.clear();
+                                    _offset = 0;
+                                  }),
                           ),
-                        ),
-                      ),
-                    TextField(
-                      enabled: !_saving,
-                      controller: _searchInput,
-                      maxLength: 120,
-                      textInputAction: TextInputAction.search,
-                      decoration: InputDecoration(
-                        labelText: t.course_workspace.material_recipient_search,
-                        suffixIcon: IconButton(
-                          onPressed: _saving ? null : _submitSearch,
-                          tooltip: t.course_workspace.material_recipient_search,
-                          icon: const Icon(Icons.search),
-                        ),
-                      ),
-                      onSubmitted: (_) => _submitSearch(),
+                        if (!_inherited && _requiresSubject) ...[
+                          const SizedBox(height: AppSpacing.md),
+                          if (_recipients.isNotEmpty) ...[
+                            if (allowsMultiple)
+                              Semantics(
+                                liveRegion: true,
+                                child: Text(
+                                  t.course_workspace
+                                      .material_selected_recipients(
+                                        count: _recipients.length.toString(),
+                                      ),
+                                ),
+                              ),
+                            Padding(
+                              padding: const EdgeInsets.only(
+                                bottom: AppSpacing.sm,
+                              ),
+                              child: Wrap(
+                                spacing: AppSpacing.sm,
+                                runSpacing: AppSpacing.xs,
+                                children: [
+                                  for (final recipient in _recipients)
+                                    InputChip(
+                                      label: Text(recipient.label),
+                                      deleteButtonTooltipMessage: t
+                                          .course_workspace
+                                          .material_clear_recipient,
+                                      onDeleted: _saving
+                                          ? null
+                                          : () => setState(
+                                              () =>
+                                                  _recipients.remove(recipient),
+                                            ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ],
+                          TextField(
+                            enabled: !_saving,
+                            controller: _searchInput,
+                            maxLength: 120,
+                            textInputAction: TextInputAction.search,
+                            decoration: InputDecoration(
+                              labelText:
+                                  t.course_workspace.material_recipient_search,
+                              suffixIcon: IconButton(
+                                onPressed: _saving ? null : _submitSearch,
+                                tooltip: t
+                                    .course_workspace
+                                    .material_recipient_search,
+                                icon: const Icon(Icons.search),
+                              ),
+                            ),
+                            onSubmitted: (_) => _submitSearch(),
+                          ),
+                          _choices(allowsMultiple),
+                        ],
+                      ],
                     ),
-                    _choices(),
-                  ],
+                  ),
                   if (_saving) const LinearProgressIndicator(),
                   if (_failed)
                     Text(
@@ -288,7 +363,7 @@ class _CourseMaterialFolderFormState
                           ? t.course_workspace.folder_save_failed
                           : t.course_workspace.file_action_failed,
                     ),
-                  const SizedBox(height: AppSpacing.lg),
+                  const SizedBox(height: AppSpacing.sm),
                   Align(
                     alignment: AlignmentDirectional.centerEnd,
                     child: FilledButton(
@@ -303,8 +378,9 @@ class _CourseMaterialFolderFormState
     );
   }
 
-  Widget _choices() {
+  Widget _choices(bool allowsMultiple) {
     final audience = _audience!;
+    final selectedIds = _recipients.map((recipient) => recipient.id).toSet();
     final request = _recipientChoices((
       courseId: widget.courseId,
       audience: audience,
@@ -327,7 +403,13 @@ class _CourseMaterialFolderFormState
                 Text(t.course_workspace.material_no_matching_recipients)
               else
                 DropdownButtonFormField<String>(
-                  key: ValueKey((audience, _offset, _search, _subject?.id)),
+                  key: ValueKey((
+                    audience,
+                    _offset,
+                    _search,
+                    _recipients.length,
+                    _recipients.lastOrNull?.id,
+                  )),
                   isExpanded: true,
                   isDense: false,
                   itemHeight: null,
@@ -338,6 +420,8 @@ class _CourseMaterialFolderFormState
                     for (final choice in choices)
                       DropdownMenuItem(
                         value: choice.id,
+                        enabled:
+                            !allowsMultiple || !selectedIds.contains(choice.id),
                         child: Text(
                           choice.label,
                           maxLines: 2,
@@ -352,7 +436,14 @@ class _CourseMaterialFolderFormState
                           final recipient = choices.firstWhere(
                             (choice) => choice.id == id,
                           );
-                          setState(() => _subject = recipient);
+                          setState(() {
+                            if (!allowsMultiple) _recipients.clear();
+                            if (!_recipients.any(
+                              (item) => item.id == recipient.id,
+                            )) {
+                              _recipients.add(recipient);
+                            }
+                          });
                         },
                 ),
               if (_offset > 0 ||

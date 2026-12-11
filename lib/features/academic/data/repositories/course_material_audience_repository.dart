@@ -288,6 +288,45 @@ class CourseMaterialAudienceRepository {
     }
   }
 
+  Future<bool> canCreateForStudents({required String courseId}) async {
+    try {
+      return await _client.rpc<bool>(
+        'can_create_course_material_folder_for_students',
+        params: {'p_course_id': courseId},
+      );
+    } on PostgrestException catch (error, stackTrace) {
+      if (error.code == 'PGRST202' || error.code == '42501') return false;
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
+  Future<String> createFolderForStudents({
+    required String courseId,
+    required String name,
+    required List<String> studentIds,
+  }) async {
+    const rpc = 'create_course_material_folder_for_students';
+    try {
+      final rows = await _client.rpc<List<dynamic>>(
+        rpc,
+        params: {
+          'p_course_id': courseId,
+          'p_name': name,
+          'p_student_ids': studentIds,
+        },
+      );
+      final row = DbRow(rows.single, context: rpc);
+      if (row.requiredInt('recipient_count') != studentIds.toSet().length) {
+        throw const FormatException('Unexpected material recipient count');
+      }
+      return row.requiredString('folder_id');
+    } catch (error, stackTrace) {
+      Error.throwWithStackTrace(AppErrorMapper.map(error), stackTrace);
+    }
+  }
+
   Future<bool> canAssignLegacyAudience({
     required String courseId,
     required String folderId,

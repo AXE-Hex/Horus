@@ -1142,6 +1142,9 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Clear the selected recipient'
 	String get material_clear_recipient => 'Clear the selected recipient';
 
+	/// en: 'Selected recipients ($count)'
+	String material_selected_recipients({required Object count}) => 'Selected recipients (${count})';
+
 	/// en: 'No eligible recipients found'
 	String get material_no_matching_recipients => 'No eligible recipients found';
 
@@ -1172,8 +1175,8 @@ class TranslationsCourseWorkspaceEn {
 	/// en: 'Registration group'
 	String get material_file_scope_group => 'Registration group';
 
-	/// en: 'Selected student'
-	String get material_file_scope_student => 'Selected student';
+	/// en: 'Selected students'
+	String get material_file_scope_student => 'Selected students';
 
 	/// en: 'Private to the uploader'
 	String get material_file_scope_private => 'Private to the uploader';
@@ -10874,6 +10877,7 @@ extension on Translations {
 			'course_workspace.material_choose_student' => 'Choose a student',
 			'course_workspace.material_recipient_search' => 'Search eligible recipients',
 			'course_workspace.material_clear_recipient' => 'Clear the selected recipient',
+			'course_workspace.material_selected_recipients' => ({required Object count}) => 'Selected recipients (${count})',
 			'course_workspace.material_no_matching_recipients' => 'No eligible recipients found',
 			'course_workspace.material_inherited_audience' => 'This folder inherits the audience of its parent.',
 			'course_workspace.material_restore_file' => 'Restore file',
@@ -10884,7 +10888,7 @@ extension on Translations {
 			'course_workspace.material_file_modified' => 'Last modified',
 			'course_workspace.material_file_scope_section' => 'Course section',
 			'course_workspace.material_file_scope_group' => 'Registration group',
-			'course_workspace.material_file_scope_student' => 'Selected student',
+			'course_workspace.material_file_scope_student' => 'Selected students',
 			'course_workspace.material_file_scope_private' => 'Private to the uploader',
 			'course_workspace.material_no_previous_versions' => 'There are no previous versions of this file.',
 			'course_workspace.material_replace_help' => 'Choose a file in the same format. The previous version moves to the archive after verification.',
@@ -11356,9 +11360,9 @@ extension on Translations {
 			'academic.code_review' => 'Code Review',
 			'academic.comp_organization' => 'Computer Organization',
 			'academic.completed_1' => 'Completed',
-			'academic.completion_rate' => 'Completion Rate',
 			_ => null,
 		} ?? switch (path) {
+			'academic.completion_rate' => 'Completion Rate',
 			'academic.computer_programming' => 'Computer Programming',
 			'academic.confirm_removal' => 'Confirm Removal',
 			'academic.course_management' => 'Course Management',
@@ -11870,9 +11874,9 @@ extension on Translations {
 			'extracted.permissions' => 'Permissions',
 			'extracted.role_created' => 'Role created',
 			'extracted.merge_two_roles' => 'Merge Two Roles',
-			'extracted.select_two_roles_to_combine_their_permis' => 'Select two roles to combine their permissions',
 			_ => null,
 		} ?? switch (path) {
+			'extracted.select_two_roles_to_combine_their_permis' => 'Select two roles to combine their permissions',
 			'extracted.first_role' => 'First Role',
 			'extracted.second_role' => 'Second Role',
 			'extracted.merged_role_name_english' => 'Merged Role Name (English)',
@@ -12384,9 +12388,9 @@ extension on Translations {
 			'ui.registration.choose_courses' => 'Choose courses',
 			'ui.registration.one_group_for_all_selected_courses' => 'One group for all selected courses',
 			'ui.registration.live_timetable_preview' => 'Live timetable preview',
-			'ui.registration.select_courses_to_preview_the_timetable' => 'Select courses to preview the timetable.',
 			_ => null,
 		} ?? switch (path) {
+			'ui.registration.select_courses_to_preview_the_timetable' => 'Select courses to preview the timetable.',
 			'ui.registration.no_published_timetable_is_available_for_this_combination_yet' => 'No published timetable is available for this combination yet.',
 			'ui.registration.published_timetable_conflict_registration_is_blocked_contact_academic_affairs' => 'Published timetable conflict. Registration is blocked; contact academic affairs.',
 			'ui.registration.review_registration' => 'Review registration',
@@ -12898,9 +12902,9 @@ extension on Translations {
 			'academic_catalog.educational_note' => 'HORUS educational overview. These themes describe the discipline, not an official study plan or guaranteed career outcome.',
 			'resource_errors.unauthorized' => 'Your sign-in could not be verified. Please sign in again.',
 			'resource_errors.forbidden' => 'You do not have permission to complete this action.',
-			'resource_errors.notFound' => 'The requested information could not be found.',
 			_ => null,
 		} ?? switch (path) {
+			'resource_errors.notFound' => 'The requested information could not be found.',
 			'resource_errors.validation' => 'Some information is invalid. Review it and try again.',
 			'resource_errors.conflict' => 'This change conflicts with the current record. Refresh and try again.',
 			'resource_errors.network' => 'A network error occurred. Check your connection and try again.',

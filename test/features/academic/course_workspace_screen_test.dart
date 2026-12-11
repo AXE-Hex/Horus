@@ -113,6 +113,9 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
     expect(audience, CourseMaterialAudience.student);
     expect(offset, 0);
     lastRecipientSearch = search;
+    if (search == 'Second') {
+      return const [(id: 'student-2', label: 'Second Student')];
+    }
     if (search.isNotEmpty) return const [];
     return const [(id: 'student-1', label: 'Enrolled Student')];
   }
@@ -134,6 +137,28 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
       subject: subjectId,
     ));
     return 'created-${created.length}';
+  }
+
+  bool multipleStudentsSupported = true;
+
+  @override
+  Future<bool> canCreateForStudents({required String courseId}) async {
+    expect(courseId, 'course-123');
+    return writable && multipleStudentsSupported;
+  }
+
+  ({String name, List<String> ids})? createdStudentSet;
+
+  @override
+  Future<String> createFolderForStudents({
+    required String courseId,
+    required String name,
+    required List<String> studentIds,
+  }) async {
+    expect(courseId, 'course-123');
+    expect(writable, isTrue);
+    createdStudentSet = (name: name, ids: List.unmodifiable(studentIds));
+    return 'selected-students-root';
   }
 
   final bool hasFolders;
@@ -227,6 +252,9 @@ class _FixtureMaterials implements CourseMaterialAudienceRepository {
     };
     return [
       ...baseline,
+      if (parentId == null)
+        if (createdStudentSet case final set?)
+          (id: 'selected-students-root', name: set.name),
       for (final (i, item) in created.indexed)
         if (item.parent == parentId) (id: 'created-${i + 1}', name: item.name),
     ];
@@ -794,7 +822,8 @@ void main() {
   testWidgets('staff must choose a real audience before creating a root', (
     tester,
   ) async {
-    final materials = _FixtureMaterials(hasFolders: true, writable: true);
+    final materials = _FixtureMaterials(hasFolders: true, writable: true)
+      ..multipleStudentsSupported = false;
     await _pumpWorkspace(
       tester,
       section: CourseWorkspaceSection.materials,
@@ -834,6 +863,10 @@ void main() {
     expect(materials.lastRecipientSearch, '');
     final selected = find.widgetWithText(InputChip, 'Enrolled Student');
     expect(selected, findsOneWidget);
+    expect(
+      find.text(t.course_workspace.material_selected_recipients(count: '1')),
+      findsNothing,
+    );
     await tester.tap(
       find.byTooltip(t.course_workspace.material_clear_recipient),
     );
@@ -872,6 +905,70 @@ void main() {
       subject: 'student-1',
     ));
     expect(find.text('Exam guides'), findsOneWidget);
+  });
+
+  testWidgets('multiple students remain selected across search results', (
+    tester,
+  ) async {
+    final materials = _FixtureMaterials(hasFolders: true, writable: true);
+    await _pumpWorkspace(
+      tester,
+      section: CourseWorkspaceSection.materials,
+      directMaterials: materials,
+      role: UserRole.teachingAssistant,
+      permissionCodes: {
+        RolePermission.viewProfile.code,
+        RolePermission.uploadMaterials.code,
+      },
+    );
+    await tester.tap(find.text(t.course_workspace.new_folder));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byType(TextFormField),
+      'Selected section notes',
+    );
+    await tester.tap(
+      find.byType(DropdownButtonFormField<CourseMaterialAudience>),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(
+      find.text(t.course_workspace.material_choose_student).last,
+    );
+    await tester.pumpAndSettle();
+    final choices = find.byType(DropdownButtonFormField<String>);
+    await tester.tap(choices);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Enrolled Student').last);
+    await tester.pumpAndSettle();
+
+    final search = find
+        .widgetWithText(TextField, t.course_workspace.material_recipient_search)
+        .last;
+    await tester.enterText(search, 'Second');
+    await tester.testTextInput.receiveAction(TextInputAction.search);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(choices);
+    await tester.tap(choices);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Second Student').last);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(InputChip, 'Enrolled Student'), findsOneWidget);
+    expect(find.widgetWithText(InputChip, 'Second Student'), findsOneWidget);
+    expect(
+      find.text(t.course_workspace.material_selected_recipients(count: '2')),
+      findsOneWidget,
+    );
+    final save = find.widgetWithText(
+      FilledButton,
+      t.course_workspace.new_folder,
+    );
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pumpAndSettle();
+    expect(materials.created, isEmpty);
+    expect(materials.createdStudentSet?.name, 'Selected section notes');
+    expect(materials.createdStudentSet?.ids, ['student-1', 'student-2']);
+    expect(find.text('Selected section notes'), findsOneWidget);
   });
 
   testWidgets('folder creation fits an Arabic phone at 200 percent text', (

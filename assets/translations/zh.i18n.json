@@ -568,6 +568,7 @@
     "material_choose_student": "选择学生",
     "material_recipient_search": "搜索符合条件的接收者",
     "material_clear_recipient": "清除已选接收者",
+    "material_selected_recipients": "已选接收者（$count）",
     "material_no_matching_recipients": "未找到符合条件的接收者",
     "material_inherited_audience": "此文件夹继承其父文件夹的受众。",
     "material_restore_file": "恢复文件",
